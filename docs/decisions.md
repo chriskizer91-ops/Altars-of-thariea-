@@ -3,7 +3,27 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
-## December 7, 2026
+## December 7, 2026 (late morning)
+
+- **The final boss.** "I also want the final boss logic from coven of the moonfaire the easy medium hard and crazy
+  difficulty levels before the final fight."
+- **Full-size models.** "I don't know if we even need a lighter model, I think we should use the full size model".
+- **A test location.** "let's build a test location that is an exploration into the concepts we're going to use. So coven
+  of the moonfaire environment populated with 11 altars environmental objects. Maybe making some more natural looking 3D
+  tree models and I think we could have areas that are close to the like corrupted areas that are more of the colors of
+  11 altars".
+- **Five slots.** "I accept you five suggested slots." (Blade, bangle, ring, charm, necklace.)
+- **The group rule.** "I like the group rules for which altar items teach? Which spells."
+- **Harvest Moon.** "Let's use coven of the moonfaire Version of harvest Moon."
+- **Envoi.** "Yes envoi the letter wyrm Is actually one of my favorite things and I like that io has a powerful summon."
+- **Blades.** "I think io gets staffs knives and kore get the scythes and knives."
+- **Shrinking the catalog.** "I think the items need to be shrunk some join the near items and then we decide which to
+  remove leaning on the ones already modeled. I think which spells and which items we keep come down to you using logic
+  to balance it. In coven of the moonfaire, the focus was balancing combat so that that felt appropriate in 11 altars it
+  was the leveling with the altar. So I think that we're going to use logic and the lore that we know."
+- **Pictures.** "I need a list of if you need images for any of the items let me know and I can generate them."
+
+## December 7, 2026 (morning)
 
 - **Kore's veil.** "I want her walking look to be like the concept art where you can barely see her face and then
   talking something like 50% opacity."

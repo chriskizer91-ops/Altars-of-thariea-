@@ -1,21 +1,21 @@
-Name,What it does,Price (coin),Source,Picture,Notes
-Moonpetal,Heals one witch,40,"Coven (in the game, works in fights)",,
-Lavender,Heals both witches,60,"Coven (in the game, works in fights)",,
-Silver Mugwort,Gives Io back 40 magic,50,"Coven (in the game, works in fights)",,
-Ember-star Lily,The party hits a tenth harder,30,"Coven (in the game, works in fights)",,
-Nightrose,A fallen witch gets up at a quarter,120,"Coven (in the game, works in fights)",,
-White sage,Heals both witches (a stand-in effect),60,"Coven (in the game, works in fights)",,Grows only on Coven's frozen land.
-Herb Tea,+150 health,30,Cast of Five (picture and rules note),assets/2d/consumables/Herb-Tea.png,
-Hearty Broth,+500 health,120,Cast of Five (picture and rules note),assets/2d/consumables/Hearty-Broth.png,
-Moth Salve,Brings back a fainted hero with a quarter of her health,150,Cast of Five (picture and rules note),assets/2d/consumables/Moth-Salve.png,Same job as Nightrose.
-Moonwater Vial,+40 magic,100,Cast of Five (picture and rules note),assets/2d/consumables/Moonwater-Vial.png,Same job as Silver Mugwort.
-Ashroot,Cures Rot,40,Cast of Five (picture and rules note),assets/2d/consumables/Ashroot.png,
-Bellwater,Cures Hush,50,Cast of Five (picture and rules note),assets/2d/consumables/Bellwater.png,
-Eyebright Drops,Cures Fog,40,Cast of Five (picture and rules note),assets/2d/consumables/Eyebright-Drops.png,
-Cure-all Poultice,Cures every bad effect,200,Cast of Five (picture and rules note),assets/2d/consumables/Cure-all-Poultice.png,
-Ember Flask,Throw it for Ember damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Ember-Flask.png,
-Tide Flask,Throw it for Tide damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Tide-Flask.png,
-Root Flask,Throw it for Root damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Root-Flask.png,
-Gale Flask,Throw it for Gale damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Gale-Flask.png,
-Smoke Pouch,Escape any fight except a boss,60,Cast of Five (picture and rules note),assets/2d/consumables/Smoke-Pouch.png,
-Camp Blanket,Heals the whole party at a save spot,300,Cast of Five (picture and rules note),assets/2d/consumables/Camp-Blanket.png,"Eleven Altars rests at altars, so this may not be needed."
+Name,Verdict (suggested),Why,What it does,Price (coin),Source,Picture,Notes,3D model
+Moonpetal,Keep,Works in Coven. Heals one.,Heals one witch,40,"Coven (in the game, works in fights)",,,
+Lavender,Keep,Works in Coven. Heals both.,Heals both witches,60,"Coven (in the game, works in fights)",,,
+Silver Mugwort,Keep,Works in Coven. Gives magic back.,Gives Io back 40 magic,50,"Coven (in the game, works in fights)",,,
+Ember-star Lily,Keep,Works in Coven. The only item that makes blows stronger.,The party hits a tenth harder,30,"Coven (in the game, works in fights)",,,
+Nightrose,Keep,Works in Coven. Raises a fallen witch.,A fallen witch gets up at a quarter,120,"Coven (in the game, works in fights)",,,
+White sage,Joined with Lavender,Does the same as Lavender.,Heals both witches (a stand-in effect),60,"Coven (in the game, works in fights)",,Grows only on Coven's frozen land.,
+Herb Tea,Joined with Moonpetal,Same job. This picture and model can stand for it.,+150 health,30,Cast of Five (picture and rules note),assets/2d/consumables/Herb-Tea.png,,yes (Cast of Five)
+Hearty Broth,Keep,Already modeled. The big heal for one.,+500 health,120,Cast of Five (picture and rules note),assets/2d/consumables/Hearty-Broth.png,,yes (Cast of Five)
+Moth Salve,Joined with Nightrose,Same job. This picture and model can stand for it.,Brings back a fainted hero with a quarter of her health,150,Cast of Five (picture and rules note),assets/2d/consumables/Moth-Salve.png,Same job as Nightrose.,yes (Cast of Five)
+Moonwater Vial,Joined with Silver Mugwort,Same job. This picture and model can stand for it.,+40 magic,100,Cast of Five (picture and rules note),assets/2d/consumables/Moonwater-Vial.png,Same job as Silver Mugwort.,yes (Cast of Five)
+Ashroot,Open question,Cures Rot. Depends on which bad effects the game has.,Cures Rot,40,Cast of Five (picture and rules note),assets/2d/consumables/Ashroot.png,,yes (Cast of Five)
+Bellwater,Open question,Cures Hush. Depends on which bad effects the game has.,Cures Hush,50,Cast of Five (picture and rules note),assets/2d/consumables/Bellwater.png,,yes (Cast of Five)
+Eyebright Drops,Open question,Cures Fog. Depends on which bad effects the game has.,Cures Fog,40,Cast of Five (picture and rules note),assets/2d/consumables/Eyebright-Drops.png,,yes (Cast of Five)
+Cure-all Poultice,Keep,Already modeled. Cures every bad effect.,Cures every bad effect,200,Cast of Five (picture and rules note),assets/2d/consumables/Cure-all-Poultice.png,,yes (Cast of Five)
+Ember Flask,Keep,Already modeled. Matches Eleven Altars' Ember.,Throw it for Ember damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Ember-Flask.png,,yes (Cast of Five)
+Tide Flask,Keep,Already modeled. Matches Eleven Altars' Tide.,Throw it for Tide damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Tide-Flask.png,,yes (Cast of Five)
+Root Flask,Keep,Already modeled. Matches Eleven Altars' Root.,Throw it for Root damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Root-Flask.png,,yes (Cast of Five)
+Gale Flask,Keep,Already modeled. Matches Eleven Altars' Gale.,Throw it for Gale damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Gale-Flask.png,,yes (Cast of Five)
+Smoke Pouch,Set aside,"In the open world you can simply run, and bosses cannot be escaped.",Escape any fight except a boss,60,Cast of Five (picture and rules note),assets/2d/consumables/Smoke-Pouch.png,,yes (Cast of Five)
+Camp Blanket,Set aside,The witches rest at altars.,Heals the whole party at a save spot,300,Cast of Five (picture and rules note),assets/2d/consumables/Camp-Blanket.png,"Eleven Altars rests at altars, so this may not be needed.",yes (Cast of Five)
