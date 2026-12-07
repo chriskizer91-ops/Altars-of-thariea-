@@ -31,7 +31,10 @@ lines += [[], ['Your decisions (Dec 7, 2026)'],
  ['Blades', 'Io gets staffs and knives; Kore gets scythes and knives.'], ['Harvest Moon', "Coven's version keeps the name."],
  ['Envoi', 'The Letter Wyrm is in. Io has a powerful summon.'], ['Shrinking', 'Join the near items, then decide which to remove, leaning on the ones already modeled. Claude uses logic and the lore to balance it.'],
  ['Final boss', "Coven's final boss logic: easy, medium, hard and crazy difficulty levels before the final fight."],
- ['Models', 'Use the full-size witch models; a lighter model may not be needed.']]
+ ['Models', 'Use the full-size witch models; a lighter model may not be needed.'],
+ ['Money', 'Crystal. ("Ships use crystal and so do shops for currency.")'], ['Maps', "Pip's Map is out. The player gets the 3D map and the mini map."],
+ ['Air travel', '"air travel is the airship combat game"'], ['Costume skills', 'What the costumes taught is always known.'],
+ ['Main focus', '"this game is the main focus currently."']]
 for r in lines: ws.append(r)
 ws['A1'].font = Font(bold=True, size=14)
 for cell in ('A6', 'B6', 'C6'): ws[cell].font = Font(bold=True)
@@ -42,7 +45,7 @@ for row in ws.iter_rows(min_row=3):
 ws.column_dimensions['B'].width = 14
 ws.column_dimensions['C'].width = 90
 # decisions text is in column B: let it run on over the blank cells to its right (no wrap) so it reads on one line
-for r in range(len(c) + 9, len(c) + 9 + 16):
+for r in range(len(c) + 9, len(c) + 9 + 21):
     ws[f'B{r}'].alignment = Alignment(wrap_text=False, vertical='top')
 ws['B3'].alignment = Alignment(wrap_text=False); ws['B4'].alignment = Alignment(wrap_text=False)
 fill = PatternFill('solid', fgColor='EFE7F3')
