@@ -1,0 +1,21 @@
+Name,What it does,Price (coin),Source,Picture,Notes
+Moonpetal,Heals one witch,40,"Coven (in the game, works in fights)",,
+Lavender,Heals both witches,60,"Coven (in the game, works in fights)",,
+Silver Mugwort,Gives Io back 40 magic,50,"Coven (in the game, works in fights)",,
+Ember-star Lily,The party hits a tenth harder,30,"Coven (in the game, works in fights)",,
+Nightrose,A fallen witch gets up at a quarter,120,"Coven (in the game, works in fights)",,
+White sage,Heals both witches (a stand-in effect),60,"Coven (in the game, works in fights)",,Grows only on Coven's frozen land.
+Herb Tea,+150 health,30,Cast of Five (picture and rules note),assets/2d/consumables/Herb-Tea.png,
+Hearty Broth,+500 health,120,Cast of Five (picture and rules note),assets/2d/consumables/Hearty-Broth.png,
+Moth Salve,Brings back a fainted hero with a quarter of her health,150,Cast of Five (picture and rules note),assets/2d/consumables/Moth-Salve.png,Same job as Nightrose.
+Moonwater Vial,+40 magic,100,Cast of Five (picture and rules note),assets/2d/consumables/Moonwater-Vial.png,Same job as Silver Mugwort.
+Ashroot,Cures Rot,40,Cast of Five (picture and rules note),assets/2d/consumables/Ashroot.png,
+Bellwater,Cures Hush,50,Cast of Five (picture and rules note),assets/2d/consumables/Bellwater.png,
+Eyebright Drops,Cures Fog,40,Cast of Five (picture and rules note),assets/2d/consumables/Eyebright-Drops.png,
+Cure-all Poultice,Cures every bad effect,200,Cast of Five (picture and rules note),assets/2d/consumables/Cure-all-Poultice.png,
+Ember Flask,Throw it for Ember damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Ember-Flask.png,
+Tide Flask,Throw it for Tide damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Tide-Flask.png,
+Root Flask,Throw it for Root damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Root-Flask.png,
+Gale Flask,Throw it for Gale damage,80,Cast of Five (picture and rules note),assets/2d/consumables/Gale-Flask.png,
+Smoke Pouch,Escape any fight except a boss,60,Cast of Five (picture and rules note),assets/2d/consumables/Smoke-Pouch.png,
+Camp Blanket,Heals the whole party at a save spot,300,Cast of Five (picture and rules note),assets/2d/consumables/Camp-Blanket.png,"Eleven Altars rests at altars, so this may not be needed."
