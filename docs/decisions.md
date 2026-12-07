@@ -3,6 +3,15 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 7, 2026 (late afternoon)
+
+- **Money.** "Ships use crystal and so do shops for currency." So the towns have shops, and what they take is crystal.
+- **Pip's Map.** "Pips map is out the 3d map and mini map are what the player gets"
+- **Air travel.** "air travel is the airship combat game"
+- **The main focus.** "this game is the main focus currently."
+- **What the costumes taught.** "Yes what costumes taught is always known because that's how skills are learned as well
+  as altar items"
+
 ## December 7, 2026 (afternoon)
 
 - **World size.** "World size covens 1/3 which makes the continent smaller. More of an island."
