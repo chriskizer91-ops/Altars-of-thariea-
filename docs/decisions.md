@@ -3,6 +3,23 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 7, 2026 (afternoon)
+
+- **World size.** "World size covens 1/3 which makes the continent smaller. More of an island."
+- **Lands and levels.** "Yes 11 lands in with 20 levels. Spread across them."
+- **Altar items that teach.** "Yes, in each lands named altarpiece becomes the item that teaches."
+- **Spells in fights.** "I think that both the witches should be able to use all of their spells In most combat."
+- **Two kinds of fighting.** "I think that there should be corrupted animals that you like, heal and help and then there
+  should be also beasties throughout the wild that are random encounters that take you to a battle ... the animals that
+  are moving around the world, you're just healing them." And: "real time curing animals that attack and cutscene combat
+  arena fighting the like like full beasties that are not just corrupted animals but the entity things with the lesser
+  versions of them and then still the 2 sub bosses and bosses for each of the five level Gates".
+  (This replaces Dec 6's "lesser foes walk around and are fought there": what walks the world is corrupted animals,
+  cured in real time; beasties are random encounters that open the battle arena.)
+- **The faceted witches.** "I think the faceted witches are out now."
+- **The test location.** The whole home meadow by the Faire, with walking, looking and combat. It is being built as an
+  experiment on the Cast of Five repo, branch `experiment/test-meadow`.
+
 ## December 7, 2026 (late morning)
 
 - **The final boss.** "I also want the final boss logic from coven of the moonfaire the easy medium hard and crazy
