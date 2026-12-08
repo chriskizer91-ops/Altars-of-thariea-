@@ -18,6 +18,7 @@ proposal, not a decision, and does not belong here.
 - **Grass and wind.** "we should reduce the amount of grass by half the amount that is currently as long as there's
   enough grass to like show wind effects because the wind is a big part of how things are going to happen. Narratively
   the ship arriving different beasties obviously the witches walking around"
+- **Trees, the go-ahead.** "Yes please start on the trees now" (after step 3 and Kore's casting were in).
 - Still open: the names of the three pieces that were hats and a robe ("I'm not positive about what the three names are").
 
 ## December 7, 2026 (evening)
