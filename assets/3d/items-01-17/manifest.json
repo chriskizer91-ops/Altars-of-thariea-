@@ -1,0 +1,112 @@
+[
+ {
+  "id": "01-bog-oak-knife",
+  "name": "Bog Oak Knife",
+  "group": "blades",
+  "file": "01-Worn-pieces/01-bog-oak-knife.glb",
+  "sculpt_triangles": 2234582,
+  "triangles": 5804,
+  "kb": 1018,
+  "size_m": [
+   0.096,
+   0.311,
+   0.039
+  ],
+  "owner": "Io",
+  "kind": "knife",
+  "group_label": "Blades",
+  "origin": "middle of the grip; blade points up (+Y); the flat of the blade faces +Z, the cutting edge +X",
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size_note": "31 cm tip to pommel (proposal; the brief asked 28 to 34 cm).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0328,
+    -0.0844,
+    -0.0194
+   ],
+   [
+    0.0629,
+    0.2264,
+    0.0195
+   ]
+  ],
+  "tip": [
+   0.0279,
+   0.2264,
+   0.0
+  ]
+ },
+ {
+  "id": "12-oakleaf-ring",
+  "name": "Oakleaf Ring",
+  "group": "worn",
+  "file": "01-Worn-pieces/12-oakleaf-ring.glb",
+  "sculpt_triangles": 2756228,
+  "triangles": 7394,
+  "kb": 1181,
+  "size_m": [
+   0.0205,
+   0.0111,
+   0.0228
+  ],
+  "owner": null,
+  "kind": "ring",
+  "group_label": "Worn",
+  "origin": "centre of the loop; the ring lies flat (finger goes along Y); the acorn faces +Z",
+  "size_note": "17.5 mm across the inside, about a US size 7 (proposal). The leaves stand about 4 mm above and below the 2.7 mm band, as painted.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0103,
+    -0.0072,
+    -0.0099
+   ],
+   [
+    0.0103,
+    0.0039,
+    0.0129
+   ]
+  ]
+ },
+ {
+  "id": "16-drip-candles-in-lilac-wax",
+  "name": "Drip Candles in Lilac Wax",
+  "group": "altar",
+  "file": "02-Home-altar/16-drip-candles-in-lilac-wax.glb",
+  "sculpt_triangles": 3671364,
+  "triangles": 12168,
+  "kb": 1469,
+  "size_m": [
+   0.167,
+   0.242,
+   0.188
+  ],
+  "pic_view": {
+   "tilt": 13.5,
+   "yaw": 0.0
+  },
+  "owner": null,
+  "kind": "altar group",
+  "group_label": "Altar",
+  "origin": "centre of the footprint, standing on the altar top (y = 0); the bow and charm face +Z",
+  "size_note": "Tall candle 20 cm of wax (proposal); the group takes about 17 x 19 cm of the altar and is 24 cm to the top of the flame.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0833,
+    0.0,
+    -0.0939
+   ],
+   [
+    0.0833,
+    0.2418,
+    0.0939
+   ]
+  ]
+ }
+]
