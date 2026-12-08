@@ -3,6 +3,11 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 7, 2026 (evening)
+
+- **Models for the new item pictures.** "Yes, Opus 5.5 set to effort high to model these new items." (The 17 pictures in
+  `assets/2d/item-art-01-17/`.)
+
 ## December 7, 2026 (late afternoon)
 
 - **Money.** "Ships use crystal and so do shops for currency." So the towns have shops, and what they take is crystal.
