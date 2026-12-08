@@ -7,6 +7,10 @@ proposal, not a decision, and does not belong here.
 
 - **Models for the new item pictures.** "Yes, Opus 5.5 set to effort high to model these new items." (The 17 pictures in
   `assets/2d/item-art-01-17/`.)
+- **How big the sculpt is.** After the sculpt-size test (`assets/3d/items-01-17/sculpt-size-test.jpg`): "the thing that
+  makes it look the best But also isn't like excessively using tokens to get it done. If there's not that big of a
+  difference like token usage wise, then let's continue with the big giant multi-million sculpt because those do look
+  gorgeous." (The sculpt's size changes seconds of computer time, not the helper's token use, so multi-million stays.)
 
 ## December 7, 2026 (late afternoon)
 
