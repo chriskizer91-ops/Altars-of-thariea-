@@ -5,10 +5,11 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 c = json.load(open(sys.argv[1])); out = sys.argv[2]
 NAMES = {'1-gear': 'Gear', '2-altar-items': 'Altar items', '3-spells': 'Spells', '4-things-you-use-up': 'Use-up items', '5-key-items': 'Key items',
-         '6-weaving': 'Weaving', '7-lore-to-find': 'Lore to find', '8-open-questions': 'Open questions', '9-pictures-needed': 'Pictures needed'}
+         '6-weaving': 'Weaving', '7-lore-to-find': 'Lore to find', '8-open-questions': 'Open questions', '9-pictures-needed': 'Pictures needed',
+         '10-level-plan': 'Level plan', '11-what-teaches-what': 'What teaches what', '12-gear-by-level': 'Gear by level', '13-balance-notes': 'Balance notes'}
 WIDE = {'Why': 46, 'Verdict (suggested)': 24, 'Answer': 50, 'What the picture should show': 60, 'Item': 26, 'What it is': 30, 'Notes': 46, 'What it does': 44, 'What it says': 44, 'Where it is found': 34, 'Teaches': 30, 'Taught today by': 34, 'Question': 44, 'Why it matters': 50,
         "Claude's suggestion (not a decision)": 60, 'What it is for': 60, 'Name or first words': 70, 'Strength while worn': 28, 'What the group gives': 40,
-        'Suggested: this group teaches': 36, 'Suggested teacher in the new game': 34, 'Woven from': 30, 'Picture': 34, 'Name': 26, 'Makes': 22, 'Piece one': 22, 'Piece two': 22}
+        'Suggested: this group teaches': 36, 'Suggested teacher in the new game': 34, 'Woven from': 30, 'Picture': 34, 'Name': 26, 'Spells and abilities to learn': 70, 'Gear found': 50, 'Taught by (proposal)': 44, 'Teaches (proposal)': 40, 'What the plan shows': 90, 'What could be done (proposal)': 70, 'What': 28, 'Land': 16, 'Rite that closes the land': 28, 'Gate': 40, 'Spell or ability': 24, 'Gear': 24, 'Makes': 22, 'Piece one': 22, 'Piece two': 22}
 wb = Workbook(); ws = wb.active; ws.title = 'Start here'
 lines = [['Altars of Thariea: item catalog (second draft, Dec 7, 2026: first trim)'], [],
  ['What this is', 'Everything that exists today across Eleven Altars, Cast of Five and Coven, in one place, sorted by what it would be in the new game.'],
@@ -18,7 +19,11 @@ DESC = {'Gear': 'Everything worn: blades, bangles, rings, charms, necklaces. Old
         'Altar items': 'Every altar piece: the ones built in Eleven Altars\' workshop and the look planned for each land.',
         'Spells': 'Every spell and ability from both games in one list, with what teaches it today and a suggested teacher.',
         'Use-up items': 'Herbs, tonics, flasks.', 'Key items': 'Story items and each land\'s rite.', 'Weaving': 'Two fully learned pieces make a new one.',
-        'Lore to find': 'Pages, books and memory crystals, by land.', 'Open questions': 'What needs your call, and what you have answered.', 'Pictures needed': 'Kept items with no picture and no 3D model yet.'}
+        'Lore to find': 'Pages, books and memory crystals, by land.', 'Open questions': 'What needs your call, and what you have answered.', 'Pictures needed': 'Kept items with no picture and no 3D model yet.',
+        'Level plan': 'Second pass (Dec 8): the 20 levels across the 11 lands, with what is found and learned at each. A proposal.',
+        'What teaches what': 'Second pass: every kept spell with its level, its land and the piece that teaches it. A proposal.',
+        'Gear by level': 'Second pass: the kept gear in the order it is found. A proposal.',
+        'Balance notes': 'Second pass: what the plan shows that needs your call.'}
 for k, rows in c.items(): lines.append([NAMES[k], len(rows), DESC[NAMES[k]]])
 lines += [[], ['Your decisions (Dec 7, 2026)'],
  ['Playable', 'Io and Kore only.'], ['Wearables', 'Ritual blade in hand; bangles and rings; charms and necklaces. No hats, veils or robes as gear.'],

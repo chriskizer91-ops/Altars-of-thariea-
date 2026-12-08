@@ -1,0 +1,42 @@
+Level,Gear,Kind,For,Land,Teaches (proposal),Strength while worn,Notes
+1,Crescent Herb Knife,Blade,Io,Home Isle,,attack 6,Teaches nothing under the group rule (strength only)
+1,Moon Sickle,Blade,Kore,Home Isle,,attack 8,Teaches nothing under the group rule (strength only)
+1,Rabbit's Tooth,Charm,both,Home Isle,,strength +1,Teaches nothing under the group rule (strength only)
+2,Bone Bangle,Bangle,both,Home Isle,,resolve +2,Teaches nothing under the group rule (strength only)
+2,Briar Sickle,Blade,Kore,Home Isle,Thorn Waltz,attack 11; sleeping: drowsy,
+2,Ember Bangle,Bangle,both,Home Isle,,boost Ember,Teaches nothing under the group rule (strength only)
+2,Leather Bracers,Bangle,all,Home Isle,Bramble Cradle,,needs spells
+2,Moon Locket,Charm,both,Home Isle,,resolve +1,Teaches nothing under the group rule (strength only)
+3,Cinder Crescent,Blade,Io,Home Isle,,attack 12 (Ember),Teaches nothing under the group rule (strength only); Woven from two pieces
+3,Moonsilver Knife,Blade,Io,Home Isle,,attack 9 (Moon),Teaches nothing under the group rule (strength only)
+3,Ossuary Scythe,Blade,Kore,Home Isle,,attack 15,Teaches nothing under the group rule (strength only); Woven from two pieces
+3,Silver Thimble,Charm,all,Home Isle,Eager Hands,,
+4,Heron-Bill Knife,Blade,Io,Mirrormere,Crescent Cut,attack 13,
+4,Reed Necklace,Necklace,Io,Mirrormere,Stillwater,,needs a model
+5,Pearl-Shell Bangle,Bangle,both,Mirrormere,,ward +1; resolve +1; resist Tide,Teaches nothing under the group rule (strength only)
+5,Tide Crescent,Blade,Io,Mirrormere,,attack 17 (Tide),Teaches nothing under the group rule (strength only); Woven from two pieces
+6,Bog Oak Knife,Blade,Io,Bogmire Fen,Moth Feint,,needs a model
+6,Eel-Skin Cord,Bangle,both,Bogmire Fen,Steady Hands,,needs a model
+7,Bellmaker's Sickle,Blade,Kore,Bogmire Fen,"Attack Taunt, Heal Taunt",,needs spells
+7,Thornwood Staff,Blade slot (a staff),Io,Bogmire Fen,Thornwake,,needs spells
+8,Acorn Knife,Blade,Io,Heartwood,Oakheart,,needs a model
+8,Oakleaf Ring,Ring,both,Heartwood,Shepherd,,needs a model
+9,Bell Bangle,Bangle,Kore,Heartwood,Bellringer,,
+9,Chiming Bracers,Bangle,all,Heartwood,,,Teaches nothing under the group rule (strength only); Woven from two pieces; needs spells
+9,Sapwood Staff,Blade slot (a staff),Io,Heartwood,,,Teaches nothing under the group rule (strength only); Woven from two pieces; needs spells
+10,Antler Bangle,Bangle,both,Northwood,Kindred,strength +1; resolve +1,
+10,Antler Scythe,Blade,Kore,Northwood,,attack 27,Teaches nothing under the group rule (strength only); Woven from two pieces
+10,Wolf's-Tooth Scythe,Blade,Kore,Northwood,Reaping Arc,attack 22,
+11,Reaper's Scythe,Blade,Kore,Harvest Downs,,,Teaches nothing under the group rule (strength only); needs a model
+12,Moonpetal Staff,Blade slot (a staff),Io,Harvest Downs,Moonsteel,,needs spells
+12,Moth Brooch,Charm,Io,Harvest Downs,Second Wind,,
+13,Gull-Wing Necklace,Necklace,Io,Stormwall,Skylark,,needs a model
+13,Sea-Glass Knife,Blade,Io,Stormwall,Spindrift,,needs a model
+15,Frost Scythe,Blade,Kore,Frostcrown,,,Teaches nothing under the group rule (strength only); needs a model
+15,Hoarfrost Bell,Charm,both,Frostcrown,Toll,,needs a model
+16,Sun-Bronze Knife,Blade,Io,Red Mesas,,attack 24 (Ember),Teaches nothing under the group rule (strength only)
+18,Astrolabe Bangle,Bangle,both,Glass Desert,Starwise,,needs a model
+18,Glass Knife,Blade,Io,Glass Desert,Shardstep,attack 26,
+19,Noon Crescent,Blade,Io,Glass Desert,,attack 31 (Ember),Teaches nothing under the group rule (strength only); Woven from two pieces
+20,First Crescent,Blade,Io,Heartisle,Heartfire Cut,,needs a model
+20,Hollow Scythe,Blade,Kore,Heartisle,Final Bow,,

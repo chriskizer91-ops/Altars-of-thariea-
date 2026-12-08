@@ -58,3 +58,26 @@ tables. Its rules:
   **Weaving:** 7 kept, 7 set aside.
 
 The second pass, still to do: spread what is kept across 20 levels and balance it. That waits on which lands are in the game.
+
+## The second pass (Dec 8, 2026): the level plan
+
+Christopher asked for the kept items and spells to be spread across the 20 levels and 11 lands, with the balance worked
+out by logic and the lore ("I think which spells and which items we keep come down to you using logic to balance it";
+"Yes 11 lands in with 20 levels. Spread across them."). `source/level_plan.py` does it and writes four more lists. All of
+it is Claude's proposal; nothing in it is decided.
+
+- `10-level-plan.csv`: the 20 levels. Home Isle 1 to 3, Mirrormere 4 to 5, Bogmire Fen 6 to 7, Heartwood 8 to 9,
+  Northwood 10, Harvest Downs 11 to 12, Stormwall 13 to 14, Frostcrown 15, Red Mesas 16 to 17, Glass Desert 18 to 19,
+  Heartisle 20. Gates at 5, 10, 15 and 20. For each level: the gear found, the spells to learn, how many pieces the
+  altar holds (the level plus two), and the flames the passives so far would cost.
+- `11-what-teaches-what.csv`: each of the 88 kept spells with its level, land and teacher. The teacher follows the group
+  rule he chose (crystals teach element spells, herbs teach heals, and so on); a blade art stays on its blade; summons
+  come from their spirit bells at gates 2 and 3.
+- `12-gear-by-level.csv`: the 41 kept pieces of gear in the order they are found, and what each still teaches.
+- `13-balance-notes.csv`: ten findings that need his call. The main ones: 15 spells sit in a land with no named altar
+  piece of the right group; 18 of the 41 pieces of gear teach nothing under the group rule; the one-level lands are
+  crowded; six things are learned at level 20; Kore has far fewer spells of her own than Io and no new blade between
+  levels 15 and 20.
+
+To change the plan, edit the two tables at the top of `source/level_plan.py` (which spell is learned where and from
+what; which gear is found at which level) and run it again from this folder.
