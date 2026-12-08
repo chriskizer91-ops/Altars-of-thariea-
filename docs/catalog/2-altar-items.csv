@@ -4,7 +4,7 @@ Candles,Candles,Candle: flames +2 / Tall candle: flames +3,,yes,Eleven Altars (b
 Candle group,Candles,Candle: flames +2 / Tall candle: flames +3,,yes,Eleven Altars (built),,Nothing. Candles are the flames that switch passives on.
 Oath lamp,Candles,Candle: flames +2 / Tall candle: flames +3,,yes,Eleven Altars (built),,Nothing. Candles are the flames that switch passives on.
 Three oath lamps,Candles,Candle: flames +2 / Tall candle: flames +3,,yes,Eleven Altars (built),,Nothing. Candles are the flames that switch passives on.
-Drip candles in lilac wax,Candles,Candle: flames +2 / Tall candle: flames +3,Home Isle,no,Eleven Altars (planned look),,Nothing. Candles are the flames that switch passives on.
+Drip candles in lilac wax,Candles,Candle: flames +2 / Tall candle: flames +3,Home Isle,no,Eleven Altars (planned look),Picture (Dec 7): assets/2d/item-art-01-17/02-Home-altar/16-drip-candles-in-lilac-wax.png,Nothing. Candles are the flames that switch passives on.
 Rush-lights,Candles,Candle: flames +2 / Tall candle: flames +3,Bogmire Fen,no,Eleven Altars (planned look),,Nothing. Candles are the flames that switch passives on.
 Beeswax tapers,Candles,Candle: flames +2 / Tall candle: flames +3,Heartwood,no,Eleven Altars (planned look),,Nothing. Candles are the flames that switch passives on.
 Pine-resin candles,Candles,Candle: flames +2 / Tall candle: flames +3,Northwood,no,Eleven Altars (planned look),,Nothing. Candles are the flames that switch passives on.
@@ -24,8 +24,8 @@ Conch,Jars and vessels,Jar: light +6 / Vessel: light +10,Stormwall,no,Eleven Alt
 Painted pot,Jars and vessels,Jar: light +6 / Vessel: light +10,Red Mesas,no,Eleven Altars (planned look),,Passives about her light (health)
 Glass flask,Jars and vessels,Jar: light +6 / Vessel: light +10,Glass Desert,no,Eleven Altars (planned look),,Passives about her light (health)
 Splintered shards,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,,yes,Eleven Altars (built),A stand-in model.,Passives about her blade
-Little crescent knives,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,,no,Eleven Altars (planned look),,Passives about her blade
-Briar crowns,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,Home Isle,no,Eleven Altars (planned look),,Passives about her blade
+Little crescent knives,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,,no,Eleven Altars (planned look),Picture (Dec 7): assets/2d/item-art-01-17/02-Home-altar/13-little-crescent-knives.png,Passives about her blade
+Briar crowns,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,Home Isle,no,Eleven Altars (planned look),Picture (Dec 7): assets/2d/item-art-01-17/02-Home-altar/15-briar-crowns.png,Passives about her blade
 Flint blades,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,Harvest Downs,no,Eleven Altars (planned look),,Passives about her blade
 A ring of icicles,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,Frostcrown,no,Eleven Altars (planned look),,Passives about her blade
 Obsidian,Blades and thorns,Little blade: strength +1 / Thorn crown: strength +2,Red Mesas,no,Eleven Altars (planned look),,Passives about her blade
@@ -52,7 +52,7 @@ Standing crescent,Moon and star charms,Moon charm: witching +4 / Star charm: wit
 Enamel roundel,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,,yes,Eleven Altars (built),,Great rituals and Witching Hour passives
 Star chart on a stand,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,,yes,Eleven Altars (built),,Great rituals and Witching Hour passives
 Armillary orrery,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,,yes,Eleven Altars (built),,Great rituals and Witching Hour passives
-Brass crescents,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,,no,Eleven Altars (planned look),,Great rituals and Witching Hour passives
+Brass crescents,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,,no,Eleven Altars (planned look),Picture (Dec 7): assets/2d/item-art-01-17/02-Home-altar/14-brass-crescents.png,Great rituals and Witching Hour passives
 A star of plaited straw,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,Harvest Downs,no,Eleven Altars (planned look),,Great rituals and Witching Hour passives
 A star of sea glass,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,Stormwall,no,Eleven Altars (planned look),,Great rituals and Witching Hour passives
 An astrolabe,Moon and star charms,Moon charm: witching +4 / Star charm: witching +7,Glass Desert,no,Eleven Altars (planned look),,Great rituals and Witching Hour passives
@@ -62,7 +62,7 @@ Plants,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,,yes
 Fern,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,,yes,Eleven Altars (built),,Heals and healing passives
 Glowcap,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,,yes,Eleven Altars (built),,Heals and healing passives
 Reed bed,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,,yes,Eleven Altars (built),,Heals and healing passives
-Lilac blossom,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,Home Isle,no,Eleven Altars (planned look),,Heals and healing passives
+Lilac blossom,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,Home Isle,no,Eleven Altars (planned look),Picture (Dec 7): assets/2d/item-art-01-17/02-Home-altar/17-lilac-blossom.png,Heals and healing passives
 Water lilies,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,Mirrormere,no,Eleven Altars (planned look),,Heals and healing passives
 Bog myrtle,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,Bogmire Fen,no,Eleven Altars (planned look),,Heals and healing passives
 Acorns and oak leaves,Herbs and flowers,Herb bundle: healing +4 / Flower crown: healing +7,Heartwood,no,Eleven Altars (planned look),,Heals and healing passives
