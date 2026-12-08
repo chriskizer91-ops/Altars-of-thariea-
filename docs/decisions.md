@@ -3,6 +3,23 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 8, 2026 (morning)
+
+- **The three item models I thought weakest.** "the eel skin cord hoarFrost belt and briar crowns are good."
+- **First Crescent's pommel.** "the first crescent pommel Stars good." (The ten-pointed double pentagram, as modeled.)
+- **Scythe sizes.** "The two scythe sizes are good." (Reaper's Scythe 1.5 m; Frost Scythe a 65 cm hand scythe.)
+- **Kore's casting.** "Yes kores body Not being side on when she casts". She should face the foes when she casts.
+- **Money and altar crystal.** "money, Crystal is the same Crystal that sits on the altar. It's the orange Amber Crystal
+  and then I think there's going to be other crystals at some point."
+- **Step 3 of the test meadow.** "Yes, let's begin step 3."
+- **Trees.** "use the trees that are already in coven of the moonfaire as the reference there already are 3D models of
+  trees. We just need to make them look. You know a little more realistic or a little more stylized like the trees we've
+  pulled from 11 Altars"
+- **Grass and wind.** "we should reduce the amount of grass by half the amount that is currently as long as there's
+  enough grass to like show wind effects because the wind is a big part of how things are going to happen. Narratively
+  the ship arriving different beasties obviously the witches walking around"
+- Still open: the names of the three pieces that were hats and a robe ("I'm not positive about what the three names are").
+
 ## December 7, 2026 (evening)
 
 - **Models for the new item pictures.** "Yes, Opus 5.5 set to effort high to model these new items." (The 17 pictures in
