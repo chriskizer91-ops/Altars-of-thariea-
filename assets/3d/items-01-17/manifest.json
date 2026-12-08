@@ -6,7 +6,7 @@
   "file": "01-Worn-pieces/01-bog-oak-knife.glb",
   "sculpt_triangles": 2234582,
   "triangles": 5804,
-  "kb": 1018,
+  "kb": 640,
   "size_m": [
    0.096,
    0.311,
@@ -15,19 +15,22 @@
   "owner": "Io",
   "kind": "knife",
   "group_label": "Blades",
-  "origin": "middle of the grip; blade points up (+Y); the flat of the blade faces +Z, the cutting edge +X",
+  "origin": "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z; cutting edge toward +X",
   "grip_point": [
    0.0,
    0.0,
    0.0
   ],
   "size_note": "31 cm tip to pommel (proposal; the brief asked 28 to 34 cm).",
+  "pic_view": {
+   "roll": 35.62
+  },
   "proposal": true,
   "bounds_m": [
    [
     -0.0328,
-    -0.0844,
-    -0.0194
+    -0.0843,
+    -0.0195
    ],
    [
     0.0629,
@@ -42,34 +45,543 @@
   ]
  },
  {
+  "id": "02-acorn-knife",
+  "name": "Acorn Knife",
+  "group": "blades",
+  "file": "01-Worn-pieces/02-acorn-knife.glb",
+  "sculpt_triangles": 2224576,
+  "triangles": 5458,
+  "kb": 621,
+  "size_m": [
+   0.0928,
+   0.2999,
+   0.0372
+  ],
+  "pic_view": {
+   "roll": 40.54104440223136
+  },
+  "owner": "Io",
+  "kind": "knife",
+  "group_label": "Blades",
+  "origin": "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z",
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size_note": "30 cm tip to acorn (proposal).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0457,
+    -0.0716,
+    -0.0186
+   ],
+   [
+    0.0471,
+    0.2283,
+    0.0186
+   ]
+  ],
+  "tip": [
+   0.0083,
+   0.2283,
+   -0.0001
+  ]
+ },
+ {
+  "id": "03-sea-glass-knife",
+  "name": "Sea-Glass Knife",
+  "group": "blades",
+  "file": "01-Worn-pieces/03-sea-glass-knife.glb",
+  "sculpt_triangles": 2254886,
+  "triangles": 5154,
+  "kb": 559,
+  "size_m": [
+   0.0746,
+   0.3,
+   0.0389
+  ],
+  "pic_view": {
+   "roll": 43.82838555497909
+  },
+  "owner": "Io",
+  "kind": "knife",
+  "group_label": "Blades",
+  "origin": "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z",
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size_note": "30 cm tip to shell (proposal).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0379,
+    -0.0789,
+    -0.0194
+   ],
+   [
+    0.0367,
+    0.2211,
+    0.0194
+   ]
+  ],
+  "tip": [
+   -0.0007,
+   0.2211,
+   -0.0004
+  ]
+ },
+ {
+  "id": "04-first-crescent",
+  "name": "First Crescent",
+  "group": "blades",
+  "file": "01-Worn-pieces/04-first-crescent.glb",
+  "sculpt_triangles": 1974582,
+  "triangles": 4960,
+  "kb": 613,
+  "size_m": [
+   0.1951,
+   0.4304,
+   0.0494
+  ],
+  "pic_view": {
+   "roll": 28.98
+  },
+  "owner": "Io",
+  "kind": "sickle",
+  "group_label": "Blades",
+  "origin": "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z; the blade curves toward +X",
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size_note": "A one-hand sickle, 43 cm long with a 19 cm wide blade (proposal). The ten-pointed double-pentagram pommel is Claude's reading of the detail picture, not yet confirmed by Christopher.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0531,
+    -0.1474,
+    -0.0247
+   ],
+   [
+    0.142,
+    0.283,
+    0.0247
+   ]
+  ],
+  "tip": [
+   0.0797,
+   0.283,
+   0.0005
+  ]
+ },
+ {
+  "id": "05-reapers-scythe",
+  "name": "Reaper's Scythe",
+  "group": "blades",
+  "file": "01-Worn-pieces/05-reapers-scythe.glb",
+  "sculpt_triangles": 2408636,
+  "triangles": 4994,
+  "kb": 616,
+  "size_m": [
+   0.6443,
+   1.5001,
+   0.1073
+  ],
+  "pic_view": {
+   "roll": 27.3
+  },
+  "second_hand": null,
+  "owner": "Kore",
+  "kind": "scythe",
+  "group_label": "Blades",
+  "origin": "lower hand on the staff, 37 cm above the foot (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z",
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size_note": "A full two-hand scythe, 1.5 m from foot to blade, sized for a 1.7 m witch (proposal).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1316,
+    -0.3784,
+    -0.0504
+   ],
+   [
+    0.5127,
+    1.1217,
+    0.0569
+   ]
+  ],
+  "tip": [
+   0.2763,
+   1.1217,
+   0.0004
+  ]
+ },
+ {
+  "id": "06-frost-scythe",
+  "name": "Frost Scythe",
+  "group": "blades",
+  "file": "01-Worn-pieces/06-frost-scythe.glb",
+  "sculpt_triangles": 2448234,
+  "triangles": 4644,
+  "kb": 590,
+  "size_m": [
+   0.3147,
+   0.6505,
+   0.088
+  ],
+  "pic_view": {
+   "roll": 23.08
+  },
+  "owner": "Kore",
+  "kind": "scythe",
+  "group_label": "Blades",
+  "origin": "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z",
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size_note": "A hand scythe, 65 cm long, because the picture shows a short wrapped grip (about 28 cm), not a staff (proposal).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.056,
+    -0.2242,
+    -0.044
+   ],
+   [
+    0.2587,
+    0.4264,
+    0.044
+   ]
+  ],
+  "tip": [
+   0.1264,
+   0.4264,
+   -0.0025
+  ]
+ },
+ {
+  "id": "07-eel-skin-cord",
+  "name": "Eel-Skin Cord",
+  "group": "worn",
+  "file": "01-Worn-pieces/07-eel-skin-cord.glb",
+  "sculpt_triangles": 1329008,
+  "triangles": 4698,
+  "kb": 373,
+  "size_m": [
+   0.0873,
+   0.0198,
+   0.0938
+  ],
+  "pic_view": {
+   "tilt": 32.0
+  },
+  "kind": "bangle",
+  "group_label": "Worn",
+  "origin": "centre of the loop; lying flat (the wrist goes along Y); clasp toward +Z",
+  "size_note": "65 mm across the inside, to slip over a hand onto a wrist (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0436,
+    -0.0096,
+    -0.0436
+   ],
+   [
+    0.0436,
+    0.0102,
+    0.0502
+   ]
+  ]
+ },
+ {
+  "id": "08-astrolabe-bangle",
+  "name": "Astrolabe Bangle",
+  "group": "worn",
+  "file": "01-Worn-pieces/08-astrolabe-bangle.glb",
+  "sculpt_triangles": 1833036,
+  "triangles": 4601,
+  "kb": 434,
+  "size_m": [
+   0.0722,
+   0.0339,
+   0.0694
+  ],
+  "pic_view": {
+   "tilt": 31.1
+  },
+  "kind": "bangle",
+  "group_label": "Worn",
+  "origin": "centre of the loop; lying flat (the wrist goes along Y); sun-star toward +Z",
+  "size_note": "65 mm across the inside (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0377,
+    -0.024,
+    -0.0346
+   ],
+   [
+    0.0345,
+    0.0099,
+    0.0348
+   ]
+  ]
+ },
+ {
+  "id": "09-hoarfrost-bell",
+  "name": "Hoarfrost Bell",
+  "group": "worn",
+  "file": "01-Worn-pieces/09-hoarfrost-bell.glb",
+  "sculpt_triangles": 1366296,
+  "triangles": 5230,
+  "kb": 482,
+  "size_m": [
+   0.0422,
+   0.0813,
+   0.0348
+  ],
+  "pic_view": {
+   "roll": 10.0
+  },
+  "kind": "charm",
+  "group_label": "Worn",
+  "origin": "top of the cord loop, where it hangs from; the bell hangs below (-Y)",
+  "size_note": "Bell 3.5 cm across the mouth; 8 cm tall with its cord (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0318,
+    -0.0802,
+    -0.0173
+   ],
+   [
+    0.0104,
+    0.0012,
+    0.0175
+   ]
+  ]
+ },
+ {
+  "id": "10-reed-necklace",
+  "name": "Reed Necklace",
+  "group": "worn",
+  "file": "01-Worn-pieces/10-reed-necklace.glb",
+  "sculpt_triangles": 1444880,
+  "triangles": 5334,
+  "kb": 468,
+  "size_m": [
+   0.1578,
+   0.1383,
+   0.1674
+  ],
+  "pic_view": {
+   "tilt": 30.5,
+   "roll": -7.2
+  },
+  "kind": "necklace",
+  "group_label": "Worn",
+  "origin": "centre of the loop; the loop lies level as worn, pendant hanging at the front (+Z) straight down",
+  "size_note": "Loop 12 cm across the inside, to sit round a neck as a choker; the pendant hangs 6.5 cm below it (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0827,
+    -0.1269,
+    -0.075
+   ],
+   [
+    0.0751,
+    0.0114,
+    0.0924
+   ]
+  ]
+ },
+ {
+  "id": "11-gull-wing-necklace",
+  "name": "Gull-Wing Necklace",
+  "group": "worn",
+  "file": "01-Worn-pieces/11-gull-wing-necklace.glb",
+  "sculpt_triangles": 2608962,
+  "triangles": 5268,
+  "kb": 585,
+  "size_m": [
+   0.1456,
+   0.1482,
+   0.1357
+  ],
+  "pic_view": {},
+  "kind": "necklace",
+  "group_label": "Worn",
+  "origin": "centre of the loop; the loop is tilted as worn (back high, front low), wings hanging at the front (+Z)",
+  "size_note": "Loop about 14 cm across, to sit round a neck; wings 9 cm wide (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0729,
+    -0.095,
+    -0.065
+   ],
+   [
+    0.0727,
+    0.0532,
+    0.0708
+   ]
+  ]
+ },
+ {
   "id": "12-oakleaf-ring",
   "name": "Oakleaf Ring",
   "group": "worn",
   "file": "01-Worn-pieces/12-oakleaf-ring.glb",
   "sculpt_triangles": 2756228,
   "triangles": 7394,
-  "kb": 1181,
+  "kb": 585,
   "size_m": [
-   0.0205,
+   0.0206,
    0.0111,
    0.0228
   ],
-  "owner": null,
   "kind": "ring",
   "group_label": "Worn",
-  "origin": "centre of the loop; the ring lies flat (finger goes along Y); the acorn faces +Z",
+  "origin": "centre of the loop; lying flat (the finger goes along Y); acorn toward +Z",
   "size_note": "17.5 mm across the inside, about a US size 7 (proposal). The leaves stand about 4 mm above and below the 2.7 mm band, as painted.",
+  "owner": null,
+  "pic_view": {
+   "tilt": 27.82
+  },
   "proposal": true,
   "bounds_m": [
    [
     -0.0103,
     -0.0072,
-    -0.0099
+    -0.01
    ],
    [
     0.0103,
     0.0039,
     0.0129
+   ]
+  ]
+ },
+ {
+  "id": "13-little-crescent-knives",
+  "name": "Little Crescent Knives",
+  "group": "altar",
+  "file": "02-Home-altar/13-little-crescent-knives.glb",
+  "sculpt_triangles": 3517072,
+  "triangles": 6132,
+  "kb": 699,
+  "size_m": [
+   0.1507,
+   0.0261,
+   0.207
+  ],
+  "pic_view": {
+   "tilt": 89.9,
+   "roll": 28.0284004871027
+  },
+  "kind": "altar group",
+  "group_label": "Altar",
+  "origin": "centre of the group's footprint, lying on the altar top (y = 0); the picture is the view from above, its top toward -Z",
+  "size_note": "Three knives, each 17 cm without its charm, lying side by side; about 15 x 21 cm of the altar (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0753,
+    0.0031,
+    -0.1036
+   ],
+   [
+    0.0753,
+    0.0292,
+    0.1033
+   ]
+  ]
+ },
+ {
+  "id": "14-brass-crescents",
+  "name": "Brass Crescents",
+  "group": "altar",
+  "file": "02-Home-altar/14-brass-crescents.glb",
+  "sculpt_triangles": 3234762,
+  "triangles": 2498,
+  "kb": 459,
+  "size_m": [
+   0.1225,
+   0.007,
+   0.1215
+  ],
+  "pic_view": {
+   "tilt": 89.9
+  },
+  "kind": "altar group",
+  "group_label": "Altar",
+  "origin": "centre of the group's footprint, lying on the altar top (y = 0); the picture is the view from above, its top toward -Z",
+  "size_note": "Three brass crescents lying flat: 11, 7 and 5 cm tall, 6 mm thick (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0613,
+    -0.0003,
+    -0.0606
+   ],
+   [
+    0.0612,
+    0.0068,
+    0.0608
+   ]
+  ]
+ },
+ {
+  "id": "15-briar-crowns",
+  "name": "Briar Crowns",
+  "group": "altar",
+  "file": "02-Home-altar/15-briar-crowns.glb",
+  "sculpt_triangles": 1284286,
+  "triangles": 7610,
+  "kb": 785,
+  "size_m": [
+   0.291,
+   0.0646,
+   0.2837
+  ],
+  "pic_view": {
+   "tilt": 37.0
+  },
+  "kind": "altar piece",
+  "group_label": "Altar",
+  "origin": "centre of the crown, lying on the altar top (y = 0); left blossoms toward -X",
+  "size_note": "A head-sized crown, about 28 cm across with its thorns, lying on the altar (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1426,
+    0.0,
+    -0.1419
+   ],
+   [
+    0.1483,
+    0.0646,
+    0.1419
    ]
   ]
  },
@@ -80,7 +592,7 @@
   "file": "02-Home-altar/16-drip-candles-in-lilac-wax.glb",
   "sculpt_triangles": 3671364,
   "triangles": 12168,
-  "kb": 1469,
+  "kb": 795,
   "size_m": [
    0.167,
    0.242,
@@ -90,11 +602,11 @@
    "tilt": 13.5,
    "yaw": 0.0
   },
-  "owner": null,
   "kind": "altar group",
   "group_label": "Altar",
   "origin": "centre of the footprint, standing on the altar top (y = 0); the bow and charm face +Z",
-  "size_note": "Tall candle 20 cm of wax (proposal); the group takes about 17 x 19 cm of the altar and is 24 cm to the top of the flame.",
+  "size_note": "Tall candle 20 cm of wax; the group takes about 17 x 19 cm of the altar and is 24 cm to the top of the flame (proposal).",
+  "owner": null,
   "proposal": true,
   "bounds_m": [
    [
@@ -106,6 +618,41 @@
     0.0833,
     0.2418,
     0.0939
+   ]
+  ]
+ },
+ {
+  "id": "17-lilac-blossom",
+  "name": "Lilac Blossom",
+  "group": "altar",
+  "file": "02-Home-altar/17-lilac-blossom.glb",
+  "sculpt_triangles": 3677770,
+  "triangles": 6498,
+  "kb": 865,
+  "size_m": [
+   0.2042,
+   0.0331,
+   0.2196
+  ],
+  "pic_view": {
+   "tilt": 89.9
+  },
+  "kind": "altar piece",
+  "group_label": "Altar",
+  "origin": "centre of the group's footprint, lying on the altar top (y = 0); the picture is the view from above, its top toward -Z",
+  "size_note": "A tied sprig 30 cm long, lying on the altar (proposal).",
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1021,
+    -0.0016,
+    -0.1096
+   ],
+   [
+    0.1021,
+    0.0315,
+    0.11
    ]
   ]
  }

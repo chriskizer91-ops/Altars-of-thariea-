@@ -18,7 +18,7 @@ import { GLTFLoader } from '/lib/jsm/loaders/GLTFLoader.js';
 const r = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
 r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#1d1626');
-scene.add(new THREE.HemisphereLight('#fff3e0', '#3a2a4a', 1.6));
+const hemi = new THREE.HemisphereLight('#fff3e0', '#3a2a4a', 1.6); scene.add(hemi);
 const key = new THREE.DirectionalLight('#ffe2b0', 2.2); key.position.set(1.5, 2, 2.5); scene.add(key);
 const rim = new THREE.DirectionalLight('#9fb6ff', 1.1); rim.position.set(-2, 1, -2); scene.add(rim);
 window.go = async (url, views, opt) => {
@@ -26,8 +26,9 @@ window.go = async (url, views, opt) => {
   if (opt.nonormal) g.traverse(o => { if (o.isMesh) { o.material.normalMap = null; o.material.needsUpdate = true; } });
   if (opt.unlit) g.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({map: o.material.map}); } });
   scene.add(g);
-  const box = new THREE.Box3().setFromObject(g); const c = box.getCenter(new THREE.Vector3());
-  const rad = box.getSize(new THREE.Vector3()).length() / 2;
+  const box = new THREE.Box3().setFromObject(g); let c = box.getCenter(new THREE.Vector3());
+  let rad = box.getSize(new THREE.Vector3()).length() / 2;
+  if (opt.center) { c = new THREE.Vector3(...opt.center); rad = opt.half; }
   const out = {};
   for (const v of views) {
     const cam = new THREE.OrthographicCamera(-rad, rad, rad, -rad, rad * 0.01, rad * 10);
@@ -35,10 +36,16 @@ window.go = async (url, views, opt) => {
     let dir = new THREE.Vector3(...d).normalize();
     if (v === 'pic' && opt.tilt) dir = new THREE.Vector3(0, Math.sin(opt.tilt*Math.PI/180), Math.cos(opt.tilt*Math.PI/180));
     cam.position.copy(c).addScaledVector(dir, rad * 4);
-    cam.up.set(0, 1, 0); if (v === 'top') cam.up.set(0, 0, -1);
+    cam.up.set(0, 1, 0); if (v === 'top' || (v === 'pic' && opt.tilt > 80)) cam.up.set(0, 0, -1);
     cam.lookAt(c);
     if (v === 'pic' && opt.roll) cam.rotateZ(opt.roll * Math.PI / 180);
     cam.updateProjectionMatrix();
+    if (opt.raking) {   // one light skimming the surface from the side, so relief shows
+      hemi.intensity = 0.35; rim.intensity = 0.0;
+      const side = new THREE.Vector3().crossVectors(dir, cam.up).normalize();
+      key.position.copy(side.multiplyScalar(-1).add(dir.clone().multiplyScalar(0.3)).add(cam.up.clone().multiplyScalar(0.3)));
+      key.intensity = 3.2;
+    }
     if (v === 'pic' && opt.fit) { /* tighter framing for the picture match */ }
     r.render(scene, cam);
     out[typeof v === 'string' ? v : v.join('_')] = r.domElement.toDataURL('image/png');

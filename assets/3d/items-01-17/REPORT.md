@@ -132,3 +132,159 @@ All the files are in `assets/3d/items-01-17/`:
 - His Cast of Five repo: no changed files.
 - Not re-measured: the triangle counts and sizes. Those are the helper's numbers.
 - All sizes and origins are proposals until Christopher confirms them.
+
+---
+
+# New item models, stage 2: all seventeen (Dec 7, 2026)
+
+Written by the same helper (Opus 5.5, high effort); saved here by the coordinator, whose check is at the end.
+
+## What was delivered (all in `assets/3d/items-01-17/`)
+
+- **17 GLB files:** `01-Worn-pieces/` items 01 to 12, `02-Home-altar/` items 13 to 17. The three pilots were rebuilt
+  the same way as the rest (smaller files, smoother hidden sides) and look the same as before.
+- **`manifest.json`:** all 17, each with sculpt and game triangle counts, KB, size, bounds, an origin note, the angle of
+  his picture, and a grip point for the blades. Every size is marked "proposal": true.
+- **`cutouts/`:** 17 cut-out pictures.
+- **`items-sheet-1.jpg`, `-2.jpg`, `-3.jpg`:** his picture beside the model from the same angle, then front, side, back,
+  top and three-quarter views, with the numbers. Blades get an end-on view from the tip in place of "top".
+- **`items-viewer.html`:** 15.1 MB, one self-contained file, all 17, chips for Blades (6), Worn (6) and Altar (5).
+  Tested offline at the Pixel 7a's size: no errors. `viewer-phone.png` is the screenshot.
+- **`sculpt-size-test.jpg`:** Christopher's test (below).
+- Kept as they were: `pilot-sheet.jpg` and `items-viewer-pilot.html`.
+
+## Numbers per item
+
+| Item | Sculpt triangles | Game triangles | KB | Size (proposal) |
+|---|---:|---:|---:|---|
+| 01 Bog Oak Knife | 2,234,582 | 5,804 | 640 | 31 cm |
+| 02 Acorn Knife | 2,224,576 | 5,458 | 621 | 30 cm |
+| 03 Sea-Glass Knife | 2,254,886 | 5,154 | 559 | 30 cm |
+| 04 First Crescent | 1,974,582 | 4,960 | 613 | 43 cm one-hand sickle, 19.5 cm blade |
+| 05 Reaper's Scythe | 2,408,636 | 4,994 | 616 | 1.5 m |
+| 06 Frost Scythe | 2,448,234 | 4,644 | 590 | 65 cm hand scythe |
+| 07 Eel-Skin Cord | 1,329,008 | 4,698 | 373 | bangle, 65 mm inside |
+| 08 Astrolabe Bangle | 1,833,036 | 4,601 | 434 | bangle, 65 mm inside |
+| 09 Hoarfrost Bell | 1,366,296 | 5,230 | 482 | 3.5 cm mouth, 8 cm with cord |
+| 10 Reed Necklace | 1,444,880 | 5,334 | 468 | loop 12 cm inside, pendant hangs 6.5 cm |
+| 11 Gull-Wing Necklace | 2,608,962 | 5,268 | 585 | loop about 14 cm, wings 9 cm |
+| 12 Oakleaf Ring | 2,756,228 | 7,394 | 585 | 17.5 mm inside (about US size 7) |
+| 13 Little Crescent Knives | 3,517,072 | 6,132 | 699 | 3 knives of 17 cm; covers about 15 x 21 cm |
+| 14 Brass Crescents | 3,234,762 | 2,498 | 459 | 11, 7 and 5 cm, 6 mm thick |
+| 15 Briar Crowns | 1,284,286 | 7,610 | 785 | about 28 cm across with thorns |
+| 16 Drip Candles | 3,671,364 | 12,168 | 795 | 20 cm tall candle; group about 17 x 19 x 24 cm |
+| 17 Lilac Blossom | 3,677,770 | 6,498 | 865 | 30 cm sprig |
+
+- **Totals:** 10.2 MB of GLBs and a 15.1 MB viewer. Every sculpt is over 1 million triangles (1.28 to 3.68 million).
+- **Textures:** colour 1024 px at JPEG quality 85. Normal map at JPEG quality 80: 1024 px for blades, 512 px for the
+  small worn pieces, 768 px for the candles and lilac.
+- **Origins:** blades at the grip, blade pointing up (+Y); the Reaper's Scythe's origin is the lower hand on the staff.
+  Bangles and ring centred on the loop, lying flat. Bell at the top of its cord loop. Necklaces as worn, pendant at the
+  front (+Z). Altar pieces resting on y = 0: items 13, 14 and 17 lie flat, so his picture is their view from above; the
+  candles stand; the crown lies flat.
+
+## The changes asked for
+
+1. **Smaller files:** done.
+2. **Pilot scripts reused:** what worked became `kit.py` (turned parts, shaped plates, bands, loops, sleeves, curved
+   shells, hanging pendants). `ellfit.py` reads the viewing angle from a loop's opening.
+3. **Smoother hidden sides:** colour and relief are blended across the seams. On the candles, drips are copied only near
+   the rim; the plain wax body and the foot copy the longest stretch the picture shows, mirrored.
+4. **End-on view for blades:** on the sheets.
+5. **First Crescent pommel:** a raised ten-pointed star made of two pentagrams. **This is Claude's reading of
+   `Modeling-detail/04-First-Crescent-double-pentagram.png`, not yet confirmed by Christopher.** His painting shows a
+   layered star with fewer points, so from his picture's angle the pommel outline differs.
+6. **Scythes, necklaces, altar groups:** Reaper's Scythe 1.5 m; Frost Scythe a 65 cm hand scythe (its painted grip is
+   only about 28 cm). Necklace loops sized for a neck. Altar pieces stand or lie as pictured. All proposals.
+
+## What still doesn't match (honest list per item)
+
+Only one side of each item is painted; the three-quarter views, backs and sides are worked out.
+
+- **All items:** the viewer's warm light makes pale silver, ice and white areas look a little tan beside his pictures.
+  The shipped GLBs were rebuilt after one last fix to the flat-piece builder, and all 17 sheets re-checked.
+- **01 Bog Oak Knife:** as the pilot. The grip is chunky, as painted.
+- **02 Acorn Knife:** the blade reads a little more tan than his lilac-grey. The root guard is round cords, flat-ish
+  from the side.
+- **03 Sea-Glass Knife:** the glass is painted on, not see-through. The rope wraps are raised relief, not separate
+  cords. The driftwood grip looks darker than in his picture.
+- **04 First Crescent:** the pommel star (above). The blade reads more golden than his pale silver.
+- **05 Reaper's Scythe:** the wheat, bow and ribbon tails are a shaped plate, thin from the side. The staff is about
+  6 cm thick, as painted.
+- **06 Frost Scythe:** the three fur wraps are rings; the picture shows them spiralling. The ice crystals are one
+  faceted plate.
+- **07 Eel-Skin Cord:** the braid is raised relief on a round cord, not separate strands. The bronze bands are plain
+  sleeves with painted rivets. The eel knot is a rounded plate.
+- **08 Astrolabe Bangle:** his painting draws the near side taller than the far side; the front was matched, so the far
+  rim stands higher than painted. A few streaks remain on the inside face.
+- **09 Hoarfrost Bell:** the icicles are 28 even cones all round; his picture shows bigger crystal clusters at the
+  front. The bell reads less frosty-white.
+- **10 Reed Necklace:** the braid looks softer than his crisp strands. The leaves are one plate at the front.
+- **11 Gull-Wing Necklace:** the rope loop sits on a tilted plane, a straight slant from the side. One pale patch where
+  the rope passes behind the bail.
+- **12 Oakleaf Ring:** as the pilot.
+- **13 Little Crescent Knives:** the knives lie flat, each tipped 6 degrees. The first knife's charm is a lumpy plate.
+- **14 Brass Crescents:** flat plates with bevels; from the side each is a 6 mm slab.
+- **15 Briar Crowns:** one thick round loop with the woven stems raised in relief, not separate branches. Thorns are
+  real cones; the back half carries mirrored copies. The left blossoms sit slightly low. Looks a little flatter than
+  his oval.
+- **16 Drip Candles:** as the pilot; some kaleidoscope pattern remains on the tall candle's lower back.
+- **17 Lilac Blossom:** the flower head is a mound with florets raised from the picture, not separate florets. Leaves
+  are thin plates. 865 KB, just over the aim.
+
+## Time
+
+Stage 2 ran about 37 minutes: 2 to 6 minutes of the helper's work per item, about 5 for the sculpt-size test, then a
+4-minute rebuild of all 17 and about 5 minutes for the sheets and viewer. Each item builds in 8 to 17 seconds of
+computer time, under 1 GB of memory.
+
+## Sculpt-size test (Christopher's question)
+
+"I had a highly detailed car model that was only 1.2 million triangles I wonder if you could get it to look just as good
+with like a 100k-300k model baked onto the 5k-10k model."
+
+**Method.** The Bog Oak Knife and the Oakleaf Ring were each sculpted at three sizes with the same scripts, only fewer
+points along every direction. All three were baked onto the same game model with the same 1024 px maps. The test files
+are in the scratch folder and are not shipped.
+
+| Build | Sculpt triangles | Build time | Peak memory | Detail map vs full | Colour vs full |
+|---|---:|---:|---:|---|---|
+| Knife, full | 2,234,582 | 13.9 s | 923 MB | (reference) | (reference) |
+| Knife, 300k | 301,012 | 5.0 s | 585 MB | 4.9 degrees on average; 26.9% of pixels off by more than 5 | 6.4 levels on average |
+| Knife, 100k | 100,870 | 4.4 s | 551 MB | 7.7 degrees; 39.8% over 5 | 9.9 levels |
+| Ring, full | 2,756,228 | 18.1 s | 994 MB | (reference) | (reference) |
+| Ring, 300k | 307,260 | 3.7 s | 458 MB | 7.7 degrees; 46.5% over 5 | 15.5 levels |
+| Ring, 100k | 103,440 | 3.4 s | 425 MB | 10.5 degrees; 60.2% over 5 | 23.5 levels |
+
+**What the sheet shows:**
+- From his picture's angle in normal light, the three versions of each item look almost the same.
+- In close-ups lit from the side: at **300k** edges are slightly softer (the knife's engraved moon and cattails, the
+  acorn's scales, the leaf veins); you notice it only side by side. At **100k** detail is visibly lost: the engraving's
+  edges blur, the acorn cap's scales fade, the leaf's fine veins mostly go. The knife grip's wraps survive at every size.
+- Colour blurs too, because in this method the paint is stored on the sculpt's points.
+- **A variant not yet tested:** bake the colour straight from his picture and use the sculpt only for surface detail.
+  Then about 300k would very likely match the full sculpt for both.
+
+**Where an item's time goes:** working out the picture (the parts, the viewing angle, which edges are sharp, the hidden
+sides, checking the views), not the sculpt's size. The million-triangle sculpt costs 10 to 15 seconds of computer time
+and about 0.5 GB more memory than a 300k one.
+
+This was a test for Christopher to look at. Every shipped model follows his standing rule of a million or more.
+
+## Scripts (`tools/items_01_17/`, README updated)
+
+One script per item (`item01_...` to `item17_...`); shared `kit.py`, `lib17.py`, `ellfit.py`; `check.py`, `run_all.sh`
+(rebuilds all 17 and the manifest in about 4 minutes), `make_manifest.py`, `make_sheet.py`, `build_viewer.py`; the test:
+`sculpt_size_test.py`, `make_size_sheet.py`; `render.py` (close-ups and side lighting).
+
+## The coordinator's check of stage 2 (Dec 7, 2026)
+
+- Looked at all three sheets and the sculpt-size test. All seventeen are plainly the items in his pictures. The
+  weakest three, to my eye: the **Eel-Skin Cord** (its braid is smeared where his is crisp), the **Hoarfrost Bell** (a
+  row of big even teeth where his has small frosty icicles) and the **Briar Crowns** (thinner and less woven than
+  painted). The First Crescent's pommel star differs from the painting, pending his word on the detail picture.
+- Opened `items-viewer.html` in a phone-shaped window: no page errors, no requests to the internet.
+- 17 GLBs and 17 manifest entries counted. His Cast of Five repo: no changed files.
+- Not re-measured: triangle counts, sizes and the test's numbers. Those are the helper's.
+- My guess before the test was that 300k would show no difference. The test shows a small softening at 300k in
+  close-up, and softer colour, so that guess was a little too rosy.

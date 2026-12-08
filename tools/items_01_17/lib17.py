@@ -19,6 +19,15 @@ Plain-words summary of the method (used by every item script):
 5. Saved as a GLB (the same kind of file as his older items), metres, Y up.
 """
 import io, json, os, struct, time
+
+# Sculpt density (for the sculpt-size test only): 1 = the normal million-plus sculpt.
+# Lower values build every part with proportionally fewer points along each direction.
+LIN = float(os.environ.get("SCULPT_LIN", "1"))
+_GAME = [False]          # True while game parts are built (never thinned by LIN)
+
+
+def _lin():
+    return 1.0 if _GAME[0] else LIN
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
@@ -97,6 +106,7 @@ def slab(mask, origin_rc, step, profile, z0=0.0, bend=None, extra=None):
     thickness (0 at the outline). Front at z0+h, back at z0-h, joined at the outline.
     bend(V) -> V optionally curves the finished piece.
     """
+    step = step / _lin()
     sdf = sdf_of_mask(mask)
     gy, gx = np.gradient(sdf)
     H, W = mask.shape
@@ -116,9 +126,16 @@ def slab(mask, origin_rc, step, profile, z0=0.0, bend=None, extra=None):
     if out.any():
         g_r = bilinear(gy, pc[out], pr[out]); g_c = bilinear(gx, pc[out], pr[out])
         gl2 = np.maximum(g_r ** 2 + g_c ** 2, 1e-6)
+        r_start, c_start = pr[out].copy(), pc[out].copy()
         for _ in range(3):
             sv = bilinear(sdf, pc[out], pr[out])
             pr[out] -= sv * g_r / gl2; pc[out] -= sv * g_c / gl2
+        # never move a point further than its own cell (a flat spot in the distance field could
+        # otherwise throw it far away)
+        dr, dc = pr[out] - r_start, pc[out] - c_start
+        dl = np.hypot(dr, dc); lim = 1.5 * step
+        k = np.where(dl > lim, lim / np.maximum(dl, 1e-9), 1.0)
+        pr[out] = r_start + dr * k; pc[out] = c_start + dc * k
     x = pc + origin_rc[1]; y = -(pr + origin_rc[0])
     h = np.where(out, 0.0, profile(np.maximum(ps, 0), x, y, extra))
     h = np.maximum(h, 0)
@@ -149,6 +166,9 @@ def revolve(s_vals, radius, origin, axis, ref, n_theta=256, close=(True, True)):
     Returns V, F; the ends are closed with a single point on the axis."""
     A = normalize(np.asarray(axis, float)); U = np.asarray(ref, float)
     U = normalize(U - A * (U @ A)); Vv = np.cross(A, U)
+    if _lin() < 1:
+        n_theta = max(12, int(round(n_theta * _lin())))
+        s_vals = np.interp(np.linspace(0, len(s_vals) - 1, max(4, int(len(s_vals) * _lin()))), np.arange(len(s_vals)), s_vals)
     th = np.linspace(0, 2 * np.pi, n_theta, endpoint=False)
     S, T = np.meshgrid(s_vals, th, indexing="ij")
     r = radius(S, T)
@@ -178,7 +198,12 @@ def revolve(s_vals, radius, origin, axis, ref, n_theta=256, close=(True, True)):
 
 def tube(path, radius, n_around=24, closed=False, twist=None, up=None):
     """A round cord along path (N,3). radius scalar, array (N,) or f(i_frac, theta)."""
-    P = np.asarray(path, float); N = len(P)
+    P = np.asarray(path, float)
+    if _lin() < 1:
+        keep = np.unique(np.linspace(0, len(P) - 1, max(6, int(len(P) * _lin()))).round().astype(int))
+        P = P[keep]
+        n_around = max(6, int(round(n_around * _lin())))
+    N = len(P)
     if closed:
         Tn = normalize(np.roll(P, -1, 0) - np.roll(P, 1, 0))
     else:
@@ -296,6 +321,9 @@ def paint(parts, cam, shape, tol=3.0, rot_steps=36, log=print):
     for p in parts:
         N = vertex_normals(p.V, p.F); p.N = N
         vis, c, r = visible(p.V, N, cam, zb, tol)
+        sq = getattr(p, "squeeze", None)      # optional: where in the picture a point is painted
+        if sq is not None:
+            c, r, _ = cam.project(sq(p.V))
         sc, sr = c.copy(), r.copy()
         hid = ~vis
         if p.fill == "rot" and hid.any():
@@ -320,6 +348,8 @@ def paint(parts, cam, shape, tol=3.0, rot_steps=36, log=print):
                 qn_phi = nphi + dphi
                 qn = Na[:, None] * A + nrad[:, None] * (np.cos(qn_phi)[:, None] * Vd + np.sin(qn_phi)[:, None] * Bd)
                 v2, c2, r2 = visible(q, qn, cam, zb, tol)
+                if sq is not None:
+                    c2, r2, _ = cam.project(sq(q))
                 take = v2 & ~found
                 sc[todo[take]] = c2[take]; sr[todo[take]] = r2[take]; found |= take
                 if found.all():
@@ -344,11 +374,45 @@ def paint(parts, cam, shape, tol=3.0, rot_steps=36, log=print):
     return zb
 
 
+def seam_smoother(p, jump=10.0, rings=4):
+    """Where neighbouring sculpt points copy picture pixels far apart (a seam between copied
+    stretches), return a function that blends values across it, a few points either side."""
+    import scipy.sparse as sp
+    E = np.r_[p.F[:, [0, 1]], p.F[:, [1, 2]], p.F[:, [2, 0]]]
+    d = np.linalg.norm(p.src[E[:, 0]] - p.src[E[:, 1]], axis=1)
+    hidden = ~p.vis
+    seam = np.zeros(len(p.V), bool)
+    bad = (d > jump) & (hidden[E[:, 0]] | hidden[E[:, 1]])
+    seam[E[bad, 0]] = True; seam[E[bad, 1]] = True
+    if not seam.any():
+        return None
+    n = len(p.V)
+    A = sp.coo_matrix((np.ones(len(E) * 2), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), shape=(n, n)).tocsr()
+    A.data[:] = 1
+    zone = seam.copy()
+    for _ in range(rings):
+        zone = zone | (A @ zone.astype(np.float32) > 0)
+    zone &= ~p.vis | seam
+    deg = np.asarray(A.sum(1)).ravel(); deg[deg == 0] = 1
+    Dinv = sp.diags(1 / deg)
+    W = Dinv @ A
+    def smooth(x, iters=6):
+        x = x.copy()
+        for _ in range(iters):
+            y = W @ x
+            x[zone] = 0.5 * x[zone] + 0.5 * y[zone]
+        return x
+    return smooth
+
+
 def apply_relief(parts):
     for p in parts:
+        p.smoother = seam_smoother(p) if p.fill in ("map", "rot") else None
         disp = np.zeros(len(p.V))
         for img, amp in p.relief:
             disp += amp * bilinear(img, p.src[:, 0], p.src[:, 1])
+        if np.any(disp) and p.smoother is not None:
+            disp = p.smoother(disp, 6)
         if np.any(disp):
             p.V = p.V + p.N * disp[:, None]
             p.N = vertex_normals(p.V, p.F)
@@ -357,6 +421,8 @@ def apply_relief(parts):
 def colours(parts, pic):
     for p in parts:
         p.C = bilinear(pic.astype(np.float32), p.src[:, 0], p.src[:, 1])
+        if getattr(p, "smoother", None) is not None:
+            p.C = p.smoother(p.C, 8)
 
 
 def detail_map(pic, mask, s_small=1.0, s_big=5.0):
@@ -386,7 +452,11 @@ def build_game(parts, log=print):
     off = 0
     for li, p in enumerate(parts):
         if p.game is not None:
-            v, f = p.game()
+            _GAME[0] = True
+            try:
+                v, f = p.game()
+            finally:
+                _GAME[0] = False
             v, f = np.asarray(v, float), np.asarray(f, np.int64)
         else:
             v, f = simplify(p.V, p.F, p.budget)
@@ -408,9 +478,9 @@ def uv_layout(V, F, size=1024, padding=4):
     return vmap.astype(np.int64), idx.astype(np.int64), uv.astype(np.float64)
 
 
-def bake(parts, GV, GF, GL, size=1024, log=print):
+def bake(parts, GV, GF, GL, size=1024, log=print, layout=None):
     """Bake colour, normal and emissive maps from the painted sculpt onto the game mesh."""
-    vmap, idx, uv = uv_layout(GV, GF, size)
+    vmap, idx, uv = layout if layout is not None else uv_layout(GV, GF, size)
     # smooth normals on the un-split game mesh, then carried to the split vertices
     GN = vertex_normals(GV, GF)
     V2 = GV[vmap]; N2 = GN[vmap]; F2 = idx
@@ -477,7 +547,7 @@ def bake(parts, GV, GF, GL, size=1024, log=print):
     if eimg.max() > 0:
         emap = (cimg.astype(np.float32) * eimg[..., None]).astype(np.uint8)
     return dict(V=V2, N=N2, F=F2, uv=uv, color=cimg, normal=nimg, emissive=emap,
-                coverage=cov.mean())
+                coverage=cov.mean(), cover=cov, layout=(vmap, idx, uv))
 
 
 # ---------------------------------------------------------------- GLB writer
@@ -486,7 +556,7 @@ def _jpeg(arr, q=90):
     b = io.BytesIO(); Image.fromarray(arr).save(b, "JPEG", quality=q, subsampling=0 if q >= 92 else 2); return b.getvalue()
 
 
-def write_glb(path, g, name, rough=0.72, jpeg_q=(88, 92), extras=None):
+def write_glb(path, g, name, rough=0.72, jpeg_q=(85, 80), normal_px=None, extras=None):
     import pygltflib as G
     V = g["V"].astype(np.float32); N = normalize(g["N"]).astype(np.float32)
     UV = np.c_[g["uv"][:, 0], 1 - g["uv"][:, 1]].astype(np.float32)
@@ -510,7 +580,10 @@ def write_glb(path, g, name, rough=0.72, jpeg_q=(88, 92), extras=None):
         images.append(G.Image(bufferView=len(views) - 1, mimeType="image/jpeg"))
         textures.append(G.Texture(source=len(images) - 1, sampler=0))
         return len(textures) - 1
-    tc = add_img(g["color"], jpeg_q[0]); tn = add_img(g["normal"], jpeg_q[1])
+    nrm = g["normal"]
+    if normal_px and normal_px < nrm.shape[0]:
+        nrm = np.asarray(Image.fromarray(nrm).resize((normal_px, normal_px), Image.LANCZOS))
+    tc = add_img(g["color"], jpeg_q[0]); tn = add_img(nrm, jpeg_q[1])
     mat = G.Material(name=name, pbrMetallicRoughness=G.PbrMetallicRoughness(
         baseColorTexture=G.TextureInfo(index=tc), metallicFactor=0.0, roughnessFactor=rough),
         normalTexture=G.NormalMaterialTexture(index=tn, scale=1.0), doubleSided=False)
@@ -544,6 +617,8 @@ def lathe(rt, yt, nt, origin, axis=(0, 1, 0), ref=(0, 0, 1), n_theta=256, rmod=N
     become a single shared point (closed ends)."""
     A = normalize(np.asarray(axis, float)); U = np.asarray(ref, float)
     U = normalize(U - A * (U @ A)); Vv = np.cross(A, U)
+    if _lin() < 1:
+        n_theta = max(12, int(round(n_theta * _lin())))
     th = np.linspace(0, 2 * np.pi, n_theta, endpoint=False)
     I, T = np.meshgrid(np.arange(len(rt)), th, indexing="ij")
     r = rt[I] + (rmod(I, T) if rmod is not None else 0)

@@ -47,8 +47,28 @@ def matched(pic, ren, size):
     return out.resize((size, size), Image.LANCZOS)
 
 
+def fit(im, size, margin=8):
+    """Crop a view to the model and fit it to the tile, so thin or small views still show."""
+    try:
+        b = bbox_of(im, BG)
+    except ValueError:
+        return im.resize((size, size))
+    c = im.crop(b); k = min((size - 2 * margin) / c.width, (size - 2 * margin) / c.height, 2.5)
+    c = c.resize((max(1, int(c.width * k)), max(1, int(c.height * k))), Image.LANCZOS)
+    out = Image.new("RGB", (size, size), BG); out.paste(c, ((size - c.width) // 2, (size - c.height) // 2))
+    return out
+
+
 def main():
     out = sys.argv[1]; ids = sys.argv[2:]
+    if out.endswith("-sheet") or ids == ["--all"]:
+        man_all = json.load(open(os.path.join(OUT, "manifest.json")))
+        allids = [m["id"] for m in man_all]
+        per = 6
+        for k in range(0, len(allids), per):
+            sys.argv = [sys.argv[0], f"{out}-{k // per + 1}.jpg"] + allids[k:k + per]
+            main()
+        return
     os.makedirs(TMP, exist_ok=True)
     man = {m["id"]: m for m in json.load(open(os.path.join(OUT, "manifest.json")))}
     W = 1080; blocks = []
@@ -56,7 +76,8 @@ def main():
         m = man[i]
         glb = os.path.join(OUT, m["file"])
         pre = os.path.join(TMP, i)
-        render(pre + "_p", glb, ["pic"], size=900, **PICVIEW.get(i, {}))
+        pv = {k: v for k, v in (m.get("pic_view") or PICVIEW.get(i, {})).items() if k in ("roll", "tilt")}
+        render(pre + "_p", glb, ["pic"], size=900, **pv)
         render(pre + "_v", glb, ["front", "right", "back", "top", "three"], size=420)
         pic = Image.open(os.path.join(ART, os.path.dirname(m["file"]), i + ".png")).convert("RGB")
         ren = Image.open(pre + "_p_pic.png").convert("RGB")
@@ -70,10 +91,10 @@ def main():
         d.text((12, 596), "His picture", font=font(18), fill=SOFT)
         d.text((550, 596), "Game model, same angle", font=font(18), fill=SOFT)
         names = ["front", "right", "back", "top", "three"]
-        labels = ["front", "right side", "back", "top", "three-quarter"]
+        labels = ["front", "right side", "back", "end-on (from the tip)" if m["group"] == "blades" else "top", "three-quarter"]
         y0 = 630
         for k, (nm, lb) in enumerate(zip(names, labels)):
-            im = Image.open(f"{pre}_v_{nm}.png").convert("RGB").resize((210, 210), Image.LANCZOS)
+            im = fit(Image.open(f"{pre}_v_{nm}.png").convert("RGB"), 210)
             B.paste(im, (6 + k * 214, y0))
             d.text((6 + k * 214 + 105, y0 + 214), lb, font=font(16), fill=SOFT, anchor="ma")
         sz = m["size_m"]
@@ -87,8 +108,8 @@ def main():
         blocks.append(B)
     head = Image.new("RGB", (W, 110), BG); d = ImageDraw.Draw(head)
     d.text((12, 14), "Altars of Thariea  -  new item models", font=font(34, True), fill=INK)
-    d.text((12, 64), "Pilot: one knife, one ring, one altar group. Left: his picture. Right: the game model.",
-           font=font(18), fill=SOFT)
+    d.text((12, 64), ("Pilot: one knife, one ring, one altar group. " if "pilot" in out else "") +
+           "Left: his picture. Right: the game model from the same angle.", font=font(18), fill=SOFT)
     H = head.height + sum(b.height + 16 for b in blocks)
     S = Image.new("RGB", (W, H), BG); S.paste(head, (0, 0)); y = head.height
     for b in blocks:

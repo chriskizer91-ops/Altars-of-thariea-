@@ -293,7 +293,7 @@ def main():
     # origin: centre of the loop; ring lying flat (axis = Y), acorn toward +Z
     g2 = L.transform_game(g, np.eye(3) * s, np.zeros(3))
     path = os.path.join(out_dir, NAME + ".glb")
-    kb = L.write_glb(path, g2, TITLE) / 1024
+    kb = L.write_glb(path, g2, TITLE, normal_px=512) / 1024
     bb = g2["V"].max(0) - g2["V"].min(0)
     info = dict(id=NAME, name=TITLE, group="worn", file="01-Worn-pieces/" + NAME + ".glb",
                 sculpt_triangles=int(tot), triangles=int(len(GF)), kb=round(kb),

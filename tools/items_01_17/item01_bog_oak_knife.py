@@ -195,7 +195,7 @@ def main():
     t = -s * np.array([meta["axis_x"], -meta["grip_row"], 0])
     g2 = L.transform_game(g, np.eye(3) * s, t)
     path = os.path.join(out_dir, NAME + ".glb")
-    kb = L.write_glb(path, g2, TITLE) / 1024
+    kb = L.write_glb(path, g2, TITLE, normal_px=1024) / 1024
     bb = g2["V"].max(0) - g2["V"].min(0)
     info = dict(id=NAME, name=TITLE, group="blades", file="01-Worn-pieces/" + NAME + ".glb",
                 sculpt_triangles=int(tot), triangles=int(len(GF)), kb=round(kb),

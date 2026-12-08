@@ -101,15 +101,26 @@ def make_fold(name, cyls, wins, MIN_W=np.radians(55)):
         wd = np.nan_to_num(w[:, 1] - w[:, 0], nan=0)
         goodm = wd >= MIN_W
         idx = np.arange(len(w))
-        lab, n = nd.label(goodm)
-        runs = [np.nonzero(lab == q)[0] for q in range(1, n + 1)]
-        runs = [r_ for r_ in runs if len(r_) >= 40] or [r_ for r_ in runs]
+        Htn = cyls[nm][3]
+        # zones: drips hang within 300 px of the rim; the plain body below; the pooled foot
+        zone = np.where(Htn - idx * 2.0 < 300, 0, np.where(idx * 2.0 < 130, 2, 1))
         k = idx.copy()
-        if runs:
-            for i in np.nonzero(~goodm)[0]:
-                r_ = min(runs, key=lambda r_: min(abs(r_[0] - i), abs(r_[-1] - i)))
-                g0, g1 = r_[0], r_[-1]; ln = max(g1 - g0, 1)
-                k[i] = g0 + np.mod(i - g0, ln)      # repeat (not mirror) so drips keep hanging down
+        for zz in (0, 1, 2):
+            gz = goodm & (zone == zz)
+            lab, n = nd.label(gz)
+            runs = [np.nonzero(lab == q)[0] for q in range(1, n + 1)]
+            runs = [r_ for r_ in runs if len(r_) >= 20] or runs
+            if not runs:
+                continue
+            longest = max(runs, key=len)
+            for i in np.nonzero(~goodm & (zone == zz))[0]:
+                if zz == 0:     # near the rim: nearest stretch, repeated, so drips keep hanging down
+                    r_ = min(runs, key=lambda r_: min(abs(r_[0] - i), abs(r_[-1] - i)))
+                    g0, g1 = r_[0], r_[-1]; ln = max(g1 - g0, 1)
+                    k[i] = g0 + np.mod(i - g0, ln)
+                else:           # plain body and foot: the longest stretch, mirrored (no seams, no drips to flip)
+                    g0, g1 = longest[0], longest[-1]; ln = max(g1 - g0, 1)
+                    t = np.mod(i - g0, 2 * ln); k[i] = g0 + (t if t < ln else 2 * ln - t)
         usable[nm] = k
     def width(nm, Y):
         w = wins[nm]; i = np.clip(np.round(Y / 2.0).astype(int), 0, len(w) - 1)
@@ -126,7 +137,10 @@ def make_fold(name, cyls, wins, MIN_W=np.radians(55)):
         choice = np.full(len(Q), -1); bw = np.zeros(len(Q)); ba = np.zeros(len(Q)); bb = np.zeros(len(Q)); by = Y.copy()
         names = list(cyls)
         for j, nm in enumerate(names):
-            Yd = np.where(Y > 130, cyls[nm][3] - (Ht - Y), Y)
+            Htd = cyls[nm][3]
+            body = (Ht - Y >= 300) & (Y >= 130)
+            Yb = 130 + (Y - 130) * np.maximum(Htd - 430, 1) / max(Ht - 430, 1)
+            Yd = np.where(Y < 130, Y, np.where(body, Yb, Htd - (Ht - Y)))
             w, a, b, Yu = width(nm, Yd)
             if nm == name:
                 w = np.where(w >= MIN_W, w * 10, w)      # prefer its own wax when it shows enough
@@ -376,7 +390,7 @@ def main():
     cx, cz = (foot[:, 0].min() + foot[:, 0].max()) / 2, (foot[:, 2].min() + foot[:, 2].max()) / 2
     g2 = L.transform_game(g, np.eye(3) * s, -s * np.array([cx, 0, cz]))
     path = os.path.join(out_dir, NAME + ".glb")
-    kb = L.write_glb(path, g2, TITLE) / 1024
+    kb = L.write_glb(path, g2, TITLE, normal_px=768) / 1024
     bb = g2["V"].max(0) - g2["V"].min(0)
     info = dict(id=NAME, name=TITLE, group="altar", file="02-Home-altar/" + NAME + ".glb",
                 sculpt_triangles=int(tot), triangles=int(len(GF)), kb=round(kb),
