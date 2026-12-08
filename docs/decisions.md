@@ -19,6 +19,8 @@ proposal, not a decision, and does not belong here.
   enough grass to like show wind effects because the wind is a big part of how things are going to happen. Narratively
   the ship arriving different beasties obviously the witches walking around"
 - **Trees, the go-ahead.** "Yes please start on the trees now" (after step 3 and Kore's casting were in).
+- **Which tree look.** "Look A oh my goodness it's beautiful" (the more realistic look of the trees pilot:
+  `experiments/test-meadow/trees/` on the Cast of Five repo).
 - Still open: the names of the three pieces that were hats and a robe ("I'm not positive about what the three names are").
 
 ## December 7, 2026 (evening)
