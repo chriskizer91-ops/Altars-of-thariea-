@@ -21,6 +21,8 @@ proposal, not a decision, and does not belong here.
 - **Trees, the go-ahead.** "Yes please start on the trees now" (after step 3 and Kore's casting were in).
 - **Which tree look.** "Look A oh my goodness it's beautiful" (the more realistic look of the trees pilot:
   `experiments/test-meadow/trees/` on the Cast of Five repo).
+- **Three fixes to Look A before planting.** On Claude's recommendation ("greener colour, more clump shapes so they
+  don't repeat, and the card lines hidden"): "I would like you to do these".
 - Still open: the names of the three pieces that were hats and a robe ("I'm not positive about what the three names are").
 
 ## December 7, 2026 (evening)
