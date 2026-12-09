@@ -13,6 +13,14 @@ proposal, not a decision, and does not belong here.
 - **Candles.** "I think placing candles absolutely needs to be a part of the equipment to level up with. I don't know
   what the candles will count as, but I think that we need to add room so that when someone is building their altar,
   like setting it up how they want, they can have a bunch of candles."
+- **How many candles (07:33).** "each level requires a candle. So level 1, you have 1 candle. Level 2, you have 2 single
+  candles. Level 3, you have 3 single candles. Level 4, you get a cluster of 3 candles or a cluster of 2 candles. And then
+  level 20 is 20 candles that could be spread out in multiple clusters of 3, maybe, or more. That would require 3D
+  modeling of some more candles." (This replaces the coordinator's "as many holders as pieces". What a candle counts as
+  is still open; 1 flame a candle is the coordinator's proposal.)
+- **Using his resource repo.** "It's fine if nothing's usable from that other repo, though I probably will have things
+  modeled there, or at least be saving 3D models there, because I would want that to be like a resource thing for
+  future game builds."
 - **His fantasy item resource.** "I am building 3D models of just extra fantasy weapons and buildings that can populate
   the space. In my fantasy items modeling resources repo. Currently it has a bunch of weapons, none that necessarily
   need to be used for this game. We already have the weapons all modeled, if I'm not mistaken. But there are buildings

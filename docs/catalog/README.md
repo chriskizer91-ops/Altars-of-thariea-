@@ -89,8 +89,9 @@ building their altar, like setting it up how they want, they can have a bunch of
 
 - **Long Reach (Briar crowns) moved from level 1 to level 2**, so level 1 has three teaching pieces for its altar of
   three.
-- **Candles have their own holders beside the pieces.** The Level plan's candle columns are new. How many holders (as
-  many as pieces) and what a candle gives (1 flame) are Claude's proposals: he has not said what candles count as.
+- **Candles stand beside the pieces, and each level requires as many as its number** ("each level requires a candle.
+  So level 1, you have 1 candle ... level 20 is 20 candles"): singles on levels 1 to 3, clusters of 2 or 3 from level 4.
+  What a candle gives (1 flame) is Claude's proposal: he has not said what candles count as.
 - **A level's altar needs a named altar piece of its own land** (the Level plan's "The altar needs" column), so a land
   cannot be out-levelled.
 
