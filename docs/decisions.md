@@ -7,6 +7,17 @@ proposal, not a decision, and does not belong here.
 
 - **Home Isle, step 3.** "Yes let's move on to step three". (Step 3 of `docs/plans/home-isle.md`: the altar. He has not
   yet said yes or no to step 2's calls or its map of where the gear is found; those stay proposals.)
+- **The three balance proposals.** "Yes, you can put all three to work." (Candles get their own room beside the pieces;
+  the Briar crowns and Long Reach move to level 2; a level's altar needs its land's named piece, so level 4 waits for
+  Mirrormere.)
+- **Candles.** "I think placing candles absolutely needs to be a part of the equipment to level up with. I don't know
+  what the candles will count as, but I think that we need to add room so that when someone is building their altar,
+  like setting it up how they want, they can have a bunch of candles."
+- **His fantasy item resource.** "I am building 3D models of just extra fantasy weapons and buildings that can populate
+  the space. In my fantasy items modeling resources repo. Currently it has a bunch of weapons, none that necessarily
+  need to be used for this game. We already have the weapons all modeled, if I'm not mistaken. But there are buildings
+  being modeled that you could potentially use. ... I'm just making a resource. You could send a sub-agent just to go
+  look so you have an idea."
 - **Side jobs for another session.** He asked: "Are there any small side jobs I can point a different session to the
   repo to work on for anything That can be pre-worked on before we get there".
 
