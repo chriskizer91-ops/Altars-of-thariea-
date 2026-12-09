@@ -9,7 +9,7 @@ Walking is done with nothing drawn (S.noDraw), as the test meadow's own tests di
 Writes tests/home-isle/results-checks.json.   python3 -I tests/home-isle/checks.py"""
 import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import Isle
+from drive import Isle, TAG
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAKE_RAF = 'window.__rafQ = []; window.requestAnimationFrame = (cb) => { window.__rafQ.push(cb); return window.__rafQ.length; };'
 WALK = '''([tx, tz, maxS, run]) => { const M = __M(), p = M.player; M.S.noDraw = true; let t = 0, minH = 1e9, maxDrop = 0, swam = 0, stuck = 0, last = p.pos.clone(), trail = [];
@@ -82,4 +82,4 @@ with Isle('laptop', (480, 300), init=FAKE_RAF) as m:
       M.setCap('30', false); M.S.noDraw = false; return out; }''')
     R['frame_cap_in_page'] = cap; print('cap', cap, flush=True)
     R['errors'] = m.errors[:10]; R['requests'] = m.requests[:5]; print('errors', m.errors[:5])
-json.dump(R, open(os.path.join(HERE, 'results-checks.json'), 'w'), indent=1)
+json.dump(R, open(os.path.join(HERE, 'results-checks' + TAG + '.json'), 'w'), indent=1)

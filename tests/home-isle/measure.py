@@ -2,19 +2,43 @@
 four ways (120 views), the start, and from the air; and what the witches add.
     python3 -I tests/home-isle/measure.py phone 0      (spots 0 to 14)    python3 -I tests/home-isle/measure.py phone 1  (15 to 29)
 Each run is one Chrome, about two minutes. Results gather in tests/home-isle/results-measure.json."""
-import json, os, sys, time
+import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results-measure.json')
 pr, part = sys.argv[1], int(sys.argv[2])
+# step 2: a third argument names the results file (step 1's results-measure.json is kept as it was); with landmarks in
+# the page, each view is also drawn once with them hidden, so what they add is known ('marks')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[3] if len(sys.argv) > 3 else 'results-measure.json')
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 PART = """() => { const M = __M(), W = M.world, r = M.renderer.info.render;
-  return { tris: r.triangles, calls: r.calls, witches: (M.player.m.shown ? M.player.m.tris : 0) + (M.ally.m.shown ? M.ally.m.tris : 0) }; }"""
+  const o = { tris: r.triangles, calls: r.calls, witches: (M.player.m.shown ? M.player.m.tris : 0) + (M.ally.m.shown ? M.ally.m.tris : 0) };
+  if (M.marks) { for (const it of M.marks.list) { for (const L of it.levels) L.grp.visible = false; for (const e of it.extra || []) e.visible = false; }
+    M.renderer.info.reset(); M.composer.render(); o.marks = o.tris - r.triangles; o.marksCalls = o.calls - r.calls; for (const it of M.marks.list) it.shown = -2; }
+  return o; }"""
 # 30 spots: a 115 m grid over the island, on dry land at least 25 m inside the border, spread evenly (every n-th)
 SPOTS = """() => { const W = __M().world, o = []; for (let z = -480; z <= 600; z += 115) for (let x = -820; x <= 1000; x += 115) if (W.wallDist(x, z) > 25 && W.h(x, z) > W.wlAt(x, z) + 0.5) o.push([x, z, W.edgeAt(x, z) < 1 ? 'valley' : 'island']); const k = o.length / 30; return Array.from({ length: 30 }, (_, i) => o[Math.floor(i * k)]); }"""
 with Isle(pr, (640, 400)) as m:
     out = res.get(pr, {'rows': []}); out['load_s'] = round(m.load, 1)
     spots = m.js(SPOTS); out['spots'] = spots
+    if part == 2:
+        # step 2: beside every landmark: standing on the ground 8 m out from its edge on the side toward the valley's
+        # middle, once facing it and once facing away; and on top of the Moonstair, Elderhollow and the Sky Garden
+        lm = m.js('''() => __M().marks.list.map(it => { const a = Math.atan2(-it.z, -it.x) || 0, r = Math.min(it.r, 30) + 8; return [it.name, it.x + Math.cos(a) * r, it.z + Math.sin(a) * r, Math.atan2(-Math.cos(a), -Math.sin(a))]; })''')
+        out['marks_rows'] = []
+        for (nm, x, z, yaw) in lm:
+            for k, yw in (('facing it', yaw), ('facing away', yaw + math.pi)):
+                m.park(x, z, yw); m.step(3); d = m.js(PART); d.update({'name': nm, 'x': round(x, 1), 'z': round(z, 1), 'yaw': round(yw, 3), 'view': k}); out['marks_rows'].append(d)
+        for nm, dy in (('Moonstair', 34.1), ('Elderhollow', 34.2), ('Sky Garden', 0.6)):
+            for yw in (0, 1.5708, 3.14159, 4.71239):
+                m.js('''([nm, dy, yw]) => { const M = __M(), it = M.marks.list.find(i => i.name === nm), p = M.player; const x = it.x + 2, z = it.z + 2, fl = M.solids.floor(x, it.y + dy + 2, z, 0.5, 10); p.pos.set(x, fl ?? it.y + dy, z); p.ground = true; p.vy = 0; p.yaw = yw; M.S.camYaw = yw; M.S.camPitch = 0.22; M.S.snap = true; M.S.hold = true; }''', [nm, dy, yw])
+                m.step(3); d = m.js(PART); d.update({'name': nm, 'yaw': yw, 'view': 'on top'}); out['marks_rows'].append(d)
+        m.js('() => { __M().S.hold = false; }')
+        rows = out['marks_rows']; s2 = sorted(rows, key=lambda r: -r['tris'])
+        out['marks_views'] = len(rows); out['marks_mean'] = round(sum(r['tris'] for r in rows) / len(rows)); out['marks_heaviest'] = s2[:3]
+        out['marks_added_max'] = max(rows, key=lambda r: r['marks']); out['errors_part2'] = m.errors[:5]
+        res[pr] = out
+        print(pr, 'landmark views', len(rows), 'mean', out['marks_mean'], 'heaviest', s2[0], 'most added by landmarks', out['marks_added_max'], flush=True)
+        json.dump(res, open(OUT, 'w'), indent=1); sys.exit(0)
     if part == 0:
         m.step(4); out['start'] = m.js(PART)
         m.js('() => { __M().S.hideWitches = true; }'); m.step(2); out['start_no_witches'] = m.js(PART); m.js('() => { __M().S.hideWitches = false; }')

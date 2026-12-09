@@ -16,6 +16,7 @@
 import { RegionWorld } from 'ea/regions/region.js';
 import { eaHeightFn, edgeD as eaEdge, WL as EA_WL } from 'ea/world.js';
 import { noise, fbm, smooth } from 'ea/noise.js';
+import { LEVEL, HOLES, DRY } from './isle_layout.js';         // Altars (step 2): the ground under the landmarks
 
 export class IsleWorld extends RegionWorld {
   // the valley's numbers (worked out when first asked for: the region kit's constructor already asks for heights)
@@ -25,7 +26,31 @@ export class IsleWorld extends RegionWorld {
   }
   // ---------------------------------------------------------------- the valley, worked out from Eleven Altars' code
   vEdge(x, z) { const V = this.V; return eaEdge(x * V.k, z * V.k * V.flip); }
-  vHeight(x, z) { const V = this.V; return eaHeightFn(x * V.k, z * V.k * V.flip) / V.k + V.lift; }
+  vRaw(x, z) { const V = this.V; return eaHeightFn(x * V.k, z * V.k * V.flip) / V.k + V.lift; }
+  // Altars (step 2): the valley's heights, with the ground made ready for the full-size landmarks (isle_layout.js):
+  // levelled under each structure, the Wellstair's shaft and the Hidden Library's cave dug at full size
+  vHeight(x, z) {
+    let h = this.vRaw(x, z);
+    for (const f of LEVEL) {
+      const d = Math.hypot(x - f.x, z - f.z); if (d >= f.r1) continue;
+      if (f.h === undefined && f.mid) f.h = this.vRaw(f.x, f.z);
+      if (f.h === undefined) { let s = 0; for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * Math.PI; s += this.vRaw(f.x + Math.cos(a) * f.r0, f.z + Math.sin(a) * f.r0); } f.h = Math.max(s / 12, this.V.wl + 0.5); }
+      const k = 1 - smooth(f.r0, f.r1, d); h = h * (1 - k) + f.h * k;
+    }
+    // (dug 1.5 m deeper than the well's own floor, so the ground never shows through the floor's mosaic)
+    { const W = HOLES.wellstair, d = Math.hypot(x - W.x, z - W.z); if (d < W.r + 4) h -= (W.depth + 1.5) * (1 - smooth(W.r + 0.5, W.r + 3.5, d)); }
+    { const P = HOLES.plateau, d = Math.hypot(x - P.x, z - P.z);                // the plateau widened round the cave, behind the falls
+      if (d < P.r1 + 4) { const along = (x - P.falls.x) * P.dir.x + (z - P.falls.z) * P.dir.z, k = (1 - smooth(P.r0, P.r1, d + 2.5 * fbm(x * 0.05, z * 0.05 + 4, 2))) * smooth(1.5, -3, along);
+        if (k > 0) h = Math.max(h, h + (P.top + 0.5 * fbm(x * 0.04, z * 0.04, 3) - h) * k); } }
+    { const C = HOLES.gorgeHead, ax = x - C.falls.x, az = z - C.falls.z, along = ax * C.dir.x + az * C.dir.z;   // the gorge's head, full width at the falls
+      if (along > -2 && along < C.len + 8) { const side = Math.abs(ax * C.dir.z - az * C.dir.x), t = Math.min(1, Math.max(0, along / C.len)), hw = C.hw0 + (C.hw1 - C.hw0) * t;
+        const k = (1 - smooth(hw, hw + C.wall, side + 1.2 * fbm(x * 0.09, z * 0.09, 2))) * smooth(-2, 0.5, along) * (1 - smooth(C.len, C.len + 8, along));
+        if (k > 0) h = Math.min(h, h + (C.floor + 0.25 * fbm(x * 0.3, z * 0.3, 2) - h) * k); } }
+    { const G = HOLES.grotto, d = Math.hypot(x - G.x, z - G.z), k = 1 - smooth(G.r, G.r + 7, d + 1.2 * fbm(x * 0.12, z * 0.12, 2));      // (Eleven Altars' own digging, world.js landforms)
+      if (k > 0) h = Math.min(h, h + (G.floor + 0.25 * fbm(x * 0.4, z * 0.4, 2) + 0.06 * Math.max(0, d - 6) - h) * k); }
+    return h;
+  }
+  dry(x, z) { for (const d of DRY) if (Math.hypot(x - d.x, z - d.z) < d.r) return true; return false; }
   // the crest's height straight out from the middle at this angle (looked up in a table made once: 1440 directions)
   crestH(x, z) { const a = Math.atan2(z, x), n = this.crest.length, f = ((a / (2 * Math.PI) + 1) % 1) * n, i = Math.floor(f) % n, t = f - Math.floor(f); return this.crest[i] * (1 - t) + this.crest[(i + 1) % n] * t; }
   // Altars: the join. The valley inside the crest; beyond it, Eleven Altars' outer slope (patch_island.py) and the map
@@ -75,7 +100,7 @@ export class IsleWorld extends RegionWorld {
     return this.joined(x, z, m);
   }
   // the still water: the valley's lake at Eleven Altars' own level inside the rim, the sea everywhere else
-  wlAt(x, z) { return this.edgeAt(x, z) < 1 ? this.V.wl : super.wlAt(x, z); }
+  wlAt(x, z) { return this.edgeAt(x, z) < 1 ? (this.dry(x, z) ? this.V.wl - 40 : this.V.wl) : super.wlAt(x, z); }      // Altars (step 2): no water in the Wellstair's shaft
   // what kind of ground: inside the rim, Eleven Altars' valley's own (world.js build: its forest pattern, rock on the
   // high rim, the lake where its ground is under its water); on the rim's outer slope where it stands above the map, the
   // kinds patch_island.py gives it (rock high, pines, then leafy woods); elsewhere the map's
@@ -85,7 +110,7 @@ export class IsleWorld extends RegionWorld {
     const V = this.V, o = { ...this.W0 }, X = x * V.k, Z = z * V.k * V.flip;
     const h = this.mapH(x, z);
     if (e < 1) {
-      if (h < V.wl) { o.lake = 1; return o; }
+      if (h < V.wl && !this.dry(x, z)) { o.lake = 1; return o; }
       const forest = smooth(-0.08, 0.3, fbm(X * 0.0045 + 50, Z * 0.0045 - 20, 3)) * (1 - smooth(0.88, 0.97, e));
       o.rock = smooth(0.85, 0.97, e) * 0.9;
       if (e > 0.8) { o.pine = Math.min(1, forest + 0.3); o.grass = 1 - o.pine; }

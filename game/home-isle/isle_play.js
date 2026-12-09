@@ -6,7 +6,9 @@
 // meadow's final page has them: both full-size witches (Io's 58 cm hat, Kore's face veil and her new cloth), swap,
 // follow, walk, run, jump, glide in the flying pose, Moonleap, dash, Talk, the one wind with its gusts, the hidden test
 // panel. Left out (they are later steps of the plan): the corrupted deer, curing, random fights and the arena, the lesser
-// altars, the Windneedle and its updraft wells.
+// altars.
+// Altars (step 2, Dec 8): the Moonwood's landmarks, full size (Christopher: "I think full size the landmark should be full
+// sized"): isle_marks.js builds them at their spots (isle_layout.js), with their solid shapes and the four updraft wells.
 // Changes from the meadow's page are marked "Altars:" (the older "Altars (step 3)", "(glide)", "(cloth)", "(panel)"
 // marks are the meadow's own steps).
 //   ?preset=phone|laptop|ultra   start at once on that setting (also #auto-phone etc., as play.js)
@@ -37,6 +39,7 @@ import { addUniforms, Mood } from '../shared/look.js';
 import { IsleWorld } from './isle_world.js';
 import { islePlace } from './isle_place.js';
 import { openSea } from './isle_sea.js';
+import { IsleMarks } from './isle_marks.js';          // Altars (step 2): the landmarks
 import DATA from './isle_data.js';
 
 const $ = s => document.querySelector(s);
@@ -66,7 +69,7 @@ function animateWitch(m, ...a) {
 // the panel's settings after a reload it made itself (its Trees switch): '#panel:' and the settings, in the address
 function panelHash() { try { const m = /^#panel:(.*)$/.exec(location.hash); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (_) { return null; } }
 
-let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL;
+let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks;
 const S = { started: false, paused: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.22, camDist: 6.5, talk: 0, talking: false };
 const input = { x: 0, y: 0, jump: false, keys: {} };
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n));
@@ -111,8 +114,10 @@ async function start(preset) {
   await world.build(prog);
   // Altars: the open sea round the island, out to the horizon (isle_sea.js)
   sea = openSea(scene, world, U); world.stats.world += sea.tris;
-  // the solid shapes the witches stand on (Solids, as main.js): none yet (step 2's towers and buildings go here)
-  solids = new Solids(); solids.build();
+  // the solid shapes the witches stand on (Solids, as main.js). Altars (step 2): the landmarks hand theirs in as they are built
+  solids = new Solids();
+  marks = new IsleMarks(scene, world, solids, Q, preset); await marks.build(prog);
+  solids.build();
   await prog('Waking the witches', 0.95);
   parts = new Particles(scene, Q.bloom ? 6000 : 3000);
   const W = {};
@@ -143,7 +148,7 @@ async function start(preset) {
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Home Isle test',
     player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
-    getCap: () => S.cap, setCap, sea,
+    getCap: () => S.cap, setCap, sea, marks: () => marks,
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop });
   { const ph = panelHash(); if (ph) PANEL.restore(ph); }
   toast('Home Isle. The Moonwood.', 3600);
@@ -287,7 +292,7 @@ function stepWitch(w, dt, want, jumpHeld) {
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);
   const g = Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9, sf ?? -1e9);
   // Altars (main.js): updraft wells: the wind lifts her, and she can Moonleap again from the top
-  const up = null;                 // Altars: no updraft wells in step 1 (the Windneedle's come with the landmarks, step 2)
+  const up = marks.updraft(w.pos);         // Altars (step 2): the four wells (isle_marks.js)
   if (up) { if (w.ground) { w.ground = false; w.vy = Math.max(w.vy, 5); } w.soar = true; w.leapUsed = false; w.pos.x += (up.x - w.pos.x) * Math.min(1, dt * 0.8); w.pos.z += (up.z - w.pos.z) * Math.min(1, dt * 0.8);
     if (w === player && !S.windHint) { S.windHint = true; toast('An updraft! Ride it up, then hold jump to glide, or Moonleap from the top.', 4200); } }
   if (jumpHeld && w === player && !w.jumpLatch) {
@@ -462,6 +467,8 @@ function frame(dt) {
   { const t = PANEL ? NOW() : 0; world.updateTiles(camera, frustum); if (PANEL) { const t2 = NOW(); PANEL.mark('ground', t2 - t); t1 = t2; } }
   if (camera.position.distanceTo(lastCam) > 1.2 || Math.abs(S.camYaw - lastYaw) > 0.03 || S.frame % 20 === 0 || S.snap) { world.updateKinds(camera, frustum); lastCam.copy(camera.position); lastYaw = S.camYaw; }
   if (PANEL) { const t = NOW(); PANEL.mark('plants', t - t1); t1 = t; }
+  marks.update(dt, camera.position);       // Altars (step 2): which copy of each landmark, and its moving parts
+  if (PANEL) { const t = NOW(); PANEL.mark('marks', t - t1); t1 = t; }
   sea.update(camera);              // Altars: the open sea follows the camera out to the horizon
   renderer.info.reset();
   const TD0 = PANEL ? NOW() : 0;
@@ -520,6 +527,6 @@ const ISLE = window.ISLE = {
   gust: (strength = 1) => sendGust(strength),
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
-window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
+window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

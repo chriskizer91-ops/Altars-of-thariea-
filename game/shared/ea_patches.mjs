@@ -74,6 +74,19 @@ export const PATCHES = [
   ['world.js', 'float sway=sin(uTime*1.7+wp.x*0.3)*0.08;', 'float sway=sin(uTime*1.7+wp.x*0.3)*0.08+gustAt(wp)*0.25; // Altars (step 4): the gust'],
   ['world.js', 'float wv=sway*(sin(uTime*1.2+ph)*0.6+sin(uTime*2.9+ph*3.+position.y)*0.25);',
     'float wv=sway*(sin(uTime*1.2+ph)*0.6+sin(uTime*2.9+ph*3.+position.y)*0.25+1.2*gustAt(m[3].xz)); // Altars (step 4): the gust'],
+  // Altars (Home Isle, step 2): the landmarks' own pieces are let out, so Home Isle can place them full size at its own
+  // spots (game/home-isle/isle_marks.js), as the test meadow let out the Windneedle's
+  ['landmarks.js', 'export class Landmarks {', '// Altars: Home Isle places these itself (game/home-isle/isle_marks.js)\nexport { moonstair, needle, well, island, library, elderhollow, cottage, wellstair, observatory, beacon, WIND, WATERFALL, MIST, Col };\nexport class Landmarks {'],
+  // Altars (Home Isle, step 2): the Hidden Library's hanging lanterns stay under its lid (on Home Isle the lid sits at the
+  // one-third plateau's top, 14 m, not Eleven Altars' 36 m, so the two higher lanterns would hang inside the rock)
+  ['landmarks.js', 'y = floorY + 6 + (k % 3) * 1.5;', 'y = Math.min(floorY + 6 + (k % 3) * 1.5, lidY - 4.6); // Altars: under the lid'],
+  // Altars (Home Isle, step 2): two of Eleven Altars' own solid shapes stood in the way of its own stairs, so they could
+  // not be walked. Elderhollow: the trunk's wall shape (one radius all the way up) stood across the first twelve
+  // shelf-fungus steps, where the trunk flares out at its foot; it now starts 4 m up, where the steps have come inside it
+  // (the flared foot keeps its own wall ring, 0 to 4 m). The Wellstair: the shaft's lining stood 1.1 m above the well's
+  // rim, an invisible wall across the gap in the low wall where the stair begins; it now stops at the rim.
+  ['landmarks.js', 'wallRing(K, ro(12) - 0.5, -0.5, H, 28, 1.1, door, 0.36, 3.5);', 'wallRing(K, ro(12) - 0.5, 4, H, 28, 1.1, door, 0.36, 3.5); // Altars: from 4 m up (see ea_patches.mjs)'],
+  ['landmarks.js', 'K.cyl(R + 0.4, R + 0.4, Dp + 1.6, [0, -Dp - 0.5, 0], 32, true);', 'K.cyl(R + 0.4, R + 0.4, Dp + 0.5, [0, -Dp - 0.5, 0], 32, true); // Altars: up to the rim, not above it (see ea_patches.mjs)'],
   // Altars (Home Isle): the Moonwood's heights are worked out from the valley's own code, so its height function is let out
   ['world.js', 'export class World {', '// Altars: Home Isle works out the Moonwood valley\'s heights with this (game/home-isle/isle_world.js)\nexport { heightFn as eaHeightFn };\nexport class World {'],
 ];

@@ -1,0 +1,127 @@
+// Home Isle, step 2: where the Moonwood's landmarks stand (Altars of Thariea, Dec 8, 2026). Christopher: "Start home
+// island. Step 2." and "I think full size the landmark should be full sized."
+//
+// Every spot is Eleven Altars' own (its layout.js and world.js ALTARS, read from its clone at build time), moved into this
+// island's frame: the land is at one third, so a spot at (X, Z) in Eleven Altars' metres (+z north) is (X/3, -Z/3) here
+// (x east, z south: the valley lies as its own map and minimap have it; see isle_world.js). The structures themselves are
+// full size, so the pieces that belong to one structure keep their full-size distances from it (the Windneedle's two
+// wells, the Moonstair's well, the Sky Garden's well, the cave behind the falls), turned the same way round as the land.
+// Where a full-size structure would not fit its one-third spot, the spot is nudged; each nudge is listed in NUDGES with
+// its distance (Claude's call; Christopher can overrule any of them).
+//
+// Heights: a structure stands on the ground at its spot. Things that float (the Drift and the Sky Garden) and the tops of
+// the updrafts keep Eleven Altars' own heights above the Moonstair's foot (the Drift climbs from the Moonstair), so the
+// way up is the same climb as in Eleven Altars.
+// This file also says where the ground is levelled or dug for a full-size structure (LEVEL, HOLES), where nothing grows
+// (KEEP, NOGRASS), and where there is no still water (DRY). isle_world.js and isle_place.js read it.
+// Altars: everything here is new for Home Isle; the numbers it starts from are Eleven Altars'.
+import { MOONSTAIR, NEEDLE, WELLS, DRIFT, FALLS, GROTTO, PLATEAU, MESAS, ELDERHOLLOW, COTTAGE, WELLSTAIR, OBSERVATORY, KEEPOUT } from 'ea/layout.js';
+import { ALTARS, eaHeightFn } from 'ea/world.js';
+
+const K = 1 / 3;
+export const here = (X, Z) => ({ x: X * K, z: -Z * K });          // a spot: one third, z turned round
+export const rel = (dX, dZ) => ({ x: dX, z: -dZ });               // a full-size offset within one structure, turned the same way
+export const turn = (rotY) => Math.PI - rotY;                     // a structure's own turn (three.js rotation.y), turned the same way
+const add = (p, d) => ({ x: p.x + d.x, z: p.z + d.z });
+const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+// the ground in Eleven Altars at one of its spots (its own metres), to keep its heights above the ground
+export const eaGround = (X, Z) => eaHeightFn(X, Z);
+
+// ---------------------------------------------------------------- the structures (full size, at their one-third spots)
+const ms = here(MOONSTAIR.x, MOONSTAIR.z), nd = here(NEEDLE.x, NEEDLE.z);
+const falls = here(FALLS.x, FALLS.z), fdir = { x: FALLS.dx, z: -FALLS.dz };                  // the gorge's way out, from the falls
+// the cave behind the falls, full size: its middle 15 m behind the falls (Eleven Altars' GROTTO), its lid at the plateau's top
+const grotto = { x: falls.x - fdir.x * 15, z: falls.z - fdir.z * 15, r: GROTTO.r, floor: GROTTO.floor };
+const garden = here(DRIFT[DRIFT.length - 1].x, DRIFT[DRIFT.length - 1].z);
+export const SPOTS = {
+  moonstair: { ...ms, name: 'Moonstair', h: MOONSTAIR.h, turns: MOONSTAIR.turns, r: 7 },
+  needle: { ...nd, name: 'Windneedle', h: NEEDLE.h, r: 7 },
+  elderhollow: { ...here(ELDERHOLLOW.x, ELDERHOLLOW.z), name: 'Elderhollow', r: 11 },
+  cottage: { ...here(COTTAGE.x, COTTAGE.z), name: 'Thimble Cottage', rot: turn(-Math.PI / 2), r: 12 },
+  wellstair: { ...here(WELLSTAIR.x, WELLSTAIR.z), name: 'Wellstair', r: WELLSTAIR.r, depth: WELLSTAIR.depth },
+  observatory: { ...here(OBSERVATORY.x, OBSERVATORY.z), name: 'Starfall Observatory', rot: turn(5.85 - Math.PI), r: 8 },
+  beacon: { ...here(MESAS[2].x, MESAS[2].z), name: 'Lantern Mesa beacon', r: 1.2 },
+  library: { ...grotto, name: 'Hidden Library', falls, dir: fdir, plateauTop: PLATEAU.h * K + 2 },
+  garden: { ...garden, name: 'Sky Garden', y: DRIFT[DRIFT.length - 1].y, rr: DRIFT[DRIFT.length - 1].r },
+};
+// the Moonstair's foot in Eleven Altars, for the heights of what floats and of the updrafts' tops
+export const MS_EA_GROUND = () => eaGround(MOONSTAIR.x, MOONSTAIR.z);
+
+// ---------------------------------------------------------------- the updraft wells (Eleven Altars' WELLS, all four)
+// [which structure, full-size offset from it, the top of its wind in Eleven Altars (absolute)]; the top here keeps its
+// height above that structure's foot
+export const WELL_SPOTS = [
+  { of: 'needle', at: add(nd, rel(WELLS[0].x - NEEDLE.x, WELLS[0].z - NEEDLE.z)), eaLift: WELLS[0].lift, eaFoot: [NEEDLE.x, NEEDLE.z] },
+  { of: 'needle', at: add(nd, rel(WELLS[1].x - NEEDLE.x, WELLS[1].z - NEEDLE.z)), eaLift: WELLS[1].lift, eaFoot: [NEEDLE.x, NEEDLE.z] },
+  { of: 'moonstair', at: add(ms, rel(WELLS[2].x - MOONSTAIR.x, WELLS[2].z - MOONSTAIR.z)), eaLift: WELLS[2].lift, eaFoot: [MOONSTAIR.x, MOONSTAIR.z] },
+  // the Sky Garden's well: in Eleven Altars beside the last island, 46 m from the garden's middle; kept at that distance
+  // from the garden here (its one-third spot would stand under the garden)
+  { of: 'garden', at: add(garden, rel(WELLS[3].x - DRIFT[5].x, WELLS[3].z - DRIFT[5].z)), eaLift: WELLS[3].lift, eaFoot: [MOONSTAIR.x, MOONSTAIR.z] },
+];
+
+// ---------------------------------------------------------------- the Drift: five floating islands up to the Sky Garden
+// Each at its one-third spot, full size, at Eleven Altars' own height above the Moonstair's foot. At one third the first
+// island would touch the Moonstair's top and the fifth would sit inside the Sky Garden's rock, so those two are nudged
+// (NUDGES below) along the line from the garden, just far enough to stand clear.
+const DRIFT_NUDGE = [
+  { i: 0, away: ms, need: 7 + 9 + 4 },          // clear of the Moonstair's top (its parapet 7 m out, the island 9 m)
+  { i: 4, away: garden, need: 22 + 9 + 3 },     // clear of the Sky Garden's rock (22 m), the island 9 m, 3 m between
+];
+export const DRIFT_SPOTS = DRIFT.map((d, i) => {
+  const p = here(d.x, d.z), o = { ...p, y: d.y, r: d.r, garden: !!d.garden, name: d.name || 'The Drift ' + (i + 1), spot: { ...p } };
+  for (const n of DRIFT_NUDGE) if (n.i === i) { const dd = dist(o, n.away); if (dd < n.need) { const k = n.need / dd; o.x = n.away.x + (o.x - n.away.x) * k; o.z = n.away.z + (o.z - n.away.z) * k; } }
+  return o;
+});
+
+// ---------------------------------------------------------------- the eleven little altars (world.js ALTARS)
+export const ALTAR_SPOTS = ALTARS.map((a, i) => ({ ...here(a.x, a.z), name: a.name, kind: a.kind, rot: turn(a.rot || 0), i }));
+
+// ---------------------------------------------------------------- what the ground needs for full-size structures
+// LEVEL: ground levelled to the ground's own mean height round the spot, fully inside r0, blending out by r1 (Eleven
+// Altars' LEVEL numbers, full size, since the structures are). Low ground is raised to stay 0.5 m above the lake.
+// (its levelled height, h, is worked out by isle_world.js: the mean of the ground on the ring r0 out, or with mid, the
+// ground at the spot itself)
+const lv = (p, r0, r1, mid = false) => ({ x: p.x, z: p.z, r0, r1, mid });
+export const LEVEL = [
+  lv(SPOTS.moonstair, 12, 28), lv(SPOTS.needle, 14, 32), lv(SPOTS.elderhollow, 14, 30), lv(SPOTS.cottage, 13, 28), lv(SPOTS.wellstair, 14, 30),
+  // the Starfall Observatory on the Low Mesa: the mesa's top at one third is about 12 m across its middle; widened to 15 m
+  // so the full-size observatory (8 m round) and its fallen stones stand on it
+  lv(SPOTS.observatory, 15, 19, true),
+  ...WELL_SPOTS.map(w => lv(w.at, 4, 9)),
+];
+// HOLES: dug ground. The Wellstair's shaft (full size: 6 m across... 12 m deep), and the Hidden Library's cave (full size:
+// its floor 14 m round its middle, Eleven Altars' own way of digging it)
+export const HOLES = { wellstair: SPOTS.wellstair, grotto,
+  // the cave needs rock round it and over it. At one third the falls' plateau is about 20 m across and the full-size cave
+  // (28 m across, 42 with its sloping walls) would dig most of it away; so behind the falls the plateau is widened, at its
+  // own one-third height (14 m), to 30 m round the cave's middle, and the gorge's head below the falls is widened to the
+  // falls' full width (Eleven Altars' 18 m gorge, narrowing to this island's 6 m over 30 m), so the full-size falls fit
+  plateau: { x: grotto.x, z: grotto.z, r0: GROTTO.r + 16, r1: GROTTO.r + 26, top: PLATEAU.h * K + 2, falls, dir: fdir },
+  gorgeHead: { falls, dir: fdir, len: 30, hw0: 9, hw1: 3, wall: 4, floor: (3 - 0.6) * K + 2 },
+};
+// DRY: no still water here (the shaft's floor lies below the lake's level)
+export const DRY = [{ x: SPOTS.wellstair.x, z: SPOTS.wellstair.z, r: WELLSTAIR.r + 4 }];
+// KEEP: nothing that stands (trees, rocks, bushes, ferns, mushrooms) within these. Eleven Altars' KEEPOUT, full size, at
+// the spots here; and round every well and the cave's lid
+const KO = (X, Z) => KEEPOUT.find(k => k.x === X && k.z === Z).r;
+export const KEEP = [
+  { ...SPOTS.moonstair, r: KO(MOONSTAIR.x, MOONSTAIR.z) }, { ...SPOTS.needle, r: KO(NEEDLE.x, NEEDLE.z) },
+  { ...SPOTS.elderhollow, r: KO(ELDERHOLLOW.x, ELDERHOLLOW.z) }, { ...SPOTS.cottage, r: KO(COTTAGE.x, COTTAGE.z) },
+  { ...SPOTS.wellstair, r: KO(WELLSTAIR.x, WELLSTAIR.z) }, { ...SPOTS.observatory, r: 15 },
+  { ...grotto, r: GROTTO.r + 12 }, { ...falls, r: 8 },
+  ...WELL_SPOTS.map(w => ({ ...w.at, r: 4 })),
+  ...ALTAR_SPOTS.map(a => ({ ...a, r: 2.6 })),
+];
+// NOGRASS: floors the grass must not grow through (Eleven Altars' NOGRASS, full size), and the cave's floor
+export const NOGRASS = [
+  { ...SPOTS.elderhollow, r: 6.2 }, { ...SPOTS.cottage, r: 5.2 }, { ...SPOTS.observatory, r: 8.6 }, { ...SPOTS.wellstair, r: 10.6 },
+  { ...SPOTS.moonstair, r: 7.0 }, { ...SPOTS.needle, r: 7.5 }, { ...grotto, r: GROTTO.r + 3 },
+  ...WELL_SPOTS.map(w => ({ ...w.at, r: 2.6 })),
+];
+
+// ---------------------------------------------------------------- nudges, for the report: [what, from (its one-third spot), to, metres]
+export const NUDGES = [
+  ...DRIFT_SPOTS.filter(d => dist(d, d.spot) > 0.05).map(d => ({ what: d.name, from: d.spot, to: { x: d.x, z: d.z }, m: dist(d, d.spot) })),
+  ...WELL_SPOTS.map((w, i) => { const s = here(WELLS[i].x, WELLS[i].z); return { what: 'Updraft well (' + w.of + ')', from: s, to: w.at, m: dist(s, w.at) }; }).filter(n => n.m > 0.05),
+  { what: 'Hidden Library (the cave behind the falls)', from: here(GROTTO.x, GROTTO.z), to: grotto, m: dist(here(GROTTO.x, GROTTO.z), grotto) },
+];

@@ -39,6 +39,8 @@ const GROUPS = [
     { k: 'small', label: 'Flowers and small plants', line: 'Flowers, ferns, mushrooms, reeds, lilies and bushes.', opts: ON },
     { k: 'stones', label: 'Rocks and crystals', line: 'The rocks, and the crystals in the blight.', opts: ON },
     { k: 'water', label: 'Water', line: 'The surface of the lake and the sea.', opts: ON },
+    // Altars (Home Isle, step 2): the landmarks
+    { k: 'marks', label: 'Landmarks', line: 'The towers, buildings, floating islands, wind wells and little altars. Off: not drawn (she still stands on them).', opts: ON },
   ] },
   { title: 'Air, light and screen', items: [
     { k: 'haze', label: 'Haze', line: 'The mist that fades the distance.', opts: ON },
@@ -64,14 +66,14 @@ const STAND = [
   ['pose', 'frozen', 'All their motion frozen'], ['cloth', 'frozen', "Kore's cloth frozen"], ['cloth', 'old', "Kore's cloth the OLD way"], ['veil', 'off', "Kore's face veil off"],
   ['chains', 'frozen', "Io's hair and skirt frozen"], ['lamps', 'off', 'Their lamps off', 1.5],
   ['trees', 'off', 'Trees off'], ['grass', 'off', 'Grass off'], ['small', 'off', 'Flowers and small plants off'], ['stones', 'off', 'Rocks and crystals off'],
-  ['water', 'off', 'Water off'], ['fireflies', 'off', 'Fireflies off'], ['sparks', 'off', 'Sparks off'],
+  ['water', 'off', 'Water off'], ['marks', 'off', 'Landmarks off'], ['fireflies', 'off', 'Fireflies off'], ['sparks', 'off', 'Sparks off'],
   ['haze', 'off', 'Haze off'], ['sky', 'plain', 'Plain sky'], ['bloom', 'off', 'Glow off'], ['copy', 'skip', 'Last copy skipped'],
   ['sharp', '0.75', 'Sharpness 3/4'], ['sharp', '0.5', 'Sharpness half'], ['view', 'short', 'View distance short'],
 ];
 const GLIDE = [
   ['witches', 'hidden', 'Both witches hidden'], ['other', 'hidden', 'The other witch hidden'], ['witches', 'light', 'Witches at the light level'],
   ['pose', 'frozen', 'All their motion frozen'], ['cloth', 'frozen', "Kore's cloth frozen"], ['cloth', 'old', "Kore's cloth the OLD way"], ['veil', 'off', "Kore's face veil off"],
-  ['chains', 'frozen', "Io's hair and skirt frozen"], ['trees', 'off', 'Trees off'], ['grass', 'off', 'Grass off'],
+  ['chains', 'frozen', "Io's hair and skirt frozen"], ['trees', 'off', 'Trees off'], ['grass', 'off', 'Grass off'], ['marks', 'off', 'Landmarks off'],
   ['copy', 'skip', 'Last copy skipped'], ['sharp', '0.5', 'Sharpness half'], ['view', 'short', 'View distance short'],
 ];
 const WAIT = 0.8, MEASURE = 2.5;       // seconds: after each change, then measured
@@ -123,10 +125,10 @@ export function makePanel(G) {
   const PF = window.__PF || (window.__PF = { cloth: true, chains: true });
   const sw = {
     witches: 'full', other: 'shown', lamps: 'on', pose: 'on', cloth: G.koreCloth && G.koreCloth() === 'old' ? 'old' : 'on', veil: 'on', chains: 'on',      // Altars (cloth): 'on' is the new cloth, 'old' the old one
-    trees: G.oldTrees ? 'old' : 'new', grass: 'on', small: 'on', stones: 'on', water: world.water ? 'on' : 'off', cap: G.getCap ? G.getCap() : 'off',      // Altars: no deer; the frame cap
+    trees: G.oldTrees ? 'old' : 'new', grass: 'on', small: 'on', stones: 'on', water: world.water ? 'on' : 'off', marks: 'on', cap: G.getCap ? G.getCap() : 'off',      // Altars: no deer; the frame cap
     haze: 'on', sky: 'full', bloom: Q.bloom ? 'on' : 'off', fireflies: 'on', sparks: 'on', copy: 'on', sharp: '1', view: 'normal',
   };
-  const NA = { bloom: !Q.bloom ? 'Already off on the Phone setting.' : '', water: !world.water ? 'There is no water here.' : '' };
+  const NA = { bloom: !Q.bloom ? 'Already off on the Phone setting.' : '', water: !world.water ? 'There is no water here.' : '', marks: !G.marks ? 'There are no landmarks here.' : '' };
   const P = { sw, open: false, busy: false, results: null };
 
   // ---------------------------------------------------------------- the scene's pieces, found once
@@ -167,6 +169,7 @@ export function makePanel(G) {
       case 'grass': world.gNear.mesh.visible = world.gFar.mesh.visible = sw.grass === 'on'; break;
       case 'water': if (world.water) world.water.visible = sw.water === 'on'; if (world.sea) world.sea.visible = sw.water === 'on'; if (G.sea) G.sea.mesh.visible = sw.water === 'on'; break;      // Altars: and the open sea
       case 'cap': if (G.setCap) G.setCap(sw.cap); break;      // Altars: the frame cap, remembered
+      case 'marks': if (G.marks) G.marks().off = sw.marks === 'off'; break;      // Altars (step 2): the landmarks not drawn
       case 'sky': world.sky.material = sw.sky === 'full' ? world.skyMat : plainSky(); break;      // the same dome, one flat colour: no stars, moon or band to work out per pixel
       case 'bloom': if (bloom) bloom.enabled = Q.bloom && sw.bloom === 'on'; break;
       case 'fireflies': if (ff) ff.visible = sw.fireflies === 'on'; break;
@@ -290,10 +293,10 @@ export function makePanel(G) {
       ? `Graphics chip, read by the browser: ${r1(a.gpu)} ms a frame. Averaged over the last 3 seconds.`
       : 'Averaged over the last 3 seconds. The graphics chip\'s own time cannot be read here; "rest of each frame" is the waiting, mostly for the graphics chip (only inferred).';
     const s = a.sec, pose = s.pose || 0, b = (v) => `<b>${r1(v || 0)}</b>`;
-    const known = (s.witches || 0) + (s.ground || 0) + (s.plants || 0) + (s.sparks || 0) + (s.camera || 0);
+    const known = (s.witches || 0) + (s.ground || 0) + (s.plants || 0) + (s.marks || 0) + (s.sparks || 0) + (s.camera || 0);
     $('#tpSec', el).innerHTML = '<div style="color:#f0c97a;font-size:13px;margin-bottom:2px">Where the thinking goes (ms a frame)</div>' +
       `<div>Posing the witches ${b(pose)}: Kore's cloth ${b(s.cloth)}, her veil ${b(s.veil)}, her springs ${b(s.springs)}, Io's hair and skirt ${b(s.chains)}</div>` +
-      `<div><span>Moving them ${b(Math.max(0, (s.witches || 0) - pose))}</span><span>Ground and grass ${b(s.ground)}</span><span>Placing trees and plants ${b(s.plants)}</span>` +
+      `<div><span>Moving them ${b(Math.max(0, (s.witches || 0) - pose))}</span><span>Ground and grass ${b(s.ground)}</span><span>Placing trees and plants ${b(s.plants)}</span><span>Landmarks ${b(s.marks)}</span>` +
       `<span>Sparks ${b(s.sparks)}</span><span>Camera and light ${b(s.camera)}</span><span>Everything else ${b(Math.max(0, a.th - known))}</span></div>`;
   }
   function show(on) { P.open = on; el.classList.toggle('gone', !on); if (on) { paintSwitches(); paintNums(); } }
@@ -379,7 +382,7 @@ export function makePanel(G) {
   }
   function secLine(a) {
     const s = a.sec || {};
-    return `Thinking ${r1(a.th)} ms a frame: witches posing ${r1(s.pose || 0)} (Kore's cloth ${r1(s.cloth || 0)}, veil ${r1(s.veil || 0)}, springs ${r1(s.springs || 0)}; Io's hair and skirt ${r1(s.chains || 0)}), witches moving ${r1(Math.max(0, (s.witches || 0) - (s.pose || 0)))}, ground and grass ${r1(s.ground || 0)}, placing trees and plants ${r1(s.plants || 0)}, sparks ${r1(s.sparks || 0)}, camera and light ${r1(s.camera || 0)}.`;
+    return `Thinking ${r1(a.th)} ms a frame: witches posing ${r1(s.pose || 0)} (Kore's cloth ${r1(s.cloth || 0)}, veil ${r1(s.veil || 0)}, springs ${r1(s.springs || 0)}; Io's hair and skirt ${r1(s.chains || 0)}), witches moving ${r1(Math.max(0, (s.witches || 0) - (s.pose || 0)))}, ground and grass ${r1(s.ground || 0)}, placing trees and plants ${r1(s.plants || 0)}, landmarks ${r1(s.marks || 0)}, sparks ${r1(s.sparks || 0)}, camera and light ${r1(s.camera || 0)}.`;
   }
   function showResults() {
     const R = P.results, box = $('#tpRes', el); if (!R) return;

@@ -8,7 +8,10 @@ Run with: python3 -I tests/home-isle/<test>.py  (one Chrome at a time; each run 
 import json, os, sys, time
 from playwright.sync_api import sync_playwright
 PAGE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'build', 'home-isle.html'))
-OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'home-isle', 'step-1'))
+# where pictures go, and a tag for the results files: step 1's by default; step 2's runs set ALTARS_STEP=step-2
+STEP = os.environ.get('ALTARS_STEP', 'step-1')
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'home-isle', STEP))
+TAG = '' if STEP == 'step-1' else '-' + STEP.replace('-', '')     # results-checks.json (step 1), results-checks-step2.json
 
 
 class Isle:

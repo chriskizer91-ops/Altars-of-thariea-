@@ -12,6 +12,8 @@ import TEX from './meadow_tex.js';
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
 import { noise } from 'ea/noise.js';
 import { LAKE } from 'ea/world.js';
+import { KEEP, NOGRASS } from './isle_layout.js';
+import { smooth } from 'ea/noise.js';
 
 const TREEISH = (n) => /^c_/.test(n) || ['oak', 'birch', 'willow', 'pine', 'cap', 'rock'].includes(n);
 export function islePlace(data, Q) {
@@ -19,7 +21,8 @@ export function islePlace(data, Q) {
   // stands (trees, rocks, bushes, ferns, mushrooms) is put on them (place.tree and scatter below); grass still grows there.
   // Their ground is already level: the valley's own code levels it. (Not the region kit's "sites": those also bare the
   // grass and make dry land, which would drain the falls' pool.)
-  const keep = [...data.landmarks, ...data.altars];
+  // Altars (step 2): and the full-size landmarks' own keep-outs (isle_layout.js: Eleven Altars' KEEPOUT, full size)
+  const keep = [...data.landmarks, ...data.altars, ...KEEP];
   data.sites = [];
   const tex = (uri) => { const t = new THREE.TextureLoader().load(uri); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const V = data.valley, k = 1 / V.scale, flip = V.flipZ ? -1 : 1;
@@ -40,6 +43,10 @@ export function islePlace(data, Q) {
         cc=mix(cc,vec3(0.02,0.018,0.016),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
         cc*=uTGain*(0.85+0.3*n2);
         c=mix(cc,c,vv); }`,
+      // Altars (step 2): the Hidden Library's cave is in shadow under its lid (Eleven Altars' own cave shading, world.js; its
+      // uCave is set to this island's cave by isle_marks.js)
+      lit: `{ float cv=(1.-smoothstep(uCave.z*0.8,uCave.z,distance(vW.xz,uCave.xy)))*step(vW.y,uCave.w);
+        col=mix(col,c*vec3(0.25,0.32,0.5)*0.5+vec3(0.02,0.05,0.08)*vnoise(vW.xz*0.7+vW.y),cv*0.9); }`,
     },
     spawn(world) { return { x: data.spawn.x, z: data.spawn.z, yaw: Math.atan2(data.spawn.lookX - data.spawn.x, data.spawn.lookZ - data.spawn.z) }; },
     // no tree on a kept spot (the region kit's sites do the rest)
@@ -68,6 +75,11 @@ export function islePlace(data, Q) {
       // Altars: no rock or bush stuck on a cliff face (on the map's steepest sea cliffs they stood out from the wall)
       for (const n of ['rock', 'bush', 'crystal']) K[n].items = K[n].items.filter(t => world.slopeAt(t[0], t[2]) < 1.3);
       for (const n in K) if (n !== 'lily') K[n].items = K[n].items.filter(t => !keep.some(s => Math.hypot(t[0] - s.x, t[2] - s.z) < s.r + (TREEISH(n) ? 4 : 1.5)));
+    },
+    // Altars (step 2): no grass or flowers through the landmarks' floors (Eleven Altars' NOGRASS, full size) or the cave's
+    paint(world, x, z, h, slope, sd, w, BM, BM2, o) {
+      let k = 1; for (const c of NOGRASS) { const d = Math.hypot(x - c.x, z - c.z); if (d < c.r + 1.2) k *= smooth(c.r - 0.3, c.r + 1.2, d); }
+      if (k < 1) { BM[o] *= k; BM[o + 2] *= k; }
     },
     scatterLabel: 'the island',
     where(world, p) {

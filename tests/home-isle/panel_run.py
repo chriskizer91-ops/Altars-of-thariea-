@@ -5,7 +5,7 @@ second, so the test's waits are shortened (__PANEL.speed) and its numbers are th
 Writes tests/home-isle/results-panel.json and two pictures in docs/home-isle/step-1/screenshots/."""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import Isle, OUT
+from drive import Isle, OUT, TAG
 HERE = os.path.dirname(os.path.abspath(__file__)); SH = os.path.join(OUT, 'screenshots')
 SPEED = float(sys.argv[1]) if len(sys.argv) > 1 else 0.06
 STATE = '''() => { const M = __M(); return { io: M.player.pos.toArray().map(v => Math.round(v * 100) / 100), kore: M.ally.pos.toArray().map(v => Math.round(v * 100) / 100),
@@ -35,4 +35,4 @@ with Isle('phone', (360, 640), touch=True, mobile=True) as m:
     m.pg.screenshot(path=os.path.join(SH, '15-panel-results.jpg'), type='jpeg', quality=88)
     res['put_back'] = res['after']['sw'] == res['before']['sw'] and res['after']['cap'] == res['before']['cap'] and not res['after']['hold'] and not res['after']['busy']
     res['errors'] = m.errors[:10]; print('put back:', res['put_back'], 'cap during the test:', res['cap_during_test'], 'errors', m.errors[:5])
-json.dump(res, open(os.path.join(HERE, 'results-panel.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(HERE, 'results-panel' + TAG + '.json'), 'w'), indent=1)

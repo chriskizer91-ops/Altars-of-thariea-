@@ -1,6 +1,7 @@
 """landmap.py: reads the land as the page built it (heights, water, what grows) on a grid and saves it for pictures:
 /home/claude/work/home-isle/scratch/land.npz (heights, water level, forest, rock, sand, inside-the-border, tree spots)."""
 import json, os, sys
+SCR = os.environ.get('ALTARS_SCRATCH', '/home/claude/work/home-isle/scratch/')      # where land.npz and trees.json go
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
@@ -14,7 +15,7 @@ with Isle('phone', (480, 300)) as m:
       const trees = {}; for (const [k, v] of Object.entries(W.kinds)) trees[k] = v.items.filter((_, n) => n % 1 === 0).map(t => [+t[0].toFixed(1), +t[2].toFixed(1)]);
       return { ...out, trees, half: H }; }''', G)
     print('errors', m.errors[:5])
-np.savez_compressed('/home/claude/work/home-isle/scratch/land.npz', **{k: np.array(d[k]).reshape(G, G) for k in 'hwfrsiej'}, half=d['half'])
-json.dump(d['trees'], open('/home/claude/work/home-isle/scratch/trees.json', 'w'))
+np.savez_compressed(SCR + 'land.npz', **{k: np.array(d[k]).reshape(G, G) for k in 'hwfrsiej'}, half=d['half'])
+json.dump(d['trees'], open(SCR + 'trees.json', 'w'))
 h = np.array(d['h']).reshape(G, G); w = np.array(d['w']).reshape(G, G); ins = np.array(d['i']).reshape(G, G)
 print('heights %.1f..%.1f; water cells %d; inside border %.2f km2; land inside %.2f km2' % (h.min(), h.max(), (h < w).sum(), ins.sum() * 25 / 1e6, ((h >= w) & (ins > 0)).sum() * 25 / 1e6))

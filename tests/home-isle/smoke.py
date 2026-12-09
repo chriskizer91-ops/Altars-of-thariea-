@@ -2,7 +2,7 @@
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
-S = '/home/claude/work/home-isle/scratch/'
+S = os.environ.get('ALTARS_SCRATCH', '/home/claude/work/home-isle/scratch/')      # where its three pictures go
 with Isle('laptop', (960, 540)) as m:
     print('load', round(m.load, 1), 's')
     info = m.js('''() => { const M = __M(), W = M.world; return { N: W.N, sp: W.SPAWN, hsp: W.h(W.SPAWN.x, W.SPAWN.z), wl: W.wlAt(0,0), sea: W.seaLevel, stats: W.stats, trees: Object.fromEntries(Object.entries(W.kinds).map(([k,v])=>[k,v.items.length])), load: M.S.loadSeconds } }''')

@@ -9,11 +9,11 @@ from where, how to make the page again, and what the next lands will reuse. Firs
 | Folder | What is in it |
 |---|---|
 | `game/shared/` | What every land will share: the witches' bridge (Coven's Io and Kore in this game), Kore's face veil, the flying pose, her cheaper cloth, the look (Coven's dusk), the four Look A trees (`trees/`), the wind and gusts (in `ea_patches.mjs`), the test panel, the frame cap (`pacer.js`), the ground textures' maker |
-| `game/home-isle/` | Home Isle's own pieces: the page (`page.html`, `isle_play.js`), the land (`isle_world.js`), what grows where (`isle_place.js`), the open sea (`isle_sea.js`), and the island cut from his map (`isle_data.js`, made by the cutter, never edited by hand) |
+| `game/home-isle/` | Home Isle's own pieces: the page (`page.html`, `isle_play.js`), the land (`isle_world.js`), what grows where (`isle_place.js`), the open sea (`isle_sea.js`), the island cut from his map (`isle_data.js`, made by the cutter, never edited by hand); from step 2, where the landmarks stand (`isle_layout.js`) and the landmarks themselves (`isle_marks.js`) |
 | `tools/home-isle/` | `setup.sh` (gets a work folder ready, once), `build.mjs` (makes the page), `cut_home_isle.py` (cuts the island from his map), `land_picture.py` and `make_sheet.py` (the pictures) |
 | `build/home-isle.html` | The page: one file, about 9.5 MB, opens with no internet. Phone: Chrome. Laptop: Edge |
 | `tests/home-isle/` | The checks, driven by hand in a browser with no screen, and their results (`results-*.json`, `results-pacer.txt`) |
-| `docs/home-isle/step-1/` | The proof: the sheet, each picture, the maps, the report |
+| `docs/home-isle/step-1/`, `step-2/` | The proof of each step: the sheet, each picture, the maps, the report |
 
 ## What comes from where
 
@@ -45,6 +45,21 @@ Each change must be found exactly once, or the build stops and says which. Each 
 game could change what is built (the build will stop if a change no longer fits).
 
 What belongs to this repo already: the Look A tree models (`game/shared/trees/`), every file in `game/`, the cutter.
+
+## The landmarks (Home Isle, step 2)
+
+- **Where:** `isle_layout.js` reads Eleven Altars' own `layout.js` (the Moonstair, the Windneedle, the wells, the Drift,
+  the falls and the cave, Elderhollow, Thimble Cottage, the Wellstair, the observatory, the mesas) and `world.js` (the
+  eleven little altars) at build time and puts each at its one-third spot. Pieces of one structure keep their full-size
+  distances from it. A few spots are nudged so full-size pieces fit; the list is `NUDGES` in that file.
+- **What:** `isle_marks.js` builds each landmark with Eleven Altars' own code (`landmarks.js`, and `altars.js` for the
+  little altars), full size, with its own solid shapes for walking, climbing and standing. `ea_patches.mjs` lets
+  `landmarks.js`'s pieces out and fixes two of its solid shapes that blocked its own stairs (marked "Altars:").
+- **The ground:** `isle_world.js` levels the ground under each full-size structure, digs the Wellstair's shaft and the
+  Hidden Library's cave at full size, widens the falls' plateau and the gorge's head, and keeps the shaft dry.
+- **Cheaper far off:** each landmark has three simpler copies made when the page starts (meshoptimizer, already in
+  Coven's files for the witches' lighter levels), shown from where their error is under about one dot on the screen.
+- **The look:** a colour grade on Eleven Altars' own landmark material (`covenMat` in `isle_marks.js`).
 
 ## Making the page again
 
