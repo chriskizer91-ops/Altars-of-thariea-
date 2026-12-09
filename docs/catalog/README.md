@@ -81,3 +81,16 @@ it is Claude's proposal; nothing in it is decided.
 
 To change the plan, edit the two tables at the top of `source/level_plan.py` (which spell is learned where and from
 what; which gear is found at which level) and run it again from this folder.
+
+## Changes on Dec 9, 2026 (after Home Isle's altar was built and its balance checked)
+
+Christopher: "Yes, you can put all three to work." and, on candles, "we need to add room so that when someone is
+building their altar, like setting it up how they want, they can have a bunch of candles."
+
+- **Long Reach (Briar crowns) moved from level 1 to level 2**, so level 1 has three teaching pieces for its altar of
+  three.
+- **Candles have their own holders beside the pieces.** The Level plan's candle columns are new. How many holders (as
+  many as pieces) and what a candle gives (1 flame) are Claude's proposals: he has not said what candles count as.
+- **A level's altar needs a named altar piece of its own land** (the Level plan's "The altar needs" column), so a land
+  cannot be out-levelled.
+

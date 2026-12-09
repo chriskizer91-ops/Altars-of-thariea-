@@ -1,21 +1,21 @@
-Level,Land,Rite that closes the land,Pieces the altar holds,Gear found,Spells and abilities to learn,How many,Flames all passives so far would cost,Flames if a third of the altar is tall candles,Gate
-1,Home Isle,,3,"Crescent Herb Knife, Moon Sickle, Rabbit's Tooth","Emberleaf (Io), Gale Knot (Kore), Long Reach (both), Lunar Mend (Io)",4,2,3,
-2,Home Isle,,4,"Bone Bangle, Briar Sickle, Ember Bangle, Leather Bracers, Moon Locket","Bramble Cradle (Io), Hearthheart (both), Moon's Tithe (both), Rootsnare (both), Thorn Waltz (Kore)",5,10,3,
-3,Home Isle,Home Isle's six rites,5,"Cinder Crescent, Moonsilver Knife, Ossuary Scythe, Silver Thimble","Eager Hands (both), Evergreen (both), Last Laugh (Kore), Tidewhisper (Io), Waken the Blade (both)",5,33,3,
-4,Mirrormere,,6,"Heron-Bill Knife, Reed Necklace","Crescent Blades (Io), Crescent Cut (Io), Stillwater (both), Undertow (both)",4,36,6,
-5,Mirrormere,The Rite of the Still Mere,7,"Pearl-Shell Bangle, Tide Crescent","Lamp-Keeper (both), Silverleaf Salve (Io), Tide Ward (both)",3,42,6,"Gate 1: two sub-bosses, then a boss"
-6,Bogmire Fen,,8,"Bog Oak Knife, Eel-Skin Cord","Foxfire Lure (Kore), Moth Feint (Io), Steady Hands (both)",3,45,6,
-7,Bogmire Fen,The Rite of the Rush-Lights,9,"Bellmaker's Sickle, Thornwood Staff","Attack Taunt (Kore), Featherweight (both), Heal Taunt (Kore), Root Ward (both), Thornwake (Io)",5,51,9,
-8,Heartwood,,10,"Acorn Knife, Oakleaf Ring","Bramblewhip (Kore), Shepherd (both)",2,58,9,
-9,Heartwood,The Rite of the Rings,11,"Bell Bangle, Chiming Bracers, Sapwood Staff","Bellringer (both), Oakheart (both), Rootbound Return (Io)",3,67,9,
-10,Northwood,The Owl's Rite,12,"Antler Bangle, Antler Scythe, Wolf's-Tooth Scythe","Elderwood Guardian (Io), Hollow Ward (both), Hush (Io), Kindred (both), Long Prayer (Io), Reaping Arc (Kore), Thread-Sight (both)",7,84,12,"Gate 2: two sub-bosses, then a boss"
-11,Harvest Downs,,13,Reaper's Scythe,"Harvest Moon (Io), Jester's Luck (Kore), Poppy Sleep (Io)",3,89,12,
-12,Harvest Downs,The Rite of the Last Sheaf,14,"Moonpetal Staff, Moth Brooch","Gale Ward (both), Moonflower Garden (Io), Moonsteel (Io), Second Wind (both)",4,105,12,
-13,Stormwall,,15,"Gull-Wing Necklace, Sea-Glass Knife","Skylark (both), Spindrift (Io), Squall (Kore)",3,108,15,
-14,Stormwall,The Rite of the Lamp Room,16,,"Cling (both), Lantern Heart (Io), Moonlight (Io)",3,115,15,
-15,Frostcrown,The Rite of the Frozen Rings,17,"Frost Scythe, Hoarfrost Bell","Echo (Io), Ember Ward (both), Envoi (Io), Hearth-Warmth (both), Rimebite (both), Toll (both)",6,129,15,"Gate 3: two sub-bosses, then a boss"
-16,Red Mesas,,18,Sun-Bronze Knife,"Brass Flare (Io), Bright Tithe (both), Hollowmark (Kore)",3,133,18,
-17,Red Mesas,The Rite of Echoes,19,,"Fate's Thread (Kore), Moon Ward (both)",2,143,18,
-18,Glass Desert,,20,"Astrolabe Bangle, Glass Knife","Glasswind (Kore), Shardstep (Io), Starwise (both)",3,146,18,
-19,Glass Desert,The Rite of the Glass,21,Noon Crescent,"Heat-Shimmer (both), Quickening (both)",2,155,21,
-20,Heartisle,The Rite of Ten Roots,22,"First Crescent, Hollow Scythe","Final Bow (Kore), Half-Hour (both), Heartfire Cut (Io), Tenfold (both), Unseen (Kore), Watcher's Grace (both)",6,200,21,"The last gate: easy, medium, hard or crazy, then the final fight"
+Level,Land,Rite that closes the land,Pieces the altar holds,Gear found,Spells and abilities to learn,How many,Candle holders (proposal),Flames all passives so far would cost,"Flames if every holder so far holds a candle (proposal: 4 to start, 1 each)",The altar needs,Gate
+1,Home Isle,,3,"Crescent Herb Knife, Moon Sickle, Rabbit's Tooth","Emberleaf (Io), Gale Knot (Kore), Lunar Mend (Io)",3,3,0,7,a named altar piece of Home Isle,
+2,Home Isle,,4,"Bone Bangle, Briar Sickle, Ember Bangle, Leather Bracers, Moon Locket","Bramble Cradle (Io), Hearthheart (both), Long Reach (both), Moon's Tithe (both), Rootsnare (both), Thorn Waltz (Kore)",6,4,10,11,a named altar piece of Home Isle,
+3,Home Isle,Home Isle's six rites,5,"Cinder Crescent, Moonsilver Knife, Ossuary Scythe, Silver Thimble","Eager Hands (both), Evergreen (both), Last Laugh (Kore), Tidewhisper (Io), Waken the Blade (both)",5,5,33,16,a named altar piece of Home Isle,
+4,Mirrormere,,6,"Heron-Bill Knife, Reed Necklace","Crescent Blades (Io), Crescent Cut (Io), Stillwater (both), Undertow (both)",4,6,36,22,a named altar piece of Mirrormere,
+5,Mirrormere,The Rite of the Still Mere,7,"Pearl-Shell Bangle, Tide Crescent","Lamp-Keeper (both), Silverleaf Salve (Io), Tide Ward (both)",3,7,42,29,a named altar piece of Mirrormere,"Gate 1: two sub-bosses, then a boss"
+6,Bogmire Fen,,8,"Bog Oak Knife, Eel-Skin Cord","Foxfire Lure (Kore), Moth Feint (Io), Steady Hands (both)",3,8,45,37,a named altar piece of Bogmire Fen,
+7,Bogmire Fen,The Rite of the Rush-Lights,9,"Bellmaker's Sickle, Thornwood Staff","Attack Taunt (Kore), Featherweight (both), Heal Taunt (Kore), Root Ward (both), Thornwake (Io)",5,9,51,46,a named altar piece of Bogmire Fen,
+8,Heartwood,,10,"Acorn Knife, Oakleaf Ring","Bramblewhip (Kore), Shepherd (both)",2,10,58,56,a named altar piece of Heartwood,
+9,Heartwood,The Rite of the Rings,11,"Bell Bangle, Chiming Bracers, Sapwood Staff","Bellringer (both), Oakheart (both), Rootbound Return (Io)",3,11,67,67,a named altar piece of Heartwood,
+10,Northwood,The Owl's Rite,12,"Antler Bangle, Antler Scythe, Wolf's-Tooth Scythe","Elderwood Guardian (Io), Hollow Ward (both), Hush (Io), Kindred (both), Long Prayer (Io), Reaping Arc (Kore), Thread-Sight (both)",7,12,84,79,a named altar piece of Northwood,"Gate 2: two sub-bosses, then a boss"
+11,Harvest Downs,,13,Reaper's Scythe,"Harvest Moon (Io), Jester's Luck (Kore), Poppy Sleep (Io)",3,13,89,92,a named altar piece of Harvest Downs,
+12,Harvest Downs,The Rite of the Last Sheaf,14,"Moonpetal Staff, Moth Brooch","Gale Ward (both), Moonflower Garden (Io), Moonsteel (Io), Second Wind (both)",4,14,105,106,a named altar piece of Harvest Downs,
+13,Stormwall,,15,"Gull-Wing Necklace, Sea-Glass Knife","Skylark (both), Spindrift (Io), Squall (Kore)",3,15,108,121,a named altar piece of Stormwall,
+14,Stormwall,The Rite of the Lamp Room,16,,"Cling (both), Lantern Heart (Io), Moonlight (Io)",3,16,115,137,a named altar piece of Stormwall,
+15,Frostcrown,The Rite of the Frozen Rings,17,"Frost Scythe, Hoarfrost Bell","Echo (Io), Ember Ward (both), Envoi (Io), Hearth-Warmth (both), Rimebite (both), Toll (both)",6,17,129,154,a named altar piece of Frostcrown,"Gate 3: two sub-bosses, then a boss"
+16,Red Mesas,,18,Sun-Bronze Knife,"Brass Flare (Io), Bright Tithe (both), Hollowmark (Kore)",3,18,133,172,a named altar piece of Red Mesas,
+17,Red Mesas,The Rite of Echoes,19,,"Fate's Thread (Kore), Moon Ward (both)",2,19,143,191,a named altar piece of Red Mesas,
+18,Glass Desert,,20,"Astrolabe Bangle, Glass Knife","Glasswind (Kore), Shardstep (Io), Starwise (both)",3,20,146,211,a named altar piece of Glass Desert,
+19,Glass Desert,The Rite of the Glass,21,Noon Crescent,"Heat-Shimmer (both), Quickening (both)",2,21,155,232,a named altar piece of Glass Desert,
+20,Heartisle,The Rite of Ten Roots,22,"First Crescent, Hollow Scythe","Final Bow (Kore), Half-Hour (both), Heartfire Cut (Io), Tenfold (both), Unseen (Kore), Watcher's Grace (both)",6,22,200,254,a named altar piece of Heartisle,"The last gate: easy, medium, hard or crazy, then the final fight"

@@ -19,7 +19,7 @@ GAP = 'NEEDS A PIECE: this land has no named altar piece of this group yet'
 # spell -> (level, teacher). Teacher follows the group rule; a blade art stays on its blade; a few stay on a small wearable.
 T = {
  # Home Isle 1-3 (Eleven Altars' built workshop pieces are used as Home Isle's)
- 'Emberleaf': (1, 'Crystal cluster'), 'Gale Knot': (1, 'Moonstones'), 'Long Reach': (1, 'Briar crowns'), 'Lunar Mend': (1, 'Lilac blossom'),
+ 'Emberleaf': (1, 'Crystal cluster'), 'Gale Knot': (1, 'Moonstones'), 'Long Reach': (2, 'Briar crowns'), 'Lunar Mend': (1, 'Lilac blossom'),
  'Rootsnare': (2, 'Bowl of moonstones'), 'Thorn Waltz': (2, 'Briar Sickle (blade)'), 'Hearthheart': (2, 'Galaxy pot'), "Moon's Tithe": (2, 'Brass crescents'), 'Bramble Cradle': (2, 'Leather Bracers (worn)'),
  'Tidewhisper': (3, 'Galaxy jar'), 'Waken the Blade': (3, 'Little crescent knives'), 'Last Laugh': (3, 'Splintered shards'), 'Evergreen': (3, 'Potion bottle'), 'Eager Hands': (3, 'Silver Thimble (worn)'),
  # Mirrormere 4-5
@@ -95,15 +95,17 @@ for r in sorted(kept_gear, key=lambda r: (G[r['Name']], r['Name'])):
     grows.append((G[n], nn, r['Kind in the new game'], r['For'], LAND_OF[G[n]], ', '.join(t), r['Strength while worn'], '; '.join(note)))
 W('12-gear-by-level.csv', ['Level', 'Gear', 'Kind', 'For', 'Land', 'Teaches (proposal)', 'Strength while worn', 'Notes'], grows)
 
-plan = []; cum_fl = 0
+# Dec 9, 2026: candles have their own holders beside the pieces (Christopher: "we need to add room so that ... they can have a
+# bunch of candles"). How many and what a candle gives are the coordinator's proposal: as many holders as pieces, 1 flame each.
+plan = []; cum_fl = 0; cum_candles = 0; START_FLAMES = 4
 for lv in range(1, 21):
     land = LAND_OF[lv]; here = [r for r in rows if r[0] == lv]; cum_fl += sum(r[8] or 0 for r in here)
     a, b = [(x, y) for n, x, y in LANDS if n == land][0]
     gate = {5: 'Gate 1: two sub-bosses, then a boss', 10: 'Gate 2: two sub-bosses, then a boss', 15: 'Gate 3: two sub-bosses, then a boss', 20: 'The last gate: easy, medium, hard or crazy, then the final fight'}.get(lv, '')
-    slots = lv + 2; tall = slots // 3
+    slots = lv + 2; cum_candles += slots
     plan.append((lv, land, RITE[land] if lv == b else '', slots, ', '.join(g[1] for g in grows if g[0] == lv), ', '.join(f"{r[1]} ({r[2]})" for r in here), len(here),
-                 cum_fl, tall * 3, gate))
-W('10-level-plan.csv', ['Level', 'Land', 'Rite that closes the land', 'Pieces the altar holds', 'Gear found', 'Spells and abilities to learn', 'How many', 'Flames all passives so far would cost', 'Flames if a third of the altar is tall candles', 'Gate'], plan)
+                 slots, cum_fl, START_FLAMES + cum_candles, f"a named altar piece of {land}", gate))
+W('10-level-plan.csv', ['Level', 'Land', 'Rite that closes the land', 'Pieces the altar holds', 'Gear found', 'Spells and abilities to learn', 'How many', 'Candle holders (proposal)', 'Flames all passives so far would cost', 'Flames if every holder so far holds a candle (proposal: 4 to start, 1 each)', 'The altar needs', 'Gate'], plan)
 
 # the findings
 gaps = [(r[0], r[5], r[1], next(s['Teacher in the new game'] for s in live if s['Name'] == r[1])) for r in rows if r[6] == GAP]
@@ -124,8 +126,10 @@ F = [
   'Kore has far fewer of her own. Coven gave her 5 moves against Io\'s 14. If that feels thin, some shared passives or new Kore spells could be hers alone.'),
  ('Kore\'s blades', 'Kore finds a new blade at levels ' + ', '.join(str(g[0]) for g in grows if g[3] == 'Kore' and g[2].startswith('Blade')) + '; Io at levels ' + ', '.join(str(g[0]) for g in grows if g[3] == 'Io' and g[2].startswith('Blade')) + '.',
   'Kore has nothing new between 15 and 20 (Red Mesas and the Glass Desert), where Io gets three.'),
- ('Flames', f"By level 20 all the passives together would cost {cum_fl} flames. An altar of 22 pieces with a third of them tall candles gives {22 // 3 * 3}.",
-  'So the player always chooses which few passives to light, which is how Eleven Altars meant it. The numbers per level are on the Level plan.'),
+ ('Flames', f"By level 20 all the passives together would cost {cum_fl} flames. Candles now have their own holders beside the pieces (your Dec 9 words: room for a bunch of candles). With as many holders as pieces and 1 flame a candle, every holder filled gives {START_FLAMES + cum_candles} flames by level 20, and 16 by level 3 against 35 to 38 of passives on Home Isle.",
+  'How many holders an altar has and what a candle gives are proposals: you said you do not know yet what candles will count as. Early on the player chooses which few passives to light; by the end nearly all could be lit. If that is too many, a candle could give less in later lands, or holders could grow more slowly.'),
+ ('A level needs its land', "A level's altar needs a named altar piece of its own land standing on it (your yes on Dec 9). So Home Isle stops at level 3 however much XP is earned; level 4 waits for Mirrormere.",
+  'XP earned past that still teaches what stands on the altars and is worn. Every land needs at least one named piece for each of its levels: see the first row.'),
  ('Altar pieces with nothing to teach yet', f"{len(free)} named pieces teach nothing in this plan: " + ', '.join(free) + '.',
   'They still give their group\'s strength. Some could take a spell from a crowded level.'),
  ('Always known', f"{len(always)} things are known from the start: " + ', '.join(always) + '.', 'As you decided for the costume skills; the rest were already "always known" in Eleven Altars.'),
