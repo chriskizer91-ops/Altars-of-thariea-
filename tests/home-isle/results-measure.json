@@ -1,0 +1,2844 @@
+{
+ "phone": {
+  "rows": [
+   {
+    "tris": 1720768,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1802043,
+    "calls": 202,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1654734,
+    "calls": 148,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1586869,
+    "calls": 138,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1839706,
+    "calls": 206,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1821107,
+    "calls": 197,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1654625,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1716362,
+    "calls": 159,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1740259,
+    "calls": 193,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1760212,
+    "calls": 181,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1804773,
+    "calls": 162,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1797772,
+    "calls": 179,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1798647,
+    "calls": 200,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1712778,
+    "calls": 166,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1637680,
+    "calls": 129,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1757655,
+    "calls": 190,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1820206,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1905022,
+    "calls": 215,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1781915,
+    "calls": 162,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1744876,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1857086,
+    "calls": 191,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1874663,
+    "calls": 201,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1771552,
+    "calls": 165,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1738490,
+    "calls": 157,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1781989,
+    "calls": 190,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1774782,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1688543,
+    "calls": 162,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1667759,
+    "calls": 166,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1816929,
+    "calls": 187,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1744927,
+    "calls": 169,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1756766,
+    "calls": 163,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1829275,
+    "calls": 182,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1037539,
+    "calls": 136,
+    "witches": 688014,
+    "x": 445,
+    "z": -250,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1688539,
+    "calls": 152,
+    "witches": 1029120,
+    "x": 445,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 849134,
+    "calls": 66,
+    "witches": 688014,
+    "x": 445,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1772866,
+    "calls": 205,
+    "witches": 1029120,
+    "x": 445,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1822200,
+    "calls": 188,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1816781,
+    "calls": 206,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1720019,
+    "calls": 170,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1724067,
+    "calls": 154,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1817254,
+    "calls": 185,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1770173,
+    "calls": 190,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1698214,
+    "calls": 168,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1715799,
+    "calls": 162,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1866131,
+    "calls": 182,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1827842,
+    "calls": 178,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1804944,
+    "calls": 170,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1838631,
+    "calls": 179,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1891477,
+    "calls": 189,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1780084,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1769075,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1903740,
+    "calls": 195,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1779507,
+    "calls": 174,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1753387,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1746311,
+    "calls": 164,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1786793,
+    "calls": 198,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1745622,
+    "calls": 176,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1790119,
+    "calls": 195,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1814270,
+    "calls": 174,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1806339,
+    "calls": 162,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1770243,
+    "calls": 175,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1751317,
+    "calls": 174,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1735211,
+    "calls": 173,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1779478,
+    "calls": 172,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1765435,
+    "calls": 177,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1723969,
+    "calls": 163,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1541752,
+    "calls": 116,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1846821,
+    "calls": 183,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1794632,
+    "calls": 173,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1751539,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1811629,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1884325,
+    "calls": 204,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1777597,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1741079,
+    "calls": 138,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1812003,
+    "calls": 167,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1883353,
+    "calls": 214,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1683969,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1597527,
+    "calls": 110,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1674822,
+    "calls": 134,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1805180,
+    "calls": 218,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1519849,
+    "calls": 108,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1652036,
+    "calls": 197,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1646465,
+    "calls": 166,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1638143,
+    "calls": 132,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1761198,
+    "calls": 175,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1793663,
+    "calls": 192,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1827191,
+    "calls": 185,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1775130,
+    "calls": 165,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1843976,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1814518,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1854809,
+    "calls": 179,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1846907,
+    "calls": 181,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1790757,
+    "calls": 169,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1805195,
+    "calls": 200,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1775814,
+    "calls": 192,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1741325,
+    "calls": 167,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1829427,
+    "calls": 164,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1892773,
+    "calls": 181,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1888803,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1835521,
+    "calls": 175,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1630311,
+    "calls": 156,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1630296,
+    "calls": 157,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1554189,
+    "calls": 135,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1605339,
+    "calls": 136,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1525617,
+    "calls": 131,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1644409,
+    "calls": 200,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1694309,
+    "calls": 182,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1591678,
+    "calls": 121,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1681269,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1692050,
+    "calls": 190,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1774307,
+    "calls": 200,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1736710,
+    "calls": 161,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1737089,
+    "calls": 157,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1773731,
+    "calls": 178,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1782627,
+    "calls": 194,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1759058,
+    "calls": 175,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1752777,
+    "calls": 160,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1806323,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1808884,
+    "calls": 197,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1832066,
+    "calls": 191,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   }
+  ],
+  "load_s": 11.8,
+  "spots": [
+   [
+    -590,
+    -365,
+    "island"
+   ],
+   [
+    -245,
+    -365,
+    "island"
+   ],
+   [
+    -15,
+    -365,
+    "island"
+   ],
+   [
+    215,
+    -365,
+    "island"
+   ],
+   [
+    -590,
+    -250,
+    "island"
+   ],
+   [
+    -360,
+    -250,
+    "island"
+   ],
+   [
+    -130,
+    -250,
+    "valley"
+   ],
+   [
+    100,
+    -250,
+    "valley"
+   ],
+   [
+    445,
+    -250,
+    "island"
+   ],
+   [
+    -475,
+    -135,
+    "island"
+   ],
+   [
+    -245,
+    -135,
+    "valley"
+   ],
+   [
+    -15,
+    -135,
+    "valley"
+   ],
+   [
+    215,
+    -135,
+    "valley"
+   ],
+   [
+    445,
+    -135,
+    "island"
+   ],
+   [
+    -360,
+    -20,
+    "island"
+   ],
+   [
+    -15,
+    -20,
+    "valley"
+   ],
+   [
+    215,
+    -20,
+    "valley"
+   ],
+   [
+    445,
+    -20,
+    "island"
+   ],
+   [
+    675,
+    -20,
+    "island"
+   ],
+   [
+    905,
+    -20,
+    "island"
+   ],
+   [
+    -475,
+    95,
+    "island"
+   ],
+   [
+    -245,
+    95,
+    "valley"
+   ],
+   [
+    100,
+    95,
+    "valley"
+   ],
+   [
+    -245,
+    210,
+    "valley"
+   ],
+   [
+    -15,
+    210,
+    "valley"
+   ],
+   [
+    215,
+    210,
+    "valley"
+   ],
+   [
+    -475,
+    325,
+    "island"
+   ],
+   [
+    -245,
+    325,
+    "island"
+   ],
+   [
+    -15,
+    325,
+    "valley"
+   ],
+   [
+    215,
+    325,
+    "island"
+   ]
+  ],
+  "start": {
+   "tris": 1792343,
+   "calls": 178,
+   "witches": 1029120
+  },
+  "start_no_witches": {
+   "tris": 468223,
+   "calls": 82,
+   "witches": 0
+  },
+  "air": {
+   "tris": 1025801,
+   "calls": 126,
+   "witches": 688014
+  },
+  "secs_part0": 77,
+  "errors_part0": [],
+  "views": 120,
+  "mean": 1744800,
+  "calls_mean": 171,
+  "heaviest": [
+   {
+    "tris": 1905022,
+    "calls": 215,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1903740,
+    "calls": 195,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1892773,
+    "calls": 181,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   }
+  ],
+  "lightest": {
+   "tris": 849134,
+   "calls": 66,
+   "witches": 688014,
+   "x": 445,
+   "z": -250,
+   "yaw": 3.14159,
+   "where": "island",
+   "part": 0
+  },
+  "secs_part1": 76,
+  "errors_part1": []
+ },
+ "laptop": {
+  "rows": [
+   {
+    "tris": 2188789,
+    "calls": 203,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2181682,
+    "calls": 227,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1797044,
+    "calls": 160,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1677791,
+    "calls": 146,
+    "witches": 1029120,
+    "x": -590,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2386341,
+    "calls": 222,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2262556,
+    "calls": 213,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1768236,
+    "calls": 154,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2034564,
+    "calls": 179,
+    "witches": 1029120,
+    "x": -245,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2064049,
+    "calls": 213,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2294918,
+    "calls": 196,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2441781,
+    "calls": 171,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2322226,
+    "calls": 194,
+    "witches": 1029120,
+    "x": -15,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2344529,
+    "calls": 218,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1975825,
+    "calls": 184,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1679334,
+    "calls": 142,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2170474,
+    "calls": 207,
+    "witches": 1029120,
+    "x": 215,
+    "z": -365,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2327199,
+    "calls": 206,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2716253,
+    "calls": 234,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2437737,
+    "calls": 174,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2318536,
+    "calls": 157,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2581379,
+    "calls": 209,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2577635,
+    "calls": 220,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2296264,
+    "calls": 175,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2432689,
+    "calls": 174,
+    "witches": 1029120,
+    "x": -360,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2474230,
+    "calls": 211,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2326751,
+    "calls": 202,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1944128,
+    "calls": 178,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2045154,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -130,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2600053,
+    "calls": 208,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2198962,
+    "calls": 189,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2108142,
+    "calls": 181,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2511777,
+    "calls": 202,
+    "witches": 1029120,
+    "x": 100,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1627012,
+    "calls": 153,
+    "witches": 688014,
+    "x": 445,
+    "z": -250,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 1980600,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 445,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 956894,
+    "calls": 78,
+    "witches": 688014,
+    "x": 445,
+    "z": -250,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2300550,
+    "calls": 223,
+    "witches": 1029120,
+    "x": 445,
+    "z": -250,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2437340,
+    "calls": 203,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2444767,
+    "calls": 223,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2294492,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2030949,
+    "calls": 168,
+    "witches": 1029120,
+    "x": -475,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2484718,
+    "calls": 203,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2442071,
+    "calls": 210,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2051326,
+    "calls": 185,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 1914416,
+    "calls": 176,
+    "witches": 1029120,
+    "x": -245,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2539131,
+    "calls": 202,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2574078,
+    "calls": 197,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2563613,
+    "calls": 187,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2453376,
+    "calls": 199,
+    "witches": 1029120,
+    "x": -15,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2663819,
+    "calls": 205,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 0,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2280471,
+    "calls": 183,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2272416,
+    "calls": 187,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2675095,
+    "calls": 210,
+    "witches": 1029120,
+    "x": 215,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 0
+   },
+   {
+    "tris": 2466448,
+    "calls": 194,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2269861,
+    "calls": 167,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2367749,
+    "calls": 176,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2437747,
+    "calls": 220,
+    "witches": 1029120,
+    "x": 445,
+    "z": -135,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2402601,
+    "calls": 198,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2431416,
+    "calls": 214,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2513818,
+    "calls": 195,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2619242,
+    "calls": 178,
+    "witches": 1029120,
+    "x": -360,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2242630,
+    "calls": 192,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2255239,
+    "calls": 195,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2410670,
+    "calls": 195,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2377099,
+    "calls": 194,
+    "witches": 1029120,
+    "x": -15,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2176576,
+    "calls": 196,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2123008,
+    "calls": 182,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1957154,
+    "calls": 129,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2646263,
+    "calls": 205,
+    "witches": 1029120,
+    "x": 215,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2309030,
+    "calls": 188,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2278364,
+    "calls": 162,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2480524,
+    "calls": 185,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2566272,
+    "calls": 221,
+    "witches": 1029120,
+    "x": 445,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2438694,
+    "calls": 181,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2492880,
+    "calls": 151,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2295903,
+    "calls": 176,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2558833,
+    "calls": 232,
+    "witches": 1029120,
+    "x": 675,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1997340,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1864034,
+    "calls": 122,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1835112,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2196050,
+    "calls": 238,
+    "witches": 1029120,
+    "x": 905,
+    "z": -20,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1553074,
+    "calls": 121,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1849678,
+    "calls": 216,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1723516,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1804682,
+    "calls": 148,
+    "witches": 1029120,
+    "x": -475,
+    "z": 95,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2265207,
+    "calls": 188,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2499664,
+    "calls": 210,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2461019,
+    "calls": 203,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2135833,
+    "calls": 185,
+    "witches": 1029120,
+    "x": -245,
+    "z": 95,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2542782,
+    "calls": 184,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2455229,
+    "calls": 188,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2596590,
+    "calls": 196,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2543227,
+    "calls": 198,
+    "witches": 1029120,
+    "x": 100,
+    "z": 95,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2418322,
+    "calls": 179,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2281877,
+    "calls": 215,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2240184,
+    "calls": 206,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2359782,
+    "calls": 180,
+    "witches": 1029120,
+    "x": -245,
+    "z": 210,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2483620,
+    "calls": 174,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2697200,
+    "calls": 195,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2713471,
+    "calls": 202,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2639456,
+    "calls": 190,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1906074,
+    "calls": 169,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1948330,
+    "calls": 177,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1959584,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2059646,
+    "calls": 148,
+    "witches": 1029120,
+    "x": 215,
+    "z": 210,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 1548806,
+    "calls": 145,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1811250,
+    "calls": 217,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1729168,
+    "calls": 207,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 1600128,
+    "calls": 134,
+    "witches": 1029120,
+    "x": -475,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2026088,
+    "calls": 161,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2085575,
+    "calls": 205,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2269446,
+    "calls": 217,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2090050,
+    "calls": 171,
+    "witches": 1029120,
+    "x": -245,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2352193,
+    "calls": 170,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 0,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2313076,
+    "calls": 196,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2281068,
+    "calls": 212,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2198445,
+    "calls": 193,
+    "witches": 1029120,
+    "x": -15,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2277569,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 0,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2377657,
+    "calls": 188,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2293909,
+    "calls": 216,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 3.14159,
+    "where": "island",
+    "part": 1
+   },
+   {
+    "tris": 2384676,
+    "calls": 208,
+    "witches": 1029120,
+    "x": 215,
+    "z": 325,
+    "yaw": 4.71239,
+    "where": "island",
+    "part": 1
+   }
+  ],
+  "load_s": 12.5,
+  "spots": [
+   [
+    -590,
+    -365,
+    "island"
+   ],
+   [
+    -245,
+    -365,
+    "island"
+   ],
+   [
+    -15,
+    -365,
+    "island"
+   ],
+   [
+    215,
+    -365,
+    "island"
+   ],
+   [
+    -590,
+    -250,
+    "island"
+   ],
+   [
+    -360,
+    -250,
+    "island"
+   ],
+   [
+    -130,
+    -250,
+    "valley"
+   ],
+   [
+    100,
+    -250,
+    "valley"
+   ],
+   [
+    445,
+    -250,
+    "island"
+   ],
+   [
+    -475,
+    -135,
+    "island"
+   ],
+   [
+    -245,
+    -135,
+    "valley"
+   ],
+   [
+    -15,
+    -135,
+    "valley"
+   ],
+   [
+    215,
+    -135,
+    "valley"
+   ],
+   [
+    445,
+    -135,
+    "island"
+   ],
+   [
+    -360,
+    -20,
+    "island"
+   ],
+   [
+    -15,
+    -20,
+    "valley"
+   ],
+   [
+    215,
+    -20,
+    "valley"
+   ],
+   [
+    445,
+    -20,
+    "island"
+   ],
+   [
+    675,
+    -20,
+    "island"
+   ],
+   [
+    905,
+    -20,
+    "island"
+   ],
+   [
+    -475,
+    95,
+    "island"
+   ],
+   [
+    -245,
+    95,
+    "valley"
+   ],
+   [
+    100,
+    95,
+    "valley"
+   ],
+   [
+    -245,
+    210,
+    "valley"
+   ],
+   [
+    -15,
+    210,
+    "valley"
+   ],
+   [
+    215,
+    210,
+    "valley"
+   ],
+   [
+    -475,
+    325,
+    "island"
+   ],
+   [
+    -245,
+    325,
+    "island"
+   ],
+   [
+    -15,
+    325,
+    "valley"
+   ],
+   [
+    215,
+    325,
+    "island"
+   ]
+  ],
+  "start": {
+   "tris": 2508788,
+   "calls": 196,
+   "witches": 1029120
+  },
+  "start_no_witches": {
+   "tris": 1184668,
+   "calls": 100,
+   "witches": 0
+  },
+  "air": {
+   "tris": 1545330,
+   "calls": 144,
+   "witches": 688014
+  },
+  "secs_part0": 111,
+  "errors_part0": [],
+  "views": 120,
+  "mean": 2243849,
+  "calls_mean": 187,
+  "heaviest": [
+   {
+    "tris": 2716253,
+    "calls": 234,
+    "witches": 1029120,
+    "x": -590,
+    "z": -250,
+    "yaw": 1.5708,
+    "where": "island",
+    "part": 0
+   },
+   {
+    "tris": 2713471,
+    "calls": 202,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 3.14159,
+    "where": "valley",
+    "part": 1
+   },
+   {
+    "tris": 2697200,
+    "calls": 195,
+    "witches": 1029120,
+    "x": -15,
+    "z": 210,
+    "yaw": 1.5708,
+    "where": "valley",
+    "part": 1
+   }
+  ],
+  "lightest": {
+   "tris": 956894,
+   "calls": 78,
+   "witches": 688014,
+   "x": 445,
+   "z": -250,
+   "yaw": 3.14159,
+   "where": "island",
+   "part": 0
+  },
+  "secs_part1": 112,
+  "errors_part1": []
+ }
+}

@@ -1,0 +1,81 @@
+# How the game is built (plain words)
+
+Altars of Thariea is built from pieces of Christopher's two older games and the test meadow. This page says what comes
+from where, how to make the page again, and what the next lands will reuse. First written for Home Isle, step 1
+(Dec 8, 2026).
+
+## The folders
+
+| Folder | What is in it |
+|---|---|
+| `game/shared/` | What every land will share: the witches' bridge (Coven's Io and Kore in this game), Kore's face veil, the flying pose, her cheaper cloth, the look (Coven's dusk), the four Look A trees (`trees/`), the wind and gusts (in `ea_patches.mjs`), the test panel, the frame cap (`pacer.js`), the ground textures' maker |
+| `game/home-isle/` | Home Isle's own pieces: the page (`page.html`, `isle_play.js`), the land (`isle_world.js`), what grows where (`isle_place.js`), the open sea (`isle_sea.js`), and the island cut from his map (`isle_data.js`, made by the cutter, never edited by hand) |
+| `tools/home-isle/` | `setup.sh` (gets a work folder ready, once), `build.mjs` (makes the page), `cut_home_isle.py` (cuts the island from his map), `land_picture.py` and `make_sheet.py` (the pictures) |
+| `build/home-isle.html` | The page: one file, about 9.5 MB, opens with no internet. Phone: Chrome. Laptop: Edge |
+| `tests/home-isle/` | The checks, driven by hand in a browser with no screen, and their results (`results-*.json`, `results-pacer.txt`) |
+| `docs/home-isle/step-1/` | The proof: the sheet, each picture, the maps, the report |
+
+## What comes from where
+
+- **Eleven Altars** (his repo `Io-and-kore-lighting-the-alters-`, read at commit `a04b5ed`): the engine. The region kit
+  that makes a land playable (`regions/region.js`: heights, ground, grass, flowers, the plant kits, water, sky, fireflies,
+  the edge wind), the movement (walk, run, jump, glide, Moonleap, dash, the follow camera), the particles, and the
+  **Moonwood valley itself**: its heights are worked out in the page from its own code (`world.js`), at one third.
+- **Coven of the Moon Faire** (read at commit `0c74ab6`): the map of Aethermoor (its height and ground pictures: Home
+  Isle's outline and heights), the witches (Io and Kore, full detail), the ground textures, the dusk look.
+- **The test meadow** (Cast of Five repo, `experiments/test-meadow/`): how the two were joined and everything added since
+  (Io's 58 cm hat, Kore's face veil, the flying pose, the cheaper cloth, the Look A trees, half the grass, one wind with
+  gusts, Talk, the test panel). Its files were copied into `game/shared/` and `game/home-isle/`.
+- **New for Home Isle:** the island's cut, the join between the island and the valley, the open sea, the sea as the edge,
+  the frame cap ("smooth 30"), and the planting rule that follows Eleven Altars' valley.
+
+## The older games' files are still read at build time
+
+The build reads Eleven Altars' engine and Coven's witch files **from their clones** each time it runs (as the test
+meadow's build did). They are never written to. The few changes this game needs are made to copies while building:
+
+- `game/shared/ea_patches.mjs`: changes to Eleven Altars' `world.js` (the dusk light, the colour-change spot, the wind and
+  gusts, and letting its valley's height function out for Home Isle)
+- `game/shared/glide_patches.mjs`, `cloth_patches.mjs`, `panel_patches.mjs`: changes to Coven's witch files
+
+Each change must be found exactly once, or the build stops and says which. Each is marked with a comment starting
+"Altars:" (the older "Altars (glide)", "(cloth)", "(panel)", "(step 3)" marks are the meadow's own steps, renamed).
+
+**Bringing those files into this repo for good is a later decision for Christopher.** Until then, a newer copy of either
+game could change what is built (the build will stop if a change no longer fits).
+
+What belongs to this repo already: the Look A tree models (`game/shared/trees/`), every file in `game/`, the cutter.
+
+## Making the page again
+
+```
+sh tools/home-isle/setup.sh                 # once: copies Coven's witch files, installs three.js r187 and esbuild
+python3 -I tools/home-isle/cut_home_isle.py # only if the cut changes (writes game/home-isle/isle_data.js)
+node tools/home-isle/build.mjs              # writes build/home-isle.html (under a second)
+```
+
+Setup needs the clones at `/home/claude/chriskizer91-ops/` (Eleven Altars, Coven) and the Cast of Five repo (for Coven's
+make-io and Io's brim). Other places can be given with `ALTARS_EA`, `ALTARS_COVEN`, `ALTARS_VB`, `ALTARS_WORK`.
+
+## How the land is made (Home Isle)
+
+1. **The cutter** (`cut_home_isle.py`) reads Coven's map pictures round atlas spot 420, 2732 (one picture pixel = 40 m on
+   the map) and writes the island at one third: heights (a third, lifted 2 m), kinds of ground, the border (the coast
+   pushed 100 m out to sea), the start, and the spots of Eleven Altars' landmarks and altars. Other land near the frame's
+   edge (the next island along) is sunk under the sea, so the ground never ends in a cut face.
+2. **The page** (`isle_world.js`) asks Eleven Altars' own valley code for the Moonwood's heights at every point inside the
+   rim (about 0.4 million points when it starts). Past the crest, the rim's outer slope falls away as Eleven Altars' own
+   map edit has it (`tools/mapedit/patch_island.py`); where his map's ground is higher, the map's ground is kept, rising
+   from the crest over 40 m. That join is the one made-up part, and it is marked "Altars:".
+3. **Eleven Altars' region kit** then makes it playable, unchanged: smooth heights with detail, ground drawn fine near you
+   and coarse far off, the grass, flowers, plants and trees, the water.
+4. **What grows** (`isle_place.js`): inside the rim, Eleven Altars' valley's own rule (its forest pattern; pines on the
+   rim; willows by its lake; giant glowcaps in its glades; oaks and birches elsewhere), with Coven's Look A trees standing
+   in for its oaks, pines and birches. Outside, his map's kinds of ground; the thorny trees on the windy coast.
+
+## What a later land reuses
+
+Everything in `game/shared/` as it is. A new land needs its own folder like `game/home-isle/`: a cut of the map (a copy
+of the cutter, with its own spot and size), a "place" file (what grows), and a page file (copy `isle_play.js`: it is the
+part that will become the game's one shared page once there are two lands). The build script takes a land's folder;
+`tools/home-isle/build.mjs` is the one to copy until then.

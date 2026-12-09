@@ -1,0 +1,38 @@
+"""panel_run.py: the hidden test panel on the Phone setting (phone-sized window, touch), in the page's own loop: tap the
+corner numbers, check the frame cap switch is there and set to Smooth 30, tap "Run the test", wait for the end, then
+check everything is put back (every switch, the frame cap, where the witches stand). This machine draws about one frame a
+second, so the test's waits are shortened (__PANEL.speed) and its numbers are this machine's, not a phone's.
+Writes tests/home-isle/results-panel.json and two pictures in docs/home-isle/step-1/screenshots/."""
+import json, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from drive import Isle, OUT
+HERE = os.path.dirname(os.path.abspath(__file__)); SH = os.path.join(OUT, 'screenshots')
+SPEED = float(sys.argv[1]) if len(sys.argv) > 1 else 0.06
+STATE = '''() => { const M = __M(); return { io: M.player.pos.toArray().map(v => Math.round(v * 100) / 100), kore: M.ally.pos.toArray().map(v => Math.round(v * 100) / 100),
+  sw: JSON.stringify(__PANEL.sw), cap: M.S.cap, hold: !!M.S.hold, busy: !!M.S.panelBusy, glide: !!M.S.panelGlide, level: M.player.m.level, pr: M.renderer.getPixelRatio(), sky: M.world.sky.material === M.world.skyMat }; }'''
+res = {'speed': SPEED}
+with Isle('phone', (360, 640), touch=True, mobile=True) as m:
+    m.park(30, 40, -2.3, 0.15); m.step(3)
+    m.js('() => { __M().S.snap = false; __M().loop(); }'); time.sleep(3)
+    res['before'] = m.js(STATE); print('before', res['before'], flush=True)
+    m.pg.tap('#stats'); time.sleep(2)
+    res['cap_switch'] = m.js('''() => [...document.querySelectorAll('#tp .seg button[data-k="cap"]')].map(b => b.textContent + (b.classList.contains('on') ? ' (on)' : ''))''')
+    print('cap switch', res['cap_switch'], flush=True)
+    m.js('() => { document.querySelector(\'#tp .seg button[data-k="cap"]\').scrollIntoView(); }'); time.sleep(1.5)
+    m.pg.screenshot(path=os.path.join(SH, '14-panel-frame-cap.jpg'), type='jpeg', quality=88)
+    m.js('() => { document.querySelector("#tpBody").scrollTop = 0; }')
+    m.js(f'() => {{ __PANEL.speed = {SPEED}; }}')
+    m.pg.tap('#tpGo'); t0 = time.time(); caps = set()
+    while True:
+        time.sleep(1.0)
+        st = m.js('() => ({ busy: __PANEL.busy, cap: __M().S.cap, what: (document.querySelector("#tpRunWhat") || {}).textContent })')
+        caps.add(st['cap'])
+        if not st['busy'] or time.time() - t0 > 420: break
+    res['seconds'] = round(time.time() - t0, 1); res['cap_during_test'] = sorted(caps)
+    time.sleep(2.5)
+    res['after'] = m.js(STATE); print('after', res['after'], flush=True)
+    res['text'] = m.js('() => __PANEL.results && __PANEL.results.text'); print(res['text'])
+    m.pg.screenshot(path=os.path.join(SH, '15-panel-results.jpg'), type='jpeg', quality=88)
+    res['put_back'] = res['after']['sw'] == res['before']['sw'] and res['after']['cap'] == res['before']['cap'] and not res['after']['hold'] and not res['after']['busy']
+    res['errors'] = m.errors[:10]; print('put back:', res['put_back'], 'cap during the test:', res['cap_during_test'], 'errors', m.errors[:5])
+json.dump(res, open(os.path.join(HERE, 'results-panel.json'), 'w'), indent=1)
