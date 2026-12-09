@@ -83,7 +83,7 @@
   {
    "name": "a candle set in a spot of its own (front left); a second is not set: 3 of 3 pieces, 1 of 1 candle set, +1 flame",
    "pass": true,
-   "got": "Level 1\n3 of 3 pieces\n1 of 1 candle set\n+4% heals \u00b7 +2 magic \u00b7 +1 flames for passives\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)"
+   "got": "Level 1\n3 of 3 pieces\n1 of 1 candle set\n+4% heals \u00b7 +2 magic \u00b7 +1 flame for passives\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)"
   },
   {
    "name": "level 1: the altar is raised with its three pieces and its candle",
@@ -197,18 +197,23 @@
    }
   },
   {
-   "name": "\"Set them for me\" sets level 2's 2 candles (front corners); his Drip candles in lilac wax chosen as their look",
+   "name": "\"Set them for me\" sets level 2's 2 single candles (front corners); one plain line: clusters only from level 4",
    "pass": true,
    "got": {
     "spots": [
      1,
      2
     ],
-    "look": "dripCandles"
+    "items": [
+     "candle",
+     "candle"
+    ],
+    "line": true,
+    "kinds": 0
    }
   },
   {
-   "name": "level 2: 2 pieces and its 2 candles: flames 5 -> 7 for each witch; the Drip candles look is not used up",
+   "name": "level 2: 2 pieces and its 2 candles: flames 5 -> 7 for each witch; the Drip candles (a cluster of 3) are still carried",
    "pass": true,
    "got": [
     2,
@@ -218,6 +223,11 @@
      "dripCandles": 1
     }
    ]
+  },
+  {
+   "name": "the Gear screen's carried list says it: \"A cluster of 3 candles. Clusters can be set on an altar from level 4.\"",
+   "pass": true,
+   "got": "n as strong. (not hers for good yet)\n4 \ud83d\udd6f\nUnquiet Tongue\nNothing can silence her.\n5 \ud83d\udd6f\nALTAR PIECES CARRIED\nJAR \u00b7 +6 LIGHT\nPotion bottle\nTeaches Evergreen (Io 100, Kore 120 XP)\nCANDLE \u00b7 +1 FLAME FOR PASSIVES\nDrip candles in lilac wax\nA cluster of 3 candles. Clusters can be set on an altar from level 4.\nCARRIED (BOTH WITCHES SHARE THE BAG)\n\nNothing spare. Pieces you find, swap out or weave wait here."
   },
   {
    "name": "Bramble Cradle (Io, 50 XP) is learned from the Leather Bracers she wears",
@@ -417,15 +427,16 @@
   "laptop-14-gear-worn.jpg",
   "laptop-15-build-2.jpg",
   "laptop-16-build-2-grew.jpg",
-  "laptop-17-build-3.jpg",
-  "laptop-18-build-3-grew.jpg",
-  "laptop-19-altar-2-in-the-world.jpg",
-  "laptop-20-altar-3-in-the-world.jpg",
-  "laptop-21-altar-3-other-side.jpg",
-  "laptop-22-gear-level3.jpg",
-  "laptop-23-gear-level3-kore.jpg"
+  "laptop-17-gear-carried-drip-candles.jpg",
+  "laptop-18-build-3.jpg",
+  "laptop-19-build-3-grew.jpg",
+  "laptop-20-altar-2-in-the-world.jpg",
+  "laptop-21-altar-3-in-the-world.jpg",
+  "laptop-22-altar-3-other-side.jpg",
+  "laptop-23-gear-level3.jpg",
+  "laptop-24-gear-level3-kore.jpg"
  ],
- "load": 17.3,
+ "load": 16.7,
  "walk": {
   "t": 1.9,
   "xp": 35,
@@ -435,7 +446,7 @@
   ]
  },
  "final": {
-  "prompt": "",
+  "prompt": "Rest",
   "level": 3,
   "xp": 345,
   "held": {
@@ -693,5 +704,5 @@
  "buildTris": 25826,
  "errors": [],
  "requests": [],
- "summary": "33 of 33 checks pass"
+ "summary": "34 of 34 checks pass"
 }

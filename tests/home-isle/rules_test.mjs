@@ -73,7 +73,7 @@ ok('what each kind gives is the same as Eleven Altars, except the candle (Dec 9 
   st.held.briarCrowns = 1; st.held.crystalCluster = 1; st.held.moonstones = 1;
   const C = n => Array(n).fill({ kind: 'candle', item: 'candle' }), three = [{ kind: 'blade', item: 'briarCrowns' }, { kind: 'crystal', item: 'crystalCluster' }, { kind: 'crystal', item: 'moonstones' }];
   const c2 = R.checkAltar(st, [...three, ...C(2)]);
-  ok('level 1\'s altar takes 1 candle, not 2', !c2.ok && /1 candle holders; 2 candles/.test(c2.problems.join(' ')), c2.problems, '1 candle');
+  ok('level 1\'s altar takes 1 candle, not 2', !c2.ok && /Level 1 takes 1 candle; 2 were set/.test(c2.problems.join(' ')), c2.problems, '1 candle');
   const c0 = R.checkAltar(st, [...three]);
   ok('without its candle it is refused: "Level 1 needs 1 candle set; 0 set so far."', !c0.ok && /Level 1 needs 1 candle set; 0 set so far/.test(c0.problems.join(' ')), c0.problems, 'needs 1 candle');
   const c3 = R.checkAltar(st, [...three, ...C(1)]);
@@ -130,15 +130,29 @@ ok('what each kind gives is the same as Eleven Altars, except the candle (Dec 9 
 
 // ---------------------------------------------------------------- candles give flames
 { const st = R.newGame(), C = n => Array(n).fill({ kind: 'candle', item: 'candle' }); st.held.dripCandles = 1; st.held.lilacBlossom = 1; st.held.briarCrowns = 1; st.held.potionBottle = 1;
-  const b1 = R.buildAltar(st, [{ kind: 'herb', item: 'lilacBlossom' }, { kind: 'candle', item: 'dripCandles' }]);
-  ok('his Drip candles in lilac wax is a candle look: level 1\'s candle in that look; 4 to 5 flames; the look is not used up', b1.ok && R.stats(st, 'io').flames === 5 && st.held.dripCandles === 1, [b1.ok, R.stats(st, 'io').flames, st.held], 5);
-  ok('a look alone is not the land\'s named piece: candles only are still refused', !R.checkAltar({ ...JSON.parse(JSON.stringify(st)), level: 0 }, [{ kind: 'candle', item: 'dripCandles' }]).ok, '', 'refused');
+  const b1 = R.buildAltar(st, [{ kind: 'herb', item: 'lilacBlossom' }, ...C(1)]);
+  ok('level 1 with its candle: 4 to 5 flames', b1.ok && R.stats(st, 'io').flames === 5, [b1.ok, R.stats(st, 'io').flames], 5);
+  { const t = JSON.parse(JSON.stringify(st)); t.level = 1; t.xp = 60; const c = R.checkAltar(t, [{ kind: 'blade', item: 'briarCrowns' }, { kind: 'candle', item: 'dripCandles' }]);
+    ok('his Drip candles in lilac wax counts as 3 candles, a cluster: refused at level 2 ("clusters can be set from level 4")', R.D.items.dripCandles.count === 3 && !c.ok && /cluster of 3 candles; clusters can be set from level 4/.test(c.problems.join(' ')), c.problems, 'refused'); }
+  { const t = JSON.parse(JSON.stringify(st)); t.level = 2; t.xp = 180; const c = R.checkAltar(t, [{ kind: 'jar', item: 'potionBottle' }, { kind: 'candle', item: 'candlePair' }, ...C(1)]);
+    ok('a cluster of 2 is refused at level 3 (Home Isle: singles only)', !c.ok && /Two candles is a cluster of 2 candles/.test(c.problems.join(' ')), c.problems, 'refused'); }
   R.award(st, 60); const b2 = R.buildAltar(st, [{ kind: 'blade', item: 'briarCrowns' }, ...C(2)]);
   R.award(st, 120); const b3 = R.buildAltar(st, [{ kind: 'jar', item: 'potionBottle' }, ...C(3)]);
   ok('levels 1 to 3 with their 1, 2, 3 candles: 4 + 1 + 2 + 3 = 10 flames each (1 flame a candle, a proposal)', b2.ok && b3.ok && R.stats(st, 'io').flames === 10 && R.stats(st, 'kore').flames === 10, [b2.ok, b3.ok, R.stats(st, 'io').flames], 10);
   const q = R.setPassive(st, 'io', 'greenHands', true), q2 = R.setPassive(st, 'io', 'hushWard', true);
   ok('with 10 flames Io lights Green Hands (3) and Unquiet Tongue (5): 8 of 10', q.ok && q2.ok && R.candles(st, 'io').used === 8, R.candles(st, 'io'), { used: 8, have: 10 });
   ok('across all 20 levels the candles give 4 + 210 = 214 flames', 4 + [...Array(20)].reduce((t, _, i) => t + R.altarAllows(i + 1).candles * R.D.pieces.candle.gives.flames, 0) === 214, 214, 214);
+  // ---------------------------------------------------------------- clusters at level 4 (a made-up Mirrormere piece, for this test only)
+  { R.addData('items', { testMirror: { name: '(test) a Mirrormere piece', kind: 'crystal', land: 'Mirrormere', teaches: [] } });
+    const t = JSON.parse(JSON.stringify(st)); t.xp = 400; t.held.testMirror = 1; t.held.dripCandles = 1;
+    const M = { kind: 'crystal', item: 'testMirror' }, P2 = { kind: 'candle', item: 'candlePair' }, P3 = { kind: 'candle', item: 'dripCandles' }, L3 = { kind: 'candle', item: 'oathLamps' }, S1 = { kind: 'candle', item: 'candle' };
+    const tries = { '2 + 2': [P2, P2], '3 + 1 (Drip candles)': [P3, S1], '3 + 1 (Three oath lamps)': [L3, S1], '2 + 1 + 1': [P2, S1, S1], '3 + 2 (five)': [P3, P2], '2 + 1 (three)': [P2, S1] };
+    const got = {}; for (const [k, c] of Object.entries(tries)) { const r = R.checkAltar(t, [M, ...c]); got[k] = r.ok ? 'ok' : r.problems.join(' '); }
+    out.clusters = got;
+    ok('level 4 (4 candles) takes 2 + 2, 3 + 1 and 2 + 1 + 1', got['2 + 2'] === 'ok' && got['3 + 1 (Drip candles)'] === 'ok' && got['3 + 1 (Three oath lamps)'] === 'ok' && got['2 + 1 + 1'] === 'ok', got, 'ok');
+    ok('level 4 refuses 3 + 2 (five candles) and 2 + 1 (three)', /takes 4 candles; 5 were set/.test(got['3 + 2 (five)']) && /needs 4 candles set; 3 set so far/.test(got['2 + 1 (three)']), got, 'refused');
+    const b4 = R.buildAltar(t, [M, P3, S1]);
+    ok('built with the Drip candles (3) and a single: 4 flames more, 10 to 14; the Drip candles are used up', b4.ok && R.stats(t, 'io').flames === 14 && !t.held.dripCandles, [b4.ok, R.stats(t, 'io').flames, t.held], 14); }
   // ---------------------------------------------------------------- level 4 waits for its land
   st.xp = 400; const n4 = R.nextLevel(st);
   ok('at level 3 with 400 XP (level 4 needs 360), no altar wants to rise: level 4 needs a piece from Mirrormere', st.level === 3 && !R.levelReady(st) && n4.needsLand === 'Mirrormere', n4, { ready: false, needsLand: 'Mirrormere' });

@@ -1,0 +1,36 @@
+{
+ "pieces": [
+  {
+   "id": "candle",
+   "name": "Candle",
+   "counts": 1,
+   "tris": 1200
+  },
+  {
+   "id": "candlePair",
+   "name": "Two candles",
+   "counts": 2,
+   "tris": 1972
+  },
+  {
+   "id": "dripCandles",
+   "name": "Drip candles in lilac wax",
+   "counts": 3,
+   "tris": 12168
+  },
+  {
+   "id": "oathLamps",
+   "name": "Three oath lamps",
+   "counts": 3,
+   "tris": 1920
+  }
+ ],
+ "errors": [],
+ "requests": [],
+ "atAltar": {
+  "candles": 3112,
+  "pieces": 1332
+ },
+ "errors2": [],
+ "requests2": []
+}

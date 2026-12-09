@@ -29,20 +29,20 @@ ROWS = [
         ('phone-05-raise-prompt.jpg', 'A lesser altar sleeps in the ground: "Raise the altar".'),
         ('phone-06-raised.jpg', 'It rises with a piece on it (the Lilac blossom). Now "Build the altar".'),
         ('phone-12-take-prompt.jpg', 'Gear waits where it is found: "Take the Rabbit\'s Tooth".'),
-        ('phone-19-altar-2-in-the-world.jpg', 'A built altar stays in the world, with its pieces on it.')]),
+        ('phone-20-altar-2-in-the-world.jpg', 'A built altar stays in the world, with its pieces on it.')]),
     ('2. The altar screen', [
         ('phone-07-build-1-empty.jpg', 'Level 1: up to 3 pieces, and 1 candle to set. "Raise" stays off until it is.'),
         ('phone-08-build-1-three.jpg', 'Three pieces, and the candle set in a spot of its own: +1 flame.'),
         ('phone-09-build-1-grew.jpg', '"Raise the altar": what grew, in numbers, and what they begin to learn.'),
-        ('phone-17-build-3.jpg', 'Level 3: 4 pieces, and 3 candles in the spots you choose.')]),
+        ('phone-18-build-3.jpg', 'Level 3: 4 pieces, and 3 candles in the spots you choose.')]),
     ('3. The witches\' screen (Eleven Altars\' Gear screen)', [
         ('phone-10-gear-level1.jpg', 'Level, XP to the next altar, what she knows, her strength.'),
         ('phone-11-gear-passives.jpg', 'Learning bars; flames: Green Hands lit (3 of 5), Unquiet Tongue (5) refused.'),
         ('phone-13-gear-wear-preview.jpg', 'Before wearing: what changes. The Leather Bracers teach Bramble Cradle.'),
-        ('phone-23-gear-level3-kore.jpg', 'Level 3, Kore: what she knows for good, and is still learning.')]),
+        ('phone-24-gear-level3-kore.jpg', 'Level 3, Kore: what she knows for good, and is still learning.')]),
     (None, [
-        ('phone-20-altar-3-in-the-world.jpg', "Level 3's altar: its pieces on the table, its 3 candles lit round it."),
-        ('phone-21-altar-3-other-side.jpg', 'The same altar from its side.'),
+        ('phone-21-altar-3-in-the-world.jpg', "Level 3's altar: its pieces on the table, its 3 candles lit round it."),
+        ('phone-22-altar-3-other-side.jpg', 'The same altar from its side.'),
         ('phone-land-line.jpg', 'At level 3 with 400 XP: no altar rises. Level 4 needs a piece from Mirrormere.'),
         ('phone-gear-level-box-400xp.jpg', 'The Gear screen says the same. XP still teaches.')]),
 ]

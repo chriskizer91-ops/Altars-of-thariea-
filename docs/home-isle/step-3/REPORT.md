@@ -459,3 +459,47 @@ with `?level=3&xp=400`); `weave.py` 9 of 9; steps 1 and 2's `checks.py` and `lan
   filled later, so two teaching places are lost. Proposal, not built: let an altar's empty places be filled later, at
   that altar.
 - The count reads "+1 flames for passives" where it should read "+1 flame".
+
+## Follow-up 2, Dec 9: clusters
+
+Christopher (08:32): "I know the drip candle model is 3 candles. And you can make a cluster of 2." Built by the same
+helper.
+
+- **The cluster of 2 ("Two candles")** is made from Eleven Altars' own single candle: its 34 cm and 20 cm candles in
+  lilac wax on one wider iron dish. No new sculpting, no new pictures. 1,972 triangles. It counts as 2 candles.
+- **The candle pieces now** (each one's count is in `game/shared/rules/items.json`):
+
+  | Piece | Counts as | Triangles | Where it comes from |
+  |---|---|---|---|
+  | Candle (single) | 1 | 1,200 | always to hand |
+  | Two candles | 2 | 1,972 | always to hand |
+  | Drip candles in lilac wax (his model) | 3 | 12,168 | found once on Home Isle; used up when set |
+  | Three oath lamps (Eleven Altars) | 3 | 1,920 | always to hand |
+
+  The Drip candles are no longer a look for a single candle.
+- **The rule:** from level 4 a cluster stands in one candle spot and fills that many of the altar's required candles;
+  singles fill the rest; a cluster gives a flame for each candle it counts as.
+- **Home Isle is singles only**, so the Drip candles are found and carried but cannot be set yet. Two plain lines say
+  so: on the altar screen, "Single candles only here. Clusters of 2 or 3 candles can be set from level 4."; in the Gear
+  screen's carried list, "A cluster of 3 candles. Clusters can be set on an altar from level 4."
+- **The flame wording** now reads "+1 flame for passives" and "+2 flames for passives".
+- **Checks:** `rules_test.mjs` 53 of 53 (level 4 accepts 2 + 2, 3 + 1 and 2 + 1 + 1; refuses 3 + 2; a cluster is
+  refused at levels 2 and 3); `growth.py` 34 of 34 on the phone and on the laptop; `switches.py` 10 of 10; `weave.py`
+  9 of 9. 0 page errors, 0 requests to the internet. Page size 14,863,424 bytes (14.9 MB).
+- **Pictures:** `screenshots/candle-looks-beside-io.jpg` (all four beside Io, each labelled with its count);
+  `screenshots/phone-cluster-of-2-at-a-lesser-altar.jpg`.
+- **Calls he can overrule:** the pairing (34 cm and 20 cm on one dish); the Three oath lamps kept as a second cluster
+  of 3; the Drip candles are used up when set, so they can be set once; from level 4 the candle piece is chosen with a
+  button, then tapped onto a spot.
+- **Rough:** at its true size (24 cm) the Drip candles model reads small and dark at dusk beside the others, and its
+  flames are painted, so they do not glow. The level 4 candle buttons are untested on the page, since level 4 cannot be
+  reached here; only the rules are tested.
+
+**The coordinator's check:** ran the rules test (53 of 53); looked at both pictures (the pair reads as two candles of
+different heights on one dish; the Drip candles are much smaller and darker than the ground candles beside them);
+built level 1 again on the phone setting through the page's own buttons (0 page errors; the screen now reads
+"+1 flame for passives"); the changed files match the helper's list and the other repos have no changed files. Not
+re-run by the coordinator: the two 34-step walks, the switches and weaving.
+
+**Note:** Christopher is rethinking how the altar is dressed and how levels work (see `docs/decisions.md`, Dec 9,
+08:31 and 08:42). Nothing more is to be built on the altar until those rules are settled.

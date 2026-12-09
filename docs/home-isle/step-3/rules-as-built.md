@@ -23,8 +23,14 @@ The candles take none of the piece places. Fewer pieces than the altar holds is 
 `candlesRequired`, `clustersFrom`, `clusterSizes`.)
 
 **Where the candles stand is your choice.** On the altar screen there are 8 spots round the altar; tap a spot to set a
-candle there, tap it again to take it back, or "Set them for me". Once found, Drip candles in lilac wax (your model) can
-be chosen as the look of the altar's candles; it is not used up and does not change how many there are.
+candle there, tap it again to take it back, or "Set them for me".
+
+**Clusters of candles** (your words: "I know the drip candle model is 3 candles. And you can make a cluster of 2."):
+from level 4 a cluster may stand in one spot and fills that many of the altar's candles: Two candles (2, made from
+Eleven Altars' own candle), Drip candles in lilac wax (3, your model; found on Home Isle, used up when set) and Eleven
+Altars' Three oath lamps (3). Singles fill the rest; level 4 can be 2 + 2, 3 + 1 or 2 + 1 + 1. Home Isle (levels 1 to
+3) is singles only, so the Drip candles are found and carried here but can't be set yet; the altar screen and the Gear
+screen say so. (`items.json`: each candle piece's `count`; `levels.json`: `clustersFrom`, `clusterSizes`.)
 
 **A level's altar needs a piece of its own land** standing on it. Levels 1 to 3 are Home Isle's, so every piece found
 here counts. Level 4 belongs to Mirrormere: on Home Isle it cannot be built, however much XP is earned. Instead of "An

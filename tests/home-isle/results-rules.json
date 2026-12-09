@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09T13:58:23.447Z",
+ "when": "2026-12-09T14:41:48.717Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -298,7 +298,7 @@
    "name": "level 1's altar takes 1 candle, not 2",
    "pass": true,
    "got": [
-    "This altar has 1 candle holders; 2 candles were placed."
+    "Level 1 takes 1 candle; 2 were set."
    ],
    "want": "1 candle"
   },
@@ -551,22 +551,29 @@
    "want": "needs 5 flames; only 4 are free"
   },
   {
-   "name": "his Drip candles in lilac wax is a candle look: level 1's candle in that look; 4 to 5 flames; the look is not used up",
+   "name": "level 1 with its candle: 4 to 5 flames",
    "pass": true,
    "got": [
     true,
-    5,
-    {
-     "dripCandles": 1,
-     "lilacBlossom": 1
-    }
+    5
    ],
    "want": 5
   },
   {
-   "name": "a look alone is not the land's named piece: candles only are still refused",
+   "name": "his Drip candles in lilac wax counts as 3 candles, a cluster: refused at level 2 (\"clusters can be set from level 4\")",
    "pass": true,
-   "got": "",
+   "got": [
+    "Drip candles in lilac wax is a cluster of 3 candles; clusters can be set from level 4.",
+    "Level 2 takes 2 candles; 3 were set."
+   ],
+   "want": "refused"
+  },
+  {
+   "name": "a cluster of 2 is refused at level 3 (Home Isle: singles only)",
+   "pass": true,
+   "got": [
+    "Two candles is a cluster of 2 candles; clusters can be set from level 4."
+   ],
    "want": "refused"
   },
   {
@@ -597,6 +604,42 @@
    "pass": true,
    "got": 214,
    "want": 214
+  },
+  {
+   "name": "level 4 (4 candles) takes 2 + 2, 3 + 1 and 2 + 1 + 1",
+   "pass": true,
+   "got": {
+    "2 + 2": "ok",
+    "3 + 1 (Drip candles)": "ok",
+    "3 + 1 (Three oath lamps)": "ok",
+    "2 + 1 + 1": "ok",
+    "3 + 2 (five)": "Level 4 takes 4 candles; 5 were set.",
+    "2 + 1 (three)": "Level 4 needs 4 candles set; 3 set so far."
+   },
+   "want": "ok"
+  },
+  {
+   "name": "level 4 refuses 3 + 2 (five candles) and 2 + 1 (three)",
+   "pass": true,
+   "got": {
+    "2 + 2": "ok",
+    "3 + 1 (Drip candles)": "ok",
+    "3 + 1 (Three oath lamps)": "ok",
+    "2 + 1 + 1": "ok",
+    "3 + 2 (five)": "Level 4 takes 4 candles; 5 were set.",
+    "2 + 1 (three)": "Level 4 needs 4 candles set; 3 set so far."
+   },
+   "want": "refused"
+  },
+  {
+   "name": "built with the Drip candles (3) and a single: 4 flames more, 10 to 14; the Drip candles are used up",
+   "pass": true,
+   "got": [
+    true,
+    14,
+    {}
+   ],
+   "want": 14
   },
   {
    "name": "at level 3 with 400 XP (level 4 needs 360), no altar wants to rise: level 4 needs a piece from Mirrormere",
@@ -989,5 +1032,13 @@
    ]
   }
  },
- "summary": "49 of 49 checks pass"
+ "clusters": {
+  "2 + 2": "ok",
+  "3 + 1 (Drip candles)": "ok",
+  "3 + 1 (Three oath lamps)": "ok",
+  "2 + 1 + 1": "ok",
+  "3 + 2 (five)": "Level 4 takes 4 candles; 5 were set.",
+  "2 + 1 (three)": "Level 4 needs 4 candles set; 3 set so far."
+ },
+ "summary": "53 of 53 checks pass"
 }

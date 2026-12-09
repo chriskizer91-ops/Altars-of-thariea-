@@ -29,7 +29,8 @@ import * as THREE from 'three';
 import * as R from 'ea/rules/index.js';
 import { lesserAltar, greatAltar } from 'ea/altars2/models.js';
 import { BY_ID, builderFor } from 'ea/workshop/pieces.js';
-import { pieceGeometry, pieceInstance } from 'ea/altars.js';
+import { pieceGeometry, pieceInstance, KIT } from 'ea/altars.js';
+import { lathe } from 'ea/kit.js';
 import { MESAS } from 'ea/layout.js';
 import { itemMesh } from '../shared/items3d.js';
 import { makeGrowthUI } from '../shared/growth_ui.js';
@@ -44,6 +45,16 @@ const NAME = { io: 'Io', kore: 'Kore' };
 // Altars (Dec 9): the spots round a lesser altar where its candles may stand (a proposal): degrees from its front, metres
 // out, how much bigger than a table candle, and the arrangement "Set them for me" uses for each count of candles. Eight
 // spots, so on Home Isle (1 to 3 candles) where they stand is a real choice.
+// Altars (Dec 9, follow-up 2; Christopher: "you can make a cluster of 2"): the cluster of 2, made from Eleven Altars' own
+// candle (workshop/pieces.js oneCandle: its medium and short candles, its iron dish, its lilac wax), the two standing
+// together on one wider iron dish. No new sculpting and no new pictures.
+const BUILDS = {
+  candlePair(A) {
+    const r = 0.06; A.add(lathe([[0.001, 0], [r * 1.5, 0.004], [r * 2.3, 0.02], [r * 2.4, 0.03], [r * 2.1, 0.026], [0.001, 0.014]], 22), KIT.IRON, 0);
+    KIT.candle(A, -0.035, 0.014, 0.012, 0.34, 0.058, KIT.WAX.lilac, {});
+    KIT.candle(A, 0.065, 0.014, -0.03, 0.2, 0.05, KIT.WAX.lilac, {});
+  },
+};
 export const CANDLE_RING = { deg: [0, 45, -45, 90, -90, 135, -135, 180], r: 1.2, scale: 1.5, auto: { 1: [0], 2: [1, 2], 3: [0, 5, 6] }, fill: [1, 2, 3, 4, 5, 6, 0, 7] };
 
 // ---------------------------------------------------------------- the lesser altars and the great altar: isle_layout.js SITE_SPOTS
@@ -149,8 +160,8 @@ export class IsleGrowth {
   pieceObject(id, site, i, ground = false) {
     const I = R.D.items[id], M = (ground && I.groundModel) || I.model || {};
     if (M.glb) { const m = itemMesh(M.glb); if (m) { if (ground) m.scale.setScalar(CANDLE_RING.scale); return { obj: m, tris: m.userData.tris }; } }
-    const def = BY_ID[M.ea || 'candle'];
-    const G = pieceGeometry(builderFor(def), 7 + i * 13, { ...defaultOpts(def), ...(M.opts || {}) }, def.secs || null, def.center || null);
+    const def = M.build ? { secs: null, center: null } : BY_ID[M.ea || 'candle'];
+    const G = M.build ? pieceGeometry(BUILDS[M.build], 7 + i * 13) : pieceGeometry(builderFor(def), 7 + i * 13, { ...defaultOpts(def), ...(M.opts || {}) }, def.secs || null, def.center || null);
     for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(G[q]);      // (step 2's fix: points with no direction turn the Laptop's glow black)
     const inst = pieceInstance(G, site.model.mats);
     // Altars: Eleven Altars' workshop pieces are made for its bigger altars and clearings; on a lesser altar's table each
@@ -167,7 +178,7 @@ export class IsleGrowth {
     return CANDLE_RING.deg.map(d => { const a = d * PI / 180, lx = sin(a) * CANDLE_RING.r, lz = cos(a) * CANDLE_RING.r, x = site.x + lx * c + lz * sn, z = site.z - lx * sn + lz * c;
       return { x: lx, z: lz, y: W.h(x, z) - site.y }; });
   }
-  // b: { chosen: [piece ids], spots: [candle spot numbers], look: the candles' look (an item id) }, or null
+  // b: { chosen: [piece ids], spots: [candle spot numbers], spotItem: { spot: the candle piece standing there } }, or null
   dress(site, b) {
     const host = site.model.table || site.model.grp, ring = site.model.grp;
     if (site.pieces) { host.remove(site.pieces); site.pieces = null; }
@@ -177,7 +188,7 @@ export class IsleGrowth {
     const g = new THREE.Group(), at = this.slots(site, pieces.length); let tris = 0;
     pieces.forEach((id, i) => { const p = this.pieceObject(id, site, i); p.obj.position.set(at[i].x, at[i].y, at[i].z); p.obj.rotation.y = (i % 2 ? -0.25 : 0.2); g.add(p.obj); tris += p.tris; });
     const gc = new THREE.Group(); let ct = 0;
-    (b.spots || []).forEach((k, i) => { const sp = spots[k], p = this.pieceObject(b.look || 'candle', site, i, true); p.obj.position.set(sp.x, sp.y, sp.z); p.obj.rotation.y = k * 1.3; gc.add(p.obj); ct += p.tris; });
+    (b.spots || []).forEach((k, i) => { const sp = spots[k], p = this.pieceObject((b.spotItem || {})[k] || 'candle', site, i, true); p.obj.position.set(sp.x, sp.y, sp.z); p.obj.rotation.y = k * 1.3; gc.add(p.obj); ct += p.tris; });
     g.userData.tris = tris; gc.userData.tris = ct; host.add(g); ring.add(gc); site.pieces = g; site.candles = gc;
   }
   // ---------------------------------------------------------------- the close view of a lesser altar (Eleven Altars' level-up camera)
@@ -318,10 +329,10 @@ export class IsleGrowth {
     for (const id of plan.pieces) if (!R.D.items[id].always && !(this.st.held[id] > 0)) { const f = this.finds.find(f => f.id === id && !this.taken.has(f)); if (f) this.taken.add(f); this.st.held[id] = (this.st.held[id] || 0) + 1; }
     const s = this.sites.find(s => s.id === plan.at); if (!s.raised) { s.raised = true; s.model.raise(1); for (const f of s.waiting) if (!this.taken.has(f)) { this.taken.add(f); this.give(f); } }
     const spots = (CANDLE_RING.auto[plan.candles] || CANDLE_RING.fill.slice(0, plan.candles || 0));
-    const all = [...plan.pieces.map(id => ({ kind: R.D.items[id].kind, item: id })), ...spots.map(i => ({ kind: 'candle', item: 'candle', spot: i, look: 'candle' }))];
+    const all = [...plan.pieces.map(id => ({ kind: R.D.items[id].kind, item: id })), ...spots.map(i => ({ kind: 'candle', item: 'candle', spot: i }))];
     const r = R.buildAltar(this.st, all, { at: s.id });
     if (!r.ok) { console.warn(r.problems); return false; }
-    s.built = r.level; this.dress(s, { chosen: plan.pieces, spots, look: 'candle' }); return true;
+    s.built = r.level; this.dress(s, { chosen: plan.pieces, spots, spotItem: {} }); return true;
   }
   panelBox() {
     const d = document.createElement('div');

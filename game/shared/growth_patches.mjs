@@ -34,6 +34,9 @@ export const GROWTH_PATCHES = [
     '  const out = new Set(); for (const g of wornGear(st, who)) for (const a of g.abilities || []) if (canLearn(who, a)) out.add(a);\n' +
     '  // Altars: and every named piece standing on a built altar teaches too (the group rule: altar items teach most spells)\n' +
     '  for (const al of st.altars) for (const p of al.pieces) for (const a of ((D.items || {})[p.item] || {}).teaches || []) if (canLearn(who, a)) out.add(a);'],
+  // Altars (Dec 9, follow-up 2): a candle cluster gives as much as the candles it counts as (items.json 'count')
+  ['rules/state.js', '  const out = {}; for (const p of pieces) { const k = D.pieces[p.kind]; if (!k) continue; for (const s in k.gives) out[s] = (out[s] || 0) + k.gives[s]; }',
+    '  const out = {}; for (const p of pieces) { const k = D.pieces[p.kind]; if (!k) continue; const n = ((D.items || {})[p.item] || {}).count || 1; for (const s in k.gives) out[s] = (out[s] || 0) + k.gives[s] * n; }   // Altars: x count'],
   // ---------------------------------------------------------------- rules/growth.js
   ['rules/growth.js', '  if (candles > allow.candles) problems.push(`This altar has ${allow.candles} candle holders; ${candles} candles were placed.`);',
     '  if (candles > allow.candles) problems.push(`This altar has ${allow.candles} candle holders; ${candles} candles were placed.`);\n' +
@@ -58,10 +61,15 @@ export const GROWTH_PATCHES = [
   ['rules/growth.js', '  if (pieces.length > allow.pieces) problems.push(`This altar holds ${allow.pieces} pieces; ${pieces.length} were placed.`);',
     '  { const nP = pieces.filter(p => !(D.pieces[p.kind] && D.pieces[p.kind].group === \'candles\')).length;   // Altars: candles are not counted among the pieces\n' +
     '    if (nP > allow.pieces) problems.push(`This altar holds ${allow.pieces} pieces; ${nP} were placed.`);\n' +
-    '    { const nC = pieces.length - nP; if (D.levels.candlesRequired && nC < allow.candles) problems.push(`Level ${L} needs ${allow.candles} candle${allow.candles > 1 ? "s" : ""} set; ${nC} set so far.`); }   // Altars: the candles are required\n' +
+    '    { const nC = pieces.filter(p => D.pieces[p.kind] && D.pieces[p.kind].group === "candles").reduce((t, p) => t + (((D.items || {})[p.item] || {}).count || 1), 0); if (D.levels.candlesRequired && nC < allow.candles) problems.push(`Level ${L} needs ${allow.candles} candle${allow.candles > 1 ? "s" : ""} set; ${nC} set so far.`); }   // Altars: the candles are required\n' +
     '    if (allow.land && !pieces.some(p => p.item && D.items[p.item] && !D.items[p.item].always && !D.items[p.item].look && D.items[p.item].land === allow.land)) problems.push(`Level ${L}\'s altar needs an altar piece from ${allow.land} on it.`); }'],
   ['rules/growth.js', '  if (!levelReady(st)) problems.push(`Not enough XP yet: ${st.xp} of ${xpFor(L)}.`);',
     '  if (st.level >= D.levels.maxLevel || st.xp < xpFor(L)) problems.push(`Not enough XP yet: ${st.xp} of ${xpFor(L)}.`);   // Altars: the land is checked on the altar below'],
+  ['rules/growth.js', "    if (k.group === 'candles') candles++;",
+    "    if (k.group === 'candles') { const n = ((D.items || {})[p.item] || {}).count || 1; candles += n;   // Altars: a cluster counts as its candles\n" +
+    "      if (n > 1 && (L < (D.levels.clustersFrom || 1e9) || !(D.levels.clusterSizes || []).includes(n))) problems.push(`${D.items[p.item].name} is a cluster of ${n} candles; clusters can be set from level ${D.levels.clustersFrom}.`); }"],
+  ['rules/growth.js', '  if (candles > allow.candles) problems.push(`This altar has ${allow.candles} candle holders; ${candles} candles were placed.`);\n  // Altars:',
+    '  if (candles > allow.candles) problems.push(`Level ${L} takes ${allow.candles} candle${allow.candles > 1 ? "s" : ""}; ${candles} were set.`);   // Altars: wording (Dec 9)\n  // Altars:'],
   // ---------------------------------------------------------------- gear/logic.js
   ['gear/logic.js', "export const SLOTS = ['blade', 'hat', 'robe', 'bangle', 'charm'];\nexport const SLOT_NAME = { blade: 'Blade', hat: 'Hat', robe: 'Robe', bangle: 'Bangle', charm: 'Charm' };",
     "export const SLOTS = ['blade', 'bangle', 'ring', 'charm', 'necklace'];   // Altars: the five slots (Dec 7)\nexport const SLOT_NAME = { blade: 'Blade', bangle: 'Bangle', ring: 'Ring', charm: 'Charm', necklace: 'Necklace' };"],

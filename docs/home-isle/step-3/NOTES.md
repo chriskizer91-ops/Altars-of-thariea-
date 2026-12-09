@@ -86,3 +86,12 @@ Done so far: (nothing)
 - Next: final_all2.sh (growth laptop, switches, weave, checks, landmarks) then sheet, rules-as-built, hand-back.
 - FOLLOW-UP DONE: growth phone 33/33, laptop 33/33, switches 10/10, weave 9/9, rules 49/49, checks + landmarks (-step3)
   pass, sheet 1080 x 7742, page 14,861,280 bytes. Hand-back sent. Nothing running.
+
+# FOLLOW-UP 2 (Dec 9, 08:32 "I know the drip candle model is 3 candles. And you can make a cluster of 2.")
+Plan: items.json count (candle 1, candlePair 2 built from EA candle x2 on one iron dish, dripCandles 3 (no look),
+oathLamps 3 always); patches: piecesGive x count, candles counted by count, clusters only from level clustersFrom and
+sizes in clusterSizes; UI: B.spotItem, kind buttons from level 4, plain line on Home Isle; "+1 flame" wording;
+tests/home-isle/clusters.py for pictures + tris. Status: starting.
+- FOLLOW-UP 2 DONE: rules 53/53, growth phone 34/34, laptop 34/34, switches 10/10, weave 9/9, clusters.py pictures
+  (candle-looks-beside-io.jpg, phone-cluster-of-2-at-a-lesser-altar.jpg; results-clusters.json). Sheet remade 7742.
+  Hand-back sent. Nothing running.

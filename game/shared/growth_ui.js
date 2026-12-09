@@ -14,7 +14,9 @@
 //     too heavy for the phone. And the close view is drawn by the game's own renderer.
 import * as GL from 'ea/gear/logic.js';
 import { createGear } from 'ea/gear/screens.js';
-import { LINE, chime, givesText } from 'ea/altars2/levelup.js';
+import { LINE, chime, givesText as givesText0 } from 'ea/altars2/levelup.js';
+// Altars (Dec 9): "+1 flame for passives", not "+1 flames"
+const givesText = g => givesText0(g).replace(/\+1 flames/g, '+1 flame');
 
 const NAME = { io: 'Io', kore: 'Kore' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -112,8 +114,11 @@ export function makeGrowthUI(host) {
     for (const [id, n] of list) h += pieceRow(id, n, null);
     return h;
   }
+  // Altars (Dec 9): a cluster of candles says how many it counts as, and from which level it can be set
+  const clusterWords = I => `A cluster of ${I.count} candles. Clusters can be set on an altar from level ${R.D.levels.clustersFrom}.`;
   function teachWords(id) {
-    const I = R.D.items[id]; if (!I || !(I.teaches || []).length) return 'Teaches nothing';
+    const I = R.D.items[id]; if (I && I.kind === 'candle' && (I.count || 1) > 1) return clusterWords(I);
+    if (!I || !(I.teaches || []).length) return 'Teaches nothing';
     return 'Teaches ' + I.teaches.map(a => { const A = R.D.abilities[a], l = A.learn || {}, ws = Object.keys(l);
       return `<b>${esc(A.name)}</b> (${ws.map(k => `${NAME[k]} ${l[k]}`).join(', ')} XP)`; }).join(', ');
   }
@@ -141,11 +146,11 @@ export function makeGrowthUI(host) {
   function buildOpen(site, o = {}) {
     if (B) return false;
     const s = st(); if (!R.levelReady(s)) return false;
-    B = { site, chosen: [], spots: [], look: 'candle', o };
+    B = { site, chosen: [], spots: [], spotItem: {}, kind: 'candle', o };
     host.hold(true); host.hud(false); host.witchesAt(site); host.freeCam(site.view());
     gb.className = ''; buildRender(); return true;
   }
-  const placed = () => [...B.chosen.map(c => ({ kind: R.D.items[c].kind, item: c })), ...B.spots.map(i => ({ kind: 'candle', item: 'candle', spot: i, look: B.look }))];
+  const placed = () => [...B.chosen.map(c => ({ kind: R.D.items[c].kind, item: c })), ...B.spots.map(i => ({ kind: 'candle', item: B.spotItem[i] || 'candle', spot: i }))];
   const SPOT_CSS = `#gb .ring{position:relative;width:236px;height:200px;margin:2px auto 6px}
     #gb .ring .tab{position:absolute;left:78px;top:70px;width:80px;height:46px;border-radius:8px;background:rgba(240,201,122,.14);border:1px solid rgba(240,201,122,.4);font:600 11px system-ui;color:#cdbbe0;display:grid;place-items:center;text-align:center}
     #gb .ring .sp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;border:1.5px dashed rgba(240,201,122,.55);background:rgba(42,18,54,.85);color:#f0c97a;font:700 18px system-ui}
@@ -153,20 +158,23 @@ export function makeGrowthUI(host) {
     #gb .cl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}#gb .cl .gr-btn{min-height:44px;padding:0 16px;font-size:16px}
     #gb .cl .gr-btn.on{background:rgba(240,201,122,.45)}`;
   function buildRender() {
-    const s = st(), n = R.nextLevel(s), A = n.altar, P = placed(), c = R.checkAltar(s, P), nC = B.spots.length, nP = B.chosen.length;
+    const s = st(), n = R.nextLevel(s), A = n.altar, P = placed(), c = R.checkAltar(s, P), cnt = id => R.D.items[id].count || 1, nC = B.spots.reduce((t, i) => t + cnt(B.spotItem[i] || 'candle'), 0), nP = B.chosen.length;
     const teach = [...new Set(B.chosen.flatMap(id => R.D.items[id].teaches || []))].map(a => { const A2 = R.D.abilities[a], ws = Object.keys(A2.learn || {}); return `${A2.name} (${ws.length > 1 ? 'both' : NAME[ws[0]]})`; });
     const carried = Object.entries(s.held || {}).filter(([, k]) => k > 0).map(([id]) => id).filter(id => R.D.items[id].kind !== 'candle');
-    const looks = Object.entries(s.held || {}).filter(([id, k]) => k > 0 && R.D.items[id].look).map(([id]) => id);
+    // the candle pieces she can set: singles always; clusters (always to hand, or carried) only from clustersFrom
+    const candleKinds = Object.keys(R.D.items).filter(id => R.D.items[id].kind === 'candle' && (R.D.items[id].always || (s.held || {})[id] > 0));
+    const clustersOk = n.level >= (R.D.levels.clustersFrom || 1e9);
     const tick = id => { const on = B.chosen.includes(id); return pieceRow(id, 1, `<span class="tick">${on ? '✓' : '+'}</span>`).replace('class="gr-row"', `class="gr-row row${on ? ' on' : ''}" data-a="toggle" data-id="${id}" role="button"`); };
     const fl = R.D.pieces.candle.gives.flames, spots = host.spots(B.site);
     // the spots, as they lie round the altar seen from above, its front at the bottom
-    const ring = spots.map((sp, i) => { const x = 118 + sp.x / host.spotR * 92, y = 93 + sp.z / host.spotR * 78, on = B.spots.includes(i);
-      return `<button class="sp${on ? ' on' : ''}" data-a="spot" data-i="${i}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" aria-label="Candle spot ${i + 1}">${on ? '✓' : ''}</button>`; }).join('');
+    const ring = spots.map((sp, i) => { const x = 118 + sp.x / host.spotR * 92, y = 93 + sp.z / host.spotR * 78, on = B.spots.includes(i), k = on ? cnt(B.spotItem[i] || 'candle') : 0;
+      return `<button class="sp${on ? ' on' : ''}" data-a="spot" data-i="${i}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" aria-label="Candle spot ${i + 1}">${on ? (k > 1 ? k : '✓') : ''}</button>`; }).join('');
     const candleLine = nC >= A.candles ? `${nC} of ${A.candles} candle${A.candles > 1 ? 's' : ''} set` : `${A.candles - nC} candle${A.candles - nC > 1 ? 's' : ''} to set`;
     let rows = `<div class="gr-h">Candles · ${candleLine} · +${fl} flame${fl > 1 ? 's' : ''} each</div>
       <p class="hint">Level ${n.level} needs ${A.candles} candle${A.candles > 1 ? 's' : ''}. Tap a spot round the altar to set one there; tap it again to take it back.</p>
       <div class="ring"><div class="tab">the altar<br>(front below)</div>${ring}</div>
-      <div class="cl"><button class="gr-btn soft" data-a="autoc">Set them for me</button>${looks.length ? ['candle', ...looks].map(id => `<button class="gr-btn soft${B.look === id ? ' on' : ''}" data-a="look" data-id="${id}">${esc(R.D.items[id].name)}</button>`).join('') : ''}</div>`;
+      <div class="cl"><button class="gr-btn soft" data-a="autoc">Set them for me</button>${clustersOk ? candleKinds.map(id => `<button class="gr-btn soft${B.kind === id ? ' on' : ''}" data-a="kind" data-id="${id}">${esc(R.D.items[id].name)} · ${cnt(id)}</button>`).join('') : ''}</div>
+      ${clustersOk ? '' : `<p class="hint">Single candles only here. Clusters of 2 or 3 candles can be set from level ${R.D.levels.clustersFrom}.</p>`}`;
     rows += `<div class="gr-h">Pieces · ${nP} of ${A.pieces} places</div>`;
     for (const id of carried) if (!R.D.items[id].look) rows += tick(id);
     const missing = []; if (!nP) missing.push('a piece'); if (nC < A.candles) missing.push(`${A.candles - nC} more candle${A.candles - nC > 1 ? 's' : ''}`);
@@ -184,9 +192,10 @@ export function makeGrowthUI(host) {
     const b = e.target.closest('[data-a]'); if (!b || !B || b.disabled) return;
     const a = b.dataset.a, id = b.dataset.id, s = st(), A = R.nextLevel(s).altar, y = (gb.querySelector('.list') || {}).scrollTop || 0;
     if (a === 'toggle') { const i = B.chosen.indexOf(id); if (i >= 0) B.chosen.splice(i, 1); else if (B.chosen.length < A.pieces) B.chosen.push(id); }
-    else if (a === 'spot') { const i = +b.dataset.i, k = B.spots.indexOf(i); if (k >= 0) B.spots.splice(k, 1); else if (B.spots.length < A.candles) B.spots.push(i); }
-    else if (a === 'autoc') { B.spots = host.spotOrder(A.candles); }
-    else if (a === 'look') { B.look = id; }
+    else if (a === 'spot') { const i = +b.dataset.i, k = B.spots.indexOf(i), cnt = id => R.D.items[id].count || 1, used = B.spots.reduce((t, j) => t + cnt(B.spotItem[j] || 'candle'), 0);
+      if (k >= 0) { B.spots.splice(k, 1); delete B.spotItem[i]; } else if (used + cnt(B.kind) <= A.candles) { B.spots.push(i); B.spotItem[i] = B.kind; } }
+    else if (a === 'autoc') { B.spots = host.spotOrder(A.candles); B.spotItem = {}; for (const i of B.spots) B.spotItem[i] = 'candle'; }
+    else if (a === 'kind') { B.kind = id; }
     else if (a === 'no') return buildClose(false);
     else if (a === 'go') return raise();
     else if (a === 'done') return buildClose(true);
