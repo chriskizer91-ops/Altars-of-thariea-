@@ -5,6 +5,9 @@ proposal, not a decision, and does not belong here.
 
 ## December 9, 2026 (morning)
 
+- **Candle clusters (08:32).** "I know the drip candle model is 3 candles. And you can make a cluster of 2." (The
+  coordinator reads this as: the Drip candles in lilac wax are the cluster of 3; a cluster of 2 is made from two of
+  Eleven Altars' single candles. He has not said the first part in so many words.)
 - **Thinking aloud about the altar, not decided ("I think I'm still thinking", 08:31).** "the mechanics of the altar, it
   needs to be explained clearly to the player, but it's gonna be like almost exactly like the mechanics in Final Fantasy
   IX, in that your party has this list of objects equipped. The objects that are equipped are a couple of wearables and
