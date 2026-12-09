@@ -3,6 +3,14 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 8, 2026 (evening)
+
+- **Kore's redone fabric.** "fabric moves good to my eyes". (On his Pixel 7a the meadow went from about 16 frames a
+  second to about 60 standing and 53 to 37 gliding.)
+- **A smooth 30 for the phone.** "Yes I like a smooth 30 as a setting for the phone".
+- **Home Isle, step 1.** "let's continue to step one of home aisle and this is my go-ahead". (Step 1 of
+  `docs/plans/home-isle.md`: the island to walk. The plan's questions are still open.)
+
 ## December 8, 2026 (morning)
 
 - **The three item models I thought weakest.** "the eel skin cord hoarFrost belt and briar crowns are good."
