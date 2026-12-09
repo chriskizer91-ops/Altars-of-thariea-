@@ -1,5 +1,8 @@
 # How growing works: one set of rules (a proposal, Dec 9, 2026)
 
+The same text is a doc in Claude for Christopher to mark up: https://claude.ai/artifact/6uuzHcChXCCVahqbLKvZRS
+("Altars of Thariea: how growing works (a proposal)"). If the two differ, his marks in the doc are newer.
+
 By the Fable 5.2 helper (high effort) you asked for. **Nothing here is decided. Nothing was built or changed.** Every
 number is a proposal: "(files)" means it is already in the game's tables or the catalog, "(mine)" means I chose it and
 say why. The reference game is used only for how its wear-it-and-learn-it loop feels.
