@@ -5,6 +5,15 @@ proposal, not a decision, and does not belong here.
 
 ## December 9, 2026 (morning)
 
+- **Remodel the other candles; great altars use the same model larger (08:59).** "I think we should send. A rebuild
+  modeling script for the other candles. ... We have to have, I think, candles for the lesser altars and like torches or
+  little oil fires for the greater altars. Or ... You just make the 3D model, larger for the great altars, so the drip
+  candle becomes a bigger drip candle on the greater altar. So it's the same 3D model rendered at 2 different sizes ...
+  They look low detailed. But I think that that's the quality of the screenshot you sent me." (Close-up pictures showed
+  it is not only the screenshot: the single, the pair and the oath lamps are plain code-built shapes. An Opus 5.5 helper
+  at high effort is making a single and a pair from his Drip candles picture. Torches or oil fires for great altars are
+  not started: they have no picture yet.)
+
 - **Rules before any more building (08:42).** "that's where we need to work out the rules and logic and mechanics of
   the game before we build anything else. I think we've built enough of it to see what we need, and I think that that is
   the main focus for this next set." "I'm going to start a fresh session for more building of the land. So you will
