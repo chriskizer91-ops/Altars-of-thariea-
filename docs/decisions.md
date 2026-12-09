@@ -35,6 +35,9 @@ All of this is from his message of 12:37, written after reading `docs/plans/leve
   altar through leaving Home Isle. What I want to find out when I play it is whether I'm excited to get back to camp
   because I found something I want to try. If I'm mainly stopping because a bar filled and I feel like I have to swap
   out four pieces, I want to adjust the teaching pace before we carry it across all eleven lands."
+- **Stage B (14:55).** After stage A was built (one altar, levels, the great altar, leaving): "Yes, please start sage
+  B. Now." (Stage B: casting in the world so a set piece's spell can be used at once; the few rites central to leaving;
+  Kore's own problem to solve; first and full forms of spells.)
 - **Not answered in that message** (still open): whether a candle gives 2 flames; herbs 9 to the bag; whether worn
   things should each teach; the three lore questions; whether the Hollow Star and the Starfall happen on Home Isle;
   whether the new drip candle models go into the page.
