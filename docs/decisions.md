@@ -5,6 +5,38 @@ proposal, not a decision, and does not belong here.
 
 ## December 9, 2026 (morning)
 
+- **Rules before any more building (08:42).** "that's where we need to work out the rules and logic and mechanics of
+  the game before we build anything else. I think we've built enough of it to see what we need, and I think that that is
+  the main focus for this next set." "I'm going to start a fresh session for more building of the land. So you will
+  write a handoff document after we have figured out the rules situation and have it all locked in and decided."
+- **Who works the rules out.** "I would like you to have a Fable 5.2 sub-agent set to high effort. work out the
+  logistics and logic of the like leveling mechanics for this game." Its goal, in his words: "both wearables and items
+  on the lesser altar being like the equipment in Final Fantasy in terms of learning new skills and abilities."
+- **The menu altar is planning; a lesser altar sets it.** "I think the alter being changed from anywhere, but it's only
+  like planning you have to go to one of the lesser altars for whatever you've changed to be like set So like in the
+  menu, you have like a preview of an altar, whatever your altar setup is. And you change it, it doesn't take effect
+  until you approach or walk up to a lesser altar and click on it."
+- **Great altars (his thinking; he is not sure it all fits together).** "I think the great altars should have more
+  things, and be partially set up and you're like finishing the setup or something like that. I think the bigger altars
+  should already be there, and like each area like has one, and you have to activate it. But you have to be at the right
+  level to activate it. And the great altar in each land has to be significant. And maybe the great altar is how you
+  level up. And the lesser altars are how you learn spells. I don't know if that's conflicting with itself."
+- **Great altars open the next land; wind is the wall.** "I think that the greater altars are how you unlock going to
+  the next zone. ... there's like ground environment that is like a barrier, and the way you would travel is to like do
+  the jump fly thing, glide, but the wind stops you from progressing across the physical ground, like across the map. It
+  prevents you from progressing across the map until you have done the great altar of that region ... Then you can
+  either travel on foot to the next place or take the airship to somewhere in that next place. And I think that there
+  should be in-game reasons for both."
+- **Every spell from the start, in a weaker form (thinking).** "I don't know how those skills and abilities manifest,
+  because all of the spells that currently exist I kind of want, like, I want each witch to be able to do all of the
+  things at the beginning. But it's like the weaker version of all of the things. And so maybe we even make it to where,
+  like, the animations of the spells change slightly. Like, I don't know."
+- **Healing herbs are found in the world.** "the healing herbs being findable objects in the environment, like they
+  were in Coven of the Moon Fair."
+- **Open to new things and to dropping old ones.** "I'm open to more things being created that we haven't like 3D
+  modeled yet. And dropping things that I have said, because I have a lot of ideas for games, and I don't know if I've
+  said things that are like self-conflicting."
+
 - **Candle clusters (08:32).** "I know the drip candle model is 3 candles. And you can make a cluster of 2." (The
   coordinator reads this as: the Drip candles in lilac wax are the cluster of 3; a cluster of 2 is made from two of
   Eleven Altars' single candles. He has not said the first part in so many words.)
