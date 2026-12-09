@@ -17,7 +17,7 @@ errors = []
 CASES = (('&xp=200', lambda s: s['xp'] == 180 and s['level'] == 3 and not s['set']),
          ('&level=2', lambda s: s['level'] == 2 and s['xp'] == 60 and s['set'] and s['candles'] == 2),
          ('&level=4', lambda s: s['level'] == 4 and s['great'] and s['eased'] and s['set'] and s['set']['at'] == 'home'),
-         ('&have=all', lambda s: s['held'] == 11 and s['bag'] == 8 and s['raised'] == 8),
+         ('&have=all', lambda s: s['held'] == 12 and s['bag'] == 8 and s['raised'] == 8),
          ('&level=1&candles=old', lambda s: s['level'] == 1 and s['set'] and s['candles'] == 1))
 for q, want in CASES:
     with Isle('phone', (412, 915), extra=q, touch=True, mobile=True) as m:
@@ -28,7 +28,7 @@ for q, want in CASES:
             m.pg.tap('#tp [data-g=xp60]'); m.pg.tap('#tp [data-g=xp60]'); time.sleep(1.2)
             s2 = m.js(SUM); check('in the test panel, "+60 XP" twice: 60 -> 180 XP, level 3', s2['xp'] == 180 and s2['level'] == 3, s2)
             m.pg.tap('#tp [data-g=level]'); time.sleep(1.2)
-            s3 = m.js(SUM); check('"Next level now" at level 3: the great altar lit, level 4', s3['level'] == 4 and s3['great'], s3)
+            s3 = m.js(SUM); check('"Next level now" at level 3: its three rites done, the great altar lit, level 4', s3['level'] == 4 and s3['great'], s3)
             m.pg.screenshot(path=os.path.join(SHOTS, 'phone-panel-growing.jpg'), type='jpeg', quality=86)
         if q == '&level=1&candles=old':
             kind = m.js("() => { const c = __M().growth.shownAt.candles.children[0]; return c.userData.flames ? 'drip' : 'old'; }")

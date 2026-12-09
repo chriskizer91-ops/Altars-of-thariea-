@@ -104,5 +104,11 @@
     "gives": {
       "healing": 7
     }
+  },
+  "cloth": {
+    "name": "Cloth, books, bells, threads",
+    "group": "cloth, books, bells, threads",
+    "gives": {},
+    "note": "Stage B: the catalog's group 'Cloth, books, bells, threads' (docs/catalog/2-altar-items.csv: 'Nothing (for looks)'); it gives no strength. Its pieces may still teach (the Basket of yarn, a proposal)."
   }
 }

@@ -40,7 +40,8 @@ import { IsleWorld } from './isle_world.js';
 import { islePlace } from './isle_place.js';
 import { openSea } from './isle_sea.js';
 import { IsleMarks } from './isle_marks.js';          // Altars (step 2): the landmarks
-import { IsleGrowth } from './isle_growth.js';        // Altars (step 3): the altar: XP, levels, altar pieces, gear
+import { IsleGrowth } from './isle_growth.js';
+import { IsleCast } from './isle_cast.js';            // Altars (step 3b, stage B): casting in the world        // Altars (step 3): the altar: XP, levels, altar pieces, gear
 import DATA from './isle_data.js';
 
 const $ = s => document.querySelector(s);
@@ -70,7 +71,7 @@ function animateWitch(m, ...a) {
 // the panel's settings after a reload it made itself (its Trees switch): '#panel:' and the settings, in the address
 function panelHash() { try { const m = /^#panel:(.*)$/.exec(location.hash); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (_) { return null; } }
 
-let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth;
+let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth, cast = null;
 const S = { started: false, paused: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.22, camDist: 6.5, talk: 0, talking: false };
 const input = { x: 0, y: 0, jump: false, keys: {} };
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n));
@@ -137,6 +138,8 @@ async function start(preset) {
   growth = new IsleGrowth({ scene, world, solids, marks, parts, camera, renderer, U, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
     pause: () => ISLE.pause(), resume: () => ISLE.resume() });
   growth.build();
+  cast = growth.cast = new IsleCast({ scene, world, solids, marks, parts, camera, renderer, U, S, input, WL, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally }, growth);
+  if (growth.savedCast) { cast.load(growth.savedCast); cast.told = { ...growth.savedCastTold }; }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -282,7 +285,8 @@ function stepWitch(w, dt, want, jumpHeld) {
   if (w.dashT > 0) { w.dashT -= dt; v = w.dashDir.clone().multiplyScalar(w.soar ? 26 : 19); if (w.soar) w.flyV = v.clone().multiplyScalar(0.8); }
   if (w.knock) { v.add(w.knock); w.knock.multiplyScalar(Math.exp(-dt * 6)); if (w.knock.length() < 0.2) w.knock = null; }   // Altars (step 3): knocked back by a lunge (main.js)
   const wl = world.wlAt(w.pos.x, w.pos.z);
-  const swim = w.ground && world.h(w.pos.x, w.pos.z) < wl - 0.9; if (swim) v.multiplyScalar(0.6);
+  const moonF = cast ? cast.waterFloor(w) : -1e9;      // Altars (stage B): Moonstep: the water bears her (fieldspells.js)
+  const swim = w.ground && world.h(w.pos.x, w.pos.z) < wl - 0.9 && moonF < -1e8; if (swim) v.multiplyScalar(0.6);
   // the wind at the wall (the region kit's): it blows straight back in, harder the nearer the border
   const wind = world.windAt(w.pos.x, w.pos.z); w.wind = wind.s;
   if (wind.s > 0) {
@@ -292,12 +296,12 @@ function stepWitch(w, dt, want, jumpHeld) {
     if (w.soar && w.flyV) { w.flyV.x += wind.x * wind.s * WIND.speed * dt * 2; w.flyV.z += wind.z * wind.s * WIND.speed * dt * 2; }
   }
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt, sfN = solids.floor(nx, w.pos.y, nz, 0.55, 2.5);
-  if (world.h(nx, nz) > world.wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
+  if (world.h(nx, nz) > world.wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim || moonF > -1e8 || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
   world.holdInside(w.pos);
   world.collide(w.pos, 0.35);
   if (solids.push(w.pos, 0.35, 1.6) && w.vy > 0) w.vy = 0;           // Altars (main.js): the tower's walls
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);
-  const g = Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9, sf ?? -1e9);
+  const g = Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9, sf ?? -1e9, cast ? cast.waterFloor(w) : -1e9);
   // Altars (main.js): updraft wells: the wind lifts her, and she can Moonleap again from the top
   const up = marks.updraft(w.pos);         // Altars (step 2): the four wells (isle_marks.js)
   if (up) { if (w.ground) { w.ground = false; w.vy = Math.max(w.vy, 5); } w.soar = true; w.leapUsed = false; w.pos.x += (up.x - w.pos.x) * Math.min(1, dt * 0.8); w.pos.z += (up.z - w.pos.z) * Math.min(1, dt * 0.8);
@@ -478,6 +482,7 @@ function frame(dt) {
   marks.update(dt, camera.position);       // Altars (step 2): which copy of each landmark, and its moving parts
   if (PANEL) { const t = NOW(); PANEL.mark('marks', t - t1); t1 = t; }
   growth.update(dt);              // Altars (step 3): the altars, the prompt, XP for places found
+  if (cast && !growth.ui.building) cast.update(dt);     // Altars (stage B): bolts and field rites
   if (PANEL) { const t = NOW(); PANEL.mark('growth', t - t1); t1 = t; }
   sea.update(camera);              // Altars: the open sea follows the camera out to the horizon
   renderer.info.reset();
@@ -537,6 +542,6 @@ const ISLE = window.ISLE = {
   gust: (strength = 1) => sendGust(strength),
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
-window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
+window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

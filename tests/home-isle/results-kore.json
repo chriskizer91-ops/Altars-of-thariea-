@@ -1,0 +1,138 @@
+{
+ "checks": [
+  {
+   "name": "the Basket of yarn waits at Thimble Cottage, 105 m from the start: \"Take the Basket of yarn\"",
+   "pass": true,
+   "got": [
+    "Take the Basket of yarn",
+    105.43376014245995
+   ]
+  },
+  {
+   "name": "the altar view says what it teaches: CLOTH, BOOKS, BELLS, THREADS \u00b7 Basket of yarn Teaches Threadbridge (Kore 0 of 60 XP) \u2713",
+   "pass": true,
+   "got": "CLOTH, BOOKS, BELLS, THREADS \u00b7 Basket of yarn Teaches Threadbridge (Kore 0 of 60 XP) \u2713"
+  },
+  {
+   "name": "set: Threadbridge is Kore's to cast at once, not Io's",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "lunarMend"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "threadbridge"
+    ]
+   ]
+  },
+  {
+   "name": "Io, beside it: jump, Moonleap, glide: up to 29.6 m (the top is 38.1 m); she does not land on it",
+   "pass": true,
+   "got": {
+    "maxY": 29.6,
+    "landedOn": null,
+    "bridge": false,
+    "steps": [],
+    "end": [
+     45.3,
+     23.9,
+     120.3
+    ],
+    "onTop": false
+   }
+  },
+  {
+   "name": "swapped to Kore: her chooser has Threadbridge, from the altar: Jest Sparks \u00b7 hers for good | Mirage \u00b7 hers for good | Threadbridge \u00b7 from the altar",
+   "pass": true,
+   "got": [
+    "Jest Sparks \u00b7 hers for good",
+    "Mirage \u00b7 hers for good",
+    "Threadbridge \u00b7 from the altar"
+   ]
+  },
+  {
+   "name": "Kore: jump, Moonleap, Threadbridge at the top of the leap, onto the bridge, leap again: on the island's top ([{'at': 'near the top of the leap', 'y': 29.1}, {'at': 'on the bridge', 'y': 29.1, 'ground': True}])",
+   "pass": true,
+   "got": {
+    "maxY": 52.2,
+    "landedOn": null,
+    "bridge": true,
+    "steps": [
+     {
+      "at": "near the top of the leap",
+      "y": 29.1
+     },
+     {
+      "at": "on the bridge",
+      "y": 29.1,
+      "ground": true
+     }
+    ],
+    "end": [
+     45.8,
+     38.6,
+     121.5
+    ],
+    "onTop": true
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "spot": {
+  "x": 60.15656564898726,
+  "z": 120.19985572475615,
+  "ground": 6.408722106410792,
+  "top": 38.115796697172456,
+  "bottom": 23.185007703337007
+ },
+ "io": {
+  "maxY": 29.6,
+  "landedOn": null,
+  "bridge": false,
+  "steps": [],
+  "end": [
+   45.3,
+   23.9,
+   120.3
+  ],
+  "onTop": false
+ },
+ "kore": {
+  "maxY": 52.2,
+  "landedOn": null,
+  "bridge": true,
+  "steps": [
+   {
+    "at": "near the top of the leap",
+    "y": 29.1
+   },
+   {
+    "at": "on the bridge",
+    "y": 29.1,
+    "ground": true
+   }
+  ],
+  "end": [
+   45.8,
+   38.6,
+   121.5
+  ],
+  "onTop": true
+ },
+ "otherWays": "the Moonstair's stair to its top (40.5 m, 19 m from the island) and a glide; the Sky Garden's updraft and a glide down",
+ "summary": "8 of 8 checks pass"
+}

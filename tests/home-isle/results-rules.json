@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09T20:23:29.846Z",
+ "when": "2026-12-09T22:05:14.924Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -506,6 +506,21 @@
      {
       "what": "level",
       "line": "It asks for level 3. 1 holder stands empty."
+     },
+     {
+      "what": "rite",
+      "id": "bell",
+      "line": ""
+     },
+     {
+      "what": "rite",
+      "id": "orrery",
+      "line": ""
+     },
+     {
+      "what": "rite",
+      "id": "votive",
+      "line": "Still to do: bell, orrery and votive."
      }
     ],
     "canLight": false,
@@ -517,18 +532,38 @@
    "want": "one empty"
   },
   {
-   "name": "lighting at level 2 is refused",
+   "name": "lighting at level 2 is refused (even with the three rites)",
    "pass": true,
    "got": {
     "ok": false,
     "problems": [
-     "It asks for level 3. 1 holder stands empty."
+     "It asks for level 3. 1 holder stands empty.",
+     "",
+     "",
+     "Still to do: bell, orrery and votive."
     ]
    },
    "want": "refused"
   },
   {
-   "name": "at level 3, 3 candles set: flames 10; the great altar can be lit",
+   "name": "stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: \"Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.\"",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "orrery",
+     "line": ""
+    },
+    {
+     "what": "rite",
+     "id": "votive",
+     "line": "Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame."
+    }
+   ],
+   "want": "two rites left"
+  },
+  {
+   "name": "at level 3, 3 candles set, the three rites done: flames 10; the great altar can be lit",
    "pass": true,
    "got": [
     10,
@@ -660,7 +695,7 @@
     {
      "what": "rite",
      "id": "a rite",
-     "line": "A rite is still to be done: a rite."
+     "line": "Still to do: a rite."
     },
     {
      "what": "shrine",
@@ -672,6 +707,64 @@
     "rite",
     "shrine"
    ]
+  },
+  {
+   "name": "Lunar Mend in words: \"first form: heals 228. Full form: heals 380\" (six-tenths of Coven's 380)",
+   "pass": true,
+   "got": {
+    "first": "heals 228",
+    "full": "heals 380",
+    "key": "heal",
+    "k": 0.6
+   },
+   "want": [
+    "heals 228",
+    "heals 380"
+   ]
+  },
+  {
+   "name": "Bramble Cradle: first form sends back 20% as thorns, full 33% (Coven's a third)",
+   "pass": true,
+   "got": {
+    "first": "sends back as thorns 20%",
+    "full": "sends back as thorns 33%",
+    "key": "thorns",
+    "k": 0.6
+   },
+   "want": "20% / 33%"
+  },
+  {
+   "name": "at the start Io has Lunar Mend and Bramble Cradle in first form; Kore has neither (they are Io's)",
+   "pass": true,
+   "got": [
+    [
+     "lunarMend",
+     "brambleCradle"
+    ],
+    []
+   ],
+   "want": "Io: both"
+  },
+  {
+   "name": "its teacher set on the altar: the full form at once",
+   "pass": true,
+   "got": "full",
+   "want": "full"
+  },
+  {
+   "name": "taken off at 20 of 40 XP: back to the first form (the 20 XP kept)",
+   "pass": true,
+   "got": [
+    "first",
+    {}
+   ],
+   "want": "first"
+  },
+  {
+   "name": "set again to 40 of 40: the full form is hers for good, with the piece off",
+   "pass": true,
+   "got": "full",
+   "want": "full"
   },
   {
    "name": "with 6 flames at level 1, Io lights Green Hands (3) but not Unquiet Tongue (5) as well (Eleven Altars' words)",
@@ -709,9 +802,9 @@
    "want": "the same"
   },
   {
-   "name": "a save is small: 810 characters",
+   "name": "a save is small: 821 characters",
    "pass": true,
-   "got": 810,
+   "got": 821,
    "want": "< 4000"
   },
   {
@@ -976,6 +1069,42 @@
    {
     "what": "level",
     "line": "It asks for level 3. 1 holder stands empty."
+   },
+   {
+    "what": "rite",
+    "id": "bell",
+    "line": ""
+   },
+   {
+    "what": "rite",
+    "id": "orrery",
+    "line": ""
+   },
+   {
+    "what": "rite",
+    "id": "votive",
+    "line": "Still to do: bell, orrery and votive."
+   }
+  ],
+  "canLight": false,
+  "lit": false,
+  "gives": {
+   "level": 4
+  }
+ },
+ "greatAtLevel3OneRite": {
+  "holders": 3,
+  "standing": 3,
+  "missing": [
+   {
+    "what": "rite",
+    "id": "orrery",
+    "line": ""
+   },
+   {
+    "what": "rite",
+    "id": "votive",
+    "line": "Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame."
    }
   ],
   "canLight": false,
@@ -1028,6 +1157,20 @@
   },
   "flames": 12
  },
- "saveSize": 810,
- "summary": "57 of 57 checks pass"
+ "forms": {
+  "lunarMend": {
+   "first": "heals 228",
+   "full": "heals 380",
+   "key": "heal",
+   "k": 0.6
+  },
+  "brambleCradle": {
+   "first": "sends back as thorns 20%",
+   "full": "sends back as thorns 33%",
+   "key": "thorns",
+   "k": 0.6
+  }
+ },
+ "saveSize": 821,
+ "summary": "64 of 64 checks pass"
 }

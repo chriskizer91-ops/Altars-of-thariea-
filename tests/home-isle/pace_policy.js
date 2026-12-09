@@ -12,10 +12,13 @@
 //     (raising a camp altar counts: she stands at it). The candles are the game's own (one more each level).
 // Seconds for each thing done (proposals): raise a camp altar 3, kindle a shrine 2, take a find 2, wear gear 8,
 // set the altar 9 (the ritual 1.7 and reading the card) plus 15 for each piece changed in the menu, light the great altar 12.
-const SECS = { raise: 3, kindle: 2, take: 2, wear: 8, set: 9, perPiece: 15, great: 12, speed: 7 };
+const SECS = { raise: 3, kindle: 2, take: 2, wear: 8, set: 9, perPiece: 15, great: 12, speed: 7,
+  // stage B: a fair guess at each rite's puzzle for a first-time player (seconds; proposals)
+  rite: { votive: 45, bell: 60, basin: 90, loom: 45, orrery: 60, graft: 60 } };
 function pacePath(A, R, stops, start, opts = {}) {
   const S = { ...SECS, ...(opts.secs || {}) }, D = R.D, st = A.newGame(), rows = [], NAME = { io: 'Io', kore: 'Kore' };
   let x = start.x, z = start.z, y = start.y || 0, t = 0, moves = 0, sets = 0, pendingWhy = [];
+  const central = ((R.D.levels.greatAltars.home || {}).asks || {}).rites || [];
   const left = stops.filter(s => s.kind !== 'great' && s.kind !== 'exit'), great = stops.find(s => s.kind === 'great'), exit = stops.find(s => s.kind === 'exit');
   const teachesStill = id => ((D.items[id] || {}).teaches || []).some(a => R.WHO.some(w => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a)));
   const gearTeaches = id => ((D.gear[id] || {}).abilities || []).some(a => R.WHO.some(w => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a)));
@@ -49,11 +52,13 @@ function pacePath(A, R, stops, start, opts = {}) {
     replan();
     const before = A.setAltar(st) ? A.planOf(A.setAltar(st)).pieces : [];
     if (!A.planDiffers(st) && A.setAltar(st)) return null;
+    const whyNow = pendingWhy.slice();
     const r = A.setPlan(st, at); if (!r.ok) return 'could not set: ' + r.problems.join(' ');
     const now = st.plan.pieces, changed = now.filter(p => !before.includes(p)).length + before.filter(p => !now.includes(p)).length;
     t += S.set + S.perPiece * changed; sets++;
     const why = pendingWhy.join(', '); pendingWhy = [];
-    return { changed, why, line: `SET (${changed} piece${changed === 1 ? '' : 's'} changed${why ? '; ' + why : ''})` };
+    const because = whyNow.some(w => w.startsWith('new')) && whyNow.some(w => w.startsWith('level')) ? 'both' : whyNow.some(w => w.startsWith('level')) ? 'a bar filled' : 'found something to try';
+    return { changed, why, because, line: `SET (${changed} piece${changed === 1 ? '' : 's'} changed${why ? '; ' + why : ''})` };
   }
   function go(s) { const d = Math.hypot(s.x - x, s.z - z) + Math.abs((s.y || 0) - y); t += d / S.speed; moves += d; x = s.x; z = s.z; y = s.y || 0; return d; }
   function row(s, d, did, set) {
@@ -63,11 +68,17 @@ function pacePath(A, R, stops, start, opts = {}) {
   }
   while (left.length) {
     // the bar has stopped: straight to the great altar
-    if (!opts.everything && A.barOf(st).last === 'great' && great && !st.great.home) break;
-    left.sort((a, b) => (Math.hypot(a.x - x, a.z - z) + Math.abs((a.y || 0) - y)) - (Math.hypot(b.x - x, b.z - z) + Math.abs((b.y || 0) - y)));
-    const s = left.shift(), d = go(s), did = [];
+    const ritesLeft = central.filter(r => !(st.rites || []).includes(r));
+    if (!opts.everything && A.barOf(st).last === 'great' && great && !st.great.home && !ritesLeft.length) break;
+    // the bar has stopped and central rites remain: those next (nearest first)
+    const pool = !opts.everything && A.barOf(st).last === 'great' && ritesLeft.length ? left.filter(s => s.kind === 'rite' && ritesLeft.includes(s.rite)) : left;
+    pool.sort((a, b) => (Math.hypot(a.x - x, a.z - z) + Math.abs((a.y || 0) - y)) - (Math.hypot(b.x - x, b.z - z) + Math.abs((b.y || 0) - y)));
+    const s = pool[0]; left.splice(left.indexOf(s), 1); const d = go(s), did = [];
     let set = null;
     if (s.kind === 'shrine') { t += S.kindle; did.push(`kindled (+${D.xp.lightAltar} XP)`, ...deed('lightAltar')); }
+    else if (s.kind === 'rite') { t += S.rite[s.rite] || 60; st.rites = [...(st.rites || []), s.rite]; const id = Object.keys(D.abilities).find(k => D.abilities[k].rite === s.rite);
+      for (const w of R.WHO) if (id && !st.witches[w].learned.includes(id)) st.witches[w].learned.push(id);
+      did.push(`rite solved: ${D.abilities[id].name} (+${D.xp.solveRite + D.xp.lightAltar} XP)${central.includes(s.rite) ? ' [central]' : ''}`, ...deed('solveRite'), ...deed('lightAltar')); }
     else if (s.kind === 'landmark') { did.push(`found (+${D.xp.findPlace} XP)`, ...deed('findPlace')); }
     else if (s.kind === 'find') { t += S.take; if (s.gear) { R.addGear(st, s.id); did.push('took the ' + D.gear[s.id].name); const m = wear(s.id); if (m) { did.push(m); t += S.wear; } } else { st.held[s.id] = (st.held[s.id] || 0) + 1; did.push('took the ' + D.items[s.id].name); pendingWhy.push('new ' + D.items[s.id].name); } }
     else if (s.kind === 'camp') { t += S.raise; did.push('raised'); for (const id of s.waiting || []) { st.held[id] = (st.held[id] || 0) + 1; did.push('took the ' + D.items[id].name); pendingWhy.push('new ' + D.items[id].name); } set = setHere(s.id); }
@@ -75,9 +86,9 @@ function pacePath(A, R, stops, start, opts = {}) {
   }
   // the great altar, and out
   const out = { rows, sets, metres: Math.round(moves) };
-  if (great && A.barOf(st).last === 'great') {
+  if (great && A.barOf(st).last === 'great' && central.every(r => (st.rites || []).includes(r))) {
     const d = go(great); t += S.great; const before = A.setAltar(st) ? A.planOf(A.setAltar(st)).pieces : [];
-    const r = A.lightGreat(st, 'home'); replan(); A.setPlan(st, 'home'); sets++;
+    const r = A.lightGreat(st, 'home', { rites: st.rites || [] }); replan(); A.setPlan(st, 'home'); sets++;
     row(great, d, ['lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)'], { changed: st.plan.pieces.filter(p => !before.includes(p)).length, why: 'level 4', line: 'SET there and then' });
     out.greatAt = { minute: +(t / 60).toFixed(1), ok: r.ok };
   }

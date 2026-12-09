@@ -170,6 +170,17 @@
       "item": "littleCrescentKnives",
       "at": "home-lesser-8",
       "level": 3
+    },
+    {
+      "item": "basketOfYarn",
+      "at": "Thimble Cottage",
+      "d": [
+        3.5,
+        7.5
+      ],
+      "up": 0,
+      "level": 1,
+      "why": "Stage B (a proposal): near the start, beside the cottage's other finds, so Kore's own piece comes in the first minutes"
     }
   ],
   "testPlan": {

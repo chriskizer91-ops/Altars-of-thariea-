@@ -113,12 +113,30 @@ export function pieceLearned(st, id) {
   return t.every(a => R.WHO.every(w => D.abilities[a].learn?.[w] == null || R.isLearned(st, w, a)));
 }
 
+// ---------------------------------------------------------------- first and full forms (stage B)
+// 'full': learned for good, or its teacher is set or worn now; 'first': a firstForm spell she can learn, not yet; null: not hers
+export function formOf(st, who, id) {
+  const a = D.abilities[id]; if (!a) return null;
+  if (R.isLearned(st, who, id) || R.wornAbilities(st, who).includes(id)) return 'full';
+  return a.firstForm && a.learn && a.learn[who] != null ? 'first' : null;
+}
+// the numbers, in plain words: { first: 'heals 228', full: 'heals 380' }
+export function formWords(id) {
+  const a = D.abilities[id]; if (!a || !a.forms) return null; const k = L_().firstForm ?? 0.6, [key, v] = Object.entries(a.forms.full)[0];
+  const n = x => a.forms.pct ? `${Math.round(x * 100)}%` : `${Math.round(x)}`;
+  return { first: `${a.forms.says} ${n(v * k)}`, full: `${a.forms.says} ${n(v)}`, key, k };
+}
+// what she can cast in first form now (known from the start, weaker)
+export const firstForms = (st, who) => Object.keys(D.abilities).filter(id => formOf(st, who, id) === 'first');
+
 // ---------------------------------------------------------------- the great altar
 export function greatState(st, id, done = {}) {
   const G = (L_().greatAltars || {})[id]; if (!G) return null;
   const A = G.asks || {}, missing = [];
   if (A.level && st.level < A.level) missing.push({ what: 'level', line: `It asks for level ${A.level}. ${G.holders - Math.min(G.holders, st.level)} holder${G.holders - st.level > 1 ? 's stand' : ' stands'} empty.` });
-  for (const r of A.rites || []) if (!(done.rites || []).includes(r)) missing.push({ what: 'rite', id: r, line: `A rite is still to be done: ${r}.` });
+  { const todo = (A.rites || []).filter(r => !(done.rites || []).includes(r)), nm = r => (done.names && done.names[r]) || r;
+    const said = todo.map(nm), list = said.length > 1 ? said.slice(0, -1).join(', ') + ' and ' + said[said.length - 1] : said[0];
+    todo.forEach((r, k) => missing.push({ what: 'rite', id: r, line: k === todo.length - 1 ? `Still to do: ${list}.` : '' })); }
   for (const s of A.shrines || []) if (!(done.shrines || []).includes(s)) missing.push({ what: 'shrine', id: s, line: `A shrine is still to be kindled: ${s}.` });
   return { holders: G.holders, standing: Math.min(G.holders, st.level), missing, canLight: !missing.length && !(st.great || {})[id], lit: !!(st.great || {})[id], gives: G.gives };
 }
@@ -132,11 +150,12 @@ export function lightGreat(st, id, done = {}) {
 }
 
 // ---------------------------------------------------------------- saving (Eleven Altars' save/load, plus this game's own parts)
-export function save(st) { return { ...R.save(st), held: { ...(st.held || {}) }, plan: JSON.parse(JSON.stringify(st.plan)), great: { ...(st.great || {}) } }; }
+export function save(st) { return { ...R.save(st), held: { ...(st.held || {}) }, plan: JSON.parse(JSON.stringify(st.plan)), great: { ...(st.great || {}) }, rites: [...(st.rites || [])] }; }
 export function load(obj) {
   const r = R.load(obj), st = r.st;
   st.held = {}; for (const [id, n] of Object.entries((obj && obj.held) || {})) if (D.items[id]) st.held[id] = n;
   st.great = { ...((obj && obj.great) || {}) };
+  st.rites = ((obj && obj.rites) || []).filter(r => typeof r === 'string');      // stage B (a stage A save has none)
   st.plan = obj && obj.plan ? { pieces: (obj.plan.pieces || []).filter(id => D.items[id]), candles: (obj.plan.candles || []).filter(c => D.items[c.item]) } : planOf(st.altars[0]);
   st.altars = st.altars.slice(0, 1);
   if (!obj || obj.level == null) { st.level = L_().startLevel ?? 1; fillCandles(st); }

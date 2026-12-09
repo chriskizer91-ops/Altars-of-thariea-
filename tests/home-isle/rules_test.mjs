@@ -136,20 +136,41 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   const g2 = A.greatState(st, 'home');
   out.greatAtLevel2 = g2;
   ok('at level 2: two candles stand, one holder empty; one line: "It asks for level 3. 1 holder stands empty."', g2.standing === 2 && g2.holders === 3 && !g2.canLight && g2.missing[0].line === 'It asks for level 3. 1 holder stands empty.', g2, 'one empty');
-  ok('lighting at level 2 is refused', !A.lightGreat(st, 'home').ok, A.lightGreat(st, 'home'), 'refused');
+  ok('lighting at level 2 is refused (even with the three rites)', !A.lightGreat(st, 'home', { rites: ['bell', 'orrery', 'votive'] }).ok, A.lightGreat(st, 'home'), 'refused');
   A.gain(st, 120); A.setPlan(st, 'c1');
-  ok('at level 3, 3 candles set: flames 10; the great altar can be lit', fl(st) === 10 && A.greatState(st, 'home').canLight, [fl(st), A.greatState(st, 'home')], 10);
-  const L = A.lightGreat(st, 'home');
+  // stage B: it also asks three rites (levels.json, a proposal)
+  const names = { bell: 'the Rite of the Briar Bell', orrery: 'the Rite of the Star Orrery', votive: 'the Rite of Borrowed Flame' };
+  const g3 = A.greatState(st, 'home', { rites: ['bell'], names });
+  out.greatAtLevel3OneRite = g3;
+  ok('stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: "' + g3.missing.map(m => m.line).filter(Boolean).join(' ') + '"', !g3.canLight && g3.missing.filter(m => m.what === 'rite').length === 2 && g3.missing.map(m => m.line).join(' ').includes('Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.') && !A.lightGreat(st, 'home', { rites: ['bell'] }).ok, g3.missing, 'two rites left');
+  st.rites = ['bell', 'orrery', 'votive'];
+  ok('at level 3, 3 candles set, the three rites done: flames 10; the great altar can be lit', fl(st) === 10 && A.greatState(st, 'home', { rites: st.rites }).canLight, [fl(st), A.greatState(st, 'home', { rites: st.rites })], 10);
+  const L = A.lightGreat(st, 'home', { rites: st.rites });
   out.greatLit = { level: st.level, plan: st.plan, set: st.altars[0], flames: fl(st) };
   ok('lit: level 4, and the altar grows there and then: set with a cluster of 3 (the Drip candles) and a single', L.ok && st.level === 4 && st.altars[0].pieces.filter(p => A.isCandle(p.item)).map(p => p.item).sort().join() === 'candle,dripCandles' && st.altars[0].at === 'home', out.greatLit, 'level 4');
   ok('flames 12 at level 4 (6, 8, 10, 12 at levels 1 to 4)', fl(st) === 12, fl(st), 12);
   ok('6 places at level 4 (the pieces kept: 2 of 6)', A.allows(st.level).pieces === 6 && st.altars[0].pieces.filter(p => !A.isCandle(p.item)).length === 2, st.altars[0], 6);
   ok('the bar: level 4 is as far as the build goes', A.barOf(st).last === 'end', A.barOf(st), 'end');
-  ok('lit once only', !A.lightGreat(st, 'home').ok, A.lightGreat(st, 'home'), 'refused');
+  ok('lit once only', !A.lightGreat(st, 'home', { rites: st.rites }).ok, A.lightGreat(st, 'home', { rites: st.rites }), 'refused');
   // the asks are a small table able to hold "level", "these rites", "these shrines"
   D.levels.greatAltars.__test = { asks: { level: 1, rites: ['a rite'], shrines: ['a shrine'] }, holders: 3, gives: { level: 4 } };
   const gt = A.greatState(A.newGame(), '__test'); delete D.levels.greatAltars.__test;
   ok('the asks table can hold rites and shrines too (a test row): both listed as missing', gt.missing.map(m => m.what).join() === 'rite,shrine' && !gt.canLight, gt.missing, ['rite', 'shrine']);
+}
+
+// ---------------------------------------------------------------- first and full forms (stage B)
+{ const st = A.newGame(); carry(st, 'lilacBlossom', 'crystalCluster');
+  const w = A.formWords('lunarMend'), b = A.formWords('brambleCradle');
+  out.forms = { lunarMend: w, brambleCradle: b };
+  ok('Lunar Mend in words: "first form: ' + w.first + '. Full form: ' + w.full + '" (six-tenths of Coven\'s 380)', w.first === 'heals 228' && w.full === 'heals 380', w, ['heals 228', 'heals 380']);
+  ok('Bramble Cradle: first form sends back 20% as thorns, full 33% (Coven\'s a third)', b.first === 'sends back as thorns 20%' && b.full === 'sends back as thorns 33%', b, '20% / 33%');
+  ok('at the start Io has Lunar Mend and Bramble Cradle in first form; Kore has neither (they are Io\'s)', A.formOf(st, 'io', 'lunarMend') === 'first' && A.formOf(st, 'io', 'brambleCradle') === 'first' && A.formOf(st, 'kore', 'lunarMend') === null && A.firstForms(st, 'io').sort().join() === 'brambleCradle,lunarMend', [A.firstForms(st, 'io'), A.firstForms(st, 'kore')], 'Io: both');
+  st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1');
+  ok('its teacher set on the altar: the full form at once', A.formOf(st, 'io', 'lunarMend') === 'full', A.formOf(st, 'io', 'lunarMend'), 'full');
+  A.gain(st, 20); st.plan.pieces = ['crystalCluster']; A.setPlan(st, 'c1');
+  ok('taken off at 20 of 40 XP: back to the first form (the 20 XP kept)', A.formOf(st, 'io', 'lunarMend') === 'first' && st.witches.io.progress.lunarMend === 20, [A.formOf(st, 'io', 'lunarMend'), st.witches.io.progress], 'first');
+  st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1'); A.gain(st, 20); st.plan.pieces = []; A.setPlan(st, 'c1');
+  ok('set again to 40 of 40: the full form is hers for good, with the piece off', A.formOf(st, 'io', 'lunarMend') === 'full' && R.isLearned(st, 'io', 'lunarMend'), A.formOf(st, 'io', 'lunarMend'), 'full');
 }
 
 // ---------------------------------------------------------------- flames and passives

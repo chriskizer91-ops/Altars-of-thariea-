@@ -1,0 +1,36 @@
+{
+ "checks": [
+  {
+   "name": "at the start: Lunar Mend: first form, heals 228. Full form: heals 380, while its teacher is set or worn; hers for good at 40 XP (0 so far). | Bramble Cradle: first form, sends back as thorns 20%. Full form: sends back as thorns 33%, while its teacher is set or worn; hers for good at 50 XP (0 so far).",
+   "pass": true,
+   "got": [
+    "Lunar Mend: first form, heals 228. Full form: heals 380, while its teacher is set or worn; hers for good at 40 XP (0 so far).",
+    "Bramble Cradle: first form, sends back as thorns 20%. Full form: sends back as thorns 33%, while its teacher is set or worn; hers for good at 50 XP (0 so far)."
+   ]
+  },
+  {
+   "name": "the chooser shows Lunar Mend as \"first form\"",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "the Lilac blossom set: Lunar Mend: Full form now, from the altar: heals 380 (first form heals 228). Hers for good at 40 XP (0 so far). | Bramble Cradle: first form, sends back as thorns 20%. Full form: sends back as thorns 33%, while its teacher is set or worn; hers for good at 50 XP (0 so far).",
+   "pass": true,
+   "got": [
+    "Lunar Mend: Full form now, from the altar: heals 380 (first form heals 228). Hers for good at 40 XP (0 so far).",
+    "Bramble Cradle: first form, sends back as thorns 20%. Full form: sends back as thorns 33%, while its teacher is set or worn; hers for good at 50 XP (0 so far)."
+   ]
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "summary": "5 of 5 checks pass"
+}

@@ -29,10 +29,10 @@ const LITTLE = ['Moon Circle', 'Rootcradle', 'Hollow Stump', 'Glowcap', 'Thornro
 out.sources = [
   { what: 'Reaching a landmark the first time (Eleven Altars: findPlace)', each: D.xp.findPlace, count: PLACES.length, total: D.xp.findPlace * PLACES.length, list: PLACES.join(', ') },
   { what: 'Kindling a shrine (Eleven Altars: lightAltar, its little altars)', each: D.xp.lightAltar, count: LITTLE.length, total: D.xp.lightAltar * LITTLE.length, list: LITTLE.join(', ') },
+  { what: 'Solving a rite, on six of the shrines (Eleven Altars: solveRite; stage B)', each: D.xp.solveRite, count: 6, total: D.xp.solveRite * 6, list: 'Borrowed Flame, Briar Bell, Glasswater, Weaver\'s, Star Orrery, Alderroot' },
 ];
 out.onThisPage = out.sources.reduce((s, r) => s + r.total, 0);
 out.notOnThisPage = [
-  { what: 'The six rites (Eleven Altars: solveRite)', each: D.xp.solveRite, count: 6, total: 6 * D.xp.solveRite, why: 'the rites are a later step' },
   { what: 'The Islet (a landmark in Eleven Altars, with its ring of stones)', each: D.xp.findPlace, count: 1, total: D.xp.findPlace, why: 'its ring of stones was not placed in step 2, so its line ("A ring of stones on the Islet") would not be true' },
   { what: 'The Hidden Library', each: 0, count: 1, total: 0, why: 'Eleven Altars gives it its own line and no XP; the Veilfall in front of it gives the XP' },
   { what: 'Calming a beast, cutting a thread, banishing an entity (calmBeast 10, cutThread 4, cutEntity 40)', each: null, count: null, total: null, why: 'creatures are step 4; Eleven Altars says its home valley holds about 800 XP in all' },
@@ -73,8 +73,8 @@ out.flames = [1, 2, 3, 4].map(L => {
   add('find', "Rabbit's Tooth", { id: 'rabbitTooth', gear: true }); add('shrine', 'Hollow Stump'); camp('home-lesser-7'); add('landmark', 'Lantern Mesa'); add('find', 'Leather Bracers', { id: 'leatherBracers', gear: true });
   add('shrine', 'Thornroot'); add('find', 'Briar Sickle', { id: 'briarSickle', gear: true }); camp('home-lesser-5'); add('landmark', 'Starfall Observatory'); add('find', 'Brass crescents', { id: 'brassCrescents' });
   add('landmark', 'Elderhollow'); add('find', 'Silver Thimble', { id: 'silverThimble', gear: true }); add('shrine', 'Glowcap'); camp('home-lesser-4'); add('landmark', 'Wellstair'); add('find', 'Bowl of moonstones', { id: 'bowlOfMoonstones' });
-  add('landmark', 'Veilfall'); add('find', 'Galaxy jar', { id: 'galaxyJar' }); camp('home-lesser-3'); add('shrine', 'Borrowed Flame'); add('shrine', 'Briar Bell'); camp('home-lesser-8'); add('shrine', 'Glasswater');
-  add('landmark', 'Windneedle'); add('shrine', "Weaver's"); add('shrine', 'Star Orrery'); add('landmark', 'Sky Garden'); add('shrine', 'Alderroot'); camp('home-lesser-2');
+  add('landmark', 'Veilfall'); add('find', 'Galaxy jar', { id: 'galaxyJar' }); camp('home-lesser-3'); add('rite', 'Borrowed Flame', { rite: 'votive' }); add('rite', 'Briar Bell', { rite: 'bell' }); camp('home-lesser-8'); add('rite', 'Glasswater', { rite: 'basin' });
+  add('landmark', 'Windneedle'); add('rite', "Weaver's", { rite: 'loom' }); add('rite', 'Star Orrery', { rite: 'orrery' }); add('landmark', 'Sky Garden'); add('rite', 'Alderroot', { rite: 'graft' }); camp('home-lesser-2');
   add('great', 'the great altar'); add('exit', 'out');
   const r = pacePath(A, R, stops, at0, { secs: { speed: 1e9 }, everything: true });
   out.playerA = { rows: r.rows.map(x => ({ n: x.n, name: x.name, xp: x.xp, level: x.level, did: x.did, set: x.set, altar: x.altar, candles: x.candles, flames: x.flames })), sets: r.sets, left: r.left,

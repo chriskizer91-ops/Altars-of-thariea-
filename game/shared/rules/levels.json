@@ -1,5 +1,5 @@
 {
-  "_about": "Altars of Thariea, step 3b (Dec 9, 2026; Christopher: \"Go ahead and build the progression from the first camp altar through leaving Home Isle\"). ONE altar, the witches' own. At level L it holds L + 'piecesPlus' pieces and exactly 'candlesPerLevel' x L candles (candles stand in spots of their own and take no piece place). The witches start at 'startLevel' (1: the first altar is planned in the Gear screen and set at the first camp altar). 'bars': the XP each level's bar needs, level by level (level 2: 60 XP; level 3: 120 more, 180 in all). The level is theirs the moment its bar fills; its candle and its extra place count from the next time the altar is set. 'barStop': on Home Isle the bars stop at this level (3): the great altar must be lit to grow further. XP still teaches; XP past the stop is not kept. 'greatAltars': what each great altar asks before it can be lit ('asks': a level, these rites, these shrines; Home Isle asks level 3 only in stage A), how many dark candle holders it has, and what lighting it gives ('level'). 'candleAuto': where candles stand when the game places them for you (spot numbers round a camp altar, front = 0; each with the candle piece standing there). Used when a level is reached (one more single candle) and when the great altar is lit (level 4: a cluster of 3 and a single). From level 'clustersFrom' candles may stand in clusters of 'clusterSizes'. 'xpStep' is Eleven Altars' own rule (30 x L x (L-1)), kept for its screens; the bars above are what this game uses. PROPOSALS, not decisions: the 60/120 bars (kept from step 3), the bar stop at 3, the great altar giving level 4.",
+  "_about": "Altars of Thariea, step 3b (Dec 9, 2026; Christopher: \"Go ahead and build the progression from the first camp altar through leaving Home Isle\"). ONE altar, the witches' own. At level L it holds L + 'piecesPlus' pieces and exactly 'candlesPerLevel' x L candles (candles stand in spots of their own and take no piece place). The witches start at 'startLevel' (1: the first altar is planned in the Gear screen and set at the first camp altar). 'bars': the XP each level's bar needs, level by level (level 2: 60 XP; level 3: 120 more, 180 in all). The level is theirs the moment its bar fills; its candle and its extra place count from the next time the altar is set. 'barStop': on Home Isle the bars stop at this level (3): the great altar must be lit to grow further. XP still teaches; XP past the stop is not kept. 'greatAltars': what each great altar asks before it can be lit ('asks': a level, these rites, these shrines; Home Isle asks level 3 only in stage A), how many dark candle holders it has, and what lighting it gives ('level'). 'candleAuto': where candles stand when the game places them for you (spot numbers round a camp altar, front = 0; each with the candle piece standing there). Used when a level is reached (one more single candle) and when the great altar is lit (level 4: a cluster of 3 and a single). From level 'clustersFrom' candles may stand in clusters of 'clusterSizes'. 'xpStep' is Eleven Altars' own rule (30 x L x (L-1)), kept for its screens; the bars above are what this game uses. PROPOSALS, not decisions: the 60/120 bars (kept from step 3), the bar stop at 3, the great altar giving level 4. 'firstForm' (stage B, a PROPOSAL): a spell's first form is this share of its full form (six-tenths: Crescent Blades' 3 blades of 5). Its teacher, set or worn, gives the full form at once; enough XP makes the full form hers for good.",
   "xpStep": 30,
   "maxLevel": 50,
   "piecesPlus": 2,
@@ -21,11 +21,15 @@
   },
   "barStop": 3,
   "greatAltars": {
-    "_about": "Home Isle's great altar (it stands 24 m from Starfall Observatory). asks: level, rites (none built yet), shrines (none asked in stage A). holders: dark candle holders round it. gives: the level lighting it gives.",
+    "_about": "Home Isle's great altar (it stands 24 m from Starfall Observatory). asks: level, rites (none built yet), shrines (none asked in stage A). holders: dark candle holders round it. gives: the level lighting it gives. Stage B (a PROPOSAL): it also asks three of the six rites (shrine kinds, Eleven Altars' rites.js): the Briar Bell (Windcall), the Star Orrery (Starfold) and Borrowed Flame (Lantern Sight). The other three (Glasswater, Weaver's, Alderroot) stay open after it is lit.",
     "home": {
       "asks": {
         "level": 3,
-        "rites": [],
+        "rites": [
+          "bell",
+          "orrery",
+          "votive"
+        ],
         "shrines": []
       },
       "holders": 3,
@@ -85,5 +89,6 @@
     6,
     0,
     7
-  ]
+  ],
+  "firstForm": 0.6
 }

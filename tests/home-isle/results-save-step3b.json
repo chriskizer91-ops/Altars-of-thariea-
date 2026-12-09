@@ -124,7 +124,7 @@
      ],
      "saves": 0,
      "loaded": {
-      "when": 1796847588216,
+      "when": 1796851640279,
       "level": 1,
       "at": "home-lesser-1"
      },
@@ -159,6 +159,35 @@
    "got": null
   },
   {
+   "name": "stage B saved and opened again: the rite done, its spell, the shrine kindled, the chosen spell (windcall)",
+   "pass": true,
+   "got": {
+    "rites": [
+     "bell"
+    ],
+    "spell": "windcall",
+    "list": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "lunarMend",
+     "windcall"
+    ],
+    "kindled": true,
+    "prompt": null
+   }
+  },
+  {
+   "name": "a stage A save loads: level 2, 70 XP, no rites, the chooser on her bolt ({'level': 2, 'xp': 70, 'rites': [], 'spell': 'starbolt'})",
+   "pass": true,
+   "got": {
+    "level": 2,
+    "xp": 70,
+    "rites": [],
+    "spell": "starbolt"
+   }
+  },
+  {
    "name": "storage refused: the game plays (500 frames) and says once: This browser will not let the game save, so progress will not be kept after closing.",
    "pass": true,
    "got": [
@@ -177,7 +206,7 @@
    "got": []
   }
  ],
- "savedCharacters": 986,
+ "savedCharacters": 1059,
  "before": {
   "level": 1,
   "xp": 15,
@@ -250,7 +279,7 @@
   ],
   "saves": 0,
   "loaded": {
-   "when": 1796847588216,
+   "when": 1796851640279,
    "level": 1,
    "at": "home-lesser-1"
   },
@@ -260,5 +289,5 @@
    151.48362606518842
   ]
  },
- "summary": "9 of 9 checks pass"
+ "summary": "11 of 11 checks pass"
 }

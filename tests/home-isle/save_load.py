@@ -48,6 +48,20 @@ with Isle('phone', (412, 915), extra='&fresh', touch=True, mobile=True) as m:
     check('the set altar stands on it again', T('() => __M().growth.summary().shownAt') == 'home-lesser-1' or (T(RUN, 31) or T('() => __M().growth.summary().shownAt') == 'home-lesser-1'))
     T('() => { __M().S.t = 1000; }'); m.step(4); m.pg.screenshot(path=os.path.join(SHOTS, 'save-test-reopened.jpg'), type='jpeg', quality=86)
     errors += m.errors + m.requests
+# stage B: rites done, the chosen spell, and a stage A save (no rites, no chooser) must still load
+with Isle('phone', (412, 915), extra='', touch=True, mobile=True) as m:
+    T = lambda c, a=None: m.js(c, a)
+    T('''() => { const M = __M(), G = M.growth; const a = M.marks.altars.find(a => a.spot.kind === 'bell'); a.kindled = true; G.st.rites = ['bell'];
+      for (const w of ['io', 'kore']) G.st.witches[w].learned.push('windcall'); M.cast.pick('windcall'); G.save('test'); }''')
+    m.pg.goto('file://' + PAGE + '?test&preset=phone'); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 10)
+    b = T("() => ({ rites: __M().growth.st.rites, spell: __M().cast.current(), list: __M().cast.list('io'), kindled: __M().marks.altars.find(a => a.spot.kind === 'bell').kindled, prompt: null })")
+    check('stage B saved and opened again: the rite done, its spell, the shrine kindled, the chosen spell (%s)' % b['spell'], b['rites'] == ['bell'] and 'windcall' in b['list'] and b['spell'] == 'windcall' and b['kindled'], b)
+    # a stage A save: as stage A wrote it (no rites, no chooser)
+    T('''() => { const G = __M().growth, o = G.snapshot(); delete o.cast; delete o.castTold; delete o.rules.rites; o.rules.level = 2; o.rules.xp = 70; localStorage.setItem('altars-of-thariea.home-isle.3b', JSON.stringify(o)); }''')
+    m.pg.goto('file://' + PAGE + '?test&preset=phone'); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 10)
+    a = T("() => ({ level: __M().growth.st.level, xp: __M().growth.st.xp, rites: __M().growth.st.rites, spell: __M().cast.current() })")
+    check('a stage A save loads: level 2, 70 XP, no rites, the chooser on her bolt (%s)' % a, a['level'] == 2 and a['xp'] == 70 and a['rites'] == [] and a['spell'] == 'starbolt', a)
+    errors += m.errors + m.requests
 # the browser refuses storage
 REFUSE = "Object.defineProperty(window, 'localStorage', { get() { throw new Error('storage refused (test)'); } });"
 with Isle('phone', (412, 915), extra='', touch=True, mobile=True, init=REFUSE) as m:

@@ -203,5 +203,17 @@
     "model": {
       "glb": "13-little-crescent-knives"
     }
+  },
+  "basketOfYarn": {
+    "name": "Basket of yarn",
+    "kind": "cloth",
+    "teaches": [
+      "threadbridge"
+    ],
+    "land": "Home Isle",
+    "model": {
+      "ea": "basket"
+    },
+    "note": "Stage B (a PROPOSAL, Dec 9): Kore's own piece. Eleven Altars' workshop 'Basket of yarn' (built there; the catalog's 'Cloth, books, bells, threads', which taught nothing). Set on the altar it lends Kore Threadbridge (thread is hers: her red and gold thread); Io cannot learn it from the basket. The Weaver's Rite still teaches Threadbridge to both, for good."
   }
 }

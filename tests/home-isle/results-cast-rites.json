@@ -1,0 +1,235 @@
+{
+ "checks": [
+  {
+   "name": "Io's chooser starts on her own bolt: starbolt",
+   "pass": true,
+   "got": "starbolt"
+  },
+  {
+   "name": "a Starbolt cast at a sleeping shrine 14 m away kindles it (+15 XP, the walk-up prompt not used)",
+   "pass": true,
+   "got": [
+    true,
+    60,
+    75
+   ]
+  },
+  {
+   "name": "the toast says it: \"kindled by the spell\"",
+   "pass": true,
+   "got": [
+    "Io casts Starbolt (hers for good). A homing bolt of moonlight. Here it kindles a shrine it strikes.",
+    "The shrine is kindled by the spell. +15 XP"
+   ]
+  },
+  {
+   "name": "a bolt at a rite's shrine does not kindle it; it says the shrine holds a rite",
+   "pass": true,
+   "got": [
+    "The shrine is kindled by the spell. +15 XP",
+    "This shrine holds a rite. Walk up to it to begin."
+   ]
+  },
+  {
+   "name": "the chooser lists what Io can cast now, each with where it comes from: Starbolt \u00b7 hers for good | Moonwell \u00b7 hers for good | Bramble Cradle \u00b7 first form | Lunar Mend \u00b7 first form | Rootsnare \u00b7 from the altar",
+   "pass": true,
+   "got": [
+    "Starbolt \u00b7 hers for good",
+    "Moonwell \u00b7 hers for good",
+    "Bramble Cradle \u00b7 first form",
+    "Lunar Mend \u00b7 first form",
+    "Rootsnare \u00b7 from the altar"
+   ]
+  },
+  {
+   "name": "Borrowed Flame Altar: solved in the panel; the shrine kindles; lanternSight is both witches' for good; XP 75 -> 120",
+   "pass": true,
+   "got": [
+    "votive"
+   ]
+  },
+  {
+   "name": "Briar Bell Altar: solved in the panel; the shrine kindles; windcall is both witches' for good; XP 120 -> 165",
+   "pass": true,
+   "got": [
+    "votive",
+    "bell"
+   ]
+  },
+  {
+   "name": "Glasswater Altar: solved in the panel; the shrine kindles; moonstep is both witches' for good; XP 165 -> 180",
+   "pass": true,
+   "got": [
+    "votive",
+    "bell",
+    "basin"
+   ]
+  },
+  {
+   "name": "Weaver's Altar: solved in the panel; the shrine kindles; threadbridge is both witches' for good; XP 180 -> 180",
+   "pass": true,
+   "got": [
+    "votive",
+    "bell",
+    "basin",
+    "loom"
+   ]
+  },
+  {
+   "name": "Star Orrery Altar: solved in the panel; the shrine kindles; starfold is both witches' for good; XP 180 -> 180",
+   "pass": true,
+   "got": [
+    "votive",
+    "bell",
+    "basin",
+    "loom",
+    "orrery"
+   ]
+  },
+  {
+   "name": "Alderroot Altar: solved in the panel; the shrine kindles; vinecall is both witches' for good; XP 180 -> 180",
+   "pass": true,
+   "got": [
+    "votive",
+    "bell",
+    "basin",
+    "loom",
+    "orrery",
+    "graft"
+   ]
+  },
+  {
+   "name": "Lantern Sight: a trail leads toward somewhere not yet done",
+   "pass": true,
+   "got": [
+    "Io casts Lantern Sight (hers for good). A trail of light leads toward somewhere you have not yet been."
+   ]
+  },
+  {
+   "name": "Windcall: a column of wind stands where she cast it",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "Threadbridge: a bridge spins out ahead (a floor she can stand on: 1)",
+   "pass": true,
+   "got": 1
+  },
+  {
+   "name": "Vinecall: the vine throws her up 12.5 m",
+   "pass": true,
+   "got": [
+    5.349162561317494,
+    17.870118607115195
+   ]
+  },
+  {
+   "name": "Starfold: she appears 12.1 m ahead",
+   "pass": true,
+   "got": 12.121296989956534
+  },
+  {
+   "name": "Moonstep: she walks out onto the lake and stands on it over deep water (feet 3.02, water 3.00, lake bed 1.00)",
+   "pass": true,
+   "got": {
+    "h": 1,
+    "wl": 3,
+    "y": 3.02,
+    "i": 42
+   }
+  },
+  {
+   "name": "level 3, one rite of three: \"Stand your candles\"; the line: The great altar stands dark. Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.",
+   "pass": true,
+   "got": [
+    "Stand your candles",
+    [
+     "Level 3. One more candle and one more place are yours. The bar stops here on Home Isle: the great altar must be lit to grow.",
+     "The great altar stands dark. Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame."
+    ]
+   ]
+  },
+  {
+   "name": "with the three rites done: \"Light the great altar\"",
+   "pass": true,
+   "got": "Light the great altar"
+  },
+  {
+   "name": "lit: level 4",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "rites": {
+  "votive": {
+   "shrine": "Borrowed Flame Altar",
+   "spell": "lanternSight",
+   "xp": [
+    75,
+    120
+   ],
+   "seconds": 4.4
+  },
+  "bell": {
+   "shrine": "Briar Bell Altar",
+   "spell": "windcall",
+   "xp": [
+    120,
+    165
+   ],
+   "seconds": 15.0
+  },
+  "basin": {
+   "shrine": "Glasswater Altar",
+   "spell": "moonstep",
+   "xp": [
+    165,
+    180
+   ],
+   "seconds": 5.1
+  },
+  "loom": {
+   "shrine": "Weaver's Altar",
+   "spell": "threadbridge",
+   "xp": [
+    180,
+    180
+   ],
+   "seconds": 4.0
+  },
+  "orrery": {
+   "shrine": "Star Orrery Altar",
+   "spell": "starfold",
+   "xp": [
+    180,
+    180
+   ],
+   "seconds": 4.7
+  },
+  "graft": {
+   "shrine": "Alderroot Altar",
+   "spell": "vinecall",
+   "xp": [
+    180,
+    180
+   ],
+   "seconds": 3.8
+  }
+ },
+ "moonFrom": [
+  -56.5,
+  -65,
+  0
+ ],
+ "summary": "22 of 22 checks pass"
+}

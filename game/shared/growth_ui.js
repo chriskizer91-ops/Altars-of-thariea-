@@ -125,7 +125,11 @@ export function makeGrowthUI(host) {
   function knows(who) {
     const s = st(), w = s.witches[who], ids = [...new Set([...R.D.witches[who].knows, ...w.learned])];
     const by = ids.map(a => R.D.abilities[a]).filter(Boolean);
-    return `<div class="gr-h">${NAME[who]} knows (for good)</div><p class="gr-knows">${by.map(a => esc(a.name) + (a.kind === 'passive' ? ` <em>passive, ${a.cost} flames</em>` : '')).join(' · ')}</p>`;
+    let forms = '';
+    for (const id of Object.keys(R.D.abilities)) { const A2 = R.D.abilities[id], f = A.formOf(s, who, id), wd = A.formWords(id); if (!A2.firstForm || !f || !wd) continue;
+      const how = f === 'first' ? `Full form: ${wd.full}, while its teacher is set or worn; hers for good at ${A2.learn[who]} XP (${Math.floor(w.progress[id] || 0)} so far).` : R.isLearned(s, who, id) ? `Full form, hers for good: ${wd.full}.` : `Full form now, from ${A.teaching(s, who).find(x => x.id === id)?.from === 'altar' ? 'the altar' : 'what she wears'}: ${wd.full} (first form ${wd.first}). Hers for good at ${A2.learn[who]} XP (${Math.floor(w.progress[id] || 0)} so far).`;
+      forms += `<p class="gr-knows"><b>${esc(A2.name)}</b>: ${f === 'first' ? `first form, ${esc(wd.first)}. ` : ''}${esc(how)}</p>`; }
+    return `<div class="gr-h">${NAME[who]} knows (for good)</div><p class="gr-knows">${by.map(a => esc(a.name) + (a.kind === 'passive' ? ` <em>passive, ${a.cost} flames</em>` : '')).join(' · ')}</p>${forms ? `<div class="gr-h">First and full forms</div>${forms}` : ''}`;
   }
   function piecesCarried() {
     const s = st(), list = Object.entries(s.held || {}).filter(([, n]) => n > 0), on = new Set((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item));

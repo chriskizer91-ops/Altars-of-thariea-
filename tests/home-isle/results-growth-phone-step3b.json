@@ -329,6 +329,21 @@
      {
       "what": "level",
       "line": "It asks for level 3. 1 holder stands empty."
+     },
+     {
+      "what": "rite",
+      "id": "bell",
+      "line": ""
+     },
+     {
+      "what": "rite",
+      "id": "orrery",
+      "line": ""
+     },
+     {
+      "what": "rite",
+      "id": "votive",
+      "line": "Still to do: the Rite of the Briar Bell, the Rite of the Star Orrery and the Rite of Borrowed Flame."
      }
     ],
     "canLight": false,
@@ -340,22 +355,30 @@
    }
   },
   {
-   "name": "one line says what is missing: The great altar stands dark. It asks for level 3. 1 holder stands empty.",
+   "name": "one line says what is missing: The great altar stands dark. It asks for level 3. 1 holder stands empty. Still to do: the Rite of the Briar Bell, the Rite of the Star Orrery and the Rite of Borrowed Flame.",
    "pass": true,
    "got": [
-    "The great altar stands dark. It asks for level 3. 1 holder stands empty."
+    "The great altar stands dark. It asks for level 3. 1 holder stands empty. Still to do: the Rite of the Briar Bell, the Rite of the Star Orrery and the Rite of Borrowed Flame."
    ]
   },
   {
-   "name": "six more shrines: 160 XP, still level 2",
+   "name": "the other three shrines with no rite: 115 XP, still level 2",
    "pass": true,
    "got": [
     2,
-    160
+    115
    ]
   },
   {
-   "name": "a landmark: 180 XP, level 3",
+   "name": "two landmarks: 155 XP, still level 2",
+   "pass": true,
+   "got": [
+    2,
+    155
+   ]
+  },
+  {
+   "name": "the three central rites (+45 XP each): level 3, the bar stopped at 180",
    "pass": true,
    "got": [
     3,
@@ -366,8 +389,8 @@
    "name": "a line: the bar stops at level 3, the great altar must be lit to grow",
    "pass": true,
    "got": [
-    "The shrine is kindled. +15 XP",
     "Lantern Mesa. Its beacon can be seen from everywhere. +20 XP",
+    "Elderhollow. Its hollow heart climbs to the canopy. +20 XP",
     "Level 3. One more candle and one more place are yours. The bar stops here on Home Isle: the great altar must be lit to grow."
    ]
   },
@@ -457,7 +480,7 @@
    ]
   },
   {
-   "name": "walking out over the eased edge ends with one plain card: Home Isle | This is as far as the build goes. | Level\t4 | Pieces found\t3 of 11 | Shrines kindled\t8 of 11 | Camp altars raised\t3 of 8 | Time played\t1 min 36 s | Back to the island",
+   "name": "walking out over the eased edge ends with one plain card: Home Isle | This is as far as the build goes. | Level\t4 | Pieces found\t3 of 12 | Shrines kindled\t8 of 11 | Camp altars raised\t3 of 8 | Time played\t1 min 36 s | Back to the island",
    "pass": true,
    "got": [
     {
@@ -468,7 +491,7 @@
      ],
      "wall": -4.5
     },
-    "Home Isle | This is as far as the build goes. | Level\t4 | Pieces found\t3 of 11 | Shrines kindled\t8 of 11 | Camp altars raised\t3 of 8 | Time played\t1 min 36 s | Back to the island"
+    "Home Isle | This is as far as the build goes. | Level\t4 | Pieces found\t3 of 12 | Shrines kindled\t8 of 11 | Camp altars raised\t3 of 8 | Time played\t1 min 36 s | Back to the island"
    ]
   },
   {
@@ -1163,187 +1186,10 @@
    }
   },
   {
-   "did": "Kindle the shrine",
-   "xp": 130,
-   "level": 2,
-   "played": 51.7,
-   "set": {
-    "at": "home-lesser-7",
-    "level": 2,
-    "pieces": [
-     "crystalCluster",
-     "moonstones",
-     "candle@0",
-     "candle@1"
-    ]
-   },
-   "plan": {
-    "pieces": [
-     "crystalCluster",
-     "moonstones"
-    ],
-    "candles": [
-     {
-      "spot": 0,
-      "item": "candle"
-     },
-     {
-      "spot": 1,
-      "item": "candle"
-     }
-    ]
-   },
-   "learned": {
-    "io": [
-     "lunarMend",
-     "emberleaf"
-    ],
-    "kore": [
-     "galeKnot"
-    ]
-   },
-   "teaching": {
-    "io": [
-     [
-      "Emberleaf",
-      40,
-      40,
-      "altar"
-     ]
-    ],
-    "kore": [
-     [
-      "Gale Knot",
-      50,
-      50,
-      "altar"
-     ]
-    ]
-   }
-  },
-  {
-   "did": "Kindle the shrine",
-   "xp": 145,
-   "level": 2,
-   "played": 52.4,
-   "set": {
-    "at": "home-lesser-7",
-    "level": 2,
-    "pieces": [
-     "crystalCluster",
-     "moonstones",
-     "candle@0",
-     "candle@1"
-    ]
-   },
-   "plan": {
-    "pieces": [
-     "crystalCluster",
-     "moonstones"
-    ],
-    "candles": [
-     {
-      "spot": 0,
-      "item": "candle"
-     },
-     {
-      "spot": 1,
-      "item": "candle"
-     }
-    ]
-   },
-   "learned": {
-    "io": [
-     "lunarMend",
-     "emberleaf"
-    ],
-    "kore": [
-     "galeKnot"
-    ]
-   },
-   "teaching": {
-    "io": [
-     [
-      "Emberleaf",
-      40,
-      40,
-      "altar"
-     ]
-    ],
-    "kore": [
-     [
-      "Gale Knot",
-      50,
-      50,
-      "altar"
-     ]
-    ]
-   }
-  },
-  {
-   "did": "Kindle the shrine",
-   "xp": 160,
-   "level": 2,
-   "played": 53.1,
-   "set": {
-    "at": "home-lesser-7",
-    "level": 2,
-    "pieces": [
-     "crystalCluster",
-     "moonstones",
-     "candle@0",
-     "candle@1"
-    ]
-   },
-   "plan": {
-    "pieces": [
-     "crystalCluster",
-     "moonstones"
-    ],
-    "candles": [
-     {
-      "spot": 0,
-      "item": "candle"
-     },
-     {
-      "spot": 1,
-      "item": "candle"
-     }
-    ]
-   },
-   "learned": {
-    "io": [
-     "lunarMend",
-     "emberleaf"
-    ],
-    "kore": [
-     "galeKnot"
-    ]
-   },
-   "teaching": {
-    "io": [
-     [
-      "Emberleaf",
-      40,
-      40,
-      "altar"
-     ]
-    ],
-    "kore": [
-     [
-      "Gale Knot",
-      50,
-      50,
-      "altar"
-     ]
-    ]
-   }
-  },
-  {
    "did": "found Lantern Mesa",
-   "xp": 180,
-   "level": 3,
-   "played": 56.1,
+   "xp": 135,
+   "level": 2,
+   "played": 53.9,
    "set": {
     "at": "home-lesser-7",
     "level": 2,
@@ -1367,9 +1213,64 @@
      {
       "spot": 1,
       "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "found Elderhollow",
+   "xp": 155,
+   "level": 2,
+   "played": 56.5,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
      },
      {
-      "spot": 2,
+      "spot": 1,
       "item": "candle"
      }
     ]
@@ -1406,7 +1307,7 @@
    "did": "found Moonstair (bar stopped)",
    "xp": 180,
    "level": 3,
-   "played": 82.0,
+   "played": 82.4,
    "set": {
     "at": "home-lesser-7",
     "level": 2,
@@ -1440,10 +1341,16 @@
    "learned": {
     "io": [
      "lunarMend",
-     "emberleaf"
+     "emberleaf",
+     "windcall",
+     "starfold",
+     "lanternSight"
     ],
     "kore": [
-     "galeKnot"
+     "galeKnot",
+     "windcall",
+     "starfold",
+     "lanternSight"
     ]
    },
    "teaching": {
@@ -1469,7 +1376,7 @@
    "did": "set: level 3, third candle",
    "xp": 180,
    "level": 3,
-   "played": 82.4,
+   "played": 82.8,
    "set": {
     "at": "home-lesser-7",
     "level": 3,
@@ -1504,10 +1411,16 @@
    "learned": {
     "io": [
      "lunarMend",
-     "emberleaf"
+     "emberleaf",
+     "windcall",
+     "starfold",
+     "lanternSight"
     ],
     "kore": [
-     "galeKnot"
+     "galeKnot",
+     "windcall",
+     "starfold",
+     "lanternSight"
     ]
    },
    "teaching": {
@@ -1533,7 +1446,7 @@
    "did": "great altar lit",
    "xp": 180,
    "level": 4,
-   "played": 83.5,
+   "played": 83.9,
    "set": {
     "at": "home",
     "level": 4,
@@ -1563,10 +1476,16 @@
    "learned": {
     "io": [
      "lunarMend",
-     "emberleaf"
+     "emberleaf",
+     "windcall",
+     "starfold",
+     "lanternSight"
     ],
     "kore": [
-     "galeKnot"
+     "galeKnot",
+     "windcall",
+     "starfold",
+     "lanternSight"
     ]
    },
    "teaching": {
@@ -1618,7 +1537,7 @@
   "phone-26-wind-after.jpg",
   "phone-27-end-card.jpg"
  ],
- "load": 18.8,
+ "load": 16.6,
  "walkOut": {
   "t": 11.1,
   "at": [
@@ -1630,12 +1549,13 @@
  "final": {
   "level": 4,
   "xp": 180,
-  "played": 96.1999999999971,
+  "played": 96.59999999999708,
   "saves": 9,
   "found": [
    "Thimble Cottage",
    "Wellstair",
    "Lantern Mesa",
+   "Elderhollow",
    "Moonstair"
   ],
   "kindled": [
@@ -1646,7 +1566,7 @@
    "Thornroot Altar",
    "Borrowed Flame Altar",
    "Briar Bell Altar",
-   "Glasswater Altar"
+   "Star Orrery Altar"
   ],
   "raised": [
    "home-lesser-1",
@@ -1664,5 +1584,5 @@
    ]
   }
  },
- "summary": "52 of 52 checks pass"
+ "summary": "53 of 53 checks pass"
 }

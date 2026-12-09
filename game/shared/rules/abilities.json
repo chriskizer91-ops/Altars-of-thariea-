@@ -1,5 +1,5 @@
 {
-  "_about": "Every ability. 'learn' says which witch can learn it and how much XP (worn) it takes: {io: 40} means only Io, after 40 XP. kind: spell (hurts or calms), heal, great (great ritual), blade (a blade art), action (no damage), passive (needs candles; 'cost' is its flames). 'innate' ones are always known and never need learning. A great ritual's 'power' gives the whole ritual's damage (the game spreads it over the ritual). Altars of Thariea: Eleven Altars' table, plus four of Coven's moves from the catalog (Lunar Mend, Bramble Cradle, Harvest Crescent, Gilded Rebuke; their XP to learn is the catalog's suggestion). Green Hands and Unquiet Tongue are now always known (innate). 'Who teaches what' is not here: it is in items.json (altar pieces) and gear.json (what is worn).",
+  "_about": "Every ability. 'learn' says which witch can learn it and how much XP (worn) it takes: {io: 40} means only Io, after 40 XP. kind: spell (hurts or calms), heal, great (great ritual), blade (a blade art), action (no damage), passive (needs candles; 'cost' is its flames). 'innate' ones are always known and never need learning. A great ritual's 'power' gives the whole ritual's damage (the game spreads it over the ritual). Altars of Thariea: Eleven Altars' table, plus four of Coven's moves from the catalog (Lunar Mend, Bramble Cradle, Harvest Crescent, Gilded Rebuke; their XP to learn is the catalog's suggestion). Green Hands and Unquiet Tongue are now always known (innate). 'Who teaches what' is not here: it is in items.json (altar pieces) and gear.json (what is worn). Step 3b stage B (Dec 9): the six rite spells (Eleven Altars' rites.js SPELLS, its field rites in fieldspells.js) are here as kind 'field': 'field' is Eleven Altars' own id, 'rite' the shrine kind whose puzzle teaches it for good to both witches. A 'learn' on one of them (Threadbridge) is a proposal: an altar piece can lend it before its rite is solved. A rite spell's empty 'learn' means no piece teaches it: only its rite does. Stage B: 'firstForm' marks the spells known from the start in a weaker first form (docs/plans/leveling-rules.md section 4, Choice 2; on Home Isle: Lunar Mend and Bramble Cradle); 'forms.full' is the full form's number (Coven's), the first form is levels.json 'firstForm' times it.",
   "starbolt": {
     "name": "Starbolt",
     "kind": "spell",
@@ -305,7 +305,15 @@
     "learn": {
       "io": 40
     },
-    "text": "Moonlight that mends one witch. (Coven of the Moon Faire)"
+    "text": "Moonlight that mends one witch. (Coven of the Moon Faire)",
+    "forms": {
+      "full": {
+        "heal": 380
+      },
+      "says": "heals",
+      "source": "Coven of the Moon Faire, game/battle/rules.js: Lunar Mend heal 380 (level 1)"
+    },
+    "firstForm": true
   },
   "brambleCradle": {
     "name": "Bramble Cradle",
@@ -313,7 +321,16 @@
     "learn": {
       "io": 50
     },
-    "text": "Her guard: blows on her are halved for a while, and a third of each comes back on its striker as thorns. (Coven of the Moon Faire)"
+    "text": "Her guard: blows on her are halved for a while, and a third of each comes back on its striker as thorns. (Coven of the Moon Faire)",
+    "forms": {
+      "full": {
+        "thorns": 0.33
+      },
+      "says": "sends back as thorns",
+      "pct": true,
+      "source": "Coven of the Moon Faire, game/battle/rules.js: Bramble Cradle thorns 0.33 (a third of each blow)"
+    },
+    "firstForm": true
   },
   "harvestCrescent": {
     "name": "Harvest Crescent",
@@ -328,5 +345,56 @@
     "mult": 1.0,
     "innate": true,
     "text": "Kore's own plain blow. (Coven of the Moon Faire)"
+  },
+  "lanternSight": {
+    "name": "Lantern Sight",
+    "kind": "field",
+    "field": "lantern",
+    "rite": "votive",
+    "text": "A trail of light leads toward somewhere you have not yet been.",
+    "learn": {}
+  },
+  "windcall": {
+    "name": "Windcall",
+    "kind": "field",
+    "field": "windcall",
+    "rite": "bell",
+    "text": "A column of wind rises where you stand. Ride it up, then glide.",
+    "learn": {}
+  },
+  "moonstep": {
+    "name": "Moonstep",
+    "kind": "field",
+    "field": "moonstep",
+    "rite": "basin",
+    "text": "For a while, water bears you like stone.",
+    "learn": {}
+  },
+  "threadbridge": {
+    "name": "Threadbridge",
+    "kind": "field",
+    "field": "threadbridge",
+    "rite": "loom",
+    "text": "A silver bridge spins out ahead of you and holds for a little while.",
+    "learn": {
+      "kore": 60
+    },
+    "note": "Stage B (a PROPOSAL): from the Basket of yarn, Kore only, hers for good at 60 XP; the Weaver's Rite teaches it to both."
+  },
+  "starfold": {
+    "name": "Starfold",
+    "kind": "field",
+    "field": "starfold",
+    "rite": "orrery",
+    "text": "Fold a few steps of space and appear ahead. Twice in the air.",
+    "learn": {}
+  },
+  "vinecall": {
+    "name": "Vinecall",
+    "kind": "field",
+    "field": "vinecall",
+    "rite": "graft",
+    "text": "A vine bursts up beneath you and throws you skyward. Once in the air.",
+    "learn": {}
   }
 }

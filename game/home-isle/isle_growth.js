@@ -33,6 +33,7 @@ import { lathe } from 'ea/kit.js';
 import { MESAS } from 'ea/layout.js';
 import { WALL } from 'ea/regions/region.js';
 import { chime } from 'ea/altars2/levelup.js';
+import { RITES, openRite } from 'ea/rites.js';            // stage B: the six rite puzzles (Eleven Altars' rites.js)
 import { itemMesh } from '../shared/items3d.js';
 import { candleGroup, tickCandles, setLit as candleLit } from '../shared/candles3d.js';
 import * as A from '../shared/altar_rules.js';
@@ -307,16 +308,17 @@ export class IsleGrowth {
       if (i >= n && h.candle) { h.grp.remove(h.candle); h.candle = null; }
     });
   }
+  greatDone() { return { rites: this.st.rites || [], names: Object.fromEntries(Object.entries(RITES).map(([k, r]) => [k, r.title.replace(/^The /, 'the ')])) }; }
   greatLine() {
-    const gs = A.greatState(this.st, 'home');
+    const gs = A.greatState(this.st, 'home', this.greatDone());
     if (gs.lit) return 'The great altar is lit.';
-    if (gs.missing.length) return 'The great altar stands dark. ' + gs.missing.map(m => m.line).join(' ');
+    if (gs.missing.length) return 'The great altar stands dark. ' + gs.missing.map(m => m.line).filter(Boolean).join(' ');
     return 'All three holders hold a candle. The great altar can be lit.';
   }
   async lightGreat() {
     const P = this.p, g = this.great, ui = this.ui, s = this.st;
     const before = { io: R.stats(s, 'io'), kore: R.stats(s, 'kore') };
-    if (!A.greatState(s, 'home').canLight) return;
+    if (!A.greatState(s, 'home', this.greatDone()).canLight) return;
     this.lighting = true;
     P.S.hold = true; P.S.panelBusy = true; P.input.keys = {}; P.input.x = P.input.y = 0;
     for (const id of ['#hud', '#touch']) { const e = document.querySelector(id); if (e) e.classList.add('gone'); } ui.prompt('');
@@ -327,7 +329,7 @@ export class IsleGrowth {
     for (const h of g.holders) { await wait(fast ? 10 : 650); if (h.candle.userData.flames) candleLit(h.candle, true); else h.candle.visible = true; try { chime(); } catch (_) { } }
     // the altar wakes with Eleven Altars' lit look (its star floor runs gold: its milestone)
     await wait(fast ? 10 : 400); this.greatWaking = true; if (g.model.milestone) g.model.milestone();
-    const res = A.lightGreat(s, 'home');
+    const res = A.lightGreat(s, 'home', this.greatDone());
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level });
     this.eased = true; this.easeEdge();
     this.lighting = false;
@@ -378,11 +380,11 @@ export class IsleGrowth {
   }
   label(n) {
     if (!n) return '';
-    if (n.what === 'kindle') return 'Kindle the shrine';
+    if (n.what === 'kindle') return this.riteOf(n.it) ? 'Begin the rite' : 'Kindle the shrine';
     if (n.what === 'take') return `Take the ${n.f.name}`;
     const s = n.s;
     if (s.kind === 'great' && !this.st.great.home) {
-      if (A.greatState(this.st, 'home').canLight) return 'Light the great altar';
+      if (A.greatState(this.st, 'home', this.greatDone()).canLight) return 'Light the great altar';
       return this.greatStood < min(this.st.level, s.holders.length) ? 'Stand your candles' : 'The great altar';
     }
     if (!s.raised) return 'Raise the camp altar';
@@ -392,14 +394,14 @@ export class IsleGrowth {
     const P = this.p;
     if (!n) return;
     if (n.what === 'kindle') {
-      const it = n.it; it.kindled = true; this.say(`The shrine is kindled. +${R.D.xp.lightAltar} XP`, 3200); this.deed('lightAltar', it.name);
+      if (this.riteOf(n.it)) this.beginRite(n.it); else this.kindleShrine(n.it, 'prompt');
     } else if (n.what === 'take') {
       const f = n.f; this.taken.add(f); this.give(f);
       this.say(f.kind === 'gear' ? `The ${f.name}. Wear it from the Gear screen.` : `The ${f.name}: an altar piece. Try it on your altar (Gear, then Your altar).`, 3800);
     } else {
       const s = n.s;
       if (s.kind === 'great' && !this.st.great.home) {
-        if (A.greatState(this.st, 'home').canLight) { this.lightGreat(); }
+        if (A.greatState(this.st, 'home', this.greatDone()).canLight) { this.lightGreat(); }
         else { this.standGreat(min(this.st.level, s.holders.length)); this.say(this.greatLine(), 5200); }
       } else if (!s.raised) {
         s.raised = true; s.rising = 0; this.events.push({ t: P.S.t, what: 'raised', at: s.id });
@@ -422,6 +424,35 @@ export class IsleGrowth {
       }
     }
     this.lastNear = null;
+  }
+  // ---------------------------------------------------------------- shrines and rites (stage B)
+  // the rite a shrine holds (Eleven Altars: six of its altars), or null; once kindled, none
+  riteOf(a) { const k = a && a.spot && a.spot.kind; return k && RITES[k] && !a.kindled ? k : null; }
+  kindleShrine(a, how) {
+    if (a.kindled) return false; a.kindled = true;
+    this.p.parts.burst(new THREE.Vector3(a.x, a.y + 1.2, a.z), [1.0, 0.9, 0.5], 120, 6, 0.5, 1.6, 2);
+    this.say(`The shrine is kindled${how === 'cast' ? ' by the spell' : ''}. +${R.D.xp.lightAltar} XP`, 3200); this.deed('lightAltar', a.name);
+    this.events.push({ t: this.p.S.t, what: 'kindled', how, at: a.name }); return true;
+  }
+  // a rite: Eleven Altars' puzzle panel. Solved, the shrine kindles, the rite's XP and the shrine's are given, and its
+  // spell is both witches' for good
+  beginRite(a, o = {}) {
+    const P = this.p, kind = this.riteOf(a); if (!kind || this.riteBusy) return null;
+    this.riteBusy = true; this.ui.prompt(''); P.pause();
+    const close = openRite(kind, {
+      onSolve: () => {
+        a.kindled = true; this.st.rites = [...new Set([...(this.st.rites || []), kind])];
+        const id = Object.keys(R.D.abilities).find(k => R.D.abilities[k].rite === kind);
+        for (const w of ['io', 'kore']) { const W = this.st.witches[w]; if (id && !W.learned.includes(id)) W.learned.push(id); }
+        this.deed('solveRite', RITES[kind].title); this.deed('lightAltar', a.name);
+        this.events.push({ t: P.S.t, what: 'rite', kind, spell: id });
+        if (this.cast && id) this.cast.chosen[P.player().kind] = id;
+        this.save('rite');
+      },
+      onLeave: solved => { this.riteBusy = false; P.resume(); if (solved) { const id = Object.keys(R.D.abilities).find(k => R.D.abilities[k].rite === kind), A = R.D.abilities[id];
+        this.say(`You learned ${A.name}, both of you, for good. ${A.text} Choose it beside the Cast button.`, 5600); if (this.great && !this.st.great.home) this.say(this.greatLine(), 4600); } if (o.onLeave) o.onLeave(solved); },
+    });
+    this.closeRite = close; return close;
   }
   give(f) { if (f.kind === 'gear') R.addGear(this.st, f.id); else this.st.held[f.id] = (this.st.held[f.id] || 0) + 1; this.events.push({ t: this.p.S.t, what: 'took', id: f.id }); }
   openGear() { const P = this.p; if (this.ui.building || this.lighting) return; this.ui.prompt(''); this.ui.gear.open(P.player().kind); P.pause(); this.gearOpen = true; }
@@ -491,7 +522,7 @@ export class IsleGrowth {
     }
     // the opening tip, once
     if (!this.told.tip && S.t > 4.5) { this.told.tip = 1; this.say('Build your altar: open Gear, then "Your altar", and choose what stands on it. Set it at a camp altar.', 7000); }
-    if (this.noSave && !this.told.noSave) { this.told.noSave = 1; this.say('This browser will not let the game save, so progress will not be kept after closing.', 5200); }
+    if (this.noSave === true && !this.told.noSave) { this.told.noSave = 1; this.say('This browser will not let the game save, so progress will not be kept after closing.', 5200); }
     this.ui.tick();
   }
   // ---------------------------------------------------------------- saving (step 3b)
@@ -501,7 +532,7 @@ export class IsleGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: this.p.marks.altars.map((a, i) => (a.kindled ? i : -1)).filter(i => i >= 0),
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {} };
   }
   save(why) {
     if (this.noSave) return false;
@@ -523,6 +554,7 @@ export class IsleGrowth {
     if (this.st.great.home) { this.great.lit.value = 1; this.standGreat(this.great.holders.length); }
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
+    this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};      // (stage B: the chooser; a stage A save has none)
     // the witches start at the altar they last used
     const at = this.sites.find(x => x.id === o.last);
     if (at) { const c = cos(at.rot), sn = sin(at.rot), d = at.kind === 'great' ? 8 : 3.2;
@@ -550,7 +582,7 @@ export class IsleGrowth {
   quickLevel(first) {
     const s = this.st, plan = FINDS.testPlan[String(first ? 1 : s.level + 1)];
     if (!first) {
-      if (s.level + 1 > A.topLevel(s)) { if (A.greatState(s, 'home').canLight) { this.standGreat(3); this.great.lit.value = 1; const r = A.lightGreat(s, 'home'); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; } return false; }
+      if (s.level + 1 > A.topLevel(s)) { this.quickRites(); if (A.greatState(s, 'home', this.greatDone()).canLight) { this.standGreat(3); this.great.lit.value = 1; const r = A.lightGreat(s, 'home', this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; } return false; }
       s.xp = Math.max(s.xp, A.xpFor(s.level + 1)); A.gain(s, 0);
     }
     if (!plan) return true;
@@ -560,6 +592,13 @@ export class IsleGrowth {
     s.plan.pieces = plan.pieces.slice(0, A.allows(s.level).pieces);
     const r = A.setPlan(s, site.id); if (!r.ok) { console.warn(r.problems); return false; }
     this.shownAt = null; this.showSet(site); return true;
+  }
+  // for testing: the great altar's rites done at once (as solving them would: shrine kindled, spell to both, XP)
+  quickRites() {
+    const want = ((R.D.levels.greatAltars.home || {}).asks || {}).rites || [];
+    for (const k of want) { if ((this.st.rites || []).includes(k)) continue; const a = this.p.marks.altars.find(a => a.spot && a.spot.kind === k); if (a) { a.kindled = true; a.lit.value = 1; }
+      this.st.rites = [...(this.st.rites || []), k]; const id = Object.keys(R.D.abilities).find(i => R.D.abilities[i].rite === k);
+      for (const w of ['io', 'kore']) if (id && !this.st.witches[w].learned.includes(id)) this.st.witches[w].learned.push(id); this.deed('solveRite', k); this.deed('lightAltar', k); }
   }
   panelBox() {
     const d = document.createElement('div');
@@ -582,7 +621,7 @@ export class IsleGrowth {
       stats: { io: R.stats(s, 'io'), kore: R.stats(s, 'kore') }, passives: { io: [...s.witches.io.passives], kore: [...s.witches.kore.passives] },
       found: [...this.found], kindled: this.p.marks.altars.filter(a => a.kindled).map(a => a.name), taken: [...this.taken].map(f => f.id),
       raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), shownAt: this.shownAt ? this.shownAt.id : null,
-      great: { ...A.greatState(s, 'home'), stood: this.greatStood }, eased: this.eased, left: this.left, played: this.played, saves: this.saves, noSave: this.noSave, loaded: this.loaded || null, edge: this.edge };
+      great: { ...A.greatState(s, 'home', this.greatDone()), stood: this.greatStood }, rites: [...(s.rites || [])], eased: this.eased, left: this.left, played: this.played, saves: this.saves, noSave: this.noSave, loaded: this.loaded || null, edge: this.edge };
   }
 }
 function defaultOpts(def) { const o = {}; for (const [k, v] of Object.entries(def.opts || {})) o[k] = v[0]; return o; }

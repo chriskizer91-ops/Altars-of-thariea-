@@ -2,14 +2,14 @@
 out with the island's real places (read from the page) and the rules themselves (the page's own copy), by
 tests/home-isle/pace_policy.js. Nothing is tuned: it reports what the data gives.
   python3 -I tests/home-isle/pace.py
-Writes tests/home-isle/results-pace-step3b.json and prints the pace table."""
+Writes tests/home-isle/results-pace-step3c.json (stage B: with the six rites) and prints the pace table."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
 HERE = os.path.dirname(os.path.abspath(__file__))
 POLICY = open(os.path.join(HERE, 'pace_policy.js')).read()
 STOPS = r'''() => { const M = __M(), G = M.growth, W = M.world, sp = W.SPAWN, out = [];
-  for (const a of M.marks.altars) out.push({ kind: 'shrine', name: a.name.replace(/ Altar$/, ' shrine'), x: a.x, z: a.z, y: a.y });
+  for (const a of M.marks.altars) { const r = G.riteOf(a); out.push({ kind: r ? 'rite' : 'shrine', rite: r, name: a.name.replace(/ Altar$/, ' shrine'), x: a.x, z: a.z, y: a.y }); }
   for (const p of G.places) out.push({ kind: 'landmark', name: p.name, x: p.x, z: p.z, y: p.above ? p.gy + (M.marks.msFoot || 0) - 20 : W.h(p.x, p.z) });
   for (const s of G.sites) if (s.kind === 'lesser') out.push({ kind: 'camp', name: 'camp altar ' + s.id.replace('home-lesser-', ''), id: s.id, x: s.x, z: s.z, y: s.y, waiting: s.waiting.map(f => f.id) });
   for (const f of G.finds) if (!f.site) out.push({ kind: 'find', name: f.name + ' (' + f.at + ')', id: f.id, gear: f.kind === 'gear', x: f.x, z: f.z, y: f.y });
@@ -23,8 +23,8 @@ with Isle('phone', (412, 915), extra='&fresh') as m:
     res['everything'] = m.js('([stops, start]) => { const G = __M().growth; return pacePath(G.A, G.R, stops, start, { everything: true }); }', [got['stops'], got['start']])
     res['secs'] = m.js('() => PACE_SECS')
     res['errors'] = m.errors + m.requests
-res['counts'] = {k: sum(1 for s in got['stops'] if s['kind'] == k) for k in ('shrine', 'landmark', 'camp', 'find')}
-json.dump(res, open(os.path.join(HERE, 'results-pace-step3b.json'), 'w'), indent=1)
+res['counts'] = {k: sum(1 for s in got['stops'] if s['kind'] == k) for k in ('shrine', 'rite', 'landmark', 'camp', 'find')}
+json.dump(res, open(os.path.join(HERE, 'results-pace-step3c.json'), 'w'), indent=1)
 for r in res['rows']:
     print('%2d %5.1f min %3d XP L%d %-32s %s | altar: %s +%d candles%s' % (r['n'], r['minute'], r['xp'], r['level'], r['name'][:32], '; '.join(r['did']), ', '.join(r['altar']) or '-', r['candles'], ('  ** ' + r['set']['line']) if r['set'] else ''))
 e = res['everything']

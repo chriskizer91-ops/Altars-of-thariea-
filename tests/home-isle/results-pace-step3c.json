@@ -1,0 +1,2575 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "kind": "shrine",
+   "name": "Moon Circle shrine",
+   "metres": 18,
+   "minute": 0.1,
+   "xp": 15,
+   "level": 1,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [],
+   "candles": 0,
+   "flames": 4,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 2,
+   "kind": "camp",
+   "name": "camp altar 1",
+   "metres": 17,
+   "minute": 0.6,
+   "xp": 15,
+   "level": 1,
+   "did": [
+    "raised",
+    "took the Lilac blossom"
+   ],
+   "set": {
+    "changed": 1,
+    "why": "new Lilac blossom",
+    "because": "found something to try",
+    "line": "SET (1 piece changed; new Lilac blossom)"
+   },
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 3,
+   "kind": "landmark",
+   "name": "Moonstair",
+   "metres": 59,
+   "minute": 0.7,
+   "xp": 35,
+   "level": 1,
+   "did": [
+    "found (+20 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 4,
+   "kind": "find",
+   "name": "Moon Locket (Moonstair)",
+   "metres": 34,
+   "minute": 0.8,
+   "xp": 35,
+   "level": 1,
+   "did": [
+    "took the Moon Locket"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 5,
+   "kind": "rite",
+   "name": "Weaver's shrine",
+   "metres": 98,
+   "minute": 1.8,
+   "xp": 80,
+   "level": 2,
+   "did": [
+    "rite solved: Threadbridge (+45 XP)",
+    "Io learns Lunar Mend for good",
+    "LEVEL 2 (bar filled)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 6,
+   "kind": "find",
+   "name": "Potion bottle (Thimble Cottage)",
+   "metres": 36,
+   "minute": 1.9,
+   "xp": 80,
+   "level": 2,
+   "did": [
+    "took the Potion bottle"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 7,
+   "kind": "find",
+   "name": "Rabbit's Tooth (Thimble Cottage)",
+   "metres": 4,
+   "minute": 2,
+   "xp": 80,
+   "level": 2,
+   "did": [
+    "took the Rabbit's Tooth"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 8,
+   "kind": "find",
+   "name": "Basket of yarn (Thimble Cottage)",
+   "metres": 4,
+   "minute": 2,
+   "xp": 80,
+   "level": 2,
+   "did": [
+    "took the Basket of yarn"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 9,
+   "kind": "landmark",
+   "name": "Thimble Cottage",
+   "metres": 8,
+   "minute": 2,
+   "xp": 100,
+   "level": 2,
+   "did": [
+    "found (+20 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 10,
+   "kind": "camp",
+   "name": "camp altar 7",
+   "metres": 49,
+   "minute": 3.1,
+   "xp": 100,
+   "level": 2,
+   "did": [
+    "raised",
+    "took the Moonstones"
+   ],
+   "set": {
+    "changed": 3,
+    "why": "level 2, new Potion bottle, new Basket of yarn, new Moonstones",
+    "because": "both",
+    "line": "SET (3 pieces changed; level 2, new Potion bottle, new Basket of yarn, new Moonstones)"
+   },
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": true
+  },
+  {
+   "n": 11,
+   "kind": "shrine",
+   "name": "Hollow Stump shrine",
+   "metres": 144,
+   "minute": 3.5,
+   "xp": 115,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 12,
+   "kind": "camp",
+   "name": "camp altar 5",
+   "metres": 101,
+   "minute": 4.4,
+   "xp": 115,
+   "level": 2,
+   "did": [
+    "raised",
+    "took the Briar crowns"
+   ],
+   "set": {
+    "changed": 2,
+    "why": "new Briar crowns",
+    "because": "found something to try",
+    "line": "SET (2 pieces changed; new Briar crowns)"
+   },
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 13,
+   "kind": "shrine",
+   "name": "Rootcradle shrine",
+   "metres": 85,
+   "minute": 4.6,
+   "xp": 130,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend"
+    ],
+    "kore": [
+     "Threadbridge"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 14,
+   "kind": "landmark",
+   "name": "Elderhollow",
+   "metres": 83,
+   "minute": 4.8,
+   "xp": 150,
+   "level": 2,
+   "did": [
+    "found (+20 XP)",
+    "Io learns Long Reach for good",
+    "Kore learns Long Reach for good",
+    "Kore learns Gale Knot for good"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 15,
+   "kind": "find",
+   "name": "Silver Thimble (Elderhollow)",
+   "metres": 34,
+   "minute": 5.1,
+   "xp": 150,
+   "level": 2,
+   "did": [
+    "took the Silver Thimble",
+    "Io wears the Silver Thimble"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 16,
+   "kind": "rite",
+   "name": "Borrowed Flame shrine",
+   "metres": 75,
+   "minute": 6,
+   "xp": 180,
+   "level": 3,
+   "did": [
+    "rite solved: Lantern Sight (+45 XP) [central]",
+    "LEVEL 3 (bar filled)"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach",
+     "Lantern Sight"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot",
+     "Lantern Sight"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 17,
+   "kind": "rite",
+   "name": "Star Orrery shrine",
+   "metres": 116,
+   "minute": 7.3,
+   "xp": 180,
+   "level": 3,
+   "did": [
+    "rite solved: Starfold (+45 XP) [central]",
+    "Io learns Eager Hands for good",
+    "Io learns Evergreen for good",
+    "Kore learns Evergreen for good"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach",
+     "Lantern Sight",
+     "Starfold",
+     "Eager Hands",
+     "Evergreen"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot",
+     "Lantern Sight",
+     "Starfold",
+     "Evergreen"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 18,
+   "kind": "rite",
+   "name": "Briar Bell shrine",
+   "metres": 396,
+   "minute": 9.2,
+   "xp": 180,
+   "level": 3,
+   "did": [
+    "rite solved: Windcall (+45 XP) [central]"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach",
+     "Lantern Sight",
+     "Starfold",
+     "Eager Hands",
+     "Evergreen",
+     "Windcall"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot",
+     "Lantern Sight",
+     "Starfold",
+     "Evergreen",
+     "Windcall"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 19,
+   "kind": "great",
+   "name": "the great altar",
+   "metres": 299,
+   "minute": 10.2,
+   "xp": 180,
+   "level": 4,
+   "did": [
+    "lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)"
+   ],
+   "set": {
+    "changed": 1,
+    "why": "level 4",
+    "line": "SET there and then"
+   },
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn",
+    "Lilac blossom"
+   ],
+   "candles": 4,
+   "flames": 12,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach",
+     "Lantern Sight",
+     "Starfold",
+     "Eager Hands",
+     "Evergreen",
+     "Windcall"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot",
+     "Lantern Sight",
+     "Starfold",
+     "Evergreen",
+     "Windcall"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 20,
+   "kind": "exit",
+   "name": "out over the north-east edge",
+   "metres": 451,
+   "minute": 11.2,
+   "xp": 180,
+   "level": 4,
+   "did": [
+    "out over the eased edge: the end card"
+   ],
+   "set": null,
+   "altar": [
+    "Briar crowns",
+    "Potion bottle",
+    "Moonstones",
+    "Basket of yarn",
+    "Lilac blossom"
+   ],
+   "candles": 4,
+   "flames": 12,
+   "hers": {
+    "io": [
+     "Threadbridge",
+     "Lunar Mend",
+     "Long Reach",
+     "Lantern Sight",
+     "Starfold",
+     "Eager Hands",
+     "Evergreen",
+     "Windcall"
+    ],
+    "kore": [
+     "Threadbridge",
+     "Long Reach",
+     "Gale Knot",
+     "Lantern Sight",
+     "Starfold",
+     "Evergreen",
+     "Windcall"
+    ]
+   },
+   "heavy": false
+  }
+ ],
+ "sets": 3,
+ "metres": 1361,
+ "greatAt": {
+  "minute": 10.2,
+  "ok": true
+ },
+ "minutes": 11.2,
+ "left": [
+  "camp altar 8",
+  "camp altar 2",
+  "Glasswater shrine",
+  "Veilfall",
+  "Galaxy jar (Hidden Library)",
+  "Ember Bangle (Hidden Library)",
+  "camp altar 3",
+  "Glowcap shrine",
+  "Thornroot shrine",
+  "Briar Sickle (Thornroot Altar)",
+  "Windneedle",
+  "Brass crescents (Starfall Observatory)",
+  "Starfall Observatory",
+  "Moonsilver Knife (Starfall Observatory)",
+  "Sky Garden",
+  "Lantern Mesa",
+  "Leather Bracers (Lantern Mesa beacon)",
+  "camp altar 4",
+  "camp altar 6",
+  "Alderroot shrine",
+  "Bone Bangle (Wellstair)",
+  "Wellstair",
+  "Bowl of moonstones (Wellstair)"
+ ],
+ "everything": {
+  "rows": [
+   {
+    "n": 1,
+    "kind": "shrine",
+    "name": "Moon Circle shrine",
+    "metres": 18,
+    "minute": 0.1,
+    "xp": 15,
+    "level": 1,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [],
+    "candles": 0,
+    "flames": 4,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 2,
+    "kind": "camp",
+    "name": "camp altar 1",
+    "metres": 17,
+    "minute": 0.6,
+    "xp": 15,
+    "level": 1,
+    "did": [
+     "raised",
+     "took the Lilac blossom"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "new Lilac blossom",
+     "because": "found something to try",
+     "line": "SET (1 piece changed; new Lilac blossom)"
+    },
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 3,
+    "kind": "landmark",
+    "name": "Moonstair",
+    "metres": 59,
+    "minute": 0.7,
+    "xp": 35,
+    "level": 1,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 4,
+    "kind": "find",
+    "name": "Moon Locket (Moonstair)",
+    "metres": 34,
+    "minute": 0.8,
+    "xp": 35,
+    "level": 1,
+    "did": [
+     "took the Moon Locket"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 5,
+    "kind": "rite",
+    "name": "Weaver's shrine",
+    "metres": 98,
+    "minute": 1.8,
+    "xp": 80,
+    "level": 2,
+    "did": [
+     "rite solved: Threadbridge (+45 XP)",
+     "Io learns Lunar Mend for good",
+     "LEVEL 2 (bar filled)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 6,
+    "kind": "find",
+    "name": "Potion bottle (Thimble Cottage)",
+    "metres": 36,
+    "minute": 1.9,
+    "xp": 80,
+    "level": 2,
+    "did": [
+     "took the Potion bottle"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 7,
+    "kind": "find",
+    "name": "Rabbit's Tooth (Thimble Cottage)",
+    "metres": 4,
+    "minute": 2,
+    "xp": 80,
+    "level": 2,
+    "did": [
+     "took the Rabbit's Tooth"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 8,
+    "kind": "find",
+    "name": "Basket of yarn (Thimble Cottage)",
+    "metres": 4,
+    "minute": 2,
+    "xp": 80,
+    "level": 2,
+    "did": [
+     "took the Basket of yarn"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 9,
+    "kind": "landmark",
+    "name": "Thimble Cottage",
+    "metres": 8,
+    "minute": 2,
+    "xp": 100,
+    "level": 2,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 10,
+    "kind": "camp",
+    "name": "camp altar 7",
+    "metres": 49,
+    "minute": 3.1,
+    "xp": 100,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Moonstones"
+    ],
+    "set": {
+     "changed": 3,
+     "why": "level 2, new Potion bottle, new Basket of yarn, new Moonstones",
+     "because": "both",
+     "line": "SET (3 pieces changed; level 2, new Potion bottle, new Basket of yarn, new Moonstones)"
+    },
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": true
+   },
+   {
+    "n": 11,
+    "kind": "shrine",
+    "name": "Hollow Stump shrine",
+    "metres": 144,
+    "minute": 3.5,
+    "xp": 115,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 12,
+    "kind": "camp",
+    "name": "camp altar 5",
+    "metres": 101,
+    "minute": 4.4,
+    "xp": 115,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Briar crowns"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "new Briar crowns",
+     "because": "found something to try",
+     "line": "SET (2 pieces changed; new Briar crowns)"
+    },
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 13,
+    "kind": "shrine",
+    "name": "Rootcradle shrine",
+    "metres": 85,
+    "minute": 4.6,
+    "xp": 130,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend"
+     ],
+     "kore": [
+      "Threadbridge"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 14,
+    "kind": "landmark",
+    "name": "Elderhollow",
+    "metres": 83,
+    "minute": 4.8,
+    "xp": 150,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Long Reach for good",
+     "Kore learns Long Reach for good",
+     "Kore learns Gale Knot for good"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 15,
+    "kind": "find",
+    "name": "Silver Thimble (Elderhollow)",
+    "metres": 34,
+    "minute": 5.1,
+    "xp": 150,
+    "level": 2,
+    "did": [
+     "took the Silver Thimble",
+     "Io wears the Silver Thimble"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 16,
+    "kind": "rite",
+    "name": "Borrowed Flame shrine",
+    "metres": 75,
+    "minute": 6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "rite solved: Lantern Sight (+45 XP) [central]",
+     "LEVEL 3 (bar filled)"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 17,
+    "kind": "camp",
+    "name": "camp altar 2",
+    "metres": 58,
+    "minute": 6.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "level 3",
+     "because": "a bar filled",
+     "line": "SET (1 piece changed; level 3)"
+    },
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 18,
+    "kind": "rite",
+    "name": "Star Orrery shrine",
+    "metres": 59,
+    "minute": 7.7,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "rite solved: Starfold (+45 XP) [central]",
+     "Io learns Eager Hands for good",
+     "Io learns Evergreen for good",
+     "Kore learns Evergreen for good"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 19,
+    "kind": "shrine",
+    "name": "Thornroot shrine",
+    "metres": 106,
+    "minute": 8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 20,
+    "kind": "find",
+    "name": "Briar Sickle (Thornroot Altar)",
+    "metres": 4,
+    "minute": 8.2,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Briar Sickle",
+     "Kore wears the Briar Sickle"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 21,
+    "kind": "find",
+    "name": "Brass crescents (Starfall Observatory)",
+    "metres": 82,
+    "minute": 8.4,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Brass crescents"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 22,
+    "kind": "landmark",
+    "name": "Starfall Observatory",
+    "metres": 4,
+    "minute": 8.4,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 23,
+    "kind": "find",
+    "name": "Moonsilver Knife (Starfall Observatory)",
+    "metres": 4,
+    "minute": 8.5,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Moonsilver Knife"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 24,
+    "kind": "landmark",
+    "name": "Lantern Mesa",
+    "metres": 49,
+    "minute": 8.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 25,
+    "kind": "find",
+    "name": "Leather Bracers (Lantern Mesa beacon)",
+    "metres": 2,
+    "minute": 8.8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Leather Bracers",
+     "Io wears the Leather Bracers"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Potion bottle",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 26,
+    "kind": "camp",
+    "name": "camp altar 4",
+    "metres": 24,
+    "minute": 10,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Galaxy pot"
+    ],
+    "set": {
+     "changed": 4,
+     "why": "new Brass crescents, new Galaxy pot",
+     "because": "found something to try",
+     "line": "SET (4 pieces changed; new Brass crescents, new Galaxy pot)"
+    },
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 27,
+    "kind": "landmark",
+    "name": "Sky Garden",
+    "metres": 251,
+    "minute": 10.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 28,
+    "kind": "landmark",
+    "name": "Windneedle",
+    "metres": 207,
+    "minute": 11.1,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Kore learns Thorn Waltz for good"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 29,
+    "kind": "rite",
+    "name": "Briar Bell shrine",
+    "metres": 106,
+    "minute": 12.4,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "rite solved: Windcall (+45 XP) [central]",
+     "Io learns Bramble Cradle for good",
+     "Io learns Moon's Tithe for good",
+     "Io learns Hearthheart for good",
+     "Kore learns Moon's Tithe for good",
+     "Kore learns Hearthheart for good"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 30,
+    "kind": "find",
+    "name": "Bone Bangle (Wellstair)",
+    "metres": 72,
+    "minute": 12.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Bone Bangle"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 31,
+    "kind": "landmark",
+    "name": "Wellstair",
+    "metres": 2,
+    "minute": 12.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 32,
+    "kind": "find",
+    "name": "Bowl of moonstones (Wellstair)",
+    "metres": 2,
+    "minute": 12.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Bowl of moonstones"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 33,
+    "kind": "rite",
+    "name": "Alderroot shrine",
+    "metres": 76,
+    "minute": 13.8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "rite solved: Vinecall (+45 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 34,
+    "kind": "camp",
+    "name": "camp altar 6",
+    "metres": 52,
+    "minute": 15.1,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Crystal cluster"
+    ],
+    "set": {
+     "changed": 4,
+     "why": "new Bowl of moonstones, new Crystal cluster",
+     "because": "found something to try",
+     "line": "SET (4 pieces changed; new Bowl of moonstones, new Crystal cluster)"
+    },
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 35,
+    "kind": "shrine",
+    "name": "Glowcap shrine",
+    "metres": 134,
+    "minute": 15.5,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Moonstones",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 36,
+    "kind": "camp",
+    "name": "camp altar 3",
+    "metres": 49,
+    "minute": 16.3,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Splintered shards"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "new Splintered shards",
+     "because": "found something to try",
+     "line": "SET (2 pieces changed; new Splintered shards)"
+    },
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 37,
+    "kind": "rite",
+    "name": "Glasswater shrine",
+    "metres": 63,
+    "minute": 17.9,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "rite solved: Moonstep (+45 XP)",
+     "Io learns Rootsnare for good",
+     "Io learns Emberleaf for good",
+     "Kore learns Rootsnare for good"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 38,
+    "kind": "landmark",
+    "name": "Veilfall",
+    "metres": 98,
+    "minute": 18.2,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 39,
+    "kind": "find",
+    "name": "Galaxy jar (Hidden Library)",
+    "metres": 13,
+    "minute": 18.2,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Galaxy jar"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 40,
+    "kind": "find",
+    "name": "Ember Bangle (Hidden Library)",
+    "metres": 3,
+    "minute": 18.3,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Ember Bangle"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 41,
+    "kind": "camp",
+    "name": "camp altar 8",
+    "metres": 109,
+    "minute": 19.7,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Little crescent knives"
+    ],
+    "set": {
+     "changed": 4,
+     "why": "new Galaxy jar, new Little crescent knives",
+     "because": "found something to try",
+     "line": "SET (4 pieces changed; new Galaxy jar, new Little crescent knives)"
+    },
+    "altar": [
+     "Galaxy jar",
+     "Little crescent knives",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 42,
+    "kind": "great",
+    "name": "the great altar",
+    "metres": 297,
+    "minute": 20.7,
+    "xp": 180,
+    "level": 4,
+    "did": [
+     "lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "level 4",
+     "line": "SET there and then"
+    },
+    "altar": [
+     "Galaxy jar",
+     "Little crescent knives",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom",
+     "Potion bottle"
+    ],
+    "candles": 4,
+    "flames": 12,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 43,
+    "kind": "exit",
+    "name": "out over the north-east edge",
+    "metres": 451,
+    "minute": 21.7,
+    "xp": 180,
+    "level": 4,
+    "did": [
+     "out over the eased edge: the end card"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy jar",
+     "Little crescent knives",
+     "Splintered shards",
+     "Basket of yarn",
+     "Lilac blossom",
+     "Potion bottle"
+    ],
+    "candles": 4,
+    "flames": 12,
+    "hers": {
+     "io": [
+      "Threadbridge",
+      "Lunar Mend",
+      "Long Reach",
+      "Lantern Sight",
+      "Starfold",
+      "Eager Hands",
+      "Evergreen",
+      "Windcall",
+      "Bramble Cradle",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Threadbridge",
+      "Long Reach",
+      "Gale Knot",
+      "Lantern Sight",
+      "Starfold",
+      "Evergreen",
+      "Thorn Waltz",
+      "Windcall",
+      "Moon's Tithe",
+      "Hearthheart",
+      "Vinecall",
+      "Moonstep",
+      "Rootsnare"
+     ]
+    },
+    "heavy": false
+   }
+  ],
+  "sets": 8,
+  "metres": 2477,
+  "greatAt": {
+   "minute": 20.7,
+   "ok": true
+  },
+  "minutes": 21.7,
+  "left": []
+ },
+ "secs": {
+  "raise": 3,
+  "kindle": 2,
+  "take": 2,
+  "wear": 8,
+  "set": 9,
+  "perPiece": 15,
+  "great": 12,
+  "speed": 7,
+  "rite": {
+   "votive": 45,
+   "bell": 60,
+   "basin": 90,
+   "loom": 45,
+   "orrery": 60,
+   "graft": 60
+  }
+ },
+ "errors": [],
+ "counts": {
+  "shrine": 5,
+  "rite": 6,
+  "landmark": 9,
+  "camp": 8,
+  "find": 13
+ }
+}

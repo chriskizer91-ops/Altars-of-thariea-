@@ -70,7 +70,7 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, e
         tap('#bGear'); m.step(1); tap('[data-gv="open"]'); time.sleep(1.0)
     def close_view_and_gear():
         tap('#gv .top [data-v="back"]'); time.sleep(0.3); tap('.gr-x'); m.step(2)
-    shrines = T('() => __M().marks.altars.map(a => a.name)')
+    shrines = T("() => __M().marks.altars.filter(a => !__M().growth.riteOf(a)).map(a => a.name)")      # stage B: the five shrines with no rite (the six rites: cast_rites.py)
 
     # ---------------------------------------------------------------- the start, the opening tip
     s0 = S()
@@ -201,11 +201,16 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, e
     shot('great-altar-holders-close', 6); m.nofree()
 
     # ---------------------------------------------------------------- level 3: the bar stops
-    for nm in shrines[2:8]:
+    for nm in shrines[2:5]:
         front_altar(nm); act('Kindle the shrine'); T('() => __T3.run(10)')
-    s = S(); check('six more shrines: 160 XP, still level 2', s['level'] == 2 and s['xp'] == 160, [s['level'], s['xp']])
+    s = S(); check('the other three shrines with no rite: 115 XP, still level 2', s['level'] == 2 and s['xp'] == 115, [s['level'], s['xp']])
     near_place('Lantern Mesa'); T('() => __T3.run(70)'); log('found Lantern Mesa')
-    s = S(); check('a landmark: 180 XP, level 3', s['level'] == 3 and s['xp'] == 180, [s['level'], s['xp']])
+    near_place('Elderhollow'); T('() => __T3.run(70)'); log('found Elderhollow')
+    s = S(); check('two landmarks: 155 XP, still level 2', s['level'] == 2 and s['xp'] == 155, [s['level'], s['xp']])
+    # stage B: the great altar's three rites, solved here by the rules' own steps (each is solved through its panel in cast_rites.py)
+    T('''() => { const G = __M().growth; for (const k of ['bell', 'orrery', 'votive']) { const a = __M().marks.altars.find(a => a.spot.kind === k); a.kindled = true; G.st.rites = [...new Set([...(G.st.rites || []), k])];
+      const id = Object.keys(G.R.D.abilities).find(i => G.R.D.abilities[i].rite === k); for (const w of ['io', 'kore']) if (!G.st.witches[w].learned.includes(id)) G.st.witches[w].learned.push(id); G.deed('solveRite', k); G.deed('lightAltar', a.name); } }''')
+    s = S(); check('the three central rites (+45 XP each): level 3, the bar stopped at 180', s['level'] == 3 and s['xp'] == 180, [s['level'], s['xp']])
     T('() => __T3.run(700)')
     check('a line: the bar stops at level 3, the great altar must be lit to grow', any('The bar stops here on Home Isle' in t for t in toasts()), toasts()[-3:])
     near_place('Moonstair'); T('() => __T3.run(70)'); log('found Moonstair (bar stopped)')

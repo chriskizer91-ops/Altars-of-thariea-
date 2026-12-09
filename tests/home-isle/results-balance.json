@@ -13,17 +13,17 @@
    "count": 11,
    "total": 165,
    "list": "Moon Circle, Rootcradle, Hollow Stump, Glowcap, Thornroot, Borrowed Flame, Briar Bell, Glasswater, Weaver's, Star Orrery, Alderroot"
-  }
- ],
- "onThisPage": 345,
- "notOnThisPage": [
+  },
   {
-   "what": "The six rites (Eleven Altars: solveRite)",
+   "what": "Solving a rite, on six of the shrines (Eleven Altars: solveRite; stage B)",
    "each": 30,
    "count": 6,
    "total": 180,
-   "why": "the rites are a later step"
-  },
+   "list": "Borrowed Flame, Briar Bell, Glasswater, Weaver's, Star Orrery, Alderroot"
+  }
+ ],
+ "onThisPage": 525,
+ "notOnThisPage": [
   {
    "what": "The Islet (a landmark in Eleven Altars, with its ring of stones)",
    "each": 20,
@@ -119,6 +119,18 @@
    "taughtBy": "Lilac blossom",
    "how": "altar piece",
    "found": "home-lesser-1",
+   "planLevel": "1"
+  },
+  {
+   "id": "threadbridge",
+   "name": "Threadbridge",
+   "kind": "field",
+   "xp": {
+    "kore": 60
+   },
+   "taughtBy": "Basket of yarn",
+   "how": "altar piece",
+   "found": "Thimble Cottage",
    "planLevel": "1"
   },
   {
@@ -322,6 +334,7 @@
     "set": {
      "changed": 1,
      "why": "new Lilac blossom",
+     "because": "found something to try",
      "line": "SET (1 piece changed; new Lilac blossom)"
     },
     "altar": [
@@ -388,6 +401,7 @@
     "set": {
      "changed": 1,
      "why": "new Crystal cluster",
+     "because": "found something to try",
      "line": "SET (1 piece changed; new Crystal cluster)"
     },
     "altar": [
@@ -474,6 +488,7 @@
     "set": {
      "changed": 2,
      "why": "level 2, new Potion bottle, new Moonstones",
+     "because": "both",
      "line": "SET (2 pieces changed; level 2, new Potion bottle, new Moonstones)"
     },
     "altar": [
@@ -572,6 +587,7 @@
     "set": {
      "changed": 2,
      "why": "new Briar crowns",
+     "because": "found something to try",
      "line": "SET (2 pieces changed; new Briar crowns)"
     },
     "altar": [
@@ -690,6 +706,7 @@
     "set": {
      "changed": 4,
      "why": "new Brass crescents, new Galaxy pot",
+     "because": "found something to try",
      "line": "SET (4 pieces changed; new Brass crescents, new Galaxy pot)"
     },
     "altar": [
@@ -789,6 +806,7 @@
     "set": {
      "changed": 5,
      "why": "level 3, new Bowl of moonstones, new Galaxy jar, new Splintered shards",
+     "because": "both",
      "line": "SET (5 pieces changed; level 3, new Bowl of moonstones, new Galaxy jar, new Splintered shards)"
     },
     "altar": [
@@ -807,12 +825,13 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "kindled (+15 XP)",
+     "rite solved: Lantern Sight (+45 XP) [central]",
      "Io learns Eager Hands for good",
      "Io learns Moon's Tithe for good",
      "Io learns Hearthheart for good",
      "Kore learns Moon's Tithe for good",
-     "Kore learns Hearthheart for good"
+     "Kore learns Hearthheart for good",
+     "Io learns Rootsnare for good"
     ],
     "set": null,
     "altar": [
@@ -831,7 +850,10 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "kindled (+15 XP)"
+     "rite solved: Windcall (+45 XP) [central]",
+     "Io learns Tidewhisper for good",
+     "Kore learns Last Laugh for good",
+     "Kore learns Rootsnare for good"
     ],
     "set": null,
     "altar": [
@@ -856,6 +878,7 @@
     "set": {
      "changed": 2,
      "why": "new Little crescent knives",
+     "because": "found something to try",
      "line": "SET (2 pieces changed; new Little crescent knives)"
     },
     "altar": [
@@ -874,8 +897,8 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "kindled (+15 XP)",
-     "Io learns Rootsnare for good"
+     "rite solved: Moonstep (+45 XP)",
+     "Kore learns Waken the Blade for good"
     ],
     "set": null,
     "altar": [
@@ -895,8 +918,7 @@
     "level": 3,
     "did": [
      "found (+20 XP)",
-     "Io learns Tidewhisper for good",
-     "Kore learns Rootsnare for good"
+     "Io learns Waken the Blade for good"
     ],
     "set": null,
     "altar": [
@@ -915,10 +937,7 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "kindled (+15 XP)",
-     "Io learns Waken the Blade for good",
-     "Kore learns Waken the Blade for good",
-     "Kore learns Last Laugh for good"
+     "rite solved: Threadbridge (+45 XP)"
     ],
     "set": null,
     "altar": [
@@ -937,7 +956,7 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "kindled (+15 XP)"
+     "rite solved: Starfold (+45 XP) [central]"
     ],
     "set": null,
     "altar": [
@@ -975,7 +994,7 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "kindled (+15 XP)"
+     "rite solved: Vinecall (+45 XP)"
     ],
     "set": null,
     "altar": [
@@ -1065,23 +1084,35 @@
      "Bramble Cradle",
      "Long Reach",
      "Evergreen",
+     "Lantern Sight",
      "Eager Hands",
      "Moon's Tithe",
      "Hearthheart",
      "Rootsnare",
+     "Windcall",
      "Tidewhisper",
-     "Waken the Blade"
+     "Moonstep",
+     "Waken the Blade",
+     "Threadbridge",
+     "Starfold",
+     "Vinecall"
     ],
     "kore": [
      "Gale Knot",
      "Long Reach",
      "Thorn Waltz",
      "Evergreen",
+     "Lantern Sight",
      "Moon's Tithe",
      "Hearthheart",
+     "Windcall",
+     "Last Laugh",
      "Rootsnare",
+     "Moonstep",
      "Waken the Blade",
-     "Last Laugh"
+     "Threadbridge",
+     "Starfold",
+     "Vinecall"
     ]
    }
   }

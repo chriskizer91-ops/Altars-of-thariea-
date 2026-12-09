@@ -71,7 +71,7 @@
    }
   },
   {
-   "name": "\"Next level now\" at level 3: the great altar lit, level 4",
+   "name": "\"Next level now\" at level 3: its three rites done, the great altar lit, level 4",
    "pass": true,
    "got": {
     "level": 4,
@@ -125,12 +125,12 @@
    }
   },
   {
-   "name": "the page address have=all gives: {'level': 1, 'xp': 0, 'held': 11, 'bag': 8, 'candles': 0, 'great': False}",
+   "name": "the page address have=all gives: {'level': 1, 'xp': 0, 'held': 12, 'bag': 8, 'candles': 0, 'great': False}",
    "pass": true,
    "got": {
     "level": 1,
     "xp": 0,
-    "held": 11,
+    "held": 12,
     "bag": 8,
     "set": null,
     "candles": 0,
