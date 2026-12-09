@@ -1,0 +1,203 @@
+[
+ {
+  "id": "drip-candle-1",
+  "name": "Drip Candle in Lilac Wax (one)",
+  "group": "altar",
+  "file": "drip-candle-1.glb",
+  "sculpt_triangles": 1290400,
+  "triangles": 3946,
+  "kb": 365,
+  "size_m": [
+   0.1028,
+   0.2418,
+   0.111
+  ],
+  "pic_view": {
+   "tilt": 13.5,
+   "yaw": 0.0
+  },
+  "kind": "altar candles",
+  "group_label": "Altar",
+  "candles": 1,
+  "origin": "centre of the footprint, standing on the altar top or ground (y = 0); the side his picture shows faces +Z",
+  "size_note": "24.2 cm to the top of the flame; wax: tall 20.0 cm (proposal: the tall candle is 20 cm of wax, as in the group model). Great altar: the same model x3, 72.5 cm to the flame tip (proposal).",
+  "great_altar_scale": 3.0,
+  "made_from": "the tall candle (back left) of his picture 'Drip candles in lilac wax'",
+  "keeps": "bare wax: no rope, bow or charm",
+  "nodes": {
+   "wax": "wax, wicks and any rope, bow, sprig or charm (material 'wax': colour, normal map, glow picture as emissive)",
+   "flames": [
+    "flame_tall"
+   ]
+  },
+  "flames": [
+   {
+    "node": "flame_tall",
+    "base_m": [
+     -0.0011,
+     0.2079,
+     -0.0004
+    ],
+    "height_m": 0.0339
+   }
+  ],
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0514,
+    0.0,
+    -0.0555
+   ],
+   [
+    0.0514,
+    0.2418,
+    0.0555
+   ]
+  ]
+ },
+ {
+  "id": "drip-candles-2",
+  "name": "Drip Candles in Lilac Wax (two)",
+  "group": "altar",
+  "file": "drip-candles-2.glb",
+  "sculpt_triangles": 2581600,
+  "triangles": 7604,
+  "kb": 581,
+  "size_m": [
+   0.1653,
+   0.2418,
+   0.1273
+  ],
+  "pic_view": {
+   "tilt": 13.5,
+   "yaw": 0.0
+  },
+  "kind": "altar candles",
+  "group_label": "Altar",
+  "candles": 2,
+  "origin": "centre of the footprint, standing on the altar top or ground (y = 0); the side his picture shows faces +Z",
+  "size_note": "24.2 cm to the top of the flame; wax: tall 20.0 cm, middle 15.8 cm (proposal: the tall candle is 20 cm of wax, as in the group model). Great altar: the same model x3, 72.5 cm to the flame tip (proposal).",
+  "great_altar_scale": 3.0,
+  "made_from": "the tall and the middle candle of his picture, standing as painted",
+  "keeps": "the two-strand rope round both; no bow, sprig or charm",
+  "nodes": {
+   "wax": "wax, wicks and any rope, bow, sprig or charm (material 'wax': colour, normal map, glow picture as emissive)",
+   "flames": [
+    "flame_tall",
+    "flame_middle"
+   ]
+  },
+  "flames": [
+   {
+    "node": "flame_tall",
+    "base_m": [
+     -0.0325,
+     0.2079,
+     -0.0085
+    ],
+    "height_m": 0.0339
+   },
+   {
+    "node": "flame_middle",
+    "base_m": [
+     0.0365,
+     0.1623,
+     0.0094
+    ],
+    "height_m": 0.0309
+   }
+  ],
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0827,
+    0.0,
+    -0.0636
+   ],
+   [
+    0.0827,
+    0.2418,
+    0.0636
+   ]
+  ]
+ },
+ {
+  "id": "drip-candles-3",
+  "name": "Drip Candles in Lilac Wax (three)",
+  "group": "altar",
+  "file": "drip-candles-3.glb",
+  "sculpt_triangles": 4490884,
+  "triangles": 12168,
+  "kb": 761,
+  "size_m": [
+   0.1666,
+   0.2418,
+   0.1877
+  ],
+  "pic_view": {
+   "tilt": 13.5,
+   "yaw": 0.0
+  },
+  "kind": "altar candles",
+  "group_label": "Altar",
+  "candles": 3,
+  "origin": "centre of the footprint, standing on the altar top or ground (y = 0); the side his picture shows faces +Z",
+  "size_note": "24.2 cm to the top of the flame; wax: tall 20.0 cm, middle 15.8 cm, short 12.2 cm (proposal: the tall candle is 20 cm of wax, as in the group model). Great altar: the same model x3, 72.5 cm to the flame tip (proposal).",
+  "great_altar_scale": 3.0,
+  "made_from": "all three candles of his picture; the same shape as items-01-17/02-Home-altar/16-drip-candles-in-lilac-wax.glb",
+  "keeps": "everything in his picture: rope, bow, lilac sprig, crescent charm",
+  "nodes": {
+   "wax": "wax, wicks and any rope, bow, sprig or charm (material 'wax': colour, normal map, glow picture as emissive)",
+   "flames": [
+    "flame_tall",
+    "flame_middle",
+    "flame_short"
+   ]
+  },
+  "flames": [
+   {
+    "node": "flame_tall",
+    "base_m": [
+     -0.0332,
+     0.2079,
+     -0.0387
+    ],
+    "height_m": 0.0339
+   },
+   {
+    "node": "flame_middle",
+    "base_m": [
+     0.0357,
+     0.1623,
+     -0.0208
+    ],
+    "height_m": 0.0309
+   },
+   {
+    "node": "flame_short",
+    "base_m": [
+     -0.0196,
+     0.1258,
+     0.041
+    ],
+    "height_m": 0.0266
+   }
+  ],
+  "owner": null,
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0833,
+    0.0,
+    -0.0939
+   ],
+   [
+    0.0833,
+    0.2418,
+    0.0939
+   ]
+  ]
+ }
+]
