@@ -40,6 +40,7 @@ import { IsleWorld } from './isle_world.js';
 import { islePlace } from './isle_place.js';
 import { openSea } from './isle_sea.js';
 import { IsleMarks } from './isle_marks.js';          // Altars (step 2): the landmarks
+import { IsleGrowth } from './isle_growth.js';        // Altars (step 3): the altar: XP, levels, altar pieces, gear
 import DATA from './isle_data.js';
 
 const $ = s => document.querySelector(s);
@@ -69,7 +70,7 @@ function animateWitch(m, ...a) {
 // the panel's settings after a reload it made itself (its Trees switch): '#panel:' and the settings, in the address
 function panelHash() { try { const m = /^#panel:(.*)$/.exec(location.hash); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (_) { return null; } }
 
-let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks;
+let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth;
 const S = { started: false, paused: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.22, camDist: 6.5, talk: 0, talking: false };
 const input = { x: 0, y: 0, jump: false, keys: {} };
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n));
@@ -78,7 +79,7 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 export function boot() {
   for (const b of document.querySelectorAll('[data-q]')) b.addEventListener('click', () => start(b.dataset.q));
   $('#controlsHint').innerHTML = TOUCH ? 'Left thumb moves · right thumb looks · Jump (hold to glide, again in the air to Moonleap) · Dash'
-    : 'WASD move · mouse looks · Space jump, hold to glide, again in the air to Moonleap · Shift dash · Q swap witch · T talk';
+    : 'WASD move · mouse looks · Space jump, hold to glide, again in the air to Moonleap · Shift dash · Q swap witch · T talk · E use · G gear';
   // Altars: the phone's frame rate on the start screen: Smooth 30 (the default) or Up to 60, remembered
   const paintCap = () => { const v = rememberedCap('phone'); for (const b of document.querySelectorAll('[data-cap]')) b.classList.toggle('on', b.dataset.cap === v); };
   for (const b of document.querySelectorAll('[data-cap]')) b.addEventListener('click', () => { try { localStorage.setItem(capKey('phone'), b.dataset.cap); } catch (_) { } paintCap(); });
@@ -131,6 +132,11 @@ async function start(preset) {
     w.lamp = new THREE.PointLight(k === 'io' ? '#ffe2c0' : '#f4d4ff', 5, 8, 1.5); w.lamp.position.set(0.5, 2.0, 2.2); m.root.add(w.lamp);
   }
   player = W.io; ally = W.kore; S.camYaw = world.SPAWN.yaw;
+  // Altars (step 3): growing: the rules, the altars to raise and build, what is found, the Gear screen (isle_growth.js)
+  await prog('Setting out the altars', 0.97);
+  growth = new IsleGrowth({ scene, world, solids, marks, parts, camera, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
+    pause: () => ISLE.pause(), resume: () => ISLE.resume() });
+  growth.build();
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -149,7 +155,8 @@ async function start(preset) {
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Home Isle test',
     player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,
-    setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop });
+    setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
+    extra: () => growth.panelBox() });       // Altars (step 3): the growing switches
   { const ph = panelHash(); if (ph) PANEL.restore(ph); }
   toast('Home Isle. The Moonwood.', 3600);
   if (!QS.has('test')) requestAnimationFrame(loop);
@@ -423,6 +430,7 @@ function loop(t) { requestAnimationFrame(loop); if (!PACE.tick(t ?? performance.
 // Altars (panel): the frame is timed in parts for the test panel (PANEL.mark: milliseconds). Only the clock is read.
 const NOW = () => performance.now();
 function frame(dt) {
+  if (growth) growth.watch();          // Altars (step 3): the game goes on when the Gear screen is closed
   if (S.paused) return;               // Altars: paused (step 3's staged fight): nothing moves or draws
   const T0 = PANEL ? PANEL.begin() : 0; let t1 = T0;
   S.t += dt; S.frame++; U.uTime.value = S.t;
@@ -469,6 +477,8 @@ function frame(dt) {
   if (PANEL) { const t = NOW(); PANEL.mark('plants', t - t1); t1 = t; }
   marks.update(dt, camera.position);       // Altars (step 2): which copy of each landmark, and its moving parts
   if (PANEL) { const t = NOW(); PANEL.mark('marks', t - t1); t1 = t; }
+  growth.update(dt);              // Altars (step 3): the altars, the prompt, XP for places found
+  if (PANEL) { const t = NOW(); PANEL.mark('growth', t - t1); t1 = t; }
   sea.update(camera);              // Altars: the open sea follows the camera out to the horizon
   renderer.info.reset();
   const TD0 = PANEL ? NOW() : 0;
@@ -527,6 +537,6 @@ const ISLE = window.ISLE = {
   gust: (strength = 1) => sendGust(strength),
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
-window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
+window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

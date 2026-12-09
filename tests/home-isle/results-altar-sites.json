@@ -1,0 +1,303 @@
+{
+ "sites": [
+  {
+   "id": "home-lesser-1",
+   "kind": "lesser",
+   "x": -16,
+   "z": 154.7,
+   "ground": 4.57,
+   "water": 3,
+   "aboveWater": 1.57,
+   "slope": 0.15,
+   "within": 1.3,
+   "rot": 3.039,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Moon Circle Altar",
+     "m": 10.9
+    },
+    {
+     "what": "Updraft well (moonstair)",
+     "m": 46.9
+    },
+    {
+     "what": "Moonstair",
+     "m": 47.7
+    },
+    {
+     "what": "updraft well (moonstair)",
+     "m": 48.1
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-2",
+   "kind": "lesser",
+   "x": 42.7,
+   "z": -208,
+   "ground": 7.07,
+   "water": 3,
+   "aboveWater": 4.07,
+   "slope": 0.09,
+   "within": 1.3,
+   "rot": 6.081,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Borrowed Flame Altar",
+     "m": 50.6
+    },
+    {
+     "what": "Star Orrery Altar",
+     "m": 52.6
+    },
+    {
+     "what": "Elderhollow",
+     "m": 64.4
+    },
+    {
+     "what": "Rootcradle Altar",
+     "m": 128.4
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-3",
+   "kind": "lesser",
+   "x": -202.7,
+   "z": -64,
+   "ground": 4.6,
+   "water": 3,
+   "aboveWater": 1.6,
+   "slope": 0.11,
+   "within": 1.3,
+   "rot": 1.265,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Glowcap Altar",
+     "m": 42.7
+    },
+    {
+     "what": "Glasswater Altar",
+     "m": 57
+    },
+    {
+     "what": "Hidden Library",
+     "m": 67
+    },
+    {
+     "what": "Windneedle",
+     "m": 145.3
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-4",
+   "kind": "lesser",
+   "x": 208,
+   "z": 5.3,
+   "ground": 9.44,
+   "water": 3,
+   "aboveWater": 6.44,
+   "slope": 0.72,
+   "within": 1.3,
+   "rot": 4.687,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Lantern Mesa beacon",
+     "m": 11.5
+    },
+    {
+     "what": "Starfall Observatory",
+     "m": 32.9
+    },
+    {
+     "what": "great-home",
+     "m": 68.7
+    },
+    {
+     "what": "Hollow Stump Altar",
+     "m": 120.7
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-5",
+   "kind": "lesser",
+   "x": 0,
+   "z": -26.7,
+   "ground": 3.46,
+   "water": 3,
+   "aboveWater": 0.46,
+   "slope": 0.37,
+   "within": 1.3,
+   "rot": -0.0,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Sky Garden",
+     "m": 70.1
+    },
+    {
+     "what": "Rootcradle Altar",
+     "m": 76.3
+    },
+    {
+     "what": "Hollow Stump Altar",
+     "m": 93.1
+    },
+    {
+     "what": "Updraft well (needle)",
+     "m": 94
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-6",
+   "kind": "lesser",
+   "x": -181.3,
+   "z": 106.7,
+   "ground": 5.7,
+   "water": 3,
+   "aboveWater": 2.7,
+   "slope": 0.11,
+   "within": 1.3,
+   "rot": 2.103,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Alderroot Altar",
+     "m": 44.7
+    },
+    {
+     "what": "Briar Bell Altar",
+     "m": 82.4
+    },
+    {
+     "what": "Wellstair",
+     "m": 86.6
+    },
+    {
+     "what": "Updraft well (needle)",
+     "m": 105.1
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-7",
+   "kind": "lesser",
+   "x": 144,
+   "z": 154.7,
+   "ground": 7.61,
+   "water": 3,
+   "aboveWater": 4.61,
+   "slope": 0.18,
+   "within": 1.3,
+   "rot": 3.892,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Thimble Cottage",
+     "m": 34.8
+    },
+    {
+     "what": "Weaver's Altar",
+     "m": 84.8
+    },
+    {
+     "what": "The Drift 1",
+     "m": 95.7
+    },
+    {
+     "what": "Moonstair",
+     "m": 96
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "home-lesser-8",
+   "kind": "lesser",
+   "x": -106.7,
+   "z": -181.3,
+   "ground": 5.28,
+   "water": 3,
+   "aboveWater": 2.28,
+   "slope": 0.06,
+   "within": 1.3,
+   "rot": 0.532,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Elderhollow",
+     "m": 34.5
+    },
+    {
+     "what": "Hidden Library",
+     "m": 84.8
+    },
+    {
+     "what": "Borrowed Flame Altar",
+     "m": 91.3
+    },
+    {
+     "what": "Rootcradle Altar",
+     "m": 101.7
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 14936
+  },
+  {
+   "id": "great-home",
+   "kind": "great",
+   "x": 147,
+   "z": -26.4,
+   "ground": 5.3,
+   "water": 3,
+   "aboveWater": 2.3,
+   "slope": 0.76,
+   "within": 4.2,
+   "rot": -1.393,
+   "nudge": 0,
+   "nearest": [
+    {
+     "what": "Starfall Observatory",
+     "m": 5.1
+    },
+    {
+     "what": "Lantern Mesa beacon",
+     "m": 65
+    },
+    {
+     "what": "home-lesser-4",
+     "m": 68.7
+    },
+    {
+     "what": "Hollow Stump Altar",
+     "m": 77.1
+    }
+   ],
+   "where": "The Moonwood",
+   "tris": 91114
+  }
+ ],
+ "errors": [],
+ "requests": []
+}

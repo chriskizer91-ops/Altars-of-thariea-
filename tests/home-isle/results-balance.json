@@ -1,0 +1,630 @@
+{
+ "sources": [
+  {
+   "what": "Reaching a landmark the first time (Eleven Altars: findPlace)",
+   "each": 20,
+   "count": 9,
+   "total": 180,
+   "list": "Moonstair, Windneedle, Sky Garden, Elderhollow, Thimble Cottage, Wellstair, Starfall Observatory, Veilfall, Lantern Mesa"
+  },
+  {
+   "what": "Kindling a little altar (Eleven Altars: lightAltar)",
+   "each": 15,
+   "count": 11,
+   "total": 165,
+   "list": "Moon Circle, Rootcradle, Hollow Stump, Glowcap, Thornroot, Borrowed Flame, Briar Bell, Glasswater, Weaver's, Star Orrery, Alderroot"
+  }
+ ],
+ "onThisPage": 345,
+ "notOnThisPage": [
+  {
+   "what": "The six rites (Eleven Altars: solveRite)",
+   "each": 30,
+   "count": 6,
+   "total": 180,
+   "why": "the rites are a later step"
+  },
+  {
+   "what": "The Islet (a landmark in Eleven Altars, with its ring of stones)",
+   "each": 20,
+   "count": 1,
+   "total": 20,
+   "why": "its ring of stones was not placed in step 2, so its line (\"A ring of stones on the Islet\") would not be true"
+  },
+  {
+   "what": "The Hidden Library",
+   "each": 0,
+   "count": 1,
+   "total": 0,
+   "why": "Eleven Altars gives it its own line and no XP; the Veilfall in front of it gives the XP"
+  },
+  {
+   "what": "Calming a beast, cutting a thread, banishing an entity (calmBeast 10, cutThread 4, cutEntity 40)",
+   "each": null,
+   "count": null,
+   "total": null,
+   "why": "creatures are step 4; Eleven Altars says its home valley holds about 800 XP in all"
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "xpToBuild": 0,
+   "pieces": 3,
+   "candleHolders": 1,
+   "finer": false
+  },
+  {
+   "level": 2,
+   "xpToBuild": 60,
+   "pieces": 4,
+   "candleHolders": 2,
+   "finer": false
+  },
+  {
+   "level": 3,
+   "xpToBuild": 180,
+   "pieces": 5,
+   "candleHolders": 2,
+   "finer": false
+  },
+  {
+   "level": 4,
+   "xpToBuild": 360,
+   "pieces": 6,
+   "candleHolders": 3,
+   "finer": true
+  },
+  {
+   "level": 5,
+   "xpToBuild": 600,
+   "pieces": 7,
+   "candleHolders": 3,
+   "finer": true
+  }
+ ],
+ "spells": [
+  {
+   "id": "emberleaf",
+   "name": "Emberleaf",
+   "kind": "spell",
+   "xp": {
+    "io": 40
+   },
+   "taughtBy": "Crystal cluster",
+   "how": "altar piece",
+   "found": "home-lesser-5",
+   "planLevel": "1"
+  },
+  {
+   "id": "galeKnot",
+   "name": "Gale Knot",
+   "kind": "spell",
+   "xp": {
+    "kore": 50
+   },
+   "taughtBy": "Moonstones",
+   "how": "altar piece",
+   "found": "home-lesser-7",
+   "planLevel": "1"
+  },
+  {
+   "id": "longReach",
+   "name": "Long Reach",
+   "kind": "passive (2 flames)",
+   "xp": {
+    "io": 30,
+    "kore": 30
+   },
+   "taughtBy": "Briar crowns",
+   "how": "altar piece",
+   "found": "home-lesser-6",
+   "planLevel": "1"
+  },
+  {
+   "id": "lunarMend",
+   "name": "Lunar Mend",
+   "kind": "heal",
+   "xp": {
+    "io": 40
+   },
+   "taughtBy": "Lilac blossom",
+   "how": "altar piece",
+   "found": "home-lesser-1",
+   "planLevel": "1"
+  },
+  {
+   "id": "brambleCradle",
+   "name": "Bramble Cradle",
+   "kind": "action",
+   "xp": {
+    "io": 50
+   },
+   "taughtBy": "Leather Bracers",
+   "how": "worn (bangle)",
+   "found": "Lantern Mesa beacon",
+   "planLevel": "2"
+  },
+  {
+   "id": "hearthheart",
+   "name": "Hearthheart",
+   "kind": "passive (4 flames)",
+   "xp": {
+    "io": 50,
+    "kore": 50
+   },
+   "taughtBy": "Galaxy pot",
+   "how": "altar piece",
+   "found": "home-lesser-4",
+   "planLevel": "2"
+  },
+  {
+   "id": "moonTithe",
+   "name": "Moon's Tithe",
+   "kind": "passive (4 flames)",
+   "xp": {
+    "io": 50,
+    "kore": 50
+   },
+   "taughtBy": "Brass crescents",
+   "how": "altar piece",
+   "found": "Starfall Observatory",
+   "planLevel": "2"
+  },
+  {
+   "id": "rootsnare",
+   "name": "Rootsnare",
+   "kind": "spell",
+   "xp": {
+    "io": 40,
+    "kore": 60
+   },
+   "taughtBy": "Bowl of moonstones",
+   "how": "altar piece",
+   "found": "Wellstair",
+   "planLevel": "2"
+  },
+  {
+   "id": "thornWaltz",
+   "name": "Thorn Waltz",
+   "kind": "blade",
+   "xp": {
+    "kore": 70
+   },
+   "taughtBy": "Briar Sickle",
+   "how": "worn (blade)",
+   "found": "Thornroot Altar",
+   "planLevel": "2"
+  },
+  {
+   "id": "eagerHands",
+   "name": "Eager Hands",
+   "kind": "passive (3 flames)",
+   "xp": {
+    "io": 60,
+    "kore": 60
+   },
+   "taughtBy": "Silver Thimble",
+   "how": "worn (charm)",
+   "found": "Elderhollow",
+   "planLevel": "3"
+  },
+  {
+   "id": "evergreen",
+   "name": "Evergreen",
+   "kind": "passive (11 flames)",
+   "xp": {
+    "io": 100,
+    "kore": 120
+   },
+   "taughtBy": "Potion bottle",
+   "how": "altar piece",
+   "found": "Thimble Cottage",
+   "planLevel": "3"
+  },
+  {
+   "id": "lastLaugh",
+   "name": "Last Laugh",
+   "kind": "passive (6 flames)",
+   "xp": {
+    "kore": 70
+   },
+   "taughtBy": "Splintered shards",
+   "how": "altar piece",
+   "found": "home-lesser-3",
+   "planLevel": "3"
+  },
+  {
+   "id": "tidewhisper",
+   "name": "Tidewhisper",
+   "kind": "spell",
+   "xp": {
+    "io": 50
+   },
+   "taughtBy": "Galaxy jar",
+   "how": "altar piece",
+   "found": "Hidden Library",
+   "planLevel": "3"
+  },
+  {
+   "id": "wakenBlade",
+   "name": "Waken the Blade",
+   "kind": "passive (3 flames)",
+   "xp": {
+    "io": 50,
+    "kore": 40
+   },
+   "taughtBy": "Little crescent knives",
+   "how": "altar piece",
+   "found": "home-lesser-8",
+   "planLevel": "3"
+  }
+ ],
+ "alwaysKnown": {
+  "io": [
+   "Starbolt",
+   "Moonwell",
+   "Lunara's Answer",
+   "Harvest Crescent",
+   "Green Hands",
+   "Unquiet Tongue"
+  ],
+  "kore": [
+   "Jest Sparks",
+   "Mirage",
+   "Sealed Fate",
+   "Gilded Rebuke",
+   "Unquiet Tongue"
+  ]
+ },
+ "flames": [
+  {
+   "level": 0,
+   "startFlames": 4,
+   "candleHoldersSoFar": 0,
+   "mostFlames": 4,
+   "passivesSoFarIo": 8,
+   "passivesSoFarKore": 5,
+   "list": "Unquiet Tongue 5, Green Hands 3"
+  },
+  {
+   "level": 1,
+   "startFlames": 4,
+   "candleHoldersSoFar": 1,
+   "mostFlames": 6,
+   "passivesSoFarIo": 10,
+   "passivesSoFarKore": 7,
+   "list": "Long Reach 2, Unquiet Tongue 5, Green Hands 3"
+  },
+  {
+   "level": 2,
+   "startFlames": 4,
+   "candleHoldersSoFar": 3,
+   "mostFlames": 10,
+   "passivesSoFarIo": 18,
+   "passivesSoFarKore": 15,
+   "list": "Long Reach 2, Unquiet Tongue 5, Moon's Tithe 4, Green Hands 3, Hearthheart 4"
+  },
+  {
+   "level": 3,
+   "startFlames": 4,
+   "candleHoldersSoFar": 5,
+   "mostFlames": 14,
+   "passivesSoFarIo": 35,
+   "passivesSoFarKore": 38,
+   "list": "Eager Hands 3, Waken the Blade 3, Long Reach 2, Unquiet Tongue 5, Moon's Tithe 4, Green Hands 3, Hearthheart 4, Last Laugh 6, Evergreen 11"
+  }
+ ],
+ "playerA": {
+  "variant": "A",
+  "xp": 345,
+  "level": 3,
+  "flames": {
+   "io": 6,
+   "kore": 6
+  },
+  "learned": {
+   "io": [
+    "Long Reach",
+    "Bramble Cradle",
+    "Emberleaf",
+    "Eager Hands",
+    "Lunar Mend",
+    "Hearthheart",
+    "Moon's Tithe",
+    "Rootsnare",
+    "Tidewhisper",
+    "Waken the Blade",
+    "Evergreen"
+   ],
+   "kore": [
+    "Long Reach",
+    "Gale Knot",
+    "Thorn Waltz",
+    "Hearthheart",
+    "Moon's Tithe",
+    "Eager Hands",
+    "Rootsnare",
+    "Waken the Blade",
+    "Last Laugh",
+    "Evergreen"
+   ]
+  },
+  "toLearn": {
+   "io": 11,
+   "kore": 10
+  },
+  "missing": {
+   "io": [],
+   "kore": []
+  },
+  "log": [
+   {
+    "at": 0,
+    "built": 1,
+    "ok": true,
+    "pieces": [
+     "Crystal cluster",
+     "Moonstones",
+     "Briar crowns"
+    ]
+   },
+   {
+    "at": 35,
+    "learned": "Io: Long Reach"
+   },
+   {
+    "at": 35,
+    "learned": "Kore: Long Reach"
+   },
+   {
+    "at": 50,
+    "learned": "Io: Bramble Cradle"
+   },
+   {
+    "at": 50,
+    "learned": "Io: Emberleaf"
+   },
+   {
+    "at": 50,
+    "learned": "Kore: Gale Knot"
+   },
+   {
+    "at": 70,
+    "learned": "Io: Eager Hands"
+   },
+   {
+    "at": 70,
+    "learned": "Kore: Thorn Waltz"
+   },
+   {
+    "at": 70,
+    "note": "the Silver Thimble passes to Kore"
+   },
+   {
+    "at": 70,
+    "built": 2,
+    "ok": true,
+    "pieces": [
+     "Lilac blossom",
+     "Galaxy pot",
+     "Brass crescents",
+     "Bowl of moonstones"
+    ]
+   },
+   {
+    "at": 120,
+    "learned": "Io: Lunar Mend"
+   },
+   {
+    "at": 120,
+    "learned": "Io: Hearthheart"
+   },
+   {
+    "at": 120,
+    "learned": "Io: Moon's Tithe"
+   },
+   {
+    "at": 120,
+    "learned": "Io: Rootsnare"
+   },
+   {
+    "at": 120,
+    "learned": "Kore: Hearthheart"
+   },
+   {
+    "at": 120,
+    "learned": "Kore: Moon's Tithe"
+   },
+   {
+    "at": 140,
+    "learned": "Kore: Eager Hands"
+   },
+   {
+    "at": 140,
+    "learned": "Kore: Rootsnare"
+   },
+   {
+    "at": 195,
+    "built": 3,
+    "ok": true,
+    "pieces": [
+     "Potion bottle",
+     "Splintered shards",
+     "Galaxy jar",
+     "Little crescent knives",
+     "Candle"
+    ]
+   },
+   {
+    "at": 245,
+    "learned": "Io: Tidewhisper"
+   },
+   {
+    "at": 245,
+    "learned": "Io: Waken the Blade"
+   },
+   {
+    "at": 245,
+    "learned": "Kore: Waken the Blade"
+   },
+   {
+    "at": 280,
+    "learned": "Kore: Last Laugh"
+   },
+   {
+    "at": 295,
+    "learned": "Io: Evergreen"
+   },
+   {
+    "at": 330,
+    "learned": "Kore: Evergreen"
+   }
+  ]
+ },
+ "playerB": {
+  "variant": "B",
+  "xp": 345,
+  "level": 3,
+  "flames": {
+   "io": 14,
+   "kore": 14
+  },
+  "learned": {
+   "io": [
+    "Bramble Cradle",
+    "Emberleaf",
+    "Eager Hands",
+    "Long Reach",
+    "Lunar Mend",
+    "Hearthheart",
+    "Moon's Tithe",
+    "Rootsnare"
+   ],
+   "kore": [
+    "Gale Knot",
+    "Thorn Waltz",
+    "Long Reach",
+    "Eager Hands",
+    "Hearthheart",
+    "Moon's Tithe",
+    "Rootsnare"
+   ]
+  },
+  "toLearn": {
+   "io": 11,
+   "kore": 10
+  },
+  "missing": {
+   "io": [
+    "Tidewhisper (0 of 50 XP, its teacher is not on an altar or worn)",
+    "Waken the Blade (0 of 50 XP, its teacher is not on an altar or worn)",
+    "Evergreen (0 of 100 XP, its teacher is not on an altar or worn)"
+   ],
+   "kore": [
+    "Waken the Blade (0 of 40 XP, its teacher is not on an altar or worn)",
+    "Last Laugh (0 of 70 XP, its teacher is not on an altar or worn)",
+    "Evergreen (0 of 120 XP, its teacher is not on an altar or worn)"
+   ]
+  },
+  "log": [
+   {
+    "at": 0,
+    "built": 1,
+    "ok": true,
+    "pieces": [
+     "Candle",
+     "Crystal cluster",
+     "Moonstones"
+    ]
+   },
+   {
+    "at": 50,
+    "learned": "Io: Bramble Cradle"
+   },
+   {
+    "at": 50,
+    "learned": "Io: Emberleaf"
+   },
+   {
+    "at": 50,
+    "learned": "Kore: Gale Knot"
+   },
+   {
+    "at": 70,
+    "learned": "Io: Eager Hands"
+   },
+   {
+    "at": 70,
+    "learned": "Kore: Thorn Waltz"
+   },
+   {
+    "at": 70,
+    "note": "the Silver Thimble passes to Kore"
+   },
+   {
+    "at": 70,
+    "built": 2,
+    "ok": true,
+    "pieces": [
+     "Candle",
+     "Candle",
+     "Briar crowns",
+     "Lilac blossom"
+    ]
+   },
+   {
+    "at": 105,
+    "learned": "Io: Long Reach"
+   },
+   {
+    "at": 105,
+    "learned": "Kore: Long Reach"
+   },
+   {
+    "at": 120,
+    "learned": "Io: Lunar Mend"
+   },
+   {
+    "at": 140,
+    "learned": "Kore: Eager Hands"
+   },
+   {
+    "at": 195,
+    "built": 3,
+    "ok": true,
+    "pieces": [
+     "Candle",
+     "Candle",
+     "Galaxy pot",
+     "Brass crescents",
+     "Bowl of moonstones"
+    ]
+   },
+   {
+    "at": 245,
+    "learned": "Io: Hearthheart"
+   },
+   {
+    "at": 245,
+    "learned": "Io: Moon's Tithe"
+   },
+   {
+    "at": 245,
+    "learned": "Io: Rootsnare"
+   },
+   {
+    "at": 245,
+    "learned": "Kore: Hearthheart"
+   },
+   {
+    "at": 245,
+    "learned": "Kore: Moon's Tithe"
+   },
+   {
+    "at": 260,
+    "learned": "Kore: Rootsnare"
+   }
+  ]
+ }
+}

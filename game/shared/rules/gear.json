@@ -1,0 +1,137 @@
+{
+  "_about": "Every piece of gear on Home Isle (levels 1 to 3: docs/catalog/12-gear-by-level.csv). Eleven Altars' own numbers (its gear.json: attack, stats, elements, sleeping, offering, text). Altars of Thariea: five slots (blade, bangle, ring, charm, necklace; Christopher, Dec 7: \"I accept you five suggested slots\"). 'abilities' are what a piece teaches while worn, from the catalog's 'Teaches (proposal)' column: under the group rule most gear teaches nothing and is for strength (\"altar items teach most spells and add strength, the few wearables teach a few\"). Who may wear a blade comes from Eleven Altars' blade list (Io: knives; Kore: sickles and scythes); 'for' names a wearer for anything else. Leather Bracers and the Silver Thimble are new to the rules: the catalog gives them no strength numbers, so they have none yet.",
+  "crescentKnife": {
+    "name": "Crescent Herb Knife",
+    "slot": "blade",
+    "attack": 6,
+    "abilities": [],
+    "offering": {
+      "magic": 1
+    },
+    "text": "Io's curved knife for cutting herbs by moonlight."
+  },
+  "sickle": {
+    "name": "Moon Sickle",
+    "slot": "blade",
+    "attack": 8,
+    "abilities": [],
+    "offering": {
+      "strength": 1
+    },
+    "text": "Kore's sickle. One day it will be a scythe."
+  },
+  "rabbitTooth": {
+    "name": "Rabbit's Tooth",
+    "slot": "charm",
+    "stats": {
+      "strength": 1
+    },
+    "abilities": [],
+    "offering": {
+      "strength": 1
+    },
+    "text": "For a quick hand."
+  },
+  "boneBangle": {
+    "name": "Bone Bangle",
+    "slot": "bangle",
+    "stats": {
+      "resolve": 2
+    },
+    "abilities": [],
+    "offering": {
+      "resolve": 1
+    },
+    "text": "Small bones on a cord."
+  },
+  "briarSickle": {
+    "name": "Briar Sickle",
+    "slot": "blade",
+    "attack": 11,
+    "sleeping": {
+      "status": "drowsy",
+      "chance": 0.3
+    },
+    "abilities": [
+      "thornWaltz"
+    ],
+    "offering": {
+      "strength": 1
+    },
+    "text": "Thorns grow along the edge; they carry a drowsy sap."
+  },
+  "emberBangle": {
+    "name": "Ember Bangle",
+    "slot": "bangle",
+    "elements": {
+      "boost": [
+        "Ember"
+      ]
+    },
+    "abilities": [],
+    "offering": {
+      "magic": 1
+    },
+    "text": "Warm to the touch; her Ember burns brighter."
+  },
+  "moonLocket": {
+    "name": "Moon Locket",
+    "slot": "charm",
+    "stats": {
+      "resolve": 1
+    },
+    "abilities": [],
+    "offering": {
+      "resolve": 1
+    },
+    "text": "A locket with a sliver of moon inside."
+  },
+  "cinderCrescent": {
+    "name": "Cinder Crescent",
+    "slot": "blade",
+    "attack": 12,
+    "element": "Ember",
+    "abilities": [],
+    "offering": {
+      "magic": 2
+    },
+    "text": "Woven from the herb knife and the ember bangle."
+  },
+  "moonsilverKnife": {
+    "name": "Moonsilver Knife",
+    "slot": "blade",
+    "attack": 9,
+    "element": "Moon",
+    "abilities": [],
+    "offering": {
+      "magic": 1
+    },
+    "text": "Forged under a full moon; it cuts with moonlight."
+  },
+  "ossuaryScythe": {
+    "name": "Ossuary Scythe",
+    "slot": "blade",
+    "attack": 15,
+    "abilities": [],
+    "offering": {
+      "strength": 2
+    },
+    "text": "The sickle has grown into a scythe, bound with bone."
+  },
+  "leatherBracers": {
+    "name": "Leather Bracers",
+    "slot": "bangle",
+    "abilities": [
+      "brambleCradle"
+    ],
+    "text": ""
+  },
+  "silverThimble": {
+    "name": "Silver Thimble",
+    "slot": "charm",
+    "abilities": [
+      "eagerHands"
+    ],
+    "text": ""
+  }
+}

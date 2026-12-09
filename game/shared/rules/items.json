@@ -1,0 +1,152 @@
+{
+  "_about": "The named altar pieces: what the witches carry, set on a level's altar, and what each one teaches while it stands on a built altar. Christopher, Dec 7: \"I like the group rules for which altar items teach? Which spells.\" and \"in each lands named altarpiece becomes the item that teaches\". 'kind' is Eleven Altars' kind of piece (altar-pieces.json), which decides what the piece gives both witches. 'teaches' is from the catalog's level plan (docs/catalog/11-what-teaches-what.csv, 'Taught by'). 'always': there is always one to hand (the witches' own candles, as in Eleven Altars' workshop tray). 'model': how it is shown on an altar: 'ea' is a piece from Eleven Altars' Altar Workshop (with its options), 'glb' one of Christopher's 17 item models (assets/3d/items-01-17). Where Eleven Altars counts a look as its finer kind (the thorn crown, the galaxy jar), the Home Isle piece counts as the basic kind of its group, because Eleven Altars allows finer pieces only from level 4 (a call; see the report).",
+  "candle": {
+    "name": "Candle",
+    "kind": "candle",
+    "always": true,
+    "teaches": [],
+    "model": {
+      "ea": "candle",
+      "opts": {
+        "height": "short",
+        "wax": "lilac",
+        "smoke": "off",
+        "dish": "brass"
+      }
+    }
+  },
+  "dripCandles": {
+    "name": "Drip candles in lilac wax",
+    "kind": "candle",
+    "teaches": [],
+    "land": "Home Isle",
+    "model": {
+      "glb": "16-drip-candles-in-lilac-wax"
+    }
+  },
+  "crystalCluster": {
+    "name": "Crystal cluster",
+    "kind": "crystal",
+    "teaches": [
+      "emberleaf"
+    ],
+    "model": {
+      "ea": "crystal",
+      "opts": {
+        "color": "amber",
+        "size": "small"
+      }
+    }
+  },
+  "moonstones": {
+    "name": "Moonstones",
+    "kind": "crystal",
+    "teaches": [
+      "galeKnot"
+    ],
+    "model": {
+      "ea": "moonstone"
+    }
+  },
+  "briarCrowns": {
+    "name": "Briar crowns",
+    "kind": "blade",
+    "teaches": [
+      "longReach"
+    ],
+    "land": "Home Isle",
+    "model": {
+      "glb": "15-briar-crowns"
+    }
+  },
+  "lilacBlossom": {
+    "name": "Lilac blossom",
+    "kind": "herb",
+    "teaches": [
+      "lunarMend"
+    ],
+    "land": "Home Isle",
+    "model": {
+      "glb": "17-lilac-blossom"
+    }
+  },
+  "galaxyPot": {
+    "name": "Galaxy pot",
+    "kind": "crystal",
+    "teaches": [
+      "hearthheart"
+    ],
+    "model": {
+      "ea": "pot"
+    }
+  },
+  "brassCrescents": {
+    "name": "Brass crescents",
+    "kind": "moonCharm",
+    "teaches": [
+      "moonTithe"
+    ],
+    "land": "Home Isle",
+    "model": {
+      "glb": "14-brass-crescents"
+    }
+  },
+  "bowlOfMoonstones": {
+    "name": "Bowl of moonstones",
+    "kind": "crystal",
+    "teaches": [
+      "rootsnare"
+    ],
+    "model": {
+      "ea": "moonbowl"
+    }
+  },
+  "potionBottle": {
+    "name": "Potion bottle",
+    "kind": "jar",
+    "teaches": [
+      "evergreen"
+    ],
+    "model": {
+      "ea": "bottle",
+      "opts": {
+        "color": "violet",
+        "size": "medium"
+      }
+    }
+  },
+  "splinteredShards": {
+    "name": "Splintered shards",
+    "kind": "blade",
+    "teaches": [
+      "lastLaugh"
+    ],
+    "model": {
+      "ea": "shards"
+    }
+  },
+  "galaxyJar": {
+    "name": "Galaxy jar",
+    "kind": "crystal",
+    "teaches": [
+      "tidewhisper"
+    ],
+    "model": {
+      "ea": "jar",
+      "opts": {
+        "size": "small"
+      }
+    }
+  },
+  "littleCrescentKnives": {
+    "name": "Little crescent knives",
+    "kind": "blade",
+    "teaches": [
+      "wakenBlade"
+    ],
+    "land": "Home Isle",
+    "model": {
+      "glb": "13-little-crescent-knives"
+    }
+  }
+}

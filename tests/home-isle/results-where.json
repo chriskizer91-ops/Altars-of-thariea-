@@ -1,0 +1,466 @@
+{
+ "sites": [
+  {
+   "id": "home-lesser-1",
+   "kind": "lesser",
+   "x": -16,
+   "z": 154.7,
+   "waiting": [
+    "Lilac blossom"
+   ]
+  },
+  {
+   "id": "home-lesser-2",
+   "kind": "lesser",
+   "x": 42.7,
+   "z": -208,
+   "waiting": [
+    "Drip candles in lilac wax"
+   ]
+  },
+  {
+   "id": "home-lesser-3",
+   "kind": "lesser",
+   "x": -202.7,
+   "z": -64,
+   "waiting": [
+    "Splintered shards"
+   ]
+  },
+  {
+   "id": "home-lesser-4",
+   "kind": "lesser",
+   "x": 208,
+   "z": 5.3,
+   "waiting": [
+    "Galaxy pot"
+   ]
+  },
+  {
+   "id": "home-lesser-5",
+   "kind": "lesser",
+   "x": 0,
+   "z": -26.7,
+   "waiting": [
+    "Crystal cluster"
+   ]
+  },
+  {
+   "id": "home-lesser-6",
+   "kind": "lesser",
+   "x": -181.3,
+   "z": 106.7,
+   "waiting": [
+    "Briar crowns"
+   ]
+  },
+  {
+   "id": "home-lesser-7",
+   "kind": "lesser",
+   "x": 144,
+   "z": 154.7,
+   "waiting": [
+    "Moonstones"
+   ]
+  },
+  {
+   "id": "home-lesser-8",
+   "kind": "lesser",
+   "x": -106.7,
+   "z": -181.3,
+   "waiting": [
+    "Little crescent knives"
+   ]
+  },
+  {
+   "id": "great-home",
+   "kind": "great",
+   "x": 147,
+   "z": -26.4,
+   "waiting": []
+  }
+ ],
+ "little": [
+  {
+   "name": "Moon Circle Altar",
+   "x": 0,
+   "z": 156.7
+  },
+  {
+   "name": "Rootcradle Altar",
+   "x": -36.7,
+   "z": -100
+  },
+  {
+   "name": "Hollow Stump Altar",
+   "x": 83.3,
+   "z": 26.7
+  },
+  {
+   "name": "Glowcap Altar",
+   "x": -173.3,
+   "z": -26.7
+  },
+  {
+   "name": "Thornroot Altar",
+   "x": 156.7,
+   "z": -110
+  },
+  {
+   "name": "Borrowed Flame Altar",
+   "x": -13.3,
+   "z": -206.7
+  },
+  {
+   "name": "Briar Bell Altar",
+   "x": -100,
+   "z": 140
+  },
+  {
+   "name": "Glasswater Altar",
+   "x": -140,
+   "z": -67
+  },
+  {
+   "name": "Weaver's Altar",
+   "x": 66.7,
+   "z": 200
+  },
+  {
+   "name": "Star Orrery Altar",
+   "x": 100,
+   "z": -200
+  },
+  {
+   "name": "Alderroot Altar",
+   "x": -186.7,
+   "z": 156.7
+  }
+ ],
+ "places": [
+  {
+   "name": "Moonstair",
+   "x": 39.3,
+   "z": 139.3,
+   "r": 18
+  },
+  {
+   "name": "Windneedle",
+   "x": -85,
+   "z": 37.3,
+   "r": 18
+  },
+  {
+   "name": "Sky Garden",
+   "x": 39.3,
+   "z": 56.7,
+   "r": 26
+  },
+  {
+   "name": "Elderhollow",
+   "x": -45,
+   "z": -181.7,
+   "r": 18
+  },
+  {
+   "name": "Thimble Cottage",
+   "x": 101.7,
+   "z": 175,
+   "r": 18
+  },
+  {
+   "name": "Wellstair",
+   "x": -131.7,
+   "z": 195,
+   "r": 18
+  },
+  {
+   "name": "Starfall Observatory",
+   "x": 170.7,
+   "z": -30.7,
+   "r": 18
+  },
+  {
+   "name": "Veilfall",
+   "x": -199.3,
+   "z": -144,
+   "r": 18
+  },
+  {
+   "name": "Lantern Mesa",
+   "x": 210.7,
+   "z": -7.3,
+   "r": 18
+  }
+ ],
+ "finds": [
+  {
+   "kind": "gear",
+   "id": "rabbitTooth",
+   "name": "Rabbit's Tooth",
+   "at": "Thimble Cottage",
+   "level": 1,
+   "x": 101.7,
+   "z": 182.5,
+   "y": 9.4
+  },
+  {
+   "kind": "gear",
+   "id": "boneBangle",
+   "name": "Bone Bangle",
+   "at": "Wellstair",
+   "level": 2,
+   "x": -130.2,
+   "z": 195,
+   "y": -2.9
+  },
+  {
+   "kind": "gear",
+   "id": "briarSickle",
+   "name": "Briar Sickle",
+   "at": "Thornroot Altar",
+   "level": 2,
+   "x": 160.1,
+   "z": -109.3,
+   "y": 7.9
+  },
+  {
+   "kind": "gear",
+   "id": "emberBangle",
+   "name": "Ember Bangle",
+   "at": "Hidden Library",
+   "level": 2,
+   "x": -210.8,
+   "z": -153.7,
+   "y": 3.6
+  },
+  {
+   "kind": "gear",
+   "id": "leatherBracers",
+   "name": "Leather Bracers",
+   "at": "Lantern Mesa beacon",
+   "level": 2,
+   "x": 212.9,
+   "z": -7.3,
+   "y": 20.3
+  },
+  {
+   "kind": "gear",
+   "id": "moonLocket",
+   "name": "Moon Locket",
+   "at": "Moonstair",
+   "level": 2,
+   "x": 39.3,
+   "z": 139.3,
+   "y": 40.5
+  },
+  {
+   "kind": "gear",
+   "id": "moonsilverKnife",
+   "name": "Moonsilver Knife",
+   "at": "Starfall Observatory",
+   "level": 3,
+   "x": 174.3,
+   "z": -28.5,
+   "y": 13.2
+  },
+  {
+   "kind": "gear",
+   "id": "silverThimble",
+   "name": "Silver Thimble",
+   "at": "Elderhollow",
+   "level": 3,
+   "x": -45,
+   "z": -181.7,
+   "y": 39.7
+  },
+  {
+   "kind": "piece",
+   "id": "brassCrescents",
+   "name": "Brass crescents",
+   "at": "Starfall Observatory",
+   "level": 2,
+   "x": 167.3,
+   "z": -33.3,
+   "y": 13.2
+  },
+  {
+   "kind": "piece",
+   "id": "bowlOfMoonstones",
+   "name": "Bowl of moonstones",
+   "at": "Wellstair",
+   "level": 2,
+   "x": -133.2,
+   "z": 195,
+   "y": -2.9
+  },
+  {
+   "kind": "piece",
+   "id": "potionBottle",
+   "name": "Potion bottle",
+   "at": "Thimble Cottage",
+   "level": 3,
+   "x": 98.2,
+   "z": 182.5,
+   "y": 9.4
+  },
+  {
+   "kind": "piece",
+   "id": "galaxyJar",
+   "name": "Galaxy jar",
+   "at": "Hidden Library",
+   "level": 3,
+   "x": -207.8,
+   "z": -153.7,
+   "y": 3.7
+  }
+ ],
+ "pieces": [
+  {
+   "kind": "gear",
+   "id": "rabbitTooth",
+   "name": "Rabbit's Tooth",
+   "at": "Thimble Cottage",
+   "level": 1
+  },
+  {
+   "kind": "gear",
+   "id": "boneBangle",
+   "name": "Bone Bangle",
+   "at": "Wellstair",
+   "level": 2
+  },
+  {
+   "kind": "gear",
+   "id": "briarSickle",
+   "name": "Briar Sickle",
+   "at": "Thornroot Altar",
+   "level": 2
+  },
+  {
+   "kind": "gear",
+   "id": "emberBangle",
+   "name": "Ember Bangle",
+   "at": "Hidden Library",
+   "level": 2
+  },
+  {
+   "kind": "gear",
+   "id": "leatherBracers",
+   "name": "Leather Bracers",
+   "at": "Lantern Mesa beacon",
+   "level": 2
+  },
+  {
+   "kind": "gear",
+   "id": "moonLocket",
+   "name": "Moon Locket",
+   "at": "Moonstair",
+   "level": 2
+  },
+  {
+   "kind": "gear",
+   "id": "moonsilverKnife",
+   "name": "Moonsilver Knife",
+   "at": "Starfall Observatory",
+   "level": 3
+  },
+  {
+   "kind": "gear",
+   "id": "silverThimble",
+   "name": "Silver Thimble",
+   "at": "Elderhollow",
+   "level": 3
+  },
+  {
+   "kind": "piece",
+   "id": "lilacBlossom",
+   "name": "Lilac blossom",
+   "at": "home-lesser-1",
+   "level": 1
+  },
+  {
+   "kind": "piece",
+   "id": "crystalCluster",
+   "name": "Crystal cluster",
+   "at": "home-lesser-5",
+   "level": 1
+  },
+  {
+   "kind": "piece",
+   "id": "moonstones",
+   "name": "Moonstones",
+   "at": "home-lesser-7",
+   "level": 1
+  },
+  {
+   "kind": "piece",
+   "id": "briarCrowns",
+   "name": "Briar crowns",
+   "at": "home-lesser-6",
+   "level": 1
+  },
+  {
+   "kind": "piece",
+   "id": "galaxyPot",
+   "name": "Galaxy pot",
+   "at": "home-lesser-4",
+   "level": 2
+  },
+  {
+   "kind": "piece",
+   "id": "brassCrescents",
+   "name": "Brass crescents",
+   "at": "Starfall Observatory",
+   "level": 2
+  },
+  {
+   "kind": "piece",
+   "id": "bowlOfMoonstones",
+   "name": "Bowl of moonstones",
+   "at": "Wellstair",
+   "level": 2
+  },
+  {
+   "kind": "piece",
+   "id": "dripCandles",
+   "name": "Drip candles in lilac wax",
+   "at": "home-lesser-2",
+   "level": 2
+  },
+  {
+   "kind": "piece",
+   "id": "potionBottle",
+   "name": "Potion bottle",
+   "at": "Thimble Cottage",
+   "level": 3
+  },
+  {
+   "kind": "piece",
+   "id": "splinteredShards",
+   "name": "Splintered shards",
+   "at": "home-lesser-3",
+   "level": 3
+  },
+  {
+   "kind": "piece",
+   "id": "galaxyJar",
+   "name": "Galaxy jar",
+   "at": "Hidden Library",
+   "level": 3
+  },
+  {
+   "kind": "piece",
+   "id": "littleCrescentKnives",
+   "name": "Little crescent knives",
+   "at": "home-lesser-8",
+   "level": 3
+  }
+ ],
+ "start": {
+  "x": 0,
+  "z": 175,
+  "yaw": 3.141592653589793
+ },
+ "errors": []
+}

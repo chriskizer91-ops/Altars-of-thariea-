@@ -26,7 +26,10 @@ const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
 const { patchCloth } = await import(path.join(SHARED, 'cloth_patches.mjs'));
 const { patchPanel } = await import(path.join(SHARED, 'panel_patches.mjs'));
+const { growthPlugin } = await import(path.join(HERE, 'growth_plugin.mjs'));      // Altars (step 3): Eleven Altars' rules and Gear screen, with this game's tables
 if (!fs.existsSync(path.join(WORK, 'gen', 'meadow_tex.js'))) execFileSync('python3', ['-I', path.join(SHARED, 'make_tex.py'), path.join(WORK, 'gen', 'meadow_tex.js')], { stdio: 'inherit' });
+// Altars (step 3): Christopher's five Home Isle altar-piece models, packed small for the page (slim_items.py)
+if (!fs.existsSync(path.join(WORK, 'gen', 'items_home.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_items.py'), path.join(WORK, 'gen', 'items_home.js')], { stdio: 'inherit' });
 if (!fs.existsSync(path.join(LAND, 'isle_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_home_isle.py')], { stdio: 'inherit' });
 
 const plugin = {
@@ -36,6 +39,7 @@ const plugin = {
     b.onResolve({ filter: /^ea\// }, (a) => ({ path: path.join(EA, a.path.slice(3)) }));
     b.onResolve({ filter: /^coven\// }, (a) => ({ path: path.join(WORK, 'coven', a.path.slice(6)) }));
     b.onResolve({ filter: /^\.\/meadow_tex\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'meadow_tex.js') }));
+    b.onResolve({ filter: /^\.\/items_home\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'items_home.js') }));
     // the changes to Eleven Altars' files (ea_patches.mjs), each found exactly once
     const byFile = {}; for (const [f, a, c] of PATCHES) (byFile[f] = byFile[f] || []).push([a, c]);
     b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks)\.js$/ }, (a) => {
@@ -63,7 +67,7 @@ const plugin = {
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './isle_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [plugin], metafile: true, logLevel: 'warning',
+  plugins: [growthPlugin(EA), plugin], metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);

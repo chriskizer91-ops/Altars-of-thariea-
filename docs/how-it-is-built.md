@@ -11,9 +11,9 @@ from where, how to make the page again, and what the next lands will reuse. Firs
 | `game/shared/` | What every land will share: the witches' bridge (Coven's Io and Kore in this game), Kore's face veil, the flying pose, her cheaper cloth, the look (Coven's dusk), the four Look A trees (`trees/`), the wind and gusts (in `ea_patches.mjs`), the test panel, the frame cap (`pacer.js`), the ground textures' maker |
 | `game/home-isle/` | Home Isle's own pieces: the page (`page.html`, `isle_play.js`), the land (`isle_world.js`), what grows where (`isle_place.js`), the open sea (`isle_sea.js`), the island cut from his map (`isle_data.js`, made by the cutter, never edited by hand); from step 2, where the landmarks stand (`isle_layout.js`) and the landmarks themselves (`isle_marks.js`) |
 | `tools/home-isle/` | `setup.sh` (gets a work folder ready, once), `build.mjs` (makes the page), `cut_home_isle.py` (cuts the island from his map), `land_picture.py` and `make_sheet.py` (the pictures) |
-| `build/home-isle.html` | The page: one file, about 9.5 MB, opens with no internet. Phone: Chrome. Laptop: Edge |
+| `build/home-isle.html` | The page: one file, about 14.9 MB from step 3, opens with no internet. Phone: Chrome. Laptop: Edge |
 | `tests/home-isle/` | The checks, driven by hand in a browser with no screen, and their results (`results-*.json`, `results-pacer.txt`) |
-| `docs/home-isle/step-1/`, `step-2/` | The proof of each step: the sheet, each picture, the maps, the report |
+| `docs/home-isle/step-1/`, `step-2/`, `step-3/` | The proof of each step: the sheet, each picture, the maps, the report |
 
 ## What comes from where
 
@@ -60,6 +60,26 @@ What belongs to this repo already: the Look A tree models (`game/shared/trees/`)
 - **Cheaper far off:** each landmark has three simpler copies made when the page starts (meshoptimizer, already in
   Coven's files for the witches' lighter levels), shown from where their error is under about one dot on the screen.
 - **The look:** a colour grade on Eleven Altars' own landmark material (`covenMat` in `isle_marks.js`).
+
+## Growing (Home Isle, step 3)
+
+- **The rules are Eleven Altars' own** (`game/src/rules/`: XP, levels, altars, learning, flames and passives, weaving),
+  bundled from its clone with this game's tables instead of its own: `game/shared/rules/*.json` (witches, abilities, gear,
+  altar-pieces, items, levels, xp, recipes, tuning, foes). Every number a person might change is in those tables.
+  `tools/home-isle/growth_plugin.mjs` does the swap; `game/shared/growth_patches.mjs` holds the few changes to the copies
+  (each found exactly once, marked "Altars:"): named altar pieces (`items.json`) teach while they stand on a built
+  altar; carried pieces are used up when an altar is built; the game starts at level 0 so level 1's altar is the first
+  one built; five slots; no fight numbers on the Gear screen yet; an amber colour for the crystal cluster.
+- **The screens**: Eleven Altars' Gear screen (`game/src/gear/screens.js`, `logic.js`) with two hooks for the level and
+  the altar pieces carried; the prompt, the Gear button and the altar screen are `game/shared/growth_ui.js`.
+- **On the island**: `game/home-isle/isle_growth.js` (Eleven Altars' lesser altars and great altar, its altar models,
+  kindling the little altars, finding landmarks, taking what is found, building, resting, the test switches);
+  `game/home-isle/finds.json` (where things are found: one small table); `isle_layout.js` `SITE_SPOTS` (where the
+  altars stand, with their keep-outs).
+- **Christopher's item models**: `tools/home-isle/slim_items.py` packs the five Home Isle altar-piece models small
+  (`<work>/gen/items_home.js`, made by the build if missing); `game/shared/items3d.js` makes them back into meshes.
+- **Tests**: `tests/home-isle/rules_test.mjs` and `balance.mjs` run with node and no page; `growth.py`, `weave.py`,
+  `switches.py`, `altar_sites.py`, `where.py` drive the page.
 
 ## Making the page again
 

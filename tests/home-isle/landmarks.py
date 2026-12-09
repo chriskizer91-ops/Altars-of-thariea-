@@ -9,9 +9,10 @@ drawn while she moves (S.noDraw), as checks.py does. On the Phone setting.
 Writes tests/home-isle/results-landmarks.json.   python3 -I tests/home-isle/landmarks.py"""
 import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import Isle
+from drive import Isle, STEP, TAG
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'results-landmarks.json')
+# step 3: with ALTARS_STEP=step-3 the results go to results-landmarks-step3.json (step 2's file is kept as it was)
+OUT = os.path.join(HERE, 'results-landmarks' + ('' if STEP in ('step-1', 'step-2') else TAG) + '.json')
 
 # the page-side helpers: a "pilot" that steers her through a list of points (W held, the camera turned to the next point),
 # jumping or gliding when told; it records what happened

@@ -1,0 +1,65 @@
+{
+ "checks": [
+  {
+   "name": "the page address xp=200 gives: {'level': 0, 'xp': 200, 'held': 0, 'bag': 0, 'altars': 0}",
+   "pass": true,
+   "got": {
+    "level": 0,
+    "xp": 200,
+    "held": 0,
+    "bag": 0,
+    "altars": 0
+   }
+  },
+  {
+   "name": "the page address level=2 gives: {'level': 2, 'xp': 60, 'held': 0, 'bag': 0, 'altars': 2}",
+   "pass": true,
+   "got": {
+    "level": 2,
+    "xp": 60,
+    "held": 0,
+    "bag": 0,
+    "altars": 2
+   }
+  },
+  {
+   "name": "in the test panel, \"+60 XP\" twice: 60 -> 180 XP",
+   "pass": true,
+   "got": {
+    "level": 2,
+    "xp": 180,
+    "held": 0,
+    "bag": 0,
+    "altars": 2
+   }
+  },
+  {
+   "name": "\"Next level now\": level 3, built with the test plan's pieces",
+   "pass": true,
+   "got": {
+    "level": 3,
+    "xp": 180,
+    "held": 0,
+    "bag": 0,
+    "altars": 3
+   }
+  },
+  {
+   "name": "the page address have=all gives: {'level': 0, 'xp': 0, 'held': 12, 'bag': 8, 'altars': 0}",
+   "pass": true,
+   "got": {
+    "level": 0,
+    "xp": 0,
+    "held": 12,
+    "bag": 8,
+    "altars": 0
+   }
+  },
+  {
+   "name": "0 page errors and 0 requests to the internet, in all three",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "summary": "6 of 6 checks pass"
+}

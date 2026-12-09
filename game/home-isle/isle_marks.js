@@ -77,7 +77,7 @@ function simpler(g, err, prune = true) {
 // a few of Eleven Altars' pieces have points with no direction (where a lathe closes to a point, or a lid is pinched flat
 // above the falls); lit, they work out to "not a number", and the Laptop setting's glow spreads that over the whole
 // picture (black). Such points are given straight up.
-function fixNormals(g) {
+export function fixNormals(g) {
   const a = g && g.attributes.normal; if (!a) return; const A = a.array; let n = 0;
   for (let i = 0; i < A.length; i += 3) { const l = A[i] * A[i] + A[i + 1] * A[i + 1] + A[i + 2] * A[i + 2]; if (!(l > 1e-12)) { A[i] = 0; A[i + 1] = 1; A[i + 2] = 0; n++; } }
   if (n) a.needsUpdate = true;
@@ -96,6 +96,8 @@ export class IsleMarks {
     this.scene = scene; this.world = world; this.solids = solids; this.Q = Q; this.preset = preset;
     this.lit = { value: 1 }; this.M = materials(this.lit);
     this.sleep = { value: 0 }; this.MA = materials(this.sleep);           // the little altars: asleep until step 3 lights them
+    // Altars (step 3): each little altar has its own light (its own materials, sharing the same shader programs), so they
+    // wake one at a time, as in Eleven Altars (altars.js: each altar's own `lit`, eased up when it is kindled)
     this.list = []; this.spins = []; this.wells = []; this.altars = []; this.times = {}; this.nudges = NUDGES;      // (the nudges: for the tests and the report)
     // where each simpler copy takes over (metres from the landmark's nearest point)
     this.lodD = LOD.err.map(e => e * (LOD.px[preset] || LOD.px.laptop));
@@ -172,7 +174,9 @@ export class IsleMarks {
     // the eleven little altars: Eleven Altars' own (altars.js class Altars: each kind's own build, its own seed), asleep
     for (const a of ALTAR_SPOTS) {
       const kind = KIT.KINDS[a.kind] || KIT.KINDS.moon, y = h(a.x, a.z) - 0.04;
-      const it = this.place(a.name, (A, Kc) => { kind(A); A.sec('table'); }, [a.x, y, a.z], a.rot, 101 + a.i * 17, {}, { mats: this.MA });
+      const lit = { value: 0 }, mats = materials(lit);
+      const it = this.place(a.name, (A, Kc) => { kind(A); A.sec('table'); }, [a.x, y, a.z], a.rot, 101 + a.i * 17, {}, { mats });
+      it.lit = lit; it.mats = mats; it.spot = a;
       // walk round only: one solid post the size of the altar's footprint
       const b = it.box, rr = Math.max(0.5, Math.min(1.6, Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2 * 0.8)), K = new Col(); K.cyl(rr, rr, Math.max(0.9, b.max.y), [(b.min.x + b.max.x) / 2, 0, (b.min.z + b.max.z) / 2], 12); K.into(this.solids, [a.x, y, a.z], a.rot);
       it.altar = true; it.cullD = 260; this.altars.push(it);           // (Eleven Altars draws each little altar within 260 m)

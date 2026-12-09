@@ -1,0 +1,876 @@
+{
+ "when": "2026-12-09T12:46:29.397Z",
+ "checks": [
+  {
+   "name": "this game's tables point only at things that exist",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "XP to reach levels 1 to 3 is 0, 60, 180",
+   "pass": true,
+   "got": [
+    0,
+    60,
+    180,
+    360,
+    600
+   ],
+   "want": [
+    0,
+    60,
+    180
+   ]
+  },
+  {
+   "name": "XP for every level is the same as Eleven Altars",
+   "pass": true,
+   "got": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     60
+    ],
+    [
+     180,
+     180
+    ],
+    [
+     360,
+     360
+    ],
+    [
+     600,
+     600
+    ]
+   ],
+   "want": "equal"
+  },
+  {
+   "name": "altars of levels 1, 2, 3 hold 3, 4, 5 pieces",
+   "pass": true,
+   "got": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "want": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "candle holders on levels 1, 2, 3 are 1, 2, 2",
+   "pass": true,
+   "got": [
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "want": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "altar sizes and candle holders are the same as Eleven Altars",
+   "pass": true,
+   "got": [
+    [
+     {
+      "pieces": 3,
+      "candles": 1,
+      "fine": false
+     },
+     {
+      "pieces": 3,
+      "candles": 1,
+      "fine": false
+     }
+    ],
+    [
+     {
+      "pieces": 4,
+      "candles": 2,
+      "fine": false
+     },
+     {
+      "pieces": 4,
+      "candles": 2,
+      "fine": false
+     }
+    ],
+    [
+     {
+      "pieces": 5,
+      "candles": 2,
+      "fine": false
+     },
+     {
+      "pieces": 5,
+      "candles": 2,
+      "fine": false
+     }
+    ],
+    [
+     {
+      "pieces": 6,
+      "candles": 3,
+      "fine": true
+     },
+     {
+      "pieces": 6,
+      "candles": 3,
+      "fine": true
+     }
+    ],
+    [
+     {
+      "pieces": 7,
+      "candles": 3,
+      "fine": true
+     },
+     {
+      "pieces": 7,
+      "candles": 3,
+      "fine": true
+     }
+    ]
+   ],
+   "want": "equal"
+  },
+  {
+   "name": "finer pieces are not allowed on Home Isle (from level 4, as Eleven Altars)",
+   "pass": true,
+   "got": [
+    false,
+    true
+   ],
+   "want": [
+    false,
+    true
+   ]
+  },
+  {
+   "name": "the witches start before their first altar (level 0, 0 XP)",
+   "pass": true,
+   "got": [
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "level 1's altar can be built at once (0 XP needed)",
+   "pass": true,
+   "got": {
+    "level": 1,
+    "xpNeeded": 0,
+    "xpToGo": 0,
+    "ready": true,
+    "altar": {
+     "pieces": 3,
+     "candles": 1,
+     "fine": false
+    }
+   },
+   "want": {
+    "ready": true,
+    "pieces": 3
+   }
+  },
+  {
+   "name": "Io starts with the Crescent Herb Knife, Kore with the Moon Sickle",
+   "pass": true,
+   "got": [
+    "crescentKnife",
+    "sickle"
+   ],
+   "want": [
+    "crescentKnife",
+    "sickle"
+   ]
+  },
+  {
+   "name": "12 things are known from the start (the catalog's list; Unquiet Tongue is both witches')",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "lunara",
+    "harvestCrescent",
+    "greenHands",
+    "hushWard",
+    "jestSparks",
+    "mirage",
+    "sealedFate",
+    "gildedRebuke",
+    "hushWard"
+   ],
+   "want": "10 different, Unquiet Tongue twice; the 2 Witching Hour forms (full prayer, Curtain Call) come with the Witching Hour"
+  },
+  {
+   "name": "each witch starts with 4 flames (Eleven Altars: the little altar they keep at home)",
+   "pass": true,
+   "got": {
+    "io": 4,
+    "kore": 4
+   },
+   "want": {
+    "io": 4,
+    "kore": 4
+   }
+  },
+  {
+   "name": "a level 3 altar of five crystals gives +5 magic (Eleven Altars: crystal +1)",
+   "pass": true,
+   "got": {
+    "magic": 5
+   },
+   "want": {
+    "magic": 5
+   }
+  },
+  {
+   "name": "what each kind gives is the same as Eleven Altars",
+   "pass": true,
+   "got": [
+    "candle",
+    "jar",
+    "blade",
+    "crystal",
+    "bone",
+    "moonCharm",
+    "herb"
+   ],
+   "want": "equal"
+  },
+  {
+   "name": "a piece that is not carried cannot be placed",
+   "pass": true,
+   "got": [
+    "Briar crowns is not carried."
+   ],
+   "want": "Briar crowns is not carried."
+  },
+  {
+   "name": "level 1's altar takes one candle, not two",
+   "pass": true,
+   "got": [
+    "This altar has 1 candle holders; 2 candles were placed."
+   ],
+   "want": "1 candle holder"
+  },
+  {
+   "name": "level 1's altar takes three pieces, not four",
+   "pass": true,
+   "got": [
+    "This altar holds 3 pieces; 4 were placed."
+   ],
+   "want": "holds 3"
+  },
+  {
+   "name": "building level 1's altar raises the level to 1 and uses the pieces up",
+   "pass": true,
+   "got": {
+    "ok": true,
+    "level": 1,
+    "held": {}
+   },
+   "want": {
+    "level": 1,
+    "held": {}
+   }
+  },
+  {
+   "name": "what it gives: +1 strength, +2 magic, for both witches",
+   "pass": true,
+   "got": {
+    "strength": 1,
+    "magic": 2
+   },
+   "want": {
+    "strength": 1,
+    "magic": 2
+   }
+  },
+  {
+   "name": "Long Reach (30 XP) is learned by both after 35 XP on the altar",
+   "pass": true,
+   "got": {
+    "io": [
+     "longReach"
+    ],
+    "kore": [
+     "longReach"
+    ]
+   },
+   "want": "longReach for both at 35 XP"
+  },
+  {
+   "name": "Emberleaf (Io, 40 XP) is learned at 50 XP, not before",
+   "pass": true,
+   "got": [
+    [
+     "longReach"
+    ],
+    [
+     "emberleaf"
+    ]
+   ],
+   "want": "at the third deed (50 XP)"
+  },
+  {
+   "name": "Gale Knot (Kore, 50 XP) is learned at 50 XP",
+   "pass": true,
+   "got": [
+    "galeKnot"
+   ],
+   "want": [
+    "galeKnot"
+   ]
+  },
+  {
+   "name": "Kore cannot learn Emberleaf (Io only), Io cannot learn Gale Knot",
+   "pass": true,
+   "got": {
+    "io": [
+     "emberleaf",
+     "longReach"
+    ],
+    "kore": [
+     "galeKnot",
+     "longReach"
+    ]
+   },
+   "want": "each her own"
+  },
+  {
+   "name": "Eleven Altars learns Long Reach at the same 30 XP (worn there, on the altar here)",
+   "pass": true,
+   "got": [
+    [],
+    [
+     "longReach"
+    ]
+   ],
+   "want": "at 35, not at 20"
+  },
+  {
+   "name": "Bramble Cradle (Io, 50 XP) is learned from the Leather Bracers worn",
+   "pass": true,
+   "got": [
+    "brambleCradle"
+   ],
+   "want": [
+    "brambleCradle"
+   ]
+  },
+  {
+   "name": "Thorn Waltz (Kore, 70 XP) is still being learned at 60",
+   "pass": true,
+   "got": [
+    {
+     "id": "thornWaltz",
+     "name": "Thorn Waltz",
+     "have": 60,
+     "need": 70,
+     "learned": false
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true
+    },
+    {
+     "id": "galeKnot",
+     "name": "Gale Knot",
+     "have": 50,
+     "need": 50,
+     "learned": true
+    }
+   ],
+   "want": "Thorn Waltz 60/70"
+  },
+  {
+   "name": "taking the Briar Sickle off before it is learned takes Thorn Waltz away",
+   "pass": true,
+   "got": {
+    "avail": [
+     "jestSparks",
+     "mirage",
+     "sealedFate",
+     "gildedRebuke",
+     "hushWard",
+     "longReach",
+     "galeKnot"
+    ],
+    "progress": {}
+   },
+   "want": "gone; 60 kept"
+  },
+  {
+   "name": "wearing it again, it is learned for good at 70",
+   "pass": true,
+   "got": [
+    "thornWaltz"
+   ],
+   "want": [
+    "thornWaltz"
+   ]
+  },
+  {
+   "name": "learned for good: she keeps Thorn Waltz with the sickle back in her hand",
+   "pass": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "sealedFate",
+    "gildedRebuke",
+    "hushWard",
+    "longReach",
+    "galeKnot",
+    "thornWaltz"
+   ],
+   "want": "includes thornWaltz"
+  },
+  {
+   "name": "Eager Hands is learned from the Silver Thimble at 60 XP",
+   "pass": true,
+   "got": [
+    "eagerHands",
+    "galeKnot",
+    "longReach",
+    "thornWaltz"
+   ],
+   "want": "includes eagerHands"
+  },
+  {
+   "name": "Long Reach (2 flames) lights with 4 flames",
+   "pass": true,
+   "got": {
+    "ok": true,
+    "candles": {
+     "have": 4,
+     "used": 2,
+     "free": 2
+    }
+   },
+   "want": {
+    "used": 2,
+    "have": 4
+   }
+  },
+  {
+   "name": "Unquiet Tongue (5 flames) is refused with only 2 free",
+   "pass": true,
+   "got": [
+    "Unquiet Tongue needs 5 flames; only 2 are free."
+   ],
+   "want": "needs 5 flames; only 2 are free"
+  },
+  {
+   "name": "the refusal is Eleven Altars' own rule and words",
+   "pass": true,
+   "got": [
+    "Unquiet Tongue needs 5 flames; only 4 are free."
+   ],
+   "want": "needs 5 flames; only 4 are free"
+  },
+  {
+   "name": "a candle on level 1's altar gives each witch 2 more flames (4 to 6)",
+   "pass": true,
+   "got": [
+    6,
+    6
+   ],
+   "want": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "the witches' own candles are always to hand: two on level 2's altar give 10 flames",
+   "pass": true,
+   "got": [
+    true,
+    10
+   ],
+   "want": [
+    true,
+    10
+   ]
+  },
+  {
+   "name": "with 10 flames Io lights Green Hands (3) and Unquiet Tongue (5): 8 of 10",
+   "pass": true,
+   "got": {
+    "have": 10,
+    "used": 8,
+    "free": 2
+   },
+   "want": {
+    "used": 8,
+    "have": 10
+   }
+  },
+  {
+   "name": "the Crescent Herb Knife and the Ember Bangle weave into the Cinder Crescent",
+   "pass": true,
+   "got": {
+    "ok": true,
+    "bag": {
+     "cinderCrescent": 1
+    }
+   },
+   "want": {
+    "cinderCrescent": 1
+   }
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "xp": 0,
+   "eaXp": 0,
+   "altar": {
+    "pieces": 3,
+    "candles": 1,
+    "fine": false
+   },
+   "eaAltar": {
+    "pieces": 3,
+    "candles": 1,
+    "fine": false
+   }
+  },
+  {
+   "level": 2,
+   "xp": 60,
+   "eaXp": 60,
+   "altar": {
+    "pieces": 4,
+    "candles": 2,
+    "fine": false
+   },
+   "eaAltar": {
+    "pieces": 4,
+    "candles": 2,
+    "fine": false
+   }
+  },
+  {
+   "level": 3,
+   "xp": 180,
+   "eaXp": 180,
+   "altar": {
+    "pieces": 5,
+    "candles": 2,
+    "fine": false
+   },
+   "eaAltar": {
+    "pieces": 5,
+    "candles": 2,
+    "fine": false
+   }
+  },
+  {
+   "level": 4,
+   "xp": 360,
+   "eaXp": 360,
+   "altar": {
+    "pieces": 6,
+    "candles": 3,
+    "fine": true
+   },
+   "eaAltar": {
+    "pieces": 6,
+    "candles": 3,
+    "fine": true
+   }
+  },
+  {
+   "level": 5,
+   "xp": 600,
+   "eaXp": 600,
+   "altar": {
+    "pieces": 7,
+    "candles": 3,
+    "fine": true
+   },
+   "eaAltar": {
+    "pieces": 7,
+    "candles": 3,
+    "fine": true
+   }
+  }
+ ],
+ "start": {
+  "level": 0,
+  "xp": 0,
+  "worn": {
+   "io": {
+    "blade": "crescentKnife",
+    "bangle": null,
+    "ring": null,
+    "charm": null,
+    "necklace": null
+   },
+   "kore": {
+    "blade": "sickle",
+    "bangle": null,
+    "ring": null,
+    "charm": null,
+    "necklace": null
+   }
+  },
+  "flames": {
+   "io": 4,
+   "kore": 4
+  },
+  "knows": {
+   "io": [
+    "starbolt",
+    "moonwell",
+    "lunara",
+    "harvestCrescent",
+    "greenHands",
+    "hushWard"
+   ],
+   "kore": [
+    "jestSparks",
+    "mirage",
+    "sealedFate",
+    "gildedRebuke",
+    "hushWard"
+   ]
+  },
+  "next": {
+   "level": 1,
+   "xpNeeded": 0,
+   "xpToGo": 0,
+   "ready": true,
+   "altar": {
+    "pieces": 3,
+    "candles": 1,
+    "fine": false
+   }
+  }
+ },
+ "altarGives": {
+  "level 1": {
+   "pieces": 3,
+   "candleHolders": 1,
+   "mostFlames": 2,
+   "allOfOneKind": {
+    "Jar": {
+     "light": 18
+    },
+    "Little blade": {
+     "strength": 3
+    },
+    "Crystal": {
+     "magic": 3
+    },
+    "Bone": {
+     "resolve": 3
+    },
+    "Moon charm": {
+     "witching": 12
+    },
+    "Herb bundle": {
+     "healing": 12
+    }
+   }
+  },
+  "level 2": {
+   "pieces": 4,
+   "candleHolders": 2,
+   "mostFlames": 4,
+   "allOfOneKind": {
+    "Jar": {
+     "light": 24
+    },
+    "Little blade": {
+     "strength": 4
+    },
+    "Crystal": {
+     "magic": 4
+    },
+    "Bone": {
+     "resolve": 4
+    },
+    "Moon charm": {
+     "witching": 16
+    },
+    "Herb bundle": {
+     "healing": 16
+    }
+   }
+  },
+  "level 3": {
+   "pieces": 5,
+   "candleHolders": 2,
+   "mostFlames": 4,
+   "allOfOneKind": {
+    "Jar": {
+     "light": 30
+    },
+    "Little blade": {
+     "strength": 5
+    },
+    "Crystal": {
+     "magic": 5
+    },
+    "Bone": {
+     "resolve": 5
+    },
+    "Moon charm": {
+     "witching": 20
+    },
+    "Herb bundle": {
+     "healing": 20
+    }
+   }
+  }
+ },
+ "buildL1": {
+  "gives": {
+   "strength": 1,
+   "magic": 2
+  },
+  "io": {
+   "light": 100,
+   "magic": 6,
+   "strength": 3,
+   "guard": 2,
+   "ward": 3,
+   "resolve": 5,
+   "flames": 4,
+   "witching": 0,
+   "healing": 0
+  },
+  "kore": {
+   "light": 140,
+   "magic": 5,
+   "strength": 5,
+   "guard": 3,
+   "ward": 2,
+   "resolve": 5,
+   "flames": 4,
+   "witching": 0,
+   "healing": 0
+  }
+ },
+ "learnFromAltar": [
+  {
+   "deed": "findPlace",
+   "xp": 20,
+   "learnedNow": {
+    "io": [],
+    "kore": []
+   },
+   "io": [
+    "Long Reach 20/30",
+    "Emberleaf 20/40"
+   ],
+   "kore": [
+    "Long Reach 20/30",
+    "Gale Knot 20/50"
+   ]
+  },
+  {
+   "deed": "lightAltar",
+   "xp": 35,
+   "learnedNow": {
+    "io": [
+     "longReach"
+    ],
+    "kore": [
+     "longReach"
+    ]
+   },
+   "io": [
+    "Long Reach 30/30",
+    "Emberleaf 35/40"
+   ],
+   "kore": [
+    "Long Reach 30/30",
+    "Gale Knot 35/50"
+   ]
+  },
+  {
+   "deed": "lightAltar",
+   "xp": 50,
+   "learnedNow": {
+    "io": [
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "io": [
+    "Long Reach 30/30",
+    "Emberleaf 40/40"
+   ],
+   "kore": [
+    "Long Reach 30/30",
+    "Gale Knot 50/50"
+   ]
+  },
+  {
+   "deed": "findPlace",
+   "xp": 70,
+   "learnedNow": {
+    "io": [],
+    "kore": []
+   },
+   "io": [
+    "Long Reach 30/30",
+    "Emberleaf 40/40"
+   ],
+   "kore": [
+    "Long Reach 30/30",
+    "Gale Knot 50/50"
+   ]
+  }
+ ],
+ "passives": {
+  "flames": {
+   "have": 4,
+   "used": 0,
+   "free": 4
+  },
+  "longReach": {
+   "ok": true,
+   "candles": {
+    "have": 4,
+    "used": 2,
+    "free": 2
+   }
+  },
+  "unquietTongue": {
+   "ok": false,
+   "problems": [
+    "Unquiet Tongue needs 5 flames; only 2 are free."
+   ]
+  }
+ },
+ "summary": "37 of 37 checks pass"
+}

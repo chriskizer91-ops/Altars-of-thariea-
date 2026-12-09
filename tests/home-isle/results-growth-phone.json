@@ -1,0 +1,662 @@
+{
+ "setting": "phone",
+ "checks": [
+  {
+   "name": "starts with no altar built (level 0) and 0 XP",
+   "pass": true,
+   "got": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "the Gear button shows a level is ready (level 1 needs 0 XP)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "at the Moon Circle Altar the prompt says \"Kindle the altar\", and kindling gives 15 XP",
+   "pass": true,
+   "got": 15
+  },
+  {
+   "name": "the altar is lit (its light eased up)",
+   "pass": true,
+   "got": 0.9782578082856646
+  },
+  {
+   "name": "walking toward the Moonstair, it is found 18 m out, and gives 20 XP (15 + 20 = 35)",
+   "pass": true,
+   "got": {
+    "t": 1.9,
+    "xp": 35,
+    "at": [
+     22.4,
+     143.8
+    ]
+   }
+  },
+  {
+   "name": "raised home-lesser-5",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "raised home-lesser-7",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "raised home-lesser-1",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "raising them gave the pieces waiting on them: Crystal cluster, Moonstones, Lilac blossom",
+   "pass": true,
+   "got": {
+    "crystalCluster": 1,
+    "moonstones": 1,
+    "lilacBlossom": 1
+   }
+  },
+  {
+   "name": "at a raised lesser altar, with a level ready, the prompt says \"Build the altar\"",
+   "pass": true,
+   "got": "Build the altar"
+  },
+  {
+   "name": "the building view opens",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "with three pieces set it reads \"3 of 3 pieces\" and what they give: +4% heals, +2 magic",
+   "pass": true,
+   "got": "Level 1\n3 of 3 pieces\n0 of 1 candle\n+4% heals \u00b7 +2 magic\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)"
+  },
+  {
+   "name": "a fourth piece (a candle) is not set: the altar holds 3",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "level 1: the altar is raised with its three pieces",
+   "pass": true,
+   "got": [
+    {
+     "level": 1,
+     "at": "home-lesser-1",
+     "pieces": [
+      "lilacBlossom",
+      "crystalCluster",
+      "moonstones"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "both witches grew: Io magic 4 -> 6, Kore magic 3 -> 5",
+   "pass": true,
+   "got": [
+    6,
+    5
+   ]
+  },
+  {
+   "name": "the pieces now teach: Io learns Lunar Mend and Emberleaf (0 of 40), Kore Gale Knot (0 of 50)",
+   "pass": true,
+   "got": {
+    "io": [
+     {
+      "id": "lunarMend",
+      "name": "Lunar Mend",
+      "have": 0,
+      "need": 40,
+      "learned": false
+     },
+     {
+      "id": "emberleaf",
+      "name": "Emberleaf",
+      "have": 0,
+      "need": 40,
+      "learned": false
+     }
+    ],
+    "kore": [
+     {
+      "id": "galeKnot",
+      "name": "Gale Knot",
+      "have": 0,
+      "need": 50,
+      "learned": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "Green Hands (3 flames) is lit: 3 of 4 flames in use",
+   "pass": true,
+   "got": "Green Hands lit: 3 of 4 flames in use."
+  },
+  {
+   "name": "Unquiet Tongue (5 flames) is refused: \"needs 5 flames; only 1 are free\"",
+   "pass": true,
+   "got": "Unquiet Tongue needs 5 flames; only 1 are free."
+  },
+  {
+   "name": "closing the Gear screen lets the game go on",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "kindling two more and finding Thimble Cottage: 35 + 15 + 15 + 20 = 85 XP",
+   "pass": true,
+   "got": 85
+  },
+  {
+   "name": "learned for good from the altar pieces at 50 XP on the altar: Io Emberleaf and Lunar Mend, Kore Gale Knot",
+   "pass": true,
+   "got": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   }
+  },
+  {
+   "name": "the Rabbit's Tooth is taken at Thimble Cottage",
+   "pass": true,
+   "got": {
+    "rabbitTooth": 1
+   }
+  },
+  {
+   "name": "the Leather Bracers are taken at the Lantern Mesa beacon (and the mesa found: 105 XP)",
+   "pass": true,
+   "got": 105
+  },
+  {
+   "name": "Io wears the Leather Bracers (bangle) and the Rabbit's Tooth (charm)",
+   "pass": true,
+   "got": {
+    "blade": "crescentKnife",
+    "bangle": "leatherBracers",
+    "ring": null,
+    "charm": "rabbitTooth",
+    "necklace": null
+   }
+  },
+  {
+   "name": "level 2: 4 pieces, 2 of them candles: flames 4 -> 8 for each witch",
+   "pass": true,
+   "got": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "Bramble Cradle (Io, 50 XP) is learned from the Leather Bracers she wears",
+   "pass": true,
+   "got": [
+    "lunarMend",
+    "emberleaf",
+    "longReach",
+    "brambleCradle",
+    "hearthheart"
+   ]
+  },
+  {
+   "name": "every place found and every little altar kindled: 9 places x 20 + 11 altars x 15 = 345 XP",
+   "pass": true,
+   "got": [
+    345,
+    9,
+    11
+   ]
+  },
+  {
+   "name": "level 3 is reached by building its altar (180 XP needed, 345 earned)",
+   "pass": true,
+   "got": 3
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "xpTrail": [
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 15
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 35
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 35
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 35
+  },
+  {
+   "did": "Build the altar",
+   "prompt": "Build the altar",
+   "xp": 35
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 50
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 65
+  },
+  {
+   "did": "Take the Rabbit's Tooth",
+   "prompt": "Take the Rabbit's Tooth",
+   "xp": 85
+  },
+  {
+   "did": "Take the Potion bottle",
+   "prompt": "Take the Potion bottle",
+   "xp": 85
+  },
+  {
+   "did": "Take the Leather Bracers",
+   "prompt": "Take the Leather Bracers",
+   "xp": 105
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 105
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 105
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 105
+  },
+  {
+   "did": "Build the altar",
+   "prompt": "Build the altar",
+   "xp": 105
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 120
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 135
+  },
+  {
+   "did": "Take the Briar Sickle",
+   "prompt": "Take the Briar Sickle",
+   "xp": 135
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 150
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 165
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 180
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 195
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 210
+  },
+  {
+   "did": "Kindle the altar",
+   "prompt": "Kindle the altar",
+   "xp": 225
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 345
+  },
+  {
+   "did": "Raise the altar",
+   "prompt": "Raise the altar",
+   "xp": 345
+  },
+  {
+   "did": "Take the Brass crescents",
+   "prompt": "Take the Brass crescents",
+   "xp": 345
+  },
+  {
+   "did": "Build the altar",
+   "prompt": "Build the altar",
+   "xp": 345
+  }
+ ],
+ "shots": [
+  "phone-01-start.jpg",
+  "phone-02-kindle-prompt.jpg",
+  "phone-03-kindled.jpg",
+  "phone-04-found-moonstair.jpg",
+  "phone-05-raise-prompt.jpg",
+  "phone-06-raised.jpg",
+  "phone-07-build-1-empty.jpg",
+  "phone-08-build-1-three.jpg",
+  "phone-09-build-1-grew.jpg",
+  "phone-10-gear-level1.jpg",
+  "phone-11-gear-passives.jpg",
+  "phone-12-take-prompt.jpg",
+  "phone-13-gear-wear-preview.jpg",
+  "phone-14-gear-worn.jpg",
+  "phone-15-build-2.jpg",
+  "phone-16-build-2-grew.jpg",
+  "phone-17-build-3.jpg",
+  "phone-18-build-3-grew.jpg",
+  "phone-19-altar-2-in-the-world.jpg",
+  "phone-20-altar-3-in-the-world.jpg",
+  "phone-21-gear-level3.jpg",
+  "phone-22-gear-level3-kore.jpg"
+ ],
+ "load": 16.6,
+ "walk": {
+  "t": 1.9,
+  "xp": 35,
+  "at": [
+   22.4,
+   143.8
+  ]
+ },
+ "final": {
+  "prompt": "Rest",
+  "level": 3,
+  "xp": 345,
+  "held": {},
+  "bag": {
+   "briarSickle": 1
+  },
+  "worn": {
+   "io": {
+    "blade": "crescentKnife",
+    "bangle": "leatherBracers",
+    "ring": null,
+    "charm": "rabbitTooth",
+    "necklace": null
+   },
+   "kore": {
+    "blade": "sickle",
+    "bangle": null,
+    "ring": null,
+    "charm": null,
+    "necklace": null
+   }
+  },
+  "learned": {
+   "io": [
+    "lunarMend",
+    "emberleaf",
+    "longReach",
+    "brambleCradle",
+    "hearthheart"
+   ],
+   "kore": [
+    "galeKnot",
+    "longReach",
+    "hearthheart"
+   ]
+  },
+  "learning": {
+   "io": [
+    {
+     "id": "brambleCradle",
+     "name": "Bramble Cradle",
+     "have": 50,
+     "need": 50,
+     "learned": true
+    },
+    {
+     "id": "lunarMend",
+     "name": "Lunar Mend",
+     "have": 40,
+     "need": 40,
+     "learned": true
+    },
+    {
+     "id": "emberleaf",
+     "name": "Emberleaf",
+     "have": 40,
+     "need": 40,
+     "learned": true
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true
+    },
+    {
+     "id": "hearthheart",
+     "name": "Hearthheart",
+     "have": 50,
+     "need": 50,
+     "learned": true
+    },
+    {
+     "id": "evergreen",
+     "name": "Evergreen",
+     "have": 0,
+     "need": 100,
+     "learned": false
+    },
+    {
+     "id": "wakenBlade",
+     "name": "Waken the Blade",
+     "have": 0,
+     "need": 50,
+     "learned": false
+    },
+    {
+     "id": "moonTithe",
+     "name": "Moon's Tithe",
+     "have": 0,
+     "need": 50,
+     "learned": false
+    }
+   ],
+   "kore": [
+    {
+     "id": "galeKnot",
+     "name": "Gale Knot",
+     "have": 50,
+     "need": 50,
+     "learned": true
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true
+    },
+    {
+     "id": "hearthheart",
+     "name": "Hearthheart",
+     "have": 50,
+     "need": 50,
+     "learned": true
+    },
+    {
+     "id": "evergreen",
+     "name": "Evergreen",
+     "have": 0,
+     "need": 120,
+     "learned": false
+    },
+    {
+     "id": "wakenBlade",
+     "name": "Waken the Blade",
+     "have": 0,
+     "need": 40,
+     "learned": false
+    },
+    {
+     "id": "lastLaugh",
+     "name": "Last Laugh",
+     "have": 0,
+     "need": 70,
+     "learned": false
+    },
+    {
+     "id": "moonTithe",
+     "name": "Moon's Tithe",
+     "have": 0,
+     "need": 50,
+     "learned": false
+    }
+   ]
+  },
+  "stats": {
+   "io": {
+    "light": 106,
+    "magic": 7,
+    "strength": 6,
+    "guard": 2,
+    "ward": 3,
+    "resolve": 5,
+    "flames": 10,
+    "witching": 4,
+    "healing": 24
+   },
+   "kore": {
+    "light": 146,
+    "magic": 6,
+    "strength": 7,
+    "guard": 3,
+    "ward": 2,
+    "resolve": 5,
+    "flames": 10,
+    "witching": 4,
+    "healing": 4
+   }
+  },
+  "passives": {
+   "io": [
+    "greenHands"
+   ],
+   "kore": []
+  },
+  "found": [
+   "Moonstair",
+   "Thimble Cottage",
+   "Lantern Mesa",
+   "Windneedle",
+   "Elderhollow",
+   "Wellstair",
+   "Starfall Observatory",
+   "Veilfall",
+   "Sky Garden"
+  ],
+  "kindled": [
+   "Moon Circle Altar",
+   "Rootcradle Altar",
+   "Hollow Stump Altar",
+   "Glowcap Altar",
+   "Thornroot Altar",
+   "Borrowed Flame Altar",
+   "Briar Bell Altar",
+   "Glasswater Altar",
+   "Weaver's Altar",
+   "Star Orrery Altar",
+   "Alderroot Altar"
+  ],
+  "taken": [
+   "crystalCluster",
+   "moonstones",
+   "lilacBlossom",
+   "rabbitTooth",
+   "potionBottle",
+   "leatherBracers",
+   "galaxyPot",
+   "briarCrowns",
+   "dripCandles",
+   "briarSickle",
+   "littleCrescentKnives",
+   "splinteredShards",
+   "brassCrescents"
+  ],
+  "altars": [
+   {
+    "level": 1,
+    "at": "home-lesser-1",
+    "pieces": [
+     "lilacBlossom",
+     "crystalCluster",
+     "moonstones"
+    ]
+   },
+   {
+    "level": 2,
+    "at": "home-lesser-7",
+    "pieces": [
+     "briarCrowns",
+     "galaxyPot",
+     "dripCandles",
+     "candle"
+    ]
+   },
+   {
+    "level": 3,
+    "at": "home-lesser-4",
+    "pieces": [
+     "potionBottle",
+     "littleCrescentKnives",
+     "splinteredShards",
+     "brassCrescents",
+     "candle"
+    ]
+   }
+  ]
+ },
+ "buildTris": 27026,
+ "errors": [],
+ "requests": [],
+ "summary": "30 of 30 checks pass"
+}

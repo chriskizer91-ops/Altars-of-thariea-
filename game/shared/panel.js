@@ -40,7 +40,7 @@ const GROUPS = [
     { k: 'stones', label: 'Rocks and crystals', line: 'The rocks, and the crystals in the blight.', opts: ON },
     { k: 'water', label: 'Water', line: 'The surface of the lake and the sea.', opts: ON },
     // Altars (Home Isle, step 2): the landmarks
-    { k: 'marks', label: 'Landmarks', line: 'The towers, buildings, floating islands, wind wells and little altars. Off: not drawn (she still stands on them).', opts: ON },
+    { k: 'marks', label: 'Landmarks', line: 'The towers, buildings, floating islands, wind wells and little altars, and (step 3) the lesser altars and the great altar. Off: not drawn (she still stands on them).', opts: ON },
   ] },
   { title: 'Air, light and screen', items: [
     { k: 'haze', label: 'Haze', line: 'The mist that fades the distance.', opts: ON },
@@ -263,6 +263,7 @@ export function makePanel(G) {
       <div class="row"><button id="tpAll">Put every switch back</button></div>
     </div>`;
   document.body.appendChild(el);
+  if (G.extra) $('#tpBody', el).appendChild(G.extra());       // Altars (step 3): a land's own test switches (growing)
   const bar = document.createElement('div'); bar.id = 'tpRun'; bar.className = 'gone';
   bar.innerHTML = '<div><b id="tpRunWhat">Testing…</b><small id="tpRunLeft"></small></div><button id="tpStop">Stop</button>';
   document.body.appendChild(bar);
@@ -293,10 +294,10 @@ export function makePanel(G) {
       ? `Graphics chip, read by the browser: ${r1(a.gpu)} ms a frame. Averaged over the last 3 seconds.`
       : 'Averaged over the last 3 seconds. The graphics chip\'s own time cannot be read here; "rest of each frame" is the waiting, mostly for the graphics chip (only inferred).';
     const s = a.sec, pose = s.pose || 0, b = (v) => `<b>${r1(v || 0)}</b>`;
-    const known = (s.witches || 0) + (s.ground || 0) + (s.plants || 0) + (s.marks || 0) + (s.sparks || 0) + (s.camera || 0);
+    const known = (s.witches || 0) + (s.ground || 0) + (s.plants || 0) + (s.marks || 0) + (s.growth || 0) + (s.sparks || 0) + (s.camera || 0);
     $('#tpSec', el).innerHTML = '<div style="color:#f0c97a;font-size:13px;margin-bottom:2px">Where the thinking goes (ms a frame)</div>' +
       `<div>Posing the witches ${b(pose)}: Kore's cloth ${b(s.cloth)}, her veil ${b(s.veil)}, her springs ${b(s.springs)}, Io's hair and skirt ${b(s.chains)}</div>` +
-      `<div><span>Moving them ${b(Math.max(0, (s.witches || 0) - pose))}</span><span>Ground and grass ${b(s.ground)}</span><span>Placing trees and plants ${b(s.plants)}</span><span>Landmarks ${b(s.marks)}</span>` +
+      `<div><span>Moving them ${b(Math.max(0, (s.witches || 0) - pose))}</span><span>Ground and grass ${b(s.ground)}</span><span>Placing trees and plants ${b(s.plants)}</span><span>Landmarks ${b(s.marks)}</span><span>Altars and growing ${b(s.growth)}</span>` +
       `<span>Sparks ${b(s.sparks)}</span><span>Camera and light ${b(s.camera)}</span><span>Everything else ${b(Math.max(0, a.th - known))}</span></div>`;
   }
   function show(on) { P.open = on; el.classList.toggle('gone', !on); if (on) { paintSwitches(); paintNums(); } }
@@ -382,7 +383,7 @@ export function makePanel(G) {
   }
   function secLine(a) {
     const s = a.sec || {};
-    return `Thinking ${r1(a.th)} ms a frame: witches posing ${r1(s.pose || 0)} (Kore's cloth ${r1(s.cloth || 0)}, veil ${r1(s.veil || 0)}, springs ${r1(s.springs || 0)}; Io's hair and skirt ${r1(s.chains || 0)}), witches moving ${r1(Math.max(0, (s.witches || 0) - (s.pose || 0)))}, ground and grass ${r1(s.ground || 0)}, placing trees and plants ${r1(s.plants || 0)}, landmarks ${r1(s.marks || 0)}, sparks ${r1(s.sparks || 0)}, camera and light ${r1(s.camera || 0)}.`;
+    return `Thinking ${r1(a.th)} ms a frame: witches posing ${r1(s.pose || 0)} (Kore's cloth ${r1(s.cloth || 0)}, veil ${r1(s.veil || 0)}, springs ${r1(s.springs || 0)}; Io's hair and skirt ${r1(s.chains || 0)}), witches moving ${r1(Math.max(0, (s.witches || 0) - (s.pose || 0)))}, ground and grass ${r1(s.ground || 0)}, placing trees and plants ${r1(s.plants || 0)}, landmarks ${r1(s.marks || 0)}, altars and growing ${r1(s.growth || 0)}, sparks ${r1(s.sparks || 0)}, camera and light ${r1(s.camera || 0)}.`;
   }
   function showResults() {
     const R = P.results, box = $('#tpRes', el); if (!R) return;

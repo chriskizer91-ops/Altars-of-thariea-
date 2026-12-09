@@ -1,0 +1,78 @@
+{
+ "checks": [
+  {
+   "name": "the page starts at level 3 with every piece carried (?have=all&level=3)",
+   "pass": true,
+   "got": [
+    3,
+    {
+     "rabbitTooth": 1,
+     "boneBangle": 1,
+     "briarSickle": 1,
+     "emberBangle": 1,
+     "leatherBracers": 1,
+     "moonLocket": 1,
+     "moonsilverKnife": 1,
+     "silverThimble": 1
+    }
+   ]
+  },
+  {
+   "name": "the herb knife and the Moon Sickle are in the bag",
+   "pass": true,
+   "got": {
+    "rabbitTooth": 1,
+    "boneBangle": 1,
+    "emberBangle": 1,
+    "leatherBracers": 1,
+    "moonLocket": 1,
+    "silverThimble": 1,
+    "crescentKnife": 1,
+    "sickle": 1
+   }
+  },
+  {
+   "name": "at a raised lesser altar with no level ready, the prompt says \"Rest\"",
+   "pass": true,
+   "got": "Rest"
+  },
+  {
+   "name": "resting opens the altar sheet (Eleven Altars: lay a piece down, or weave)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "woven: the Cinder Crescent and the Ossuary Scythe are in the bag; the four pieces are used up",
+   "pass": true,
+   "got": {
+    "rabbitTooth": 1,
+    "leatherBracers": 1,
+    "moonLocket": 1,
+    "silverThimble": 1,
+    "cinderCrescent": 1,
+    "ossuaryScythe": 1
+   }
+  },
+  {
+   "name": "Kore wears the Ossuary Scythe, her first scythe (attack 15)",
+   "pass": true,
+   "got": "ossuaryScythe"
+  },
+  {
+   "name": "the game goes on after the screens close",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "summary": "9 of 9 checks pass"
+}

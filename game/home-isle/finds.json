@@ -1,0 +1,210 @@
+{
+  "_about": "Home Isle, step 3: where things are found, in one small table that is easy to change. A PROPOSAL: Christopher has not answered step 2's map of where the gear is found, so the gear rows are that map, unchanged. 'at' is a place: a landmark (its name), one of the eleven little altars (its name), or one of Eleven Altars' eight lesser altar sites ('home-lesser-1' to 'home-lesser-8'; a piece waiting at a lesser altar is found when the altar is raised). 'front' and 'side' (for a little altar) are metres out from its front and to its side. 'd' is how far from that place's middle, in metres east and south. 'up' is where to look for the floor it lies on: metres above the ground at the place's middle (0: on the ground; for the top of a tower or the floor of the Wellstair, the floor found below that height). Altar pieces: Eleven Altars says a land's pieces are 'found at lesser altars, in ruins, and dropped by freed beasts as thanks' (docs/lore/4-things-to-find.md); there are no beasts yet, so here they wait at the lesser altars and in the island's old places. Each piece's level is the level plan's (docs/catalog/11-what-teaches-what.csv).",
+  "gear": [
+    {
+      "gear": "rabbitTooth",
+      "at": "Thimble Cottage",
+      "d": [
+        0,
+        7.5
+      ],
+      "up": 0,
+      "level": 1,
+      "why": "Eleven Altars' notes"
+    },
+    {
+      "gear": "boneBangle",
+      "at": "Wellstair",
+      "d": [
+        1.5,
+        0
+      ],
+      "up": 1,
+      "level": 2,
+      "why": "the pool at the foot of the Wellstair (Eleven Altars' notes)"
+    },
+    {
+      "gear": "briarSickle",
+      "at": "Thornroot Altar",
+      "d": [
+        0,
+        0
+      ],
+      "front": 2.4,
+      "up": 0,
+      "level": 2,
+      "why": "under the Thornroot Altar's arch (Eleven Altars' notes); to one side of its front, so it is not where she stands to kindle the altar",
+      "side": 2.6
+    },
+    {
+      "gear": "emberBangle",
+      "at": "Hidden Library",
+      "d": [
+        0,
+        0
+      ],
+      "up": 0,
+      "level": 2,
+      "why": "the Hidden Library (Eleven Altars' notes)"
+    },
+    {
+      "gear": "leatherBracers",
+      "at": "Lantern Mesa beacon",
+      "d": [
+        2.2,
+        0
+      ],
+      "up": 0,
+      "level": 2,
+      "why": "the Ash Cloak's place in Eleven Altars (it gave guard, as the bracers do)"
+    },
+    {
+      "gear": "moonLocket",
+      "at": "Moonstair",
+      "d": [
+        0,
+        0
+      ],
+      "up": 60,
+      "level": 2,
+      "why": "the top of the Moonstair (Eleven Altars' notes)"
+    },
+    {
+      "gear": "moonsilverKnife",
+      "at": "Starfall Observatory",
+      "d": [
+        3.6,
+        2.2
+      ],
+      "up": 0.5,
+      "level": 3,
+      "why": "the Starfall Observatory (in Eleven Altars, when the Star breaks; the Starfall is a later step)"
+    },
+    {
+      "gear": "silverThimble",
+      "at": "Elderhollow",
+      "d": [
+        0,
+        0
+      ],
+      "up": 60,
+      "level": 3,
+      "why": "the top of Elderhollow (the Owl-Feather Hat's place; its Eager Hands moved to the thimble)"
+    }
+  ],
+  "pieces": [
+    {
+      "item": "lilacBlossom",
+      "at": "home-lesser-1",
+      "level": 1
+    },
+    {
+      "item": "crystalCluster",
+      "at": "home-lesser-5",
+      "level": 1
+    },
+    {
+      "item": "moonstones",
+      "at": "home-lesser-7",
+      "level": 1
+    },
+    {
+      "item": "briarCrowns",
+      "at": "home-lesser-6",
+      "level": 1
+    },
+    {
+      "item": "galaxyPot",
+      "at": "home-lesser-4",
+      "level": 2
+    },
+    {
+      "item": "brassCrescents",
+      "at": "Starfall Observatory",
+      "d": [
+        -3.4,
+        -2.6
+      ],
+      "up": 0.5,
+      "level": 2,
+      "why": "Eleven Altars: the island's great altar's touch is brass orrery rings, lilac blossom and star charts"
+    },
+    {
+      "item": "bowlOfMoonstones",
+      "at": "Wellstair",
+      "d": [
+        -1.5,
+        0
+      ],
+      "up": 1,
+      "level": 2,
+      "why": "the pool of stars"
+    },
+    {
+      "item": "dripCandles",
+      "at": "home-lesser-2",
+      "level": 2
+    },
+    {
+      "item": "potionBottle",
+      "at": "Thimble Cottage",
+      "d": [
+        -3.5,
+        7.5
+      ],
+      "up": 0,
+      "level": 3
+    },
+    {
+      "item": "splinteredShards",
+      "at": "home-lesser-3",
+      "level": 3
+    },
+    {
+      "item": "galaxyJar",
+      "at": "Hidden Library",
+      "d": [
+        3.0,
+        0
+      ],
+      "up": 0,
+      "level": 3,
+      "why": "the cave of books and crystals"
+    },
+    {
+      "item": "littleCrescentKnives",
+      "at": "home-lesser-8",
+      "level": 3
+    }
+  ],
+  "testPlan": {
+    "_about": "Only for testing (?level=2 on the page address, or the test panel): which carried pieces each quickly built altar gets, and at which lesser altar. The level plan's teachers, as many as the altar holds.",
+    "1": {
+      "at": "home-lesser-1",
+      "pieces": [
+        "lilacBlossom",
+        "crystalCluster",
+        "moonstones"
+      ]
+    },
+    "2": {
+      "at": "home-lesser-7",
+      "pieces": [
+        "briarCrowns",
+        "galaxyPot",
+        "brassCrescents",
+        "bowlOfMoonstones"
+      ]
+    },
+    "3": {
+      "at": "home-lesser-4",
+      "pieces": [
+        "potionBottle",
+        "splinteredShards",
+        "galaxyJar",
+        "littleCrescentKnives",
+        "candle"
+      ]
+    }
+  }
+}

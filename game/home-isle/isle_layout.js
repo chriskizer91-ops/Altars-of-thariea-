@@ -17,6 +17,7 @@
 // Altars: everything here is new for Home Isle; the numbers it starts from are Eleven Altars'.
 import { MOONSTAIR, NEEDLE, WELLS, DRIFT, FALLS, GROTTO, PLATEAU, MESAS, ELDERHOLLOW, COTTAGE, WELLSTAIR, OBSERVATORY, KEEPOUT } from 'ea/layout.js';
 import { ALTARS, eaHeightFn } from 'ea/world.js';
+import { HOME_SITES } from 'ea/altars2/sites.js';
 
 const K = 1 / 3;
 export const here = (X, Z) => ({ x: X * K, z: -Z * K });          // a spot: one third, z turned round
@@ -76,6 +77,20 @@ export const DRIFT_SPOTS = DRIFT.map((d, i) => {
 // ---------------------------------------------------------------- the eleven little altars (world.js ALTARS)
 export const ALTAR_SPOTS = ALTARS.map((a, i) => ({ ...here(a.x, a.z), name: a.name, kind: a.kind, rot: turn(a.rot || 0), i }));
 
+// ---------------------------------------------------------------- Altars (step 3): the lesser altars and the great altar
+// Eleven Altars' eight lesser altar sites (altars2/sites.js), at one third, each turned to face the valley's middle as
+// there. Where a site would not fit at full size it is nudged: SITE_NUDGE (metres east, south; Claude's call, checked by
+// tests/home-isle/altar_sites.py). The great altar: Eleven Altars stands it 24 m from the observatory's middle toward the
+// valley's middle, facing the middle (main.js greatSite); the same 24 m here (full size), from the observatory here.
+export const SITE_NUDGE = {};
+export const SITE_SPOTS = (() => {
+  const out = HOME_SITES.map(s => { const p = here(s.x, s.z), n = SITE_NUDGE[s.id] || [0, 0];
+    return { id: s.id, kind: 'lesser', x: p.x + n[0], z: p.z + n[1], rot: turn(s.rot), spot: p, nudge: Math.hypot(n[0], n[1]) }; });
+  const o = SPOTS.observatory, d = Math.hypot(o.x, o.z), k = (d - 24) / d, x = o.x * k, z = o.z * k;
+  out.push({ id: 'great-home', kind: 'great', x, z, rot: Math.atan2(-x, -z), spot: { x, z }, nudge: 0 });
+  return out;
+})();
+
 // ---------------------------------------------------------------- what the ground needs for full-size structures
 // LEVEL: ground levelled to the ground's own mean height round the spot, fully inside r0, blending out by r1 (Eleven
 // Altars' LEVEL numbers, full size, since the structures are). Low ground is raised to stay 0.5 m above the lake.
@@ -111,12 +126,15 @@ export const KEEP = [
   { ...grotto, r: GROTTO.r + 12 }, { ...falls, r: 8 },
   ...WELL_SPOTS.map(w => ({ ...w.at, r: 4 })),
   ...ALTAR_SPOTS.map(a => ({ ...a, r: 2.6 })),
+  // Altars (step 3): the lesser altars (the table, its standing stone and the flowers round it) and the great altar's dais
+  ...SITE_SPOTS.map(s => ({ x: s.x, z: s.z, r: s.kind === 'great' ? 6.5 : 2.6 })),
 ];
 // NOGRASS: floors the grass must not grow through (Eleven Altars' NOGRASS, full size), and the cave's floor
 export const NOGRASS = [
   { ...SPOTS.elderhollow, r: 6.2 }, { ...SPOTS.cottage, r: 5.2 }, { ...SPOTS.observatory, r: 8.6 }, { ...SPOTS.wellstair, r: 10.6 },
   { ...SPOTS.moonstair, r: 7.0 }, { ...SPOTS.needle, r: 7.5 }, { ...grotto, r: GROTTO.r + 3 },
   ...WELL_SPOTS.map(w => ({ ...w.at, r: 2.6 })),
+  ...SITE_SPOTS.filter(s => s.kind === 'great').map(s => ({ x: s.x, z: s.z, r: 4.2 })),      // Altars (step 3): the great altar's star floor
 ];
 
 // ---------------------------------------------------------------- nudges, for the report: [what, from (its one-third spot), to, metres]
