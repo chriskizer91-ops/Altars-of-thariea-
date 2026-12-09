@@ -38,6 +38,13 @@ All of this is from his message of 12:37, written after reading `docs/plans/leve
 - **Stage B (14:55).** After stage A was built (one altar, levels, the great altar, leaving): "Yes, please start sage
   B. Now." (Stage B: casting in the world so a set piece's spell can be used at once; the few rites central to leaving;
   Kore's own problem to solve; first and full forms of spells.)
+- **How long Home Isle takes (16:24).** "Oh I think if it takes 11 to 22 minutes without any creatures and big boss
+  fights then it absolutely will be about an hour of play. Wouldn't you say yes?"
+- **The bridge of thread is Kore's, and has a place of its own (16:24).** "I think the bridge of thread is Kores yes
+  home isle should have a place only the bridge can reach."
+- **Where that place is, and what the Weaver's Rite gives** (his picks from two questions, 16:46): the place is the
+  Drift's top island, lifted above the Sky Garden ("Lift the Drift's top island"); solving the Weaver's Rite gives the
+  Basket of yarn, the piece that lends Kore the bridge ("The Basket of yarn"), so it no longer lies at Thimble Cottage.
 - **Not answered in that message** (still open): whether a candle gives 2 flames; herbs 9 to the bag; whether worn
   things should each teach; the three lore questions; whether the Hollow Star and the Starfall happen on Home Isle;
   whether the new drip candle models go into the page.
