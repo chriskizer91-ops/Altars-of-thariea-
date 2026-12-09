@@ -12,6 +12,8 @@ proposal, not a decision, and does not belong here.
   `docs/home-isle/step-1/veil-walking-sheet.jpg`. The exact amount is the coordinator's pick until he says it is right.)
 - **Smooth 30 on the phone.** "it does feel smooth at 30 frames per second on the pixel. And of course it's beautiful on
   the laptop".
+- **Home Isle, step 2.** "Start home island. Step 2." (Step 2 of `docs/plans/home-isle.md`: the landmarks and the sky,
+  with the landmarks at full size.)
 
 ## December 8, 2026 (evening)
 
