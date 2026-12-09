@@ -5,6 +5,20 @@ proposal, not a decision, and does not belong here.
 
 ## December 9, 2026 (morning)
 
+- **Thinking aloud about the altar, not decided ("I think I'm still thinking", 08:31).** "the mechanics of the altar, it
+  needs to be explained clearly to the player, but it's gonna be like almost exactly like the mechanics in Final Fantasy
+  IX, in that your party has this list of objects equipped. The objects that are equipped are a couple of wearables and
+  then a bunch of altar items. ... I want the player to have a dashboard in the menu that is an altar they can dress up
+  however they want for whatever level they're at. So when you first open the game ... one of the helpful hints or tips
+  ... is build your altar. And if you don't build it then, whenever you approach the first altar that you need to build
+  things on, then you get that prompt again. But at like level 1, you set up an altar a specific way in this like drop
+  down menu altar in its own space, and that version of that altar gets populated on the 3 lesser altars as you are
+  moving around. So like when you arrive at one of the lesser altars, it already has the altar you have built ... The
+  great altar is different ... And then when you experience points level up to level 2, you get a level 2 altar. ... the
+  lesser altars are save points. But they also have to make sense lore-wise for why you would find them or seek them
+  out. And the lesser altars don't necessarily even need to be found. Like, that can be part of the explore all of the
+  content of the game."
+
 - **Home Isle, step 3.** "Yes let's move on to step three". (Step 3 of `docs/plans/home-isle.md`: the altar. He has not
   yet said yes or no to step 2's calls or its map of where the gear is found; those stay proposals.)
 - **The three balance proposals.** "Yes, you can put all three to work." (Candles get their own room beside the pieces;
