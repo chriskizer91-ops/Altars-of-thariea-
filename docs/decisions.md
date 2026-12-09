@@ -3,6 +3,13 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 9, 2026 (morning)
+
+- **Home Isle, step 3.** "Yes let's move on to step three". (Step 3 of `docs/plans/home-isle.md`: the altar. He has not
+  yet said yes or no to step 2's calls or its map of where the gear is found; those stay proposals.)
+- **Side jobs for another session.** He asked: "Are there any small side jobs I can point a different session to the
+  repo to work on for anything That can be pre-worked on before we get there".
+
 ## December 8, 2026 (night)
 
 - **Landmarks are full size.** "I think full size the landmark should be full sized."
