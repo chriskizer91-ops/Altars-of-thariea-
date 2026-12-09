@@ -7,6 +7,27 @@ By the Fable 5.2 helper (high effort) you asked for. **Nothing here is decided. 
 number is a proposal: "(files)" means it is already in the game's tables or the catalog, "(mine)" means I chose it and
 say why. The reference game is used only for how its wear-it-and-learn-it loop feels.
 
+## What Christopher decided (Dec 9, 12:37), after reading this
+
+His words are in `docs/decisions.md`. In short:
+
+- **Yes to one altar that grows** (choice A): a set piece's spell can be used right away; once learned, keep the piece
+  for its strength or make room.
+- **Yes to great altars giving levels** (choice B), with the empty candle holders showing what is needed, and the wind
+  easing when one is lit.
+- **Changed: Home Isle asks less before leaving.** Not all eleven shrines, six rites and the Hollow Star. A few rites
+  are central to leaving; the others are a reason to come back. He is aiming for 10 to 15 hours for a standard
+  playthrough and 25 to 30 exploring thoroughly.
+- **Two kinds of small altar, named:** *shrines* (the eleven little altars: "kindle a shrine") and *camp altars* (the
+  lesser altars: "set my altar at camp"). Where this document says "little altar" and "lesser altar", read those.
+- **Weaker starting spells: yes, where the upgrade can be seen** (Crescent Blades from three blades to five).
+- **Kore needs an early reason to be chosen:** a piece that lets her solve a problem her own way.
+- **Build it for Home Isle**, from the first camp altar through leaving, to find out whether he is excited to get back
+  to camp to try something he found, before the rules are carried to all eleven lands.
+
+Not answered yet: 2 flames a candle, the herbs' numbers, whether worn things should each teach, and the lore
+questions.
+
 ## The short of it
 
 The loop, in ten lines:

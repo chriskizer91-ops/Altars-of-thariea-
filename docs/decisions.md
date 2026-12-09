@@ -3,6 +3,42 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 9, 2026 (afternoon): the rules he chose, after reading the proposal
+
+All of this is from his message of 12:37, written after reading `docs/plans/leveling-rules.md`.
+
+- **One altar that grows with the witches.** "I want to go ahead with one altar that grows with Io and Kore. I think
+  that's the strongest idea in the proposal. I want to find a piece out in the world, set it on my altar, and be able to
+  use its spell right away. Once I've learned the spell, I want a real choice about whether to keep the piece for its
+  strength or make room for something new. I like the idea that I could still have something I found on Home Isle
+  sitting beside my twentieth candle. That would make it feel like my altar."
+- **Great altars give levels, and the candle holders show what is needed.** "I want to keep leveling up at great
+  altars, too. If I see three empty candle holders and I only have two candles, I know what I'm working toward. Then I
+  come back with the third, light the altar, and see the wind ease on the road ahead. That makes the level-up feel like
+  something the witches actually did."
+- **Home Isle should ask less before the first crossing.** "The part I'd change is how much Home Isle asks me to do
+  before I can leave. Eleven shrines, six rites, and the Hollow Star feels like a lot to require before the first
+  crossing. ... I'd make a few of those rites central to leaving the island and give people a reason to come back for
+  the others."
+- **How long the game is.** "I'm aiming for 10-15 hours for a standard playthrough and 25-30 hours total if I explore
+  thoroughly."
+- **Two kinds of small altar, and their names: shrines and camp altars.** "I agree with keeping the two physical types
+  of small altar. I'd call them shrines and camp altars. 'Kindle a shrine' and 'set my altar at camp' are two things I
+  can remember while I'm playing." (Shrines are the eleven little altars; camp altars are the lesser altars.)
+- **Weaker starting spells, where the upgrade can be seen.** "I like the weaker starting spells when I can actually see
+  what the upgrade does, like Crescent Blades going from three blades to five."
+- **Kore needs an early reason to be chosen.** "Of the twelve spells you picked for weaker starting forms, Io gets ten
+  and Kore gets two taunts. I know that's only part of their starting kits. I still want an early reason to switch to
+  Kore on purpose. Give me a piece that lets her solve a problem her own way, so I can feel what she brings to the
+  game."
+- **Build it, and what he wants to learn from playing it.** "Go ahead and build the progression from the first camp
+  altar through leaving Home Isle. What I want to find out when I play it is whether I'm excited to get back to camp
+  because I found something I want to try. If I'm mainly stopping because a bar filled and I feel like I have to swap
+  out four pieces, I want to adjust the teaching pace before we carry it across all eleven lands."
+- **Not answered in that message** (still open): whether a candle gives 2 flames; herbs 9 to the bag; whether worn
+  things should each teach; the three lore questions; whether the Hollow Star and the Starfall happen on Home Isle;
+  whether the new drip candle models go into the page.
+
 ## December 9, 2026 (morning)
 
 - **Remodel the other candles; great altars use the same model larger (08:59).** "I think we should send. A rebuild
