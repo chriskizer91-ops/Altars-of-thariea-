@@ -33,6 +33,10 @@ float vivAt(vec2 p){ if(uCorr.z<=0.) return 1.; return 1.-smoothstep(0.,uCorr.w,
 // stronger wind rolling along it (x: where its front is, metres along the wind; y: how wide; z: how strong, 0 = none)
 uniform vec4 uWind; uniform vec4 uGust;
 float gustAt(vec2 p){ if(uGust.z<=0.) return 0.; vec2 d=normalize(uWind.xy); return uGust.z*exp(-pow((dot(p,d)-uGust.x)/uGust.y,2.)); }
+// Altars (Home Isle, step 3b): the edge where the way out lies (uEdge: its middle xy, how far it reaches z, w: how much
+// more (+) or less (-) the plants there move: hard in the sea wind before it eases, standing easy after; z 0 = none)
+uniform vec4 uEdge;
+float edgeK(vec2 p){ if(uEdge.z<=0.) return 1.; return max(0.,1.+uEdge.w*(1.-smoothstep(uEdge.z*0.45,uEdge.z,distance(p,uEdge.xy)))); }
 float corrAt(vec2 p){ if(uCorr.z<=0.) return 0.; return 1.-smoothstep(-80.,6.,corrD(p)); }
 // a plant's or a stone's own colour, made natural: leaves and caps toward a dusk green, wood and stone kept, a little warmer
 vec3 covenize(vec3 c){ float L=dot(c,vec3(0.3,0.5,0.2)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
@@ -70,8 +74,8 @@ export const PATCHES = [
     'float d=distance(w,uCam); vA=(0.5+0.5*sin(uTime*(2.+position.z*3.)+position.x*60.))*(1.-smoothstep(45.,70.,d))*mix(0.35,1.,vivAt(wp)); // Altars: dimmer at dusk'],
   // Altars (step 4): the gust passes through the grass, the flowers and Eleven Altars' own trees and bushes too
   ['world.js', 'float wind=sin(uTime*1.5+wp.x*0.11+wp.y*0.08)*0.5+sin(uTime*3.3+wp.x*0.6)*0.12+0.3*(r2-0.5);',
-    'float wind=(sin(uTime*1.5+wp.x*0.11+wp.y*0.08)*0.5+sin(uTime*3.3+wp.x*0.6)*0.12)*uWind.z+0.3*(r2-0.5)+1.4*gustAt(wp); // Altars (step 4): the gust'],
-  ['world.js', 'float sway=sin(uTime*1.7+wp.x*0.3)*0.08;', 'float sway=sin(uTime*1.7+wp.x*0.3)*0.08+gustAt(wp)*0.25; // Altars (step 4): the gust'],
+    'float wind=(sin(uTime*1.5+wp.x*0.11+wp.y*0.08)*0.5+sin(uTime*3.3+wp.x*0.6)*0.12)*uWind.z*edgeK(wp)+0.3*(r2-0.5)+1.4*gustAt(wp); // Altars (step 4): the gust; (step 3b) the edge'],
+  ['world.js', 'float sway=sin(uTime*1.7+wp.x*0.3)*0.08;', 'float sway=sin(uTime*1.7+wp.x*0.3)*0.08*edgeK(wp)+gustAt(wp)*0.25; // Altars (step 4): the gust; (step 3b) the edge'],
   ['world.js', 'float wv=sway*(sin(uTime*1.2+ph)*0.6+sin(uTime*2.9+ph*3.+position.y)*0.25);',
     'float wv=sway*(sin(uTime*1.2+ph)*0.6+sin(uTime*2.9+ph*3.+position.y)*0.25+1.2*gustAt(m[3].xz)); // Altars (step 4): the gust'],
   // Altars (Home Isle, step 2): the landmarks' own pieces are let out, so Home Isle can place them full size at its own

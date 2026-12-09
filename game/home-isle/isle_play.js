@@ -134,7 +134,7 @@ async function start(preset) {
   player = W.io; ally = W.kore; S.camYaw = world.SPAWN.yaw;
   // Altars (step 3): growing: the rules, the altars to raise and build, what is found, the Gear screen (isle_growth.js)
   await prog('Setting out the altars', 0.97);
-  growth = new IsleGrowth({ scene, world, solids, marks, parts, camera, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
+  growth = new IsleGrowth({ scene, world, solids, marks, parts, camera, renderer, U, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
     pause: () => ISLE.pause(), resume: () => ISLE.resume() });
   growth.build();
   composer = new EffectComposer(renderer);

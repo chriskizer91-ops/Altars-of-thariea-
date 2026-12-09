@@ -1,0 +1,56 @@
+{
+ "speed": 0.06,
+ "before": {
+  "io": [
+   30,
+   3.71,
+   40
+  ],
+  "kore": [
+   32.46,
+   3.79,
+   40.85
+  ],
+  "sw": "{\"witches\":\"full\",\"other\":\"shown\",\"lamps\":\"on\",\"pose\":\"on\",\"cloth\":\"on\",\"veil\":\"on\",\"chains\":\"on\",\"trees\":\"new\",\"grass\":\"on\",\"small\":\"on\",\"stones\":\"on\",\"water\":\"on\",\"marks\":\"on\",\"cap\":\"30\",\"haze\":\"on\",\"sky\":\"full\",\"bloom\":\"off\",\"fireflies\":\"on\",\"sparks\":\"on\",\"copy\":\"on\",\"sharp\":\"1\",\"view\":\"normal\"}",
+  "cap": "30",
+  "hold": false,
+  "busy": false,
+  "glide": false,
+  "level": "full",
+  "pr": 0.75,
+  "sky": true
+ },
+ "cap_switch": [
+  "Smooth 30 (on)",
+  "Up to 60",
+  "No cap"
+ ],
+ "seconds": 85.2,
+ "cap_during_test": [
+  "30",
+  "off"
+ ],
+ "after": {
+  "io": [
+   30,
+   3.71,
+   40
+  ],
+  "kore": [
+   32.46,
+   3.79,
+   40.85
+  ],
+  "sw": "{\"witches\":\"full\",\"other\":\"shown\",\"lamps\":\"on\",\"pose\":\"on\",\"cloth\":\"on\",\"veil\":\"on\",\"chains\":\"on\",\"trees\":\"new\",\"grass\":\"on\",\"small\":\"on\",\"stones\":\"on\",\"water\":\"on\",\"marks\":\"on\",\"cap\":\"30\",\"haze\":\"on\",\"sky\":\"full\",\"bloom\":\"off\",\"fireflies\":\"on\",\"sparks\":\"on\",\"copy\":\"on\",\"sharp\":\"1\",\"view\":\"normal\"}",
+  "cap": "30",
+  "hold": false,
+  "busy": false,
+  "glide": false,
+  "level": "full",
+  "pr": 0.75,
+  "sky": true
+ },
+ "text": "Home Isle test \u00b7 Phone setting \u00b7 Dec 9 13:44 \u00b7 30, 40 \u00b7 The Moonwood \u00b7 screen 360x640 at 1x \u00b7 85 s\nAll switches as normal before the test.\n\nSTANDING (gain = frames a second more than \"as it is\"; ms are a frame's average)\nSwitched off                     fps   gain  think   draw   rest   chip    tris calls\nAs it is (nothing off)           2.6           8.2    3.6    380    366   1.65M   172\nBoth witches hidden              6.3   +3.8    0.5    2.0    155    256    328K    76\nThe other witch hidden           3.9   +1.4    2.0    4.7    247    234    928K   120\nSharpness half                   3.2   +0.7   12.3    4.6    294    290   1.65M   172\nSharpness 3/4                    2.7   +0.2   12.5    4.8    350    345   1.65M   172\nView distance short              2.7   +0.2   10.4    4.4    353    348   1.63M   165\nLandmarks off                    2.6   +0.1   10.2    4.0    365    361   1.65M   158\nWater off                        2.6   +0.0   11.2    5.9    370    367   1.62M   170\nAll their motion frozen          2.5   -0.0    0.4    5.0    388    383   1.65M   172\nTrees off                        2.5   -0.0    8.2    3.9    382    377   1.62M   148\nKore's cloth frozen              2.5   -0.0    5.6    4.7    385    380   1.65M   172\nSparks off                       2.5   -0.1   10.4    4.5    388    383   1.65M   171\nKore's face veil off             2.4   -0.1   23.4    5.1    386    393   1.62M   166\nFireflies off                    2.4   -0.1   10.4    4.2    400    396   1.65M   171\nGrass off                        2.3   -0.2   18.0   11.3    402    401   1.58M   170\nPlain sky                        2.3   -0.3   14.5    6.1    418    414   1.65M   172\nRocks and crystals off           2.2   -0.3   12.5    5.4    429    420   1.65M   170\nIo's hair and skirt frozen       2.2   -0.3    8.3    3.7    436    400   1.65M   172\nFlowers and small plants off     2.1   -0.5   11.4    7.9    464    446   1.65M   169\nHaze off                         2.0   -0.6   14.8    4.5    485    479   1.65M   172\nWitches at the light level       1.8   -0.7   12.1    6.5    530    270    476K   165\nTheir lamps off                  1.3   -1.3   13.8    6.2    759    576   1.65M   172\nKore's cloth the OLD way         1.1   -1.5   57.6   14.5    851    444   1.65M   172\nLast copy skipped                0.7   -1.9   17.4   20.5   1419   1407   1.65M   171\nAs it is, again                  2.5          10.6    4.5    378    372   1.65M   172\n\nThinking 8.2 ms a frame: witches posing 7.8 (Kore's cloth 3.6, veil 2.8, springs 0.0; Io's hair and skirt 0.6), witches moving 0.0, ground and grass 0.0, placing trees and plants 0.0, landmarks 0.1, altars and growing 0.1, sparks 0.1, camera and light 0.1.\n\nGLIDING in a slow circle\nSwitched off                     fps   gain  think   draw   rest   chip    tris calls\nAs it is (nothing off)           2.5          12.4    5.1    390    386   1.67M   166\nWitches at the light level       3.6   +1.2   14.2   13.5    247    241    610K   181\nBoth witches hidden              3.5   +1.1    4.4   64.1    215    211    495K    84\nSharpness half                   3.4   +0.9   14.2    9.1    275    273   1.78M   179\nTrees off                        3.0   +0.6    9.7    4.4    315    312   1.75M   161\nView distance short              2.8   +0.4    9.9    5.4    338    332   1.73M   173\nThe other witch hidden           2.6   +0.2    5.5    5.8    371    329   1.06M   134\nLandmarks off                    2.4   -0.0   11.2    7.9    394    383   1.68M   162\nGrass off                        2.3   -0.2   14.3    7.4    416    411   1.68M   180\nKore's face veil off             2.2   -0.3    9.5    4.8    445    440   1.76M   181\nAll their motion frozen          2.2   -0.3    4.3    6.9    452    448   1.78M   187\nIo's hair and skirt frozen       2.1   -0.3   12.5    4.9    456    453   1.79M   186\nKore's cloth frozen              2.0   -0.5    7.0   12.8    486    456   1.78M   186\nKore's cloth the OLD way         1.9   -0.5   58.5   14.3    448    444   1.78M   188\nLast copy skipped                0.8   -1.7   13.1    7.8   1245   1188   1.79M   181\nAs it is, again                  2.8          11.2    4.3    336    331   1.68M   170\n\nThinking 12.4 ms a frame: witches posing 9.5 (Kore's cloth 3.9, veil 2.6, springs 0.0; Io's hair and skirt 2.3), witches moving 0.1, ground and grass 0.2, placing trees and plants 2.5, landmarks 0.0, altars and growing 0.1, sparks 0.0, camera and light 0.1.\n\nThe graphics chip's own time was readable on this device: \"chip\", ms a frame.\nThe frame cap (30) was switched off for the test and put back after it.",
+ "put_back": true,
+ "errors": []
+}

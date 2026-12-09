@@ -40,7 +40,7 @@ const GROUPS = [
     { k: 'stones', label: 'Rocks and crystals', line: 'The rocks, and the crystals in the blight.', opts: ON },
     { k: 'water', label: 'Water', line: 'The surface of the lake and the sea.', opts: ON },
     // Altars (Home Isle, step 2): the landmarks
-    { k: 'marks', label: 'Landmarks', line: 'The towers, buildings, floating islands, wind wells and little altars, and (step 3) the lesser altars and the great altar. Off: not drawn (she still stands on them).', opts: ON },
+    { k: 'marks', label: 'Landmarks', line: 'The towers, buildings, floating islands, wind wells and shrines, and (step 3) the camp altars and the great altar. Off: not drawn (she still stands on them).', opts: ON },
   ] },
   { title: 'Air, light and screen', items: [
     { k: 'haze', label: 'Haze', line: 'The mist that fades the distance.', opts: ON },

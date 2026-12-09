@@ -57,10 +57,10 @@ function material(D, greenK) {
         vec2 dir=normalize(uWind.xy);
         float g=sin(uTime*1.5+root.x*0.11+root.z*0.08)*0.5+sin(uTime*3.3+root.x*0.6)*0.12;   // the grass's own wave, at the foot
         float band=gustAt(root.xz);
-        float bend=wsway.x*(0.3+0.55*g+1.6*band)*uWind.z*0.55*sc;
+        float bend=wsway.x*(0.3+0.55*g+1.6*band)*uWind.z*0.55*sc*edgeK(root.xz);   // Altars (step 3b): the edge where the way out lies
         w.xz+=dir*bend; w.y-=abs(bend)*0.12*wsway.x;
         float ph=dot(w.xyz,vec3(1.7,2.3,1.3));
-        float fl=wsway.y*(sin(uTime*4.3+ph)*0.5+sin(uTime*7.1+ph*1.7)*0.25)*0.045*(0.6+0.8*uWind.z+2.*band)*sc;
+        float fl=wsway.y*(sin(uTime*4.3+ph)*0.5+sin(uTime*7.1+ph*1.7)*0.25)*0.045*(0.6+0.8*uWind.z*edgeK(root.xz)+2.*band)*sc;
         w.xyz+=vec3(fl,fl*0.5,-fl*0.7);
         vN=normalize(mat3(m)*normal); vW=w.xyz; vUv=uv; vBk=bk; vPart=part;
         gl_Position=projectionMatrix*viewMatrix*w; }`,

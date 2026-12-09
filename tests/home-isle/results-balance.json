@@ -8,7 +8,7 @@
    "list": "Moonstair, Windneedle, Sky Garden, Elderhollow, Thimble Cottage, Wellstair, Starfall Observatory, Veilfall, Lantern Mesa"
   },
   {
-   "what": "Kindling a little altar (Eleven Altars: lightAltar)",
+   "what": "Kindling a shrine (Eleven Altars: lightAltar, its little altars)",
    "each": 15,
    "count": 11,
    "total": 165,
@@ -49,38 +49,39 @@
  "levels": [
   {
    "level": 1,
-   "xpToBuild": 0,
+   "xpToReach": 0,
+   "bar": null,
    "pieces": 3,
-   "candleHolders": 1,
-   "finer": false
+   "candles": 1,
+   "flames": 6,
+   "how": "the start"
   },
   {
    "level": 2,
-   "xpToBuild": 60,
+   "xpToReach": 60,
+   "bar": 60,
    "pieces": 4,
-   "candleHolders": 2,
-   "finer": false
+   "candles": 2,
+   "flames": 8,
+   "how": "its bar"
   },
   {
    "level": 3,
-   "xpToBuild": 180,
+   "xpToReach": 180,
+   "bar": 120,
    "pieces": 5,
-   "candleHolders": 3,
-   "finer": false
+   "candles": 3,
+   "flames": 10,
+   "how": "its bar"
   },
   {
    "level": 4,
-   "xpToBuild": 360,
+   "xpToReach": null,
+   "bar": null,
    "pieces": 6,
-   "candleHolders": 4,
-   "finer": true
-  },
-  {
-   "level": 5,
-   "xpToBuild": 600,
-   "pieces": 7,
-   "candleHolders": 5,
-   "finer": true
+   "candles": 4,
+   "flames": 12,
+   "how": "the great altar lit"
   }
  ],
  "spells": [
@@ -279,317 +280,810 @@
  },
  "flames": [
   {
-   "level": 0,
-   "startFlames": 4,
-   "candleHoldersSoFar": 0,
-   "mostFlames": 4,
-   "passivesSoFarIo": 8,
-   "passivesSoFarKore": 5,
-   "list": "Unquiet Tongue 5, Green Hands 3"
-  },
-  {
    "level": 1,
-   "startFlames": 4,
-   "candleHoldersSoFar": 1,
-   "mostFlames": 5,
+   "flames": 6,
    "passivesSoFarIo": 8,
    "passivesSoFarKore": 5,
    "list": "Unquiet Tongue 5, Green Hands 3"
   },
   {
    "level": 2,
-   "startFlames": 4,
-   "candleHoldersSoFar": 3,
-   "mostFlames": 7,
+   "flames": 8,
    "passivesSoFarIo": 18,
    "passivesSoFarKore": 15,
    "list": "Long Reach 2, Unquiet Tongue 5, Moon's Tithe 4, Green Hands 3, Hearthheart 4"
   },
   {
    "level": 3,
-   "startFlames": 4,
-   "candleHoldersSoFar": 6,
-   "mostFlames": 10,
+   "flames": 10,
+   "passivesSoFarIo": 35,
+   "passivesSoFarKore": 38,
+   "list": "Eager Hands 3, Waken the Blade 3, Long Reach 2, Unquiet Tongue 5, Moon's Tithe 4, Green Hands 3, Hearthheart 4, Last Laugh 6, Evergreen 11"
+  },
+  {
+   "level": 4,
+   "flames": 12,
    "passivesSoFarIo": 35,
    "passivesSoFarKore": 38,
    "list": "Eager Hands 3, Waken the Blade 3, Long Reach 2, Unquiet Tongue 5, Moon's Tithe 4, Green Hands 3, Hearthheart 4, Last Laugh 6, Evergreen 11"
   }
  ],
  "playerA": {
-  "variant": "A",
-  "xp": 345,
-  "level": 3,
-  "flames": {
-   "io": 10,
-   "kore": 10
-  },
-  "learned": {
-   "io": [
-    "Bramble Cradle",
-    "Emberleaf",
-    "Lunar Mend",
-    "Eager Hands",
-    "Long Reach",
-    "Hearthheart",
-    "Moon's Tithe",
-    "Rootsnare",
-    "Tidewhisper",
-    "Waken the Blade",
-    "Evergreen"
-   ],
-   "kore": [
-    "Gale Knot",
-    "Thorn Waltz",
-    "Long Reach",
-    "Hearthheart",
-    "Moon's Tithe",
-    "Eager Hands",
-    "Rootsnare",
-    "Waken the Blade",
-    "Last Laugh",
-    "Evergreen"
-   ]
-  },
-  "toLearn": {
-   "io": 11,
-   "kore": 10
-  },
-  "missing": {
-   "io": [],
-   "kore": []
-  },
-  "log": [
+  "rows": [
    {
-    "at": 0,
-    "built": 1,
-    "ok": true,
-    "pieces": [
-     "Crystal cluster",
-     "Moonstones",
+    "n": 1,
+    "name": "camp altar 1",
+    "xp": 0,
+    "level": 1,
+    "did": [
+     "raised",
+     "took the Lilac blossom"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "new Lilac blossom",
+     "line": "SET (1 piece changed; new Lilac blossom)"
+    },
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6
+   },
+   {
+    "n": 2,
+    "name": "Moon Circle",
+    "xp": 15,
+    "level": 1,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6
+   },
+   {
+    "n": 3,
+    "name": "Moonstair",
+    "xp": 35,
+    "level": 1,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6
+   },
+   {
+    "n": 4,
+    "name": "Rootcradle",
+    "xp": 50,
+    "level": 1,
+    "did": [
+     "kindled (+15 XP)",
+     "Io learns Lunar Mend for good"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6
+   },
+   {
+    "n": 5,
+    "name": "camp altar 6",
+    "xp": 50,
+    "level": 1,
+    "did": [
+     "raised",
+     "took the Crystal cluster"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "new Crystal cluster",
+     "line": "SET (1 piece changed; new Crystal cluster)"
+    },
+    "altar": [
      "Lilac blossom",
-     "Candle"
-    ]
+     "Crystal cluster"
+    ],
+    "candles": 1,
+    "flames": 6
    },
    {
-    "at": 50,
-    "learned": "Io: Bramble Cradle"
+    "n": 6,
+    "name": "Thimble Cottage",
+    "xp": 70,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "LEVEL 2 (bar filled)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster"
+    ],
+    "candles": 1,
+    "flames": 6
    },
    {
-    "at": 50,
-    "learned": "Io: Emberleaf"
+    "n": 7,
+    "name": "Potion bottle",
+    "xp": 70,
+    "level": 2,
+    "did": [
+     "took the Potion bottle"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster"
+    ],
+    "candles": 1,
+    "flames": 6
    },
    {
-    "at": 50,
-    "learned": "Io: Lunar Mend"
+    "n": 8,
+    "name": "Rabbit's Tooth",
+    "xp": 70,
+    "level": 2,
+    "did": [
+     "took the Rabbit's Tooth"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster"
+    ],
+    "candles": 1,
+    "flames": 6
    },
    {
-    "at": 50,
-    "learned": "Kore: Gale Knot"
+    "n": 9,
+    "name": "Hollow Stump",
+    "xp": 85,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster"
+    ],
+    "candles": 1,
+    "flames": 6
    },
    {
-    "at": 70,
-    "learned": "Io: Eager Hands"
-   },
-   {
-    "at": 70,
-    "learned": "Kore: Thorn Waltz"
-   },
-   {
-    "at": 70,
-    "note": "the Silver Thimble passes to Kore"
-   },
-   {
-    "at": 70,
-    "built": 2,
-    "ok": true,
-    "pieces": [
-     "Briar crowns",
-     "Galaxy pot",
-     "Brass crescents",
-     "Bowl of moonstones",
-     "Candle",
-     "Candle"
-    ]
-   },
-   {
-    "at": 105,
-    "learned": "Io: Long Reach"
-   },
-   {
-    "at": 105,
-    "learned": "Kore: Long Reach"
-   },
-   {
-    "at": 120,
-    "learned": "Io: Hearthheart"
-   },
-   {
-    "at": 120,
-    "learned": "Io: Moon's Tithe"
-   },
-   {
-    "at": 120,
-    "learned": "Io: Rootsnare"
-   },
-   {
-    "at": 120,
-    "learned": "Kore: Hearthheart"
-   },
-   {
-    "at": 120,
-    "learned": "Kore: Moon's Tithe"
-   },
-   {
-    "at": 140,
-    "learned": "Kore: Eager Hands"
-   },
-   {
-    "at": 140,
-    "learned": "Kore: Rootsnare"
-   },
-   {
-    "at": 195,
-    "built": 3,
-    "ok": true,
-    "pieces": [
+    "n": 10,
+    "name": "camp altar 7",
+    "xp": 85,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Moonstones"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "level 2, new Potion bottle, new Moonstones",
+     "line": "SET (2 pieces changed; level 2, new Potion bottle, new Moonstones)"
+    },
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster",
      "Potion bottle",
-     "Splintered shards",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 11,
+    "name": "Lantern Mesa",
+    "xp": 105,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Emberleaf for good"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 12,
+    "name": "Leather Bracers",
+    "xp": 105,
+    "level": 2,
+    "did": [
+     "took the Leather Bracers",
+     "Io wears the Leather Bracers"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 13,
+    "name": "Thornroot",
+    "xp": 120,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 14,
+    "name": "Briar Sickle",
+    "xp": 120,
+    "level": 2,
+    "did": [
+     "took the Briar Sickle",
+     "Kore wears the Briar Sickle"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 15,
+    "name": "camp altar 5",
+    "xp": 120,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Briar crowns"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "new Briar crowns",
+     "line": "SET (2 pieces changed; new Briar crowns)"
+    },
+    "altar": [
+     "Briar crowns",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 16,
+    "name": "Starfall Observatory",
+    "xp": 140,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "Kore learns Gale Knot for good"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 17,
+    "name": "Brass crescents",
+    "xp": 140,
+    "level": 2,
+    "did": [
+     "took the Brass crescents"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 18,
+    "name": "Elderhollow",
+    "xp": 160,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Bramble Cradle for good",
+     "Io learns Long Reach for good",
+     "Kore learns Long Reach for good"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 19,
+    "name": "Silver Thimble",
+    "xp": 160,
+    "level": 2,
+    "did": [
+     "took the Silver Thimble",
+     "Io wears the Silver Thimble"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 20,
+    "name": "Glowcap",
+    "xp": 175,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Briar crowns",
+     "Crystal cluster",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 21,
+    "name": "camp altar 4",
+    "xp": 175,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Galaxy pot"
+    ],
+    "set": {
+     "changed": 4,
+     "why": "new Brass crescents, new Galaxy pot",
+     "line": "SET (4 pieces changed; new Brass crescents, new Galaxy pot)"
+    },
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 22,
+    "name": "Wellstair",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Evergreen for good",
+     "Kore learns Thorn Waltz for good",
+     "LEVEL 3 (bar filled)"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 23,
+    "name": "Bowl of moonstones",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Bowl of moonstones"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 24,
+    "name": "Veilfall",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Kore learns Evergreen for good"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 25,
+    "name": "Galaxy jar",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Galaxy jar"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8
+   },
+   {
+    "n": 26,
+    "name": "camp altar 3",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Splintered shards"
+    ],
+    "set": {
+     "changed": 5,
+     "why": "level 3, new Bowl of moonstones, new Galaxy jar, new Splintered shards",
+     "line": "SET (5 pieces changed; level 3, new Bowl of moonstones, new Galaxy jar, new Splintered shards)"
+    },
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
      "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
+   },
+   {
+    "n": 27,
+    "name": "Borrowed Flame",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)",
+     "Io learns Eager Hands for good",
+     "Io learns Moon's Tithe for good",
+     "Io learns Hearthheart for good",
+     "Kore learns Moon's Tithe for good",
+     "Kore learns Hearthheart for good"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
+   },
+   {
+    "n": 28,
+    "name": "Briar Bell",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Brass crescents",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
+   },
+   {
+    "n": 29,
+    "name": "camp altar 8",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Little crescent knives"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "new Little crescent knives",
+     "line": "SET (2 pieces changed; new Little crescent knives)"
+    },
+    "altar": [
      "Little crescent knives",
-     "Candle",
-     "Candle",
-     "Candle"
-    ]
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
    },
    {
-    "at": 245,
-    "learned": "Io: Tidewhisper"
+    "n": 30,
+    "name": "Glasswater",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)",
+     "Io learns Rootsnare for good"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
    },
    {
-    "at": 245,
-    "learned": "Io: Waken the Blade"
+    "n": 31,
+    "name": "Windneedle",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Tidewhisper for good",
+     "Kore learns Rootsnare for good"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
    },
    {
-    "at": 245,
-    "learned": "Kore: Waken the Blade"
+    "n": 32,
+    "name": "Weaver's",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)",
+     "Io learns Waken the Blade for good",
+     "Kore learns Waken the Blade for good",
+     "Kore learns Last Laugh for good"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
    },
    {
-    "at": 280,
-    "learned": "Kore: Last Laugh"
+    "n": 33,
+    "name": "Star Orrery",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
    },
    {
-    "at": 295,
-    "learned": "Io: Evergreen"
+    "n": 34,
+    "name": "Sky Garden",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
    },
    {
-    "at": 330,
-    "learned": "Kore: Evergreen"
+    "n": 35,
+    "name": "Alderroot",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
+   },
+   {
+    "n": 36,
+    "name": "camp altar 2",
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones"
+    ],
+    "candles": 3,
+    "flames": 10
+   },
+   {
+    "n": 37,
+    "name": "the great altar",
+    "xp": 180,
+    "level": 4,
+    "did": [
+     "lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "level 4",
+     "line": "SET there and then"
+    },
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones",
+     "Lilac blossom"
+    ],
+    "candles": 4,
+    "flames": 12
+   },
+   {
+    "n": 38,
+    "name": "out",
+    "xp": 180,
+    "level": 4,
+    "did": [
+     "out over the eased edge: the end card"
+    ],
+    "set": null,
+    "altar": [
+     "Little crescent knives",
+     "Galaxy pot",
+     "Galaxy jar",
+     "Splintered shards",
+     "Bowl of moonstones",
+     "Lilac blossom"
+    ],
+    "candles": 4,
+    "flames": 12
    }
-  ]
- },
- "lightWith": {
-  "io": {
-   "flames": 10,
-   "allPassives": 35,
-   "mostAtOnce": {
-    "list": [
-     "Eager Hands 3",
-     "Waken the Blade 3",
-     "Moon's Tithe 4"
+  ],
+  "sets": 7,
+  "left": [],
+  "end": {
+   "level": 4,
+   "xp": 180,
+   "flames": 12,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Emberleaf",
+     "Bramble Cradle",
+     "Long Reach",
+     "Evergreen",
+     "Eager Hands",
+     "Moon's Tithe",
+     "Hearthheart",
+     "Rootsnare",
+     "Tidewhisper",
+     "Waken the Blade"
     ],
-    "used": 10
-   },
-   "everyFlameUsed": [
-    {
-     "list": [
-      "Eager Hands 3",
-      "Waken the Blade 3",
-      "Moon's Tithe 4"
-     ],
-     "used": 10
-    },
-    {
-     "list": [
-      "Eager Hands 3",
-      "Green Hands 3",
-      "Moon's Tithe 4"
-     ],
-     "used": 10
-    },
-    {
-     "list": [
-      "Waken the Blade 3",
-      "Green Hands 3",
-      "Moon's Tithe 4"
-     ],
-     "used": 10
-    },
-    {
-     "list": [
-      "Eager Hands 3",
-      "Waken the Blade 3",
-      "Hearthheart 4"
-     ],
-     "used": 10
-    }
-   ],
-   "cannotLight": [
-    "Evergreen"
-   ]
-  },
-  "kore": {
-   "flames": 10,
-   "allPassives": 38,
-   "mostAtOnce": {
-    "list": [
-     "Eager Hands 3",
-     "Waken the Blade 3",
-     "Moon's Tithe 4"
-    ],
-    "used": 10
-   },
-   "everyFlameUsed": [
-    {
-     "list": [
-      "Moon's Tithe 4",
-      "Last Laugh 6"
-     ],
-     "used": 10
-    },
-    {
-     "list": [
-      "Hearthheart 4",
-      "Last Laugh 6"
-     ],
-     "used": 10
-    },
-    {
-     "list": [
-      "Eager Hands 3",
-      "Waken the Blade 3",
-      "Moon's Tithe 4"
-     ],
-     "used": 10
-    },
-    {
-     "list": [
-      "Eager Hands 3",
-      "Waken the Blade 3",
-      "Hearthheart 4"
-     ],
-     "used": 10
-    }
-   ],
-   "cannotLight": [
-    "Evergreen"
-   ]
+    "kore": [
+     "Gale Knot",
+     "Long Reach",
+     "Thorn Waltz",
+     "Evergreen",
+     "Moon's Tithe",
+     "Hearthheart",
+     "Rootsnare",
+     "Waken the Blade",
+     "Last Laugh"
+    ]
+   }
   }
- },
- "level4": {
-  "level": 3,
-  "xp": 400,
-  "xpNeeded": 360,
-  "ready": false,
-  "needsLand": "Mirrormere"
  }
 }

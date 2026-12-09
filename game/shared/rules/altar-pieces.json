@@ -1,10 +1,10 @@
 {
-  "_about": "What each kind of altar piece gives when it is placed on a level's altar. Where it sits does not matter, only the kind. 'fine' pieces are the finer versions, allowed from the level in levels.json 'fineFrom'. Gives: flames (candle budget for passives), light (health), strength (blade attacks), magic (spells), resolve, witching (% faster Witching Hour), healing (% stronger heals). Altars of Thariea: a candle gives 1 flame and a tall candle 2 (a PROPOSAL, Dec 9; Eleven Altars: 2 and 3), now that every level needs its own candles. What a candle counts as is still open (Christopher: \"I don't know what the candles will count as\").",
+  "_about": "What each kind of altar piece gives when it is placed on a level's altar. Where it sits does not matter, only the kind. 'fine' pieces are the finer versions, allowed from the level in levels.json 'fineFrom'. Gives: flames (candle budget for passives), light (health), strength (blade attacks), magic (spells), resolve, witching (% faster Witching Hour), healing (% stronger heals). Altars of Thariea: a candle gives 2 flames (a PROPOSAL, step 3b, Dec 9: so flames are 6, 8, 10, 12 at levels 1 to 4 with the witches' own 4; Eleven Altars: 2) and a tall candle 2, now that every level needs its own candles. What a candle counts as is still open (Christopher: \"I don't know what the candles will count as\").",
   "candle": {
     "name": "Candle",
     "group": "candles",
     "gives": {
-      "flames": 1
+      "flames": 2
     }
   },
   "tallCandle": {

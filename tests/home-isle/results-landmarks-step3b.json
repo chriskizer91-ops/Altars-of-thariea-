@@ -1,0 +1,2560 @@
+{
+ "sizes": [
+  {
+   "name": "Moonstair",
+   "at": [
+    39.3,
+    139.3
+   ],
+   "ground": 6.49,
+   "width": 13.69,
+   "depth": 13.8,
+   "height": 41.98,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Windneedle",
+   "at": [
+    -85,
+    37.3
+   ],
+   "ground": 3.8,
+   "width": 13.93,
+   "depth": 13.8,
+   "height": 75.48,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Updraft well (needle)",
+   "at": [
+    -76,
+    35.3
+   ],
+   "ground": 4.3,
+   "width": 5.79,
+   "depth": 5.77,
+   "height": 1.78,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Updraft well (needle)",
+   "at": [
+    -91,
+    45.3
+   ],
+   "ground": 3.5,
+   "width": 5.79,
+   "depth": 5.77,
+   "height": 1.78,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Updraft well (moonstair)",
+   "at": [
+    30.3,
+    133.3
+   ],
+   "ground": 6.62,
+   "width": 5.79,
+   "depth": 5.77,
+   "height": 1.78,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Updraft well (garden)",
+   "at": [
+    81.3,
+    36.7
+   ],
+   "ground": 6.12,
+   "width": 5.79,
+   "depth": 5.77,
+   "height": 1.78,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "The Drift 1",
+   "at": [
+    45.2,
+    120.2
+   ],
+   "ground": 38.12,
+   "width": 19.14,
+   "depth": 20.16,
+   "height": 21.62,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "The Drift 2",
+   "at": [
+    32.7,
+    110
+   ],
+   "ground": 49.12,
+   "width": 17.11,
+   "depth": 16.84,
+   "height": 18.68,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "The Drift 3",
+   "at": [
+    46.7,
+    97.3
+   ],
+   "ground": 58.12,
+   "width": 21.81,
+   "depth": 21.76,
+   "height": 24.81,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "The Drift 4",
+   "at": [
+    34.7,
+    83.3
+   ],
+   "ground": 68.12,
+   "width": 17.61,
+   "depth": 17.03,
+   "height": 18.04,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "The Drift 5",
+   "at": [
+    57.6,
+    85.4
+   ],
+   "ground": 78.12,
+   "width": 19.16,
+   "depth": 19.89,
+   "height": 21.88,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Sky Garden",
+   "at": [
+    39.3,
+    56.7
+   ],
+   "ground": 90.12,
+   "width": 45.48,
+   "depth": 46.88,
+   "height": 39.75,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Hidden Library",
+   "at": [
+    -210.8,
+    -153.7
+   ],
+   "ground": 3.7,
+   "width": 45.56,
+   "depth": 45.95,
+   "height": 12.01,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Elderhollow",
+   "at": [
+    -45,
+    -181.7
+   ],
+   "ground": 5.62,
+   "width": 35.92,
+   "depth": 38.17,
+   "height": 49.68,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Thimble Cottage",
+   "at": [
+    101.7,
+    175
+   ],
+   "ground": 9.39,
+   "width": 16.12,
+   "depth": 12.77,
+   "height": 9.4,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Wellstair",
+   "at": [
+    -131.7,
+    195
+   ],
+   "ground": 10.63,
+   "width": 20.8,
+   "depth": 20.8,
+   "height": 15.87,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Starfall Observatory",
+   "at": [
+    170.7,
+    -30.7
+   ],
+   "ground": 13.11,
+   "width": 26.04,
+   "depth": 25.54,
+   "height": 11.59,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Lantern Mesa beacon",
+   "at": [
+    210.7,
+    -7.3
+   ],
+   "ground": 20.17,
+   "width": 2.2,
+   "depth": 1.92,
+   "height": 7.62,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Moon Circle Altar",
+   "at": [
+    0,
+    156.7
+   ],
+   "ground": 4.04,
+   "width": 7.54,
+   "depth": 6.95,
+   "height": 3.55,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Rootcradle Altar",
+   "at": [
+    -36.7,
+    -100
+   ],
+   "ground": 6.76,
+   "width": 7.52,
+   "depth": 8.01,
+   "height": 3.89,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Hollow Stump Altar",
+   "at": [
+    83.3,
+    26.7
+   ],
+   "ground": 5.12,
+   "width": 7.94,
+   "depth": 7.72,
+   "height": 3.31,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Glowcap Altar",
+   "at": [
+    -173.3,
+    -26.7
+   ],
+   "ground": 5.64,
+   "width": 6.76,
+   "depth": 6.62,
+   "height": 4.8,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Thornroot Altar",
+   "at": [
+    156.7,
+    -110
+   ],
+   "ground": 7.91,
+   "width": 7.14,
+   "depth": 7.16,
+   "height": 3.85,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Borrowed Flame Altar",
+   "at": [
+    -13.3,
+    -206.7
+   ],
+   "ground": 5.29,
+   "width": 7.75,
+   "depth": 7.38,
+   "height": 3.18,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Briar Bell Altar",
+   "at": [
+    -100,
+    140
+   ],
+   "ground": 6.19,
+   "width": 8.03,
+   "depth": 7.11,
+   "height": 4.65,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Glasswater Altar",
+   "at": [
+    -140,
+    -67
+   ],
+   "ground": 4.76,
+   "width": 8.85,
+   "depth": 7.18,
+   "height": 3.48,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Weaver's Altar",
+   "at": [
+    66.7,
+    200
+   ],
+   "ground": 9.12,
+   "width": 7.05,
+   "depth": 6.65,
+   "height": 3.28,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Star Orrery Altar",
+   "at": [
+    100,
+    -200
+   ],
+   "ground": 7.84,
+   "width": 7.72,
+   "depth": 6.47,
+   "height": 3.61,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Alderroot Altar",
+   "at": [
+    -186.7,
+    156.7
+   ],
+   "ground": 7.56,
+   "width": 7.78,
+   "depth": 7.39,
+   "height": 3.42,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "ea_sizes": {
+  "Moonstair": {
+   "width": 13.8,
+   "depth": 13.68,
+   "height": 41.98,
+   "tris": 99072
+  },
+  "Windneedle": {
+   "width": 14.04,
+   "depth": 13.09,
+   "height": 75.47,
+   "tris": 45812
+  },
+  "Updraft well": {
+   "width": 5.79,
+   "depth": 5.77,
+   "height": 1.78,
+   "tris": 1808
+  },
+  "The Drift 1": {
+   "width": 19.14,
+   "depth": 20.16,
+   "height": 21.62,
+   "tris": 18250
+  },
+  "The Drift 2": {
+   "width": 17.11,
+   "depth": 16.84,
+   "height": 18.68,
+   "tris": 16104
+  },
+  "The Drift 3": {
+   "width": 21.81,
+   "depth": 21.76,
+   "height": 24.81,
+   "tris": 19092
+  },
+  "The Drift 4": {
+   "width": 17.61,
+   "depth": 17.03,
+   "height": 18.04,
+   "tris": 17994
+  },
+  "The Drift 5": {
+   "width": 19.16,
+   "depth": 19.89,
+   "height": 21.88,
+   "tris": 17270
+  },
+  "Sky Garden": {
+   "width": 45.48,
+   "depth": 46.88,
+   "height": 39.75,
+   "tris": 164518
+  },
+  "Hidden Library": {
+   "width": 45.56,
+   "depth": 45.95,
+   "height": 34.02,
+   "tris": 70844
+  },
+  "Elderhollow": {
+   "width": 35.92,
+   "depth": 38.17,
+   "height": 49.68,
+   "tris": 88577
+  },
+  "Thimble Cottage": {
+   "width": 16.12,
+   "depth": 12.77,
+   "height": 9.4,
+   "tris": 79650
+  },
+  "Wellstair": {
+   "width": 20.8,
+   "depth": 20.8,
+   "height": 15.87,
+   "tris": 144080
+  },
+  "Starfall Observatory": {
+   "width": 26.07,
+   "depth": 25.46,
+   "height": 11.63,
+   "tris": 249932
+  },
+  "Lantern Mesa beacon": {
+   "width": 2.2,
+   "depth": 1.92,
+   "height": 7.62,
+   "tris": 4256
+  },
+  "Moon Circle Altar": {
+   "width": 7.54,
+   "depth": 6.95,
+   "height": 3.55,
+   "tris": 74691
+  },
+  "Rootcradle Altar": {
+   "width": 7.52,
+   "depth": 8.01,
+   "height": 3.89,
+   "tris": 73676
+  },
+  "Hollow Stump Altar": {
+   "width": 7.94,
+   "depth": 7.72,
+   "height": 3.31,
+   "tris": 69128
+  },
+  "Glowcap Altar": {
+   "width": 6.76,
+   "depth": 6.62,
+   "height": 4.8,
+   "tris": 71926
+  },
+  "Thornroot Altar": {
+   "width": 7.14,
+   "depth": 7.16,
+   "height": 3.85,
+   "tris": 76950
+  },
+  "Borrowed Flame Altar": {
+   "width": 7.75,
+   "depth": 7.38,
+   "height": 3.18,
+   "tris": 80904
+  },
+  "Briar Bell Altar": {
+   "width": 8.03,
+   "depth": 7.11,
+   "height": 4.65,
+   "tris": 59218
+  },
+  "Glasswater Altar": {
+   "width": 8.85,
+   "depth": 7.18,
+   "height": 3.48,
+   "tris": 30840
+  },
+  "Weaver's Altar": {
+   "width": 7.05,
+   "depth": 6.65,
+   "height": 3.28,
+   "tris": 49820
+  },
+  "Star Orrery Altar": {
+   "width": 7.72,
+   "depth": 6.47,
+   "height": 3.61,
+   "tris": 38642
+  },
+  "Alderroot Altar": {
+   "width": 7.78,
+   "depth": 7.39,
+   "height": 3.42,
+   "tris": 42683
+  }
+ },
+ "summary": [
+  {
+   "name": "Moonstair",
+   "x": 39.33,
+   "z": 139.33,
+   "y": 6.49,
+   "rot": 0,
+   "w": 13.69,
+   "d": 13.8,
+   "h": 41.98,
+   "top": 47.98,
+   "bottom": 6,
+   "tris": 99072,
+   "lodTris": [
+    21943,
+    4693,
+    1073
+   ],
+   "ms": 400,
+   "cols": 243
+  },
+  {
+   "name": "Windneedle",
+   "x": -85,
+   "z": 37.33,
+   "y": 3.8,
+   "rot": 0,
+   "w": 13.93,
+   "d": 13.8,
+   "h": 75.48,
+   "top": 76.9,
+   "bottom": 1.42,
+   "tris": 45812,
+   "lodTris": [
+    7717,
+    2291,
+    488
+   ],
+   "ms": 143,
+   "cols": 8
+  },
+  {
+   "name": "Updraft well (needle)",
+   "x": -76,
+   "z": 35.33,
+   "y": 4.3,
+   "rot": 0,
+   "w": 5.79,
+   "d": 5.77,
+   "h": 1.78,
+   "top": 5.81,
+   "bottom": 4.03,
+   "tris": 1808,
+   "lodTris": [
+    502,
+    174,
+    37
+   ],
+   "ms": 11,
+   "cols": 1
+  },
+  {
+   "name": "Updraft well (needle)",
+   "x": -91,
+   "z": 45.33,
+   "y": 3.5,
+   "rot": 0,
+   "w": 5.79,
+   "d": 5.77,
+   "h": 1.78,
+   "top": 5.01,
+   "bottom": 3.24,
+   "tris": 1808,
+   "lodTris": [
+    502,
+    174,
+    37
+   ],
+   "ms": 6,
+   "cols": 1
+  },
+  {
+   "name": "Updraft well (moonstair)",
+   "x": 30.33,
+   "z": 133.33,
+   "y": 6.62,
+   "rot": 0,
+   "w": 5.79,
+   "d": 5.77,
+   "h": 1.78,
+   "top": 8.14,
+   "bottom": 6.36,
+   "tris": 1808,
+   "lodTris": [
+    502,
+    174,
+    37
+   ],
+   "ms": 7,
+   "cols": 1
+  },
+  {
+   "name": "Updraft well (garden)",
+   "x": 81.33,
+   "z": 36.67,
+   "y": 6.12,
+   "rot": 0,
+   "w": 5.79,
+   "d": 5.77,
+   "h": 1.78,
+   "top": 7.64,
+   "bottom": 5.86,
+   "tris": 1808,
+   "lodTris": [
+    502,
+    174,
+    37
+   ],
+   "ms": 7,
+   "cols": 1
+  },
+  {
+   "name": "The Drift 1",
+   "x": 45.16,
+   "z": 120.2,
+   "y": 38.12,
+   "rot": 3.142,
+   "w": 19.14,
+   "d": 20.16,
+   "h": 21.62,
+   "top": 44.8,
+   "bottom": 23.19,
+   "tris": 18250,
+   "lodTris": [
+    6944,
+    1124,
+    330
+   ],
+   "ms": 49,
+   "cols": 3
+  },
+  {
+   "name": "The Drift 2",
+   "x": 32.67,
+   "z": 110,
+   "y": 49.12,
+   "rot": 2.442,
+   "w": 17.11,
+   "d": 16.84,
+   "h": 18.68,
+   "top": 54.93,
+   "bottom": 36.24,
+   "tris": 16104,
+   "lodTris": [
+    9954,
+    996,
+    245
+   ],
+   "ms": 48,
+   "cols": 3
+  },
+  {
+   "name": "The Drift 3",
+   "x": 46.67,
+   "z": 97.33,
+   "y": 58.12,
+   "rot": 1.742,
+   "w": 21.81,
+   "d": 21.76,
+   "h": 24.81,
+   "top": 66.81,
+   "bottom": 42,
+   "tris": 19092,
+   "lodTris": [
+    10170,
+    1240,
+    353
+   ],
+   "ms": 41,
+   "cols": 3
+  },
+  {
+   "name": "The Drift 4",
+   "x": 34.67,
+   "z": 83.33,
+   "y": 68.12,
+   "rot": 1.042,
+   "w": 17.61,
+   "d": 17.03,
+   "h": 18.04,
+   "top": 73.19,
+   "bottom": 55.15,
+   "tris": 17994,
+   "lodTris": [
+    9461,
+    1078,
+    272
+   ],
+   "ms": 35,
+   "cols": 3
+  },
+  {
+   "name": "The Drift 5",
+   "x": 57.59,
+   "z": 85.35,
+   "y": 78.12,
+   "rot": 0.342,
+   "w": 19.16,
+   "d": 19.89,
+   "h": 21.88,
+   "top": 85.82,
+   "bottom": 63.94,
+   "tris": 17270,
+   "lodTris": [
+    8018,
+    1053,
+    278
+   ],
+   "ms": 36,
+   "cols": 3
+  },
+  {
+   "name": "Sky Garden",
+   "x": 39.33,
+   "z": 56.67,
+   "y": 90.12,
+   "rot": -0.358,
+   "w": 45.48,
+   "d": 46.88,
+   "h": 39.75,
+   "top": 102.3,
+   "bottom": 62.56,
+   "tris": 164518,
+   "lodTris": [
+    66018,
+    5612,
+    1438
+   ],
+   "ms": 416,
+   "cols": 27
+  },
+  {
+   "name": "Hidden Library",
+   "x": -210.81,
+   "z": -153.66,
+   "y": 3.7,
+   "rot": 0,
+   "w": 45.56,
+   "d": 45.95,
+   "h": 12.01,
+   "top": 19.12,
+   "bottom": 7.1,
+   "tris": 72200,
+   "lodTris": [
+    28134,
+    8332,
+    950
+   ],
+   "ms": 174,
+   "cols": 14
+  },
+  {
+   "name": "Elderhollow",
+   "x": -45,
+   "z": -181.67,
+   "y": 5.62,
+   "rot": 0,
+   "w": 35.92,
+   "d": 38.17,
+   "h": 49.68,
+   "top": 54.7,
+   "bottom": 5.02,
+   "tris": 88578,
+   "lodTris": [
+    61712,
+    15213,
+    2636
+   ],
+   "ms": 306,
+   "cols": 220
+  },
+  {
+   "name": "Thimble Cottage",
+   "x": 101.67,
+   "z": 175,
+   "y": 9.39,
+   "rot": 4.712,
+   "w": 16.12,
+   "d": 12.77,
+   "h": 9.4,
+   "top": 18.61,
+   "bottom": 9.21,
+   "tris": 79650,
+   "lodTris": [
+    14929,
+    3180,
+    139
+   ],
+   "ms": 192,
+   "cols": 13
+  },
+  {
+   "name": "Wellstair",
+   "x": -131.67,
+   "z": 195,
+   "y": 10.63,
+   "rot": 0,
+   "w": 20.8,
+   "d": 20.8,
+   "h": 15.87,
+   "top": 14.05,
+   "bottom": -1.82,
+   "tris": 144080,
+   "lodTris": [
+    11774,
+    1286,
+    600
+   ],
+   "ms": 363,
+   "cols": 70
+  },
+  {
+   "name": "Starfall Observatory",
+   "x": 170.67,
+   "z": -30.67,
+   "y": 13.11,
+   "rot": 0.433,
+   "w": 26.04,
+   "d": 25.54,
+   "h": 11.59,
+   "top": 24.21,
+   "bottom": 12.62,
+   "tris": 249932,
+   "lodTris": [
+    27265,
+    3001,
+    695
+   ],
+   "ms": 604,
+   "cols": 36
+  },
+  {
+   "name": "Lantern Mesa beacon",
+   "x": 210.67,
+   "z": -7.33,
+   "y": 20.17,
+   "rot": 0,
+   "w": 2.2,
+   "d": 1.92,
+   "h": 7.62,
+   "top": 27.49,
+   "bottom": 19.87,
+   "tris": 4256,
+   "lodTris": [
+    451,
+    61,
+    14
+   ],
+   "ms": 10,
+   "cols": 1
+  },
+  {
+   "name": "Moon Circle Altar",
+   "x": 0,
+   "z": 156.67,
+   "y": 4.04,
+   "rot": 0,
+   "w": 7.54,
+   "d": 6.95,
+   "h": 3.55,
+   "top": 7.23,
+   "bottom": 3.68,
+   "tris": 74691,
+   "lodTris": [
+    16730,
+    328,
+    36
+   ],
+   "ms": 114,
+   "cols": 0
+  },
+  {
+   "name": "Rootcradle Altar",
+   "x": -36.67,
+   "z": -100,
+   "y": 6.76,
+   "rot": 2.342,
+   "w": 7.52,
+   "d": 8.01,
+   "h": 3.89,
+   "top": 10.41,
+   "bottom": 6.52,
+   "tris": 73676,
+   "lodTris": [
+    12786,
+    337,
+    18
+   ],
+   "ms": 115,
+   "cols": 0
+  },
+  {
+   "name": "Hollow Stump Altar",
+   "x": 83.33,
+   "z": 26.67,
+   "y": 5.12,
+   "rot": 4.342,
+   "w": 7.94,
+   "d": 7.72,
+   "h": 3.31,
+   "top": 8.29,
+   "bottom": 4.98,
+   "tris": 69128,
+   "lodTris": [
+    9727,
+    316,
+    27
+   ],
+   "ms": 71,
+   "cols": 0
+  },
+  {
+   "name": "Glowcap Altar",
+   "x": -173.33,
+   "z": -26.67,
+   "y": 5.64,
+   "rot": 1.342,
+   "w": 6.76,
+   "d": 6.62,
+   "h": 4.8,
+   "top": 10.34,
+   "bottom": 5.54,
+   "tris": 71926,
+   "lodTris": [
+    9331,
+    330,
+    62
+   ],
+   "ms": 66,
+   "cols": 0
+  },
+  {
+   "name": "Thornroot Altar",
+   "x": 156.67,
+   "z": -110,
+   "y": 7.91,
+   "rot": 0.542,
+   "w": 7.14,
+   "d": 7.16,
+   "h": 3.85,
+   "top": 11.63,
+   "bottom": 7.78,
+   "tris": 76950,
+   "lodTris": [
+    16200,
+    219,
+    46
+   ],
+   "ms": 111,
+   "cols": 0
+  },
+  {
+   "name": "Borrowed Flame Altar",
+   "x": -13.33,
+   "z": -206.67,
+   "y": 5.29,
+   "rot": 0.065,
+   "w": 7.75,
+   "d": 7.38,
+   "h": 3.18,
+   "top": 8.39,
+   "bottom": 5.21,
+   "tris": 80904,
+   "lodTris": [
+    9200,
+    221,
+    24
+   ],
+   "ms": 93,
+   "cols": 0
+  },
+  {
+   "name": "Briar Bell Altar",
+   "x": -100,
+   "z": 140,
+   "y": 6.19,
+   "rot": 2.522,
+   "w": 8.03,
+   "d": 7.11,
+   "h": 4.65,
+   "top": 10.76,
+   "bottom": 6.11,
+   "tris": 59218,
+   "lodTris": [
+    7664,
+    497,
+    22
+   ],
+   "ms": 113,
+   "cols": 0
+  },
+  {
+   "name": "Glasswater Altar",
+   "x": -140,
+   "z": -67,
+   "y": 4.76,
+   "rot": 4.713,
+   "w": 8.85,
+   "d": 7.18,
+   "h": 3.48,
+   "top": 8.17,
+   "bottom": 4.68,
+   "tris": 30840,
+   "lodTris": [
+    5190,
+    127,
+    15
+   ],
+   "ms": 45,
+   "cols": 0
+  },
+  {
+   "name": "Weaver's Altar",
+   "x": 66.67,
+   "z": 200,
+   "y": 9.12,
+   "rot": 3.464,
+   "w": 7.05,
+   "d": 6.65,
+   "h": 3.28,
+   "top": 12.33,
+   "bottom": 9.05,
+   "tris": 49820,
+   "lodTris": [
+    7644,
+    134,
+    24
+   ],
+   "ms": 76,
+   "cols": 0
+  },
+  {
+   "name": "Star Orrery Altar",
+   "x": 100,
+   "z": -200,
+   "y": 7.84,
+   "rot": 5.82,
+   "w": 7.72,
+   "d": 6.47,
+   "h": 3.61,
+   "top": 11.38,
+   "bottom": 7.78,
+   "tris": 38642,
+   "lodTris": [
+    5175,
+    243,
+    22
+   ],
+   "ms": 63,
+   "cols": 0
+  },
+  {
+   "name": "Alderroot Altar",
+   "x": -186.67,
+   "z": 156.67,
+   "y": 7.56,
+   "rot": 2.269,
+   "w": 7.78,
+   "d": 7.39,
+   "h": 3.42,
+   "top": 10.84,
+   "bottom": 7.42,
+   "tris": 42683,
+   "lodTris": [
+    9155,
+    258,
+    30
+   ],
+   "ms": 65,
+   "cols": 0
+  }
+ ],
+ "nudges": [
+  {
+   "what": "The Drift 1",
+   "from": [
+    44,
+    124
+   ],
+   "to": [
+    45.16,
+    120.2
+   ],
+   "metres": 4
+  },
+  {
+   "what": "The Drift 5",
+   "from": [
+    48.67,
+    71.33
+   ],
+   "to": [
+    57.59,
+    85.35
+   ],
+   "metres": 16.6
+  },
+  {
+   "what": "Updraft well (needle)",
+   "from": [
+    -82,
+    36.67
+   ],
+   "to": [
+    -76,
+    35.33
+   ],
+   "metres": 6.1
+  },
+  {
+   "what": "Updraft well (needle)",
+   "from": [
+    -87,
+    40
+   ],
+   "to": [
+    -91,
+    45.33
+   ],
+   "metres": 6.7
+  },
+  {
+   "what": "Updraft well (moonstair)",
+   "from": [
+    36.33,
+    137.33
+   ],
+   "to": [
+    30.33,
+    133.33
+   ],
+   "metres": 7.2
+  },
+  {
+   "what": "Updraft well (garden)",
+   "from": [
+    53.33,
+    50
+   ],
+   "to": [
+    81.33,
+    36.67
+   ],
+   "metres": 31
+  },
+  {
+   "what": "Hidden Library (the cave behind the falls)",
+   "from": [
+    -203.16,
+    -147.22
+   ],
+   "to": [
+    -210.81,
+    -153.66
+   ],
+   "metres": 10
+  }
+ ],
+ "wells": [
+  {
+   "of": "needle",
+   "x": -76,
+   "z": 35.33,
+   "ground": 4.3,
+   "top": 80.3
+  },
+  {
+   "of": "needle",
+   "x": -91,
+   "z": 45.33,
+   "ground": 3.5,
+   "top": 80.3
+  },
+  {
+   "of": "moonstair",
+   "x": 30.33,
+   "z": 133.33,
+   "ground": 6.62,
+   "top": 50.12
+  },
+  {
+   "of": "garden",
+   "x": 81.33,
+   "z": 36.67,
+   "ground": 6.12,
+   "top": 110.12
+  }
+ ],
+ "library": {
+  "x": -210.80700130508907,
+  "z": -153.6620361867417,
+  "r": 14,
+  "floor": 3.7,
+  "lidY": 14
+ },
+ "moonstair_foot": 6.4892048835754395,
+ "start": {
+  "x": 0,
+  "z": 175,
+  "yaw": 3.141592653589793
+ },
+ "walls": [
+  {
+   "name": "Moonstair",
+   "from": [
+    29,
+    148.8
+   ],
+   "nearest": 6.83,
+   "at": [
+    33.59,
+    143.32,
+    6.49
+   ],
+   "ground0": 6.43,
+   "maxY": 6.49
+  },
+  {
+   "name": "Windneedle",
+   "from": [
+    -72.7,
+    44
+   ],
+   "nearest": 6.45,
+   "at": [
+    -78.4,
+    37.91,
+    4.3
+   ],
+   "ground0": 3.8,
+   "maxY": 4.3
+  },
+  {
+   "name": "Elderhollow",
+   "from": [
+    -48.4,
+    -195.3
+   ],
+   "nearest": 7.23,
+   "at": [
+    -47.8,
+    -188.36,
+    5.62
+   ],
+   "ground0": 5.62,
+   "maxY": 5.62
+  },
+  {
+   "name": "Thimble Cottage",
+   "from": [
+    115.7,
+    175
+   ],
+   "nearest": 3.37,
+   "at": [
+    105.03,
+    175,
+    9.39
+   ],
+   "ground0": 9.39,
+   "maxY": 9.39
+  },
+  {
+   "name": "Starfall Observatory",
+   "from": [
+    178.2,
+    -18.9
+   ],
+   "nearest": 8.3,
+   "at": [
+    175.69,
+    -24.04,
+    13.11
+   ],
+   "ground0": 13.1,
+   "maxY": 13.11
+  },
+  {
+   "name": "Wellstair",
+   "from": [
+    -137.5,
+    207.7
+   ],
+   "nearest": 7.26,
+   "at": [
+    -135.62,
+    201.09,
+    10.75
+   ],
+   "ground0": 10.64,
+   "maxY": 10.75
+  },
+  {
+   "name": "Moon Circle Altar",
+   "from": [
+    13.4,
+    160.8
+   ],
+   "nearest": 1.92,
+   "at": [
+    1.98,
+    156.83,
+    4.08
+   ],
+   "ground0": 4.11,
+   "maxY": 4.11
+  },
+  {
+   "name": "Thornroot Altar",
+   "from": [
+    161.7,
+    -97
+   ],
+   "nearest": 1.66,
+   "at": [
+    157.32,
+    -108.43,
+    7.95
+   ],
+   "ground0": 7.6,
+   "maxY": 7.95
+  }
+ ],
+ "stairs": {
+  "Moonstair": {
+   "foot": 6.49,
+   "top": 40.49,
+   "hop": {
+    "done": true,
+    "y": 7.83
+   },
+   "done": true,
+   "reachedPoint": 56,
+   "seconds": 14,
+   "at": [
+    37.22,
+    136.91,
+    40.49
+   ],
+   "ground": true,
+   "maxY": 40.49,
+   "minY": 7.14,
+   "stuckHalfSeconds": 0,
+   "events": [
+    {
+     "at": 0,
+     "t": 0.13,
+     "y": 7.85,
+     "ground": false
+    },
+    {
+     "at": 1,
+     "t": 0.4,
+     "y": 7.14,
+     "ground": true
+    },
+    {
+     "at": 2,
+     "t": 0.67,
+     "y": 7.73,
+     "ground": true
+    },
+    {
+     "at": 3,
+     "t": 0.9,
+     "y": 8.34,
+     "ground": true
+    },
+    {
+     "at": 4,
+     "t": 1.17,
+     "y": 8.96,
+     "ground": true
+    },
+    {
+     "at": 5,
+     "t": 1.43,
+     "y": 9.58,
+     "ground": true
+    },
+    {
+     "at": 6,
+     "t": 1.7,
+     "y": 10.2,
+     "ground": true
+    },
+    {
+     "at": 7,
+     "t": 1.93,
+     "y": 10.82,
+     "ground": true
+    },
+    {
+     "at": 8,
+     "t": 2.2,
+     "y": 11.43,
+     "ground": true
+    },
+    {
+     "at": 9,
+     "t": 2.47,
+     "y": 12.05,
+     "ground": true
+    },
+    {
+     "at": 10,
+     "t": 2.7,
+     "y": 12.67,
+     "ground": true
+    },
+    {
+     "at": 11,
+     "t": 2.97,
+     "y": 13.29,
+     "ground": true
+    },
+    {
+     "at": 12,
+     "t": 3.23,
+     "y": 13.91,
+     "ground": true
+    },
+    {
+     "at": 13,
+     "t": 3.47,
+     "y": 14.53,
+     "ground": true
+    },
+    {
+     "at": 14,
+     "t": 3.73,
+     "y": 15.14,
+     "ground": true
+    },
+    {
+     "at": 15,
+     "t": 4,
+     "y": 15.76,
+     "ground": true
+    },
+    {
+     "at": 16,
+     "t": 4.23,
+     "y": 16.38,
+     "ground": true
+    },
+    {
+     "at": 17,
+     "t": 4.5,
+     "y": 17,
+     "ground": true
+    },
+    {
+     "at": 18,
+     "t": 4.77,
+     "y": 17.62,
+     "ground": true
+    },
+    {
+     "at": 19,
+     "t": 5,
+     "y": 18.23,
+     "ground": true
+    },
+    {
+     "at": 20,
+     "t": 5.27,
+     "y": 18.85,
+     "ground": true
+    },
+    {
+     "at": 21,
+     "t": 5.5,
+     "y": 19.47,
+     "ground": true
+    },
+    {
+     "at": 22,
+     "t": 5.77,
+     "y": 20.09,
+     "ground": true
+    },
+    {
+     "at": 23,
+     "t": 6,
+     "y": 20.71,
+     "ground": true
+    },
+    {
+     "at": 24,
+     "t": 6.27,
+     "y": 21.33,
+     "ground": true
+    },
+    {
+     "at": 25,
+     "t": 6.5,
+     "y": 21.94,
+     "ground": true
+    },
+    {
+     "at": 26,
+     "t": 6.77,
+     "y": 22.56,
+     "ground": true
+    },
+    {
+     "at": 27,
+     "t": 7,
+     "y": 23.18,
+     "ground": true
+    },
+    {
+     "at": 28,
+     "t": 7.27,
+     "y": 23.8,
+     "ground": true
+    },
+    {
+     "at": 29,
+     "t": 7.5,
+     "y": 24.42,
+     "ground": true
+    },
+    {
+     "at": 30,
+     "t": 7.77,
+     "y": 25.03,
+     "ground": true
+    },
+    {
+     "at": 31,
+     "t": 8,
+     "y": 25.65,
+     "ground": true
+    },
+    {
+     "at": 32,
+     "t": 8.27,
+     "y": 26.27,
+     "ground": true
+    },
+    {
+     "at": 33,
+     "t": 8.5,
+     "y": 26.89,
+     "ground": true
+    },
+    {
+     "at": 34,
+     "t": 8.77,
+     "y": 27.51,
+     "ground": true
+    },
+    {
+     "at": 35,
+     "t": 9,
+     "y": 28.13,
+     "ground": true
+    },
+    {
+     "at": 36,
+     "t": 9.27,
+     "y": 28.74,
+     "ground": true
+    },
+    {
+     "at": 37,
+     "t": 9.5,
+     "y": 29.36,
+     "ground": true
+    },
+    {
+     "at": 38,
+     "t": 9.77,
+     "y": 29.98,
+     "ground": true
+    },
+    {
+     "at": 39,
+     "t": 10,
+     "y": 30.6,
+     "ground": true
+    },
+    {
+     "at": 40,
+     "t": 10.23,
+     "y": 31.22,
+     "ground": true
+    },
+    {
+     "at": 41,
+     "t": 10.5,
+     "y": 31.83,
+     "ground": true
+    },
+    {
+     "at": 42,
+     "t": 10.73,
+     "y": 32.45,
+     "ground": true
+    },
+    {
+     "at": 43,
+     "t": 11,
+     "y": 33.07,
+     "ground": true
+    },
+    {
+     "at": 44,
+     "t": 11.23,
+     "y": 33.69,
+     "ground": true
+    },
+    {
+     "at": 45,
+     "t": 11.47,
+     "y": 34.31,
+     "ground": true
+    },
+    {
+     "at": 46,
+     "t": 11.73,
+     "y": 34.93,
+     "ground": true
+    },
+    {
+     "at": 47,
+     "t": 11.97,
+     "y": 35.54,
+     "ground": true
+    },
+    {
+     "at": 48,
+     "t": 12.2,
+     "y": 36.16,
+     "ground": true
+    },
+    {
+     "at": 49,
+     "t": 12.47,
+     "y": 36.78,
+     "ground": true
+    },
+    {
+     "at": 50,
+     "t": 12.7,
+     "y": 37.4,
+     "ground": true
+    },
+    {
+     "at": 51,
+     "t": 12.93,
+     "y": 38.02,
+     "ground": true
+    },
+    {
+     "at": 52,
+     "t": 13.17,
+     "y": 38.63,
+     "ground": true
+    },
+    {
+     "at": 53,
+     "t": 13.43,
+     "y": 39.25,
+     "ground": true
+    },
+    {
+     "at": 54,
+     "t": 13.67,
+     "y": 39.87,
+     "ground": true
+    },
+    {
+     "at": 55,
+     "t": 14,
+     "y": 40.49,
+     "ground": true
+    }
+   ],
+   "trail": [
+    [
+     34.5,
+     140.8,
+     7.42,
+     1
+    ],
+    [
+     42.3,
+     143,
+     14.53,
+     1
+    ],
+    [
+     42,
+     135.4,
+     21.94,
+     1
+    ],
+    [
+     34.9,
+     137.8,
+     29.36,
+     1
+    ],
+    [
+     38.6,
+     143.9,
+     37.09,
+     1
+    ]
+   ]
+  },
+  "Elderhollow": {
+   "foot": 5.62,
+   "deck": 39.72,
+   "done": true,
+   "reachedPoint": 56,
+   "seconds": 9.8,
+   "at": [
+    -43.04,
+    -181.88,
+    39.72
+   ],
+   "ground": true,
+   "maxY": 39.72,
+   "minY": 5.62,
+   "stuckHalfSeconds": 0,
+   "events": [
+    {
+     "at": 0,
+     "t": 0.43,
+     "y": 5.62,
+     "ground": true
+    },
+    {
+     "at": 1,
+     "t": 1.4,
+     "y": 5.62,
+     "ground": true
+    },
+    {
+     "at": 2,
+     "t": 1.8,
+     "y": 5.62,
+     "ground": true
+    },
+    {
+     "at": 3,
+     "t": 1.97,
+     "y": 6.26,
+     "ground": true
+    },
+    {
+     "at": 4,
+     "t": 2.17,
+     "y": 6.9,
+     "ground": true
+    },
+    {
+     "at": 5,
+     "t": 2.37,
+     "y": 7.54,
+     "ground": true
+    },
+    {
+     "at": 6,
+     "t": 2.53,
+     "y": 8.18,
+     "ground": true
+    },
+    {
+     "at": 7,
+     "t": 2.7,
+     "y": 8.82,
+     "ground": true
+    },
+    {
+     "at": 8,
+     "t": 2.87,
+     "y": 9.46,
+     "ground": true
+    },
+    {
+     "at": 9,
+     "t": 3.03,
+     "y": 10.1,
+     "ground": true
+    },
+    {
+     "at": 10,
+     "t": 3.17,
+     "y": 10.74,
+     "ground": true
+    },
+    {
+     "at": 11,
+     "t": 3.3,
+     "y": 11.38,
+     "ground": true
+    },
+    {
+     "at": 12,
+     "t": 3.47,
+     "y": 12.02,
+     "ground": true
+    },
+    {
+     "at": 13,
+     "t": 3.6,
+     "y": 12.66,
+     "ground": true
+    },
+    {
+     "at": 14,
+     "t": 3.73,
+     "y": 13.3,
+     "ground": true
+    },
+    {
+     "at": 15,
+     "t": 3.87,
+     "y": 13.94,
+     "ground": true
+    },
+    {
+     "at": 16,
+     "t": 4,
+     "y": 14.58,
+     "ground": true
+    },
+    {
+     "at": 17,
+     "t": 4.17,
+     "y": 15.22,
+     "ground": true
+    },
+    {
+     "at": 18,
+     "t": 4.27,
+     "y": 15.86,
+     "ground": true
+    },
+    {
+     "at": 19,
+     "t": 4.4,
+     "y": 16.5,
+     "ground": true
+    },
+    {
+     "at": 20,
+     "t": 4.53,
+     "y": 17.14,
+     "ground": true
+    },
+    {
+     "at": 21,
+     "t": 4.67,
+     "y": 17.78,
+     "ground": true
+    },
+    {
+     "at": 22,
+     "t": 4.8,
+     "y": 18.42,
+     "ground": true
+    },
+    {
+     "at": 23,
+     "t": 4.93,
+     "y": 19.06,
+     "ground": true
+    },
+    {
+     "at": 24,
+     "t": 5.07,
+     "y": 19.7,
+     "ground": true
+    },
+    {
+     "at": 25,
+     "t": 5.2,
+     "y": 20.34,
+     "ground": true
+    },
+    {
+     "at": 26,
+     "t": 5.33,
+     "y": 20.98,
+     "ground": true
+    },
+    {
+     "at": 27,
+     "t": 5.47,
+     "y": 21.62,
+     "ground": true
+    },
+    {
+     "at": 28,
+     "t": 5.6,
+     "y": 22.26,
+     "ground": true
+    },
+    {
+     "at": 29,
+     "t": 5.73,
+     "y": 22.9,
+     "ground": true
+    },
+    {
+     "at": 30,
+     "t": 5.87,
+     "y": 23.54,
+     "ground": true
+    },
+    {
+     "at": 31,
+     "t": 6,
+     "y": 24.18,
+     "ground": true
+    },
+    {
+     "at": 32,
+     "t": 6.13,
+     "y": 24.82,
+     "ground": true
+    },
+    {
+     "at": 33,
+     "t": 6.27,
+     "y": 25.46,
+     "ground": true
+    },
+    {
+     "at": 34,
+     "t": 6.4,
+     "y": 26.1,
+     "ground": true
+    },
+    {
+     "at": 35,
+     "t": 6.53,
+     "y": 26.74,
+     "ground": true
+    },
+    {
+     "at": 36,
+     "t": 6.67,
+     "y": 27.38,
+     "ground": true
+    },
+    {
+     "at": 37,
+     "t": 6.8,
+     "y": 28.02,
+     "ground": true
+    },
+    {
+     "at": 38,
+     "t": 6.93,
+     "y": 28.66,
+     "ground": true
+    },
+    {
+     "at": 39,
+     "t": 7.07,
+     "y": 29.3,
+     "ground": true
+    },
+    {
+     "at": 40,
+     "t": 7.2,
+     "y": 29.94,
+     "ground": true
+    },
+    {
+     "at": 41,
+     "t": 7.33,
+     "y": 30.58,
+     "ground": true
+    },
+    {
+     "at": 42,
+     "t": 7.47,
+     "y": 31.22,
+     "ground": true
+    },
+    {
+     "at": 43,
+     "t": 7.6,
+     "y": 31.86,
+     "ground": true
+    },
+    {
+     "at": 44,
+     "t": 7.73,
+     "y": 32.5,
+     "ground": true
+    },
+    {
+     "at": 45,
+     "t": 7.87,
+     "y": 33.14,
+     "ground": true
+    },
+    {
+     "at": 46,
+     "t": 8,
+     "y": 33.78,
+     "ground": true
+    },
+    {
+     "at": 47,
+     "t": 8.13,
+     "y": 34.42,
+     "ground": true
+    },
+    {
+     "at": 48,
+     "t": 8.27,
+     "y": 35.06,
+     "ground": true
+    },
+    {
+     "at": 49,
+     "t": 8.4,
+     "y": 35.7,
+     "ground": true
+    },
+    {
+     "at": 50,
+     "t": 8.53,
+     "y": 36.34,
+     "ground": true
+    },
+    {
+     "at": 51,
+     "t": 8.67,
+     "y": 36.98,
+     "ground": true
+    },
+    {
+     "at": 52,
+     "t": 8.8,
+     "y": 37.62,
+     "ground": true
+    },
+    {
+     "at": 53,
+     "t": 8.93,
+     "y": 38.26,
+     "ground": true
+    },
+    {
+     "at": 54,
+     "t": 9.5,
+     "y": 39.72,
+     "ground": true
+    },
+    {
+     "at": 55,
+     "t": 9.83,
+     "y": 39.72,
+     "ground": true
+    }
+   ],
+   "trail": [
+    [
+     -42.7,
+     -172.4,
+     5.62,
+     1
+    ],
+    [
+     -42.5,
+     -182.9,
+     12.34,
+     1
+    ],
+    [
+     -45,
+     -179.3,
+     26.42,
+     1
+    ],
+    [
+     -43,
+     -181.9,
+     39.72,
+     1
+    ]
+   ]
+  },
+  "Wellstair": {
+   "collar": 10.63,
+   "floor": -1.32,
+   "down": {
+    "done": true,
+    "seconds": 7.8,
+    "lowest": -1.32,
+    "at": [
+     -134.79,
+     195.43,
+     -1.32
+    ],
+    "stuck": 0
+   },
+   "up": {
+    "done": true,
+    "seconds": 7.9,
+    "at": [
+     -125.99,
+     186.73,
+     10.75
+    ],
+    "stuck": 0
+   }
+  }
+ },
+ "updrafts": [
+  {
+   "of": "needle",
+   "at": [
+    -76,
+    35.3
+   ],
+   "from": 4.3,
+   "reached": 80.85,
+   "rise": 76.55,
+   "seconds": 7.4,
+   "windTop": 80.3
+  },
+  {
+   "of": "needle",
+   "at": [
+    -91,
+    45.3
+   ],
+   "from": 3.5,
+   "reached": 80.85,
+   "rise": 77.35,
+   "seconds": 7.4,
+   "windTop": 80.3
+  },
+  {
+   "of": "moonstair",
+   "at": [
+    30.3,
+    133.3
+   ],
+   "from": 6.62,
+   "reached": 50.67,
+   "rise": 44.04,
+   "seconds": 4.5,
+   "windTop": 50.12
+  },
+  {
+   "of": "garden",
+   "at": [
+    81.3,
+    36.7
+   ],
+   "from": 6.12,
+   "reached": 110.59,
+   "rise": 104.47,
+   "seconds": 9.8,
+   "windTop": 110.12
+  }
+ ],
+ "sky_garden_route": {
+  "garden": {
+   "x": 39.3,
+   "z": 56.7,
+   "y": 90.12
+  },
+  "landedOnGarden": true,
+  "done": true,
+  "reachedPoint": 5,
+  "seconds": 39.6,
+  "at": [
+   23.83,
+   64.73,
+   90.58
+  ],
+  "ground": true,
+  "maxY": 119.82,
+  "minY": 3.77,
+  "stuckHalfSeconds": 0,
+  "events": [
+   {
+    "at": 0,
+    "t": 22.57,
+    "y": 6.12,
+    "ground": true
+   },
+   {
+    "at": 1,
+    "t": 23.8,
+    "y": 10.22,
+    "ground": false
+   },
+   {
+    "at": 2,
+    "t": 32.53,
+    "y": 107.16,
+    "ground": false
+   },
+   {
+    "at": 3,
+    "t": 36.2,
+    "y": 115.04,
+    "ground": false
+   },
+   {
+    "at": 4,
+    "t": 39.6,
+    "y": 90.58,
+    "ground": true
+   }
+  ],
+  "trail": [
+   [
+    1.8,
+    172,
+    4.03,
+    1
+   ],
+   [
+    8.9,
+    159.9,
+    4.02,
+    1
+   ],
+   [
+    16,
+    147.8,
+    5.14,
+    1
+   ],
+   [
+    23.1,
+    135.8,
+    6.52,
+    1
+   ],
+   [
+    30.2,
+    123.7,
+    6.58,
+    1
+   ],
+   [
+    37.3,
+    111.6,
+    6.49,
+    1
+   ],
+   [
+    44.3,
+    99.6,
+    6.34,
+    1
+   ],
+   [
+    51.4,
+    87.5,
+    6.63,
+    1
+   ],
+   [
+    58.5,
+    75.4,
+    7.29,
+    1
+   ],
+   [
+    65.6,
+    63.4,
+    7.73,
+    1
+   ],
+   [
+    72,
+    51.5,
+    7.31,
+    1
+   ],
+   [
+    79.3,
+    40,
+    6.13,
+    1
+   ],
+   [
+    81.8,
+    35.9,
+    17.3,
+    0
+   ],
+   [
+    81.9,
+    35.8,
+    39.4,
+    0
+   ],
+   [
+    81.6,
+    36.3,
+    61.86,
+    0
+   ],
+   [
+    81.4,
+    36.5,
+    84.32,
+    0
+   ],
+   [
+    81.4,
+    36.6,
+    106.79,
+    0
+   ],
+   [
+    64.2,
+    43.9,
+    119.01,
+    0
+   ],
+   [
+    38.3,
+    57.2,
+    113.62,
+    0
+   ],
+   [
+    26.2,
+    63.5,
+    98.64,
+    0
+   ]
+  ]
+ },
+ "drift_route": {
+  "allLanded": true,
+  "seconds": 50,
+  "hops": [
+   {
+    "to": "The Drift 1",
+    "landed": true,
+    "seconds": 11.9,
+    "at": [
+     45.16,
+     120.21,
+     38.54
+    ],
+    "top": 38.12,
+    "highest": 62.32
+   },
+   {
+    "to": "The Drift 2",
+    "landed": true,
+    "seconds": 7.4,
+    "at": [
+     32.94,
+     110.12,
+     49.7
+    ],
+    "top": 49.12,
+    "highest": 61.69
+   },
+   {
+    "to": "The Drift 3",
+    "landed": true,
+    "seconds": 8.2,
+    "at": [
+     46.6,
+     97.45,
+     58.8
+    ],
+    "top": 58.12,
+    "highest": 72.85
+   },
+   {
+    "to": "The Drift 4",
+    "landed": true,
+    "seconds": 7.9,
+    "at": [
+     34.81,
+     83.61,
+     68.63
+    ],
+    "top": 68.12,
+    "highest": 81.95
+   },
+   {
+    "to": "The Drift 5",
+    "landed": true,
+    "seconds": 7.8,
+    "at": [
+     57.26,
+     85.4,
+     78.6
+    ],
+    "top": 78.12,
+    "highest": 91.78
+   },
+   {
+    "to": "Sky Garden",
+    "landed": true,
+    "seconds": 6.8,
+    "at": [
+     38.89,
+     55.62,
+     91.37
+    ],
+    "top": 90.12,
+    "highest": 101.75
+   }
+  ]
+ },
+ "errors": [],
+ "requests": []
+}

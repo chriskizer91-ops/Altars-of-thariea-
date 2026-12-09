@@ -1,0 +1,1668 @@
+{
+ "setting": "phone",
+ "checks": [
+  {
+   "name": "starts at level 1 with 0 XP, no altar set, the plan holding level 1's one candle",
+   "pass": true,
+   "got": [
+    1,
+    0,
+    {
+     "pieces": [],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "candle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the opening tip, once: Build your altar: open Gear, then \"Your altar\", and choose what stands on it. Set it at a camp altar.",
+   "pass": true,
+   "got": [
+    "Build your altar: open Gear, then \"Your altar\", and choose what stands on it. Set it at a camp altar."
+   ]
+  },
+  {
+   "name": "the Gear button carries the small mark (the altar is not set)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "at the first camp altar the prompt says \"Raise the camp altar\"",
+   "pass": true,
+   "got": "Raise the camp altar"
+  },
+  {
+   "name": "raising it gives the Lilac blossom waiting on it",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1
+   }
+  },
+  {
+   "name": "and says once that the altar is not built yet, with what to tap",
+   "pass": true,
+   "got": [
+    "Build your altar: open Gear, then \"Your altar\", and choose what stands on it. Set it at a camp altar.",
+    "The camp altar rises. On it: Lilac blossom.",
+    "Your altar is not built yet. Tap \"Set my altar\" to choose its pieces here."
+   ]
+  },
+  {
+   "name": "then the prompt says \"Set my altar\"",
+   "pass": true,
+   "got": "Set my altar"
+  },
+  {
+   "name": "in the altar view (Gear, Your altar), tapping the Lilac blossom puts it in the plan",
+   "pass": true,
+   "got": {
+    "pieces": [
+     "lilacBlossom"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the view says: Not set yet. Set it at a camp altar.",
+   "pass": true,
+   "got": "Not set yet. Set it at a camp altar."
+  },
+  {
+   "name": "the Gear screen's altar button says it is not set yet: Your altar Not set yet. Set it at a camp altar. \u203a",
+   "pass": true,
+   "got": "Your altar\nNot set yet. Set it at a camp altar.\n\u203a"
+  },
+  {
+   "name": "at the camp altar the prompt says \"Set my altar\"",
+   "pass": true,
+   "got": "Set my altar"
+  },
+  {
+   "name": "set: the altar stands with the Lilac blossom and 1 candle",
+   "pass": true,
+   "got": {
+    "at": "home-lesser-1",
+    "level": 1,
+    "pieces": [
+     "lilacBlossom",
+     "candle@0"
+    ]
+   }
+  },
+  {
+   "name": "flames 4 + 2 (one candle) = 6 for both",
+   "pass": true,
+   "got": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "the Gear mark is gone once it is set",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "saved when the altar was set",
+   "pass": true,
+   "got": 2
+  },
+  {
+   "name": "Io's learning list shows Lunar Mend \"from the altar\": Lunar Mendfrom the altar 0 of 40 XP",
+   "pass": true,
+   "got": [
+    "Lunar Mendfrom the altar 0 of 40 XP"
+   ]
+  },
+  {
+   "name": "the spell counts as hers at once (Lunar Mend is among what Io can use now)",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "lunara",
+    "harvestCrescent",
+    "greenHands",
+    "hushWard",
+    "lunarMend"
+   ]
+  },
+  {
+   "name": "two landmarks (+20 XP each): Lunar Mend is Io's for good at 40 of 40 XP",
+   "pass": true,
+   "got": [
+    {
+     "io": [
+      "lunarMend"
+     ],
+     "kore": []
+    },
+    40
+   ]
+  },
+  {
+   "name": "a plain line once: \"Io has learned Lunar Mend for good.\"",
+   "pass": true,
+   "got": [
+    "Thimble Cottage. Someone left in a hurry. +20 XP",
+    "The Wellstair winds down to a pool of stars. +20 XP",
+    "Io has learned Lunar Mend for good.",
+    "Lilac blossom: learned. Keep it on your altar for its strength, or make room."
+   ]
+  },
+  {
+   "name": "and once: the Lilac blossom is learned, keep it for its strength or make room",
+   "pass": true,
+   "got": [
+    "Thimble Cottage. Someone left in a hurry. +20 XP",
+    "The Wellstair winds down to a pool of stars. +20 XP",
+    "Io has learned Lunar Mend for good.",
+    "Lilac blossom: learned. Keep it on your altar for its strength, or make room."
+   ]
+  },
+  {
+   "name": "the altar view marks it, its strength beside its teaching: HERB BUNDLE \u00b7 +4% HEALS Lilac blossom Teaches Lunar Mend (Io: hers for good) Learned: keep it for its strength, or make room. \u2713",
+   "pass": true,
+   "got": [
+    "HERB BUNDLE \u00b7 +4% HEALS Lilac blossom Teaches Lunar Mend (Io: hers for good) Learned: keep it for its strength, or make room. \u2713"
+   ]
+  },
+  {
+   "name": "two more camp altars raised: the Crystal cluster and the Moonstones carried",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1,
+    "crystalCluster": 1,
+    "moonstones": 1
+   }
+  },
+  {
+   "name": "took the Lilac blossom off, put the Crystal cluster and the Moonstones on (the plan)",
+   "pass": true,
+   "got": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "nothing is used up: the Lilac blossom is still carried",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1,
+    "crystalCluster": 1,
+    "moonstones": 1
+   }
+  },
+  {
+   "name": "the Gear button carries the mark again (planned, not set)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "set at the Moonstones' camp altar: Emberleaf (Io) and Gale Knot (Kore) learning from the altar",
+   "pass": true,
+   "got": {
+    "io": [
+     {
+      "id": "emberleaf",
+      "name": "Emberleaf",
+      "have": 0,
+      "need": 40,
+      "learned": false,
+      "from": "altar"
+     }
+    ],
+    "kore": [
+     {
+      "id": "galeKnot",
+      "name": "Gale Knot",
+      "have": 0,
+      "need": 50,
+      "learned": false,
+      "from": "altar"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Lunar Mend stays hers for good with the Lilac blossom off the altar",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "two shrines kindled (+15 XP each): 70 XP, level 2 on the spot",
+   "pass": true,
+   "got": [
+    2,
+    70
+   ]
+  },
+  {
+   "name": "a line: \"Level 2. One more candle and one more place are yours...\"",
+   "pass": true,
+   "got": [
+    "The camp altar rises. On it: Moonstones.",
+    "The shrine is kindled. +15 XP",
+    "The shrine is kindled. +15 XP",
+    "Level 2. One more candle and one more place are yours: set your altar at a camp altar."
+   ]
+  },
+  {
+   "name": "the plan has its second candle; not set yet (the Gear mark)",
+   "pass": true,
+   "got": [
+    {
+     "pieces": [
+      "crystalCluster",
+      "moonstones"
+     ],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "candle"
+      },
+      {
+       "spot": 1,
+       "item": "candle"
+      }
+     ]
+    },
+    true
+   ]
+  },
+  {
+   "name": "it counts from the next set: still 6 flames until then",
+   "pass": true,
+   "got": 6
+  },
+  {
+   "name": "at the camp altar: \"Set my altar\"",
+   "pass": true,
+   "got": "Set my altar"
+  },
+  {
+   "name": "set: 2 candles, flames 8",
+   "pass": true,
+   "got": [
+    {
+     "at": "home-lesser-7",
+     "level": 2,
+     "pieces": [
+      "crystalCluster",
+      "moonstones",
+      "candle@0",
+      "candle@1"
+     ]
+    },
+    8
+   ]
+  },
+  {
+   "name": "at the great altar at level 2: \"Stand your candles\"",
+   "pass": true,
+   "got": "Stand your candles"
+  },
+  {
+   "name": "two candles stand in the holders, one holder empty",
+   "pass": true,
+   "got": {
+    "holders": 3,
+    "standing": 2,
+    "missing": [
+     {
+      "what": "level",
+      "line": "It asks for level 3. 1 holder stands empty."
+     }
+    ],
+    "canLight": false,
+    "lit": false,
+    "gives": {
+     "level": 4
+    },
+    "stood": 2
+   }
+  },
+  {
+   "name": "one line says what is missing: The great altar stands dark. It asks for level 3. 1 holder stands empty.",
+   "pass": true,
+   "got": [
+    "The great altar stands dark. It asks for level 3. 1 holder stands empty."
+   ]
+  },
+  {
+   "name": "six more shrines: 160 XP, still level 2",
+   "pass": true,
+   "got": [
+    2,
+    160
+   ]
+  },
+  {
+   "name": "a landmark: 180 XP, level 3",
+   "pass": true,
+   "got": [
+    3,
+    180
+   ]
+  },
+  {
+   "name": "a line: the bar stops at level 3, the great altar must be lit to grow",
+   "pass": true,
+   "got": [
+    "The shrine is kindled. +15 XP",
+    "Lantern Mesa. Its beacon can be seen from everywhere. +20 XP",
+    "Level 3. One more candle and one more place are yours. The bar stops here on Home Isle: the great altar must be lit to grow."
+   ]
+  },
+  {
+   "name": "XP past the stop is not kept (still 180)",
+   "pass": true,
+   "got": 180
+  },
+  {
+   "name": "the level box says: Level 3 180 XP \u00b7 The bar stops at level 3 on Home Isle: the great altar must be lit to grow. XP still teaches.",
+   "pass": true,
+   "got": "Level 3 180 XP \u00b7 The bar stops at level 3 on Home Isle: the great altar must be lit to grow. XP still teaches."
+  },
+  {
+   "name": "at level 3: \"Light the great altar\"",
+   "pass": true,
+   "got": "Light the great altar"
+  },
+  {
+   "name": "level 4; the altar grew there and then: 4 candles set (a cluster of 3 and a single)",
+   "pass": true,
+   "got": {
+    "at": "home",
+    "level": 4,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   }
+  },
+  {
+   "name": "6 places at level 4; flames 12",
+   "pass": true,
+   "got": [
+    {
+     "ok": true,
+     "problems": [],
+     "gives": {
+      "magic": 2,
+      "flames": 8
+     }
+    },
+    12
+   ]
+  },
+  {
+   "name": "the great altar is lit, and saved",
+   "pass": true,
+   "got": [
+    {
+     "holders": 3,
+     "standing": 3,
+     "missing": [],
+     "canLight": false,
+     "lit": true,
+     "gives": {
+      "level": 4
+     },
+     "stood": 3
+    },
+    8
+   ]
+  },
+  {
+   "name": "the great altar works as a camp altar now: \"Rest\"",
+   "pass": true,
+   "got": "Rest"
+  },
+  {
+   "name": "the sea wind off the north-east shore (30 m inside the wall): 0.41 before, 0.00 after",
+   "pass": true,
+   "got": [
+    0.4057224489468517,
+    0
+   ]
+  },
+  {
+   "name": "the plants round the north-east shore: they move 0.15 times as much as elsewhere, after",
+   "pass": true,
+   "got": [
+    330.9259735953042,
+    -330.92597359530424,
+    110,
+    -0.85
+   ]
+  },
+  {
+   "name": "walking out over the eased edge ends with one plain card: Home Isle | This is as far as the build goes. | Level\t4 | Pieces found\t3 of 11 | Shrines kindled\t8 of 11 | Camp altars raised\t3 of 8 | Time played\t1 min 36 s | Back to the island",
+   "pass": true,
+   "got": [
+    {
+     "t": 11.1,
+     "at": [
+      404.9,
+      -404.9
+     ],
+     "wall": -4.5
+    },
+    "Home Isle | This is as far as the build goes. | Level\t4 | Pieces found\t3 of 11 | Shrines kindled\t8 of 11 | Camp altars raised\t3 of 8 | Time played\t1 min 36 s | Back to the island"
+   ]
+  },
+  {
+   "name": "\"Back to the island\" goes on playing",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "trail": [
+  {
+   "did": "Raise the camp altar",
+   "xp": 0,
+   "level": 1,
+   "played": 6.5,
+   "set": null,
+   "plan": {
+    "pieces": [],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [],
+    "kore": []
+   },
+   "teaching": {
+    "io": [],
+    "kore": []
+   }
+  },
+  {
+   "did": "set: lilac blossom",
+   "xp": 0,
+   "level": 1,
+   "played": 13.8,
+   "set": {
+    "at": "home-lesser-1",
+    "level": 1,
+    "pieces": [
+     "lilacBlossom",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "lilacBlossom"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Lunar Mend",
+      0,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": []
+   }
+  },
+  {
+   "did": "found Thimble Cottage",
+   "xp": 20,
+   "level": 1,
+   "played": 16.9,
+   "set": {
+    "at": "home-lesser-1",
+    "level": 1,
+    "pieces": [
+     "lilacBlossom",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "lilacBlossom"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Lunar Mend",
+      20,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": []
+   }
+  },
+  {
+   "did": "found Wellstair",
+   "xp": 40,
+   "level": 1,
+   "played": 19.5,
+   "set": {
+    "at": "home-lesser-1",
+    "level": 1,
+    "pieces": [
+     "lilacBlossom",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "lilacBlossom"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Lunar Mend",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": []
+   }
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 40,
+   "level": 1,
+   "played": 29.9,
+   "set": {
+    "at": "home-lesser-1",
+    "level": 1,
+    "pieces": [
+     "lilacBlossom",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "lilacBlossom"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Lunar Mend",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": []
+   }
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 40,
+   "level": 1,
+   "played": 32.0,
+   "set": {
+    "at": "home-lesser-1",
+    "level": 1,
+    "pieces": [
+     "lilacBlossom",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "lilacBlossom"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Lunar Mend",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": []
+   }
+  },
+  {
+   "did": "set: crystal cluster, moonstones",
+   "xp": 40,
+   "level": 1,
+   "played": 34.2,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 1,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      0,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      0,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 55,
+   "level": 1,
+   "played": 34.6,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 1,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      15,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      15,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 70,
+   "level": 2,
+   "played": 35.3,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 1,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      30,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      30,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "set: level 2, second candle",
+   "xp": 70,
+   "level": 2,
+   "played": 42.7,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      30,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      30,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Stand your candles",
+   "xp": 70,
+   "level": 2,
+   "played": 44.7,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      30,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      30,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 85,
+   "level": 2,
+   "played": 49.5,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": []
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      45,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 100,
+   "level": 2,
+   "played": 50.2,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 115,
+   "level": 2,
+   "played": 50.9,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 130,
+   "level": 2,
+   "played": 51.7,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 145,
+   "level": 2,
+   "played": 52.4,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "Kindle the shrine",
+   "xp": 160,
+   "level": 2,
+   "played": 53.1,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "found Lantern Mesa",
+   "xp": 180,
+   "level": 3,
+   "played": 56.1,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     },
+     {
+      "spot": 2,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "found Moonstair (bar stopped)",
+   "xp": 180,
+   "level": 3,
+   "played": 82.0,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 2,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     },
+     {
+      "spot": 2,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "set: level 3, third candle",
+   "xp": 180,
+   "level": 3,
+   "played": 82.4,
+   "set": {
+    "at": "home-lesser-7",
+    "level": 3,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "candle@0",
+     "candle@1",
+     "candle@2"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "candle"
+     },
+     {
+      "spot": 1,
+      "item": "candle"
+     },
+     {
+      "spot": 2,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  },
+  {
+   "did": "great altar lit",
+   "xp": 180,
+   "level": 4,
+   "played": 83.5,
+   "set": {
+    "at": "home",
+    "level": 4,
+    "pieces": [
+     "crystalCluster",
+     "moonstones",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "plan": {
+    "pieces": [
+     "crystalCluster",
+     "moonstones"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 7,
+      "item": "candle"
+     }
+    ]
+   },
+   "learned": {
+    "io": [
+     "lunarMend",
+     "emberleaf"
+    ],
+    "kore": [
+     "galeKnot"
+    ]
+   },
+   "teaching": {
+    "io": [
+     [
+      "Emberleaf",
+      40,
+      40,
+      "altar"
+     ]
+    ],
+    "kore": [
+     [
+      "Gale Knot",
+      50,
+      50,
+      "altar"
+     ]
+    ]
+   }
+  }
+ ],
+ "shots": [
+  "phone-01-opening-tip.jpg",
+  "phone-02-wind-before.jpg",
+  "phone-03-camp-altar-raised.jpg",
+  "phone-04-altar-view-empty.jpg",
+  "phone-05-altar-view-planned.jpg",
+  "phone-06-gear-not-set-yet.jpg",
+  "phone-07-setting.jpg",
+  "phone-08-set-card.jpg",
+  "phone-09-gear-learning-from-the-altar.jpg",
+  "phone-10-camp-altar-set-few-metres.jpg",
+  "phone-11-candle-close-dusk.jpg",
+  "phone-12-altar-view-learned-mark.jpg",
+  "phone-13-altar-view-swapped.jpg",
+  "phone-14-gear-button-mark.jpg",
+  "phone-15-gear-level-2.jpg",
+  "phone-16-set-card-level-2.jpg",
+  "phone-17-camp-altar-level-2.jpg",
+  "phone-18-great-altar-one-holder-empty.jpg",
+  "phone-19-great-altar-holders-close.jpg",
+  "phone-20-gear-bar-stopped.jpg",
+  "phone-21-great-altar-lighting.jpg",
+  "phone-22-great-altar-lit-card.jpg",
+  "phone-23-great-altar-lit.jpg",
+  "phone-24-great-altar-level-4-altar.jpg",
+  "phone-25-altar-view-level-4.jpg",
+  "phone-26-wind-after.jpg",
+  "phone-27-end-card.jpg"
+ ],
+ "load": 18.8,
+ "walkOut": {
+  "t": 11.1,
+  "at": [
+   404.9,
+   -404.9
+  ],
+  "wall": -4.5
+ },
+ "final": {
+  "level": 4,
+  "xp": 180,
+  "played": 96.1999999999971,
+  "saves": 9,
+  "found": [
+   "Thimble Cottage",
+   "Wellstair",
+   "Lantern Mesa",
+   "Moonstair"
+  ],
+  "kindled": [
+   "Moon Circle Altar",
+   "Rootcradle Altar",
+   "Hollow Stump Altar",
+   "Glowcap Altar",
+   "Thornroot Altar",
+   "Borrowed Flame Altar",
+   "Briar Bell Altar",
+   "Glasswater Altar"
+  ],
+  "raised": [
+   "home-lesser-1",
+   "home-lesser-6",
+   "home-lesser-7"
+  ],
+  "set": {
+   "at": "home",
+   "level": 4,
+   "pieces": [
+    "crystalCluster",
+    "moonstones",
+    "dripCandles@0",
+    "candle@7"
+   ]
+  }
+ },
+ "summary": "52 of 52 checks pass"
+}

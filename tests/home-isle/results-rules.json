@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09T14:41:48.717Z",
+ "when": "2026-12-09T20:23:29.846Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -8,14 +8,14 @@
    "want": []
   },
   {
-   "name": "XP to reach levels 1 to 3 is 0, 60, 180",
+   "name": "XP to reach levels 1, 2, 3: 0, 60, 180 (bars of 60 and 120, levels.json)",
    "pass": true,
    "got": [
     0,
     60,
     180,
-    360,
-    600
+    null,
+    null
    ],
    "want": [
     0,
@@ -24,200 +24,91 @@
    ]
   },
   {
-   "name": "XP for every level is the same as Eleven Altars",
+   "name": "the same as Eleven Altars' own XP for those levels",
    "pass": true,
    "got": [
-    [
-     0,
-     0
-    ],
-    [
-     60,
-     60
-    ],
-    [
-     180,
-     180
-    ],
-    [
-     360,
-     360
-    ],
-    [
-     600,
-     600
-    ]
+    0,
+    60,
+    180
    ],
    "want": "equal"
   },
   {
-   "name": "altars of levels 1, 2, 3 hold 3, 4, 5 pieces",
+   "name": "the one altar holds 3, 4, 5, 6 pieces at levels 1 to 4 (level + 2)",
    "pass": true,
    "got": [
     3,
     4,
     5,
-    6,
-    7
+    6
    ],
    "want": [
     3,
     4,
-    5
+    5,
+    6
    ]
   },
   {
-   "name": "candles each level needs: 1, 2, 3, 4, 5 (Eleven Altars: up to 1, 2, 2, 3, 3, inside the pieces); level 20 needs 20",
+   "name": "and exactly 1, 2, 3, 4 candles (level 20: 20)",
    "pass": true,
    "got": [
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     5,
-     3
-    ]
+    1,
+    2,
+    3,
+    4,
+    20
    ],
    "want": [
     1,
     2,
     3,
     4,
-    5
+    20
    ]
   },
   {
-   "name": "clusters: from level 4 the candles may stand in clusters of 2 or 3 (data only; no cluster models yet)",
+   "name": "a candle gives 2 flames (altar-pieces.json, a proposal; Eleven Altars: 2 as well)",
    "pass": true,
    "got": [
-    4,
-    [
-     2,
-     3
-    ]
+    {
+     "flames": 2
+    },
+    {
+     "flames": 2
+    }
    ],
-   "want": [
-    4,
-    [
-     2,
-     3
-    ]
-   ]
+   "want": 2
   },
   {
-   "name": "piece places are the same as Eleven Altars (level + 2)",
-   "pass": true,
-   "got": [
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     7,
-     7
-    ]
-   ],
-   "want": "equal"
+   "name": "the land rule is gone (no lands in levels.json)",
+   "pass": true
   },
   {
-   "name": "each of the 20 levels has its land (the level plan): 1-3 Home Isle, 4-5 Mirrormere, 20 Heartisle",
-   "pass": true,
-   "got": [
-    "Home Isle",
-    "Mirrormere",
-    "Heartisle"
-   ],
-   "want": "all 20"
-  },
-  {
-   "name": "finer pieces are not allowed on Home Isle (from level 4, as Eleven Altars)",
-   "pass": true,
-   "got": [
-    false,
-    true
-   ],
-   "want": [
-    false,
-    true
-   ]
-  },
-  {
-   "name": "the witches start before their first altar (level 0, 0 XP)",
-   "pass": true,
-   "got": [
-    0,
-    0
-   ],
-   "want": [
-    0,
-    0
-   ]
-  },
-  {
-   "name": "level 1 needs 0 XP, but no altar wants to rise until a Home Isle piece is carried",
+   "name": "the witches start at level 1 with 0 XP, no altar set, the plan holding level 1's one candle",
    "pass": true,
    "got": {
     "level": 1,
-    "xpNeeded": 0,
-    "xpToGo": 0,
-    "ready": false,
-    "altar": {
-     "pieces": 3,
-     "candles": 1,
-     "fine": false,
-     "land": "Home Isle"
+    "xp": 0,
+    "plan": {
+     "pieces": [],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "candle"
+      }
+     ]
     },
-    "needsLand": "Home Isle"
+    "altars": [],
+    "flames": 4
    },
-   "want": {
-    "ready": false,
-    "needsLand": "Home Isle"
-   }
+   "want": "level 1"
   },
   {
-   "name": "with the Lilac blossom carried, level 1's altar (up to 3 pieces, and 1 candle) can be built at once",
+   "name": "4 flames before any altar is set (Eleven Altars: the little altar they keep at home)",
    "pass": true,
-   "got": {
-    "level": 1,
-    "xpNeeded": 0,
-    "xpToGo": 0,
-    "ready": true,
-    "altar": {
-     "pieces": 3,
-     "candles": 1,
-     "fine": false,
-     "land": "Home Isle"
-    },
-    "needsLand": null
-   },
-   "want": {
-    "ready": true
-   }
+   "got": 4,
+   "want": 4
   },
   {
    "name": "Io starts with the Crescent Herb Knife, Kore with the Moon Sickle",
@@ -226,13 +117,132 @@
     "crescentKnife",
     "sickle"
    ],
+   "want": "as step 3"
+  },
+  {
+   "name": "the plan differs from what is set (nothing is set): the Gear mark shows",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "a piece that is not carried cannot be planned in: \"Briar crowns is not carried.\"",
+   "pass": true,
+   "got": [
+    "Briar crowns is not carried."
+   ],
+   "want": "not carried"
+  },
+  {
+   "name": "3 carried pieces and its 1 candle: fine at level 1 (the candle takes no piece place)",
+   "pass": true,
+   "got": [],
+   "want": "ok"
+  },
+  {
+   "name": "a fourth piece does not fit at level 1: \"At level 1 the altar holds 3 pieces; 4 are on it.\"",
+   "pass": true,
+   "got": [
+    "At level 1 the altar holds 3 pieces; 4 are on it."
+   ],
+   "want": "holds 3"
+  },
+  {
+   "name": "without its candle: \"Level 1 takes 1 candle; 0 are on it.\"",
+   "pass": true,
+   "got": [
+    "Level 1 takes 1 candle; 0 are on it."
+   ],
+   "want": "0 candles refused"
+  },
+  {
+   "name": "with 2 candles at level 1: refused (exactly the level's candles)",
+   "pass": true,
+   "got": [
+    "Level 1 takes 1 candle; 2 are on it."
+   ],
+   "want": "2 refused"
+  },
+  {
+   "name": "a cluster of 2 at level 2: refused (\"clusters can be set from level 4\")",
+   "pass": true,
+   "got": [
+    "Two candles is a cluster of 2 candles; clusters can be set from level 4."
+   ],
+   "want": "refused"
+  },
+  {
+   "name": "a candle cannot stand on the table among the pieces",
+   "pass": true,
+   "got": [
+    "Candle stands in a candle spot, not on the table."
+   ],
+   "want": "refused"
+  },
+  {
+   "name": "an altar of its candle alone is allowed (no land rule any more)",
+   "pass": true,
+   "got": [],
+   "want": "ok"
+  },
+  {
+   "name": "set: one altar; +2 magic, +2 flames (two crystals and the candle)",
+   "pass": true,
+   "got": [
+    true,
+    1,
+    {
+     "magic": 2,
+     "flames": 2
+    }
+   ],
+   "want": "one altar"
+  },
+  {
+   "name": "nothing is used up: both crystals still carried",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1,
+    "crystalCluster": 1,
+    "moonstones": 1
+   },
+   "want": "carried"
+  },
+  {
+   "name": "flames 6, magic 4 + 2 = 6 for Io",
+   "pass": true,
+   "got": [
+    6,
+    6
+   ],
    "want": [
-    "crescentKnife",
-    "sickle"
+    6,
+    6
    ]
   },
   {
-   "name": "12 things are known from the start (the catalog's list; Unquiet Tongue is both witches')",
+   "name": "set again with only the Lilac blossom: still ONE altar, the crystals' magic is gone (old altars do not add up)",
+   "pass": true,
+   "got": [
+    1,
+    4
+   ],
+   "want": "magic 4"
+  },
+  {
+   "name": "the altar records where it was set",
+   "pass": true,
+   "got": "home-lesser-6",
+   "want": "home-lesser-6"
+  },
+  {
+   "name": "once set, the plan no longer differs",
+   "pass": true,
+   "got": false,
+   "want": false
+  },
+  {
+   "name": "a set piece's spell counts as hers at once: Lunar Mend is among what Io can use",
    "pass": true,
    "got": [
     "starbolt",
@@ -241,445 +251,474 @@
     "harvestCrescent",
     "greenHands",
     "hushWard",
-    "jestSparks",
-    "mirage",
-    "sealedFate",
-    "gildedRebuke",
-    "hushWard"
+    "brambleCradle",
+    "lunarMend"
    ],
-   "want": "10 different, Unquiet Tongue twice; the 2 Witching Hour forms (full prayer, Curtain Call) come with the Witching Hour"
+   "want": "lunarMend"
   },
   {
-   "name": "each witch starts with 4 flames (Eleven Altars: the little altar they keep at home)",
-   "pass": true,
-   "got": {
-    "io": 4,
-    "kore": 4
-   },
-   "want": {
-    "io": 4,
-    "kore": 4
-   }
-  },
-  {
-   "name": "a level 3 altar of five crystals gives +5 magic (Eleven Altars: crystal +1)",
-   "pass": true,
-   "got": {
-    "magic": 5
-   },
-   "want": {
-    "magic": 5
-   }
-  },
-  {
-   "name": "what each kind gives is the same as Eleven Altars, except the candle (Dec 9 proposal: 1 flame, Eleven Altars 2; tall candle 2, Eleven Altars 3)",
-   "pass": true,
-   "got": [
-    "candle",
-    "jar",
-    "blade",
-    "crystal",
-    "bone",
-    "moonCharm",
-    "herb"
-   ],
-   "want": "equal but candles"
-  },
-  {
-   "name": "a piece that is not carried cannot be placed",
-   "pass": true,
-   "got": [
-    "Level 1 needs 1 candle set; 0 set so far.",
-    "Briar crowns is not carried."
-   ],
-   "want": "Briar crowns is not carried."
-  },
-  {
-   "name": "level 1's altar takes 1 candle, not 2",
-   "pass": true,
-   "got": [
-    "Level 1 takes 1 candle; 2 were set."
-   ],
-   "want": "1 candle"
-  },
-  {
-   "name": "without its candle it is refused: \"Level 1 needs 1 candle set; 0 set so far.\"",
-   "pass": true,
-   "got": [
-    "Level 1 needs 1 candle set; 0 set so far."
-   ],
-   "want": "needs 1 candle"
-  },
-  {
-   "name": "3 pieces AND its candle: the candle takes no piece place",
-   "pass": true,
-   "got": [],
-   "want": "ok"
-  },
-  {
-   "name": "fewer pieces is allowed: 1 piece and its candle",
-   "pass": true,
-   "got": [],
-   "want": "ok"
-  },
-  {
-   "name": "a fourth piece does not fit: it holds 3",
-   "pass": true,
-   "got": [
-    "This altar holds 3 pieces; 4 were placed.",
-    "Level 1 needs 1 candle set; 0 set so far."
-   ],
-   "want": "holds 3"
-  },
-  {
-   "name": "candles alone are refused: the altar needs a piece of its land (Home Isle) on it",
-   "pass": true,
-   "got": [
-    "Level 1's altar needs an altar piece from Home Isle on it."
-   ],
-   "want": "needs a Home Isle piece"
-  },
-  {
-   "name": "building level 1's altar raises the level to 1 and uses the pieces up",
-   "pass": true,
-   "got": {
-    "ok": true,
-    "level": 1,
-    "held": {}
-   },
-   "want": {
-    "level": 1,
-    "held": {}
-   }
-  },
-  {
-   "name": "what it gives: +1 strength, +2 magic, +1 flame, for both witches",
-   "pass": true,
-   "got": {
-    "strength": 1,
-    "magic": 2,
-    "flames": 1
-   },
-   "want": {
-    "strength": 1,
-    "magic": 2
-   }
-  },
-  {
-   "name": "Long Reach (30 XP) is learned by both after 35 XP on the altar",
-   "pass": true,
-   "got": {
-    "io": [
-     "longReach"
-    ],
-    "kore": [
-     "longReach"
-    ]
-   },
-   "want": "longReach for both at 35 XP"
-  },
-  {
-   "name": "Emberleaf (Io, 40 XP) is learned at 50 XP, not before",
-   "pass": true,
-   "got": [
-    [
-     "longReach"
-    ],
-    [
-     "emberleaf"
-    ]
-   ],
-   "want": "at the third deed (50 XP)"
-  },
-  {
-   "name": "Gale Knot (Kore, 50 XP) is learned at 50 XP",
-   "pass": true,
-   "got": [
-    "galeKnot"
-   ],
-   "want": [
-    "galeKnot"
-   ]
-  },
-  {
-   "name": "Kore cannot learn Emberleaf (Io only), Io cannot learn Gale Knot",
-   "pass": true,
-   "got": {
-    "io": [
-     "emberleaf",
-     "longReach"
-    ],
-    "kore": [
-     "galeKnot",
-     "longReach"
-    ]
-   },
-   "want": "each her own"
-  },
-  {
-   "name": "Eleven Altars learns Long Reach at the same 30 XP (worn there, on the altar here)",
-   "pass": true,
-   "got": [
-    [],
-    [
-     "longReach"
-    ]
-   ],
-   "want": "at 35, not at 20"
-  },
-  {
-   "name": "Bramble Cradle (Io, 50 XP) is learned from the Leather Bracers worn",
-   "pass": true,
-   "got": [
-    "brambleCradle"
-   ],
-   "want": [
-    "brambleCradle"
-   ]
-  },
-  {
-   "name": "Thorn Waltz (Kore, 70 XP) is still being learned at 60",
+   "name": "the learning list says where each comes from: Lunar Mend from the altar, Bramble Cradle from what she wears",
    "pass": true,
    "got": [
     {
-     "id": "thornWaltz",
-     "name": "Thorn Waltz",
-     "have": 60,
-     "need": 70,
-     "learned": false
-    },
-    {
-     "id": "longReach",
-     "name": "Long Reach",
-     "have": 30,
-     "need": 30,
-     "learned": true
-    },
-    {
-     "id": "galeKnot",
-     "name": "Gale Knot",
-     "have": 50,
+     "id": "brambleCradle",
+     "name": "Bramble Cradle",
+     "have": 0,
      "need": 50,
-     "learned": true
+     "learned": false,
+     "from": "worn"
+    },
+    {
+     "id": "lunarMend",
+     "name": "Lunar Mend",
+     "have": 0,
+     "need": 40,
+     "learned": false,
+     "from": "altar"
     }
    ],
-   "want": "Thorn Waltz 60/70"
+   "want": "altar / worn"
   },
   {
-   "name": "taking the Briar Sickle off before it is learned takes Thorn Waltz away",
+   "name": "20 XP: Lunar Mend 20 of 40",
    "pass": true,
    "got": {
-    "avail": [
-     "jestSparks",
-     "mirage",
-     "sealedFate",
-     "gildedRebuke",
-     "hushWard",
-     "longReach",
-     "galeKnot"
-    ],
-    "progress": {}
+    "emberleaf": 30
    },
-   "want": "gone; 60 kept"
+   "want": 20
   },
   {
-   "name": "wearing it again, it is learned for good at 70",
+   "name": "taken off half-learned: no longer hers, but the 20 XP toward it is kept",
    "pass": true,
    "got": [
-    "thornWaltz"
+    false,
+    {
+     "emberleaf": 30
+    }
+   ],
+   "want": "kept 20"
+  },
+  {
+   "name": "put back: learned for good at 40 of 40 (Emberleaf 20 of 40 from the crystal)",
+   "pass": true,
+   "got": [
+    {
+     "io": [
+      "lunarMend"
+     ],
+     "kore": []
+    },
+    {
+     "emberleaf": 30
+    }
+   ],
+   "want": "lunarMend learned"
+  },
+  {
+   "name": "the Lilac blossom is now \"learned: keep it for its strength, or make room\"; the Crystal cluster is not",
+   "pass": true,
+   "got": [
+    true,
+    false
    ],
    "want": [
-    "thornWaltz"
+    true,
+    false
    ]
   },
   {
-   "name": "learned for good: she keeps Thorn Waltz with the sickle back in her hand",
+   "name": "learned for good: Lunar Mend stays with the Lilac blossom off the altar",
    "pass": true,
    "got": [
-    "jestSparks",
-    "mirage",
-    "sealedFate",
-    "gildedRebuke",
+    "starbolt",
+    "moonwell",
+    "lunara",
+    "harvestCrescent",
+    "greenHands",
     "hushWard",
-    "longReach",
-    "galeKnot",
-    "thornWaltz"
+    "lunarMend",
+    "brambleCradle",
+    "emberleaf"
    ],
-   "want": "includes thornWaltz"
+   "want": "kept"
   },
   {
-   "name": "Eager Hands is learned from the Silver Thimble at 60 XP",
+   "name": "Kore cannot learn Lunar Mend (Io only)",
+   "pass": true,
+   "got": [],
+   "want": "not Kore"
+  },
+  {
+   "name": "Bramble Cradle (Io, 50) is learned from the Leather Bracers worn, alongside",
    "pass": true,
    "got": [
-    "eagerHands",
-    "galeKnot",
-    "longReach",
-    "thornWaltz"
+    "lunarMend",
+    "brambleCradle"
    ],
-   "want": "includes eagerHands"
+   "want": "at 50"
   },
   {
-   "name": "Long Reach (2 flames) lights with 5 flames (4, and the candle of level 1)",
+   "name": "level 2 is theirs the moment the bar fills: 20, 40, 55 XP, then 70 (the bar is 60), level 2 on that deed",
+   "pass": true,
+   "got": [
+    {
+     "d": "findPlace",
+     "xp": 20,
+     "level": 1,
+     "grew": [],
+     "candles": 1,
+     "flames": 6,
+     "differs": false
+    },
+    {
+     "d": "findPlace",
+     "xp": 40,
+     "level": 1,
+     "grew": [],
+     "candles": 1,
+     "flames": 6,
+     "differs": false
+    },
+    {
+     "d": "lightAltar",
+     "xp": 55,
+     "level": 1,
+     "grew": [],
+     "candles": 1,
+     "flames": 6,
+     "differs": false
+    },
+    {
+     "d": "lightAltar",
+     "xp": 70,
+     "level": 2,
+     "grew": [
+      2
+     ],
+     "candles": 2,
+     "flames": 6,
+     "differs": true
+    }
+   ],
+   "want": "level 2 at 70"
+  },
+  {
+   "name": "the plan gets its second candle; flames stay 6 until it is set (counts from the next set)",
    "pass": true,
    "got": {
-    "ok": true,
-    "candles": {
-     "have": 5,
-     "used": 2,
-     "free": 3
-    }
+    "d": "lightAltar",
+    "xp": 70,
+    "level": 2,
+    "grew": [
+     2
+    ],
+    "candles": 2,
+    "flames": 6,
+    "differs": true
    },
    "want": {
-    "used": 2,
-    "have": 5
+    "candles": 2,
+    "flames": 6
    }
   },
   {
-   "name": "Unquiet Tongue (5 flames) is refused with only 3 free",
+   "name": "set: flames 8",
    "pass": true,
-   "got": [
-    "Unquiet Tongue needs 5 flames; only 3 are free."
-   ],
-   "want": "needs 5 flames; only 3 are free"
+   "got": 8,
+   "want": 8
   },
   {
-   "name": "the refusal is Eleven Altars' own rule and words",
+   "name": "the new candle stands in a free spot (the data's order: spot 1 after spot 0)",
    "pass": true,
    "got": [
-    "Unquiet Tongue needs 5 flames; only 4 are free."
+    {
+     "spot": 0,
+     "item": "candle"
+    },
+    {
+     "spot": 1,
+     "item": "candle"
+    }
    ],
-   "want": "needs 5 flames; only 4 are free"
+   "want": [
+    0,
+    1
+   ]
   },
   {
-   "name": "level 1 with its candle: 4 to 5 flames",
+   "name": "200 XP in all: level 3, the bar stops at 180 (XP past the stop is not kept)",
    "pass": true,
    "got": [
-    true,
-    5
-   ],
-   "want": 5
-  },
-  {
-   "name": "his Drip candles in lilac wax counts as 3 candles, a cluster: refused at level 2 (\"clusters can be set from level 4\")",
-   "pass": true,
-   "got": [
-    "Drip candles in lilac wax is a cluster of 3 candles; clusters can be set from level 4.",
-    "Level 2 takes 2 candles; 3 were set."
-   ],
-   "want": "refused"
-  },
-  {
-   "name": "a cluster of 2 is refused at level 3 (Home Isle: singles only)",
-   "pass": true,
-   "got": [
-    "Two candles is a cluster of 2 candles; clusters can be set from level 4."
-   ],
-   "want": "refused"
-  },
-  {
-   "name": "levels 1 to 3 with their 1, 2, 3 candles: 4 + 1 + 2 + 3 = 10 flames each (1 flame a candle, a proposal)",
-   "pass": true,
-   "got": [
-    true,
-    true,
+    3,
+    180,
     10
+   ],
+   "want": [
+    3,
+    180,
+    10
+   ]
+  },
+  {
+   "name": "the bar reads that the great altar must be lit",
+   "pass": true,
+   "got": {
+    "level": 3,
+    "from": 180,
+    "to": null,
+    "have": 180,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "great"
+   },
+   "want": "great"
+  },
+  {
+   "name": "but all 200 XP taught: Eager Hands (Kore, 60) learned from the thimble",
+   "pass": true,
+   "got": [
+    "eagerHands"
+   ],
+   "want": "eagerHands"
+  },
+  {
+   "name": "at the stop, 25 XP more still teaches (Thorn Waltz 25 of 70) and 180 is kept",
+   "pass": true,
+   "got": [
+    {
+     "thornWaltz": 25
+    },
+    180
+   ],
+   "want": [
+    25,
+    180
+   ]
+  },
+  {
+   "name": "at level 2: two candles stand, one holder empty; one line: \"It asks for level 3. 1 holder stands empty.\"",
+   "pass": true,
+   "got": {
+    "holders": 3,
+    "standing": 2,
+    "missing": [
+     {
+      "what": "level",
+      "line": "It asks for level 3. 1 holder stands empty."
+     }
+    ],
+    "canLight": false,
+    "lit": false,
+    "gives": {
+     "level": 4
+    }
+   },
+   "want": "one empty"
+  },
+  {
+   "name": "lighting at level 2 is refused",
+   "pass": true,
+   "got": {
+    "ok": false,
+    "problems": [
+     "It asks for level 3. 1 holder stands empty."
+    ]
+   },
+   "want": "refused"
+  },
+  {
+   "name": "at level 3, 3 candles set: flames 10; the great altar can be lit",
+   "pass": true,
+   "got": [
+    10,
+    {
+     "holders": 3,
+     "standing": 3,
+     "missing": [],
+     "canLight": true,
+     "lit": false,
+     "gives": {
+      "level": 4
+     }
+    }
    ],
    "want": 10
   },
   {
-   "name": "with 10 flames Io lights Green Hands (3) and Unquiet Tongue (5): 8 of 10",
+   "name": "lit: level 4, and the altar grows there and then: set with a cluster of 3 (the Drip candles) and a single",
    "pass": true,
    "got": {
-    "have": 10,
-    "used": 8,
-    "free": 2
+    "level": 4,
+    "plan": {
+     "pieces": [
+      "lilacBlossom",
+      "briarCrowns"
+     ],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "dripCandles"
+      },
+      {
+       "spot": 7,
+       "item": "candle"
+      }
+     ]
+    },
+    "set": {
+     "level": 4,
+     "at": "home",
+     "pieces": [
+      {
+       "kind": "herb",
+       "item": "lilacBlossom"
+      },
+      {
+       "kind": "blade",
+       "item": "briarCrowns"
+      },
+      {
+       "kind": "candle",
+       "item": "dripCandles",
+       "spot": 0
+      },
+      {
+       "kind": "candle",
+       "item": "candle",
+       "spot": 7
+      }
+     ]
+    },
+    "flames": 12
    },
-   "want": {
-    "used": 8,
-    "have": 10
-   }
+   "want": "level 4"
   },
   {
-   "name": "across all 20 levels the candles give 4 + 210 = 214 flames",
+   "name": "flames 12 at level 4 (6, 8, 10, 12 at levels 1 to 4)",
    "pass": true,
-   "got": 214,
-   "want": 214
+   "got": 12,
+   "want": 12
   },
   {
-   "name": "level 4 (4 candles) takes 2 + 2, 3 + 1 and 2 + 1 + 1",
+   "name": "6 places at level 4 (the pieces kept: 2 of 6)",
    "pass": true,
    "got": {
-    "2 + 2": "ok",
-    "3 + 1 (Drip candles)": "ok",
-    "3 + 1 (Three oath lamps)": "ok",
-    "2 + 1 + 1": "ok",
-    "3 + 2 (five)": "Level 4 takes 4 candles; 5 were set.",
-    "2 + 1 (three)": "Level 4 needs 4 candles set; 3 set so far."
+    "level": 4,
+    "at": "home",
+    "pieces": [
+     {
+      "kind": "herb",
+      "item": "lilacBlossom"
+     },
+     {
+      "kind": "blade",
+      "item": "briarCrowns"
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 0
+     },
+     {
+      "kind": "candle",
+      "item": "candle",
+      "spot": 7
+     }
+    ]
    },
-   "want": "ok"
+   "want": 6
   },
   {
-   "name": "level 4 refuses 3 + 2 (five candles) and 2 + 1 (three)",
+   "name": "the bar: level 4 is as far as the build goes",
    "pass": true,
    "got": {
-    "2 + 2": "ok",
-    "3 + 1 (Drip candles)": "ok",
-    "3 + 1 (Three oath lamps)": "ok",
-    "2 + 1 + 1": "ok",
-    "3 + 2 (five)": "Level 4 takes 4 candles; 5 were set.",
-    "2 + 1 (three)": "Level 4 needs 4 candles set; 3 set so far."
+    "level": 4,
+    "from": null,
+    "to": null,
+    "have": 180,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "end"
+   },
+   "want": "end"
+  },
+  {
+   "name": "lit once only",
+   "pass": true,
+   "got": {
+    "ok": false,
+    "problems": []
    },
    "want": "refused"
   },
   {
-   "name": "built with the Drip candles (3) and a single: 4 flames more, 10 to 14; the Drip candles are used up",
+   "name": "the asks table can hold rites and shrines too (a test row): both listed as missing",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "a rite",
+     "line": "A rite is still to be done: a rite."
+    },
+    {
+     "what": "shrine",
+     "id": "a shrine",
+     "line": "A shrine is still to be kindled: a shrine."
+    }
+   ],
+   "want": [
+    "rite",
+    "shrine"
+   ]
+  },
+  {
+   "name": "with 6 flames at level 1, Io lights Green Hands (3) but not Unquiet Tongue (5) as well (Eleven Altars' words)",
    "pass": true,
    "got": [
     true,
-    14,
-    {}
+    [
+     "Unquiet Tongue needs 5 flames; only 3 are free."
+    ]
    ],
-   "want": 14
+   "want": "refused"
   },
   {
-   "name": "at level 3 with 400 XP (level 4 needs 360), no altar wants to rise: level 4 needs a piece from Mirrormere",
+   "name": "save and load keep: level, XP, carried pieces, the set altar, the plan (changed, not set), progress, worn gear",
    "pass": true,
    "got": {
-    "level": 4,
-    "xpNeeded": 360,
-    "xpToGo": 0,
-    "ready": false,
-    "altar": {
-     "pieces": 6,
-     "candles": 4,
-     "fine": true,
-     "land": "Mirrormere"
+    "level": 1,
+    "xp": 20,
+    "plan": {
+     "pieces": [
+      "lilacBlossom",
+      "moonstones"
+     ],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "candle"
+      }
+     ]
     },
-    "needsLand": "Mirrormere"
+    "progress": {
+     "lunarMend": 20
+    }
    },
-   "want": {
-    "ready": false,
-    "needsLand": "Mirrormere"
-   }
+   "want": "the same"
   },
   {
-   "name": "a level 4 altar of Home Isle pieces is refused: \"needs an altar piece from Mirrormere on it\"",
+   "name": "a save is small: 810 characters",
    "pass": true,
-   "got": [
-    "Level 4's altar needs an altar piece from Mirrormere on it."
-   ],
-   "want": "Mirrormere"
+   "got": 810,
+   "want": "< 4000"
   },
   {
-   "name": "XP earned past that still teaches: Eager Hands learned from the thimble at 460 XP",
+   "name": "loading nothing starts a new game at level 1",
    "pass": true,
-   "got": {
-    "io": [
-     "eagerHands"
-    ],
-    "kore": []
-   },
-   "want": "eagerHands"
+   "got": 1,
+   "want": 1
   },
   {
    "name": "the Crescent Herb Knife and the Ember Bangle weave into the Cinder Crescent",
@@ -693,20 +732,146 @@
    "want": {
     "cinderCrescent": 1
    }
+  },
+  {
+   "name": "what each kind of piece gives is Eleven Altars' own (the candle too, now: 2 flames; the tall candle stays this game's 2)",
+   "pass": true,
+   "got": [
+    [
+     "candle",
+     {
+      "flames": 2
+     },
+     {
+      "flames": 2
+     }
+    ],
+    [
+     "tallCandle",
+     {
+      "flames": 2
+     },
+     {
+      "flames": 3
+     }
+    ],
+    [
+     "jar",
+     {
+      "light": 6
+     },
+     {
+      "light": 6
+     }
+    ],
+    [
+     "vessel",
+     {
+      "light": 10
+     },
+     {
+      "light": 10
+     }
+    ],
+    [
+     "blade",
+     {
+      "strength": 1
+     },
+     {
+      "strength": 1
+     }
+    ],
+    [
+     "thorn",
+     {
+      "strength": 2
+     },
+     {
+      "strength": 2
+     }
+    ],
+    [
+     "crystal",
+     {
+      "magic": 1
+     },
+     {
+      "magic": 1
+     }
+    ],
+    [
+     "galaxyJar",
+     {
+      "magic": 2
+     },
+     {
+      "magic": 2
+     }
+    ],
+    [
+     "bone",
+     {
+      "resolve": 1
+     },
+     {
+      "resolve": 1
+     }
+    ],
+    [
+     "skull",
+     {
+      "resolve": 2
+     },
+     {
+      "resolve": 2
+     }
+    ],
+    [
+     "moonCharm",
+     {
+      "witching": 4
+     },
+     {
+      "witching": 4
+     }
+    ],
+    [
+     "starCharm",
+     {
+      "witching": 7
+     },
+     {
+      "witching": 7
+     }
+    ],
+    [
+     "herb",
+     {
+      "healing": 4
+     },
+     {
+      "healing": 4
+     }
+    ],
+    [
+     "flower",
+     {
+      "healing": 7
+     },
+     {
+      "healing": 7
+     }
+    ]
+   ],
+   "want": "equal"
   }
  ],
  "levels": [
   {
    "level": 1,
    "xp": 0,
-   "eaXp": 0,
    "altar": {
-    "pieces": 3,
-    "candles": 1,
-    "fine": false,
-    "land": "Home Isle"
-   },
-   "eaAltar": {
     "pieces": 3,
     "candles": 1,
     "fine": false
@@ -715,14 +880,7 @@
   {
    "level": 2,
    "xp": 60,
-   "eaXp": 60,
    "altar": {
-    "pieces": 4,
-    "candles": 2,
-    "fine": false,
-    "land": "Home Isle"
-   },
-   "eaAltar": {
     "pieces": 4,
     "candles": 2,
     "fine": false
@@ -731,314 +889,145 @@
   {
    "level": 3,
    "xp": 180,
-   "eaXp": 180,
    "altar": {
     "pieces": 5,
     "candles": 3,
-    "fine": false,
-    "land": "Home Isle"
-   },
-   "eaAltar": {
-    "pieces": 5,
-    "candles": 2,
     "fine": false
    }
   },
   {
    "level": 4,
-   "xp": 360,
-   "eaXp": 360,
+   "xp": null,
    "altar": {
     "pieces": 6,
     "candles": 4,
-    "fine": true,
-    "land": "Mirrormere"
-   },
-   "eaAltar": {
-    "pieces": 6,
-    "candles": 3,
     "fine": true
    }
   },
   {
    "level": 5,
-   "xp": 600,
-   "eaXp": 600,
+   "xp": null,
    "altar": {
     "pieces": 7,
     "candles": 5,
-    "fine": true,
-    "land": "Mirrormere"
-   },
-   "eaAltar": {
-    "pieces": 7,
-    "candles": 3,
     "fine": true
    }
   }
  ],
  "start": {
-  "level": 0,
+  "level": 1,
   "xp": 0,
-  "worn": {
-   "io": {
-    "blade": "crescentKnife",
-    "bangle": null,
-    "ring": null,
-    "charm": null,
-    "necklace": null
-   },
-   "kore": {
-    "blade": "sickle",
-    "bangle": null,
-    "ring": null,
-    "charm": null,
-    "necklace": null
-   }
-  },
-  "flames": {
-   "io": 4,
-   "kore": 4
-  },
-  "knows": {
-   "io": [
-    "starbolt",
-    "moonwell",
-    "lunara",
-    "harvestCrescent",
-    "greenHands",
-    "hushWard"
-   ],
-   "kore": [
-    "jestSparks",
-    "mirage",
-    "sealedFate",
-    "gildedRebuke",
-    "hushWard"
+  "plan": {
+   "pieces": [],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "candle"
+    }
    ]
   },
-  "next": {
-   "level": 1,
-   "xpNeeded": 0,
-   "xpToGo": 0,
-   "ready": false,
-   "altar": {
-    "pieces": 3,
-    "candles": 1,
-    "fine": false,
-    "land": "Home Isle"
-   },
-   "needsLand": "Home Isle"
-  }
+  "altars": [],
+  "flames": 4
  },
- "altarGives": {
-  "level 1": {
-   "pieces": 3,
-   "candleHolders": 1,
-   "mostFlames": 1,
-   "allOfOneKind": {
-    "Jar": {
-     "light": 18
-    },
-    "Little blade": {
-     "strength": 3
-    },
-    "Crystal": {
-     "magic": 3
-    },
-    "Bone": {
-     "resolve": 3
-    },
-    "Moon charm": {
-     "witching": 12
-    },
-    "Herb bundle": {
-     "healing": 12
-    }
-   }
-  },
-  "level 2": {
-   "pieces": 4,
-   "candleHolders": 2,
-   "mostFlames": 2,
-   "allOfOneKind": {
-    "Jar": {
-     "light": 24
-    },
-    "Little blade": {
-     "strength": 4
-    },
-    "Crystal": {
-     "magic": 4
-    },
-    "Bone": {
-     "resolve": 4
-    },
-    "Moon charm": {
-     "witching": 16
-    },
-    "Herb bundle": {
-     "healing": 16
-    }
-   }
-  },
-  "level 3": {
-   "pieces": 5,
-   "candleHolders": 3,
-   "mostFlames": 3,
-   "allOfOneKind": {
-    "Jar": {
-     "light": 30
-    },
-    "Little blade": {
-     "strength": 5
-    },
-    "Crystal": {
-     "magic": 5
-    },
-    "Bone": {
-     "resolve": 5
-    },
-    "Moon charm": {
-     "witching": 20
-    },
-    "Herb bundle": {
-     "healing": 20
-    }
-   }
-  }
- },
- "buildL1": {
-  "gives": {
-   "strength": 1,
-   "magic": 2,
-   "flames": 1
-  },
-  "io": {
-   "light": 100,
-   "magic": 6,
-   "strength": 3,
-   "guard": 2,
-   "ward": 3,
-   "resolve": 5,
-   "flames": 5,
-   "witching": 0,
-   "healing": 0
-  },
-  "kore": {
-   "light": 140,
-   "magic": 5,
-   "strength": 5,
-   "guard": 3,
-   "ward": 2,
-   "resolve": 5,
-   "flames": 5,
-   "witching": 0,
-   "healing": 0
-  }
- },
- "learnFromAltar": [
+ "levelTrail": [
   {
-   "deed": "findPlace",
+   "d": "findPlace",
    "xp": 20,
-   "learnedNow": {
-    "io": [],
-    "kore": []
-   },
-   "io": [
-    "Long Reach 20/30",
-    "Emberleaf 20/40"
-   ],
-   "kore": [
-    "Long Reach 20/30",
-    "Gale Knot 20/50"
-   ]
+   "level": 1,
+   "grew": [],
+   "candles": 1,
+   "flames": 6,
+   "differs": false
   },
   {
-   "deed": "lightAltar",
-   "xp": 35,
-   "learnedNow": {
-    "io": [
-     "longReach"
-    ],
-    "kore": [
-     "longReach"
-    ]
-   },
-   "io": [
-    "Long Reach 30/30",
-    "Emberleaf 35/40"
-   ],
-   "kore": [
-    "Long Reach 30/30",
-    "Gale Knot 35/50"
-   ]
+   "d": "findPlace",
+   "xp": 40,
+   "level": 1,
+   "grew": [],
+   "candles": 1,
+   "flames": 6,
+   "differs": false
   },
   {
-   "deed": "lightAltar",
-   "xp": 50,
-   "learnedNow": {
-    "io": [
-     "emberleaf"
-    ],
-    "kore": [
-     "galeKnot"
-    ]
-   },
-   "io": [
-    "Long Reach 30/30",
-    "Emberleaf 40/40"
-   ],
-   "kore": [
-    "Long Reach 30/30",
-    "Gale Knot 50/50"
-   ]
+   "d": "lightAltar",
+   "xp": 55,
+   "level": 1,
+   "grew": [],
+   "candles": 1,
+   "flames": 6,
+   "differs": false
   },
   {
-   "deed": "findPlace",
+   "d": "lightAltar",
    "xp": 70,
-   "learnedNow": {
-    "io": [],
-    "kore": []
-   },
-   "io": [
-    "Long Reach 30/30",
-    "Emberleaf 40/40"
+   "level": 2,
+   "grew": [
+    2
    ],
-   "kore": [
-    "Long Reach 30/30",
-    "Gale Knot 50/50"
-   ]
+   "candles": 2,
+   "flames": 6,
+   "differs": true
   }
  ],
- "passives": {
-  "flames": {
-   "have": 5,
-   "used": 0,
-   "free": 5
-  },
-  "longReach": {
-   "ok": true,
-   "candles": {
-    "have": 5,
-    "used": 2,
-    "free": 3
+ "greatAtLevel2": {
+  "holders": 3,
+  "standing": 2,
+  "missing": [
+   {
+    "what": "level",
+    "line": "It asks for level 3. 1 holder stands empty."
    }
-  },
-  "unquietTongue": {
-   "ok": false,
-   "problems": [
-    "Unquiet Tongue needs 5 flames; only 3 are free."
-   ]
+  ],
+  "canLight": false,
+  "lit": false,
+  "gives": {
+   "level": 4
   }
  },
- "clusters": {
-  "2 + 2": "ok",
-  "3 + 1 (Drip candles)": "ok",
-  "3 + 1 (Three oath lamps)": "ok",
-  "2 + 1 + 1": "ok",
-  "3 + 2 (five)": "Level 4 takes 4 candles; 5 were set.",
-  "2 + 1 (three)": "Level 4 needs 4 candles set; 3 set so far."
+ "greatLit": {
+  "level": 4,
+  "plan": {
+   "pieces": [
+    "lilacBlossom",
+    "briarCrowns"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "candle"
+    }
+   ]
+  },
+  "set": {
+   "level": 4,
+   "at": "home",
+   "pieces": [
+    {
+     "kind": "herb",
+     "item": "lilacBlossom"
+    },
+    {
+     "kind": "blade",
+     "item": "briarCrowns"
+    },
+    {
+     "kind": "candle",
+     "item": "dripCandles",
+     "spot": 0
+    },
+    {
+     "kind": "candle",
+     "item": "candle",
+     "spot": 7
+    }
+   ]
+  },
+  "flames": 12
  },
- "summary": "53 of 53 checks pass"
+ "saveSize": 810,
+ "summary": "57 of 57 checks pass"
 }

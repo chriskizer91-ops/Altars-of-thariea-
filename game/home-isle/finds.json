@@ -1,5 +1,5 @@
 {
-  "_about": "Home Isle, step 3: where things are found, in one small table that is easy to change. A PROPOSAL: Christopher has not answered step 2's map of where the gear is found, so the gear rows are that map, unchanged. 'at' is a place: a landmark (its name), one of the eleven little altars (its name), or one of Eleven Altars' eight lesser altar sites ('home-lesser-1' to 'home-lesser-8'; a piece waiting at a lesser altar is found when the altar is raised). 'front' and 'side' (for a little altar) are metres out from its front and to its side. 'd' is how far from that place's middle, in metres east and south. 'up' is where to look for the floor it lies on: metres above the ground at the place's middle (0: on the ground; for the top of a tower or the floor of the Wellstair, the floor found below that height). Altar pieces: Eleven Altars says a land's pieces are 'found at lesser altars, in ruins, and dropped by freed beasts as thanks' (docs/lore/4-things-to-find.md); there are no beasts yet, so here they wait at the lesser altars and in the island's old places. Each piece's level is the level plan's (docs/catalog/11-what-teaches-what.csv).",
+  "_about": "Home Isle, step 3: where things are found, in one small table that is easy to change. A PROPOSAL: Christopher has not answered step 2's map of where the gear is found, so the gear rows are that map, unchanged. 'at' is a place: a landmark (its name), one of the eleven little altars (its name), or one of Eleven Altars' eight lesser altar sites ('home-lesser-1' to 'home-lesser-8'; a piece waiting at a lesser altar is found when the altar is raised). 'front' and 'side' (for a little altar) are metres out from its front and to its side. 'd' is how far from that place's middle, in metres east and south. 'up' is where to look for the floor it lies on: metres above the ground at the place's middle (0: on the ground; for the top of a tower or the floor of the Wellstair, the floor found below that height). Altar pieces: Eleven Altars says a land's pieces are 'found at lesser altars, in ruins, and dropped by freed beasts as thanks' (docs/lore/4-things-to-find.md); there are no beasts yet, so here they wait at the lesser altars and in the island's old places. Each piece's level is the level plan's (docs/catalog/11-what-teaches-what.csv). Step 3b (Dec 9): the Drip candles are no longer found (they are the look of a cluster of 3, always to hand); 'testPlan' is what the test switches set.",
   "gear": [
     {
       "gear": "rabbitTooth",
@@ -141,11 +141,6 @@
       "why": "the pool of stars"
     },
     {
-      "item": "dripCandles",
-      "at": "home-lesser-2",
-      "level": 2
-    },
-    {
       "item": "potionBottle",
       "at": "Thimble Cottage",
       "d": [
@@ -208,5 +203,14 @@
       ],
       "candles": 3
     }
+  },
+  "wayOut": {
+    "_about": "Step 3b (a PROPOSAL): the edge where the way out lies. Home Isle is 'an island off the south-west coast of Aethermoor' (docs/plans/home-isle.md), so the mainland lies north-east: the wind eases on the island's north-east edge once the great altar is lit. 'bearing': degrees from north, clockwise, seen from the valley's middle; 'half': how many degrees either side of it the eased edge reaches; 'leaveAt': metres past the island's border (its wall line) where going out ends the build (the end card); 'calm': how far round the eased edge's middle the plants stand easy (metres); 'before'/'after': how much more (+) or less (-) the plants there move in the wind before and after it eases.",
+    "bearing": 45,
+    "half": 25,
+    "leaveAt": 4,
+    "calm": 110,
+    "before": 0.6,
+    "after": -0.85
   }
 }

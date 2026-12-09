@@ -1,4 +1,4 @@
-// Home Isle, step 3: the balance table for the coordinator, worked out by the rules themselves (no page). Run:
+// Home Isle, step 3 (step 3b: the one altar): the balance table for the coordinator, worked out by the rules themselves (no page). Run:
 //   node tests/home-isle/balance.mjs
 // Uses Eleven Altars' rules as this game builds them (growth_plugin.mjs), this game's tables (game/shared/rules) and the
 // island's finds (game/home-isle/finds.json). Nothing is tuned here: it reports what the catalog and Eleven Altars'
@@ -13,9 +13,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
 const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
+const require = createRequire(import.meta.url);
+const eaPath = { name: 'ea', setup(b) { b.onResolve({ filter: /^ea\// }, a => ({ path: path.join(EA, a.path.slice(3)) })); } };
+fs.writeFileSync(path.join(WORK, 'gen', 'rules-3b-balance-entry.js'), `export * as A from '${path.join(REPO, 'game', 'shared', 'altar_rules.js')}';\nexport * as R from 'ea/rules/index.js';\n`);
 const out0 = path.join(WORK, 'gen', 'rules-balance.mjs');
-await esbuild.build({ entryPoints: [path.join(EA, 'rules', 'index.js')], bundle: true, format: 'esm', platform: 'node', outfile: out0, plugins: [growthPlugin(EA)], logLevel: 'warning' });
-const R = await import(out0 + '?' + Date.now());
+await esbuild.build({ entryPoints: [path.join(WORK, 'gen', 'rules-3b-balance-entry.js')], bundle: true, format: 'esm', platform: 'node', outfile: out0, plugins: [eaPath, growthPlugin(EA)], logLevel: 'warning' });
+const { A, R } = await import(out0 + '?' + Date.now());
 const FINDS = JSON.parse(fs.readFileSync(path.join(REPO, 'game', 'home-isle', 'finds.json'), 'utf8'));
 const D = R.D, NAME = { io: 'Io', kore: 'Kore' };
 const out = {};
@@ -25,7 +28,7 @@ const PLACES = ['Moonstair', 'Windneedle', 'Sky Garden', 'Elderhollow', 'Thimble
 const LITTLE = ['Moon Circle', 'Rootcradle', 'Hollow Stump', 'Glowcap', 'Thornroot', 'Borrowed Flame', 'Briar Bell', 'Glasswater', "Weaver's", 'Star Orrery', 'Alderroot'];
 out.sources = [
   { what: 'Reaching a landmark the first time (Eleven Altars: findPlace)', each: D.xp.findPlace, count: PLACES.length, total: D.xp.findPlace * PLACES.length, list: PLACES.join(', ') },
-  { what: 'Kindling a little altar (Eleven Altars: lightAltar)', each: D.xp.lightAltar, count: LITTLE.length, total: D.xp.lightAltar * LITTLE.length, list: LITTLE.join(', ') },
+  { what: 'Kindling a shrine (Eleven Altars: lightAltar, its little altars)', each: D.xp.lightAltar, count: LITTLE.length, total: D.xp.lightAltar * LITTLE.length, list: LITTLE.join(', ') },
 ];
 out.onThisPage = out.sources.reduce((s, r) => s + r.total, 0);
 out.notOnThisPage = [
@@ -35,9 +38,8 @@ out.notOnThisPage = [
   { what: 'Calming a beast, cutting a thread, banishing an entity (calmBeast 10, cutThread 4, cutEntity 40)', each: null, count: null, total: null, why: 'creatures are step 4; Eleven Altars says its home valley holds about 800 XP in all' },
 ];
 
-// ---------------------------------------------------------------- 2. levels
-out.levels = [1, 2, 3, 4, 5].map(L => ({ level: L, xpToBuild: R.xpFor(L), pieces: R.altarAllows(L).pieces, candleHolders: R.altarAllows(L).candles, finer: R.altarAllows(L).fine }));
-
+// ---------------------------------------------------------------- 2. levels (step 3b: a bar each; the one altar)
+out.levels = [1, 2, 3, 4].map(L => ({ level: L, xpToReach: A.xpFor(L), bar: (D.levels.bars || {})[L] || null, pieces: A.allows(L).pieces, candles: A.allows(L).candles, flames: D.witches.io.flames + A.allows(L).candles * D.pieces.candle.gives.flames, how: L === 4 ? 'the great altar lit' : L === 1 ? 'the start' : 'its bar' }));
 // ---------------------------------------------------------------- 3. every spell and ability of Home Isle: who, how much, taught by what
 const teacher = {};
 for (const [id, it] of Object.entries(D.items)) for (const a of it.teaches || []) teacher[a] = { by: it.name, kind: 'altar piece', id };
@@ -52,69 +54,32 @@ out.spells = Object.entries(D.abilities).filter(([id]) => teacher[id]).map(([id,
   found: (where[teacher[id].id] || {}).at || '', planLevel: planLevel[a.name] || '' })).sort((x, y) => (+x.planLevel || 9) - (+y.planLevel || 9) || x.name.localeCompare(y.name));
 out.alwaysKnown = { io: D.witches.io.knows.map(a => D.abilities[a].name), kore: D.witches.kore.knows.map(a => D.abilities[a].name) };
 
-// ---------------------------------------------------------------- 4. flames: what the altars can give, against what the passives cost
+// ---------------------------------------------------------------- 4. flames: the one altar's candles, against what the passives cost
 const passives = Object.entries(D.abilities).filter(([, a]) => a.kind === 'passive');
 const lvOf = id => { const a = D.abilities[id]; if (a.innate) return 0; const p = planLevel[a.name]; return p === 'from the start' ? 0 : +p || 99; };
-out.flames = [0, 1, 2, 3].map(L => {
-  const holders = [...Array(L)].reduce((s, _, i) => s + R.altarAllows(i + 1).candles, 0), most = D.witches.io.flames + holders * D.pieces.candle.gives.flames;
-  const cost = w => passives.filter(([id, a]) => lvOf(id) <= L && (a.innate ? D.witches[w].knows.includes(id) : a.learn && a.learn[w] != null)).reduce((s, [, a]) => s + a.cost, 0);
-  return { level: L, startFlames: D.witches.io.flames, candleHoldersSoFar: holders, mostFlames: most, passivesSoFarIo: cost('io'), passivesSoFarKore: cost('kore'),
-    list: passives.filter(([id]) => lvOf(id) <= L).map(([id, a]) => `${a.name} ${a.cost}`).join(', ') };
+out.flames = [1, 2, 3, 4].map(L => {
+  const most = D.witches.io.flames + A.allows(L).candles * D.pieces.candle.gives.flames;
+  const cost = w => passives.filter(([id, a]) => lvOf(id) <= Math.min(3, L) && (a.innate ? D.witches[w].knows.includes(id) : a.learn && a.learn[w] != null)).reduce((s, [, a]) => s + a.cost, 0);
+  return { level: L, flames: most, passivesSoFarIo: cost('io'), passivesSoFarKore: cost('kore'), list: passives.filter(([id]) => lvOf(id) <= Math.min(3, L)).map(([id, a]) => `${a.name} ${a.cost}`).join(', ') };
 });
 
-// ---------------------------------------------------------------- 5. a player who does everything on the island, no fights
-// Every deed done (345 XP); each altar built the moment it can be; the pieces the level plan wants on each, as far as the
-// altar holds them; the teaching gear worn from when it is found until learned (one Silver Thimble: Io first, then Kore).
-// Dec 9: each altar gets its level's candles (required); the teachers fill the piece places.
-function simulate(variant) {
-  const st = R.newGame(), log = [];
-  const order = [['lightAltar', 'Moon Circle'], ['findPlace', 'Moonstair'], ['lightAltar', 'Rootcradle'], ['findPlace', 'Thimble Cottage'], ['lightAltar', 'Hollow Stump'],
-    ['findPlace', 'Lantern Mesa'], ['lightAltar', 'Thornroot'], ['findPlace', 'Starfall Observatory'], ['findPlace', 'Elderhollow'], ['lightAltar', 'Glowcap'], ['findPlace', 'Wellstair'],
-    ['findPlace', 'Veilfall'], ['lightAltar', 'Borrowed Flame'], ['lightAltar', 'Briar Bell'], ['lightAltar', 'Glasswater'], ['findPlace', 'Windneedle'], ['lightAltar', "Weaver's"],
-    ['lightAltar', 'Star Orrery'], ['findPlace', 'Sky Garden'], ['lightAltar', 'Alderroot']];
-  // everything the island holds, carried from the start (the best case: nothing waits on where it is found)
-  for (const f of FINDS.pieces) st.held[f.item] = (st.held[f.item] || 0) + 1;
-  for (const f of FINDS.gear) R.addGear(st, f.gear);
-  R.equip(st, 'io', 'leatherBracers'); R.equip(st, 'kore', 'briarSickle'); R.equip(st, 'io', 'silverThimble');
-  const want = { 1: ['crystalCluster', 'moonstones', 'lilacBlossom'], 2: ['briarCrowns', 'galaxyPot', 'brassCrescents', 'bowlOfMoonstones'], 3: ['potionBottle', 'splinteredShards', 'galaxyJar', 'littleCrescentKnives'] };
-  let carry = [];
-  const build = () => {
-    // Dec 9: candles have holders of their own. Variant A fills every candle holder; variant B sets no candles at all
-    const L = st.level + 1, A = R.altarAllows(L), list = [...carry, ...(want[L] || [])], pieces = [];
-    for (const id of list) if (pieces.length < A.pieces) pieces.push(id);
-    carry = list.filter(id => !pieces.includes(id));
-    for (let i = 0; i < A.candles; i++) pieces.push('candle');   // Dec 9: every altar needs its level's candles
-    const r = R.buildAltar(st, pieces.map(id => ({ kind: D.items[id].kind, item: id })));
-    log.push({ at: st.xp, built: L, ok: r.ok, pieces: pieces.map(id => D.items[id].name), problems: r.problems });
-  };
-  while (R.levelReady(st) && st.level < 3) build();
-  for (const [deed, what] of order) {
-    const r = R.award(st, deed);
-    for (const k of ['io', 'kore']) for (const a of r.learned[k]) log.push({ at: st.xp, learned: `${NAME[k]}: ${D.abilities[a].name}` });
-    // the thimble passes to Kore once Io has Eager Hands
-    if (st.witches.io.learned.includes('eagerHands') && st.witches.io.worn.charm === 'silverThimble') { R.unequip(st, 'io', 'charm'); R.equip(st, 'kore', 'silverThimble'); log.push({ at: st.xp, note: 'the Silver Thimble passes to Kore' }); }
-    while (R.levelReady(st) && st.level < 3) build();
-  }
-  const all = {}; for (const w of ['io', 'kore']) all[w] = Object.entries(D.abilities).filter(([id, a]) => a.learn && a.learn[w] != null && teacher[id] && lvOf(id) <= 3);
-  const missing = {}; for (const w of ['io', 'kore']) missing[w] = all[w].filter(([id]) => !st.witches[w].learned.includes(id)).map(([id, a]) => `${a.name} (${Math.floor(st.witches[w].progress[id] || 0)} of ${a.learn[w]} XP${(R.learning(st, w).find(x => x.id === id) ? '' : ', its teacher is not on an altar or worn')})`);
-  return { variant, xp: st.xp, level: st.level, flames: { io: R.stats(st, 'io').flames, kore: R.stats(st, 'kore').flames },
-    learned: { io: st.witches.io.learned.map(a => D.abilities[a].name), kore: st.witches.kore.learned.map(a => D.abilities[a].name) },
-    toLearn: { io: all.io.length, kore: all.kore.length }, missing, log };
+// ---------------------------------------------------------------- 5. a player who does everything (no distances: the order below)
+// The standard player of pace_policy.js, given the places in one fixed order (pace.py gives the same player the island's
+// real distances).
+{ const { pacePath } = require(path.join(HERE, 'pace_policy.js'));
+  const stops = [], at0 = { x: 0, z: 0, y: 0 }, add = (kind, name, extra = {}) => stops.push({ kind, name, x: 0, z: 0, y: 0, ...extra });
+  const camp = id => add('camp', 'camp altar ' + id.slice(-1), { id, waiting: FINDS.pieces.filter(f => f.at === id).map(f => f.item) });
+  camp('home-lesser-1'); add('shrine', 'Moon Circle'); add('landmark', 'Moonstair'); add('shrine', 'Rootcradle'); camp('home-lesser-6'); add('landmark', 'Thimble Cottage'); add('find', 'Potion bottle', { id: 'potionBottle' });
+  add('find', "Rabbit's Tooth", { id: 'rabbitTooth', gear: true }); add('shrine', 'Hollow Stump'); camp('home-lesser-7'); add('landmark', 'Lantern Mesa'); add('find', 'Leather Bracers', { id: 'leatherBracers', gear: true });
+  add('shrine', 'Thornroot'); add('find', 'Briar Sickle', { id: 'briarSickle', gear: true }); camp('home-lesser-5'); add('landmark', 'Starfall Observatory'); add('find', 'Brass crescents', { id: 'brassCrescents' });
+  add('landmark', 'Elderhollow'); add('find', 'Silver Thimble', { id: 'silverThimble', gear: true }); add('shrine', 'Glowcap'); camp('home-lesser-4'); add('landmark', 'Wellstair'); add('find', 'Bowl of moonstones', { id: 'bowlOfMoonstones' });
+  add('landmark', 'Veilfall'); add('find', 'Galaxy jar', { id: 'galaxyJar' }); camp('home-lesser-3'); add('shrine', 'Borrowed Flame'); add('shrine', 'Briar Bell'); camp('home-lesser-8'); add('shrine', 'Glasswater');
+  add('landmark', 'Windneedle'); add('shrine', "Weaver's"); add('shrine', 'Star Orrery'); add('landmark', 'Sky Garden'); add('shrine', 'Alderroot'); camp('home-lesser-2');
+  add('great', 'the great altar'); add('exit', 'out');
+  const r = pacePath(A, R, stops, at0, { secs: { speed: 1e9 }, everything: true });
+  out.playerA = { rows: r.rows.map(x => ({ n: x.n, name: x.name, xp: x.xp, level: x.level, did: x.did, set: x.set, altar: x.altar, candles: x.candles, flames: x.flames })), sets: r.sets, left: r.left,
+    end: (() => { const L = r.rows[r.rows.length - 1]; return { level: L.level, xp: L.xp, flames: L.flames, hers: L.hers }; })() };
 }
-out.playerA = simulate('A');
-// what she can light with the flames of variant A: the most passives (cheapest first), and the dearest one with what is left
-{ for (const w of ['io', 'kore']) { const have = out.playerA.flames[w];
-    const mine = passives.filter(([id, a]) => lvOf(id) <= 3 && (a.innate ? D.witches[w].knows.includes(id) : a.learn && a.learn[w] != null)).map(([, a]) => ({ name: a.name, cost: a.cost })).sort((x, y) => x.cost - y.cost);
-    // every way to light some of them within her flames: the most passives at once, and the most flames used
-    const ways = []; for (let m = 1; m < 1 << mine.length; m++) { const set = mine.filter((_, k) => m & (1 << k)), used = set.reduce((t, p) => t + p.cost, 0); if (used <= have) ways.push({ set, used }); }
-    ways.sort((a, b) => b.set.length - a.set.length || b.used - a.used); const most = ways[0].set, usedM = ways[0].used;
-    const full = ways.filter(x => x.used === have).sort((a, b) => a.set.length - b.set.length).slice(0, 4);
-    (out.lightWith = out.lightWith || {})[w] = { flames: have, allPassives: mine.reduce((t, p) => t + p.cost, 0), mostAtOnce: { list: most.map(p => `${p.name} ${p.cost}`), used: usedM },
-      everyFlameUsed: full.map(x => ({ list: x.set.map(p => `${p.name} ${p.cost}`), used: x.used })), cannotLight: mine.filter(p => p.cost > have).map(p => p.name) }; } }
-// level 4 waits for its land: the same player with 400 XP
-{ const st = R.newGame(); for (const L of [1, 2, 3]) { st.xp = R.xpFor(L); st.held.lilacBlossom = 1; R.buildAltar(st, [{ kind: 'herb', item: 'lilacBlossom' }, ...Array(L).fill({ kind: 'candle', item: 'candle' })]); }
-  st.xp = 400; out.level4 = { level: st.level, xp: st.xp, xpNeeded: R.xpFor(4), ready: R.levelReady(st), needsLand: R.nextLevel(st).needsLand }; }
 fs.writeFileSync(path.join(HERE, 'results-balance.json'), JSON.stringify(out, null, 1) + '\n');
-console.log('XP on this page', out.onThisPage);
-for (const p of [out.playerA]) console.log(p.variant, 'level', p.level, 'xp', p.xp, 'flames', p.flames, 'learned', p.learned.io.length, '/', p.toLearn.io, 'Io;', p.learned.kore.length, '/', p.toLearn.kore, 'Kore', 'missing', JSON.stringify(p.missing));
-console.log(JSON.stringify(out.lightWith)); console.log(JSON.stringify(out.level4)); console.log(JSON.stringify(out.flames)); console.log(out.spells.map(s => `${s.planLevel} ${s.name} ${JSON.stringify(s.xp)} ${s.taughtBy} [${s.how}] @ ${s.found}`).join('\n'));
+console.log('XP on this page', out.onThisPage, '; levels', JSON.stringify(out.levels.map(l => [l.level, l.xpToReach, l.flames])));
+console.log('the standard player, in one fixed order:', out.playerA.sets, 'sets; ends', JSON.stringify(out.playerA.end), 'not reached', out.playerA.left.join(', '));

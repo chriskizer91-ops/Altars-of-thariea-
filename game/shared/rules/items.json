@@ -1,5 +1,5 @@
 {
-  "_about": "The named altar pieces: what the witches carry, set on a level's altar, and what each one teaches while it stands on a built altar. Christopher, Dec 7: \"I like the group rules for which altar items teach? Which spells.\" and \"in each lands named altarpiece becomes the item that teaches\". 'kind' is Eleven Altars' kind of piece (altar-pieces.json), which decides what the piece gives both witches. 'teaches' is from the catalog's level plan (docs/catalog/11-what-teaches-what.csv, 'Taught by'). 'always': there is always one to hand (the witches' own candles, as in Eleven Altars' workshop tray). 'model': how it is shown on an altar: 'ea' is a piece from Eleven Altars' Altar Workshop (with its options), 'glb' one of Christopher's 17 item models (assets/3d/items-01-17). Where Eleven Altars counts a look as its finer kind (the thorn crown, the galaxy jar), the Home Isle piece counts as the basic kind of its group, because Eleven Altars allows finer pieces only from level 4 (a call; see the report). 'land': the land a piece belongs to; every named piece found on Home Isle counts as Home Isle's (a call: Eleven Altars' own workshop pieces had no land). A level's altar needs one piece of its own land (levels.json 'lands'). 'groundModel': how a candle is shown in its holder on the ground round the altar (Dec 9). 'count': how many candles a candle piece counts as (Dec 9, Christopher: \"I know the drip candle model is 3 candles. And you can make a cluster of 2.\"): a single 1, Two candles 2, Drip candles in lilac wax 3, Three oath lamps 3. A cluster fills that many of the altar's required candles; clusters may be set from levels.json 'clustersFrom' (level 4), in the sizes 'clusterSizes'.",
+  "_about": "The named altar pieces: what the witches carry, set on a level's altar, and what each one teaches while it stands on a built altar. Christopher, Dec 7: \"I like the group rules for which altar items teach? Which spells.\" and \"in each lands named altarpiece becomes the item that teaches\". 'kind' is Eleven Altars' kind of piece (altar-pieces.json), which decides what the piece gives both witches. 'teaches' is from the catalog's level plan (docs/catalog/11-what-teaches-what.csv, 'Taught by'). 'always': there is always one to hand (the witches' own candles, as in Eleven Altars' workshop tray). 'model': how it is shown on an altar: 'ea' is a piece from Eleven Altars' Altar Workshop (with its options), 'glb' one of Christopher's 17 item models (assets/3d/items-01-17). Where Eleven Altars counts a look as its finer kind (the thorn crown, the galaxy jar), the Home Isle piece counts as the basic kind of its group, because Eleven Altars allows finer pieces only from level 4 (a call; see the report). 'land': the land a piece belongs to; every named piece found on Home Isle counts as Home Isle's (a call: Eleven Altars' own workshop pieces had no land). A level's altar needs one piece of its own land (levels.json 'lands'). 'groundModel': how a candle is shown in its holder on the ground round the altar (Dec 9). 'count': how many candles a candle piece counts as (Dec 9, Christopher: \"I know the drip candle model is 3 candles. And you can make a cluster of 2.\"): a single 1, Two candles 2, Drip candles in lilac wax 3, Three oath lamps 3. A cluster fills that many of the altar's required candles; clusters may be set from levels.json 'clustersFrom' (level 4), in the sizes 'clusterSizes'. Step 3b (Dec 9): 'candleModel' is which of Christopher's drip candle models stands for a candle piece (1, 2 or 3 candles); 'hidden' pieces are not offered.",
   "candle": {
     "name": "Candle",
     "kind": "candle",
@@ -23,7 +23,9 @@
         "dish": "iron"
       }
     },
-    "count": 1
+    "count": 1,
+    "candleModel": "drip-candle-1",
+    "note": "Step 3b: drawn as Christopher's single drip candle (assets/3d/candles/drip-candle-1.glb); the code-built one shows with ?candles=old."
   },
   "candlePair": {
     "name": "Two candles",
@@ -37,7 +39,8 @@
     "groundModel": {
       "build": "candlePair"
     },
-    "note": "A cluster of 2: two of Eleven Altars' own candles (34 cm and 20 cm) on one iron dish. Made for this game (Dec 9); no new sculpting."
+    "note": "A cluster of 2: two of Eleven Altars' own candles (34 cm and 20 cm) on one iron dish. Made for this game (Dec 9); no new sculpting. Step 3b (Dec 9): drawn as Christopher's drip candles, the pair (assets/3d/candles/drip-candles-2.glb); the code-built pair shows with ?candles=old.",
+    "candleModel": "drip-candles-2"
   },
   "oathLamps": {
     "name": "Three oath lamps",
@@ -51,20 +54,23 @@
     "groundModel": {
       "ea": "lamps"
     },
-    "note": "Eleven Altars' own Three oath lamps, as a cluster of 3."
+    "note": "Eleven Altars' own Three oath lamps, as a cluster of 3. Step 3b: not offered (the cluster of 3 is Christopher's drip candles).",
+    "hidden": true
   },
   "dripCandles": {
     "name": "Drip candles in lilac wax",
     "kind": "candle",
     "teaches": [],
-    "land": "Home Isle",
     "model": {
       "glb": "16-drip-candles-in-lilac-wax"
     },
     "count": 3,
     "groundModel": {
       "glb": "16-drip-candles-in-lilac-wax"
-    }
+    },
+    "always": true,
+    "candleModel": "drip-candles-3",
+    "note": "Step 3b (Dec 9; brief: 'Drip candles in lilac wax is now simply the look for a cluster of 3, never used up'): always to hand, not found; drawn as assets/3d/candles/drip-candles-3.glb."
   },
   "crystalCluster": {
     "name": "Crystal cluster",

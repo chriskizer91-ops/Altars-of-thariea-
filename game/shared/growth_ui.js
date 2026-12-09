@@ -1,21 +1,20 @@
-// Altars of Thariea (Home Isle, step 3, Dec 9, 2026): the screens for growing, shared by every land.
+// Altars of Thariea (Home Isle, step 3, Dec 9, 2026; step 3b the same day): the screens for growing, shared by every land.
 //
-//   - the prompt: one button that shows only while a witch stands at something she can use ("Kindle the altar",
-//     "Raise the altar", "Build the altar", "Rest", "Take the Rabbit's Tooth"); E on a keyboard
+//   - the prompt: one button that shows only while a witch stands at something she can use ("Kindle the shrine",
+//     "Raise the camp altar", "Set my altar", "Rest", "Take the Rabbit's Tooth"); E on a keyboard
 //   - the Gear button (the one new button on the play screen) and Eleven Altars' own Gear screen (gear/screens.js, with
-//     the changes in growth_patches.mjs), with this game's two additions at its top and bottom: the level and its
-//     experience, what each witch knows; and the altar pieces carried
-//   - building a level's altar: Eleven Altars' level-up (altars2/levelup.js), its words and its order: the altar in a
-//     close view, how many pieces it holds and how many candles, what the pieces give as they are set; "Not now" or
-//     "Raise the altar"; the candles kindle and the view turns round the altar; a card with what grew, in numbers.
-//     Altars: changed from Eleven Altars: the pieces are chosen from a list of what is carried (each row says what the
-//     piece gives and what it teaches, to whom, for how much experience) and set in fixed places on the altar, instead
-//     of Eleven Altars' Altar Workshop with its free placing; the workshop makes two more drawing surfaces of its own,
-//     too heavy for the phone. And the close view is drawn by the game's own renderer.
-import * as GL from 'ea/gear/logic.js';
+//     the changes in growth_patches.mjs), with this game's additions at its top and bottom: the level and its bar, the
+//     witches' altar (a button to its own view), what each witch knows; and the altar pieces carried
+//   - step 3b: THE ALTAR VIEW (Christopher: one altar, the witches' own, planned in the menu and set at camp). Opened from
+//     the Gear screen's "Your altar" (no new button on the play screen), or at a camp altar. The altar seen close (drawn
+//     by the page, host.view), its candle spots round it, its places, the pieces carried, what each gives and teaches.
+//     Changing it here changes the PLAN; "Set my altar" at a raised camp altar makes the plan real (host.setHere).
+//   - setting: Eleven Altars' level-up order (altars2/levelup.js): the list goes, the candles kindle, the view turns
+//     round the altar, then a card with what grew, in numbers.
 import { createGear } from 'ea/gear/screens.js';
-import { LINE, chime, givesText as givesText0 } from 'ea/altars2/levelup.js';
-// Altars (Dec 9): "+1 flame for passives", not "+1 flames"
+import { chime, givesText as givesText0 } from 'ea/altars2/levelup.js';
+import * as A from './altar_rules.js';
+// "+1 flame for passives", not "+1 flames"
 const givesText = g => givesText0(g).replace(/\+1 flames/g, '+1 flame');
 
 const NAME = { io: 'Io', kore: 'Kore' };
@@ -37,29 +36,39 @@ const CSS = `
 .gr-lv span{font-size:15px;color:#d8c8e8}
 .gr-lv i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 2px}
 .gr-lv i b{height:100%;background:linear-gradient(90deg,#c08a3a,#f0c97a);border-radius:4px}
+.gr-alt{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin:0 0 8px;padding:8px 12px;border-radius:12px;border:1.5px solid rgba(240,201,122,.6);background:rgba(240,201,122,.12);color:#f6dfbc;text-align:left;font:700 18px var(--serif,Georgia,serif)}
+.gr-alt span{flex:1}.gr-alt small{display:block;font:600 13.5px system-ui,sans-serif;color:#d8c8e8;margin-top:2px}.gr-alt small.not{color:#ffd27a}
+.gr-alt .go{font-size:26px;color:#f0c97a}
 .gr-knows{margin:0 0 4px;font-size:15px;line-height:1.45;color:#e6d8f2}
 .gr-knows em{font-style:normal;color:#bfa4d8;font-size:13px}
-/* building a level's altar */
-#gb{position:fixed;inset:0;z-index:16;pointer-events:none;font-family:var(--serif,Georgia,serif);color:#efe6f7}
-#gb .top{position:absolute;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));width:min(440px,calc(100% - 20px));border-radius:16px;padding:9px 13px;background:rgba(26,12,38,.86);border:1px solid rgba(240,201,122,.4);pointer-events:auto}
-#gb .r1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-#gb .r1 b{font:700 22px var(--serif);color:#f6dfbc}
-#gb .cnt{font:600 13px system-ui,sans-serif;color:#b9a6cf}#gb .cnt.full{color:#f6dfbc}
-#gb .gives{margin-top:4px;color:#ffe0a0;font-size:16px;min-height:20px}
-#gb .teach{color:#d8c8e8;font-size:14.5px;line-height:1.3}
-#gb .prob{color:#ffb4b4;font-size:14px}
-#gb .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(460px,100%);max-height:52vh;display:flex;flex-direction:column;background:rgba(26,12,38,.95);border:1px solid rgba(240,201,122,.4);border-bottom:0;border-radius:18px 18px 0 0;pointer-events:auto;padding-bottom:env(safe-area-inset-bottom)}
-#gb .list{overflow:auto;padding:10px 12px 4px;overscroll-behavior:contain}
-#gb .hint{margin:0 2px 8px;font-size:14.5px;color:#cdbbe0;line-height:1.3}
-#gb .acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:8px 12px 12px;border-top:1px solid rgba(240,201,122,.18)}
-#gb .row.on{border-color:#f0c97a;background:rgba(240,201,122,.16)}
-#gb .row .tick{flex:none;width:34px;height:34px;border-radius:17px;border:1.5px solid rgba(240,201,122,.5);display:grid;place-items:center;font:700 18px system-ui;color:#f0c97a}
-#gb .row.on .tick{background:#f0c97a;color:#2a1240}
-#gb .pm{display:flex;gap:6px;flex:none}#gb .pm button{width:44px;height:44px;border-radius:22px;border:1.5px solid rgba(240,201,122,.6);background:rgba(42,18,54,.8);color:#f6dfbc;font:700 22px system-ui}
-#gb .pm span{min-width:24px;text-align:center;font:700 18px system-ui;color:#f6dfbc;align-self:center}
-#gb.ritual .sheet,#gb.ritual .top{display:none}
-@media(min-aspect-ratio:1/1){#gb .sheet{left:auto;right:max(12px,env(safe-area-inset-right));transform:none;top:12px;bottom:12px;max-height:none;width:min(440px,46vw);border-radius:18px;border-bottom:1px solid rgba(240,201,122,.4)}
-  #gb .top{left:12px;transform:none;width:min(440px,calc(100% - min(440px,46vw) - 36px))}#gb .grew{left:12px;transform:none;width:min(440px,calc(100% - 24px))}}
+.gr-from{font:600 12px system-ui,sans-serif;color:#bfa4d8;margin-left:6px}
+/* the altar view, and setting it */
+#gv,#gb{position:fixed;inset:0;z-index:16;pointer-events:none;font-family:var(--serif,Georgia,serif);color:#efe6f7}
+#gv{z-index:30}
+#gv .top,#gb .top{position:absolute;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));width:min(440px,calc(100% - 20px));border-radius:16px;padding:8px 12px;background:rgba(26,12,38,.86);border:1px solid rgba(240,201,122,.4);pointer-events:auto}
+#gv .r1{display:flex;align-items:center;gap:10px}
+#gv .r1 b{font:700 21px var(--serif);color:#f6dfbc;flex:1}
+#gv .r1 button{min-height:44px;min-width:44px;border-radius:22px;border:1.5px solid rgba(240,201,122,.6);background:rgba(42,18,54,.8);color:#f6dfbc;font:700 17px system-ui;padding:0 14px}
+#gv .st{font:600 14px system-ui,sans-serif;color:#cdbbe0;margin-top:3px}#gv .st.not{color:#ffd27a}
+#gv .gives{margin-top:3px;color:#ffe0a0;font-size:15.5px;min-height:19px}
+#gv .prob{color:#ffb4b4;font-size:14px}
+#gv .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(460px,100%);max-height:54vh;display:flex;flex-direction:column;background:rgba(26,12,38,.96);border:1px solid rgba(240,201,122,.4);border-bottom:0;border-radius:18px 18px 0 0;pointer-events:auto;padding-bottom:env(safe-area-inset-bottom)}
+#gv .list{overflow:auto;padding:8px 12px 4px;overscroll-behavior:contain}
+#gv .hint{margin:0 2px 8px;font-size:14px;color:#cdbbe0;line-height:1.3}
+#gv .acts{display:grid;grid-template-columns:1fr;gap:8px;padding:8px 12px 12px;border-top:1px solid rgba(240,201,122,.18)}
+#gv .acts.two{grid-template-columns:1fr 1.4fr}
+#gv .row.on{border-color:#f0c97a;background:rgba(240,201,122,.16)}
+#gv .row .tick{flex:none;width:34px;height:34px;border-radius:17px;border:1.5px solid rgba(240,201,122,.5);display:grid;place-items:center;font:700 18px system-ui;color:#f0c97a}
+#gv .row.on .tick{background:#f0c97a;color:#2a1240}
+#gv .lrn{display:block;font:600 12.5px system-ui,sans-serif;color:#9fe0b0;margin-top:2px}
+#gv .ring{position:relative;width:236px;height:196px;margin:2px auto 6px}
+#gv .ring .tab{position:absolute;left:78px;top:70px;width:80px;height:46px;border-radius:8px;background:rgba(240,201,122,.14);border:1px solid rgba(240,201,122,.4);font:600 11px system-ui;color:#cdbbe0;display:grid;place-items:center;text-align:center}
+#gv .ring .sp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;border:1.5px dashed rgba(240,201,122,.55);background:rgba(42,18,54,.85);color:#f0c97a;font:700 18px system-ui}
+#gv .ring .sp.on{border-style:solid;background:#f0c97a;color:#2a1240}
+#gv .cl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}#gv .cl .gr-btn{min-height:44px;padding:0 14px;font-size:15px}
+#gv .cl .gr-btn.on{background:rgba(240,201,122,.45)}
+@media(min-aspect-ratio:1/1){#gv .sheet{left:auto;right:max(12px,env(safe-area-inset-right));transform:none;top:12px;bottom:12px;max-height:none;width:min(440px,46vw);border-radius:18px;border-bottom:1px solid rgba(240,201,122,.4)}
+  #gv .top{left:12px;transform:none;width:min(440px,calc(100% - min(440px,46vw) - 36px))}#gb .grew{left:12px;transform:none;width:min(440px,calc(100% - 24px))}}
 #gb .grew{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 20px));max-height:70vh;overflow:auto;border-radius:18px;padding:14px 16px 12px;text-align:center;background:rgba(26,12,38,.95);border:1px solid rgba(240,201,122,.5);pointer-events:auto}
 #gb .grew h2{margin:0;font:700 30px/1.05 var(--serif);color:#f6dfbc}
 #gb .grew .sub{color:#b9a6cf;font-size:14px;margin:3px 0 8px}
@@ -71,7 +80,10 @@ const CSS = `
 #gb .grew .learn{margin:10px 0 0;font-size:15px;color:#e6d8f2;text-align:left;line-height:1.35}
 `;
 
-// host: { R, st(), toast(msg, ms), pause(), resume(), hud(on), freeCam(view|null), hold(on), witchesAt(site), fmtXp }
+// host: { R, st(), toast(msg, ms), pause(), resume(), hud(on), freeCam(view|null), hold(on), witchesAt(site),
+//         view: { open(plan), show(plan), close() } (the altar drawn in the menu), spots() (candle spots, altar space),
+//         spotR, camp() (the camp altar she stands at, or null), setHere(site, plan, o) (the set altar drawn there),
+//         ritual(site, secs), saved(why) }
 export function makeGrowthUI(host) {
   const R = host.R, st = () => host.st();
   if (!document.getElementById('growth-css')) { const s = document.createElement('style'); s.id = 'growth-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -92,150 +104,162 @@ export function makeGrowthUI(host) {
     act.innerHTML = `${esc(label)}<small>E</small>`; act.classList.remove('gone');
   }
 
-  // ---------------------------------------------------------------- the Gear screen (Eleven Altars'), with the level at its top
-  function levelBox() {
-    const s = st(), L = s.level, n = R.nextLevel(s), have = s.xp, from = R.xpFor(Math.max(1, L)), to = n.xpNeeded;
-    const k = L >= 1 ? Math.min(1, (have - from) / Math.max(1, to - from)) : 1;
-    const line = n.ready ? `Level ${n.level}'s altar can be built now: ${n.altar.pieces} pieces and ${n.altar.candles} candles.` : n.needsLand ? landLine(n) : `${n.xpToGo} XP more to build level ${n.level}'s altar.`;
-    return `<div class="gr-lv"><b>${L ? 'Level ' + L : 'No altar built yet'}</b><span>${have} XP · ${esc(line)}</span><i><b style="width:${Math.round(k * 100)}%"></b></i></div>`;
+  // ---------------------------------------------------------------- the Gear screen (Eleven Altars'), with the level and the altar at its top
+  function barLine() {
+    const s = st(), b = A.barOf(s);
+    if (b.last === 'great') return `The bar stops at level ${s.level} on Home Isle: the great altar must be lit to grow. XP still teaches.`;
+    if (b.last === 'end') return `Level ${s.level}: as far as the build goes.`;
+    return `${b.toGo} XP more to level ${s.level + 1}.`;
   }
-  // Altars (Dec 9): a level's altar needs a named piece of its own land (the land's name is the level plan's)
-  const landLine = n => n.needsLand === host.land ? `To build level ${n.level}'s altar, find an altar piece first: raise a lesser altar, or look in the island's old places.`
-    : `Level ${n.level}'s altar needs an altar piece from ${n.needsLand}, another land. None is found here. XP earned now still teaches.`;
+  function levelBox() {
+    const s = st(), b = A.barOf(s);
+    return `<div class="gr-lv"><b>Level ${s.level}</b><span>${s.xp} XP · ${esc(barLine())}</span><i><b style="width:${Math.round(b.k * 100)}%"></b></i></div>`;
+  }
+  // the one line under "Your altar": set, or not set yet
+  function altarLine() {
+    const s = st(), al = A.setAltar(s), n = al ? al.pieces.filter(p => !A.isCandle(p.item)).length : 0, c = al ? al.pieces.filter(p => A.isCandle(p.item)).reduce((t, p) => t + A.count(p.item), 0) : 0;
+    if (A.planDiffers(s)) return `<small class="not">Not set yet. Set it at a camp altar.</small>`;
+    return `<small>Set: ${n} piece${n === 1 ? '' : 's'} and ${c} candle${c === 1 ? '' : 's'}</small>`;
+  }
+  const altarButton = () => `<button class="gr-alt" data-gv="open"><span>Your altar${altarLine()}</span><span class="go">›</span></button>`;
   function knows(who) {
     const s = st(), w = s.witches[who], ids = [...new Set([...R.D.witches[who].knows, ...w.learned])];
     const by = ids.map(a => R.D.abilities[a]).filter(Boolean);
     return `<div class="gr-h">${NAME[who]} knows (for good)</div><p class="gr-knows">${by.map(a => esc(a.name) + (a.kind === 'passive' ? ` <em>passive, ${a.cost} flames</em>` : '')).join(' · ')}</p>`;
   }
   function piecesCarried() {
-    const s = st(), list = Object.entries(s.held || {}).filter(([, n]) => n > 0);
+    const s = st(), list = Object.entries(s.held || {}).filter(([, n]) => n > 0), on = new Set((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item));
     let h = `<div class="gr-h">Altar pieces carried</div>`;
-    if (!list.length) return h + `<p class="gr-sub">None yet. Pieces wait at the lesser altars and in the island's old places.</p>`;
-    for (const [id, n] of list) h += pieceRow(id, n, null);
+    if (!list.length) return h + `<p class="gr-sub">None yet. Pieces wait at the camp altars and in the island's old places.</p>`;
+    for (const [id] of list) h += pieceRow(id, on.has(id) ? '<span class="gr-from">on your altar</span>' : '');
     return h;
   }
   // Altars (Dec 9): a cluster of candles says how many it counts as, and from which level it can be set
   const clusterWords = I => `A cluster of ${I.count} candles. Clusters can be set on an altar from level ${R.D.levels.clustersFrom}.`;
+  // what a piece teaches, with how far each witch is: "Lunar Mend: Io 12 of 40 XP" / "Io: hers for good"
   function teachWords(id) {
-    const I = R.D.items[id]; if (I && I.kind === 'candle' && (I.count || 1) > 1) return clusterWords(I);
+    const I = R.D.items[id], s = st(); if (I && A.isCandle(id) && A.count(id) > 1) return clusterWords(I);
     if (!I || !(I.teaches || []).length) return 'Teaches nothing';
-    return 'Teaches ' + I.teaches.map(a => { const A = R.D.abilities[a], l = A.learn || {}, ws = Object.keys(l);
-      return `<b>${esc(A.name)}</b> (${ws.map(k => `${NAME[k]} ${l[k]}`).join(', ')} XP)`; }).join(', ');
+    return 'Teaches ' + I.teaches.map(a => { const T = R.D.abilities[a], l = T.learn || {}, ws = Object.keys(l);
+      return `<b>${esc(T.name)}</b> (${ws.map(k => R.isLearned(s, k, a) ? `${NAME[k]}: hers for good` : `${NAME[k]} ${Math.floor(s.witches[k].progress[a] || 0)} of ${l[k]} XP`).join(', ')})`; }).join(', ');
   }
-  function pieceRow(id, n, extra) {
-    const I = R.D.items[id], K = R.D.pieces[I.kind];
-    return `<div class="gr-row" style="min-height:58px"><span class="t"><span class="k">${KIND_WORD[I.kind] || K.name} · ${esc(givesText(K.gives))}${n > 1 ? ` · ${n}` : ''}</span><span class="n">${esc(I.name)}</span><span class="g">${teachWords(id)}</span></span>${extra || ''}</div>`;
+  function pieceRow(id, extra, tick) {
+    const I = R.D.items[id], K = R.D.pieces[I.kind], done = A.pieceLearned(st(), id);
+    return `<div class="gr-row${tick ? ' row' + (tick.on ? ' on' : '') : ''}" ${tick ? `data-v="toggle" data-id="${id}" role="button"` : ''} style="min-height:58px"><span class="t"><span class="k">${KIND_WORD[I.kind] || K.name} · ${esc(givesText(K.gives))}${extra || ''}</span><span class="n">${esc(I.name)}</span><span class="g">${teachWords(id)}</span>${done ? '<span class="lrn">Learned: keep it for its strength, or make room.</span>' : ''}</span>${tick ? `<span class="tick">${tick.on ? '✓' : '+'}</span>` : ''}</div>`;
+  }
+  // a spell on the learning list says where it comes from until it is hers for good
+  function learnNote(who, a) {
+    if (a.done) return '';
+    const t = A.teaching(st(), who).find(x => x.id === a.id);
+    return `<span class="gr-from">${t && t.from === 'altar' ? 'from the altar' : 'from what she wears'}</span>`;
   }
   const gear = createGear(R, st, {
-    header: who => levelBox() + knows(who),
+    header: who => levelBox() + altarButton() + knows(who),
     footer: () => piecesCarried(),
+    learnNote,
     onChange: () => host.onChange && host.onChange(),
     onWear: (who, slot, id) => host.onWear && host.onWear(who, slot, id),
     pause: () => host.pause(), resume: () => host.resume(),
   });
+  gear.el.addEventListener('click', e => { const b = e.target.closest('[data-gv]'); if (b) { e.stopPropagation(); viewOpen({}); } }, true);
 
-  // ---------------------------------------------------------------- building a level's altar
-  const gb = document.createElement('section'); gb.id = 'gb'; gb.className = 'gone'; document.body.appendChild(gb);
-  for (const ev of ['touchstart', 'touchmove', 'mousedown', 'wheel']) gb.addEventListener(ev, e => { if (e.target.closest('.top,.sheet,.grew')) e.stopPropagation(); }, { passive: true });
-  // B: { site, chosen: [piece ids], spots: [candle spot numbers], look: the candles' look }
-  // Altars (Dec 9): Christopher: "each level requires a candle. So level 1, you have 1 candle. Level 2, you have 2 single
-  // candles. Level 3, you have 3 single candles." The candles are set in spots of their own round the altar (host.spots:
-  // more spots than candles, so where they stand is the player's choice): tap a spot to set a candle, tap it again to
-  // take it back. The pieces stay a choice (fewer than the altar holds is allowed); the candles are required.
-  let B = null;
-  function buildOpen(site, o = {}) {
-    if (B) return false;
-    const s = st(); if (!R.levelReady(s)) return false;
-    B = { site, chosen: [], spots: [], spotItem: {}, kind: 'candle', o };
-    host.hold(true); host.hud(false); host.witchesAt(site); host.freeCam(site.view());
-    gb.className = ''; buildRender(); return true;
+  // ---------------------------------------------------------------- the altar view (step 3b)
+  const gv = document.createElement('section'); gv.id = 'gv'; gv.className = 'gone'; document.body.appendChild(gv);
+  for (const ev of ['touchstart', 'touchmove', 'mousedown', 'wheel']) gv.addEventListener(ev, e => { if (e.target.closest('.top,.sheet')) e.stopPropagation(); }, { passive: true });
+  let V = null;          // { kind: the candle piece a tapped spot gets, camp: the camp altar she stands at (or null), msg }
+  function viewOpen(o = {}) {
+    if (V) return;
+    const s = st(); V = { kind: 'candle', camp: o.camp || null, msg: '', onClose: o.onClose };
+    if (!o.camp) gear.el.classList.add('gr-gone');
+    else { host.hold(true); host.pause(); }      // at a camp altar: the game waits while the altar is drawn in its own view
+    host.hud(false); host.view.open(s.plan); gv.className = ''; viewRender();
   }
-  const placed = () => [...B.chosen.map(c => ({ kind: R.D.items[c].kind, item: c })), ...B.spots.map(i => ({ kind: 'candle', item: B.spotItem[i] || 'candle', spot: i }))];
-  const SPOT_CSS = `#gb .ring{position:relative;width:236px;height:200px;margin:2px auto 6px}
-    #gb .ring .tab{position:absolute;left:78px;top:70px;width:80px;height:46px;border-radius:8px;background:rgba(240,201,122,.14);border:1px solid rgba(240,201,122,.4);font:600 11px system-ui;color:#cdbbe0;display:grid;place-items:center;text-align:center}
-    #gb .ring .sp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;border:1.5px dashed rgba(240,201,122,.55);background:rgba(42,18,54,.85);color:#f0c97a;font:700 18px system-ui}
-    #gb .ring .sp.on{border-style:solid;background:#f0c97a;color:#2a1240}
-    #gb .cl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}#gb .cl .gr-btn{min-height:44px;padding:0 16px;font-size:16px}
-    #gb .cl .gr-btn.on{background:rgba(240,201,122,.45)}`;
-  function buildRender() {
-    const s = st(), n = R.nextLevel(s), A = n.altar, P = placed(), c = R.checkAltar(s, P), cnt = id => R.D.items[id].count || 1, nC = B.spots.reduce((t, i) => t + cnt(B.spotItem[i] || 'candle'), 0), nP = B.chosen.length;
-    const teach = [...new Set(B.chosen.flatMap(id => R.D.items[id].teaches || []))].map(a => { const A2 = R.D.abilities[a], ws = Object.keys(A2.learn || {}); return `${A2.name} (${ws.length > 1 ? 'both' : NAME[ws[0]]})`; });
-    const carried = Object.entries(s.held || {}).filter(([, k]) => k > 0).map(([id]) => id).filter(id => R.D.items[id].kind !== 'candle');
-    // the candle pieces she can set: singles always; clusters (always to hand, or carried) only from clustersFrom
-    const candleKinds = Object.keys(R.D.items).filter(id => R.D.items[id].kind === 'candle' && (R.D.items[id].always || (s.held || {})[id] > 0));
-    const clustersOk = n.level >= (R.D.levels.clustersFrom || 1e9);
-    const tick = id => { const on = B.chosen.includes(id); return pieceRow(id, 1, `<span class="tick">${on ? '✓' : '+'}</span>`).replace('class="gr-row"', `class="gr-row row${on ? ' on' : ''}" data-a="toggle" data-id="${id}" role="button"`); };
-    const fl = R.D.pieces.candle.gives.flames, spots = host.spots(B.site);
-    // the spots, as they lie round the altar seen from above, its front at the bottom
-    const ring = spots.map((sp, i) => { const x = 118 + sp.x / host.spotR * 92, y = 93 + sp.z / host.spotR * 78, on = B.spots.includes(i), k = on ? cnt(B.spotItem[i] || 'candle') : 0;
-      return `<button class="sp${on ? ' on' : ''}" data-a="spot" data-i="${i}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" aria-label="Candle spot ${i + 1}">${on ? (k > 1 ? k : '✓') : ''}</button>`; }).join('');
-    const candleLine = nC >= A.candles ? `${nC} of ${A.candles} candle${A.candles > 1 ? 's' : ''} set` : `${A.candles - nC} candle${A.candles - nC > 1 ? 's' : ''} to set`;
-    let rows = `<div class="gr-h">Candles · ${candleLine} · +${fl} flame${fl > 1 ? 's' : ''} each</div>
-      <p class="hint">Level ${n.level} needs ${A.candles} candle${A.candles > 1 ? 's' : ''}. Tap a spot round the altar to set one there; tap it again to take it back.</p>
+  function viewClose() {
+    const v = V; if (!v) return; V = null; gv.className = 'gone'; gv.innerHTML = ''; host.view.close();
+    host.hud(true);
+    if (!v.camp) { gear.el.classList.remove('gr-gone'); gear.render(); } else { host.hold(false); host.resume(); }
+    if (v.onClose) v.onClose();
+  }
+  function viewRender() {
+    const s = st(), L = s.level, AL = A.allows(L), plan = s.plan, c = A.checkPlan(s), nC = plan.candles.reduce((t, x) => t + A.count(x.item), 0), nP = plan.pieces.length;
+    const differs = A.planDiffers(s), spots = host.spots(), fl = R.D.pieces.candle.gives.flames;
+    const carried = Object.entries(s.held || {}).filter(([id, k]) => k > 0 && !A.isCandle(id)).map(([id]) => id);
+    const clustersOk = L >= (R.D.levels.clustersFrom || 1e9);
+    const candleKinds = Object.keys(R.D.items).filter(id => A.isCandle(id) && !R.D.items[id].hidden && (R.D.items[id].always || (s.held || {})[id] > 0));
+    const at = i => plan.candles.find(x => x.spot === i);
+    const ring = spots.map((sp, i) => { const x = 118 + sp.x / host.spotR * 92, y = 93 + sp.z / host.spotR * 76, cd = at(i), k = cd ? A.count(cd.item) : 0;
+      return `<button class="sp${cd ? ' on' : ''}" data-v="spot" data-i="${i}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" aria-label="Candle spot ${i + 1}">${cd ? (k > 1 ? k : '✓') : ''}</button>`; }).join('');
+    const status = !A.setAltar(s) ? 'Not set yet. Set it at a camp altar.' : differs ? 'Changed here, not set yet. Set it at a camp altar.' : 'This is your altar as it stands set.';
+    let rows = `<div class="gr-h">Candles · ${nC} of ${AL.candles} · +${fl} flames each</div>
+      <p class="hint">Level ${L} takes ${AL.candles} candle${AL.candles > 1 ? 's' : ''}, earned with the level. Tap a spot round the altar to stand one there; tap it again to take it away.</p>
       <div class="ring"><div class="tab">the altar<br>(front below)</div>${ring}</div>
-      <div class="cl"><button class="gr-btn soft" data-a="autoc">Set them for me</button>${clustersOk ? candleKinds.map(id => `<button class="gr-btn soft${B.kind === id ? ' on' : ''}" data-a="kind" data-id="${id}">${esc(R.D.items[id].name)} · ${cnt(id)}</button>`).join('') : ''}</div>
-      ${clustersOk ? '' : `<p class="hint">Single candles only here. Clusters of 2 or 3 candles can be set from level ${R.D.levels.clustersFrom}.</p>`}`;
-    rows += `<div class="gr-h">Pieces · ${nP} of ${A.pieces} places</div>`;
-    for (const id of carried) if (!R.D.items[id].look) rows += tick(id);
-    const missing = []; if (!nP) missing.push('a piece'); if (nC < A.candles) missing.push(`${A.candles - nC} more candle${A.candles - nC > 1 ? 's' : ''}`);
-    const probs = c.problems.filter(p => !/XP|candle/.test(p) && (nP || !/needs an altar piece/.test(p)));
-    gb.innerHTML = `<style>${SPOT_CSS}</style><div class="top"><div class="r1"><b>Level ${n.level}</b><span class="cnt${nP >= A.pieces ? ' full' : ''}">${nP} of ${A.pieces} pieces</span><span class="cnt${nC >= A.candles ? ' full' : ''}">${candleLine}</span></div>
-      <div class="gives">${P.length ? esc(givesText(c.gives)) : 'Set pieces on the altar. What they are decides what grows.'}</div>
-      ${teach.length ? `<div class="teach">While it stands, it teaches: ${esc(teach.join(', '))}</div>` : ''}
-      <div class="prob">${c.ok ? '' : esc([missing.length ? 'Still to set: ' + missing.join(' and ') + '.' : '', ...probs].filter(Boolean).join(' '))}</div></div>
-      <div class="sheet"><div class="list"><p class="hint">This altar holds up to ${A.pieces} pieces on its table. The pieces stay for good, and teach while they stand.</p>
-      ${rows}${carried.length ? '' : '<p class="hint">You carry no altar pieces yet.</p>'}</div>
-      <div class="acts"><button class="gr-btn soft" data-a="no">Not now</button><button class="gr-btn" data-a="go" ${c.ok ? '' : 'disabled'}>Raise the altar</button></div></div>`;
-    host.showPieces(B.site, B);
+      <div class="cl"><button class="gr-btn soft" data-v="autoc">Stand them for me</button>${clustersOk ? candleKinds.map(id => `<button class="gr-btn soft${V.kind === id ? ' on' : ''}" data-v="kind" data-id="${id}">${A.count(id) > 1 ? A.count(id) + ' together' : 'Single'}</button>`).join('') : ''}</div>
+      ${clustersOk ? '' : `<p class="hint">Single candles only here. Clusters of 2 or 3 candles can stand from level ${R.D.levels.clustersFrom}.</p>`}`;
+    rows += `<div class="gr-h">Pieces · ${nP} of ${AL.pieces} places</div>`;
+    if (!carried.length) rows += `<p class="hint">You carry no altar pieces yet. They wait at the camp altars and in the island's old places.</p>`;
+    for (const id of carried) rows += pieceRow(id, '', { on: plan.pieces.includes(id) });
+    const camp = V.camp, canSet = camp && c.ok && (differs || !A.setAltar(s));
+    gv.innerHTML = `<div class="top"><div class="r1"><b>Your altar · Level ${L}</b><button data-v="back" aria-label="Back">${camp ? 'Close' : 'Back'}</button></div>
+      <div class="st${differs ? ' not' : ''}">${esc(status)}</div>
+      <div class="gives">${esc(givesText(c.gives))}</div>
+      <div class="prob">${V.msg ? esc(V.msg) : c.ok ? '' : esc(c.problems.join(' '))}</div></div>
+      <div class="sheet"><div class="list"><p class="hint">Your one altar holds ${AL.pieces} pieces at level ${L}. Nothing is used up: take a piece off or put it back whenever you like. Pieces teach while the altar stands set with them.</p>${rows}</div>
+      ${camp ? `<div class="acts two"><button class="gr-btn soft" data-v="back">Not now</button><button class="gr-btn" data-v="set" ${canSet ? '' : 'disabled'}>Set my altar here</button></div>` : ''}</div>`;
+    V.msg = '';
+    host.view.show(s.plan);
   }
-  gb.addEventListener('click', e => {
-    const b = e.target.closest('[data-a]'); if (!b || !B || b.disabled) return;
-    const a = b.dataset.a, id = b.dataset.id, s = st(), A = R.nextLevel(s).altar, y = (gb.querySelector('.list') || {}).scrollTop || 0;
-    if (a === 'toggle') { const i = B.chosen.indexOf(id); if (i >= 0) B.chosen.splice(i, 1); else if (B.chosen.length < A.pieces) B.chosen.push(id); }
-    else if (a === 'spot') { const i = +b.dataset.i, k = B.spots.indexOf(i), cnt = id => R.D.items[id].count || 1, used = B.spots.reduce((t, j) => t + cnt(B.spotItem[j] || 'candle'), 0);
-      if (k >= 0) { B.spots.splice(k, 1); delete B.spotItem[i]; } else if (used + cnt(B.kind) <= A.candles) { B.spots.push(i); B.spotItem[i] = B.kind; } }
-    else if (a === 'autoc') { B.spots = host.spotOrder(A.candles); B.spotItem = {}; for (const i of B.spots) B.spotItem[i] = 'candle'; }
-    else if (a === 'kind') { B.kind = id; }
-    else if (a === 'no') return buildClose(false);
-    else if (a === 'go') return raise();
-    else if (a === 'done') return buildClose(true);
-    buildRender(); const l = gb.querySelector('.list'); if (l) l.scrollTop = y;
+  gv.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b || !V || b.disabled) return;
+    const a = b.dataset.v, id = b.dataset.id, s = st(), plan = s.plan, AL = A.allows(s.level), y = (gv.querySelector('.list') || {}).scrollTop || 0;
+    if (a === 'toggle') { const i = plan.pieces.indexOf(id); if (i >= 0) plan.pieces.splice(i, 1); else if (plan.pieces.length < AL.pieces) plan.pieces.push(id); else V.msg = `The altar holds ${AL.pieces} pieces at level ${s.level}: take one off first.`; }
+    else if (a === 'spot') { const i = +b.dataset.i, k = plan.candles.findIndex(x => x.spot === i), used = plan.candles.reduce((t, x) => t + A.count(x.item), 0);
+      if (k >= 0) plan.candles.splice(k, 1); else if (used + A.count(V.kind) <= AL.candles) plan.candles.push({ spot: i, item: V.kind }); else V.msg = `Level ${s.level} takes ${AL.candles} candle${AL.candles > 1 ? 's' : ''}: take one away first.`; }
+    else if (a === 'autoc') { plan.candles = []; A.fillCandles(s, true); }
+    else if (a === 'kind') { V.kind = id; }
+    else if (a === 'back') return viewClose();
+    else if (a === 'set') { const camp = V.camp; viewClose(); return setAt(camp); }
+    viewRender(); const l = gv.querySelector('.list'); if (l) l.scrollTop = y;
+    host.onChange && host.onChange();
   });
-  async function raise() {
-    const s = st(), P = placed(), before = { io: R.stats(s, 'io'), kore: R.stats(s, 'kore') }, learningBefore = { io: R.learning(s, 'io').map(x => x.id), kore: R.learning(s, 'kore').map(x => x.id) };
-    const res = R.buildAltar(s, P, { at: B.site.id });
-    if (!res.ok) { gb.querySelector('.prob').textContent = res.problems.join(' '); return; }
-    // the ritual: the list goes, the candles kindle, the view turns slowly round the new altar (Eleven Altars' own order)
-    gb.className = 'ritual'; host.built(B.site, B, res.level); try { chime(); } catch (_) { }
-    await host.ritual(B.site, B.o.fast ? 0.05 : 1.7);
-    const keys = [...new Set([...Object.keys(res.gives || {}).filter(k => res.gives[k]), ...Object.keys(WORDS).filter(k => res.stats.io[k] !== before.io[k] || res.stats.kore[k] !== before.kore[k])])];
-    const row = k => `<tr><td>${WORDS[k] || k}</td>${['io', 'kore'].map(w => `<td>${before[w][k]}${PCT.has(k) ? '%' : ''} → <span class="up">${res.stats[w][k]}${PCT.has(k) ? '%' : ''}</span></td>`).join('')}</tr>`;
-    const nowLearning = ['io', 'kore'].map(w => { const L = R.learning(s, w).filter(x => !x.learned && !learningBefore[w].includes(x.id)); return L.length ? `<b>${NAME[w]}</b> begins to learn ${L.map(x => `${esc(x.name)} (0 of ${x.need} XP)`).join(', ')}.` : ''; }).filter(Boolean);
+
+  // ---------------------------------------------------------------- setting the altar at a camp altar
+  const gb = document.createElement('section'); gb.id = 'gb'; gb.className = 'gone'; document.body.appendChild(gb);
+  for (const ev of ['touchstart', 'touchmove', 'mousedown', 'wheel']) gb.addEventListener(ev, e => { if (e.target.closest('.grew')) e.stopPropagation(); }, { passive: true });
+  let B = null;
+  async function setAt(site, o = {}) {
+    const s = st(), before = { io: R.stats(s, 'io'), kore: R.stats(s, 'kore') }, learningBefore = { io: R.learning(s, 'io').map(x => x.id), kore: R.learning(s, 'kore').map(x => x.id) };
+    const res = o.result || A.setPlan(s, site.id);
+    if (!res.ok) { host.toast(res.problems.join(' '), 4200); return false; }
+    B = { site, res, o };
+    host.hold(true); host.hud(false); host.witchesAt(site); host.freeCam(site.view());
+    gb.className = ''; gb.innerHTML = '';
+    host.setHere(site); host.saved && host.saved(o.why || 'set');
+    try { chime(); } catch (_) { }
+    await host.ritual(site, o.fast ? 0.05 : (o.secs || 1.7));
+    const now = res.stats, was = o.before || before;
+    const row = k => `<tr><td>${WORDS[k] || k}</td>${['io', 'kore'].map(w => `<td>${was[w][k]}${PCT.has(k) ? '%' : ''} → <span class="up">${now[w][k]}${PCT.has(k) ? '%' : ''}</span></td>`).join('')}</tr>`;
+    const changed = Object.keys(WORDS).filter(k => now.io[k] !== was.io[k] || now.kore[k] !== was.kore[k]);
+    const nowLearning = ['io', 'kore'].map(w => { const L = R.learning(s, w).filter(x => !x.learned && !learningBefore[w].includes(x.id)); return L.length ? `<b>${NAME[w]}</b> begins to learn ${L.map(x => `${esc(x.name)} (${Math.floor(x.have)} of ${x.need} XP)`).join(', ')}.` : ''; }).filter(Boolean);
     const card = document.createElement('div'); card.className = 'grew';
-    card.innerHTML = `<h2>Level ${res.level}</h2><div class="sub">The altar is raised. Both witches grow.</div>
-      <table><tr><th></th><th>Io</th><th>Kore</th></tr>${keys.map(row).join('')}</table>
+    card.innerHTML = `<h2>${o.title || 'Your altar is set'}</h2><div class="sub">${o.sub || 'It stands set here, and goes with you to every camp altar.'}</div>
+      ${changed.length ? `<table><tr><th></th><th>Io</th><th>Kore</th></tr>${changed.map(row).join('')}</table>` : '<p class="learn">Their numbers stay the same.</p>'}
       ${nowLearning.length ? `<p class="learn">${nowLearning.join('<br>')}</p>` : ''}<button class="gr-btn" data-a="done" style="width:100%;margin-top:12px">Done</button>`;
-    gb.appendChild(card); B.result = res;
+    gb.appendChild(card);
+    return true;
   }
-  function buildClose(built) {
+  gb.addEventListener('click', e => { const b = e.target.closest('[data-a="done"]'); if (b && B) setClose(); });
+  function setClose() {
     const b = B; B = null; gb.className = 'gone'; gb.innerHTML = '';
-    if (!built) host.showPieces(b.site, null);
     host.freeCam(null); host.hold(false); host.hud(true);
-    if (built) host.toast(`Level ${b.result.level}. The altar stays here.`, 3600);
-    if (b.o.onClose) b.o.onClose(built);
+    if (b.o.onClose) b.o.onClose();
   }
 
-  // ---------------------------------------------------------------- the line when a level is ready (Eleven Altars' levelup.tick)
-  let lineFor = 0, landFor = 0;
+  // ---------------------------------------------------------------- every few frames: the Gear button's mark
   function tick() {
-    const s = st(), ready = R.levelReady(s), btn = document.getElementById('bGear');
-    if (btn) btn.classList.toggle('ready', ready);
-    const n = R.nextLevel(s), L = s.level + 1;
-    if (n.needsLand) { if (landFor < L && n.needsLand !== host.land) { landFor = L; host.toast(landLine(n), 6000); } return; }   // Altars: once, plainly (not for this land's own pieces: finding them is the game)
-    if (!ready || lineFor >= L) return;
-    lineFor = L; try { chime(); } catch (_) { } host.toast(LINE, 4200);
+    const s = st(), btn = document.getElementById('bGear');
+    if (btn) btn.classList.toggle('ready', A.planDiffers(s));
   }
 
-  return { prompt, get promptLabel() { return actLabel; }, fire, gear, buildOpen, buildClose, get building() { return !!B; }, build: () => B, tick, buildRender,
-    set lineFor(v) { lineFor = v; }, set landFor(v) { landFor = v; }, levelBox, landLine };
+  return { prompt, get promptLabel() { return actLabel; }, fire, gear, tick, viewOpen, viewClose, viewRender, setAt, setClose,
+    get viewing() { return !!V; }, get setting() { return !!B; }, get building() { return !!V || !!B; }, levelBox, barLine };
 }

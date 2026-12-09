@@ -1,0 +1,89 @@
+// Home Isle step 3b: the standard path, played by the rules (A: game/shared/altar_rules.js, R: Eleven Altars' rules as
+// this game builds them). Used by tests/home-isle/pace.py (in the page, with the island's real distances) and by
+// balance.mjs (no distances). Plain JavaScript, no imports, so the page test can load it as text.
+//
+// The player (a proposal of how someone plays, not a rule of the game):
+//   - visits every place once, nearest first from where she is (shrines, landmarks, camp altars, finds), runs at the
+//     page's 7 m/s, climbs at the same speed; goes to the great altar as soon as the bar stops at level 3 (or, with
+//     opts.everything, after every place is visited); then out
+//   - picks up everything; wears a teaching piece of gear while it still teaches (the first free or non-teaching slot)
+//   - plans her altar whenever something new comes: a piece that still teaches goes on if there is a free place; if the
+//     altar is full, a piece whose spells are all learned makes room for it. Sets the plan at the next camp altar
+//     (raising a camp altar counts: she stands at it). The candles are the game's own (one more each level).
+// Seconds for each thing done (proposals): raise a camp altar 3, kindle a shrine 2, take a find 2, wear gear 8,
+// set the altar 9 (the ritual 1.7 and reading the card) plus 15 for each piece changed in the menu, light the great altar 12.
+const SECS = { raise: 3, kindle: 2, take: 2, wear: 8, set: 9, perPiece: 15, great: 12, speed: 7 };
+function pacePath(A, R, stops, start, opts = {}) {
+  const S = { ...SECS, ...(opts.secs || {}) }, D = R.D, st = A.newGame(), rows = [], NAME = { io: 'Io', kore: 'Kore' };
+  let x = start.x, z = start.z, y = start.y || 0, t = 0, moves = 0, sets = 0, pendingWhy = [];
+  const left = stops.filter(s => s.kind !== 'great' && s.kind !== 'exit'), great = stops.find(s => s.kind === 'great'), exit = stops.find(s => s.kind === 'exit');
+  const teachesStill = id => ((D.items[id] || {}).teaches || []).some(a => R.WHO.some(w => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a)));
+  const gearTeaches = id => ((D.gear[id] || {}).abilities || []).some(a => R.WHO.some(w => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a)));
+  const setNames = () => { const al = A.setAltar(st); return al ? al.pieces.filter(p => !A.isCandle(p.item)).map(p => D.items[p.item].name) : []; };
+  const hers = () => ({ io: st.witches.io.learned.map(a => D.abilities[a].name), kore: st.witches.kore.learned.map(a => D.abilities[a].name) });
+  function replan() {
+    const P = st.plan, cap = A.allows(st.level).pieces, carried = Object.keys(st.held).filter(id => st.held[id] > 0 && !A.isCandle(id));
+    for (const id of carried) if (!P.pieces.includes(id) && teachesStill(id)) {
+      if (P.pieces.length < cap) P.pieces.push(id);
+      else { const out = P.pieces.findIndex(p => !teachesStill(p)); if (out >= 0) P.pieces.splice(out, 1, id); }
+    }
+    // a free place and nothing new that teaches: keep a learned piece for its strength (nothing is used up)
+    for (const id of carried) if (P.pieces.length < cap && !P.pieces.includes(id)) P.pieces.push(id);
+  }
+  function wear(id) {
+    const g = D.gear[id], who = R.WHO.find(w => (g.abilities || []).some(a => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a))) || null;
+    if (!who) return null; const cur = st.witches[who].worn[g.slot];
+    if (cur && gearTeaches(cur)) return null;
+    const r = R.equip(st, who, id); return r.ok ? `${NAME[who]} wears the ${g.name}` : null;
+  }
+  function deed(name, what) {
+    const r = A.gain(st, name), out = [];
+    for (const w of R.WHO) for (const a of r.learned[w] || []) out.push(`${NAME[w]} learns ${D.abilities[a].name} for good`);
+    for (const L of r.grew) out.push(`LEVEL ${L} (bar filled)`);
+    if (r.grew.length) pendingWhy.push('level ' + st.level);
+    // gear that has taught all it can comes off for the next teacher (the Silver Thimble: Io, then Kore)
+    for (const w of R.WHO) for (const [slot, id] of Object.entries(st.witches[w].worn)) if (id && !gearTeaches(id)) for (const g of Object.keys(st.bag)) if (st.bag[g] > 0 && D.gear[g].slot === slot && gearTeaches(g)) { const m = wear(g); if (m) { out.push(m); t += S.wear; } }
+    return out;
+  }
+  function setHere(at) {
+    replan();
+    const before = A.setAltar(st) ? A.planOf(A.setAltar(st)).pieces : [];
+    if (!A.planDiffers(st) && A.setAltar(st)) return null;
+    const r = A.setPlan(st, at); if (!r.ok) return 'could not set: ' + r.problems.join(' ');
+    const now = st.plan.pieces, changed = now.filter(p => !before.includes(p)).length + before.filter(p => !now.includes(p)).length;
+    t += S.set + S.perPiece * changed; sets++;
+    const why = pendingWhy.join(', '); pendingWhy = [];
+    return { changed, why, line: `SET (${changed} piece${changed === 1 ? '' : 's'} changed${why ? '; ' + why : ''})` };
+  }
+  function go(s) { const d = Math.hypot(s.x - x, s.z - z) + Math.abs((s.y || 0) - y); t += d / S.speed; moves += d; x = s.x; z = s.z; y = s.y || 0; return d; }
+  function row(s, d, did, set) {
+    rows.push({ n: rows.length + 1, kind: s.kind, name: s.name, metres: Math.round(d), minute: +(t / 60).toFixed(1), xp: st.xp, level: st.level, did: did.filter(Boolean),
+      set: set && set.line ? set : null, altar: setNames(), candles: (A.setAltar(st) || { pieces: [] }).pieces.filter(p => A.isCandle(p.item)).reduce((n, p) => n + A.count(p.item), 0),
+      flames: R.stats(st, 'io').flames, hers: hers(), heavy: !!(set && set.changed >= 3 && /level/.test(set.why)) });
+  }
+  while (left.length) {
+    // the bar has stopped: straight to the great altar
+    if (!opts.everything && A.barOf(st).last === 'great' && great && !st.great.home) break;
+    left.sort((a, b) => (Math.hypot(a.x - x, a.z - z) + Math.abs((a.y || 0) - y)) - (Math.hypot(b.x - x, b.z - z) + Math.abs((b.y || 0) - y)));
+    const s = left.shift(), d = go(s), did = [];
+    let set = null;
+    if (s.kind === 'shrine') { t += S.kindle; did.push(`kindled (+${D.xp.lightAltar} XP)`, ...deed('lightAltar')); }
+    else if (s.kind === 'landmark') { did.push(`found (+${D.xp.findPlace} XP)`, ...deed('findPlace')); }
+    else if (s.kind === 'find') { t += S.take; if (s.gear) { R.addGear(st, s.id); did.push('took the ' + D.gear[s.id].name); const m = wear(s.id); if (m) { did.push(m); t += S.wear; } } else { st.held[s.id] = (st.held[s.id] || 0) + 1; did.push('took the ' + D.items[s.id].name); pendingWhy.push('new ' + D.items[s.id].name); } }
+    else if (s.kind === 'camp') { t += S.raise; did.push('raised'); for (const id of s.waiting || []) { st.held[id] = (st.held[id] || 0) + 1; did.push('took the ' + D.items[id].name); pendingWhy.push('new ' + D.items[id].name); } set = setHere(s.id); }
+    row(s, d, did, set);
+  }
+  // the great altar, and out
+  const out = { rows, sets, metres: Math.round(moves) };
+  if (great && A.barOf(st).last === 'great') {
+    const d = go(great); t += S.great; const before = A.setAltar(st) ? A.planOf(A.setAltar(st)).pieces : [];
+    const r = A.lightGreat(st, 'home'); replan(); A.setPlan(st, 'home'); sets++;
+    row(great, d, ['lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)'], { changed: st.plan.pieces.filter(p => !before.includes(p)).length, why: 'level 4', line: 'SET there and then' });
+    out.greatAt = { minute: +(t / 60).toFixed(1), ok: r.ok };
+  }
+  if (exit) { const d = go(exit); row(exit, d, ['out over the eased edge: the end card'], null); }
+  out.minutes = +(t / 60).toFixed(1); out.left = left.map(s => s.name);
+  return out;
+}
+if (typeof module !== 'undefined') module.exports = { pacePath, SECS };
+globalThis.pacePath = pacePath; globalThis.PACE_SECS = SECS;

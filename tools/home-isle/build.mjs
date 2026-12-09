@@ -30,6 +30,8 @@ const { growthPlugin } = await import(path.join(HERE, 'growth_plugin.mjs'));    
 if (!fs.existsSync(path.join(WORK, 'gen', 'meadow_tex.js'))) execFileSync('python3', ['-I', path.join(SHARED, 'make_tex.py'), path.join(WORK, 'gen', 'meadow_tex.js')], { stdio: 'inherit' });
 // Altars (step 3): Christopher's five Home Isle altar-piece models, packed small for the page (slim_items.py)
 if (!fs.existsSync(path.join(WORK, 'gen', 'items_home.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_items.py'), path.join(WORK, 'gen', 'items_home.js')], { stdio: 'inherit' });
+// Altars (step 3b): Christopher's three drip candle models (assets/3d/candles), packed small (slim_candles.py)
+if (!fs.existsSync(path.join(WORK, 'gen', 'candles_home.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_candles.py'), path.join(WORK, 'gen', 'candles_home.js')], { stdio: 'inherit' });
 if (!fs.existsSync(path.join(LAND, 'isle_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_home_isle.py')], { stdio: 'inherit' });
 
 const plugin = {
@@ -39,6 +41,7 @@ const plugin = {
     b.onResolve({ filter: /^ea\// }, (a) => ({ path: path.join(EA, a.path.slice(3)) }));
     b.onResolve({ filter: /^coven\// }, (a) => ({ path: path.join(WORK, 'coven', a.path.slice(6)) }));
     b.onResolve({ filter: /^\.\/meadow_tex\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'meadow_tex.js') }));
+    b.onResolve({ filter: /^\.\/candles_home\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'candles_home.js') }));
     b.onResolve({ filter: /^\.\/items_home\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'items_home.js') }));
     // the changes to Eleven Altars' files (ea_patches.mjs), each found exactly once
     const byFile = {}; for (const [f, a, c] of PATCHES) (byFile[f] = byFile[f] || []).push([a, c]);

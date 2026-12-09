@@ -1,7 +1,7 @@
 {
  "checks": [
   {
-   "name": "the page starts at level 3 with every piece carried (?have=all&level=3)",
+   "name": "the page starts at level 3 with every piece carried and the altar set (?have=all&level=3)",
    "pass": true,
    "got": [
     3,
@@ -32,7 +32,7 @@
    }
   },
   {
-   "name": "at a raised lesser altar with no level ready, the prompt says \"Rest\"",
+   "name": "at a raised camp altar, the altar set as planned, the prompt says \"Rest\"",
    "pass": true,
    "got": "Rest"
   },

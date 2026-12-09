@@ -1,0 +1,264 @@
+{
+ "checks": [
+  {
+   "name": "opened as a file: /altars-of-thariea-/build/home-isle.html",
+   "pass": true,
+   "got": "file:///home/claude/altars-of-thariea-/build/home-isle.html?test&preset=phone&fresh"
+  },
+  {
+   "name": "before closing: level 1, 15 XP, the altar set with the Lilac blossom, saved twice (set, then Rest: \"Rest\")",
+   "pass": true,
+   "got": {
+    "level": 1,
+    "xp": 15,
+    "held": {
+     "lilacBlossom": 1
+    },
+    "set": {
+     "at": "home-lesser-1",
+     "level": 1,
+     "pieces": [
+      "lilacBlossom",
+      "candle@0"
+     ]
+    },
+    "plan": {
+     "pieces": [
+      "lilacBlossom"
+     ],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "candle"
+      }
+     ]
+    },
+    "raised": [
+     "home-lesser-1"
+    ],
+    "kindled": [
+     "Moon Circle Altar"
+    ],
+    "saves": 3,
+    "loaded": null,
+    "noSave": false,
+    "at": [
+     -15.794364049169785,
+     152.67726629074275
+    ]
+   }
+  },
+  {
+   "name": "opened again: the same level, XP, carried pieces, set altar and plan",
+   "pass": true,
+   "got": [
+    {
+     "level": 1,
+     "xp": 15,
+     "held": {
+      "lilacBlossom": 1
+     },
+     "set": {
+      "at": "home-lesser-1",
+      "level": 1,
+      "pieces": [
+       "lilacBlossom",
+       "candle@0"
+      ]
+     },
+     "plan": {
+      "pieces": [
+       "lilacBlossom"
+      ],
+      "candles": [
+       {
+        "spot": 0,
+        "item": "candle"
+       }
+      ]
+     },
+     "raised": [
+      "home-lesser-1"
+     ],
+     "kindled": [
+      "Moon Circle Altar"
+     ],
+     "saves": 3,
+     "loaded": null,
+     "noSave": false,
+     "at": [
+      -15.794364049169785,
+      152.67726629074275
+     ]
+    },
+    {
+     "level": 1,
+     "xp": 15,
+     "held": {
+      "lilacBlossom": 1
+     },
+     "set": {
+      "at": "home-lesser-1",
+      "level": 1,
+      "pieces": [
+       "lilacBlossom",
+       "candle@0"
+      ]
+     },
+     "plan": {
+      "pieces": [
+       "lilacBlossom"
+      ],
+      "candles": [
+       {
+        "spot": 0,
+        "item": "candle"
+       }
+      ]
+     },
+     "raised": [
+      "home-lesser-1"
+     ],
+     "kindled": [
+      "Moon Circle Altar"
+     ],
+     "saves": 0,
+     "loaded": {
+      "when": 1796847588216,
+      "level": 1,
+      "at": "home-lesser-1"
+     },
+     "noSave": false,
+     "at": [
+      -15.670982478671656,
+      151.48362606518842
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the camp altar stays raised and the shrine kindled",
+   "pass": true,
+   "got": [
+    [
+     "home-lesser-1"
+    ],
+    [
+     "Moon Circle Altar"
+    ]
+   ]
+  },
+  {
+   "name": "the witches are back at the camp altar they last used (3.2 m from it)",
+   "pass": true,
+   "got": 3.2
+  },
+  {
+   "name": "the set altar stands on it again",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "storage refused: the game plays (500 frames) and says once: This browser will not let the game save, so progress will not be kept after closing.",
+   "pass": true,
+   "got": [
+    "This browser will not let the game save, so progress will not be kept after closing.",
+    "Build your altar: open Gear, then \"Your altar\", and choose what stands on it. Set it at a camp altar."
+   ]
+  },
+  {
+   "name": "and nothing breaks when it tries to save",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "0 page errors and 0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "savedCharacters": 986,
+ "before": {
+  "level": 1,
+  "xp": 15,
+  "held": {
+   "lilacBlossom": 1
+  },
+  "set": {
+   "at": "home-lesser-1",
+   "level": 1,
+   "pieces": [
+    "lilacBlossom",
+    "candle@0"
+   ]
+  },
+  "plan": {
+   "pieces": [
+    "lilacBlossom"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "candle"
+    }
+   ]
+  },
+  "raised": [
+   "home-lesser-1"
+  ],
+  "kindled": [
+   "Moon Circle Altar"
+  ],
+  "saves": 3,
+  "loaded": null,
+  "noSave": false,
+  "at": [
+   -15.794364049169785,
+   152.67726629074275
+  ]
+ },
+ "after": {
+  "level": 1,
+  "xp": 15,
+  "held": {
+   "lilacBlossom": 1
+  },
+  "set": {
+   "at": "home-lesser-1",
+   "level": 1,
+   "pieces": [
+    "lilacBlossom",
+    "candle@0"
+   ]
+  },
+  "plan": {
+   "pieces": [
+    "lilacBlossom"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "candle"
+    }
+   ]
+  },
+  "raised": [
+   "home-lesser-1"
+  ],
+  "kindled": [
+   "Moon Circle Altar"
+  ],
+  "saves": 0,
+  "loaded": {
+   "when": 1796847588216,
+   "level": 1,
+   "at": "home-lesser-1"
+  },
+  "noSave": false,
+  "at": [
+   -15.670982478671656,
+   151.48362606518842
+  ]
+ },
+ "summary": "9 of 9 checks pass"
+}

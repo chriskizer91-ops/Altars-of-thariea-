@@ -23,6 +23,8 @@ export function addUniforms(U, corrupt) {
     uHemiLo: { value: v3(MOODS.coven.hemiLo) }, uHemiHi: { value: v3(MOODS.coven.hemiHi) }, uMoonC: { value: v3(MOODS.coven.moon) }, uMood: { value: 0 },
     // Altars (step 4): one wind (meadow_patches.mjs): today's direction and strength, no gust
     uWind: { value: new THREE.Vector4(1, 0.35, 1, 0) }, uGust: { value: new THREE.Vector4(-1e4, 30, 0, 0) },
+    // Altars (Home Isle, step 3b): the edge where the way out lies (ea_patches.mjs edgeK); z 0 = none
+    uEdge: { value: new THREE.Vector4(0, 0, 0, 0) },
   });
 }
 // the mood at a spot, as the shaders' vivAt sees it but without the wobble: 0 Coven, 1 Eleven Altars

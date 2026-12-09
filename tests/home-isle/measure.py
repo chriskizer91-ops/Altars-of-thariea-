@@ -27,12 +27,16 @@ with Isle(pr, (640, 400), extra=EXTRA) as m:
     out = res.get(pr, {'rows': []}); out['load_s'] = round(m.load, 1)
     spots = m.js(SPOTS); out['spots'] = spots
     if part == 4:
-        # the building view alone, with a full altar: started with ?level=2&have=all, so level 3's altar (5 pieces) is next
-        m.js('''() => { const M = __M(), G = M.growth; G.st.xp = Math.max(G.st.xp, 180); const s = G.sites.find(s => !s.built && s.kind === 'lesser');
-          M.park(s.x + Math.sin(s.rot) * 2, s.z + Math.cos(s.rot) * 2, s.rot + Math.PI); for (let i = 0; i < 8; i++) M.frame(1 / 30);
-          G.ui.buildOpen(s); const A = G.R.nextLevel(G.st).altar; for (const id of Object.keys(G.st.held).filter(id => G.R.D.items[id].kind !== 'candle').slice(0, A.pieces)) G.ui.build().chosen.push(id); G.ui.build().spots = [0, 5, 6].slice(0, A.candles); G.ui.buildRender(); }''')
-        m.step(3); bv = m.js(PART); bv['pieces'] = m.js('() => __M().growth.ui.build().chosen'); bv['site'] = m.js('() => __M().growth.ui.build().site.id'); bv['altarTris'] = m.js('() => { const s = __M().growth.ui.build().site; return { altar: s.model.tris, pieces: s.pieces ? s.pieces.userData.tris : 0, candles: s.candles ? s.candles.userData.tris : 0 }; }'); out['build_view'] = bv
-        res[pr] = out; print(pr, 'build view', bv, flush=True); json.dump(res, open(OUT, 'w'), indent=1); sys.exit(0)
+        # step 3b: the altar view in the menu (its own small scene), and the great altar lit with its three candles and the
+        # set altar of level 4 (started with ?level=4&have=all)
+        m.js('''() => { const M = __M(), G = M.growth, g = G.great; M.park(g.x + Math.sin(g.rot) * 10, g.z + Math.cos(g.rot) * 10, g.rot + Math.PI); for (let i = 0; i < 40; i++) M.frame(1 / 30); }''')
+        m.step(3); gv = m.js(PART); gv['candlesOnIt'] = m.js('''() => { const g = __M().growth.great; let t = 0; for (const h of g.holders) if (h.candle) t += h.candle.userData.tris; return { holders: t, setAltar: (g.candles ? g.candles.userData.tris : 0) + (g.pieces ? g.pieces.userData.tris : 0) }; }''')
+        m.js('''() => { __M().S.hideWitches = true; }'''); m.step(2); gv['noWitches'] = m.js(PART)['tris']; m.js('''() => { __M().S.hideWitches = false; }''')
+        out['great_lit_view'] = gv
+        m.js('''() => { const G = __M().growth; G.openGear(); G.ui.viewOpen({}); }'''); time.sleep(1.5)
+        out['altar_view'] = m.js('''() => ({ tris: __M().growth.viewTris, calls: __M().renderer.info.render.calls })''')
+        m.js('''() => { const G = __M().growth; G.ui.viewClose(); G.ui.gear.close(); }'''); m.step(2)
+        res[pr] = out; print(pr, 'great altar lit', gv, 'altar view', out['altar_view'], flush=True); json.dump(res, open(OUT, 'w'), indent=1); sys.exit(0)
     if part == 3:
         out['altar_rows'] = []
         sites = m.js('() => __M().growth.sites.map(s => [s.id, s.x, s.z, s.rot, s.kind])')
@@ -41,7 +45,6 @@ with Isle(pr, (640, 400), extra=EXTRA) as m:
             fx, fz = x + math.sin(rot) * d, z + math.cos(rot) * d
             for k, yw in (('facing it', math.atan2(x - fx, z - fz)), ('facing away', math.atan2(x - fx, z - fz) + math.pi)):
                 m.park(fx, fz, yw); m.step(3); r = m.js(PART); r.update({'name': sid, 'view': k}); out['altar_rows'].append(r)
-        # (the building view is part 4: at level 3 no altar can be built any more, level 4 needs its own land's piece)
         rows = out['altar_rows']; s3 = sorted(rows, key=lambda r: -r['tris'])
         out['altar_views'] = len(rows); out['altar_mean'] = round(sum(r['tris'] for r in rows) / len(rows)); out['altar_heaviest'] = s3[:3]
         out['altars_added_max'] = max(rows, key=lambda r: r.get('altars', 0)); out['errors_part3'] = m.errors[:5]

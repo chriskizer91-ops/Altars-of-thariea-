@@ -1,94 +1,228 @@
 {
  "checks": [
   {
-   "name": "the page address xp=200 gives: {'level': 0, 'xp': 200, 'held': 0, 'bag': 0, 'altars': 0}",
+   "name": "the page address xp=200 gives: {'level': 3, 'xp': 180, 'held': 0, 'bag': 0, 'candles': 0, 'great': False}",
    "pass": true,
    "got": {
-    "level": 0,
-    "xp": 200,
+    "level": 3,
+    "xp": 180,
     "held": 0,
     "bag": 0,
-    "altars": 0
+    "set": null,
+    "candles": 0,
+    "great": false,
+    "eased": false,
+    "noSave": "testing",
+    "raised": 0
    }
   },
   {
-   "name": "the page address level=2 gives: {'level': 2, 'xp': 60, 'held': 0, 'bag': 0, 'altars': 2}",
+   "name": "the page address level=2 gives: {'level': 2, 'xp': 60, 'held': 5, 'bag': 0, 'candles': 2, 'great': False}",
    "pass": true,
    "got": {
     "level": 2,
     "xp": 60,
-    "held": 0,
+    "held": 5,
     "bag": 0,
-    "altars": 2
+    "set": {
+     "at": "home-lesser-7",
+     "level": 2,
+     "pieces": [
+      "briarCrowns",
+      "galaxyPot",
+      "brassCrescents",
+      "bowlOfMoonstones",
+      "candle@0",
+      "candle@1"
+     ]
+    },
+    "candles": 2,
+    "great": false,
+    "eased": false,
+    "noSave": "testing",
+    "raised": 1
    }
   },
   {
-   "name": "in the test panel, \"+60 XP\" twice: 60 -> 180 XP",
-   "pass": true,
-   "got": {
-    "level": 2,
-    "xp": 180,
-    "held": 0,
-    "bag": 0,
-    "altars": 2
-   }
-  },
-  {
-   "name": "\"Next level now\": level 3, built with the test plan's pieces",
+   "name": "in the test panel, \"+60 XP\" twice: 60 -> 180 XP, level 3",
    "pass": true,
    "got": {
     "level": 3,
     "xp": 180,
-    "held": 0,
+    "held": 5,
     "bag": 0,
-    "altars": 3
+    "set": {
+     "at": "home-lesser-7",
+     "level": 2,
+     "pieces": [
+      "briarCrowns",
+      "galaxyPot",
+      "brassCrescents",
+      "bowlOfMoonstones",
+      "candle@0",
+      "candle@1"
+     ]
+    },
+    "candles": 2,
+    "great": false,
+    "eased": false,
+    "noSave": "testing",
+    "raised": 1
    }
   },
   {
-   "name": "the page address have=all gives: {'level': 0, 'xp': 0, 'held': 12, 'bag': 8, 'altars': 0}",
+   "name": "\"Next level now\" at level 3: the great altar lit, level 4",
    "pass": true,
    "got": {
-    "level": 0,
+    "level": 4,
+    "xp": 180,
+    "held": 5,
+    "bag": 0,
+    "set": {
+     "at": "home",
+     "level": 4,
+     "pieces": [
+      "briarCrowns",
+      "galaxyPot",
+      "brassCrescents",
+      "bowlOfMoonstones",
+      "dripCandles@0",
+      "candle@7"
+     ]
+    },
+    "candles": 2,
+    "great": true,
+    "eased": true,
+    "noSave": "testing",
+    "raised": 1
+   }
+  },
+  {
+   "name": "the page address level=4 gives: {'level': 4, 'xp': 180, 'held': 9, 'bag': 0, 'candles': 2, 'great': True}",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "xp": 180,
+    "held": 9,
+    "bag": 0,
+    "set": {
+     "at": "home",
+     "level": 4,
+     "pieces": [
+      "potionBottle",
+      "splinteredShards",
+      "galaxyJar",
+      "littleCrescentKnives",
+      "dripCandles@0",
+      "candle@7"
+     ]
+    },
+    "candles": 2,
+    "great": true,
+    "eased": true,
+    "noSave": "testing",
+    "raised": 2
+   }
+  },
+  {
+   "name": "the page address have=all gives: {'level': 1, 'xp': 0, 'held': 11, 'bag': 8, 'candles': 0, 'great': False}",
+   "pass": true,
+   "got": {
+    "level": 1,
     "xp": 0,
-    "held": 12,
+    "held": 11,
     "bag": 8,
-    "altars": 0
+    "set": null,
+    "candles": 0,
+    "great": false,
+    "eased": false,
+    "noSave": "testing",
+    "raised": 8
    }
   },
   {
-   "name": "the page address level=3&xp=400 gives: {'level': 3, 'xp': 400, 'held': 0, 'bag': 0, 'altars': 3}",
+   "name": "the page address level=1&candles=old gives: {'level': 1, 'xp': 0, 'held': 3, 'bag': 0, 'candles': 1, 'great': False}",
    "pass": true,
    "got": {
-    "level": 3,
-    "xp": 400,
-    "held": 0,
+    "level": 1,
+    "xp": 0,
+    "held": 3,
     "bag": 0,
-    "altars": 3
+    "set": {
+     "at": "home-lesser-1",
+     "level": 1,
+     "pieces": [
+      "lilacBlossom",
+      "crystalCluster",
+      "moonstones",
+      "candle@0"
+     ]
+    },
+    "candles": 1,
+    "great": false,
+    "eased": false,
+    "noSave": "testing",
+    "raised": 1
    }
   },
   {
-   "name": "at level 3 with 400 XP: no \"An altar wants to rise\", and once, plainly: Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches.",
+   "name": "?candles=old: the code-built candle stands, not his drip candle",
    "pass": true,
-   "got": [
-    "Home Isle. The Moonwood.",
-    "Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches."
-   ]
+   "got": "old"
   },
   {
-   "name": "no prompt to build at a raised lesser altar: it says Rest",
+   "name": "?fresh starts a new game (the saved 50 XP forgotten)",
    "pass": true,
-   "got": null
+   "got": {
+    "level": 1,
+    "xp": 0,
+    "held": 0,
+    "bag": 0,
+    "set": null,
+    "candles": 0,
+    "great": false,
+    "eased": false,
+    "noSave": false,
+    "raised": 0
+   }
   },
   {
-   "name": "the Gear screen's level box says the same: Level 3 400 XP \u00b7 Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches.",
+   "name": "without it, the saved game loads (40 XP)",
    "pass": true,
-   "got": "Level 3\n400 XP \u00b7 Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches."
+   "got": {
+    "level": 1,
+    "xp": 40,
+    "held": 0,
+    "bag": 0,
+    "set": null,
+    "candles": 0,
+    "great": false,
+    "eased": false,
+    "noSave": false,
+    "raised": 0
+   }
   },
   {
-   "name": "0 page errors and 0 requests to the internet, in all three",
+   "name": "the panel's \"Start over\" opens the page fresh: 0 XP",
+   "pass": true,
+   "got": {
+    "level": 1,
+    "xp": 0,
+    "held": 0,
+    "bag": 0,
+    "set": null,
+    "candles": 0,
+    "great": false,
+    "eased": false,
+    "noSave": false,
+    "raised": 0
+   }
+  },
+  {
+   "name": "0 page errors and 0 requests to the internet, in all",
    "pass": true,
    "got": []
   }
  ],
- "summary": "10 of 10 checks pass"
+ "summary": "12 of 12 checks pass"
 }

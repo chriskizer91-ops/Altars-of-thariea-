@@ -1,0 +1,2244 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "kind": "shrine",
+   "name": "Moon Circle shrine",
+   "metres": 18,
+   "minute": 0.1,
+   "xp": 15,
+   "level": 1,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [],
+   "candles": 0,
+   "flames": 4,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 2,
+   "kind": "camp",
+   "name": "camp altar 1",
+   "metres": 17,
+   "minute": 0.6,
+   "xp": 15,
+   "level": 1,
+   "did": [
+    "raised",
+    "took the Lilac blossom"
+   ],
+   "set": {
+    "changed": 1,
+    "why": "new Lilac blossom",
+    "line": "SET (1 piece changed; new Lilac blossom)"
+   },
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 3,
+   "kind": "landmark",
+   "name": "Moonstair",
+   "metres": 59,
+   "minute": 0.7,
+   "xp": 35,
+   "level": 1,
+   "did": [
+    "found (+20 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 4,
+   "kind": "find",
+   "name": "Moon Locket (Moonstair)",
+   "metres": 34,
+   "minute": 0.8,
+   "xp": 35,
+   "level": 1,
+   "did": [
+    "took the Moon Locket"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 5,
+   "kind": "shrine",
+   "name": "Weaver's shrine",
+   "metres": 98,
+   "minute": 1.1,
+   "xp": 50,
+   "level": 1,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 6,
+   "kind": "find",
+   "name": "Potion bottle (Thimble Cottage)",
+   "metres": 36,
+   "minute": 1.2,
+   "xp": 50,
+   "level": 1,
+   "did": [
+    "took the Potion bottle"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 7,
+   "kind": "find",
+   "name": "Rabbit's Tooth (Thimble Cottage)",
+   "metres": 4,
+   "minute": 1.3,
+   "xp": 50,
+   "level": 1,
+   "did": [
+    "took the Rabbit's Tooth"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 8,
+   "kind": "landmark",
+   "name": "Thimble Cottage",
+   "metres": 8,
+   "minute": 1.3,
+   "xp": 70,
+   "level": 2,
+   "did": [
+    "found (+20 XP)",
+    "Io learns Lunar Mend for good",
+    "LEVEL 2 (bar filled)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom"
+   ],
+   "candles": 1,
+   "flames": 6,
+   "hers": {
+    "io": [
+     "Lunar Mend"
+    ],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 9,
+   "kind": "camp",
+   "name": "camp altar 7",
+   "metres": 49,
+   "minute": 2.1,
+   "xp": 70,
+   "level": 2,
+   "did": [
+    "raised",
+    "took the Moonstones"
+   ],
+   "set": {
+    "changed": 2,
+    "why": "new Potion bottle, level 2, new Moonstones",
+    "line": "SET (2 pieces changed; new Potion bottle, level 2, new Moonstones)"
+   },
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend"
+    ],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 10,
+   "kind": "shrine",
+   "name": "Hollow Stump shrine",
+   "metres": 144,
+   "minute": 2.5,
+   "xp": 85,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend"
+    ],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 11,
+   "kind": "camp",
+   "name": "camp altar 5",
+   "metres": 101,
+   "minute": 3.2,
+   "xp": 85,
+   "level": 2,
+   "did": [
+    "raised",
+    "took the Briar crowns"
+   ],
+   "set": {
+    "changed": 1,
+    "why": "new Briar crowns",
+    "line": "SET (1 piece changed; new Briar crowns)"
+   },
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend"
+    ],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 12,
+   "kind": "shrine",
+   "name": "Rootcradle shrine",
+   "metres": 85,
+   "minute": 3.4,
+   "xp": 100,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend"
+    ],
+    "kore": []
+   },
+   "heavy": false
+  },
+  {
+   "n": 13,
+   "kind": "landmark",
+   "name": "Elderhollow",
+   "metres": 83,
+   "minute": 3.6,
+   "xp": 120,
+   "level": 2,
+   "did": [
+    "found (+20 XP)",
+    "Io learns Long Reach for good",
+    "Kore learns Gale Knot for good",
+    "Kore learns Long Reach for good"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 14,
+   "kind": "find",
+   "name": "Silver Thimble (Elderhollow)",
+   "metres": 34,
+   "minute": 3.8,
+   "xp": 120,
+   "level": 2,
+   "did": [
+    "took the Silver Thimble",
+    "Io wears the Silver Thimble"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 15,
+   "kind": "shrine",
+   "name": "Borrowed Flame shrine",
+   "metres": 75,
+   "minute": 4,
+   "xp": 135,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 16,
+   "kind": "camp",
+   "name": "camp altar 2",
+   "metres": 58,
+   "minute": 4.2,
+   "xp": 135,
+   "level": 2,
+   "did": [
+    "raised"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 17,
+   "kind": "shrine",
+   "name": "Star Orrery shrine",
+   "metres": 59,
+   "minute": 4.4,
+   "xp": 150,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 18,
+   "kind": "shrine",
+   "name": "Thornroot shrine",
+   "metres": 106,
+   "minute": 4.7,
+   "xp": 165,
+   "level": 2,
+   "did": [
+    "kindled (+15 XP)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 19,
+   "kind": "find",
+   "name": "Briar Sickle (Thornroot Altar)",
+   "metres": 4,
+   "minute": 4.9,
+   "xp": 165,
+   "level": 2,
+   "did": [
+    "took the Briar Sickle",
+    "Kore wears the Briar Sickle"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 20,
+   "kind": "find",
+   "name": "Brass crescents (Starfall Observatory)",
+   "metres": 82,
+   "minute": 5.1,
+   "xp": 165,
+   "level": 2,
+   "did": [
+    "took the Brass crescents"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 21,
+   "kind": "landmark",
+   "name": "Starfall Observatory",
+   "metres": 4,
+   "minute": 5.1,
+   "xp": 180,
+   "level": 3,
+   "did": [
+    "found (+20 XP)",
+    "Io learns Eager Hands for good",
+    "Io learns Evergreen for good",
+    "LEVEL 3 (bar filled)"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns"
+   ],
+   "candles": 2,
+   "flames": 8,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach",
+     "Eager Hands",
+     "Evergreen"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 22,
+   "kind": "great",
+   "name": "the great altar",
+   "metres": 32,
+   "minute": 5.4,
+   "xp": 180,
+   "level": 4,
+   "did": [
+    "lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)"
+   ],
+   "set": {
+    "changed": 1,
+    "why": "level 4",
+    "line": "SET there and then"
+   },
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns",
+    "Brass crescents"
+   ],
+   "candles": 4,
+   "flames": 12,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach",
+     "Eager Hands",
+     "Evergreen"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  },
+  {
+   "n": 23,
+   "kind": "exit",
+   "name": "out over the north-east edge",
+   "metres": 451,
+   "minute": 6.5,
+   "xp": 180,
+   "level": 4,
+   "did": [
+    "out over the eased edge: the end card"
+   ],
+   "set": null,
+   "altar": [
+    "Lilac blossom",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns",
+    "Brass crescents"
+   ],
+   "candles": 4,
+   "flames": 12,
+   "hers": {
+    "io": [
+     "Lunar Mend",
+     "Long Reach",
+     "Eager Hands",
+     "Evergreen"
+    ],
+    "kore": [
+     "Gale Knot",
+     "Long Reach"
+    ]
+   },
+   "heavy": false
+  }
+ ],
+ "sets": 3,
+ "metres": 1157,
+ "greatAt": {
+  "minute": 5.4,
+  "ok": true
+ },
+ "minutes": 6.5,
+ "left": [
+  "Moonsilver Knife (Starfall Observatory)",
+  "Lantern Mesa",
+  "Leather Bracers (Lantern Mesa beacon)",
+  "camp altar 4",
+  "Sky Garden",
+  "Windneedle",
+  "Glasswater shrine",
+  "camp altar 8",
+  "Briar Bell shrine",
+  "Glowcap shrine",
+  "camp altar 3",
+  "camp altar 6",
+  "Bone Bangle (Wellstair)",
+  "Wellstair",
+  "Veilfall",
+  "Bowl of moonstones (Wellstair)",
+  "Galaxy jar (Hidden Library)",
+  "Ember Bangle (Hidden Library)",
+  "Alderroot shrine"
+ ],
+ "everything": {
+  "rows": [
+   {
+    "n": 1,
+    "kind": "shrine",
+    "name": "Moon Circle shrine",
+    "metres": 18,
+    "minute": 0.1,
+    "xp": 15,
+    "level": 1,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [],
+    "candles": 0,
+    "flames": 4,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 2,
+    "kind": "camp",
+    "name": "camp altar 1",
+    "metres": 17,
+    "minute": 0.6,
+    "xp": 15,
+    "level": 1,
+    "did": [
+     "raised",
+     "took the Lilac blossom"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "new Lilac blossom",
+     "line": "SET (1 piece changed; new Lilac blossom)"
+    },
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 3,
+    "kind": "landmark",
+    "name": "Moonstair",
+    "metres": 59,
+    "minute": 0.7,
+    "xp": 35,
+    "level": 1,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 4,
+    "kind": "find",
+    "name": "Moon Locket (Moonstair)",
+    "metres": 34,
+    "minute": 0.8,
+    "xp": 35,
+    "level": 1,
+    "did": [
+     "took the Moon Locket"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 5,
+    "kind": "shrine",
+    "name": "Weaver's shrine",
+    "metres": 98,
+    "minute": 1.1,
+    "xp": 50,
+    "level": 1,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 6,
+    "kind": "find",
+    "name": "Potion bottle (Thimble Cottage)",
+    "metres": 36,
+    "minute": 1.2,
+    "xp": 50,
+    "level": 1,
+    "did": [
+     "took the Potion bottle"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 7,
+    "kind": "find",
+    "name": "Rabbit's Tooth (Thimble Cottage)",
+    "metres": 4,
+    "minute": 1.3,
+    "xp": 50,
+    "level": 1,
+    "did": [
+     "took the Rabbit's Tooth"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 8,
+    "kind": "landmark",
+    "name": "Thimble Cottage",
+    "metres": 8,
+    "minute": 1.3,
+    "xp": 70,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Lunar Mend for good",
+     "LEVEL 2 (bar filled)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom"
+    ],
+    "candles": 1,
+    "flames": 6,
+    "hers": {
+     "io": [
+      "Lunar Mend"
+     ],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 9,
+    "kind": "camp",
+    "name": "camp altar 7",
+    "metres": 49,
+    "minute": 2.1,
+    "xp": 70,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Moonstones"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "new Potion bottle, level 2, new Moonstones",
+     "line": "SET (2 pieces changed; new Potion bottle, level 2, new Moonstones)"
+    },
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend"
+     ],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 10,
+    "kind": "shrine",
+    "name": "Hollow Stump shrine",
+    "metres": 144,
+    "minute": 2.5,
+    "xp": 85,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend"
+     ],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 11,
+    "kind": "camp",
+    "name": "camp altar 5",
+    "metres": 101,
+    "minute": 3.2,
+    "xp": 85,
+    "level": 2,
+    "did": [
+     "raised",
+     "took the Briar crowns"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "new Briar crowns",
+     "line": "SET (1 piece changed; new Briar crowns)"
+    },
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend"
+     ],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 12,
+    "kind": "shrine",
+    "name": "Rootcradle shrine",
+    "metres": 85,
+    "minute": 3.4,
+    "xp": 100,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend"
+     ],
+     "kore": []
+    },
+    "heavy": false
+   },
+   {
+    "n": 13,
+    "kind": "landmark",
+    "name": "Elderhollow",
+    "metres": 83,
+    "minute": 3.6,
+    "xp": 120,
+    "level": 2,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Long Reach for good",
+     "Kore learns Gale Knot for good",
+     "Kore learns Long Reach for good"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 14,
+    "kind": "find",
+    "name": "Silver Thimble (Elderhollow)",
+    "metres": 34,
+    "minute": 3.8,
+    "xp": 120,
+    "level": 2,
+    "did": [
+     "took the Silver Thimble",
+     "Io wears the Silver Thimble"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 15,
+    "kind": "shrine",
+    "name": "Borrowed Flame shrine",
+    "metres": 75,
+    "minute": 4,
+    "xp": 135,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 16,
+    "kind": "camp",
+    "name": "camp altar 2",
+    "metres": 58,
+    "minute": 4.2,
+    "xp": 135,
+    "level": 2,
+    "did": [
+     "raised"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 17,
+    "kind": "shrine",
+    "name": "Star Orrery shrine",
+    "metres": 59,
+    "minute": 4.4,
+    "xp": 150,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 18,
+    "kind": "shrine",
+    "name": "Thornroot shrine",
+    "metres": 106,
+    "minute": 4.7,
+    "xp": 165,
+    "level": 2,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 19,
+    "kind": "find",
+    "name": "Briar Sickle (Thornroot Altar)",
+    "metres": 4,
+    "minute": 4.9,
+    "xp": 165,
+    "level": 2,
+    "did": [
+     "took the Briar Sickle",
+     "Kore wears the Briar Sickle"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 20,
+    "kind": "find",
+    "name": "Brass crescents (Starfall Observatory)",
+    "metres": 82,
+    "minute": 5.1,
+    "xp": 165,
+    "level": 2,
+    "did": [
+     "took the Brass crescents"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 21,
+    "kind": "landmark",
+    "name": "Starfall Observatory",
+    "metres": 4,
+    "minute": 5.1,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Eager Hands for good",
+     "Io learns Evergreen for good",
+     "LEVEL 3 (bar filled)"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 22,
+    "kind": "find",
+    "name": "Moonsilver Knife (Starfall Observatory)",
+    "metres": 4,
+    "minute": 5.1,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Moonsilver Knife"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 23,
+    "kind": "landmark",
+    "name": "Lantern Mesa",
+    "metres": 49,
+    "minute": 5.3,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Kore learns Evergreen for good"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 24,
+    "kind": "find",
+    "name": "Leather Bracers (Lantern Mesa beacon)",
+    "metres": 2,
+    "minute": 5.4,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Leather Bracers",
+     "Io wears the Leather Bracers"
+    ],
+    "set": null,
+    "altar": [
+     "Lilac blossom",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns"
+    ],
+    "candles": 2,
+    "flames": 8,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 25,
+    "kind": "camp",
+    "name": "camp altar 4",
+    "metres": 24,
+    "minute": 6.4,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Galaxy pot"
+    ],
+    "set": {
+     "changed": 3,
+     "why": "new Brass crescents, level 3, new Galaxy pot",
+     "line": "SET (3 pieces changed; new Brass crescents, level 3, new Galaxy pot)"
+    },
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen"
+     ]
+    },
+    "heavy": true
+   },
+   {
+    "n": 26,
+    "kind": "landmark",
+    "name": "Sky Garden",
+    "metres": 251,
+    "minute": 7,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 27,
+    "kind": "landmark",
+    "name": "Windneedle",
+    "metres": 207,
+    "minute": 7.5,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Kore learns Thorn Waltz for good"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 28,
+    "kind": "shrine",
+    "name": "Briar Bell shrine",
+    "metres": 106,
+    "minute": 7.8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)",
+     "Io learns Bramble Cradle for good",
+     "Io learns Hearthheart for good",
+     "Io learns Moon's Tithe for good",
+     "Kore learns Hearthheart for good",
+     "Kore learns Moon's Tithe for good"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 29,
+    "kind": "find",
+    "name": "Bone Bangle (Wellstair)",
+    "metres": 72,
+    "minute": 8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Bone Bangle"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 30,
+    "kind": "landmark",
+    "name": "Wellstair",
+    "metres": 2,
+    "minute": 8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 31,
+    "kind": "find",
+    "name": "Bowl of moonstones (Wellstair)",
+    "metres": 2,
+    "minute": 8.1,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Bowl of moonstones"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 32,
+    "kind": "shrine",
+    "name": "Alderroot shrine",
+    "metres": 76,
+    "minute": 8.3,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Galaxy pot",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 33,
+    "kind": "camp",
+    "name": "camp altar 6",
+    "metres": 52,
+    "minute": 9.6,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Crystal cluster"
+    ],
+    "set": {
+     "changed": 4,
+     "why": "new Bowl of moonstones, new Crystal cluster",
+     "line": "SET (4 pieces changed; new Bowl of moonstones, new Crystal cluster)"
+    },
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 34,
+    "kind": "shrine",
+    "name": "Glowcap shrine",
+    "metres": 134,
+    "minute": 10,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 35,
+    "kind": "camp",
+    "name": "camp altar 3",
+    "metres": 49,
+    "minute": 10.8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Splintered shards"
+    ],
+    "set": {
+     "changed": 2,
+     "why": "new Splintered shards",
+     "line": "SET (2 pieces changed; new Splintered shards)"
+    },
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 36,
+    "kind": "shrine",
+    "name": "Glasswater shrine",
+    "metres": 63,
+    "minute": 11,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "kindled (+15 XP)"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 37,
+    "kind": "landmark",
+    "name": "Veilfall",
+    "metres": 98,
+    "minute": 11.2,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "found (+20 XP)",
+     "Io learns Rootsnare for good",
+     "Io learns Emberleaf for good"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 38,
+    "kind": "find",
+    "name": "Galaxy jar (Hidden Library)",
+    "metres": 13,
+    "minute": 11.3,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Galaxy jar"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 39,
+    "kind": "find",
+    "name": "Ember Bangle (Hidden Library)",
+    "metres": 3,
+    "minute": 11.3,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "took the Ember Bangle"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Crystal cluster",
+     "Splintered shards",
+     "Briar crowns",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 40,
+    "kind": "camp",
+    "name": "camp altar 8",
+    "metres": 109,
+    "minute": 12.8,
+    "xp": 180,
+    "level": 3,
+    "did": [
+     "raised",
+     "took the Little crescent knives"
+    ],
+    "set": {
+     "changed": 4,
+     "why": "new Galaxy jar, new Little crescent knives",
+     "line": "SET (4 pieces changed; new Galaxy jar, new Little crescent knives)"
+    },
+    "altar": [
+     "Bowl of moonstones",
+     "Galaxy jar",
+     "Splintered shards",
+     "Little crescent knives",
+     "Brass crescents"
+    ],
+    "candles": 3,
+    "flames": 10,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 41,
+    "kind": "great",
+    "name": "the great altar",
+    "metres": 297,
+    "minute": 13.7,
+    "xp": 180,
+    "level": 4,
+    "did": [
+     "lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)"
+    ],
+    "set": {
+     "changed": 1,
+     "why": "level 4",
+     "line": "SET there and then"
+    },
+    "altar": [
+     "Bowl of moonstones",
+     "Galaxy jar",
+     "Splintered shards",
+     "Little crescent knives",
+     "Brass crescents",
+     "Lilac blossom"
+    ],
+    "candles": 4,
+    "flames": 12,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   },
+   {
+    "n": 42,
+    "kind": "exit",
+    "name": "out over the north-east edge",
+    "metres": 451,
+    "minute": 14.7,
+    "xp": 180,
+    "level": 4,
+    "did": [
+     "out over the eased edge: the end card"
+    ],
+    "set": null,
+    "altar": [
+     "Bowl of moonstones",
+     "Galaxy jar",
+     "Splintered shards",
+     "Little crescent knives",
+     "Brass crescents",
+     "Lilac blossom"
+    ],
+    "candles": 4,
+    "flames": 12,
+    "hers": {
+     "io": [
+      "Lunar Mend",
+      "Long Reach",
+      "Eager Hands",
+      "Evergreen",
+      "Bramble Cradle",
+      "Hearthheart",
+      "Moon's Tithe",
+      "Rootsnare",
+      "Emberleaf"
+     ],
+     "kore": [
+      "Gale Knot",
+      "Long Reach",
+      "Evergreen",
+      "Thorn Waltz",
+      "Hearthheart",
+      "Moon's Tithe"
+     ]
+    },
+    "heavy": false
+   }
+  ],
+  "sets": 7,
+  "metres": 2473,
+  "greatAt": {
+   "minute": 13.7,
+   "ok": true
+  },
+  "minutes": 14.7,
+  "left": []
+ },
+ "secs": {
+  "raise": 3,
+  "kindle": 2,
+  "take": 2,
+  "wear": 8,
+  "set": 9,
+  "perPiece": 15,
+  "great": 12,
+  "speed": 7
+ },
+ "errors": [],
+ "counts": {
+  "shrine": 11,
+  "landmark": 9,
+  "camp": 8,
+  "find": 12
+ }
+}

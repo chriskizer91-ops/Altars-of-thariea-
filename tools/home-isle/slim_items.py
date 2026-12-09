@@ -7,7 +7,7 @@ wax, lilac blossom), packed small for the page:
     square instead of 1024. On an altar a piece is about 20 cm across, so 512 is still finer than the phone shows it
   - their own material numbers (roughness, metalness), read from each model
 Writes <work>/gen/items_home.js: { '<id>': { the packed piece } }, read by game/shared/glb_items.js. The originals are
-never changed.
+never changed. Step 3b (Dec 9): the drip candles (16) are left out; his new candle models replace them (slim_candles.py).
     python3 -I tools/home-isle/slim_items.py [out.js]"""
 import base64, io, json, os, struct, sys
 import numpy as np
@@ -61,6 +61,7 @@ if __name__ == '__main__':
     res, sizes = {}, {}
     for f in sorted(os.listdir(SRC)):
         if not f.endswith('.glb'): continue
+        if f.startswith('16-'): continue      # step 3b: the drip candles are his new candle models now (slim_candles.py)
         p = pack(os.path.join(SRC, f)); res[f[:-4]] = p
         sizes[f[:-4]] = (os.path.getsize(os.path.join(SRC, f)), len(json.dumps(p)), p['tris'])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -1,39 +1,89 @@
 {
-  "_about": "XP needed to reach each level is 30 x level x (level - 1): level 2 at 60, level 3 at 180, level 5 at 600, level 10 at 2700. The altar built for level L holds L + 2 pieces, at most 'candles' of them candles (1 + half the level, rounded down). Finer pieces from level 4. The home valley holds about 800 XP, so the witches leave it around level 5. Altars of Thariea: 'startLevel' 0 means the witches start before their first altar: level 1's altar (3 pieces) is built at 0 XP, as the level plan has it (docs/catalog/10-level-plan.csv: altars of 3, 4 and 5 pieces on Home Isle). 'startHeld' is what altar pieces they carry at the start (none: candles are always to hand, see items.json). Altars of Thariea (Dec 9; Christopher: \"each level requires a candle. So level 1, you have 1 candle. Level 2, you have 2 single candles. Level 3, you have 3 single candles. Level 4, you get a cluster of 3 candles or a cluster of 2 candles. And then level 20 is 20 candles\"): the altar of level L needs exactly 'candlesPerLevel' x L candles, set in spots of their own round it (they take none of the L + 2 piece places). From level 'clustersFrom' they may stand in clusters of 'clusterSizes' (a cluster of 3 is 3 candles); no cluster models exist yet. 'lands': which land each level belongs to (docs/catalog/10-level-plan.csv); a level's altar can be built only with at least one named altar piece of its own land standing on it (Dec 9).",
+  "_about": "Altars of Thariea, step 3b (Dec 9, 2026; Christopher: \"Go ahead and build the progression from the first camp altar through leaving Home Isle\"). ONE altar, the witches' own. At level L it holds L + 'piecesPlus' pieces and exactly 'candlesPerLevel' x L candles (candles stand in spots of their own and take no piece place). The witches start at 'startLevel' (1: the first altar is planned in the Gear screen and set at the first camp altar). 'bars': the XP each level's bar needs, level by level (level 2: 60 XP; level 3: 120 more, 180 in all). The level is theirs the moment its bar fills; its candle and its extra place count from the next time the altar is set. 'barStop': on Home Isle the bars stop at this level (3): the great altar must be lit to grow further. XP still teaches; XP past the stop is not kept. 'greatAltars': what each great altar asks before it can be lit ('asks': a level, these rites, these shrines; Home Isle asks level 3 only in stage A), how many dark candle holders it has, and what lighting it gives ('level'). 'candleAuto': where candles stand when the game places them for you (spot numbers round a camp altar, front = 0; each with the candle piece standing there). Used when a level is reached (one more single candle) and when the great altar is lit (level 4: a cluster of 3 and a single). From level 'clustersFrom' candles may stand in clusters of 'clusterSizes'. 'xpStep' is Eleven Altars' own rule (30 x L x (L-1)), kept for its screens; the bars above are what this game uses. PROPOSALS, not decisions: the 60/120 bars (kept from step 3), the bar stop at 3, the great altar giving level 4.",
   "xpStep": 30,
   "maxLevel": 50,
   "piecesPlus": 2,
   "fineFrom": 4,
   "gearGrowth": 0.125,
-  "startLevel": 0,
+  "startLevel": 1,
   "startHeld": {},
-  "lands": {
-    "1": "Home Isle",
-    "2": "Home Isle",
-    "3": "Home Isle",
-    "4": "Mirrormere",
-    "5": "Mirrormere",
-    "6": "Bogmire Fen",
-    "7": "Bogmire Fen",
-    "8": "Heartwood",
-    "9": "Heartwood",
-    "10": "Northwood",
-    "11": "Harvest Downs",
-    "12": "Harvest Downs",
-    "13": "Stormwall",
-    "14": "Stormwall",
-    "15": "Frostcrown",
-    "16": "Red Mesas",
-    "17": "Red Mesas",
-    "18": "Glass Desert",
-    "19": "Glass Desert",
-    "20": "Heartisle"
-  },
   "candlesPerLevel": 1,
   "candlesRequired": true,
   "clustersFrom": 4,
   "clusterSizes": [
     2,
     3
+  ],
+  "bars": {
+    "_about": "XP for each level's bar (to reach that level from the one before). Turn these to change the pace.",
+    "2": 60,
+    "3": 120
+  },
+  "barStop": 3,
+  "greatAltars": {
+    "_about": "Home Isle's great altar (it stands 24 m from Starfall Observatory). asks: level, rites (none built yet), shrines (none asked in stage A). holders: dark candle holders round it. gives: the level lighting it gives.",
+    "home": {
+      "asks": {
+        "level": 3,
+        "rites": [],
+        "shrines": []
+      },
+      "holders": 3,
+      "gives": {
+        "level": 4
+      }
+    }
+  },
+  "candleAuto": {
+    "1": [
+      [
+        0,
+        "candle"
+      ]
+    ],
+    "2": [
+      [
+        1,
+        "candle"
+      ],
+      [
+        2,
+        "candle"
+      ]
+    ],
+    "3": [
+      [
+        0,
+        "candle"
+      ],
+      [
+        5,
+        "candle"
+      ],
+      [
+        6,
+        "candle"
+      ]
+    ],
+    "4": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        7,
+        "candle"
+      ]
+    ]
+  },
+  "candleFill": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0,
+    7
   ]
 }

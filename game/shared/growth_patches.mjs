@@ -10,7 +10,7 @@
 //   rules/growth.js   building an altar needs the named pieces to be carried, and uses them up; (Dec 9) a level's altar
 //                     needs its own candles (level L: L), set apart from the pieces; a level's altar needs a named piece of its own land on it
 //   gear/logic.js     the five slots (blade, bangle, ring, charm, necklace); no fight numbers on this page (no fights yet)
-//   gear/screens.js   words: no saving yet, learning comes from altars too, no blade models shown yet; two hooks for the
+//   gear/screens.js   words: learning comes from the altar too, where each spell comes from (step 3b), no blade models shown yet; two hooks for the
 //                     level line and what she knows
 //   workshop/pieces.js  an amber colour for the crystal cluster (Christopher, Dec 8: the altar's crystal "is the orange
 //                     Amber Crystal"); the colour is Eleven Altars' own amber (gear/trinkets.js)
@@ -79,14 +79,17 @@ export const GROWTH_PATCHES = [
   ['gear/screens.js', "      h += `<div class=\"gr-stats\">",
     "      if (host.header) h += host.header(w);   // Altars: the level, its XP, and what she knows\n      h += `<div class=\"gr-stats\">"],
   ['gear/screens.js', '<div class="gr-h">Learning from what she wears</div>',
-    '<div class="gr-h">Learning from her altars and what she wears</div>'],
+    '<div class="gr-h">Learning from her altar and what she wears</div>'],
+  // Altars (step 3b): each spell says where it comes from ("from the altar", "from what she wears") until it is hers for good
+  ['gear/screens.js', '<span class="n">${esc(a.name)}</span><span class="v">${a.done ? \'learned\' : `${a.have} of ${a.need} XP`}</span>',
+    '<span class="n">${esc(a.name)}${host.learnNote ? host.learnNote(w, a) : \'\'}</span><span class="v">${a.done ? \'hers for good\' : `${a.have} of ${a.need} XP`}</span>'],
   ['gear/screens.js', "${p.learned ? '' : ' (while worn)'}",
     "${p.learned ? '' : ' (not hers for good yet)'}"],
   ['gear/screens.js', 'No passives yet. Gear teaches them; light them here with the flames on your altars.',
-    'No passives yet. Altar pieces and gear teach them; light them here with the flames on your altars.'],
+    'No passives yet. Altar pieces and gear teach them; light them here with the flames of your altar\'s candles.'],
   ['gear/screens.js', "      const mine = S.carried.filter(c => c.forHer), other = S.carried.filter(c => !c.forHer);",
     "      if (host.footer) h += host.footer(w);   // Altars: the altar pieces carried\n      const mine = S.carried.filter(c => c.forHer), other = S.carried.filter(c => !c.forHer);"],
-  ['gear/screens.js', 'Rested. Your light is back and the game is saved.', 'Rested. Your light is back. (Saving comes later.)'],
+  // (step 3b: saving is here now, so Eleven Altars' own words "Rested. Your light is back and the game is saved." stay)
   ['gear/screens.js', '<p class="gr-sub">The new blade shows in her hand at once.</p>', '<!-- Altars: no blade models here yet -->'],   // Altars: the blades' own models are not on this page yet
   ['gear/screens.js', 'swap pieces off on the Gear screen (pause menu) to lay them here.', 'swap pieces off on the Gear screen (the Gear button) to lay them here.'],
   // ---------------------------------------------------------------- workshop/pieces.js
