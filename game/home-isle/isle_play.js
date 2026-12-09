@@ -23,6 +23,12 @@ import { Particles, COL } from 'ea/magic.js';
 import { WIND } from 'ea/regions/region.js';
 import { Solids } from 'ea/solids.js';
 import { makeWitch, animateWitch as animateWitch0, setCamera, setVeil, talk, showWitch, GLIDE, playMove, stopMove, moveName } from '../shared/coven_chars.js';
+// Altars (Dec 8, 2026): how much of Kore's face shows through her veil. 0 = closed (her face barely shows), 1 = open.
+// Christopher, on seeing her walk on Home Isle: "I think that it should be a little more visible underneath her veil.
+// Walking around the visibility while talking is perfect". So Talk stays at 0.5 and walking goes from 0 to 0.25.
+// ?walkveil=0.35 (any number from 0 to 1) tries another walking value for one visit.
+const VEIL_TALK = 0.5;
+const VEIL_WALK = (() => { const v = parseFloat(new URLSearchParams(location.search).get('walkveil')); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.25; })();
 import { makePanel } from '../shared/panel.js';      // Altars (panel): the hidden test panel (tap the corner numbers)
 import { OLD_TREES } from '../shared/trees.js';
 import { makePacer } from '../shared/pacer.js';      // Altars: the frame cap (smooth 30 on the phone)
@@ -112,6 +118,7 @@ async function start(preset) {
   const W = {};
   for (const k of ['io', 'kore']) {
     const m = makeWitch(k); scene.add(m.root);
+    if (m.veil) setVeil(m, VEIL_WALK);                    // Altars (Dec 8): she starts with her walking veil, not fully closed
     const sp = world.SPAWN, w = W[k] = { kind: k, m, pos: V3(sp.x + (k === 'io' ? 0 : -2), 0, sp.z + (k === 'io' ? 0 : 2)), vy: 0, yaw: sp.yaw, speed: 0, cd: { dash: 0 }, dashT: 0, ground: true,
       light: 100, invT: 0, hurtT: 0, regenWait: 0, faint: 0, combo: 0, comboT: 0 };
     w.pos.y = world.h(w.pos.x, w.pos.z);
@@ -215,7 +222,7 @@ function setTalk(on) {
   if (on && (!player.ground || !ally.ground || Math.hypot(player.pos.x - ally.pos.x, player.pos.z - ally.pos.z) > 6)) { toast('Stand together on the ground to talk.', 1800); return; }
   S.talking = on; $('#bTalk').classList.toggle('on', on);
   const kore = player.kind === 'kore' ? player : ally;
-  setVeil(kore.m, on ? 0.5 : 0);
+  setVeil(kore.m, on ? VEIL_TALK : VEIL_WALK);
   if (on) {
     const dx = ally.pos.x - player.pos.x, dz = ally.pos.z - player.pos.z, L = Math.hypot(dx, dz) || 1;
     // they stand 1.7 m apart, facing each other
@@ -360,7 +367,7 @@ function setWitchLevel(level) {
     scene.add(m.root);                                     // (Kore's spell lights come along by themselves: coven_chars.js)
     if (w.lamp) { old.root.remove(w.lamp); m.root.add(w.lamp); }
     m.root.position.copy(w.pos); m.root.rotation.y = w.yaw; m.shown = null; m.air = false;
-    if (m.veil) setVeil(m, S.talking ? 0.5 : 0);
+    if (m.veil) setVeil(m, S.talking ? VEIL_TALK : VEIL_WALK);
     w.m = m;
   }
   S.witchLevel = level;

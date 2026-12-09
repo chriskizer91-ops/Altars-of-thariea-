@@ -3,6 +3,16 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 8, 2026 (night)
+
+- **Landmarks are full size.** "I think full size the landmark should be full sized."
+- **Kore's face under her veil while walking.** "now seeing kore walking around since her face is rendered. Anyways, I
+  think that it should be a little more visible underneath her veil. Walking around the visibility while talking is
+  perfect". (Talk stays as it is. Walking went from closed to a quarter open; pictures in
+  `docs/home-isle/step-1/veil-walking-sheet.jpg`. The exact amount is the coordinator's pick until he says it is right.)
+- **Smooth 30 on the phone.** "it does feel smooth at 30 frames per second on the pixel. And of course it's beautiful on
+  the laptop".
+
 ## December 8, 2026 (evening)
 
 - **Kore's redone fabric.** "fabric moves good to my eyes". (On his Pixel 7a the meadow went from about 16 frames a

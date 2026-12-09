@@ -157,3 +157,14 @@ Run `sh tools/home-isle/setup.sh` once, then `node tools/home-isle/build.mjs`. D
   nearest oak's crown shows faint level lines, which may only be this machine's drawing.
 - Not re-run by the coordinator: the 120-view measure, the walking and edge checks, the pacing test. Those are the
   helper's results.
+
+## Added the same night: Kore's walking veil
+
+Christopher, after walking the island: "I think that it should be a little more visible underneath her veil. Walking
+around the visibility while talking is perfect".
+
+- Her veil setting runs from 0 (closed) to 1 (open). Talk is 0.5 and was left alone. Walking was 0 and is now 0.25.
+- `veil-walking-sheet.jpg` shows her face from the front at 0, 0.15, 0.25, 0.35 and in Talk.
+- Adding `&walkveil=0.35` (any number from 0 to 1) to the page's address tries another walking amount for one visit.
+- Checked on the phone setting: starts at 0.25, goes to 0.5 in Talk, back to 0.25 after, stays 0.25 through a change of
+  witch detail. 0 page errors, 0 outside requests.
