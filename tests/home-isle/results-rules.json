@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09T12:46:29.397Z",
+ "when": "2026-12-09T13:58:23.447Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -67,87 +67,92 @@
    ]
   },
   {
-   "name": "candle holders on levels 1, 2, 3 are 1, 2, 2",
+   "name": "candles each level needs: 1, 2, 3, 4, 5 (Eleven Altars: up to 1, 2, 2, 3, 3, inside the pieces); level 20 needs 20",
    "pass": true,
    "got": [
-    1,
-    2,
-    2,
-    3,
-    3
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
    ],
    "want": [
     1,
     2,
-    2
+    3,
+    4,
+    5
    ]
   },
   {
-   "name": "altar sizes and candle holders are the same as Eleven Altars",
+   "name": "clusters: from level 4 the candles may stand in clusters of 2 or 3 (data only; no cluster models yet)",
+   "pass": true,
+   "got": [
+    4,
+    [
+     2,
+     3
+    ]
+   ],
+   "want": [
+    4,
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "name": "piece places are the same as Eleven Altars (level + 2)",
    "pass": true,
    "got": [
     [
-     {
-      "pieces": 3,
-      "candles": 1,
-      "fine": false
-     },
-     {
-      "pieces": 3,
-      "candles": 1,
-      "fine": false
-     }
+     3,
+     3
     ],
     [
-     {
-      "pieces": 4,
-      "candles": 2,
-      "fine": false
-     },
-     {
-      "pieces": 4,
-      "candles": 2,
-      "fine": false
-     }
+     4,
+     4
     ],
     [
-     {
-      "pieces": 5,
-      "candles": 2,
-      "fine": false
-     },
-     {
-      "pieces": 5,
-      "candles": 2,
-      "fine": false
-     }
+     5,
+     5
     ],
     [
-     {
-      "pieces": 6,
-      "candles": 3,
-      "fine": true
-     },
-     {
-      "pieces": 6,
-      "candles": 3,
-      "fine": true
-     }
+     6,
+     6
     ],
     [
-     {
-      "pieces": 7,
-      "candles": 3,
-      "fine": true
-     },
-     {
-      "pieces": 7,
-      "candles": 3,
-      "fine": true
-     }
+     7,
+     7
     ]
    ],
    "want": "equal"
+  },
+  {
+   "name": "each of the 20 levels has its land (the level plan): 1-3 Home Isle, 4-5 Mirrormere, 20 Heartisle",
+   "pass": true,
+   "got": [
+    "Home Isle",
+    "Mirrormere",
+    "Heartisle"
+   ],
+   "want": "all 20"
   },
   {
    "name": "finer pieces are not allowed on Home Isle (from level 4, as Eleven Altars)",
@@ -174,7 +179,28 @@
    ]
   },
   {
-   "name": "level 1's altar can be built at once (0 XP needed)",
+   "name": "level 1 needs 0 XP, but no altar wants to rise until a Home Isle piece is carried",
+   "pass": true,
+   "got": {
+    "level": 1,
+    "xpNeeded": 0,
+    "xpToGo": 0,
+    "ready": false,
+    "altar": {
+     "pieces": 3,
+     "candles": 1,
+     "fine": false,
+     "land": "Home Isle"
+    },
+    "needsLand": "Home Isle"
+   },
+   "want": {
+    "ready": false,
+    "needsLand": "Home Isle"
+   }
+  },
+  {
+   "name": "with the Lilac blossom carried, level 1's altar (up to 3 pieces, and 1 candle) can be built at once",
    "pass": true,
    "got": {
     "level": 1,
@@ -184,12 +210,13 @@
     "altar": {
      "pieces": 3,
      "candles": 1,
-     "fine": false
-    }
+     "fine": false,
+     "land": "Home Isle"
+    },
+    "needsLand": null
    },
    "want": {
-    "ready": true,
-    "pieces": 3
+    "ready": true
    }
   },
   {
@@ -245,7 +272,7 @@
    }
   },
   {
-   "name": "what each kind gives is the same as Eleven Altars",
+   "name": "what each kind gives is the same as Eleven Altars, except the candle (Dec 9 proposal: 1 flame, Eleven Altars 2; tall candle 2, Eleven Altars 3)",
    "pass": true,
    "got": [
     "candle",
@@ -256,31 +283,61 @@
     "moonCharm",
     "herb"
    ],
-   "want": "equal"
+   "want": "equal but candles"
   },
   {
    "name": "a piece that is not carried cannot be placed",
    "pass": true,
    "got": [
+    "Level 1 needs 1 candle set; 0 set so far.",
     "Briar crowns is not carried."
    ],
    "want": "Briar crowns is not carried."
   },
   {
-   "name": "level 1's altar takes one candle, not two",
+   "name": "level 1's altar takes 1 candle, not 2",
    "pass": true,
    "got": [
     "This altar has 1 candle holders; 2 candles were placed."
    ],
-   "want": "1 candle holder"
+   "want": "1 candle"
   },
   {
-   "name": "level 1's altar takes three pieces, not four",
+   "name": "without its candle it is refused: \"Level 1 needs 1 candle set; 0 set so far.\"",
    "pass": true,
    "got": [
-    "This altar holds 3 pieces; 4 were placed."
+    "Level 1 needs 1 candle set; 0 set so far."
+   ],
+   "want": "needs 1 candle"
+  },
+  {
+   "name": "3 pieces AND its candle: the candle takes no piece place",
+   "pass": true,
+   "got": [],
+   "want": "ok"
+  },
+  {
+   "name": "fewer pieces is allowed: 1 piece and its candle",
+   "pass": true,
+   "got": [],
+   "want": "ok"
+  },
+  {
+   "name": "a fourth piece does not fit: it holds 3",
+   "pass": true,
+   "got": [
+    "This altar holds 3 pieces; 4 were placed.",
+    "Level 1 needs 1 candle set; 0 set so far."
    ],
    "want": "holds 3"
+  },
+  {
+   "name": "candles alone are refused: the altar needs a piece of its land (Home Isle) on it",
+   "pass": true,
+   "got": [
+    "Level 1's altar needs an altar piece from Home Isle on it."
+   ],
+   "want": "needs a Home Isle piece"
   },
   {
    "name": "building level 1's altar raises the level to 1 and uses the pieces up",
@@ -296,11 +353,12 @@
    }
   },
   {
-   "name": "what it gives: +1 strength, +2 magic, for both witches",
+   "name": "what it gives: +1 strength, +2 magic, +1 flame, for both witches",
    "pass": true,
    "got": {
     "strength": 1,
-    "magic": 2
+    "magic": 2,
+    "flames": 1
    },
    "want": {
     "strength": 1,
@@ -461,28 +519,28 @@
    "want": "includes eagerHands"
   },
   {
-   "name": "Long Reach (2 flames) lights with 4 flames",
+   "name": "Long Reach (2 flames) lights with 5 flames (4, and the candle of level 1)",
    "pass": true,
    "got": {
     "ok": true,
     "candles": {
-     "have": 4,
+     "have": 5,
      "used": 2,
-     "free": 2
+     "free": 3
     }
    },
    "want": {
     "used": 2,
-    "have": 4
+    "have": 5
    }
   },
   {
-   "name": "Unquiet Tongue (5 flames) is refused with only 2 free",
+   "name": "Unquiet Tongue (5 flames) is refused with only 3 free",
    "pass": true,
    "got": [
-    "Unquiet Tongue needs 5 flames; only 2 are free."
+    "Unquiet Tongue needs 5 flames; only 3 are free."
    ],
-   "want": "needs 5 flames; only 2 are free"
+   "want": "needs 5 flames; only 3 are free"
   },
   {
    "name": "the refusal is Eleven Altars' own rule and words",
@@ -493,28 +551,33 @@
    "want": "needs 5 flames; only 4 are free"
   },
   {
-   "name": "a candle on level 1's altar gives each witch 2 more flames (4 to 6)",
+   "name": "his Drip candles in lilac wax is a candle look: level 1's candle in that look; 4 to 5 flames; the look is not used up",
    "pass": true,
    "got": [
-    6,
-    6
+    true,
+    5,
+    {
+     "dripCandles": 1,
+     "lilacBlossom": 1
+    }
    ],
-   "want": [
-    6,
-    6
-   ]
+   "want": 5
   },
   {
-   "name": "the witches' own candles are always to hand: two on level 2's altar give 10 flames",
+   "name": "a look alone is not the land's named piece: candles only are still refused",
+   "pass": true,
+   "got": "",
+   "want": "refused"
+  },
+  {
+   "name": "levels 1 to 3 with their 1, 2, 3 candles: 4 + 1 + 2 + 3 = 10 flames each (1 flame a candle, a proposal)",
    "pass": true,
    "got": [
     true,
-    10
-   ],
-   "want": [
     true,
     10
-   ]
+   ],
+   "want": 10
   },
   {
    "name": "with 10 flames Io lights Green Hands (3) and Unquiet Tongue (5): 8 of 10",
@@ -528,6 +591,52 @@
     "used": 8,
     "have": 10
    }
+  },
+  {
+   "name": "across all 20 levels the candles give 4 + 210 = 214 flames",
+   "pass": true,
+   "got": 214,
+   "want": 214
+  },
+  {
+   "name": "at level 3 with 400 XP (level 4 needs 360), no altar wants to rise: level 4 needs a piece from Mirrormere",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "xpNeeded": 360,
+    "xpToGo": 0,
+    "ready": false,
+    "altar": {
+     "pieces": 6,
+     "candles": 4,
+     "fine": true,
+     "land": "Mirrormere"
+    },
+    "needsLand": "Mirrormere"
+   },
+   "want": {
+    "ready": false,
+    "needsLand": "Mirrormere"
+   }
+  },
+  {
+   "name": "a level 4 altar of Home Isle pieces is refused: \"needs an altar piece from Mirrormere on it\"",
+   "pass": true,
+   "got": [
+    "Level 4's altar needs an altar piece from Mirrormere on it."
+   ],
+   "want": "Mirrormere"
+  },
+  {
+   "name": "XP earned past that still teaches: Eager Hands learned from the thimble at 460 XP",
+   "pass": true,
+   "got": {
+    "io": [
+     "eagerHands"
+    ],
+    "kore": []
+   },
+   "want": "eagerHands"
   },
   {
    "name": "the Crescent Herb Knife and the Ember Bangle weave into the Cinder Crescent",
@@ -551,7 +660,8 @@
    "altar": {
     "pieces": 3,
     "candles": 1,
-    "fine": false
+    "fine": false,
+    "land": "Home Isle"
    },
    "eaAltar": {
     "pieces": 3,
@@ -566,7 +676,8 @@
    "altar": {
     "pieces": 4,
     "candles": 2,
-    "fine": false
+    "fine": false,
+    "land": "Home Isle"
    },
    "eaAltar": {
     "pieces": 4,
@@ -580,8 +691,9 @@
    "eaXp": 180,
    "altar": {
     "pieces": 5,
-    "candles": 2,
-    "fine": false
+    "candles": 3,
+    "fine": false,
+    "land": "Home Isle"
    },
    "eaAltar": {
     "pieces": 5,
@@ -595,8 +707,9 @@
    "eaXp": 360,
    "altar": {
     "pieces": 6,
-    "candles": 3,
-    "fine": true
+    "candles": 4,
+    "fine": true,
+    "land": "Mirrormere"
    },
    "eaAltar": {
     "pieces": 6,
@@ -610,8 +723,9 @@
    "eaXp": 600,
    "altar": {
     "pieces": 7,
-    "candles": 3,
-    "fine": true
+    "candles": 5,
+    "fine": true,
+    "land": "Mirrormere"
    },
    "eaAltar": {
     "pieces": 7,
@@ -664,19 +778,21 @@
    "level": 1,
    "xpNeeded": 0,
    "xpToGo": 0,
-   "ready": true,
+   "ready": false,
    "altar": {
     "pieces": 3,
     "candles": 1,
-    "fine": false
-   }
+    "fine": false,
+    "land": "Home Isle"
+   },
+   "needsLand": "Home Isle"
   }
  },
  "altarGives": {
   "level 1": {
    "pieces": 3,
    "candleHolders": 1,
-   "mostFlames": 2,
+   "mostFlames": 1,
    "allOfOneKind": {
     "Jar": {
      "light": 18
@@ -701,7 +817,7 @@
   "level 2": {
    "pieces": 4,
    "candleHolders": 2,
-   "mostFlames": 4,
+   "mostFlames": 2,
    "allOfOneKind": {
     "Jar": {
      "light": 24
@@ -725,8 +841,8 @@
   },
   "level 3": {
    "pieces": 5,
-   "candleHolders": 2,
-   "mostFlames": 4,
+   "candleHolders": 3,
+   "mostFlames": 3,
    "allOfOneKind": {
     "Jar": {
      "light": 30
@@ -752,7 +868,8 @@
  "buildL1": {
   "gives": {
    "strength": 1,
-   "magic": 2
+   "magic": 2,
+   "flames": 1
   },
   "io": {
    "light": 100,
@@ -761,7 +878,7 @@
    "guard": 2,
    "ward": 3,
    "resolve": 5,
-   "flames": 4,
+   "flames": 5,
    "witching": 0,
    "healing": 0
   },
@@ -772,7 +889,7 @@
    "guard": 3,
    "ward": 2,
    "resolve": 5,
-   "flames": 4,
+   "flames": 5,
    "witching": 0,
    "healing": 0
   }
@@ -853,24 +970,24 @@
  ],
  "passives": {
   "flames": {
-   "have": 4,
+   "have": 5,
    "used": 0,
-   "free": 4
+   "free": 5
   },
   "longReach": {
    "ok": true,
    "candles": {
-    "have": 4,
+    "have": 5,
     "used": 2,
-    "free": 2
+    "free": 3
    }
   },
   "unquietTongue": {
    "ok": false,
    "problems": [
-    "Unquiet Tongue needs 5 flames; only 2 are free."
+    "Unquiet Tongue needs 5 flames; only 3 are free."
    ]
   }
  },
- "summary": "37 of 37 checks pass"
+ "summary": "49 of 49 checks pass"
 }

@@ -7,7 +7,8 @@
 //   rules/state.js    the witches' first gear comes from the data (no hats any more); the game starts at the data's level
 //                     (0: level 1's altar is the first one built) and with the data's altar pieces carried ('held');
 //                     a named piece standing on a built altar teaches, the same as worn gear does
-//   rules/growth.js   building an altar needs the named pieces to be carried, and uses them up
+//   rules/growth.js   building an altar needs the named pieces to be carried, and uses them up; (Dec 9) a level's altar
+//                     needs its own candles (level L: L), set apart from the pieces; a level's altar needs a named piece of its own land on it
 //   gear/logic.js     the five slots (blade, bangle, ring, charm, necklace); no fight numbers on this page (no fights yet)
 //   gear/screens.js   words: no saving yet, learning comes from altars too, no blade models shown yet; two hooks for the
 //                     level line and what she knows
@@ -39,9 +40,28 @@ export const GROWTH_PATCHES = [
     '  // Altars: a named piece must be carried, and be the kind it says\n' +
     '  { const use = {}; for (const p of pieces) if (p.item) use[p.item] = (use[p.item] || 0) + 1;\n' +
     '    for (const [it, n] of Object.entries(use)) { const I = D.items[it]; if (!I) { problems.push(`Unknown piece "${it}".`); continue; }\n' +
-    '      if (!I.always && ((st.held || {})[it] || 0) < n) problems.push(`${I.name} is not carried.`); } }'],
+    '      if (!I.always && ((st.held || {})[it] || 0) < (I.look ? 1 : n)) problems.push(`${I.name} is not carried.`); } }   // Altars: a candle look, once found, is not used up'],
   ['rules/growth.js', '  st.level += 1;\n  st.altars.push(',
-    '  st.level += 1;\n  for (const p of pieces) if (p.item && !D.items[p.item].always) { st.held[p.item] -= 1; if (st.held[p.item] <= 0) delete st.held[p.item]; }   // Altars: the pieces stay on the altar\n  st.altars.push('],
+    '  st.level += 1;\n  for (const p of pieces) if (p.item && !D.items[p.item].always && !D.items[p.item].look) { st.held[p.item] -= 1; if (st.held[p.item] <= 0) delete st.held[p.item]; }   // Altars: the pieces stay on the altar\n  st.altars.push('],
+  // Altars (Dec 9 follow-up): a level's altar needs its own candles, set apart from the pieces (levels.json candlesPerLevel,
+  // candlesRequired), and a
+  // level's altar needs a named piece of its own land (levels.json lands, items.json land)
+  ['rules/growth.js', '  return { pieces: level + D.levels.piecesPlus, candles: 1 + Math.floor(level / 2), fine: level >= D.levels.fineFrom };',
+    '  return { pieces: level + D.levels.piecesPlus, candles: D.levels.candlesPerLevel != null ? level * D.levels.candlesPerLevel : 1 + Math.floor(level / 2), fine: level >= D.levels.fineFrom, land: (D.levels.lands || {})[level] || null };   // Altars: a candle for each level (Dec 9), set apart from the pieces; the level\'s land'],
+  ['rules/growth.js', 'export const levelReady = st => st.level < D.levels.maxLevel && st.xp >= xpFor(st.level + 1);',
+    '// Altars: the land whose named piece the next altar needs, if none is carried (null when one is, or the level has no land)\n' +
+    'export function landMissing(st) { const L = st.level + 1, land = (D.levels.lands || {})[L]; if (!land) return null;\n' +
+    '  return Object.entries(st.held || {}).some(([id, n]) => n > 0 && D.items[id] && !D.items[id].always && !D.items[id].look && D.items[id].land === land) ? null : land; }\n' +
+    'export const levelReady = st => st.level < D.levels.maxLevel && st.xp >= xpFor(st.level + 1) && !landMissing(st);   // Altars: and a piece of its land carried'],
+  ['rules/growth.js', "  return { level: L, xpNeeded: xpFor(L), xpToGo: Math.max(0, xpFor(L) - st.xp), ready: levelReady(st), altar: altarAllows(L) };",
+    "  return { level: L, xpNeeded: xpFor(L), xpToGo: Math.max(0, xpFor(L) - st.xp), ready: levelReady(st), altar: altarAllows(L), needsLand: st.xp >= xpFor(L) ? landMissing(st) : null };   // Altars: needsLand"],
+  ['rules/growth.js', '  if (pieces.length > allow.pieces) problems.push(`This altar holds ${allow.pieces} pieces; ${pieces.length} were placed.`);',
+    '  { const nP = pieces.filter(p => !(D.pieces[p.kind] && D.pieces[p.kind].group === \'candles\')).length;   // Altars: candles are not counted among the pieces\n' +
+    '    if (nP > allow.pieces) problems.push(`This altar holds ${allow.pieces} pieces; ${nP} were placed.`);\n' +
+    '    { const nC = pieces.length - nP; if (D.levels.candlesRequired && nC < allow.candles) problems.push(`Level ${L} needs ${allow.candles} candle${allow.candles > 1 ? "s" : ""} set; ${nC} set so far.`); }   // Altars: the candles are required\n' +
+    '    if (allow.land && !pieces.some(p => p.item && D.items[p.item] && !D.items[p.item].always && !D.items[p.item].look && D.items[p.item].land === allow.land)) problems.push(`Level ${L}\'s altar needs an altar piece from ${allow.land} on it.`); }'],
+  ['rules/growth.js', '  if (!levelReady(st)) problems.push(`Not enough XP yet: ${st.xp} of ${xpFor(L)}.`);',
+    '  if (st.level >= D.levels.maxLevel || st.xp < xpFor(L)) problems.push(`Not enough XP yet: ${st.xp} of ${xpFor(L)}.`);   // Altars: the land is checked on the altar below'],
   // ---------------------------------------------------------------- gear/logic.js
   ['gear/logic.js', "export const SLOTS = ['blade', 'hat', 'robe', 'bangle', 'charm'];\nexport const SLOT_NAME = { blade: 'Blade', hat: 'Hat', robe: 'Robe', bangle: 'Bangle', charm: 'Charm' };",
     "export const SLOTS = ['blade', 'bangle', 'ring', 'charm', 'necklace'];   // Altars: the five slots (Dec 7)\nexport const SLOT_NAME = { blade: 'Blade', bangle: 'Bangle', ring: 'Ring', charm: 'Charm', necklace: 'Necklace' };"],

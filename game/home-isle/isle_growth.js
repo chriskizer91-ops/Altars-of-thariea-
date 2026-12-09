@@ -41,6 +41,10 @@ const { hypot, atan2, sin, cos, PI, min, max } = Math;
 const QS = new URLSearchParams(location.search);
 const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 const NAME = { io: 'Io', kore: 'Kore' };
+// Altars (Dec 9): the spots round a lesser altar where its candles may stand (a proposal): degrees from its front, metres
+// out, how much bigger than a table candle, and the arrangement "Set them for me" uses for each count of candles. Eight
+// spots, so on Home Isle (1 to 3 candles) where they stand is a real choice.
+export const CANDLE_RING = { deg: [0, 45, -45, 90, -90, 135, -135, 180], r: 1.2, scale: 1.5, auto: { 1: [0], 2: [1, 2], 3: [0, 5, 6] }, fill: [1, 2, 3, 4, 5, 6, 0, 7] };
 
 // ---------------------------------------------------------------- the lesser altars and the great altar: isle_layout.js SITE_SPOTS
 export const siteList = () => SITE_SPOTS.map(s => ({ ...s }));
@@ -101,14 +105,16 @@ export class IsleGrowth {
     this.places = places();
     // ---- the screens
     this.ui = makeGrowthUI({
-      R, st: () => this.st, toast: (m, ms) => this.say(m, ms),
+      R, st: () => this.st, toast: (m, ms) => this.say(m, ms), land: 'Home Isle',
       pause: () => P.pause(), resume: () => P.resume(),
       hold: on => { P.S.hold = on; P.S.panelBusy = on; P.input.keys = {}; P.input.x = P.input.y = 0; },
       hud: on => { for (const id of ['#hud', '#touch']) { const e = document.querySelector(id); if (e && (id !== '#touch' || P.touch)) e.classList.toggle('gone', !on); } if (!on) this.ui.prompt(''); },
       freeCam: v => { P.S.freeCam = v; P.S.snap = true; },
       witchesAt: site => this.witchesAt(site),
-      showPieces: (site, chosen) => this.dress(site, chosen),
-      built: (site, chosen, level) => { site.built = level; site.last = true; this.dress(site, chosen); this.restPulse(site); this.events.push({ t: P.S.t, what: 'built', level, at: site.id }); },
+      showPieces: (site, b) => this.dress(site, b),
+      spots: site => this.candleSpots(site), spotR: CANDLE_RING.r,
+      spotOrder: n => (CANDLE_RING.auto[n] || CANDLE_RING.fill.slice(0, n)).slice(),
+      built: (site, b, level) => { site.built = level; site.last = true; this.dress(site, b); this.restPulse(site); this.events.push({ t: P.S.t, what: 'built', level, at: site.id }); },
       ritual: (site, secs) => this.ritual(site, secs),
       onChange: () => { },
     });
@@ -140,9 +146,9 @@ export class IsleGrowth {
     for (let i = 0; i < n; i++) out.push({ x: n > 1 ? -span / 2 + span * i / (n - 1) : 0, y: top, z: n > 2 ? (i % 2 ? -0.13 : 0.1) : 0 });
     return out;
   }
-  pieceObject(id, site, i) {
-    const I = R.D.items[id], M = I.model || {};
-    if (M.glb) { const m = itemMesh(M.glb); if (m) return { obj: m, tris: m.userData.tris }; }
+  pieceObject(id, site, i, ground = false) {
+    const I = R.D.items[id], M = (ground && I.groundModel) || I.model || {};
+    if (M.glb) { const m = itemMesh(M.glb); if (m) { if (ground) m.scale.setScalar(CANDLE_RING.scale); return { obj: m, tris: m.userData.tris }; } }
     const def = BY_ID[M.ea || 'candle'];
     const G = pieceGeometry(builderFor(def), 7 + i * 13, { ...defaultOpts(def), ...(M.opts || {}) }, def.secs || null, def.center || null);
     for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(G[q]);      // (step 2's fix: points with no direction turn the Laptop's glow black)
@@ -151,16 +157,28 @@ export class IsleGrowth {
     // is shrunk, if it needs to be, to stand within 24 cm across and 36 cm tall (about the size of Christopher's own
     // piece models), unless items.json gives it a size
     const b = G.box, wide = Math.max(b.max.x - b.min.x, b.max.z - b.min.z, 1e-3), tall = Math.max(b.max.y - b.min.y, 1e-3);
-    const k = M.size || Math.min(1, 0.24 / wide, 0.36 / tall); inst.grp.scale.setScalar(k);
+    const k = ground ? CANDLE_RING.scale : M.size || Math.min(1, 0.24 / wide, 0.36 / tall); inst.grp.scale.setScalar(k);
     return { obj: inst.grp, tris: G.tris, spins: inst.spins, scale: k };
   }
-  dress(site, chosen) {
-    const host = site.model.table || site.model.grp;
+  // Altars (Dec 9): the candles stand in spots of their own, on the ground round the altar (CANDLE_RING), so they never
+  // crowd the pieces on the table. Each on its own iron dish, a little bigger than a table candle.
+  candleSpots(site) {
+    const W = this.p.world, c = cos(site.rot), sn = sin(site.rot);
+    return CANDLE_RING.deg.map(d => { const a = d * PI / 180, lx = sin(a) * CANDLE_RING.r, lz = cos(a) * CANDLE_RING.r, x = site.x + lx * c + lz * sn, z = site.z - lx * sn + lz * c;
+      return { x: lx, z: lz, y: W.h(x, z) - site.y }; });
+  }
+  // b: { chosen: [piece ids], spots: [candle spot numbers], look: the candles' look (an item id) }, or null
+  dress(site, b) {
+    const host = site.model.table || site.model.grp, ring = site.model.grp;
     if (site.pieces) { host.remove(site.pieces); site.pieces = null; }
-    if (!chosen || !chosen.length) return;
-    const g = new THREE.Group(), at = this.slots(site, chosen.length); let tris = 0;
-    chosen.forEach((id, i) => { const p = this.pieceObject(id, site, i); p.obj.position.set(at[i].x, at[i].y, at[i].z); p.obj.rotation.y = (i % 2 ? -0.25 : 0.2); g.add(p.obj); tris += p.tris; });
-    g.userData.tris = tris; host.add(g); site.pieces = g;
+    if (site.candles) { ring.remove(site.candles); site.candles = null; }
+    if (!b) return;
+    const pieces = b.chosen || [], spots = this.candleSpots(site);
+    const g = new THREE.Group(), at = this.slots(site, pieces.length); let tris = 0;
+    pieces.forEach((id, i) => { const p = this.pieceObject(id, site, i); p.obj.position.set(at[i].x, at[i].y, at[i].z); p.obj.rotation.y = (i % 2 ? -0.25 : 0.2); g.add(p.obj); tris += p.tris; });
+    const gc = new THREE.Group(); let ct = 0;
+    (b.spots || []).forEach((k, i) => { const sp = spots[k], p = this.pieceObject(b.look || 'candle', site, i, true); p.obj.position.set(sp.x, sp.y, sp.z); p.obj.rotation.y = k * 1.3; gc.add(p.obj); ct += p.tris; });
+    g.userData.tris = tris; gc.userData.tris = ct; host.add(g); ring.add(gc); site.pieces = g; site.candles = gc;
   }
   // ---------------------------------------------------------------- the close view of a lesser altar (Eleven Altars' level-up camera)
   siteView(site) {
@@ -175,7 +193,7 @@ export class IsleGrowth {
   // the two witches stand either side of the altar, facing it, while they build
   witchesAt(site) {
     const P = this.p, c = cos(site.rot), s = sin(site.rot), W = P.world;
-    [[P.player(), -1.4], [P.ally(), 1.4]].forEach(([w, side]) => {
+    [[P.player(), -1.9], [P.ally(), 1.9]].forEach(([w, side]) => {      // (outside the candle ring)
       const lx = side, lz = -0.3, x = site.x + lx * c + lz * s, z = site.z - lx * s + lz * c;
       w.pos.set(x, W.h(x, z), z); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.dashT = 0;
       w.yaw = atan2(site.x - x, site.z - z);
@@ -255,7 +273,7 @@ export class IsleGrowth {
     // the altars: rising, kindling (Eleven Altars' rest.js and altars.js easing)
     for (const o of this.sites) {
       if (o.rising != null) { o.rising = min(1, o.rising + dt / 1.5); o.model.raise(ease(o.rising)); if (o.rising >= 1) o.rising = null; }
-      const target = o.litTo != null && this.ui.building ? o.litTo : o.kind === 'lesser' ? (o.raised ? (o.last ? 0.8 : 0.65) : 0.12) : 0.0;
+      const target = o.litTo != null && this.ui.building ? o.litTo : o.kind === 'lesser' ? (o.built ? 1.0 : o.raised ? (o.last ? 0.8 : 0.65) : 0.12) : 0.0;   // Altars (Dec 9): a built altar burns fully lit
       o.lit.value += (target - o.lit.value) * min(1, dt * (o.kind === 'lesser' ? 1.5 : 0.6));
       if (!this.ui.building) o.litTo = null;
       // drawn within 300 m (Eleven Altars draws each altar within its reach + 300 m); on the Phone setting a lesser altar
@@ -287,7 +305,7 @@ export class IsleGrowth {
     if (have === 'all') this.haveAll();
     if (Number.isFinite(lv) && lv > 0) for (let L = 1; L <= Math.min(3, lv); L++) this.quickLevel();
     if (Number.isFinite(xp) && xp > this.st.xp) this.st.xp = xp;
-    if (Number.isFinite(lv) || Number.isFinite(xp)) this.ui.lineFor = this.st.level + 1;      // no chime at the start of a test
+    if (Number.isFinite(lv) || Number.isFinite(xp)) this.ui.lineFor = this.st.level + 1;      // no chime at the start of a test (the land line still shows)
   }
   haveAll() {
     for (const f of this.finds) if (!this.taken.has(f)) { this.taken.add(f); this.give(f); }
@@ -299,9 +317,11 @@ export class IsleGrowth {
     this.st.xp = Math.max(this.st.xp, R.xpFor(L));
     for (const id of plan.pieces) if (!R.D.items[id].always && !(this.st.held[id] > 0)) { const f = this.finds.find(f => f.id === id && !this.taken.has(f)); if (f) this.taken.add(f); this.st.held[id] = (this.st.held[id] || 0) + 1; }
     const s = this.sites.find(s => s.id === plan.at); if (!s.raised) { s.raised = true; s.model.raise(1); for (const f of s.waiting) if (!this.taken.has(f)) { this.taken.add(f); this.give(f); } }
-    const r = R.buildAltar(this.st, plan.pieces.map(id => ({ kind: R.D.items[id].kind, item: id })), { at: s.id });
+    const spots = (CANDLE_RING.auto[plan.candles] || CANDLE_RING.fill.slice(0, plan.candles || 0));
+    const all = [...plan.pieces.map(id => ({ kind: R.D.items[id].kind, item: id })), ...spots.map(i => ({ kind: 'candle', item: 'candle', spot: i, look: 'candle' }))];
+    const r = R.buildAltar(this.st, all, { at: s.id });
     if (!r.ok) { console.warn(r.problems); return false; }
-    s.built = r.level; this.dress(s, plan.pieces); return true;
+    s.built = r.level; this.dress(s, { chosen: plan.pieces, spots, look: 'candle' }); return true;
   }
   panelBox() {
     const d = document.createElement('div');

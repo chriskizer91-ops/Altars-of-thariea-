@@ -21,7 +21,7 @@ LILAC = (200, 160, 255)
 # ---------------------------------------------------------------- 1. the walk, in phone pictures
 ROWS = [
     ('1. Growing, from no altar to level 3', [
-        ('phone-01-start.jpg', 'The start: no altar yet. "An altar wants to rise." A gold dot on Gear.'),
+        ('phone-01-start.jpg', 'The start: no altar yet. Level 1 needs a Home Isle piece first.'),
         ('phone-02-kindle-prompt.jpg', 'At a little altar, one prompt: "Kindle the altar".'),
         ('phone-03-kindled.jpg', 'Kindled: smoke and candle flames. +15 XP.'),
         ('phone-04-found-moonstair.jpg', 'Walking up to a landmark the first time: +20 XP.')]),
@@ -31,20 +31,20 @@ ROWS = [
         ('phone-12-take-prompt.jpg', 'Gear waits where it is found: "Take the Rabbit\'s Tooth".'),
         ('phone-19-altar-2-in-the-world.jpg', 'A built altar stays in the world, with its pieces on it.')]),
     ('2. The altar screen', [
-        ('phone-07-build-1-empty.jpg', 'Level 1: 3 pieces, 1 of them a candle. Each row says what it gives and teaches.'),
-        ('phone-08-build-1-three.jpg', 'Three set: +4% heals, +2 magic; it will teach Lunar Mend, Emberleaf, Gale Knot.'),
+        ('phone-07-build-1-empty.jpg', 'Level 1: up to 3 pieces, and 1 candle to set. "Raise" stays off until it is.'),
+        ('phone-08-build-1-three.jpg', 'Three pieces, and the candle set in a spot of its own: +1 flame.'),
         ('phone-09-build-1-grew.jpg', '"Raise the altar": what grew, in numbers, and what they begin to learn.'),
-        ('phone-17-build-3.jpg', 'Level 3: 5 pieces, among them your Little crescent knives and Brass crescents.')]),
+        ('phone-17-build-3.jpg', 'Level 3: 4 pieces, and 3 candles in the spots you choose.')]),
     ('3. The witches\' screen (Eleven Altars\' Gear screen)', [
         ('phone-10-gear-level1.jpg', 'Level, XP to the next altar, what she knows, her strength.'),
-        ('phone-11-gear-passives.jpg', 'Learning bars; flames: Green Hands lit (3 of 4), Unquiet Tongue (5) refused.'),
+        ('phone-11-gear-passives.jpg', 'Learning bars; flames: Green Hands lit (3 of 5), Unquiet Tongue (5) refused.'),
         ('phone-13-gear-wear-preview.jpg', 'Before wearing: what changes. The Leather Bracers teach Bramble Cradle.'),
-        ('phone-22-gear-level3-kore.jpg', 'Level 3, Kore: what she knows for good, and is still learning.')]),
+        ('phone-23-gear-level3-kore.jpg', 'Level 3, Kore: what she knows for good, and is still learning.')]),
     (None, [
-        ('phone-18-build-3-grew.jpg', 'Level 3 raised: light, blade strength, Witching Hour, flames grow.'),
-        ('phone-20-altar-3-in-the-world.jpg', "Level 3's altar by the Lantern Mesa."),
-        ('weave-3-cinder.jpg', 'Resting at an altar: weave the herb knife and Ember Bangle into the Cinder Crescent.'),
-        ('weave-5-scythe-preview.jpg', 'Kore takes up the Ossuary Scythe, her first scythe.')]),
+        ('phone-20-altar-3-in-the-world.jpg', "Level 3's altar: its pieces on the table, its 3 candles lit round it."),
+        ('phone-21-altar-3-other-side.jpg', 'The same altar from its side.'),
+        ('phone-land-line.jpg', 'At level 3 with 400 XP: no altar rises. Level 4 needs a piece from Mirrormere.'),
+        ('phone-gear-level-box-400xp.jpg', 'The Gear screen says the same. XP still teaches.')]),
 ]
 
 
@@ -112,22 +112,22 @@ def table(rows, cw, size=19, bold_first=True):
 def balance():
     out = [head('5. The balance table', 'What the catalog and Eleven Altars\' numbers give. Nothing tuned.')]
     rows = [['Where XP comes from', 'each', 'how many', 'XP']] + [[s['what'].split(' (')[0], s['each'], s['count'], s['total']] for s in BAL['sources']] + [['On this page, in all', '', '', BAL['onThisPage']]]
-    rows += [['Not here yet: the six rites', 30, 6, 180], ['Not here: the Islet (its ring not placed)', 20, 1, 20], ['Not here: beasts (step 4)', '', '', '?']]
+    rows += [['Level 4 (360 XP) on Home Isle', '', '', 'needs Mirrormere'], ['Not here yet: the six rites', 30, 6, 180], ['Not here: the Islet (its ring not placed)', 20, 1, 20], ['Not here: beasts (step 4)', '', '', '?']]
     out.append(table(rows, [600, 120, 160, 120]))
-    lv = BAL['levels'][:4]; rows = [['Level', 'XP to build it', 'pieces', 'candles at most', 'flames at most']] + [[l['level'], l['xpToBuild'], l['pieces'], l['candleHolders'], 4 + 2 * sum(m['candleHolders'] for m in lv[:i + 1])] for i, l in enumerate(lv)]
+    lv = BAL['levels'][:4]; rows = [['Level', 'XP to build it', 'pieces, up to', 'candles, needed', 'flames by then']] + [[l['level'], l['xpToBuild'], l['pieces'], l['candleHolders'], 4 + sum(m['candleHolders'] for m in lv[:i + 1])] for i, l in enumerate(lv)]
     out.append(table(rows, [150, 240, 150, 240, 200]))
     rows = [['Spell or ability', 'plan level', 'XP (Io / Kore)', 'taught by']]
     for s in BAL['spells']:
         x = s['xp']; rows.append([s['name'] + (' *' if 'passive' in s['kind'] else ''), s['planLevel'], '%s / %s' % (x.get('io', '-'), x.get('kore', '-')), s['taughtBy'] + (' (worn)' if 'worn' in s['how'] else '')])
     out.append(table(rows, [300, 150, 220, 380], size=18))
-    fl = BAL['flames'][3]; A, B = BAL['playerA'], BAL['playerB']
-    im = panel(560); d = ImageDraw.Draw(im); y = 10
-    y = wrap(d, (24, y), '* passives. By level 3 the passives Io could have cost %d flames, Kore\'s %d. The altars can give at most %d flames each (4 to start, 2 for each of the 5 candle holders of levels 1 to 3).' % (fl['passivesSoFarIo'], fl['passivesSoFarKore'], fl['mostFlames']), F(20), INK, W - 48)
+    fl = BAL['flames'][3]; A = BAL['playerA']; LW = BAL['lightWith']
+    im = panel(600); d = ImageDraw.Draw(im); y = 10
+    y = wrap(d, (24, y), '* passives. Candles (Christopher: "each level requires a candle"): 1, 2, 3 on Home Isle, set apart from the pieces. A candle gives 1 flame (a proposal), so 4 + 1 + 2 + 3 = 10 flames each by level 3, against passives of %d (Io) and %d (Kore).' % (fl['passivesSoFarIo'], fl['passivesSoFarKore']), F(20), INK, W - 48)
     y += 8
     y = wrap(d, (24, y), 'A player who does everything here, no fights (345 XP), building each altar as soon as it can be:', F(21, True), GOLD, W - 48)
-    y = wrap(d, (24, y), 'Teachers first (11 teaching pieces and 1 candle on the 12 places of three altars): level 3, and everything learned: Io %d of %d, Kore %d of %d. But only %d flames each, against %d and %d of passives.' % (len(A['learned']['io']), A['toLearn']['io'], len(A['learned']['kore']), A['toLearn']['kore'], A['flames']['io'], fl['passivesSoFarIo'], fl['passivesSoFarKore']), F(20), INK, W - 48)
-    y = wrap(d, (24, y), 'Candles first (5 candles, 14 flames): level 3, but 3 each not learned here: %s (Io); %s (Kore).' % (', '.join(m.split(' (')[0] for m in B['missing']['io']), ', '.join(m.split(' (')[0] for m in B['missing']['kore'])), F(20), INK, W - 48)
-    y = wrap(d, (24, y), 'Level 1\'s altar holds 3 but the plan has 4 level 1 teachers, so one waits for level 2\'s altar. 345 XP is 15 short of level 4 (360); with the six rites (+180) it would pass it.', F(20), DIM, W - 48)
+    y = wrap(d, (24, y), 'Level 3, and everything learned: Io %d of %d, Kore %d of %d. 10 flames each.' % (len(A['learned']['io']), A['toLearn']['io'], len(A['learned']['kore']), A['toLearn']['kore']), F(20), INK, W - 48)
+    y = wrap(d, (24, y), 'With 10 she can light 3 passives at most, for example %s (Io); or %s (Kore). Evergreen (11) cannot be lit on Home Isle.' % (', '.join(LW['io']['mostAtOnce']['list']), ', '.join(LW['kore']['everyFlameUsed'][0]['list'])), F(20), INK, W - 48)
+    y = wrap(d, (24, y), 'Level 4: 345 XP would not reach it (360); even with 400 XP it waits for a piece from Mirrormere.', F(20), DIM, W - 48)
     out.append(im.crop((0, 0, W, y + 8)))
     return out
 
@@ -159,7 +159,7 @@ def numbers():
             d.text((x, y), c, font=F(20 if j == 0 else 21, i == 0 or j in (2, 4)), fill=GOLD if i == 0 else (INK if j in (0, 2, 4) else DIM)); x += cw[j]
         y += 40
     y += 8
-    y = wrap(d, (24, y), 'Triangles a frame, measured as in step 2 (640 x 400, 120 views, 70 beside landmarks), now with every lesser altar raised and three altars built (?level=3&have=all), plus 18 views beside the altars. The Phone aim is under 2.1 M. The altars and growing take %s of the thinking; the totals wobble on this machine (the test panel\'s own "as it is, again" lines read %s ms standing and %s ms gliding). The altar screen\'s view: level 3\'s altar with five pieces. This machine has no graphics chip: real frame rates are for the Pixel and the MSI.' % (gr, again(P3, 0), again(P3, 1)), F(19), DIM, W - 48)
+    y = wrap(d, (24, y), 'Triangles a frame, measured as in step 2 (640 x 400, 120 views, 70 beside landmarks), now with every lesser altar raised and three altars built (?level=3&have=all), plus 18 views beside the altars. The Phone aim is under 2.1 M. The altars and growing take %s of the thinking; the totals wobble on this machine (the test panel\'s own "as it is, again" lines read %s ms standing and %s ms gliding). The altar screen\'s view: level 3\'s altar with four pieces and its three candles. This machine has no graphics chip: real frame rates are for the Pixel and the MSI.' % (gr, again(P3, 0), again(P3, 1)), F(19), DIM, W - 48)
     return [head('6. The numbers', 'Next to step 2\'s.'), im.crop((0, 0, W, y + 10))]
 
 

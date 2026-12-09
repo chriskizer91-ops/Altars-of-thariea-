@@ -10,7 +10,7 @@
    ]
   },
   {
-   "name": "the Gear button shows a level is ready (level 1 needs 0 XP)",
+   "name": "level 1 needs 0 XP, but no altar wants to rise yet: no Home Isle piece is carried (no gold dot on Gear)",
    "pass": true,
    "got": null
   },
@@ -37,7 +37,7 @@
    }
   },
   {
-   "name": "raised home-lesser-5",
+   "name": "raised home-lesser-6",
    "pass": true,
    "got": null
   },
@@ -73,15 +73,20 @@
   {
    "name": "with three pieces set it reads \"3 of 3 pieces\" and what they give: +4% heals, +2 magic",
    "pass": true,
-   "got": "Level 1\n3 of 3 pieces\n0 of 1 candle\n+4% heals \u00b7 +2 magic\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)"
+   "got": "Level 1\n3 of 3 pieces\n1 candle to set\n+4% heals \u00b7 +2 magic\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)\nStill to set: 1 more candle."
   },
   {
-   "name": "a fourth piece (a candle) is not set: the altar holds 3",
+   "name": "with 3 pieces set but no candle, \"Raise the altar\" stays off and says what is missing: \"Still to set: 1 more candle.\"",
    "pass": true,
-   "got": null
+   "got": "Level 1\n3 of 3 pieces\n1 candle to set\n+4% heals \u00b7 +2 magic\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)\nStill to set: 1 more candle."
   },
   {
-   "name": "level 1: the altar is raised with its three pieces",
+   "name": "a candle set in a spot of its own (front left); a second is not set: 3 of 3 pieces, 1 of 1 candle set, +1 flame",
+   "pass": true,
+   "got": "Level 1\n3 of 3 pieces\n1 of 1 candle set\n+4% heals \u00b7 +2 magic \u00b7 +1 flames for passives\nWhile it stands, it teaches: Lunar Mend (Io), Emberleaf (Io), Gale Knot (Kore)"
+  },
+  {
+   "name": "level 1: the altar is raised with its three pieces and its candle",
    "pass": true,
    "got": [
     {
@@ -90,7 +95,8 @@
      "pieces": [
       "lilacBlossom",
       "crystalCluster",
-      "moonstones"
+      "moonstones",
+      "candle"
      ]
     }
    ]
@@ -135,14 +141,14 @@
    }
   },
   {
-   "name": "Green Hands (3 flames) is lit: 3 of 4 flames in use",
+   "name": "Green Hands (3 flames) is lit: 3 of 5 flames in use (4, and level 1's candle)",
    "pass": true,
-   "got": "Green Hands lit: 3 of 4 flames in use."
+   "got": "Green Hands lit: 3 of 5 flames in use."
   },
   {
-   "name": "Unquiet Tongue (5 flames) is refused: \"needs 5 flames; only 1 are free\"",
+   "name": "Unquiet Tongue (5 flames) is refused: \"needs 5 flames; only 2 are free\"",
    "pass": true,
-   "got": "Unquiet Tongue needs 5 flames; only 1 are free."
+   "got": "Unquiet Tongue needs 5 flames; only 2 are free."
   },
   {
    "name": "closing the Gear screen lets the game go on",
@@ -191,11 +197,26 @@
    }
   },
   {
-   "name": "level 2: 4 pieces, 2 of them candles: flames 4 -> 8 for each witch",
+   "name": "\"Set them for me\" sets level 2's 2 candles (front corners); his Drip candles in lilac wax chosen as their look",
+   "pass": true,
+   "got": {
+    "spots": [
+     1,
+     2
+    ],
+    "look": "dripCandles"
+   }
+  },
+  {
+   "name": "level 2: 2 pieces and its 2 candles: flames 5 -> 7 for each witch; the Drip candles look is not used up",
    "pass": true,
    "got": [
     2,
-    8
+    7,
+    {
+     "potionBottle": 1,
+     "dripCandles": 1
+    }
    ]
   },
   {
@@ -222,6 +243,14 @@
    "name": "level 3 is reached by building its altar (180 XP needed, 345 earned)",
    "pass": true,
    "got": 3
+  },
+  {
+   "name": "level 3's altar: 4 of 5 pieces, 3 of 3 candles set (a fourth spot refused): 10 flames each",
+   "pass": true,
+   "got": [
+    "Level 3\n4 of 5 pieces\n3 of 3 candles set\n+6 light \u00b7 +2 blade strength \u00b7 +4% witching hour \u00b7 +3 flames for passives\nWhile it stands, it teaches: Evergreen (both), Waken the Blade (both), Last Laugh (Kore), Moon's Tithe (both)",
+    10
+   ]
   },
   {
    "name": "0 page errors",
@@ -392,10 +421,11 @@
   "laptop-18-build-3-grew.jpg",
   "laptop-19-altar-2-in-the-world.jpg",
   "laptop-20-altar-3-in-the-world.jpg",
-  "laptop-21-gear-level3.jpg",
-  "laptop-22-gear-level3-kore.jpg"
+  "laptop-21-altar-3-other-side.jpg",
+  "laptop-22-gear-level3.jpg",
+  "laptop-23-gear-level3-kore.jpg"
  ],
- "load": 17.8,
+ "load": 17.3,
  "walk": {
   "t": 1.9,
   "xp": 35,
@@ -405,10 +435,12 @@
   ]
  },
  "final": {
-  "prompt": "Rest",
+  "prompt": "",
   "level": 3,
   "xp": 345,
-  "held": {},
+  "held": {
+   "dripCandles": 1
+  },
   "bag": {
    "briarSickle": 1
   },
@@ -629,7 +661,8 @@
     "pieces": [
      "lilacBlossom",
      "crystalCluster",
-     "moonstones"
+     "moonstones",
+     "candle"
     ]
    },
    {
@@ -638,7 +671,7 @@
     "pieces": [
      "briarCrowns",
      "galaxyPot",
-     "dripCandles",
+     "candle",
      "candle"
     ]
    },
@@ -650,13 +683,15 @@
      "littleCrescentKnives",
      "splinteredShards",
      "brassCrescents",
+     "candle",
+     "candle",
      "candle"
     ]
    }
   ]
  },
- "buildTris": 27026,
+ "buildTris": 25826,
  "errors": [],
  "requests": [],
- "summary": "30 of 30 checks pass"
+ "summary": "33 of 33 checks pass"
 }

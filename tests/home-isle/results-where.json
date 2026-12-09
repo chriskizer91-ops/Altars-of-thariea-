@@ -42,7 +42,7 @@
    "x": 0,
    "z": -26.7,
    "waiting": [
-    "Crystal cluster"
+    "Briar crowns"
    ]
   },
   {
@@ -51,7 +51,7 @@
    "x": -181.3,
    "z": 106.7,
    "waiting": [
-    "Briar crowns"
+    "Crystal cluster"
    ]
   },
   {
@@ -383,7 +383,7 @@
    "kind": "piece",
    "id": "crystalCluster",
    "name": "Crystal cluster",
-   "at": "home-lesser-5",
+   "at": "home-lesser-6",
    "level": 1
   },
   {
@@ -397,8 +397,8 @@
    "kind": "piece",
    "id": "briarCrowns",
    "name": "Briar crowns",
-   "at": "home-lesser-6",
-   "level": 1
+   "at": "home-lesser-5",
+   "level": 2
   },
   {
    "kind": "piece",

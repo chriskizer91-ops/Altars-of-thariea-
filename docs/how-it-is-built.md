@@ -70,6 +70,8 @@ What belongs to this repo already: the Look A tree models (`game/shared/trees/`)
   (each found exactly once, marked "Altars:"): named altar pieces (`items.json`) teach while they stand on a built
   altar; carried pieces are used up when an altar is built; the game starts at level 0 so level 1's altar is the first
   one built; five slots; no fight numbers on the Gear screen yet; an amber colour for the crystal cluster.
+  Dec 9 follow-up: a level's altar needs its level's candles (set apart from the pieces, in spots of their own) and a
+  named piece of its own land (`levels.json`: `candlesPerLevel`, `candlesRequired`, `clustersFrom`, `clusterSizes`, `lands`).
 - **The screens**: Eleven Altars' Gear screen (`game/src/gear/screens.js`, `logic.js`) with two hooks for the level and
   the altar pieces carried; the prompt, the Gear button and the altar screen are `game/shared/growth_ui.js`.
 - **On the island**: `game/home-isle/isle_growth.js` (Eleven Altars' lesser altars and great altar, its altar models,

@@ -94,9 +94,12 @@ export function makeGrowthUI(host) {
   function levelBox() {
     const s = st(), L = s.level, n = R.nextLevel(s), have = s.xp, from = R.xpFor(Math.max(1, L)), to = n.xpNeeded;
     const k = L >= 1 ? Math.min(1, (have - from) / Math.max(1, to - from)) : 1;
-    const line = n.ready ? `Level ${n.level}'s altar can be built now: ${n.altar.pieces} pieces.` : `${n.xpToGo} XP more to build level ${n.level}'s altar.`;
+    const line = n.ready ? `Level ${n.level}'s altar can be built now: ${n.altar.pieces} pieces and ${n.altar.candles} candles.` : n.needsLand ? landLine(n) : `${n.xpToGo} XP more to build level ${n.level}'s altar.`;
     return `<div class="gr-lv"><b>${L ? 'Level ' + L : 'No altar built yet'}</b><span>${have} XP · ${esc(line)}</span><i><b style="width:${Math.round(k * 100)}%"></b></i></div>`;
   }
+  // Altars (Dec 9): a level's altar needs a named piece of its own land (the land's name is the level plan's)
+  const landLine = n => n.needsLand === host.land ? `To build level ${n.level}'s altar, find an altar piece first: raise a lesser altar, or look in the island's old places.`
+    : `Level ${n.level}'s altar needs an altar piece from ${n.needsLand}, another land. None is found here. XP earned now still teaches.`;
   function knows(who) {
     const s = st(), w = s.witches[who], ids = [...new Set([...R.D.witches[who].knows, ...w.learned])];
     const by = ids.map(a => R.D.abilities[a]).filter(Boolean);
@@ -129,51 +132,72 @@ export function makeGrowthUI(host) {
   // ---------------------------------------------------------------- building a level's altar
   const gb = document.createElement('section'); gb.id = 'gb'; gb.className = 'gone'; document.body.appendChild(gb);
   for (const ev of ['touchstart', 'touchmove', 'mousedown', 'wheel']) gb.addEventListener(ev, e => { if (e.target.closest('.top,.sheet,.grew')) e.stopPropagation(); }, { passive: true });
-  let B = null;          // { site, chosen: [{ item }], onDone }
+  // B: { site, chosen: [piece ids], spots: [candle spot numbers], look: the candles' look }
+  // Altars (Dec 9): Christopher: "each level requires a candle. So level 1, you have 1 candle. Level 2, you have 2 single
+  // candles. Level 3, you have 3 single candles." The candles are set in spots of their own round the altar (host.spots:
+  // more spots than candles, so where they stand is the player's choice): tap a spot to set a candle, tap it again to
+  // take it back. The pieces stay a choice (fewer than the altar holds is allowed); the candles are required.
+  let B = null;
   function buildOpen(site, o = {}) {
     if (B) return false;
     const s = st(); if (!R.levelReady(s)) return false;
-    B = { site, chosen: [], o };
+    B = { site, chosen: [], spots: [], look: 'candle', o };
     host.hold(true); host.hud(false); host.witchesAt(site); host.freeCam(site.view());
     gb.className = ''; buildRender(); return true;
   }
-  const placed = () => B.chosen.map(c => ({ kind: R.D.items[c].kind, item: c }));
+  const placed = () => [...B.chosen.map(c => ({ kind: R.D.items[c].kind, item: c })), ...B.spots.map(i => ({ kind: 'candle', item: 'candle', spot: i, look: B.look }))];
+  const SPOT_CSS = `#gb .ring{position:relative;width:236px;height:200px;margin:2px auto 6px}
+    #gb .ring .tab{position:absolute;left:78px;top:70px;width:80px;height:46px;border-radius:8px;background:rgba(240,201,122,.14);border:1px solid rgba(240,201,122,.4);font:600 11px system-ui;color:#cdbbe0;display:grid;place-items:center;text-align:center}
+    #gb .ring .sp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;border:1.5px dashed rgba(240,201,122,.55);background:rgba(42,18,54,.85);color:#f0c97a;font:700 18px system-ui}
+    #gb .ring .sp.on{border-style:solid;background:#f0c97a;color:#2a1240}
+    #gb .cl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}#gb .cl .gr-btn{min-height:44px;padding:0 16px;font-size:16px}
+    #gb .cl .gr-btn.on{background:rgba(240,201,122,.45)}`;
   function buildRender() {
-    const s = st(), n = R.nextLevel(s), A = n.altar, P = placed(), c = R.checkAltar(s, P);
-    const nC = P.filter(p => R.D.pieces[p.kind].group === 'candles').length;
+    const s = st(), n = R.nextLevel(s), A = n.altar, P = placed(), c = R.checkAltar(s, P), nC = B.spots.length, nP = B.chosen.length;
     const teach = [...new Set(B.chosen.flatMap(id => R.D.items[id].teaches || []))].map(a => { const A2 = R.D.abilities[a], ws = Object.keys(A2.learn || {}); return `${A2.name} (${ws.length > 1 ? 'both' : NAME[ws[0]]})`; });
-    const carried = Object.entries(s.held || {}).filter(([, k]) => k > 0).map(([id]) => id);
-    const always = Object.keys(R.D.items).filter(id => R.D.items[id].always);
-    let rows = '';
-    for (const id of always) { const k = B.chosen.filter(x => x === id).length;
-      rows += pieceRow(id, 1, `<span class="pm"><button data-a="minus" data-id="${id}" aria-label="One fewer">−</button><span>${k}</span><button data-a="plus" data-id="${id}" aria-label="One more">+</button></span>`).replace('class="gr-row"', `class="gr-row row${k ? ' on' : ''}"`); }
-    for (const id of carried) { const on = B.chosen.includes(id);
-      rows += pieceRow(id, 1, `<span class="tick">${on ? '✓' : '+'}</span>`).replace('class="gr-row"', `class="gr-row row${on ? ' on' : ''}" data-a="toggle" data-id="${id}" role="button"`); }
-    gb.innerHTML = `<div class="top"><div class="r1"><b>Level ${n.level}</b><span class="cnt${P.length >= A.pieces ? ' full' : ''}">${P.length} of ${A.pieces} pieces</span><span class="cnt">${nC} of ${A.candles} candle${A.candles > 1 ? 's' : ''}</span></div>
+    const carried = Object.entries(s.held || {}).filter(([, k]) => k > 0).map(([id]) => id).filter(id => R.D.items[id].kind !== 'candle');
+    const looks = Object.entries(s.held || {}).filter(([id, k]) => k > 0 && R.D.items[id].look).map(([id]) => id);
+    const tick = id => { const on = B.chosen.includes(id); return pieceRow(id, 1, `<span class="tick">${on ? '✓' : '+'}</span>`).replace('class="gr-row"', `class="gr-row row${on ? ' on' : ''}" data-a="toggle" data-id="${id}" role="button"`); };
+    const fl = R.D.pieces.candle.gives.flames, spots = host.spots(B.site);
+    // the spots, as they lie round the altar seen from above, its front at the bottom
+    const ring = spots.map((sp, i) => { const x = 118 + sp.x / host.spotR * 92, y = 93 + sp.z / host.spotR * 78, on = B.spots.includes(i);
+      return `<button class="sp${on ? ' on' : ''}" data-a="spot" data-i="${i}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" aria-label="Candle spot ${i + 1}">${on ? '✓' : ''}</button>`; }).join('');
+    const candleLine = nC >= A.candles ? `${nC} of ${A.candles} candle${A.candles > 1 ? 's' : ''} set` : `${A.candles - nC} candle${A.candles - nC > 1 ? 's' : ''} to set`;
+    let rows = `<div class="gr-h">Candles · ${candleLine} · +${fl} flame${fl > 1 ? 's' : ''} each</div>
+      <p class="hint">Level ${n.level} needs ${A.candles} candle${A.candles > 1 ? 's' : ''}. Tap a spot round the altar to set one there; tap it again to take it back.</p>
+      <div class="ring"><div class="tab">the altar<br>(front below)</div>${ring}</div>
+      <div class="cl"><button class="gr-btn soft" data-a="autoc">Set them for me</button>${looks.length ? ['candle', ...looks].map(id => `<button class="gr-btn soft${B.look === id ? ' on' : ''}" data-a="look" data-id="${id}">${esc(R.D.items[id].name)}</button>`).join('') : ''}</div>`;
+    rows += `<div class="gr-h">Pieces · ${nP} of ${A.pieces} places</div>`;
+    for (const id of carried) if (!R.D.items[id].look) rows += tick(id);
+    const missing = []; if (!nP) missing.push('a piece'); if (nC < A.candles) missing.push(`${A.candles - nC} more candle${A.candles - nC > 1 ? 's' : ''}`);
+    const probs = c.problems.filter(p => !/XP|candle/.test(p) && (nP || !/needs an altar piece/.test(p)));
+    gb.innerHTML = `<style>${SPOT_CSS}</style><div class="top"><div class="r1"><b>Level ${n.level}</b><span class="cnt${nP >= A.pieces ? ' full' : ''}">${nP} of ${A.pieces} pieces</span><span class="cnt${nC >= A.candles ? ' full' : ''}">${candleLine}</span></div>
       <div class="gives">${P.length ? esc(givesText(c.gives)) : 'Set pieces on the altar. What they are decides what grows.'}</div>
       ${teach.length ? `<div class="teach">While it stands, it teaches: ${esc(teach.join(', '))}</div>` : ''}
-      <div class="prob">${c.ok ? '' : esc(c.problems.filter(p => !/XP/.test(p)).join(' '))}</div></div>
-      <div class="sheet"><div class="list"><p class="hint">Tap a piece to set it on the altar. This altar holds ${A.pieces}${A.candles ? `, ${A.candles} of them candles` : ''}. The pieces stay on it for good, and teach while they stand.</p>
-      ${rows}${carried.length ? '' : '<p class="hint">You carry no altar pieces yet: only candles.</p>'}</div>
-      <div class="acts"><button class="gr-btn soft" data-a="no">Not now</button><button class="gr-btn" data-a="go" ${c.ok && P.length ? '' : 'disabled'}>Raise the altar</button></div></div>`;
-    host.showPieces(B.site, B.chosen);
+      <div class="prob">${c.ok ? '' : esc([missing.length ? 'Still to set: ' + missing.join(' and ') + '.' : '', ...probs].filter(Boolean).join(' '))}</div></div>
+      <div class="sheet"><div class="list"><p class="hint">This altar holds up to ${A.pieces} pieces on its table. The pieces stay for good, and teach while they stand.</p>
+      ${rows}${carried.length ? '' : '<p class="hint">You carry no altar pieces yet.</p>'}</div>
+      <div class="acts"><button class="gr-btn soft" data-a="no">Not now</button><button class="gr-btn" data-a="go" ${c.ok ? '' : 'disabled'}>Raise the altar</button></div></div>`;
+    host.showPieces(B.site, B);
   }
   gb.addEventListener('click', e => {
     const b = e.target.closest('[data-a]'); if (!b || !B || b.disabled) return;
-    const a = b.dataset.a, id = b.dataset.id, s = st(), A = R.nextLevel(s).altar;
-    if (a === 'toggle') { const i = B.chosen.indexOf(id); if (i >= 0) B.chosen.splice(i, 1); else if (B.chosen.length < A.pieces) B.chosen.push(id); buildRender(); }
-    else if (a === 'plus') { if (B.chosen.length < A.pieces) B.chosen.push(id); buildRender(); }
-    else if (a === 'minus') { const i = B.chosen.lastIndexOf(id); if (i >= 0) B.chosen.splice(i, 1); buildRender(); }
-    else if (a === 'no') buildClose(false);
-    else if (a === 'go') raise();
-    else if (a === 'done') buildClose(true);
+    const a = b.dataset.a, id = b.dataset.id, s = st(), A = R.nextLevel(s).altar, y = (gb.querySelector('.list') || {}).scrollTop || 0;
+    if (a === 'toggle') { const i = B.chosen.indexOf(id); if (i >= 0) B.chosen.splice(i, 1); else if (B.chosen.length < A.pieces) B.chosen.push(id); }
+    else if (a === 'spot') { const i = +b.dataset.i, k = B.spots.indexOf(i); if (k >= 0) B.spots.splice(k, 1); else if (B.spots.length < A.candles) B.spots.push(i); }
+    else if (a === 'autoc') { B.spots = host.spotOrder(A.candles); }
+    else if (a === 'look') { B.look = id; }
+    else if (a === 'no') return buildClose(false);
+    else if (a === 'go') return raise();
+    else if (a === 'done') return buildClose(true);
+    buildRender(); const l = gb.querySelector('.list'); if (l) l.scrollTop = y;
   });
   async function raise() {
     const s = st(), P = placed(), before = { io: R.stats(s, 'io'), kore: R.stats(s, 'kore') }, learningBefore = { io: R.learning(s, 'io').map(x => x.id), kore: R.learning(s, 'kore').map(x => x.id) };
     const res = R.buildAltar(s, P, { at: B.site.id });
     if (!res.ok) { gb.querySelector('.prob').textContent = res.problems.join(' '); return; }
     // the ritual: the list goes, the candles kindle, the view turns slowly round the new altar (Eleven Altars' own order)
-    gb.className = 'ritual'; host.built(B.site, B.chosen, res.level); try { chime(); } catch (_) { }
+    gb.className = 'ritual'; host.built(B.site, B, res.level); try { chime(); } catch (_) { }
     await host.ritual(B.site, B.o.fast ? 0.05 : 1.7);
     const keys = [...new Set([...Object.keys(res.gives || {}).filter(k => res.gives[k]), ...Object.keys(WORDS).filter(k => res.stats.io[k] !== before.io[k] || res.stats.kore[k] !== before.kore[k])])];
     const row = k => `<tr><td>${WORDS[k] || k}</td>${['io', 'kore'].map(w => `<td>${before[w][k]}${PCT.has(k) ? '%' : ''} → <span class="up">${res.stats[w][k]}${PCT.has(k) ? '%' : ''}</span></td>`).join('')}</tr>`;
@@ -193,15 +217,16 @@ export function makeGrowthUI(host) {
   }
 
   // ---------------------------------------------------------------- the line when a level is ready (Eleven Altars' levelup.tick)
-  let lineFor = 0;
+  let lineFor = 0, landFor = 0;
   function tick() {
     const s = st(), ready = R.levelReady(s), btn = document.getElementById('bGear');
     if (btn) btn.classList.toggle('ready', ready);
-    if (!ready) return;
-    const L = s.level + 1; if (lineFor >= L) return;
+    const n = R.nextLevel(s), L = s.level + 1;
+    if (n.needsLand) { if (landFor < L && n.needsLand !== host.land) { landFor = L; host.toast(landLine(n), 6000); } return; }   // Altars: once, plainly (not for this land's own pieces: finding them is the game)
+    if (!ready || lineFor >= L) return;
     lineFor = L; try { chime(); } catch (_) { } host.toast(LINE, 4200);
   }
 
   return { prompt, get promptLabel() { return actLabel; }, fire, gear, buildOpen, buildClose, get building() { return !!B; }, build: () => B, tick, buildRender,
-    set lineFor(v) { lineFor = v; }, levelBox };
+    set lineFor(v) { lineFor = v; }, set landFor(v) { landFor = v; }, levelBox, landLine };
 }

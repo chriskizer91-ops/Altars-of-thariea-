@@ -1,4 +1,4 @@
-# How growing works on Home Isle (step 3, as built, Dec 9, 2026)
+# How growing works on Home Isle (step 3, as built, Dec 9, 2026; candles and land rule added the same day)
 
 These are Eleven Altars' own tested rules, with your decisions where they differ. Every number lives in a small table a
 person can change (`game/shared/rules/`, `game/home-isle/finds.json`); nothing below is buried in code.
@@ -7,19 +7,31 @@ person can change (`game/shared/rules/`, `game/home-isle/finds.json`); nothing b
 reaching a landmark for the first time gives 20, kindling one of the eleven little altars gives 15 (`xp.json`).
 
 **Levels are altars.** The witches start with no altar. Each level is an altar they build together at one of the
-island's eight lesser altars (each must be raised first). The altar for level L holds L + 2 pieces:
+island's eight lesser altars (each must be raised first). The altar for level L holds up to L + 2 pieces on its table,
+and **needs L candles** (your words: "each level requires a candle"), set in spots of their own on the ground round it.
+The candles take none of the piece places. Fewer pieces than the altar holds is allowed; the candles are required.
 
-| Level | XP needed to build it | Pieces it holds | Of them, candles at most |
-|---|---|---|---|
-| 1 | 0 | 3 | 1 |
-| 2 | 60 | 4 | 2 |
-| 3 | 180 | 5 | 2 |
-| 4 (next land) | 360 | 6 | 3 |
+| Level | XP needed to build it | Pieces (up to) | Candles (required) | Flames by then, each witch |
+|---|---|---|---|---|
+| 1 | 0 | 3 | 1 | 5 |
+| 2 | 60 | 4 | 2 | 7 |
+| 3 | 180 | 5 | 3 | 10 |
+| 4 (Mirrormere) | 360 | 6 | 4 (singles, or clusters of 2 or 3) | 14 |
+| 20 | 11,400 | 22 | 20 | 214 |
 
-(XP for a level is 30 x level x (level - 1). Finer pieces, such as tall candles and thorn crowns, come from level 4.
-In `levels.json`.)
+(XP for a level is 30 x level x (level - 1). Finer pieces come from level 4. All in `levels.json`: `candlesPerLevel`,
+`candlesRequired`, `clustersFrom`, `clusterSizes`.)
 
-**Pieces give strength by their kind**, to both witches, for good (`altar-pieces.json`): a candle gives 2 flames, a jar
+**Where the candles stand is your choice.** On the altar screen there are 8 spots round the altar; tap a spot to set a
+candle there, tap it again to take it back, or "Set them for me". Once found, Drip candles in lilac wax (your model) can
+be chosen as the look of the altar's candles; it is not used up and does not change how many there are.
+
+**A level's altar needs a piece of its own land** standing on it. Levels 1 to 3 are Home Isle's, so every piece found
+here counts. Level 4 belongs to Mirrormere: on Home Isle it cannot be built, however much XP is earned. Instead of "An
+altar wants to rise" one plain line says so, once, and the Gear screen says it too. XP earned after that still teaches
+what stands on the altars and what is worn. (Which land each of the 20 levels belongs to: `levels.json` `lands`.)
+
+**Pieces give strength by their kind**, to both witches, for good (`altar-pieces.json`): a candle gives 1 flame (a proposal: what a candle counts as is still open; `altar-pieces.json`), a jar
 6 light, a little blade 1 blade strength, a crystal 1 magic, a bone 1 resolve, a moon charm 4% faster Witching Hour, a
 herb bundle 4% stronger heals.
 
@@ -35,17 +47,17 @@ it is learned and she can no longer use that spell, but keeps the XP she earned 
 altar or is worn (for example Emberleaf: 40 XP for Io). Only XP earned after the piece is set or worn counts. Eager
 Hands, when lit, doubles it.
 
-**Flames light passives.** Each witch starts with 4 flames; each candle on an altar adds 2 for both. A passive is switched
+**Flames light passives.** Each witch starts with 4 flames; each candle on an altar adds 1 for both (10 by level 3). A passive is switched
 on by hand on the Gear screen and uses its flames while on (Green Hands 3, Unquiet Tongue 5, Long Reach 2, Hearthheart 4,
 Moon's Tithe 4, Eager Hands 3, Waken the Blade 3, Last Laugh 6, Evergreen 11). If there are not enough free flames, it is
-refused, in Eleven Altars' words: "Unquiet Tongue needs 5 flames; only 1 are free."
+refused, in Eleven Altars' words: "Unquiet Tongue needs 5 flames; only 2 are free." With 10 flames a witch can light about three passives at once; Evergreen (11) cannot be lit on Home Isle.
 
 **Always known** (your Dec 7 decision: "what costumes taught is always known"): Io: Starbolt, Moonwell, Lunara's Answer,
 Harvest Crescent, Green Hands, Unquiet Tongue. Kore: Jest Sparks, Mirage, Sealed Fate, Gilded Rebuke, Unquiet Tongue. In
 the Witching Hour, Lunara's Answer becomes the full prayer and Sealed Fate becomes Curtain Call.
 
 **Where things are** (`finds.json`, a proposal): the gear where step 2's map put it; the altar pieces at the lesser altars
-(found when the altar is raised) and in the island's old places. Candles are always to hand.
+(found when the altar is raised) and in the island's old places. The three level 1 teachers (Lilac blossom, Moonstones, Crystal cluster) wait at the three lesser altars nearest the start; the Briar crowns (Long Reach) are now level 2's. The witches' own candles are always to hand.
 
 **Weaving and resting.** Resting at a raised lesser altar opens Eleven Altars' altar sheet: lay a fully learned piece
 down for a small lasting bonus, or weave two into one (the herb knife and the Ember Bangle make the Cinder Crescent; the

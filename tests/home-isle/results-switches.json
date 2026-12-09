@@ -56,10 +56,39 @@
    }
   },
   {
+   "name": "the page address level=3&xp=400 gives: {'level': 3, 'xp': 400, 'held': 0, 'bag': 0, 'altars': 3}",
+   "pass": true,
+   "got": {
+    "level": 3,
+    "xp": 400,
+    "held": 0,
+    "bag": 0,
+    "altars": 3
+   }
+  },
+  {
+   "name": "at level 3 with 400 XP: no \"An altar wants to rise\", and once, plainly: Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches.",
+   "pass": true,
+   "got": [
+    "Home Isle. The Moonwood.",
+    "Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches."
+   ]
+  },
+  {
+   "name": "no prompt to build at a raised lesser altar: it says Rest",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "the Gear screen's level box says the same: Level 3 400 XP \u00b7 Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches.",
+   "pass": true,
+   "got": "Level 3\n400 XP \u00b7 Level 4's altar needs an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches."
+  },
+  {
    "name": "0 page errors and 0 requests to the internet, in all three",
    "pass": true,
    "got": []
   }
  ],
- "summary": "6 of 6 checks pass"
+ "summary": "10 of 10 checks pass"
 }

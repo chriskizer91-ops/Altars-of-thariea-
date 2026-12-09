@@ -1,10 +1,39 @@
 {
-  "_about": "XP needed to reach each level is 30 x level x (level - 1): level 2 at 60, level 3 at 180, level 5 at 600, level 10 at 2700. The altar built for level L holds L + 2 pieces, at most 'candles' of them candles (1 + half the level, rounded down). Finer pieces from level 4. The home valley holds about 800 XP, so the witches leave it around level 5. Altars of Thariea: 'startLevel' 0 means the witches start before their first altar: level 1's altar (3 pieces) is built at 0 XP, as the level plan has it (docs/catalog/10-level-plan.csv: altars of 3, 4 and 5 pieces on Home Isle). 'startHeld' is what altar pieces they carry at the start (none: candles are always to hand, see items.json).",
+  "_about": "XP needed to reach each level is 30 x level x (level - 1): level 2 at 60, level 3 at 180, level 5 at 600, level 10 at 2700. The altar built for level L holds L + 2 pieces, at most 'candles' of them candles (1 + half the level, rounded down). Finer pieces from level 4. The home valley holds about 800 XP, so the witches leave it around level 5. Altars of Thariea: 'startLevel' 0 means the witches start before their first altar: level 1's altar (3 pieces) is built at 0 XP, as the level plan has it (docs/catalog/10-level-plan.csv: altars of 3, 4 and 5 pieces on Home Isle). 'startHeld' is what altar pieces they carry at the start (none: candles are always to hand, see items.json). Altars of Thariea (Dec 9; Christopher: \"each level requires a candle. So level 1, you have 1 candle. Level 2, you have 2 single candles. Level 3, you have 3 single candles. Level 4, you get a cluster of 3 candles or a cluster of 2 candles. And then level 20 is 20 candles\"): the altar of level L needs exactly 'candlesPerLevel' x L candles, set in spots of their own round it (they take none of the L + 2 piece places). From level 'clustersFrom' they may stand in clusters of 'clusterSizes' (a cluster of 3 is 3 candles); no cluster models exist yet. 'lands': which land each level belongs to (docs/catalog/10-level-plan.csv); a level's altar can be built only with at least one named altar piece of its own land standing on it (Dec 9).",
   "xpStep": 30,
   "maxLevel": 50,
   "piecesPlus": 2,
   "fineFrom": 4,
   "gearGrowth": 0.125,
   "startLevel": 0,
-  "startHeld": {}
+  "startHeld": {},
+  "lands": {
+    "1": "Home Isle",
+    "2": "Home Isle",
+    "3": "Home Isle",
+    "4": "Mirrormere",
+    "5": "Mirrormere",
+    "6": "Bogmire Fen",
+    "7": "Bogmire Fen",
+    "8": "Heartwood",
+    "9": "Heartwood",
+    "10": "Northwood",
+    "11": "Harvest Downs",
+    "12": "Harvest Downs",
+    "13": "Stormwall",
+    "14": "Stormwall",
+    "15": "Frostcrown",
+    "16": "Red Mesas",
+    "17": "Red Mesas",
+    "18": "Glass Desert",
+    "19": "Glass Desert",
+    "20": "Heartisle"
+  },
+  "candlesPerLevel": 1,
+  "candlesRequired": true,
+  "clustersFrom": 4,
+  "clusterSizes": [
+    2,
+    3
+  ]
 }

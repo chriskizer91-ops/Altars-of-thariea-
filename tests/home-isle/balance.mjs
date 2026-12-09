@@ -45,6 +45,9 @@ for (const [id, g] of Object.entries(D.gear)) for (const a of g.abilities || [])
 const where = {}; for (const f of FINDS.pieces) where[f.item] = { at: f.at, level: f.level }; for (const f of FINDS.gear) where[f.gear] = { at: f.at, level: f.level };
 const plan = fs.readFileSync(path.join(REPO, 'docs', 'catalog', '11-what-teaches-what.csv'), 'utf8').split('\n');
 const planLevel = {}; for (const line of plan.slice(1)) { const c = line.match(/("[^"]*"|[^,]*)(,|$)/g); if (!c) continue; const lv = c[0].replace(/,$/, ''), nm = (c[1] || '').replace(/,$/, '').replace(/"/g, ''); if (nm) planLevel[nm] = lv; }
+// Dec 9: the level a teacher belongs to is finds.json's (the Briar crowns moved to level 2 there; the catalog files are the
+// coordinator's to change)
+for (const [id, it] of Object.entries(D.items)) for (const a of it.teaches || []) if (where[id]) planLevel[D.abilities[a].name] = String(where[id].level);
 out.spells = Object.entries(D.abilities).filter(([id]) => teacher[id]).map(([id, a]) => ({ id, name: a.name, kind: a.kind === 'passive' ? `passive (${a.cost} flames)` : a.kind, xp: a.learn, taughtBy: teacher[id].by, how: teacher[id].kind,
   found: (where[teacher[id].id] || {}).at || '', planLevel: planLevel[a.name] || '' })).sort((x, y) => (+x.planLevel || 9) - (+y.planLevel || 9) || x.name.localeCompare(y.name));
 out.alwaysKnown = { io: D.witches.io.knows.map(a => D.abilities[a].name), kore: D.witches.kore.knows.map(a => D.abilities[a].name) };
@@ -62,8 +65,7 @@ out.flames = [0, 1, 2, 3].map(L => {
 // ---------------------------------------------------------------- 5. a player who does everything on the island, no fights
 // Every deed done (345 XP); each altar built the moment it can be; the pieces the level plan wants on each, as far as the
 // altar holds them; the teaching gear worn from when it is found until learned (one Silver Thimble: Io first, then Kore).
-// Variant A: every free place on the altars takes a teacher; candles only where nothing else is left. Variant B: every
-// candle holder takes a candle (the most flames), teachers in what is left.
+// Dec 9: each altar gets its level's candles (required); the teachers fill the piece places.
 function simulate(variant) {
   const st = R.newGame(), log = [];
   const order = [['lightAltar', 'Moon Circle'], ['findPlace', 'Moonstair'], ['lightAltar', 'Rootcradle'], ['findPlace', 'Thimble Cottage'], ['lightAltar', 'Hollow Stump'],
@@ -74,14 +76,14 @@ function simulate(variant) {
   for (const f of FINDS.pieces) st.held[f.item] = (st.held[f.item] || 0) + 1;
   for (const f of FINDS.gear) R.addGear(st, f.gear);
   R.equip(st, 'io', 'leatherBracers'); R.equip(st, 'kore', 'briarSickle'); R.equip(st, 'io', 'silverThimble');
-  const want = { 1: ['crystalCluster', 'moonstones', 'briarCrowns', 'lilacBlossom'], 2: ['galaxyPot', 'brassCrescents', 'bowlOfMoonstones'], 3: ['potionBottle', 'splinteredShards', 'galaxyJar', 'littleCrescentKnives'] };
+  const want = { 1: ['crystalCluster', 'moonstones', 'lilacBlossom'], 2: ['briarCrowns', 'galaxyPot', 'brassCrescents', 'bowlOfMoonstones'], 3: ['potionBottle', 'splinteredShards', 'galaxyJar', 'littleCrescentKnives'] };
   let carry = [];
   const build = () => {
+    // Dec 9: candles have holders of their own. Variant A fills every candle holder; variant B sets no candles at all
     const L = st.level + 1, A = R.altarAllows(L), list = [...carry, ...(want[L] || [])], pieces = [];
-    if (variant === 'B') { for (let i = 0; i < A.candles; i++) pieces.push('candle'); }
     for (const id of list) if (pieces.length < A.pieces) pieces.push(id);
     carry = list.filter(id => !pieces.includes(id));
-    while (pieces.length < A.pieces && pieces.filter(p => p === 'candle').length < A.candles) pieces.push('candle');
+    for (let i = 0; i < A.candles; i++) pieces.push('candle');   // Dec 9: every altar needs its level's candles
     const r = R.buildAltar(st, pieces.map(id => ({ kind: D.items[id].kind, item: id })));
     log.push({ at: st.xp, built: L, ok: r.ok, pieces: pieces.map(id => D.items[id].name), problems: r.problems });
   };
@@ -99,8 +101,20 @@ function simulate(variant) {
     learned: { io: st.witches.io.learned.map(a => D.abilities[a].name), kore: st.witches.kore.learned.map(a => D.abilities[a].name) },
     toLearn: { io: all.io.length, kore: all.kore.length }, missing, log };
 }
-out.playerA = simulate('A'); out.playerB = simulate('B');
+out.playerA = simulate('A');
+// what she can light with the flames of variant A: the most passives (cheapest first), and the dearest one with what is left
+{ for (const w of ['io', 'kore']) { const have = out.playerA.flames[w];
+    const mine = passives.filter(([id, a]) => lvOf(id) <= 3 && (a.innate ? D.witches[w].knows.includes(id) : a.learn && a.learn[w] != null)).map(([, a]) => ({ name: a.name, cost: a.cost })).sort((x, y) => x.cost - y.cost);
+    // every way to light some of them within her flames: the most passives at once, and the most flames used
+    const ways = []; for (let m = 1; m < 1 << mine.length; m++) { const set = mine.filter((_, k) => m & (1 << k)), used = set.reduce((t, p) => t + p.cost, 0); if (used <= have) ways.push({ set, used }); }
+    ways.sort((a, b) => b.set.length - a.set.length || b.used - a.used); const most = ways[0].set, usedM = ways[0].used;
+    const full = ways.filter(x => x.used === have).sort((a, b) => a.set.length - b.set.length).slice(0, 4);
+    (out.lightWith = out.lightWith || {})[w] = { flames: have, allPassives: mine.reduce((t, p) => t + p.cost, 0), mostAtOnce: { list: most.map(p => `${p.name} ${p.cost}`), used: usedM },
+      everyFlameUsed: full.map(x => ({ list: x.set.map(p => `${p.name} ${p.cost}`), used: x.used })), cannotLight: mine.filter(p => p.cost > have).map(p => p.name) }; } }
+// level 4 waits for its land: the same player with 400 XP
+{ const st = R.newGame(); for (const L of [1, 2, 3]) { st.xp = R.xpFor(L); st.held.lilacBlossom = 1; R.buildAltar(st, [{ kind: 'herb', item: 'lilacBlossom' }, ...Array(L).fill({ kind: 'candle', item: 'candle' })]); }
+  st.xp = 400; out.level4 = { level: st.level, xp: st.xp, xpNeeded: R.xpFor(4), ready: R.levelReady(st), needsLand: R.nextLevel(st).needsLand }; }
 fs.writeFileSync(path.join(HERE, 'results-balance.json'), JSON.stringify(out, null, 1) + '\n');
 console.log('XP on this page', out.onThisPage);
-for (const p of [out.playerA, out.playerB]) console.log(p.variant, 'level', p.level, 'xp', p.xp, 'flames', p.flames, 'learned', p.learned.io.length, '/', p.toLearn.io, 'Io;', p.learned.kore.length, '/', p.toLearn.kore, 'Kore', 'missing', JSON.stringify(p.missing));
-console.log(JSON.stringify(out.flames)); console.log(out.spells.map(s => `${s.planLevel} ${s.name} ${JSON.stringify(s.xp)} ${s.taughtBy} [${s.how}] @ ${s.found}`).join('\n'));
+for (const p of [out.playerA]) console.log(p.variant, 'level', p.level, 'xp', p.xp, 'flames', p.flames, 'learned', p.learned.io.length, '/', p.toLearn.io, 'Io;', p.learned.kore.length, '/', p.toLearn.kore, 'Kore', 'missing', JSON.stringify(p.missing));
+console.log(JSON.stringify(out.lightWith)); console.log(JSON.stringify(out.level4)); console.log(JSON.stringify(out.flames)); console.log(out.spells.map(s => `${s.planLevel} ${s.name} ${JSON.stringify(s.xp)} ${s.taughtBy} [${s.how}] @ ${s.found}`).join('\n'));

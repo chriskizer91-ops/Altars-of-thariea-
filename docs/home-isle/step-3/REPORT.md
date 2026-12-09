@@ -339,3 +339,123 @@ Smaller notes:
 - **Page size** is 14.9 MB against a 16 MB aim the coordinator set. Step 4 brings creatures and the arena (the arena
   page alone is 8 MB), so the one file will pass 16 MB then. The aim is the coordinator's, not Christopher's; the test
   meadow page he played was 20.9 MB.
+
+## Follow-up, Dec 9: candles and the two balance fixes
+
+Built by the same Opus 5.5 helper after Christopher answered the balance notes above: "Yes, you can put all three to
+work. I think placing candles absolutely needs to be a part of the equipment to level up with ... we need to add room so
+that when someone is building their altar, like setting it up how they want, they can have a bunch of candles." and then
+his rule: "each level requires a candle. So level 1, you have 1 candle. Level 2, you have 2 single candles. Level 3, you
+have 3 single candles. Level 4, you get a cluster of 3 candles or a cluster of 2 candles. And then level 20 is 20
+candles that could be spread out in multiple clusters of 3, maybe, or more."
+
+Where this section and the report above differ (candles as pieces, 14 flames, the Briar crowns at level 1, level 1
+ready at 0 XP), this section is the newer one. `rules-as-built.md`, the sheet and the screenshots show the new rules.
+
+### What changed
+
+**1. Candles: his rule.**
+- An altar of level L needs exactly L candles: 1, 2 and 3 on Home Isle. They take none of the L + 2 piece places.
+- From level 4 the candles may stand in clusters of 2 or 3. That is in the data for all 20 levels; Home Isle uses
+  singles. All of it is in `game/shared/rules/levels.json`.
+- **What a candle counts as: 1 flame** (a tall candle 2). This is the coordinator's proposal, since he said "I don't
+  know what the candles will count as". It is in one place, `altar-pieces.json`.
+- **Pieces stay a choice, candles are required.** An altar may be raised with fewer than L + 2 pieces. It needs at
+  least one piece of its own land, and all its candles. Until then "Raise the altar" stays off and the screen says what
+  is missing ("Still to set: 1 more candle."). The count reads "1 candle to set", then "1 of 1 candle set".
+- **Arranging the candles is built.** The altar screen shows a small map of 8 candle spots round the altar, seen from
+  above with its front at the bottom. Tap a spot to set a candle there, tap again to take it back; "Set them for me"
+  does it for you. In the world the candles stand on the ground in a ring 1.2 m round the altar, each on an iron dish,
+  one and a half times the size of a table candle, so they never crowd the table. A built altar now burns fully lit.
+- **Drip candles in lilac wax** (his model): once found, it is a look the altar's candles can take. It is not used up
+  and does not change the count. His model is three drip candles, so as the look of one counted candle it shows three;
+  it would fit better as the cluster of 3 from level 4.
+- **Candle looks that exist today** (`screenshots/candle-looks-beside-io.jpg`):
+
+  | Look | Whose | Candles in it | Triangles | Could stand in for |
+  |---|---|---|---|---|
+  | Candle | Eleven Altars' workshop | 1 | 1,140 | a single (in use now) |
+  | Candle group | Eleven Altars' workshop | 5 | 3,960 | a cluster, but of 5 |
+  | Three oath lamps | Eleven Altars' workshop | 3 (brass lamps) | 1,920 | a cluster of 3 |
+  | Drip candles in lilac wax | Christopher's model | 3 | 12,168 | a cluster of 3 |
+
+  There is no cluster of 2 today. Eleven Altars builds its candles one at a time, so one can be made by standing two
+  singles together.
+
+**2. The Briar crowns (Long Reach) moved to level 2.** The three level 1 teachers wait at the three lesser altars
+nearest the start: Lilac blossom at lesser altar 1 (16 m), Moonstones at 7 (145 m), Crystal cluster at 6 (189 m; it was
+at 5). The Briar crowns are now at lesser altar 5 (202 m; they were at 6).
+
+**3. A level's altar needs a named piece of its own land.**
+- The land of all 20 levels is in `levels.json`. Each named piece has a land; every piece found on Home Isle counts as
+  Home Isle's.
+- At least one piece of the level's land must stand on the altar being built.
+- **New at the start:** level 1 cannot be built until a Home Isle piece is carried. Raising the first lesser altar
+  gives the Lilac blossom; then the altar can be built.
+- **At level 3 with 360 XP or more:** no chime and no "An altar wants to rise". Instead, once: "Level 4's altar needs
+  an altar piece from Mirrormere, another land. None is found here. XP earned now still teaches." The Gear screen's
+  level box says the same. XP past that point still teaches (tested: Eager Hands learned from the thimble at 460 XP).
+
+### The new balance (`results-balance.json`; nothing tuned)
+- **XP:** 345 on this page, as before.
+- **Flames:** 4 to start, then 5, 7 and 10 by levels 1, 2 and 3. Level 4 would bring 14; all 20 levels give 214.
+- **A player who does everything** (345 XP, each altar built as soon as it can be, every place filled): level 3, and
+  everything learned (Io 11 of 11, Kore 10 of 10), with 10 flames each against passives of 35 (Io) and 38 (Kore).
+- **What 10 flames light:** at most 3 passives at once. Io: Eager Hands 3 + Waken the Blade 3 + Moon's Tithe 4. Kore:
+  Moon's Tithe 4 + Last Laugh 6. Evergreen (11) cannot be lit on Home Isle at all.
+- **Level 4:** refused at 400 XP; it needs a piece from Mirrormere.
+
+### Numbers
+| | Phone | Laptop |
+|---|---:|---:|
+| Heaviest view beside an altar (all three built) | 1.98 M | 2.89 M |
+| The altar screen's view (level 3's altar, 4 pieces, 3 candles) | 1.83 M | 2.38 M |
+
+Level 3's altar is 28,058 triangles: the altar 14,936, its pieces 9,954, its candles 3,168. The 120-view walking
+figures were not measured again. The page is 14,861,280 bytes (14.9 MB).
+
+### Checks (all pass, 0 page errors, 0 requests to the internet)
+`rules_test.mjs` 49 of 49; `growth.py` 33 of 33 on the phone and 33 of 33 on the laptop; `switches.py` 10 of 10 (now
+with `?level=3&xp=400`); `weave.py` 9 of 9; steps 1 and 2's `checks.py` and `landmarks.py` pass.
+
+### Calls he can overrule
+1. A candle gives 1 flame.
+2. 8 candle spots on the ground round each lesser altar, 1.2 m out, the candles one and a half times table size.
+3. "Set them for me" puts 1 candle at the front; 2 at the front corners; 3 at the front and the two back corners.
+4. Pieces may be fewer than L + 2; candles are required.
+5. A piece of the level's land must stand on the altar, not just be carried.
+6. Every named piece found on Home Isle counts as Home Isle's, including Eleven Altars' plain workshop pieces.
+7. Level 1 needs a Home Isle piece before it can be built.
+8. Drip candles in lilac wax is a look for the candles, not counted.
+9. Built altars burn fully lit.
+10. The moves of the Crystal cluster and the Briar crowns.
+
+### What is rough
+- In the altar screen's close view the ground candles are mostly hidden by the list. They are arranged on the little
+  map and seen in full after "Raise the altar" and in the world.
+- His Drip candles model shows three candles for one counted, and its flames are painted on, so it looks dark at dusk.
+- With a piece and a candle both missing, the screen can stack two messages.
+- Candles on sloping ground (lesser altar 4, by the mesa) stand at slightly different heights.
+- The helper ran one read-only git command by mistake; it changed nothing.
+
+### The coordinator's check of the follow-up (Dec 9, 2026)
+
+- **Ran the rules test myself:** 49 of 49.
+- **Opened the page myself** in a phone-shaped window on the Phone setting: 0 page errors, 0 requests to the internet.
+  It starts with no altar, 0 XP and no prompt.
+- **Walked Io to the nearest lesser altar myself** (3.5 seconds), tapped "Raise the altar", then "Build the altar".
+  The screen said "Still to set: a piece and 1 more candle." and offered the Lilac blossom.
+- **With the piece set and no candle, "Raise the altar" was off** and the screen said "Still to set: 1 more candle."
+  I tapped a candle spot on the little map: "1 of 1 candle set", and the altar could be raised. After raising: level 1,
+  5 flames, the altar holding the Lilac blossom and its candle.
+- **Looked at the helper's pictures** of level 1's and level 3's screens and level 3's altar from two sides: three
+  candles stand lit on the ground round the altar, clear of the table.
+- **The changed files match the helper's list**; the other four repos have no changed files.
+- **Not re-run by the coordinator:** the two 33-step walks, weaving, the switches, steps 1 and 2's checks.
+
+**Two things the coordinator noticed:**
+- **A first-time player can waste level 1's altar.** After the first lesser altar the witches carry one piece, and the
+  page lets level 1's altar be raised with 1 of its 3 places filled. Pieces stay for good and empty places cannot be
+  filled later, so two teaching places are lost. Proposal, not built: let an altar's empty places be filled later, at
+  that altar.
+- The count reads "+1 flames for passives" where it should read "+1 flame".

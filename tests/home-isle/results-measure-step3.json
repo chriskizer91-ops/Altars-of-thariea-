@@ -1562,7 +1562,7 @@
     "part": 1
    }
   ],
-  "load_s": 17.0,
+  "load_s": 15.0,
   "spots": [
    [
     -590,
@@ -1717,12 +1717,12 @@
   ],
   "altar_rows": [
    {
-    "tris": 1920279,
-    "calls": 194,
+    "tris": 1921419,
+    "calls": 196,
     "witches": 1029120,
     "marks": 54907,
     "marksCalls": 10,
-    "altars": 22766,
+    "altars": 23906,
     "name": "home-lesser-1",
     "view": "facing it"
    },
@@ -1777,12 +1777,12 @@
     "view": "facing away"
    },
    {
-    "tris": 1721002,
-    "calls": 194,
+    "tris": 1722970,
+    "calls": 198,
     "witches": 1029120,
     "marks": 1056,
     "marksCalls": 6,
-    "altars": 26090,
+    "altars": 28058,
     "name": "home-lesser-4",
     "view": "facing it"
    },
@@ -1837,12 +1837,12 @@
     "view": "facing away"
    },
    {
-    "tris": 1709525,
-    "calls": 190,
+    "tris": 1711721,
+    "calls": 194,
     "witches": 1029120,
     "marks": 1056,
     "marksCalls": 6,
-    "altars": 27436,
+    "altars": 29632,
     "name": "home-lesser-7",
     "view": "facing it"
    },
@@ -1877,12 +1877,12 @@
     "view": "facing away"
    },
    {
-    "tris": 1922365,
-    "calls": 210,
+    "tris": 1924333,
+    "calls": 214,
     "witches": 1029120,
     "marks": 28382,
     "marksCalls": 12,
-    "altars": 117204,
+    "altars": 119172,
     "name": "great-home",
     "view": "facing it"
    },
@@ -1898,23 +1898,27 @@
    }
   ],
   "build_view": {
-   "tris": 1842636,
-   "calls": 184,
+   "tris": 1833636,
+   "calls": 189,
    "witches": 1029120,
    "marks": 1056,
    "marksCalls": 6,
-   "altars": 37058,
+   "altars": 28058,
    "pieces": [
-    "dripCandles",
     "potionBottle",
     "splinteredShards",
     "galaxyJar",
     "littleCrescentKnives"
    ],
-   "site": "home-lesser-2"
+   "site": "home-lesser-2",
+   "altarTris": {
+    "altar": 14936,
+    "pieces": 9954,
+    "candles": 3168
+   }
   },
   "altar_views": 18,
-  "altar_mean": 1850694,
+  "altar_mean": 1851098,
   "altar_heaviest": [
    {
     "tris": 1976940,
@@ -1937,23 +1941,23 @@
     "view": "facing away"
    },
    {
-    "tris": 1922365,
-    "calls": 210,
+    "tris": 1924333,
+    "calls": 214,
     "witches": 1029120,
     "marks": 28382,
     "marksCalls": 12,
-    "altars": 117204,
+    "altars": 119172,
     "name": "great-home",
     "view": "facing it"
    }
   ],
   "altars_added_max": {
-   "tris": 1922365,
-   "calls": 210,
+   "tris": 1924333,
+   "calls": 214,
    "witches": 1029120,
    "marks": 28382,
    "marksCalls": 12,
-   "altars": 117204,
+   "altars": 119172,
    "name": "great-home",
    "view": "facing it"
   },
@@ -4552,7 +4556,7 @@
     "part": 1
    }
   ],
-  "load_s": 17.6,
+  "load_s": 17.4,
   "spots": [
    [
     -590,
@@ -5735,12 +5739,12 @@
   "errors_part2": [],
   "altar_rows": [
    {
-    "tris": 2707998,
-    "calls": 207,
+    "tris": 2709138,
+    "calls": 209,
     "witches": 1029120,
     "marks": 54907,
     "marksCalls": 10,
-    "altars": 22766,
+    "altars": 23906,
     "name": "home-lesser-1",
     "view": "facing it"
    },
@@ -5785,32 +5789,32 @@
     "view": "facing it"
    },
    {
-    "tris": 2528863,
-    "calls": 282,
+    "tris": 2530003,
+    "calls": 284,
     "witches": 1029120,
     "marks": 47852,
     "marksCalls": 44,
-    "altars": 37702,
+    "altars": 38842,
     "name": "home-lesser-3",
     "view": "facing away"
    },
    {
-    "tris": 2024431,
-    "calls": 214,
+    "tris": 2026399,
+    "calls": 218,
     "witches": 1029120,
     "marks": 1056,
     "marksCalls": 6,
-    "altars": 26090,
+    "altars": 28058,
     "name": "home-lesser-4",
     "view": "facing it"
    },
    {
-    "tris": 2885475,
-    "calls": 270,
+    "tris": 2886615,
+    "calls": 272,
     "witches": 1029120,
     "marks": 261322,
     "marksCalls": 35,
-    "altars": 128816,
+    "altars": 129956,
     "name": "home-lesser-4",
     "view": "facing away"
    },
@@ -5825,12 +5829,12 @@
     "view": "facing it"
    },
    {
-    "tris": 2283264,
-    "calls": 264,
+    "tris": 2286600,
+    "calls": 270,
     "witches": 1029120,
     "marks": 15694,
     "marksCalls": 28,
-    "altars": 59790,
+    "altars": 63126,
     "name": "home-lesser-5",
     "view": "facing away"
    },
@@ -5855,12 +5859,12 @@
     "view": "facing away"
    },
    {
-    "tris": 2257668,
-    "calls": 208,
+    "tris": 2259864,
+    "calls": 212,
     "witches": 1029120,
     "marks": 1056,
     "marksCalls": 6,
-    "altars": 27436,
+    "altars": 29632,
     "name": "home-lesser-7",
     "view": "facing it"
    },
@@ -5895,62 +5899,66 @@
     "view": "facing away"
    },
    {
-    "tris": 2833171,
-    "calls": 225,
+    "tris": 2835139,
+    "calls": 229,
     "witches": 1029120,
     "marks": 251049,
     "marksCalls": 12,
-    "altars": 117204,
+    "altars": 119172,
     "name": "great-home",
     "view": "facing it"
    },
    {
-    "tris": 2750490,
-    "calls": 290,
+    "tris": 2751630,
+    "calls": 292,
     "witches": 1029120,
     "marks": 53998,
     "marksCalls": 38,
-    "altars": 141736,
+    "altars": 142876,
     "name": "great-home",
     "view": "facing away"
    }
   ],
   "build_view": {
-   "tris": 2392190,
-   "calls": 205,
+   "tris": 2383190,
+   "calls": 210,
    "witches": 1029120,
    "marks": 1056,
    "marksCalls": 6,
-   "altars": 37058,
+   "altars": 28058,
    "pieces": [
-    "dripCandles",
     "potionBottle",
     "splinteredShards",
     "galaxyJar",
     "littleCrescentKnives"
    ],
-   "site": "home-lesser-2"
+   "site": "home-lesser-2",
+   "altarTris": {
+    "altar": 14936,
+    "pieces": 9954,
+    "candles": 3168
+   }
   },
   "altar_views": 18,
-  "altar_mean": 2554476,
+  "altar_mean": 2555255,
   "altar_heaviest": [
    {
-    "tris": 2885475,
-    "calls": 270,
+    "tris": 2886615,
+    "calls": 272,
     "witches": 1029120,
     "marks": 261322,
     "marksCalls": 35,
-    "altars": 128816,
+    "altars": 129956,
     "name": "home-lesser-4",
     "view": "facing away"
    },
    {
-    "tris": 2833171,
-    "calls": 225,
+    "tris": 2835139,
+    "calls": 229,
     "witches": 1029120,
     "marks": 251049,
     "marksCalls": 12,
-    "altars": 117204,
+    "altars": 119172,
     "name": "great-home",
     "view": "facing it"
    },
@@ -5966,12 +5974,12 @@
    }
   ],
   "altars_added_max": {
-   "tris": 2750490,
-   "calls": 290,
+   "tris": 2751630,
+   "calls": 292,
    "witches": 1029120,
    "marks": 53998,
    "marksCalls": 38,
-   "altars": 141736,
+   "altars": 142876,
    "name": "great-home",
    "view": "facing away"
   },

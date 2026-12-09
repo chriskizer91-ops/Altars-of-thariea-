@@ -69,7 +69,7 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE) a
     check('starts with no altar built (level 0) and 0 XP', s0['level'] == 0 and s0['xp'] == 0, [s0['level'], s0['xp']])
     T('() => __T3.run(30)')
     shot('start')
-    check('the Gear button shows a level is ready (level 1 needs 0 XP)', T("() => document.getElementById('bGear').classList.contains('ready')"))
+    check('level 1 needs 0 XP, but no altar wants to rise yet: no Home Isle piece is carried (no gold dot on Gear)', not T("() => document.getElementById('bGear').classList.contains('ready')") and T('() => __M().growth.R.nextLevel(__M().growth.st).needsLand') == 'Home Isle')
 
     # ---------------------------------------------------------------- a little altar kindled: +15 XP
     front_altar('Moon Circle Altar'); T('() => __T3.quiet()')
@@ -87,7 +87,7 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE) a
     T('() => __T3.run(10)'); shot('found-moonstair', 3)
 
     # ---------------------------------------------------------------- raising lesser altars: the pieces waiting on them
-    for sid in ['home-lesser-5', 'home-lesser-7', 'home-lesser-1']:
+    for sid in ['home-lesser-6', 'home-lesser-7', 'home-lesser-1']:
         front_site(sid)
         if sid == 'home-lesser-1': T('() => __T3.quiet()'); shot('raise-prompt')
         ok = act('Raise the altar'); T('() => __T3.run(50)')
@@ -104,14 +104,17 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE) a
     for pid in ['lilacBlossom', 'crystalCluster', 'moonstones']: tap('#gb [data-a=toggle][data-id=%s]' % pid); T('() => __T3.run(2)')
     top = T("() => document.querySelector('#gb .top').innerText")
     check('with three pieces set it reads "3 of 3 pieces" and what they give: +4% heals, +2 magic', '3 of 3 pieces' in top and '+2 magic' in top and '+4% heals' in top, top)
-    tap('#gb [data-a=plus][data-id=candle]'); T('() => __T3.run(2)')
-    check('a fourth piece (a candle) is not set: the altar holds 3', T('() => __M().growth.ui.build().chosen.length') == 3)
+    top0 = T("() => document.querySelector('#gb .top').innerText")
+    check('with 3 pieces set but no candle, "Raise the altar" stays off and says what is missing: "Still to set: 1 more candle."', 'Still to set: 1 more candle' in top0 and '1 candle to set' in top0 and T("() => document.querySelector('#gb [data-a=go]').disabled"), top0)
+    tap('#gb [data-a=spot][data-i="1"]'); T('() => __T3.run(1)'); tap('#gb [data-a=spot][data-i="2"]'); T('() => __T3.run(1)')
+    top = T("() => document.querySelector('#gb .top').innerText")
+    check('a candle set in a spot of its own (front left); a second is not set: 3 of 3 pieces, 1 of 1 candle set, +1 flame', '3 of 3 pieces' in top and '1 of 1 candle set' in top and '+1 flame' in top and T('() => __M().growth.ui.build().spots') == [1] and not T("() => document.querySelector('#gb [data-a=go]').disabled"), top)
     shot('build-1-three')
     tap('#gb [data-a=go]'); time.sleep(2.6); T('() => __T3.run(10)')
     shot('build-1-grew', 2)
     tap('#gb [data-a=done]'); T('() => __T3.run(6)')
     s1 = T('() => __T3.state()')
-    check('level 1: the altar is raised with its three pieces', s1['level'] == 1 and s1['altars'][0]['pieces'] == ['lilacBlossom', 'crystalCluster', 'moonstones'], s1['altars'])
+    check('level 1: the altar is raised with its three pieces and its candle', s1['level'] == 1 and s1['altars'][0]['pieces'] == ['lilacBlossom', 'crystalCluster', 'moonstones', 'candle'], s1['altars'])
     check('both witches grew: Io magic 4 -> 6, Kore magic 3 -> 5', s1['stats']['io']['magic'] == 6 and s1['stats']['kore']['magic'] == 5, [s1['stats']['io']['magic'], s1['stats']['kore']['magic']])
     check('the pieces now teach: Io learns Lunar Mend and Emberleaf (0 of 40), Kore Gale Knot (0 of 50)', sorted(a['id'] + str(a['have']) for a in s1['learning']['io']) == ['emberleaf0', 'lunarMend0'] and [a['id'] for a in s1['learning']['kore']] == ['galeKnot'], s1['learning'])
 
@@ -122,8 +125,8 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE) a
     msg1 = T("() => (document.querySelector('#gearView .gr-ok') || {}).innerText || ''")
     tap('#gearView [data-act=passive][data-id=hushWard]'); m.step(1)
     msg2 = T("() => (document.querySelector('#gearView .gr-ok') || {}).innerText || ''")
-    check('Green Hands (3 flames) is lit: 3 of 4 flames in use', 'Green Hands lit' in msg1 and '3 of 4' in msg1, msg1)
-    check('Unquiet Tongue (5 flames) is refused: "needs 5 flames; only 1 are free"', 'needs 5 flames; only 1 are free' in msg2, msg2)
+    check('Green Hands (3 flames) is lit: 3 of 5 flames in use (4, and level 1\'s candle)', 'Green Hands lit' in msg1 and '3 of 5' in msg1, msg1)
+    check('Unquiet Tongue (5 flames) is refused: "needs 5 flames; only 2 are free"', 'needs 5 flames; only 2 are free' in msg2, msg2)
     T("() => document.querySelector('#gearView [data-act=passive][data-id=hushWard]').scrollIntoView({ block: 'center' })")
     shot('gear-passives', 1)
     tap('#gearView .gr-x'); T('() => __T3.run(4)')
@@ -158,17 +161,19 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE) a
     tap('#gearView .gr-x'); T('() => __T3.run(4)')
 
     # ---------------------------------------------------------------- level 2
-    for sid in ['home-lesser-4', 'home-lesser-6', 'home-lesser-2']:
+    for sid in ['home-lesser-4', 'home-lesser-5', 'home-lesser-2']:
         front_site(sid); act('Raise the altar'); T('() => __T3.run(50)')
     front_site('home-lesser-7'); act('Build the altar'); T('() => __T3.run(4)')
-    for pid in ['briarCrowns', 'galaxyPot', 'dripCandles']: tap('#gb [data-a=toggle][data-id=%s]' % pid); T('() => __T3.run(1)')
-    tap('#gb [data-a=plus][data-id=candle]'); T('() => __T3.run(2)')
+    for pid in ['briarCrowns', 'galaxyPot']: tap('#gb [data-a=toggle][data-id=%s]' % pid); T('() => __T3.run(1)')
+    tap('#gb [data-a=autoc]'); T('() => __T3.run(1)'); tap('#gb [data-a=look][data-id=dripCandles]'); T('() => __T3.run(1)')
+    b2 = T('() => { const b = __M().growth.ui.build(); return { spots: b.spots, look: b.look }; }')
+    check('"Set them for me" sets level 2\'s 2 candles (front corners); his Drip candles in lilac wax chosen as their look', b2 == {'spots': [1, 2], 'look': 'dripCandles'}, b2)
     shot('build-2', 3)
     tap('#gb [data-a=go]'); time.sleep(2.6); T('() => __T3.run(10)')
     shot('build-2-grew', 2)
     tap('#gb [data-a=done]'); T('() => __T3.run(6)')
     s3 = T('() => __T3.state()')
-    check('level 2: 4 pieces, 2 of them candles: flames 4 -> 8 for each witch', s3['level'] == 2 and s3['stats']['io']['flames'] == 8 and s3['stats']['kore']['flames'] == 8, [s3['level'], s3['stats']['io']['flames']])
+    check('level 2: 2 pieces and its 2 candles: flames 5 -> 7 for each witch; the Drip candles look is not used up', s3['level'] == 2 and s3['stats']['io']['flames'] == 7 and s3['stats']['kore']['flames'] == 7 and s3['held'].get('dripCandles') == 1, [s3['level'], s3['stats']['io']['flames'], s3['held']])
 
     # ---------------------------------------------------------------- the rest of the island's XP
     for nm in ['Glowcap Altar', 'Thornroot Altar', 'Borrowed Flame Altar', 'Briar Bell Altar', 'Glasswater Altar', "Weaver's Altar", 'Star Orrery Altar', 'Alderroot Altar']:
@@ -193,19 +198,23 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE) a
     for pid in ['potionBottle', 'littleCrescentKnives', 'splinteredShards', 'brassCrescents', 'moonstones' if False else 'galaxyJar']:
         sel = '#gb [data-a=toggle][data-id=%s]' % pid
         if T("(s) => !!document.querySelector(s)", sel): tap(sel); T('() => __T3.run(1)')
-    if T('() => __M().growth.ui.build().chosen.length') < 5: tap('#gb [data-a=plus][data-id=candle]'); T('() => __T3.run(1)')
+    for k in ('0', '5', '6', '3'): tap('#gb [data-a=spot][data-i="%s"]' % k); T('() => __T3.run(1)')
+    top3 = T("() => document.querySelector('#gb .top').innerText")
     shot('build-3', 3)
     tap('#gb [data-a=go]'); time.sleep(2.6); T('() => __T3.run(10)')
     shot('build-3-grew', 2)
     tap('#gb [data-a=done]'); T('() => __T3.run(6)')
     s6 = T('() => __T3.state()')
     check('level 3 is reached by building its altar (180 XP needed, 345 earned)', s6['level'] == 3, s6['level'])
+    check('level 3\'s altar: 4 of 5 pieces, 3 of 3 candles set (a fourth spot refused): 10 flames each', '3 of 3 candles set' in top3 and s6['stats']['io']['flames'] == 10 and s6['stats']['kore']['flames'] == 10 and s6['altars'][2]['pieces'].count('candle') == 3, [top3, s6['stats']['io']['flames']])
     # the built altars in the world
     T('''() => { const s = __T3.site('home-lesser-7'); __T3.front(s.x, s.z, s.rot, 3.2); __M().S.freeCam = null; }''')
     T('''() => { const M = __M(), s = __T3.site('home-lesser-7'), c = Math.cos(s.rot), sn = Math.sin(s.rot); M.S.freeCam = { pos: [s.x + 2.6 * sn + 0.9 * c, s.y + 1.9, s.z + 2.6 * c - 0.9 * sn], look: [s.x, s.y + 0.85, s.z] }; __T3.quiet(); }''')
     shot('altar-2-in-the-world', 6)
-    T('''() => { const M = __M(), s = __T3.site('home-lesser-4'), c = Math.cos(s.rot), sn = Math.sin(s.rot); M.S.freeCam = { pos: [s.x + 2.6 * sn + 0.9 * c, s.y + 1.9, s.z + 2.6 * c - 0.9 * sn], look: [s.x, s.y + 0.85, s.z] }; __T3.quiet(); }''')
+    T('''() => { const M = __M(), s = __T3.site('home-lesser-4'), c = Math.cos(s.rot), sn = Math.sin(s.rot); const b = s.rot + 0.35; M.S.freeCam = { pos: [s.x + 4.6 * Math.sin(b), s.y + 2.6, s.z + 4.6 * Math.cos(b)], look: [s.x, s.y + 0.5, s.z] }; __T3.quiet(); }''')
     shot('altar-3-in-the-world', 6)
+    T('''() => { const M = __M(), s = __T3.site('home-lesser-4'), a = s.rot - 1.35, c = Math.sin(a), sn = Math.cos(a); M.S.freeCam = { pos: [s.x + 4.6 * c, s.y + 2.6, s.z + 4.6 * sn], look: [s.x, s.y + 0.5, s.z] }; __T3.quiet(); }''')
+    shot('altar-3-other-side', 6)
     T('() => { __M().S.freeCam = null; __M().S.snap = true; }')
     tap('#bGear'); m.step(1); shot('gear-level3', 1)
     tap('#gearView [data-w=kore]'); m.step(1); shot('gear-level3-kore', 1)

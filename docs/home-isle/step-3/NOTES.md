@@ -58,3 +58,31 @@ rules 37/37, growth phone 30/30, growth laptop 30/30, weave 9/9, switches 6/6, a
 (-step3 files), panel put back. Sheet home-isle-3-sheet.jpg 1080 x 7736. measure part 4 = build view (5 pieces):
 phone 1.84 M, laptop 2.39 M. REPORT.md: the Write tool refused it (subagent rule, as in step 2); the full text went to
 the coordinator in the hand-back. Nothing left running.
+
+# FOLLOW-UP (Dec 9, coordinator): candles own room, Briar crowns to level 2, land rule
+Plan: levels.json candlesPlus 2 (holders = L+2) + lands per level (from 10-level-plan.csv); altar-pieces candle 1 /
+tall 2 flames (proposal); growth_patches: altarAllows candles, pieces count excludes candles, land rule in checkAltar
+(a piece of the level's land ON the altar) and levelReady (one carried); items.json land "Home Isle" for found pieces.
+finds: crystalCluster -> lesser-6, briarCrowns -> lesser-5 (level 2). UI: candle counts, candles on the ground in an arc
+round the altar (own spots), land line once + Gear box. Tests: rules_test, balance, growth.py, switches (?xp=400&level=3).
+Done so far: (nothing)
+- Done: data (levels candlesPlus+lands, candle 1/tall 2, items land, finds crystal->lesser-6, briar->lesser-5 L2),
+  growth_patches (altarAllows, landMissing/levelReady/nextLevel.needsLand, piece count excl candles, land on altar,
+  XP msg), growth_ui (two counts, candle rows, land line + Gear box; own land: no toast), isle_growth (candle ring on
+  the ground CANDLE_RING, built altar lit 1.0, witches at +-1.9, quickLevel candles). rules_test 44/44.
+  growth.py updated (candle counts, flames 7/11/16, two views of level 3 altar).
+- Next: growth phone/laptop, switches (+?xp=400&level=3 line pictures), balance.mjs, measure parts 3/4, weave, step1-2
+  checks, sheet, rules-as-built, report text.
+- (07:33) COORDINATOR CORRECTION: Christopher decided: level L altar needs L candles (required), singles on 1-3,
+  clusters of 2/3 allowed from level 4 (data only), 1 flame a candle (proposal). Holders-per-piece proposal withdrawn.
+  State when switching: measure part 4 with optional candles done (phone 1.84 M / laptop 2.39 M; will be redone);
+  part 3 errored (not looked at). Plan: candlesPerLevel 1 required (patch), candles as {kind candle, item candle, spot, look};
+  drip candles = a look once found (not consumed, not a piece); UI: ring of spot buttons (tap a spot), "Set them for me";
+  dress(site, {pieces, spots, look}).
+- Required candles done: patches, data, UI (spot ring, Set them for me, look), dress, rules_test 49/49, balance (10
+  flames; Evergreen 11 cannot be lit), growth phone 33/33, measure parts 3/4 (phone altar views 1.98 M, build view
+  1.83 M; level 3 altar 14,936 + 9,954 + 3,168 = 28,058). Candle looks picture: screenshots/candle-looks-beside-io.jpg
+  (EA Candle 1,140 tris; Candle group = 5 candles 3,960; Three oath lamps 1,920; his Drip candles = a cluster of 3, 12,168).
+- Next: final_all2.sh (growth laptop, switches, weave, checks, landmarks) then sheet, rules-as-built, hand-back.
+- FOLLOW-UP DONE: growth phone 33/33, laptop 33/33, switches 10/10, weave 9/9, rules 49/49, checks + landmarks (-step3)
+  pass, sheet 1080 x 7742, page 14,861,280 bytes. Hand-back sent. Nothing running.

@@ -100,7 +100,7 @@
     },
     {
       "item": "crystalCluster",
-      "at": "home-lesser-5",
+      "at": "home-lesser-6",
       "level": 1
     },
     {
@@ -110,8 +110,8 @@
     },
     {
       "item": "briarCrowns",
-      "at": "home-lesser-6",
-      "level": 1
+      "at": "home-lesser-5",
+      "level": 2
     },
     {
       "item": "galaxyPot",
@@ -178,14 +178,15 @@
     }
   ],
   "testPlan": {
-    "_about": "Only for testing (?level=2 on the page address, or the test panel): which carried pieces each quickly built altar gets, and at which lesser altar. The level plan's teachers, as many as the altar holds.",
+    "_about": "Only for testing (?level=2 on the page address, or the test panel): which carried pieces each quickly built altar gets, and at which lesser altar. The level plan's teachers, as many as the altar holds. Each quick altar also gets its level's candles (Dec 9: level L needs L candles).",
     "1": {
       "at": "home-lesser-1",
       "pieces": [
         "lilacBlossom",
         "crystalCluster",
         "moonstones"
-      ]
+      ],
+      "candles": 1
     },
     "2": {
       "at": "home-lesser-7",
@@ -194,7 +195,8 @@
         "galaxyPot",
         "brassCrescents",
         "bowlOfMoonstones"
-      ]
+      ],
+      "candles": 2
     },
     "3": {
       "at": "home-lesser-4",
@@ -202,9 +204,9 @@
         "potionBottle",
         "splinteredShards",
         "galaxyJar",
-        "littleCrescentKnives",
-        "candle"
-      ]
+        "littleCrescentKnives"
+      ],
+      "candles": 3
     }
   }
 }

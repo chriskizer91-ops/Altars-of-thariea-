@@ -38,15 +38,19 @@ out.levels = lv;
 ok('XP to reach levels 1 to 3 is 0, 60, 180', lv.slice(0, 3).map(l => l.xp).join() === '0,60,180', lv.map(l => l.xp), [0, 60, 180]);
 ok('XP for every level is the same as Eleven Altars', lv.every(l => l.xp === l.eaXp), lv.map(l => [l.xp, l.eaXp]), 'equal');
 ok('altars of levels 1, 2, 3 hold 3, 4, 5 pieces', lv.slice(0, 3).map(l => l.altar.pieces).join() === '3,4,5', lv.map(l => l.altar.pieces), [3, 4, 5]);
-ok('candle holders on levels 1, 2, 3 are 1, 2, 2', lv.slice(0, 3).map(l => l.altar.candles).join() === '1,2,2', lv.map(l => l.altar.candles), [1, 2, 2]);
-ok('altar sizes and candle holders are the same as Eleven Altars', lv.every(l => JSON.stringify(l.altar) === JSON.stringify(l.eaAltar)), lv.map(l => [l.altar, l.eaAltar]), 'equal');
+// Dec 9 (Christopher): "each level requires a candle": level L's altar needs L candles, set apart from its L + 2 pieces
+ok('candles each level needs: 1, 2, 3, 4, 5 (Eleven Altars: up to 1, 2, 2, 3, 3, inside the pieces); level 20 needs 20', lv.map(l => l.altar.candles).join() === '1,2,3,4,5' && lv.slice(0, 3).map(l => l.eaAltar.candles).join() === '1,2,2' && R.altarAllows(20).candles === 20, lv.map(l => [l.altar.candles, l.eaAltar.candles]), [1, 2, 3, 4, 5]);
+ok('clusters: from level 4 the candles may stand in clusters of 2 or 3 (data only; no cluster models yet)', R.D.levels.clustersFrom === 4 && R.D.levels.clusterSizes.join() === '2,3', [R.D.levels.clustersFrom, R.D.levels.clusterSizes], [4, [2, 3]]);
+ok('piece places are the same as Eleven Altars (level + 2)', lv.every(l => l.altar.pieces === l.eaAltar.pieces && l.altar.fine === l.eaAltar.fine), lv.map(l => [l.altar.pieces, l.eaAltar.pieces]), 'equal');
+ok('each of the 20 levels has its land (the level plan): 1-3 Home Isle, 4-5 Mirrormere, 20 Heartisle', R.altarAllows(3).land === 'Home Isle' && R.altarAllows(4).land === 'Mirrormere' && R.altarAllows(20).land === 'Heartisle' && [...Array(20)].every((_, i) => !!R.altarAllows(i + 1).land), [R.altarAllows(3).land, R.altarAllows(4).land, R.altarAllows(20).land], 'all 20');
 ok('finer pieces are not allowed on Home Isle (from level 4, as Eleven Altars)', !R.altarAllows(3).fine && R.altarAllows(4).fine, [R.altarAllows(3).fine, R.altarAllows(4).fine], [false, true]);
 
 // ---------------------------------------------------------------- the start
 { const st = R.newGame();
   out.start = { level: st.level, xp: st.xp, worn: { io: st.witches.io.worn, kore: st.witches.kore.worn }, flames: { io: R.stats(st, 'io').flames, kore: R.stats(st, 'kore').flames }, knows: { io: R.available(st, 'io'), kore: R.available(st, 'kore') }, next: R.nextLevel(st) };
   ok('the witches start before their first altar (level 0, 0 XP)', st.level === 0 && st.xp === 0, [st.level, st.xp], [0, 0]);
-  ok("level 1's altar can be built at once (0 XP needed)", R.levelReady(st) && R.nextLevel(st).altar.pieces === 3, R.nextLevel(st), { ready: true, pieces: 3 });
+  ok("level 1 needs 0 XP, but no altar wants to rise until a Home Isle piece is carried", !R.levelReady(st) && R.nextLevel(st).needsLand === 'Home Isle' && R.nextLevel(st).xpToGo === 0, R.nextLevel(st), { ready: false, needsLand: 'Home Isle' });
+  { const t = R.newGame(); t.held.lilacBlossom = 1; ok("with the Lilac blossom carried, level 1's altar (up to 3 pieces, and 1 candle) can be built at once", R.levelReady(t) && R.nextLevel(t).altar.pieces === 3 && R.nextLevel(t).altar.candles === 1, R.nextLevel(t), { ready: true }); }
   ok('Io starts with the Crescent Herb Knife, Kore with the Moon Sickle', st.witches.io.worn.blade === 'crescentKnife' && st.witches.kore.worn.blade === 'sickle', [st.witches.io.worn.blade, st.witches.kore.worn.blade], ['crescentKnife', 'sickle']);
   const known = [...R.available(st, 'io'), ...R.available(st, 'kore')];
   ok('12 things are known from the start (the catalog\'s list; Unquiet Tongue is both witches\')', new Set(known).size === 10 && known.length === 11, known, '10 different, Unquiet Tongue twice; the 2 Witching Hour forms (full prayer, Curtain Call) come with the Witching Hour');
@@ -60,20 +64,28 @@ out.altarGives = {};
 for (const L of [1, 2, 3]) { const n = R.altarAllows(L).pieces, c = R.altarAllows(L).candles; out.altarGives['level ' + L] = { pieces: n, candleHolders: c, mostFlames: c * R.D.pieces.candle.gives.flames,
   allOfOneKind: Object.fromEntries(kinds.filter(k => k !== 'candle').map(k => [R.D.pieces[k].name, R.piecesGive(Array(n).fill({ kind: k }))])) }; }
 ok('a level 3 altar of five crystals gives +5 magic (Eleven Altars: crystal +1)', R.piecesGive(Array(5).fill({ kind: 'crystal' })).magic === 5 && E.piecesGive(Array(5).fill({ kind: 'crystal' })).magic === 5, R.piecesGive(Array(5).fill({ kind: 'crystal' })), { magic: 5 });
-ok('what each kind gives is the same as Eleven Altars', kinds.every(k => JSON.stringify(R.piecesGive([{ kind: k }])) === JSON.stringify(E.piecesGive([{ kind: k }]))), kinds, 'equal');
+ok('what each kind gives is the same as Eleven Altars, except the candle (Dec 9 proposal: 1 flame, Eleven Altars 2; tall candle 2, Eleven Altars 3)', kinds.filter(k => k !== 'candle').every(k => JSON.stringify(R.piecesGive([{ kind: k }])) === JSON.stringify(E.piecesGive([{ kind: k }]))) && R.D.pieces.candle.gives.flames === 1 && R.D.pieces.tallCandle.gives.flames === 2 && E.D.pieces.candle.gives.flames === 2, kinds, 'equal but candles');
 
 // ---------------------------------------------------------------- building needs carried pieces, and uses them up
 { const st = R.newGame();
   const c1 = R.checkAltar(st, [{ kind: 'blade', item: 'briarCrowns' }]);
   ok('a piece that is not carried cannot be placed', !c1.ok && /not carried/.test(c1.problems.join(' ')), c1.problems, 'Briar crowns is not carried.');
   st.held.briarCrowns = 1; st.held.crystalCluster = 1; st.held.moonstones = 1;
-  const c2 = R.checkAltar(st, [{ kind: 'candle', item: 'candle' }, { kind: 'candle', item: 'candle' }]);
-  ok('level 1\'s altar takes one candle, not two', !c2.ok && /candle holders/.test(c2.problems.join(' ')), c2.problems, '1 candle holder');
-  const c3 = R.checkAltar(st, [{ kind: 'blade', item: 'briarCrowns' }, { kind: 'crystal', item: 'crystalCluster' }, { kind: 'crystal', item: 'moonstones' }, { kind: 'candle', item: 'candle' }]);
-  ok('level 1\'s altar takes three pieces, not four', !c3.ok && /holds 3 pieces/.test(c3.problems.join(' ')), c3.problems, 'holds 3');
-  const b = R.buildAltar(st, [{ kind: 'blade', item: 'briarCrowns' }, { kind: 'crystal', item: 'crystalCluster' }, { kind: 'crystal', item: 'moonstones' }]);
+  const C = n => Array(n).fill({ kind: 'candle', item: 'candle' }), three = [{ kind: 'blade', item: 'briarCrowns' }, { kind: 'crystal', item: 'crystalCluster' }, { kind: 'crystal', item: 'moonstones' }];
+  const c2 = R.checkAltar(st, [...three, ...C(2)]);
+  ok('level 1\'s altar takes 1 candle, not 2', !c2.ok && /1 candle holders; 2 candles/.test(c2.problems.join(' ')), c2.problems, '1 candle');
+  const c0 = R.checkAltar(st, [...three]);
+  ok('without its candle it is refused: "Level 1 needs 1 candle set; 0 set so far."', !c0.ok && /Level 1 needs 1 candle set; 0 set so far/.test(c0.problems.join(' ')), c0.problems, 'needs 1 candle');
+  const c3 = R.checkAltar(st, [...three, ...C(1)]);
+  ok('3 pieces AND its candle: the candle takes no piece place', c3.ok, c3.problems, 'ok');
+  ok('fewer pieces is allowed: 1 piece and its candle', R.checkAltar(st, [three[0], ...C(1)]).ok, R.checkAltar(st, [three[0], ...C(1)]).problems, 'ok');
+  st.held.galaxyPot = 1; const c4 = R.checkAltar(st, [...three, { kind: 'crystal', item: 'galaxyPot' }]);
+  ok('a fourth piece does not fit: it holds 3', !c4.ok && /holds 3 pieces; 4/.test(c4.problems.join(' ')), c4.problems, 'holds 3'); delete st.held.galaxyPot;
+  const c5 = R.checkAltar(st, C(1));
+  ok('candles alone are refused: the altar needs a piece of its land (Home Isle) on it', !c5.ok && /needs an altar piece from Home Isle/.test(c5.problems.join(' ')), c5.problems, 'needs a Home Isle piece');
+  const b = R.buildAltar(st, [{ kind: 'blade', item: 'briarCrowns' }, { kind: 'crystal', item: 'crystalCluster' }, { kind: 'crystal', item: 'moonstones' }, ...C(1)]);
   ok('building level 1\'s altar raises the level to 1 and uses the pieces up', b.ok && st.level === 1 && !st.held.briarCrowns && !st.held.crystalCluster, { ok: b.ok, level: st.level, held: st.held }, { level: 1, held: {} });
-  ok('what it gives: +1 strength, +2 magic, for both witches', b.gives.strength === 1 && b.gives.magic === 2 && R.stats(st, 'io').magic === R.D.witches.io.stats.magic + 2 && R.stats(st, 'kore').strength === R.D.witches.kore.stats.strength + 1, b.gives, { strength: 1, magic: 2 });
+  ok('what it gives: +1 strength, +2 magic, +1 flame, for both witches', b.gives.strength === 1 && b.gives.magic === 2 && b.gives.flames === 1 && R.stats(st, 'io').magic === R.D.witches.io.stats.magic + 2 && R.stats(st, 'kore').strength === R.D.witches.kore.stats.strength + 1, b.gives, { strength: 1, magic: 2 });
   out.buildL1 = { gives: b.gives, io: R.stats(st, 'io'), kore: R.stats(st, 'kore') };
 
   // ---------------------------------------------------------------- learning for good from altar pieces
@@ -110,20 +122,30 @@ ok('what each kind gives is the same as Eleven Altars', kinds.every(k => JSON.st
   const f0 = R.candles(st, 'kore');
   const p1 = R.setPassive(st, 'kore', 'longReach', true), p2 = R.setPassive(st, 'kore', 'hushWard', true);
   out.passives = { flames: f0, longReach: p1, unquietTongue: p2 };
-  ok('Long Reach (2 flames) lights with 4 flames', p1.ok && p1.candles.used === 2, p1, { used: 2, have: 4 });
-  ok('Unquiet Tongue (5 flames) is refused with only 2 free', !p2.ok && /needs 5 flames; only 2 are free/.test(p2.problems[0]), p2.problems, 'needs 5 flames; only 2 are free');
+  ok('Long Reach (2 flames) lights with 5 flames (4, and the candle of level 1)', p1.ok && p1.candles.used === 2, p1, { used: 2, have: 5 });
+  ok('Unquiet Tongue (5 flames) is refused with only 3 free', !p2.ok && /needs 5 flames; only 3 are free/.test(p2.problems[0]), p2.problems, 'needs 5 flames; only 3 are free');
   { const e = E.newGame(), r = E.setPassive(e, 'kore', 'hushWard', true);   // in Eleven Altars her veil teaches it; 4 flames
     ok("the refusal is Eleven Altars' own rule and words", !r.ok && /needs 5 flames; only 4 are free/.test(r.problems[0]), r.problems, 'needs 5 flames; only 4 are free'); }
 }
 
 // ---------------------------------------------------------------- candles give flames
-{ const st = R.newGame(); st.held.dripCandles = 1;
-  R.buildAltar(st, [{ kind: 'candle', item: 'dripCandles' }]);
-  ok('a candle on level 1\'s altar gives each witch 2 more flames (4 to 6)', R.stats(st, 'io').flames === 6 && R.stats(st, 'kore').flames === 6, [R.stats(st, 'io').flames, R.stats(st, 'kore').flames], [6, 6]);
-  R.award(st, 60); const b2 = R.buildAltar(st, [{ kind: 'candle', item: 'candle' }, { kind: 'candle', item: 'candle' }]);
-  ok('the witches\' own candles are always to hand: two on level 2\'s altar give 10 flames', b2.ok && R.stats(st, 'io').flames === 10, [b2.ok, R.stats(st, 'io').flames], [true, 10]);
-  const q = R.setPassive(st, 'io', 'greenHands', true), q2 = R.setPassive(st, 'io', 'hushWard', true), q3 = R.setPassive(st, 'io', 'hushWard', true);
+{ const st = R.newGame(), C = n => Array(n).fill({ kind: 'candle', item: 'candle' }); st.held.dripCandles = 1; st.held.lilacBlossom = 1; st.held.briarCrowns = 1; st.held.potionBottle = 1;
+  const b1 = R.buildAltar(st, [{ kind: 'herb', item: 'lilacBlossom' }, { kind: 'candle', item: 'dripCandles' }]);
+  ok('his Drip candles in lilac wax is a candle look: level 1\'s candle in that look; 4 to 5 flames; the look is not used up', b1.ok && R.stats(st, 'io').flames === 5 && st.held.dripCandles === 1, [b1.ok, R.stats(st, 'io').flames, st.held], 5);
+  ok('a look alone is not the land\'s named piece: candles only are still refused', !R.checkAltar({ ...JSON.parse(JSON.stringify(st)), level: 0 }, [{ kind: 'candle', item: 'dripCandles' }]).ok, '', 'refused');
+  R.award(st, 60); const b2 = R.buildAltar(st, [{ kind: 'blade', item: 'briarCrowns' }, ...C(2)]);
+  R.award(st, 120); const b3 = R.buildAltar(st, [{ kind: 'jar', item: 'potionBottle' }, ...C(3)]);
+  ok('levels 1 to 3 with their 1, 2, 3 candles: 4 + 1 + 2 + 3 = 10 flames each (1 flame a candle, a proposal)', b2.ok && b3.ok && R.stats(st, 'io').flames === 10 && R.stats(st, 'kore').flames === 10, [b2.ok, b3.ok, R.stats(st, 'io').flames], 10);
+  const q = R.setPassive(st, 'io', 'greenHands', true), q2 = R.setPassive(st, 'io', 'hushWard', true);
   ok('with 10 flames Io lights Green Hands (3) and Unquiet Tongue (5): 8 of 10', q.ok && q2.ok && R.candles(st, 'io').used === 8, R.candles(st, 'io'), { used: 8, have: 10 });
+  ok('across all 20 levels the candles give 4 + 210 = 214 flames', 4 + [...Array(20)].reduce((t, _, i) => t + R.altarAllows(i + 1).candles * R.D.pieces.candle.gives.flames, 0) === 214, 214, 214);
+  // ---------------------------------------------------------------- level 4 waits for its land
+  st.xp = 400; const n4 = R.nextLevel(st);
+  ok('at level 3 with 400 XP (level 4 needs 360), no altar wants to rise: level 4 needs a piece from Mirrormere', st.level === 3 && !R.levelReady(st) && n4.needsLand === 'Mirrormere', n4, { ready: false, needsLand: 'Mirrormere' });
+  st.held.lilacBlossom = 1; const c6 = R.checkAltar(st, [{ kind: 'herb', item: 'lilacBlossom' }, ...C(4)]);
+  ok('a level 4 altar of Home Isle pieces is refused: "needs an altar piece from Mirrormere on it"', !c6.ok && /needs an altar piece from Mirrormere/.test(c6.problems.join(' ')) && !/Not enough XP/.test(c6.problems.join(' ')), c6.problems, 'Mirrormere');
+  R.addGear(st, 'silverThimble'); R.equip(st, 'io', 'silverThimble'); const r5 = R.award(st, 60);
+  ok('XP earned past that still teaches: Eager Hands learned from the thimble at 460 XP', r5.learned.io.includes('eagerHands'), r5.learned, 'eagerHands');
 }
 
 // ---------------------------------------------------------------- weaving (Eleven Altars' recipes for Home Isle's two woven blades)

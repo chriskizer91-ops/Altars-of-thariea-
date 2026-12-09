@@ -30,8 +30,8 @@ with Isle(pr, (640, 400), extra=EXTRA) as m:
         # the building view alone, with a full altar: started with ?level=2&have=all, so level 3's altar (5 pieces) is next
         m.js('''() => { const M = __M(), G = M.growth; G.st.xp = Math.max(G.st.xp, 180); const s = G.sites.find(s => !s.built && s.kind === 'lesser');
           M.park(s.x + Math.sin(s.rot) * 2, s.z + Math.cos(s.rot) * 2, s.rot + Math.PI); for (let i = 0; i < 8; i++) M.frame(1 / 30);
-          G.ui.buildOpen(s); const n = G.R.nextLevel(G.st).altar.pieces; for (const id of Object.keys(G.st.held).slice(0, n)) G.ui.build().chosen.push(id); G.ui.buildRender(); }''')
-        m.step(3); bv = m.js(PART); bv['pieces'] = m.js('() => __M().growth.ui.build().chosen'); bv['site'] = m.js('() => __M().growth.ui.build().site.id'); out['build_view'] = bv
+          G.ui.buildOpen(s); const A = G.R.nextLevel(G.st).altar; for (const id of Object.keys(G.st.held).filter(id => G.R.D.items[id].kind !== 'candle').slice(0, A.pieces)) G.ui.build().chosen.push(id); G.ui.build().spots = [0, 5, 6].slice(0, A.candles); G.ui.buildRender(); }''')
+        m.step(3); bv = m.js(PART); bv['pieces'] = m.js('() => __M().growth.ui.build().chosen'); bv['site'] = m.js('() => __M().growth.ui.build().site.id'); bv['altarTris'] = m.js('() => { const s = __M().growth.ui.build().site; return { altar: s.model.tris, pieces: s.pieces ? s.pieces.userData.tris : 0, candles: s.candles ? s.candles.userData.tris : 0 }; }'); out['build_view'] = bv
         res[pr] = out; print(pr, 'build view', bv, flush=True); json.dump(res, open(OUT, 'w'), indent=1); sys.exit(0)
     if part == 3:
         out['altar_rows'] = []
@@ -41,16 +41,12 @@ with Isle(pr, (640, 400), extra=EXTRA) as m:
             fx, fz = x + math.sin(rot) * d, z + math.cos(rot) * d
             for k, yw in (('facing it', math.atan2(x - fx, z - fz)), ('facing away', math.atan2(x - fx, z - fz) + math.pi)):
                 m.park(fx, fz, yw); m.step(3); r = m.js(PART); r.update({'name': sid, 'view': k}); out['altar_rows'].append(r)
-        # the building view at the level 3 altar (5 pieces): the close view, the witches beside it
-        m.js('''() => { const M = __M(), G = M.growth; M.growth.st.xp = Math.max(M.growth.st.xp, 360); const s = G.sites.find(s => !s.built && s.kind === 'lesser') || G.sites[0];
-          M.park(s.x + Math.sin(s.rot) * 2, s.z + Math.cos(s.rot) * 2, s.rot + Math.PI); for (let i = 0; i < 8; i++) M.frame(1 / 30);
-          G.ui.buildOpen(s); const ids = Object.keys(G.st.held).slice(0, 6); for (const id of ids) G.ui.build().chosen.push(id); G.ui.build().chosen.length = Math.min(G.ui.build().chosen.length, 6); G.ui.buildRender(); }''')
-        m.step(3); bv = m.js(PART); bv['pieces'] = m.js('() => __M().growth.ui.build().chosen'); out['build_view'] = bv
+        # (the building view is part 4: at level 3 no altar can be built any more, level 4 needs its own land's piece)
         rows = out['altar_rows']; s3 = sorted(rows, key=lambda r: -r['tris'])
         out['altar_views'] = len(rows); out['altar_mean'] = round(sum(r['tris'] for r in rows) / len(rows)); out['altar_heaviest'] = s3[:3]
         out['altars_added_max'] = max(rows, key=lambda r: r.get('altars', 0)); out['errors_part3'] = m.errors[:5]
         res[pr] = out
-        print(pr, 'altar views', len(rows), 'mean', out['altar_mean'], 'heaviest', s3[0], 'most added', out['altars_added_max'], 'build view', bv, flush=True)
+        print(pr, 'altar views', len(rows), 'mean', out['altar_mean'], 'heaviest', s3[0], 'most added', out['altars_added_max'], flush=True)
         json.dump(res, open(OUT, 'w'), indent=1); sys.exit(0)
     if part == 2:
         # step 2: beside every landmark: standing on the ground 8 m out from its edge on the side toward the valley's
