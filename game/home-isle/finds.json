@@ -158,7 +158,7 @@
         3,
         3
       ],
-      "up": 280,
+      "up": 230,
       "why": "Dec 9 (a PROPOSAL): on the Drift's fifth island, lifted where only Kore's bridge of thread reaches; the shards teach Kore's own Last Laugh. Camp altar 3 now holds nothing."
     },
     {
@@ -224,9 +224,13 @@
     "loom": "basketOfYarn"
   },
   "driftLift": {
-    "_about": "Dec 9 (Christopher: 'Lift the Drift's top island'): the fifth island is raised this many metres (from 78.1 m to 220.1 m), clear above anything Io can reach: her best anywhere on the island is about 199 m (the rim's top, 325 m away), her best near it about 182 m (docs/home-isle/step-3d/rules-as-built.md). A PROPOSAL.",
+    "_about": "Christopher: 'Lift the Drift's top island' (Dec 9); 'getting up to the highest island should take three Bridges' (Dec 10). The fifth island is raised this many metres (from 78.1 m to 175.1 m): clear above anything Io can reach with Windcall and Vinecall rising only from the ground (her best anywhere about 161 m, at the rim 325 m away; near it about 147 m), and three of Kore's bridges up from the Sky Garden. A PROPOSAL.",
     "i": 4,
-    "up": 142
+    "up": 97
+  },
+  "driftGlow": {
+    "_about": "Christopher, Dec 10: 'three Bridges with a glow'. No new object and no light: the fifth island's own glowing veins (Eleven Altars' island) run wider ('veins': how much of its underside they cover, from 0.988, the other islands', down: 0.94 is about four times as much), and the piece waiting on it shows its own gold glimmer from this far away ('shine', metres; every other find: 45 m), in motes this big ('shineSize', metres; every other find: 0.22), spilling over the island's rim and drifting down under it so it is seen from below. Gone once the piece is taken. A PROPOSAL.",
+    "i": 4, "veins": 0.94, "shine": 700, "shineSize": 2.6
   },
   "driftStep": {
     "_about": "Dec 9 (the smallest move so the Drift still climbs to the Sky Garden without its fifth island): the fourth island is raised this many metres (68.1 m to 73.1 m). From it a Moonleap tops out about 96.8 m, clear above the garden's 90.1 m (before: 91.8 m, which met the garden's rock).",

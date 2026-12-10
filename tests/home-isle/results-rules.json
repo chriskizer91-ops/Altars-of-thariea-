@@ -1,5 +1,5 @@
 {
- "when": "2026-12-10T00:17:18.876Z",
+ "when": "2026-12-10T20:45:55.335Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -777,8 +777,9 @@
     "learn": {
      "kore": 60
     },
-    "note": "Dec 9 (Christopher: 'the bridge of thread is Kore's'): only the Basket of yarn teaches it, and only to Kore (hers for good at 60 XP); no rite teaches it. 'wait' 4 s is a PROPOSAL (Eleven Altars: 16 s, while its bridge holds 14 s, so bridges could not follow one another into a stair).",
-    "wait": 4
+    "note": "Dec 9 (Christopher: 'the bridge of thread is Kore's'): only the Basket of yarn teaches it, and only to Kore (hers for good at 60 XP); no rite teaches it. 'wait' 4 s is a PROPOSAL (Eleven Altars: 16 s, while its bridge holds 14 s, so bridges could not follow one another into a stair). 'notAfterLift' is a PROPOSAL (Dec 10, for 'three bridges'): a bridge is spun only from a leap off her own feet (the land or a bridge), not while an updraft, Windcall or Vinecall has carried her since she last stood; otherwise the garden's well or Windcall would save a bridge.",
+    "wait": 4,
+    "notAfterLift": true
    },
    "want": "Kore only"
   },
@@ -806,15 +807,19 @@
    "want": "Kore only"
   },
   {
-   "name": "proposals in the data: Windcall rises only from the ground; the bridge waits 4 s (Eleven Altars 16)",
+   "name": "proposals in the data: Windcall and Vinecall rise only from the land (not from a bridge); the bridge waits 4 s (Eleven Altars 16) and is not spun after a lift (Dec 10)",
    "pass": true,
    "got": [
-    true,
-    4
+    "land",
+    "land",
+    4,
+    true
    ],
    "want": [
-    true,
-    4
+    "land",
+    "land",
+    4,
+    true
    ]
   },
   {

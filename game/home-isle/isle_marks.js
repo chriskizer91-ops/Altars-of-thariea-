@@ -24,6 +24,7 @@ import * as GEO from 'ea/geo.js';
 import { WL, U } from 'ea/world.js';
 import { SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
 import * as EA_LAYOUT from 'ea/layout.js';
+import FINDS from './finds.json';      // Dec 10: the glow of the Drift's fifth island (finds.json driftGlow)
 
 const { atan2, cos, sin, hypot, PI } = Math;
 const QS = new URLSearchParams(location.search);
@@ -143,7 +144,9 @@ export class IsleMarks {
         const trees = d.garden ? [['birch', -12, 6, 0.75, 0.3], ['oak', 10, 10, 0.6, 1.2], ['birch', 13, -7, 0.65, 2.0], ['birch', -6, -14, 0.7, 4.1], ['oak', -15, -4, 0.55, 5.2]]
           : [[i % 2 ? 'oak' : 'birch', d.r * 0.3, -d.r * 0.25, 0.42 + (i % 3) * 0.06, i]];
         const y = d.y + up, rot = PI - i * 0.7;
-        const it = this.place(d.name, island, [d.x, y, d.z], rot, 20 + i, { r: d.r, garden: d.garden, seed: i * 13, trees, treeGeo });
+        // Dec 10 (Christopher: 'three Bridges with a glow'): the fifth island's own glowing veins run wider (no new object)
+        const G = FINDS.driftGlow, glow = G && G.i === i;
+        const it = this.place(d.name, island, [d.x, y, d.z], rot, 20 + i, { r: d.r, garden: d.garden, seed: i * 13, trees, treeGeo, veins: glow ? G.veins : undefined });
         it.float = true; it.r = d.r;
         if (d.garden) {
           this.garden = { x: d.x, z: d.z, y, r: d.r };

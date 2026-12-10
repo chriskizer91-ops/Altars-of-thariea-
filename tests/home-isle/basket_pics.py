@@ -4,7 +4,7 @@ panel: cast_rites.py). Writes docs/home-isle/step-3d/screenshots/basket-*.jpg an
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
-HERE = os.path.dirname(os.path.abspath(__file__)); SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-3d', 'screenshots')
+HERE = os.path.dirname(os.path.abspath(__file__)); SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', os.environ.get('ALTARS_SHOTS', 'step-3e'), 'screenshots')
 res = {'checks': []}
 def check(name, ok, got=None):
     res['checks'].append({'name': name, 'pass': bool(ok), 'got': got}); print(('ok  ' if ok else 'FAIL') + ' ' + name, '' if ok else got, flush=True)

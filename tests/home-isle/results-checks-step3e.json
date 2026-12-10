@@ -1,0 +1,275 @@
+{
+ "start": {
+  "x": 0,
+  "z": 175,
+  "height": 4.03,
+  "inside_rim": true,
+  "nearest_tree_m": 24.1
+ },
+ "valley_loop": [
+  {
+   "to": [
+    0,
+    190
+   ],
+   "reached": true,
+   "at": [
+    0,
+    186,
+    3.8
+   ],
+   "seconds": 1.6,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.6
+  },
+  {
+   "to": [
+    134,
+    134
+   ],
+   "reached": true,
+   "at": [
+    130,
+    135,
+    7.3
+   ],
+   "seconds": 20.2,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.8
+  },
+  {
+   "to": [
+    190,
+    0
+   ],
+   "reached": true,
+   "at": [
+    188,
+    4,
+    3.2
+   ],
+   "seconds": 20.6,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 2.5
+  },
+  {
+   "to": [
+    134,
+    -134
+   ],
+   "reached": true,
+   "at": [
+    136,
+    -130,
+    8.6
+   ],
+   "seconds": 21.4,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.8
+  },
+  {
+   "to": [
+    0,
+    -190
+   ],
+   "reached": true,
+   "at": [
+    3,
+    -188,
+    6
+   ],
+   "seconds": 20.6,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.8
+  },
+  {
+   "to": [
+    -134,
+    -134
+   ],
+   "reached": true,
+   "at": [
+    -130,
+    -135,
+    4.2
+   ],
+   "seconds": 20.6,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.8
+  },
+  {
+   "to": [
+    -190,
+    0
+   ],
+   "reached": true,
+   "at": [
+    -188,
+    -3,
+    6.8
+   ],
+   "seconds": 21.3,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.8
+  },
+  {
+   "to": [
+    -134,
+    134
+   ],
+   "reached": true,
+   "at": [
+    -135,
+    130,
+    4.3
+   ],
+   "seconds": 20.6,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 6.1
+  },
+  {
+   "to": [
+    0,
+    175
+   ],
+   "reached": true,
+   "at": [
+    -4,
+    174,
+    4
+   ],
+   "seconds": 19.8,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "offGround": 0,
+   "allyGap": 5.8
+  }
+ ],
+ "to_coast": {
+  "reached": true,
+  "at": [
+   255,
+   366,
+   3.5
+  ],
+  "seconds": 46.8,
+  "stuckSeconds": 0,
+  "swimSeconds": 0,
+  "offGround": 0,
+  "allyGap": 6,
+  "highest_m": 52.6
+ },
+ "try_to_leave_swimming": {
+  "held_for_s": 40,
+  "furthest_from_beach_m": 75.5,
+  "closest_to_border_m": 40.5,
+  "metres_from_dry_land_at_end": 48,
+  "swimming": true,
+  "toast": "The current is too strong to swim. It carries you back to the shore."
+ },
+ "try_to_leave_gliding": {
+  "seconds": 30,
+  "furthest_north_m": 482.5,
+  "closest_to_border_m": 37.5,
+  "ended": [
+   -1,
+   -482,
+   18.7
+  ],
+  "landed": false,
+  "in_water": true
+ },
+ "jump_moonleap_glide": {
+  "jump": {
+   "height_m": 1.39,
+   "seconds": 0.73
+  },
+  "moonleap": {
+   "soared": true,
+   "top_m": 23.1,
+   "air_seconds": 12.2,
+   "glided_m": 176.5,
+   "fall_speed_while_gliding": -2.39
+  }
+ },
+ "glide_off_rim": {
+  "from": [
+   0,
+   318,
+   54.2
+  ],
+  "landed_at": [
+   -0.0,
+   -137,
+   8.3
+  ],
+  "air_seconds": 30.8,
+  "glided_m": 455.5
+ },
+ "talk": {
+  "on": {
+   "talking": true,
+   "veil_sheer": 0.5,
+   "apart_m": 1.7
+  },
+  "off": {
+   "talking": false,
+   "veil_sheer": 0.25
+  }
+ },
+ "swap": {
+  "before": "io",
+  "after": "kore",
+  "held": "kore",
+  "back": "io",
+  "button": "Io"
+ },
+ "frame_cap_in_page": {
+  "30 on a 90 screen": {
+   "refreshes": 180,
+   "frames": 60,
+   "gaps_ms": [
+    33.33
+   ]
+  },
+  "30 on a 60 screen": {
+   "refreshes": 120,
+   "frames": 60,
+   "gaps_ms": [
+    33.33
+   ]
+  },
+  "60 on a 60 screen": {
+   "refreshes": 120,
+   "frames": 120,
+   "gaps_ms": [
+    16.67
+   ]
+  },
+  "off on a 90 screen": {
+   "refreshes": 180,
+   "frames": 180,
+   "gaps_ms": [
+    11.11
+   ]
+  }
+ },
+ "errors": [],
+ "requests": []
+}

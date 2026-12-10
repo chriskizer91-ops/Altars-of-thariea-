@@ -331,7 +331,7 @@ export class IsleGrowth {
     // the altar wakes with Eleven Altars' lit look (its star floor runs gold: its milestone)
     await wait(fast ? 10 : 400); this.greatWaking = true; if (g.model.milestone) g.model.milestone();
     const res = A.lightGreat(s, 'home', this.greatDone());
-    this.events.push({ t: P.S.t, what: 'great lit', level: s.level });
+    this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge();
     this.lighting = false;
     await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, three of them together. The wind eases on the island's north-east edge.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
@@ -358,18 +358,20 @@ export class IsleGrowth {
   deed(name, why) {
     const s = this.st, r = A.gain(s, name);
     this.events.push({ t: this.p.S.t, what: name, xp: r.xp, kept: r.kept, total: s.xp, level: s.level, why });
-    for (const k of ['io', 'kore']) for (const a of r.learned[k] || []) this.say(`${NAME[k]} has learned ${R.D.abilities[a].name} for good.`, 3400);
+    for (const k of ['io', 'kore']) for (const a of r.learned[k] || []) { this.say(`${NAME[k]} has learned ${R.D.abilities[a].name} for good.`, 3400); this.ev('learned', { spell: R.D.abilities[a].name }); }
     // a piece on the altar whose spells are all hers now: once, plainly
     const al = A.setAltar(s);
     if (al) for (const p of al.pieces) if (!A.isCandle(p.item) && !this.told['done:' + p.item] && A.pieceLearned(s, p.item)) { this.told['done:' + p.item] = 1; this.say(`${R.D.items[p.item].name}: learned. Keep it on your altar for its strength, or make room.`, 4200); }
     for (const L of r.grew) {
       try { chime(); } catch (_) { }
+      this.ev('level'); if (A.barOf(s).last === 'great' && L === s.level) this.ev('barStop');
       if (A.barOf(s).last === 'great' && L === s.level) this.say(`Level ${L}. One more candle and one more place are yours. The bar stops here on Home Isle: the great altar must be lit to grow.`, 6000);
       else this.say(`Level ${L}. One more candle and one more place are yours: set your altar at a camp altar.`, 4800);
     }
     return r;
   }
   say(msg, ms = 2600) { this.toastQ.push([msg, ms]); }
+  ev(n, d) { if (this.lessons) this.lessons.emit(n, d); }      // (step 3e: for the lessons)
   // ---------------------------------------------------------------- what she is standing at, and the prompt
   nearest() {
     const P = this.p, w = P.player(), x = w.pos.x, z = w.pos.z, y = w.pos.y; let best = null, bd = 1e9;
@@ -397,13 +399,13 @@ export class IsleGrowth {
     if (n.what === 'kindle') {
       if (this.riteOf(n.it)) this.beginRite(n.it); else this.kindleShrine(n.it, 'prompt');
     } else if (n.what === 'take') {
-      const f = n.f; this.taken.add(f); this.give(f);
+      const f = n.f; this.taken.add(f); this.give(f); this.ev('take'); if (f.kind === 'gear') this.ev('takeGear');
       this.say(f.kind === 'gear' ? `The ${f.name}. Wear it from the Gear screen.` : `The ${f.name}: an altar piece. Try it on your altar (Gear, then Your altar).`, 3800);
     } else {
       const s = n.s;
       if (s.kind === 'great' && !this.st.great.home) {
         if (A.greatState(this.st, 'home', this.greatDone()).canLight) { this.lightGreat(); }
-        else { this.standGreat(min(this.st.level, s.holders.length)); this.say(this.greatLine(), 5200); }
+        else { this.standGreat(min(this.st.level, s.holders.length)); this.say(this.greatLine(), 5200); this.ev('greatStand'); }
       } else if (!s.raised) {
         s.raised = true; s.rising = 0; this.events.push({ t: P.S.t, what: 'raised', at: s.id });
         const w = s.waiting.filter(f => !this.taken.has(f));
@@ -420,7 +422,7 @@ export class IsleGrowth {
       } else {
         for (const o of this.sites) o.last = false; s.last = true; this.restPulse(s);
         for (const w of [P.player(), P.ally()]) w.light = 100;
-        this.save('rest');
+        this.save('rest'); this.ev('rest');
         if (!this.ui.gear.atAltar({ id: s.id, kind: s.kind, rested: true })) this.say(this.noSave ? 'Rested. Your light is back.' : 'Rested. Your light is back and the game is saved.', 2400);
       }
     }
@@ -432,14 +434,14 @@ export class IsleGrowth {
   kindleShrine(a, how) {
     if (a.kindled) return false; a.kindled = true;
     this.p.parts.burst(new THREE.Vector3(a.x, a.y + 1.2, a.z), [1.0, 0.9, 0.5], 120, 6, 0.5, 1.6, 2);
-    this.say(`The shrine is kindled${how === 'cast' ? ' by the spell' : ''}. +${R.D.xp.lightAltar} XP`, 3200); this.deed('lightAltar', a.name);
+    this.say(`The shrine is kindled${how === 'cast' ? ' by the spell' : ''}. +${R.D.xp.lightAltar} XP`, 3200); this.ev(how === 'cast' ? 'kindleCast' : 'kindle'); this.deed('lightAltar', a.name);
     this.events.push({ t: this.p.S.t, what: 'kindled', how, at: a.name }); return true;
   }
   // a rite: Eleven Altars' puzzle panel. Solved, the shrine kindles, the rite's XP and the shrine's are given, and its
   // spell is both witches' for good
   beginRite(a, o = {}) {
     const P = this.p, kind = this.riteOf(a); if (!kind || this.riteBusy) return null;
-    this.riteBusy = true; this.ui.prompt(''); P.pause();
+    this.riteBusy = true; this.ui.prompt(''); P.pause(); this.ev('riteBegin');
     const close = openRite(kind, {
       onSolve: () => {
         a.kindled = true; this.st.rites = [...new Set([...(this.st.rites || []), kind])];
@@ -449,7 +451,7 @@ export class IsleGrowth {
         const gift = (FINDS.riteGives || {})[kind];
         if (gift) { this.st.held[gift] = (this.st.held[gift] || 0) + 1; const el = document.querySelector('#rite .status'); if (el) el.textContent = `The shrine kindles. The ${R.D.items[gift].name} is yours.`; }
         this.deed('solveRite', RITES[kind].title); this.deed('lightAltar', a.name);
-        this.events.push({ t: P.S.t, what: 'rite', kind, spell: id });
+        this.events.push({ t: P.S.t, what: 'rite', kind, spell: id }); this.ev('rite:' + kind);
         if (this.cast && id) this.cast.chosen[P.player().kind] = id;
         this.save('rite');
       },
@@ -511,7 +513,12 @@ export class IsleGrowth {
     }
     // glimmers: gold where something waits to be taken, lilac over a sleeping shrine (Eleven Altars' own motes)
     if (S.frame % 2 === 0) {
-      for (const f of this.finds) if (!f.site && !this.taken.has(f) && hypot(w.pos.x - f.x, w.pos.z - f.z) < 45 && Math.random() < dt * 9) P.parts.emit(f.x + (Math.random() - 0.5) * 0.5, f.y + 0.2 + Math.random() * 0.3, f.z + (Math.random() - 0.5) * 0.5, 0, 0.5, 0, [1.0, 0.8, 0.35], 0.22, 1.4, 0.5);
+      for (const f of this.finds) if (!f.site && !this.taken.has(f)) { const d = hypot(w.pos.x - f.x, w.pos.z - f.z);
+        if (d < 45 && Math.random() < dt * 9) P.parts.emit(f.x + (Math.random() - 0.5) * 0.5, f.y + 0.2 + Math.random() * 0.3, f.z + (Math.random() - 0.5) * 0.5, 0, 0.5, 0, [1.0, 0.8, 0.35], 0.22, 1.4, 0.5);
+        // Dec 10: the piece on the Drift's fifth island: the same gold glimmer, seen from far below (finds.json driftGlow)
+        const G = FINDS.driftGlow; if (G && !this.noShine && f.at === 'The Drift ' + (G.i + 1) && d >= 45 && d < G.shine) { const I = DRIFT_SPOTS[G.i];
+          // the glimmer spills over the island's rim and drifts down under it, so it is seen from below
+          for (let k = 0; k < 2; k++) if (Math.random() < dt * 30) { const a = Math.random() * 6.283, r = I.r * (0.85 + Math.random() * 0.2); P.parts.emit(I.x + Math.cos(a) * r, f.y - 0.5 - Math.random() * 2, I.z + Math.sin(a) * r, 0, -1.6, 0, [1.0, 0.8, 0.35], G.shineSize, 5.0, 0.15); } } }
       for (const it of P.marks.altars) if (!it.kindled && hypot(w.pos.x - it.x, w.pos.z - it.z) < 30 && Math.random() < dt * 6) P.parts.emit(it.x + (Math.random() - 0.5) * 2, it.y + 2.6 + Math.random(), it.z + (Math.random() - 0.5), 0, 0.4, 0, [0.6, 0.4, 0.9], 0.25, 1.5, 0.5);
     }
     if (S.frame % 6 === 0) {
@@ -523,7 +530,9 @@ export class IsleGrowth {
       const g = this.great; if (g && !this.told.great && hypot(w.pos.x - g.x, w.pos.z - g.z) < 9) { this.told.great = 1; if (!this.st.great.home) this.say(this.greatLine(), 4200); }
       // going out where the wind has eased ends the build
       if (this.eased && !this.left && this.inWayOut(w.pos.x, w.pos.z) && P.world.wallDist(w.pos.x, w.pos.z) < -FINDS.wayOut.leaveAt && !(this.leftAt && S.t - this.leftAt < 5)) this.endCard();
-      if (this.eased && !this.told.eased && this.inWayOut(w.pos.x, w.pos.z) && P.world.wallDist(w.pos.x, w.pos.z) < 60) { this.told.eased = 1; this.say('The wind off the sea has eased here.', 3200); }
+      if (this.eased && !this.told.eased && this.inWayOut(w.pos.x, w.pos.z) && P.world.wallDist(w.pos.x, w.pos.z) < 60) { this.told.eased = 1; this.say('The wind off the sea has eased here.', 3200); this.ev('eased'); }
+      if (!this.eased && P.world.windAt(w.pos.x, w.pos.z).s > 0.15) this.ev('windEdge');      // (step 3e: the sea wind pushing her back)
+      if (this.eased && this.inWayOut(w.pos.x, w.pos.z) && P.world.wallDist(w.pos.x, w.pos.z) < this.edge.r - this.edge.shore.r + 40) this.ev('nearWayOut');
     }
     // the opening tip, once
     if (!this.told.tip && S.t > 4.5) { this.told.tip = 1; this.say('Build your altar: open Gear, then "Your altar", and choose what stands on it. Set it at a camp altar.', 7000); }
@@ -537,7 +546,7 @@ export class IsleGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: this.p.marks.altars.map((a, i) => (a.kindled ? i : -1)).filter(i => i >= 0),
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {} };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null) };
   }
   save(why) {
     if (this.noSave) return false;
@@ -559,6 +568,7 @@ export class IsleGrowth {
     if (this.st.great.home) { this.great.lit.value = 1; this.standGreat(this.great.holders.length); }
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
+    this.savedLessons = o.lessons || null;      // (step 3e; a save from before has none)
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};      // (stage B: the chooser; a stage A save has none)
     // Dec 9: a stage B save: the Weaver's Rite taught Threadbridge to both. Now it gives the Basket of yarn instead: Io
     // loses the spell; Kore keeps it (it is hers, as the basket would make it); the basket is given if the rite was done

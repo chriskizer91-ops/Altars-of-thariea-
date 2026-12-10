@@ -178,7 +178,7 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   ok("Threadbridge: no rite teaches it; only Kore can learn it (from the Basket of yarn, 60 XP); Io never", !tb.rite && tb.learn.kore === 60 && tb.learn.io == null && D.items.basketOfYarn.teaches.includes('threadbridge'), tb, 'Kore only');
   const st = A.newGame(); st.held.basketOfYarn = 1; st.plan.pieces = ['basketOfYarn']; A.setPlan(st, 'c1');
   ok('the basket set: Kore can cast it at once, Io cannot', R.available(st, 'kore').includes('threadbridge') && !R.available(st, 'io').includes('threadbridge'), [R.available(st, 'io'), R.available(st, 'kore')], 'Kore only');
-  ok('proposals in the data: Windcall rises only from the ground; the bridge waits 4 s (Eleven Altars 16)', D.abilities.windcall.fromGround === true && tb.wait === 4, [D.abilities.windcall.fromGround, tb.wait], [true, 4]);
+  ok('proposals in the data: Windcall and Vinecall rise only from the land (not from a bridge); the bridge waits 4 s (Eleven Altars 16) and is not spun after a lift (Dec 10)', D.abilities.windcall.fromGround === 'land' && D.abilities.vinecall.fromGround === 'land' && tb.wait === 4 && tb.notAfterLift === true, [D.abilities.windcall.fromGround, D.abilities.vinecall.fromGround, tb.wait, tb.notAfterLift], ['land', 'land', 4, true]);
 }
 
 // ---------------------------------------------------------------- flames and passives

@@ -1,0 +1,123 @@
+{
+ "checks": [
+  {
+   "name": "the chooser lesson, step by step, by touch: ['The small button beside Cast shows the spell in her hand: tap it.', 'Pick a spell: under each it says where it comes from.', 'Tap Cast.']",
+   "pass": true,
+   "got": [
+    [
+     0,
+     "The small button beside Cast shows the spell in her hand: tap it."
+    ],
+    [
+     1,
+     "Pick a spell: under each it says where it comes from."
+    ],
+    [
+     2,
+     "Tap Cast."
+    ]
+   ]
+  },
+  {
+   "name": "the practice climb, step by step, by touch: 8 steps shown, done: 1",
+   "pass": true,
+   "got": [
+    [
+     1,
+     "The bridge is Kore's: tap the Io button to play as Kore."
+    ],
+    [
+     2,
+     "Pick Threadbridge beside Cast."
+    ],
+    [
+     3,
+     "Face the island and tap Jump."
+    ],
+    [
+     4,
+     "Tap Jump again: Moonleap."
+    ],
+    [
+     5,
+     "Near the top of the leap, tap Cast: the ring shows when."
+    ],
+    [
+     6,
+     "Hold Jump and steer forward onto the bridge."
+    ],
+    [
+     7,
+     "Cast is dim while the bridge gathers again: wait on the bridge until it lights."
+    ],
+    [
+     8,
+     "Now Jump, Jump again, and glide onto the island."
+    ]
+   ]
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "stuck": [],
+ "actions": 33,
+ "shots": {},
+ "travel": [],
+ "puzzles": [],
+ "chooser": [
+  [
+   0,
+   "The small button beside Cast shows the spell in her hand: tap it."
+  ],
+  [
+   1,
+   "Pick a spell: under each it says where it comes from."
+  ],
+  [
+   2,
+   "Tap Cast."
+  ]
+ ],
+ "climb": [
+  [
+   1,
+   "The bridge is Kore's: tap the Io button to play as Kore."
+  ],
+  [
+   2,
+   "Pick Threadbridge beside Cast."
+  ],
+  [
+   3,
+   "Face the island and tap Jump."
+  ],
+  [
+   4,
+   "Tap Jump again: Moonleap."
+  ],
+  [
+   5,
+   "Near the top of the leap, tap Cast: the ring shows when."
+  ],
+  [
+   6,
+   "Hold Jump and steer forward onto the bridge."
+  ],
+  [
+   7,
+   "Cast is dim while the bridge gathers again: wait on the bridge until it lights."
+  ],
+  [
+   8,
+   "Now Jump, Jump again, and glide onto the island."
+  ]
+ ]
+}

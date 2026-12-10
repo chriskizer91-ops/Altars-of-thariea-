@@ -141,17 +141,17 @@
    "got": null
   },
   {
-   "name": "Vinecall: the vine throws her up 12.5 m",
+   "name": "Vinecall: the vine throws her up 8.2 m",
    "pass": true,
    "got": [
     5.349162561317494,
-    17.870118607115195
+    13.508280505466132
    ]
   },
   {
-   "name": "Starfold: she appears 12.1 m ahead",
+   "name": "Starfold: she appears 12.0 m ahead",
    "pass": true,
-   "got": 12.121296989956534
+   "got": 12.0
   },
   {
    "name": "Moonstep: she walks out onto the lake and stands on it over deep water (feet 3.02, water 3.00, lake bed 1.00)",
@@ -203,7 +203,7 @@
     75,
     120
    ],
-   "seconds": 4.9
+   "seconds": 4.1
   },
   "bell": {
    "shrine": "Briar Bell Altar",
@@ -212,7 +212,7 @@
     120,
     165
    ],
-   "seconds": 15.2
+   "seconds": 14.6
   },
   "basin": {
    "shrine": "Glasswater Altar",
@@ -221,7 +221,7 @@
     165,
     180
    ],
-   "seconds": 5.6
+   "seconds": 5.1
   },
   "loom": {
    "shrine": "Weaver's Altar",
@@ -239,7 +239,7 @@
     180,
     180
    ],
-   "seconds": 5.4
+   "seconds": 6.8
   },
   "graft": {
    "shrine": "Alderroot Altar",
@@ -248,7 +248,7 @@
     180,
     180
    ],
-   "seconds": 4.2
+   "seconds": 4.1
   }
  },
  "moonFrom": [

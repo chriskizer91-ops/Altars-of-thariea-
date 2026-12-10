@@ -1,0 +1,287 @@
+{
+ "checks": [
+  {
+   "name": "fresh: the first lesson shows (\"Drag on the left side of the screen to walk.\")",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "walking and looking: the first lesson done (['move']), the next one showing (\"Tap Jump.\")",
+   "pass": true,
+   "got": {
+    "move": 1
+   }
+  },
+  {
+   "name": "the save holds the lessons: {'done': {'move': 1}, 'met': ['move'], 'skipped': [], 'si': {}}",
+   "pass": true,
+   "got": {
+    "done": {
+     "move": 1
+    },
+    "met": [
+     "move"
+    ],
+    "skipped": [],
+    "si": {}
+   }
+  },
+  {
+   "name": "opened again: walking and looking not shown again (now showing: jump)",
+   "pass": true,
+   "got": {
+    "cur": "jump",
+    "done": {
+     "move": 1
+    },
+    "met": [
+     "move",
+     "jump"
+    ]
+   }
+  },
+  {
+   "name": "How to play lists it: ['move', 'jump']",
+   "pass": true,
+   "got": [
+    "move",
+    "jump"
+   ]
+  },
+  {
+   "name": "a stage A save (altar set, a shrine kindled; nothing cast): opens on chooser; counted done: ['move', 'jump', 'dash', 'swap', 'altar', 'learning', 'take', 'shrine']",
+   "pass": true,
+   "got": {
+    "cur": "chooser",
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "shrine"
+    ],
+    "q": [],
+    "log": [
+     {
+      "t": 0,
+      "what": "old save",
+      "done": [
+       "move",
+       "jump",
+       "dash",
+       "swap",
+       "altar",
+       "learning",
+       "take",
+       "shrine"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a stage B save (two rites, Starbolt and Lantern Sight cast, the basket held but not set): counted done: ['move', 'jump', 'dash', 'swap', 'altar', 'learning', 'take', 'shrine', 'chooser', 'castShrine', 'rite', 'learned', 'rite:lanternSight']; still to teach includes the basket",
+   "pass": true,
+   "got": {
+    "cur": "basket",
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "shrine",
+     "chooser",
+     "castShrine",
+     "rite",
+     "learned",
+     "rite:lanternSight"
+    ],
+    "q": [],
+    "log": [
+     {
+      "t": 0,
+      "what": "old save",
+      "done": [
+       "move",
+       "jump",
+       "dash",
+       "swap",
+       "altar",
+       "learning",
+       "take",
+       "shrine",
+       "chooser",
+       "castShrine",
+       "rite",
+       "learned",
+       "rite:lanternSight"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a step 3d save (the basket set, Kore has cast her bridge; the island not reached): counted done: ['move', 'jump', 'dash', 'swap', 'altar', 'learning', 'take', 'chooser', 'castShrine', 'rite', 'basket']; the climb and the island still to teach",
+   "pass": true,
+   "got": {
+    "cur": "climb",
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "chooser",
+     "castShrine",
+     "rite",
+     "basket"
+    ],
+    "q": [],
+    "log": [
+     {
+      "t": 0,
+      "what": "old save",
+      "done": [
+       "move",
+       "jump",
+       "dash",
+       "swap",
+       "altar",
+       "learning",
+       "take",
+       "chooser",
+       "castShrine",
+       "rite",
+       "basket"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "stageA": {
+  "cur": "chooser",
+  "done": [
+   "move",
+   "jump",
+   "dash",
+   "swap",
+   "altar",
+   "learning",
+   "take",
+   "shrine"
+  ],
+  "q": [],
+  "log": [
+   {
+    "t": 0,
+    "what": "old save",
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "shrine"
+    ]
+   }
+  ]
+ },
+ "stageB": {
+  "cur": "basket",
+  "done": [
+   "move",
+   "jump",
+   "dash",
+   "swap",
+   "altar",
+   "learning",
+   "take",
+   "shrine",
+   "chooser",
+   "castShrine",
+   "rite",
+   "learned",
+   "rite:lanternSight"
+  ],
+  "q": [],
+  "log": [
+   {
+    "t": 0,
+    "what": "old save",
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "shrine",
+     "chooser",
+     "castShrine",
+     "rite",
+     "learned",
+     "rite:lanternSight"
+    ]
+   }
+  ]
+ },
+ "step3d": {
+  "cur": "climb",
+  "done": [
+   "move",
+   "jump",
+   "dash",
+   "swap",
+   "altar",
+   "learning",
+   "take",
+   "chooser",
+   "castShrine",
+   "rite",
+   "basket"
+  ],
+  "q": [],
+  "log": [
+   {
+    "t": 0,
+    "what": "old save",
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "chooser",
+     "castShrine",
+     "rite",
+     "basket"
+    ]
+   }
+  ]
+ },
+ "summary": "10 of 10 checks pass"
+}

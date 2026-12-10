@@ -1,0 +1,2305 @@
+{
+ "checks": [
+  {
+   "name": "move: first step shown (\"Drag on the left side of the screen to walk.\"); smallest card text 13 px; ring on a marker; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "move",
+    "si": 0,
+    "words": "Drag on the left side of the screen to walk.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": null,
+    "mark": {
+     "x": 54.85012435913086,
+     "y": 631.85009765625,
+     "w": 54.299747467041016,
+     "h": 54.29974365234375
+    },
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4600765647609,
+      "front": true
+     },
+     {
+      "x": 389.60837297459057,
+      "y": 661.9774169447091,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "jump: first step shown (\"Tap Jump.\"); smallest card text 13 px; ring on #bJump; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "jump",
+    "si": 0,
+    "words": "Tap Jump.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 300.771240234375,
+     "y": 801.771240234375,
+     "w": 106.45748901367188,
+     "h": 106.45751953125
+    },
+    "mark": null,
+    "target": "#bJump",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4600765647609,
+      "front": true
+     },
+     {
+      "x": 389.60837297459057,
+      "y": 661.9774169447091,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "dash: first step shown (\"Tap Dash for a quick rush forward.\"); smallest card text 13 px; ring on #bDash; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "dash",
+    "si": 0,
+    "words": "Tap Dash for a quick rush forward.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 227.07286071777344,
+     "y": 820.0728759765625,
+     "w": 77.85429382324219,
+     "h": 77.85430908203125
+    },
+    "mark": null,
+    "target": "#bDash",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4600765647609,
+      "front": true
+     },
+     {
+      "x": 389.60837297459057,
+      "y": 661.9774169447091,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "swap: first step shown (\"This button shows who you are playing: tap it to play as Kore.\"); smallest card text 13 px; ring on #bSwap; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "swap",
+    "si": 0,
+    "words": "This button shows who you are playing: tap it to play as Kore.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 275.970703125,
+     "y": 1.977590560913086,
+     "w": 68.05859375,
+     "h": 52.04481506347656
+    },
+    "mark": null,
+    "target": "#bSwap",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4600765647609,
+      "front": true
+     },
+     {
+      "x": 389.60837297459057,
+      "y": 661.9774169447091,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "altar: first step shown (\"Your altar is set at a camp altar: walk to the marked one.\"); smallest card text 13 px; ring on a marker; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "altar",
+    "si": 0,
+    "words": "Your altar is set at a camp altar: walk to the marked one.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": null,
+    "mark": {
+     "x": 12.380010604858398,
+     "y": 352.3800048828125,
+     "w": 55.23997497558594,
+     "h": 55.239990234375
+    },
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4836576818434,
+      "front": true
+     },
+     {
+      "x": -1213.486210794137,
+      "y": 689.5328699685757,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "learning: first step shown (\"Tap Gear to see your level and what each witch is learning.\"); smallest card text 13 px; ring on #bGear; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "learning",
+    "si": 0,
+    "words": "Tap Gear to see your level and what each witch is learning.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 205.5707244873047,
+     "y": -0.9103565216064453,
+     "w": 78.37416076660156,
+     "h": 57.820709228515625
+    },
+    "mark": null,
+    "target": "#bGear",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4605123920924,
+      "front": true
+     },
+     {
+      "x": -696.2204633991942,
+      "y": 679.3871148863742,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "take: first step shown (\"Something waits here: tap Take.\"); smallest card text 13 px; ring on #gAct; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "take",
+    "si": 0,
+    "words": "Something waits here: tap Take.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 134.74363708496094,
+     "y": 648.044677734375,
+     "w": 278.3876953125,
+     "h": 73.91064453125
+    },
+    "mark": null,
+    "target": "#gAct",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 545.9362224136513,
+      "front": true
+     },
+     {
+      "x": 634.2946728863603,
+      "y": 680.0462946852783,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "shrine: first step shown (\"A sleeping shrine: tap Kindle the shrine for XP.\"); smallest card text 13 px; ring on #gAct; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "shrine",
+    "si": 0,
+    "words": "A sleeping shrine: tap Kindle the shrine for XP.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 199.397216796875,
+     "y": 650.9339599609375,
+     "w": 202.79931640625,
+     "h": 68.132080078125
+    },
+    "mark": null,
+    "target": "#gAct",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 541.2377429775835,
+      "front": true
+     },
+     {
+      "x": 573.0897726863484,
+      "y": 712.1237313786997,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "chooser: first step shown (\"The small button beside Cast shows the spell in her hand: tap it.\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "chooser",
+    "si": 0,
+    "words": "The small button beside Cast shows the spell in her hand: tap it.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 227.26588439941406,
+     "y": 752.7218627929688,
+     "w": 85.96821594238281,
+     "h": 60.55621337890625
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.4415611128541,
+      "front": true
+     },
+     {
+      "x": 596.6506065823743,
+      "y": 706.070896323819,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "castShrine: first step shown (\"A bolt that strikes a sleeping shrine kindles it: choose Starbolt (for Kore, Jest Sparks).\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "castShrine",
+    "si": 0,
+    "words": "A bolt that strikes a sleeping shrine kindles it: choose Starbolt (for Kore, Jest Sparks).",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 199.36428833007812,
+     "y": 751.9503173828125,
+     "w": 116.34957885742188,
+     "h": 62.09930419921875
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 543.2204072090163,
+      "front": true
+     },
+     {
+      "x": 300.16409681926564,
+      "y": 401.39081655425804,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rite: first step shown (\"This shrine holds a rite, a small puzzle: tap Begin the rite.\"); smallest card text 13 px; ring on #gAct; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rite",
+    "si": 0,
+    "words": "This shrine holds a rite, a small puzzle: tap Begin the rite.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 224.81541442871094,
+     "y": 648.8546752929688,
+     "w": 182.60353088378906,
+     "h": 72.29058837890625
+    },
+    "mark": null,
+    "target": "#gAct",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000182,
+      "y": 541.7826736572532,
+      "front": true
+     },
+     {
+      "x": 606.5177118164868,
+      "y": 669.775514052544,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "learned: first step shown (\"Lunar Mend is hers for good now: keep its piece for its strength, or make room for another.\"); smallest card text 13 px; ring on nothing (a step that only tells); covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "learned",
+    "si": 0,
+    "words": "Lunar Mend is hers for good now: keep its piece for its strength, or make room for another.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.999999999997,
+      "y": 542.4509096256928,
+      "front": true
+     },
+     {
+      "x": 599.3934402224817,
+      "y": 684.695915609125,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "level: first step shown (\"A new level brings one more candle and one more place: set your altar at a camp altar to use them.\"); smallest card text 13 px; ring on nothing (a step that only tells); covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "level",
+    "si": 0,
+    "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.99999999999963,
+      "y": 542.459923232838,
+      "front": true
+     },
+     {
+      "x": 599.2309220876682,
+      "y": 684.9426473612094,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "barStop: first step shown (\"On Home Isle the bar stops at level 3: light the great altar to grow, and it asks for three rites.\"); smallest card text 13 px; ring on nothing (a step that only tells); covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "barStop",
+    "si": 0,
+    "words": "On Home Isle the bar stops at level 3: light the great altar to grow, and it asks for three rites.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000054,
+      "y": 542.4600739895527,
+      "front": true
+     },
+     {
+      "x": 599.2281799168428,
+      "y": 684.9467899307449,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rest: first step shown (\"Tap Rest: her light comes back and the game is saved.\"); smallest card text 13 px; ring on #gAct; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rest",
+    "si": 0,
+    "words": "Tap Rest: her light comes back and the game is saved.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 301.0184631347656,
+     "y": 648.8529052734375,
+     "w": 104.07247924804688,
+     "h": 72.29425048828125
+    },
+    "mark": null,
+    "target": "#gAct",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.9999999999998,
+      "y": 542.1176206497536,
+      "front": true
+     },
+     {
+      "x": 589.1326064683897,
+      "y": 655.261088416661,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "wear: first step shown (\"Tap Gear to wear what you found.\"); smallest card text 13 px; ring on #bGear; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "wear",
+    "si": 0,
+    "words": "Tap Gear to wear what you found.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 205.9398956298828,
+     "y": -0.63800048828125,
+     "w": 77.63581848144531,
+     "h": 57.2760009765625
+    },
+    "mark": null,
+    "target": "#bGear",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.99999999999983,
+      "y": 542.4556146769974,
+      "front": true
+     },
+     {
+      "x": 602.8419595416738,
+      "y": 648.7327532066641,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "passive: first step shown (\"A passive burns flames from your altar's candles: tap its switch to light it, and if the flames run short it says so.\"); smallest card text 13 px; ring on #gearView .gr-sw; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "passive",
+    "si": 0,
+    "words": "A passive burns flames from your altar's candles: tap its switch to light it, and if the flames run short it says so.",
+    "card": {
+     "x": 36,
+     "y": 130,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": {
+     "x": -5.733917236328125,
+     "y": 469.8251037597656,
+     "w": 423.46783447265625,
+     "h": 94.52169799804688
+    },
+    "mark": null,
+    "target": "#gearView .gr-sw",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.9999999999998,
+      "y": 542.4591165695119,
+      "front": true
+     },
+     {
+      "x": 603.0067325607405,
+      "y": 648.6389247119727,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "weave: first step shown (\"At a camp altar you can weave two pieces into one, or lay a piece on the altar for a gift kept for good.\"); smallest card text 13 px; ring on #gearView [data-act=toWeave]; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "weave",
+    "si": 0,
+    "words": "At a camp altar you can weave two pieces into one, or lay a piece on the altar for a gift kept for good.",
+    "card": {
+     "x": 36,
+     "y": 351,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": {
+     "x": -5.731719970703125,
+     "y": 216.4613800048828,
+     "w": 423.46343994140625,
+     "h": 70.57725524902344
+    },
+    "mark": null,
+    "target": "#gearView [data-act=toWeave]",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000045,
+      "y": 542.4600669005911,
+      "front": true
+     },
+     {
+      "x": 603.0515839624203,
+      "y": 648.613307129827,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "updraft: first step shown (\"An updraft carries her up: at the top, tap Jump to Moonleap.\"); smallest card text 13 px; ring on #bJump; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "updraft",
+    "si": 0,
+    "words": "An updraft carries her up: at the top, tap Jump to Moonleap.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 300.2501220703125,
+     "y": 801.2501220703125,
+     "w": 107.499755859375,
+     "h": 107.499755859375
+    },
+    "mark": null,
+    "target": "#bJump",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.0000000000003,
+      "y": 520.2194169525801,
+      "front": true
+     },
+     {
+      "x": 445.5014491437587,
+      "y": 800.0553343063183,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "basket: first step shown (\"The Basket of yarn lends Kore a bridge of thread: take it to a camp altar.\"); smallest card text 13 px; ring on a marker; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "basket",
+    "si": 0,
+    "words": "The Basket of yarn lends Kore a bridge of thread: take it to a camp altar.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": null,
+    "mark": {
+     "x": 10.260074615478516,
+     "y": 345.26007080078125,
+     "w": 59.479854583740234,
+     "h": 59.4798583984375
+    },
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000134,
+      "y": 526.2233198287441,
+      "front": true
+     },
+     {
+      "x": 957.1127232481597,
+      "y": 297.5258074539893,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "climb: first step shown (\"The bridge is Kore's: tap the Io button to play as Kore.\"); smallest card text 13 px; ring on #bSwap; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "climb",
+    "si": 1,
+    "words": "The bridge is Kore's: tap the Io button to play as Kore.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 272.1083679199219,
+     "y": -0.9759445190429688,
+     "w": 75.78323364257812,
+     "h": 57.95188903808594
+    },
+    "mark": null,
+    "target": "#bSwap",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.9999999999996,
+      "y": 536.0317873352773,
+      "front": true
+     },
+     {
+      "x": 48.282768761756635,
+      "y": 263.2103944080711,
+      "front": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fell: first step shown (\"She is falling: hold Jump to glide down gently.\"); smallest card text 13 px; ring on #bJump; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "fell",
+    "si": 0,
+    "words": "She is falling: hold Jump to glide down gently.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 305.9898376464844,
+     "y": 806.9898681640625,
+     "w": 96.02029418945312,
+     "h": 96.02032470703125
+    },
+    "mark": null,
+    "target": "#bJump",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000037,
+      "y": 535.3226955259423,
+      "front": true
+     },
+     {
+      "x": -29598.07196427284,
+      "y": -374096.567299329,
+      "front": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "island: first step shown (\"Look up: high above the Sky Garden an island glimmers gold, and something waits on it.\"); smallest card text 13 px; ring on a marker; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "island",
+    "si": 0,
+    "words": "Look up: high above the Sky Garden an island glimmers gold, and something waits on it.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": {
+     "x": 176.26004028320312,
+     "y": 428.2600402832031,
+     "w": 59.47993469238281,
+     "h": 59.479949951171875
+    },
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000134,
+      "y": 2946.1532400584474,
+      "front": true
+     },
+     {
+      "x": 647.1158610106376,
+      "y": 2743.373779958645,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rite:lanternSight: first step shown (\"Lantern Sight is yours: pick it beside Cast.\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rite:lanternSight",
+    "si": 0,
+    "words": "Lantern Sight is yours: pick it beside Cast.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 200.51722717285156,
+     "y": 752.5657348632812,
+     "w": 114.04368591308594,
+     "h": 60.86859130859375
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.99999999999903,
+      "y": 541.7831515421367,
+      "front": true
+     },
+     {
+      "x": 355.6753350258981,
+      "y": 621.5142536063834,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rite:windcall: first step shown (\"Windcall is yours: pick it beside Cast.\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rite:windcall",
+    "si": 0,
+    "words": "Windcall is yours: pick it beside Cast.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 198.79400634765625,
+     "y": 751.64599609375,
+     "w": 117.4901123046875,
+     "h": 62.70806884765625
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000077,
+      "y": 542.0601385532407,
+      "front": true
+     },
+     {
+      "x": 356.31375225747,
+      "y": 622.1924671005664,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rite:moonstep: first step shown (\"Moonstep is yours: pick it beside Cast.\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rite:moonstep",
+    "si": 0,
+    "words": "Moonstep is yours: pick it beside Cast.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 199.9890899658203,
+     "y": 752.2838134765625,
+     "w": 115.09992980957031,
+     "h": 61.432373046875
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.3075128885158,
+      "front": true
+     },
+     {
+      "x": 599.5273860333947,
+      "y": 672.4430349366903,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rite:starfold: first step shown (\"Starfold is yours: pick it beside Cast.\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rite:starfold",
+    "si": 0,
+    "words": "Starfold is yours: pick it beside Cast.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 205.06729125976562,
+     "y": 754.9942016601562,
+     "w": 104.94351196289062,
+     "h": 56.01153564453125
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.3499258149458,
+      "front": true
+     },
+     {
+      "x": 599.8320682364947,
+      "y": 672.6033945894187,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "rite:vinecall: first step shown (\"Vinecall is yours: pick it beside Cast.\"); smallest card text 13 px; ring on #bSpell; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "rite:vinecall",
+    "si": 0,
+    "words": "Vinecall is yours: pick it beside Cast.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 200.2378692626953,
+     "y": 752.4166259765625,
+     "w": 114.60240173339844,
+     "h": 61.16680908203125
+    },
+    "mark": null,
+    "target": "#bSpell",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206,
+      "y": 542.3743677491359,
+      "front": true
+     },
+     {
+      "x": 600.0077282061455,
+      "y": 672.6958447564596,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "great: first step shown (\"The great altar: tap the button to stand your candles in its holders.\"); smallest card text 13 px; ring on #gAct; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "great",
+    "si": 0,
+    "words": "The great altar: tap the button to stand your candles in its holders.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 172.51136779785156,
+     "y": 647.0398559570312,
+     "w": 242.11790466308594,
+     "h": 75.92022705078125
+    },
+    "mark": null,
+    "target": "#gAct",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.99999999999983,
+      "y": 542.3949296612825,
+      "front": true
+     },
+     {
+      "x": 594.3560286087516,
+      "y": 727.8911907787735,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "greatLit: first step shown (\"Your altar has grown to 6 places and 4 candles, and three candles can now stand together as one.\"); smallest card text 13 px; ring on nothing (a step that only tells); covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "greatLit",
+    "si": 0,
+    "words": "Your altar has grown to 6 places and 4 candles, and three candles can now stand together as one.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 205.99999999999972,
+      "y": 542.4002914354609,
+      "front": true
+     },
+     {
+      "x": 594.393511804356,
+      "y": 727.9165548278305,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "wind: first step shown (\"A strong wind off the sea holds the witches on the island until the great altar is lit.\"); smallest card text 13 px; ring on nothing (a step that only tells); covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "wind",
+    "si": 0,
+    "words": "A strong wind off the sea holds the witches on the island until the great altar is lit.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "target": null,
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.00000000000017,
+      "y": 542.4048001857553,
+      "front": true
+     },
+     {
+      "x": 618.5055058724037,
+      "y": 499.1203356105119,
+      "front": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "wayOut: first step shown (\"The wind has eased here: from the shore, Jump, Jump again, and glide out over the sea.\"); smallest card text 13 px; ring on #bJump; covers nothing it points at",
+   "pass": true,
+   "got": {
+    "cur": "wayOut",
+    "si": 0,
+    "words": "The wind has eased here: from the shore, Jump, Jump again, and glide out over the sea.",
+    "card": {
+     "x": 36,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 301.5751953125,
+     "y": 802.5751953125,
+     "w": 104.849609375,
+     "h": 104.849609375
+    },
+    "mark": null,
+    "target": "#bJump",
+    "minFont": 13,
+    "witches": [
+     {
+      "x": 206.0000000000039,
+      "y": 542.4065165244062,
+      "front": true
+     },
+     {
+      "x": -1285.2458530865633,
+      "y": -1869.0731471357683,
+      "front": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "Skip ends the lesson and marks it seen (skipped)",
+   "pass": true,
+   "got": "s"
+  },
+  {
+   "name": "Gear's first page lists How to play: 32 lessons met",
+   "pass": true,
+   "got": [
+    "Kore's bridge of thread",
+    "Walking and looking",
+    "Jump, Moonleap and gliding",
+    "Dash",
+    "Io and Kore",
+    "Your altar",
+    "Gear: your level and learning",
+    "Things to find",
+    "Shrines",
+    "Choosing a spell, and Cast",
+    "Kindling a shrine from afar",
+    "Rites",
+    "Learned for good",
+    "A new level",
+    "The bar stops",
+    "Resting",
+    "Wearing things",
+    "Flames and passives",
+    "Weaving",
+    "Updrafts",
+    "Climbing on bridges",
+    "Falling",
+    "The highest island",
+    "Lantern Sight",
+    "Windcall",
+    "Moonstep",
+    "Starfold",
+    "Vinecall",
+    "The great altar",
+    "The great altar lit",
+    "The wind at the edge",
+    "The way out"
+   ]
+  },
+  {
+   "name": "tapping one shows it again (the chooser lesson, from its first step), and Gear closes",
+   "pass": true,
+   "got": [
+    "chooser"
+   ]
+  },
+  {
+   "name": "thinking time with a lesson card up: the whole frame 14.3 ms (median, this machine draws in software), of which the lessons 0.00 ms",
+   "pass": true,
+   "got": {
+    "frameMedian": 14.299999998882413,
+    "frame95": 23.699999999254942,
+    "lessonsMedian": 0,
+    "lessons95": 0.10000000149011612
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "lessons": {
+  "move": {
+   "cur": "move",
+   "si": 0,
+   "words": "Drag on the left side of the screen to walk.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": null,
+   "mark": {
+    "x": 54.85012435913086,
+    "y": 631.85009765625,
+    "w": 54.299747467041016,
+    "h": 54.29974365234375
+   },
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4600765647609,
+     "front": true
+    },
+    {
+     "x": 389.60837297459057,
+     "y": 661.9774169447091,
+     "front": true
+    }
+   ],
+   "picture": "lesson-move.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "jump": {
+   "cur": "jump",
+   "si": 0,
+   "words": "Tap Jump.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 300.771240234375,
+    "y": 801.771240234375,
+    "w": 106.45748901367188,
+    "h": 106.45751953125
+   },
+   "mark": null,
+   "target": "#bJump",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4600765647609,
+     "front": true
+    },
+    {
+     "x": 389.60837297459057,
+     "y": 661.9774169447091,
+     "front": true
+    }
+   ],
+   "picture": "lesson-jump.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "dash": {
+   "cur": "dash",
+   "si": 0,
+   "words": "Tap Dash for a quick rush forward.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 227.07286071777344,
+    "y": 820.0728759765625,
+    "w": 77.85429382324219,
+    "h": 77.85430908203125
+   },
+   "mark": null,
+   "target": "#bDash",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4600765647609,
+     "front": true
+    },
+    {
+     "x": 389.60837297459057,
+     "y": 661.9774169447091,
+     "front": true
+    }
+   ],
+   "picture": "lesson-dash.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "swap": {
+   "cur": "swap",
+   "si": 0,
+   "words": "This button shows who you are playing: tap it to play as Kore.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 275.970703125,
+    "y": 1.977590560913086,
+    "w": 68.05859375,
+    "h": 52.04481506347656
+   },
+   "mark": null,
+   "target": "#bSwap",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4600765647609,
+     "front": true
+    },
+    {
+     "x": 389.60837297459057,
+     "y": 661.9774169447091,
+     "front": true
+    }
+   ],
+   "picture": "lesson-swap.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "altar": {
+   "cur": "altar",
+   "si": 0,
+   "words": "Your altar is set at a camp altar: walk to the marked one.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": null,
+   "mark": {
+    "x": 12.380010604858398,
+    "y": 352.3800048828125,
+    "w": 55.23997497558594,
+    "h": 55.239990234375
+   },
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4836576818434,
+     "front": true
+    },
+    {
+     "x": -1213.486210794137,
+     "y": 689.5328699685757,
+     "front": true
+    }
+   ],
+   "picture": "lesson-altar.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "learning": {
+   "cur": "learning",
+   "si": 0,
+   "words": "Tap Gear to see your level and what each witch is learning.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 205.5707244873047,
+    "y": -0.9103565216064453,
+    "w": 78.37416076660156,
+    "h": 57.820709228515625
+   },
+   "mark": null,
+   "target": "#bGear",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4605123920924,
+     "front": true
+    },
+    {
+     "x": -696.2204633991942,
+     "y": 679.3871148863742,
+     "front": true
+    }
+   ],
+   "picture": "lesson-learning.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "take": {
+   "cur": "take",
+   "si": 0,
+   "words": "Something waits here: tap Take.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 134.74363708496094,
+    "y": 648.044677734375,
+    "w": 278.3876953125,
+    "h": 73.91064453125
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 545.9362224136513,
+     "front": true
+    },
+    {
+     "x": 634.2946728863603,
+     "y": 680.0462946852783,
+     "front": true
+    }
+   ],
+   "picture": "lesson-take.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "shrine": {
+   "cur": "shrine",
+   "si": 0,
+   "words": "A sleeping shrine: tap Kindle the shrine for XP.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 199.397216796875,
+    "y": 650.9339599609375,
+    "w": 202.79931640625,
+    "h": 68.132080078125
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 541.2377429775835,
+     "front": true
+    },
+    {
+     "x": 573.0897726863484,
+     "y": 712.1237313786997,
+     "front": true
+    }
+   ],
+   "picture": "lesson-shrine.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "chooser": {
+   "cur": "chooser",
+   "si": 0,
+   "words": "The small button beside Cast shows the spell in her hand: tap it.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 227.26588439941406,
+    "y": 752.7218627929688,
+    "w": 85.96821594238281,
+    "h": 60.55621337890625
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.4415611128541,
+     "front": true
+    },
+    {
+     "x": 596.6506065823743,
+     "y": 706.070896323819,
+     "front": true
+    }
+   ],
+   "picture": "lesson-chooser.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "castShrine": {
+   "cur": "castShrine",
+   "si": 0,
+   "words": "A bolt that strikes a sleeping shrine kindles it: choose Starbolt (for Kore, Jest Sparks).",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 199.36428833007812,
+    "y": 751.9503173828125,
+    "w": 116.34957885742188,
+    "h": 62.09930419921875
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 543.2204072090163,
+     "front": true
+    },
+    {
+     "x": 300.16409681926564,
+     "y": 401.39081655425804,
+     "front": true
+    }
+   ],
+   "picture": "lesson-castShrine.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rite": {
+   "cur": "rite",
+   "si": 0,
+   "words": "This shrine holds a rite, a small puzzle: tap Begin the rite.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 224.81541442871094,
+    "y": 648.8546752929688,
+    "w": 182.60353088378906,
+    "h": 72.29058837890625
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000182,
+     "y": 541.7826736572532,
+     "front": true
+    },
+    {
+     "x": 606.5177118164868,
+     "y": 669.775514052544,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rite.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "learned": {
+   "cur": "learned",
+   "si": 0,
+   "words": "Lunar Mend is hers for good now: keep its piece for its strength, or make room for another.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.999999999997,
+     "y": 542.4509096256928,
+     "front": true
+    },
+    {
+     "x": 599.3934402224817,
+     "y": 684.695915609125,
+     "front": true
+    }
+   ],
+   "picture": "lesson-learned.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "level": {
+   "cur": "level",
+   "si": 0,
+   "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.99999999999963,
+     "y": 542.459923232838,
+     "front": true
+    },
+    {
+     "x": 599.2309220876682,
+     "y": 684.9426473612094,
+     "front": true
+    }
+   ],
+   "picture": "lesson-level.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "barStop": {
+   "cur": "barStop",
+   "si": 0,
+   "words": "On Home Isle the bar stops at level 3: light the great altar to grow, and it asks for three rites.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000054,
+     "y": 542.4600739895527,
+     "front": true
+    },
+    {
+     "x": 599.2281799168428,
+     "y": 684.9467899307449,
+     "front": true
+    }
+   ],
+   "picture": "lesson-barStop.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rest": {
+   "cur": "rest",
+   "si": 0,
+   "words": "Tap Rest: her light comes back and the game is saved.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 301.0184631347656,
+    "y": 648.8529052734375,
+    "w": 104.07247924804688,
+    "h": 72.29425048828125
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.9999999999998,
+     "y": 542.1176206497536,
+     "front": true
+    },
+    {
+     "x": 589.1326064683897,
+     "y": 655.261088416661,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rest.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "wear": {
+   "cur": "wear",
+   "si": 0,
+   "words": "Tap Gear to wear what you found.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 205.9398956298828,
+    "y": -0.63800048828125,
+    "w": 77.63581848144531,
+    "h": 57.2760009765625
+   },
+   "mark": null,
+   "target": "#bGear",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.99999999999983,
+     "y": 542.4556146769974,
+     "front": true
+    },
+    {
+     "x": 602.8419595416738,
+     "y": 648.7327532066641,
+     "front": true
+    }
+   ],
+   "picture": "lesson-wear.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "passive": {
+   "cur": "passive",
+   "si": 0,
+   "words": "A passive burns flames from your altar's candles: tap its switch to light it, and if the flames run short it says so.",
+   "card": {
+    "x": 36,
+    "y": 130,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": {
+    "x": -5.733917236328125,
+    "y": 469.8251037597656,
+    "w": 423.46783447265625,
+    "h": 94.52169799804688
+   },
+   "mark": null,
+   "target": "#gearView .gr-sw",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.9999999999998,
+     "y": 542.4591165695119,
+     "front": true
+    },
+    {
+     "x": 603.0067325607405,
+     "y": 648.6389247119727,
+     "front": true
+    }
+   ],
+   "picture": "lesson-passive.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "weave": {
+   "cur": "weave",
+   "si": 0,
+   "words": "At a camp altar you can weave two pieces into one, or lay a piece on the altar for a gift kept for good.",
+   "card": {
+    "x": 36,
+    "y": 351,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": {
+    "x": -5.731719970703125,
+    "y": 216.4613800048828,
+    "w": 423.46343994140625,
+    "h": 70.57725524902344
+   },
+   "mark": null,
+   "target": "#gearView [data-act=toWeave]",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000045,
+     "y": 542.4600669005911,
+     "front": true
+    },
+    {
+     "x": 603.0515839624203,
+     "y": 648.613307129827,
+     "front": true
+    }
+   ],
+   "picture": "lesson-weave.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "updraft": {
+   "cur": "updraft",
+   "si": 0,
+   "words": "An updraft carries her up: at the top, tap Jump to Moonleap.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 300.2501220703125,
+    "y": 801.2501220703125,
+    "w": 107.499755859375,
+    "h": 107.499755859375
+   },
+   "mark": null,
+   "target": "#bJump",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.0000000000003,
+     "y": 520.2194169525801,
+     "front": true
+    },
+    {
+     "x": 445.5014491437587,
+     "y": 800.0553343063183,
+     "front": true
+    }
+   ],
+   "picture": "lesson-updraft.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "basket": {
+   "cur": "basket",
+   "si": 0,
+   "words": "The Basket of yarn lends Kore a bridge of thread: take it to a camp altar.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": null,
+   "mark": {
+    "x": 10.260074615478516,
+    "y": 345.26007080078125,
+    "w": 59.479854583740234,
+    "h": 59.4798583984375
+   },
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000134,
+     "y": 526.2233198287441,
+     "front": true
+    },
+    {
+     "x": 957.1127232481597,
+     "y": 297.5258074539893,
+     "front": true
+    }
+   ],
+   "picture": "lesson-basket.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "climb": {
+   "cur": "climb",
+   "si": 1,
+   "words": "The bridge is Kore's: tap the Io button to play as Kore.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 272.1083679199219,
+    "y": -0.9759445190429688,
+    "w": 75.78323364257812,
+    "h": 57.95188903808594
+   },
+   "mark": null,
+   "target": "#bSwap",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.9999999999996,
+     "y": 536.0317873352773,
+     "front": true
+    },
+    {
+     "x": 48.282768761756635,
+     "y": 263.2103944080711,
+     "front": false
+    }
+   ],
+   "picture": "lesson-climb.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "fell": {
+   "cur": "fell",
+   "si": 0,
+   "words": "She is falling: hold Jump to glide down gently.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 305.9898376464844,
+    "y": 806.9898681640625,
+    "w": 96.02029418945312,
+    "h": 96.02032470703125
+   },
+   "mark": null,
+   "target": "#bJump",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000037,
+     "y": 535.3226955259423,
+     "front": true
+    },
+    {
+     "x": -29598.07196427284,
+     "y": -374096.567299329,
+     "front": false
+    }
+   ],
+   "picture": "lesson-fell.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "island": {
+   "cur": "island",
+   "si": 0,
+   "words": "Look up: high above the Sky Garden an island glimmers gold, and something waits on it.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": {
+    "x": 176.26004028320312,
+    "y": 428.2600402832031,
+    "w": 59.47993469238281,
+    "h": 59.479949951171875
+   },
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000134,
+     "y": 2946.1532400584474,
+     "front": true
+    },
+    {
+     "x": 647.1158610106376,
+     "y": 2743.373779958645,
+     "front": true
+    }
+   ],
+   "picture": "lesson-island.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rite:lanternSight": {
+   "cur": "rite:lanternSight",
+   "si": 0,
+   "words": "Lantern Sight is yours: pick it beside Cast.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 200.51722717285156,
+    "y": 752.5657348632812,
+    "w": 114.04368591308594,
+    "h": 60.86859130859375
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.99999999999903,
+     "y": 541.7831515421367,
+     "front": true
+    },
+    {
+     "x": 355.6753350258981,
+     "y": 621.5142536063834,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rite-lanternSight.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rite:windcall": {
+   "cur": "rite:windcall",
+   "si": 0,
+   "words": "Windcall is yours: pick it beside Cast.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 198.79400634765625,
+    "y": 751.64599609375,
+    "w": 117.4901123046875,
+    "h": 62.70806884765625
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000077,
+     "y": 542.0601385532407,
+     "front": true
+    },
+    {
+     "x": 356.31375225747,
+     "y": 622.1924671005664,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rite-windcall.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rite:moonstep": {
+   "cur": "rite:moonstep",
+   "si": 0,
+   "words": "Moonstep is yours: pick it beside Cast.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 199.9890899658203,
+    "y": 752.2838134765625,
+    "w": 115.09992980957031,
+    "h": 61.432373046875
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.3075128885158,
+     "front": true
+    },
+    {
+     "x": 599.5273860333947,
+     "y": 672.4430349366903,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rite-moonstep.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rite:starfold": {
+   "cur": "rite:starfold",
+   "si": 0,
+   "words": "Starfold is yours: pick it beside Cast.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 205.06729125976562,
+    "y": 754.9942016601562,
+    "w": 104.94351196289062,
+    "h": 56.01153564453125
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.3499258149458,
+     "front": true
+    },
+    {
+     "x": 599.8320682364947,
+     "y": 672.6033945894187,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rite-starfold.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "rite:vinecall": {
+   "cur": "rite:vinecall",
+   "si": 0,
+   "words": "Vinecall is yours: pick it beside Cast.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 200.2378692626953,
+    "y": 752.4166259765625,
+    "w": 114.60240173339844,
+    "h": 61.16680908203125
+   },
+   "mark": null,
+   "target": "#bSpell",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206,
+     "y": 542.3743677491359,
+     "front": true
+    },
+    {
+     "x": 600.0077282061455,
+     "y": 672.6958447564596,
+     "front": true
+    }
+   ],
+   "picture": "lesson-rite-vinecall.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "great": {
+   "cur": "great",
+   "si": 0,
+   "words": "The great altar: tap the button to stand your candles in its holders.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 172.51136779785156,
+    "y": 647.0398559570312,
+    "w": 242.11790466308594,
+    "h": 75.92022705078125
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.99999999999983,
+     "y": 542.3949296612825,
+     "front": true
+    },
+    {
+     "x": 594.3560286087516,
+     "y": 727.8911907787735,
+     "front": true
+    }
+   ],
+   "picture": "lesson-great.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "greatLit": {
+   "cur": "greatLit",
+   "si": 0,
+   "words": "Your altar has grown to 6 places and 4 candles, and three candles can now stand together as one.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 205.99999999999972,
+     "y": 542.4002914354609,
+     "front": true
+    },
+    {
+     "x": 594.393511804356,
+     "y": 727.9165548278305,
+     "front": true
+    }
+   ],
+   "picture": "lesson-greatLit.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "wind": {
+   "cur": "wind",
+   "si": 0,
+   "words": "A strong wind off the sea holds the witches on the island until the great altar is lit.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.00000000000017,
+     "y": 542.4048001857553,
+     "front": true
+    },
+    {
+     "x": 618.5055058724037,
+     "y": 499.1203356105119,
+     "front": true
+    }
+   ],
+   "picture": "lesson-wind.jpg",
+   "covers": [],
+   "coversWitch": false
+  },
+  "wayOut": {
+   "cur": "wayOut",
+   "si": 0,
+   "words": "The wind has eased here: from the shore, Jump, Jump again, and glide out over the sea.",
+   "card": {
+    "x": 36,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 301.5751953125,
+    "y": 802.5751953125,
+    "w": 104.849609375,
+    "h": 104.849609375
+   },
+   "mark": null,
+   "target": "#bJump",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 206.0000000000039,
+     "y": 542.4065165244062,
+     "front": true
+    },
+    {
+     "x": -1285.2458530865633,
+     "y": -1869.0731471357683,
+     "front": false
+    }
+   ],
+   "picture": "lesson-wayOut.jpg",
+   "covers": [],
+   "coversWitch": false
+  }
+ },
+ "think": {
+  "frameMedian": 14.299999998882413,
+  "frame95": 23.699999999254942,
+  "lessonsMedian": 0,
+  "lessons95": 0.10000000149011612
+ },
+ "summary": "38 of 38 checks pass"
+}

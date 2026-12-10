@@ -17,7 +17,7 @@
    ]
   },
   {
-   "name": "Io: jump, Moonleap and glide from the garden's highest floor (from the garden, 90.7 m): up to 113.8 m (113.8 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "name": "Io: jump, Moonleap and glide from the garden's highest floor (from the garden, 90.7 m): up to 113.8 m (113.8 m within 40 m of it); the island stands at 175.1 m; she does not land on it",
    "pass": true,
    "got": {
     "kind": "leap",
@@ -29,31 +29,35 @@
    }
   },
   {
-   "name": "Io: the garden's updraft well, Moonleap, Vinecall, Moonleap, Starfold twice (from the garden's updraft well): up to 170.9 m (170.9 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "name": "Io: the garden's updraft well, Moonleap, Vinecall, Moonleap, Starfold twice (from the garden's updraft well): up to 132.5 m (132.5 m within 40 m of it); the island stands at 175.1 m; she does not land on it (vinecall refused)",
    "pass": true,
    "got": {
     "kind": "well",
-    "maxY": 170.9,
+    "maxY": 132.5,
     "onIsland": false,
-    "said": [],
+    "said": [
+     "vinecall refused"
+    ],
     "from": "the garden's updraft well",
-    "maxNear": 170.92052769357116
+    "maxNear": 132.50297213801565
    }
   },
   {
-   "name": "Io: Windcall on the garden, ride it, Moonleap, Vinecall, Moonleap, Starfold twice (from the garden, 90.7 m): up to 181.6 m (181.6 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "name": "Io: Windcall on the garden, ride it, Moonleap, Vinecall, Moonleap, Starfold twice (from the garden, 90.7 m): up to 143.2 m (143.2 m within 40 m of it); the island stands at 175.1 m; she does not land on it (vinecall refused)",
    "pass": true,
    "got": {
     "kind": "windcall",
-    "maxY": 181.6,
+    "maxY": 143.2,
     "onIsland": false,
-    "said": [],
-    "maxNear": 181.58672456967486,
+    "said": [
+     "vinecall refused"
+    ],
+    "maxNear": 143.16916901411935,
     "from": "the garden, 90.7 m"
    }
   },
   {
-   "name": "Io: Windcall cast in the air at the top of a leap (from the garden, 90.7 m): up to 113.8 m (113.8 m within 40 m of it); the island stands at 220.1 m; she does not land on it (windcall refused)",
+   "name": "Io: Windcall cast in the air at the top of a leap (from the garden, 90.7 m): up to 113.8 m (113.8 m within 40 m of it); the island stands at 175.1 m; she does not land on it (windcall refused)",
    "pass": true,
    "got": {
     "kind": "windcallAir",
@@ -67,23 +71,25 @@
    }
   },
   {
-   "name": "Io: the highest ground on the island (the rim): Windcall, Moonleap, Vinecall, Moonleap, Starfold twice, then glide to it (from the rim, 108.1 m, 325 m from the island): up to 198.9 m (169.7 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "name": "Io: the highest ground on the island (the rim): Windcall, Moonleap, Vinecall, Moonleap, Starfold twice, then glide to it (from the rim, 108.1 m, 325 m from the island): up to 160.5 m (123.1 m within 40 m of it); the island stands at 175.1 m; she does not land on it (vinecall refused)",
    "pass": true,
    "got": {
     "kind": "rim",
-    "maxY": 198.9,
+    "maxY": 160.5,
     "onIsland": false,
-    "said": [],
+    "said": [
+     "vinecall refused"
+    ],
     "from": "the rim, 108.1 m, 325 m from the island",
-    "maxNear": 169.66693951465763
+    "maxNear": 123.08938395910172
    }
   },
   {
-   "name": "Io's best: 198.9 m; the island 220.1 m: 21.2 m clear above it",
+   "name": "Io's best: 160.5 m; the island 175.1 m: 14.6 m clear above it",
    "pass": true,
    "got": [
-    198.9,
-    220.11579669717247
+    160.5,
+    175.11579669717247
    ]
   },
   {
@@ -99,30 +105,26 @@
    ]
   },
   {
-   "name": "Kore, by touch (joystick, Jump, Cast): 5 bridges (standing at [113.5, 136.2, 158.9, 181.5, 204.2] m), 32 s from the garden (90.8 m) to the island (220.1 m)",
+   "name": "Kore, by touch (joystick, Jump, Cast): 3 bridges (standing at [113.5, 136.2, 158.9] m), 20 s from the garden (90.8 m) to the island (175.1 m)",
    "pass": true,
    "got": {
-    "casts": 5,
+    "casts": 3,
     "bridges": [
      113.5,
      136.2,
-     158.9,
-     181.5,
-     204.2
+     158.9
     ],
     "castBeforeReady": [
      false,
      false,
-     false,
-     false,
      false
     ],
-    "seconds": 32.2,
+    "seconds": 20.0,
     "from": 90.8,
     "end": {
-     "y": 220.60776564940355,
+     "y": 175.61369086507196,
      "onIsland": true,
-     "t": 310.60000000003146
+     "t": 288.3000000000137
     }
    }
   },
@@ -135,6 +137,41 @@
    "name": "the Splintered shards are taken (they teach Kore's Last Laugh)",
    "pass": true,
    "got": null
+  },
+  {
+   "name": "Kore: the garden's updraft well, Moonleap at its top, then Threadbridge at 131.9 m: refused (no bridge spun after a lift)",
+   "pass": true,
+   "got": {
+    "y": 131.9,
+    "bridge": false
+   }
+  },
+  {
+   "name": "Kore: Windcall on the garden, ride it, Moonleap, then Threadbridge at 142.8 m: refused (no bridge spun after a lift)",
+   "pass": true,
+   "got": {
+    "y": 142.8,
+    "bridge": false
+   }
+  },
+  {
+   "name": "Kore: Vinecall on the garden, Moonleap at its top, then Threadbridge at 142.8 m: refused (no bridge spun after a lift)",
+   "pass": true,
+   "got": {
+    "y": 142.8,
+    "bridge": false
+   }
+  },
+  {
+   "name": "Kore standing on her bridge (113.7 m): Windcall and Vinecall refused (they rise only from the land)",
+   "pass": true,
+   "got": {
+    "y": 113.7,
+    "cast": true,
+    "standing": true,
+    "windcall": false,
+    "vinecall": false
+   }
   },
   {
    "name": "0 page errors",
@@ -158,18 +195,22 @@
   },
   "well": {
    "kind": "well",
-   "maxY": 170.9,
+   "maxY": 132.5,
    "onIsland": false,
-   "said": [],
+   "said": [
+    "vinecall refused"
+   ],
    "from": "the garden's updraft well",
-   "maxNear": 170.92052769357116
+   "maxNear": 132.50297213801565
   },
   "windcall": {
    "kind": "windcall",
-   "maxY": 181.6,
+   "maxY": 143.2,
    "onIsland": false,
-   "said": [],
-   "maxNear": 181.58672456967486,
+   "said": [
+    "vinecall refused"
+   ],
+   "maxNear": 143.16916901411935,
    "from": "the garden, 90.7 m"
   },
   "windcallAir": {
@@ -184,54 +225,79 @@
   },
   "rim": {
    "kind": "rim",
-   "maxY": 198.9,
+   "maxY": 160.5,
    "onIsland": false,
-   "said": [],
+   "said": [
+    "vinecall refused"
+   ],
    "from": "the rim, 108.1 m, 325 m from the island",
-   "maxNear": 169.66693951465763
+   "maxNear": 123.08938395910172
   }
  },
  "island": {
   "x": 57.58710006790075,
   "z": 85.35115724955831,
-  "y": 220.11579669717247,
-  "bottom": 205.94005550149376,
+  "y": 175.11579669717247,
+  "bottom": 160.94005550149376,
   "r": 9
  },
- "ioBest": 198.9,
+ "ioBest": 160.5,
  "waitFrames": [
   0,
-  102,
-  102,
   102,
   102,
   0,
   0
  ],
  "kore": {
-  "casts": 5,
+  "casts": 3,
   "bridges": [
    113.5,
    136.2,
-   158.9,
-   181.5,
-   204.2
+   158.9
   ],
   "castBeforeReady": [
    false,
    false,
-   false,
-   false,
    false
   ],
-  "seconds": 32.2,
+  "seconds": 20.0,
   "from": 90.8,
   "end": {
-   "y": 220.60776564940355,
+   "y": 175.61369086507196,
    "onIsland": true,
-   "t": 310.60000000003146
+   "t": 288.3000000000137
   }
  },
- "ioPictureY": 130.09454571382406,
- "summary": "13 of 13 checks pass"
+ "koreShortcuts": {
+  "cast": [
+   "threadbridge:null",
+   "threadbridge:null",
+   "threadbridge:null",
+   "threadbridge:threadbridge",
+   "windcall:null",
+   "vinecall:null"
+  ],
+  "well": {
+   "y": 131.9,
+   "bridge": false
+  },
+  "windcall": {
+   "y": 142.8,
+   "bridge": false
+  },
+  "vinecall": {
+   "y": 142.8,
+   "bridge": false
+  },
+  "onBridge": {
+   "y": 113.7,
+   "cast": true,
+   "standing": true,
+   "windcall": false,
+   "vinecall": false
+  }
+ },
+ "ioPictureY": 114.10983917204099,
+ "summary": "17 of 17 checks pass"
 }

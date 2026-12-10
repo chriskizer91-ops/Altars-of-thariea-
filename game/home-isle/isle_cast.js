@@ -88,8 +88,11 @@ export class IsleCast {
     let say = null;
     if (A.kind === 'field') {
       if (A.fromGround && !w.ground) { this.g.say(`${A.name} rises only from the ground under her feet.`, 2400); return null; }      // Dec 9: a proposal (abilities.json)
+      if (A.fromGround === 'land' && this.onBridge(w)) { this.g.say(`${A.name} rises only from the land, not from a bridge of thread.`, 2600); return null; }      // Dec 10: a proposal (abilities.json)
+      if (A.notAfterLift && w.lifted) { this.g.say(`${A.name} is spun only from a leap off her own feet, not while wind or a vine carries her.`, 3000); return null; }      // Dec 10: a proposal
       say = this.field.cast(A.field, w, fwd); if (say && say.includes('gathering again')) { this.g.say(say, 2200); return null; }
       if (A.wait != null && this.field.cd[A.field] > A.wait) this.field.cd[A.field] = A.wait;      // Dec 9: this game's wait, a proposal (abilities.json)
+      if (A.lifts) w.lifted = true;      // Dec 10: carried by her own wind or vine (no bridge until she stands again)
     }
     else if (id === 'jestSparks') {
       w.cd.cast = 0.42; const tgt = this.target(w, fwd);
@@ -109,11 +112,20 @@ export class IsleCast {
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
     this.events.push({ t: S.t, id, who: w.kind });
+    { const L = this.g.lessons; if (L) { L.emit('castAny'); L.emit('cast:' + id); if (!w.ground) L.emit('castAir:' + id); } }      // (step 3e: for the lessons)
     // the first time: what it is and what it does, in one clear line
     const key = w.kind + ':' + id;
     if (!this.told[key]) { this.told[key] = 1; this.g.say(`${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}). ${A.text || ''}${A.kind === 'spell' ? ' Here it kindles a shrine it strikes.' : ''}`, 5200); }
     else if (say) this.g.say(say, 3200);
     return id;
+  }
+  // Dec 10: is she standing on one of Kore's bridges (Eleven Altars' fieldspells.js bridge: centre x,z, deck height y, yaw, len, w)
+  onBridge(w) { return !!this.bridgeUnder(w); }
+  bridgeUnder(w) {
+    if (!w.ground) return null;
+    for (const b of this.field.bridges) { const dx = w.pos.x - b.x, dz = w.pos.z - b.z, s = Math.sin(b.yaw), c = Math.cos(b.yaw);
+      if (Math.abs(dx * s + dz * c) <= b.len / 2 + 0.3 && Math.abs(dx * c - dz * s) <= b.w / 2 + 0.3 && Math.abs(w.pos.y - b.y) < 0.6) return b; }
+    return null;
   }
   // the nearest sleeping shrine ahead (Eleven Altars' autoTarget: in front, within 40 m)
   target(w, fwd) {
@@ -162,11 +174,12 @@ export class IsleCast {
   }
   openList() {
     const old = document.getElementById('spellList'); if (old) { old.remove(); return; }
+    if (this.g.lessons) this.g.lessons.emit('spellList');
     const w = this.p.player(), L = this.list(w.kind), cur = this.current(), R = this.R;
     const d = document.createElement('div'); d.id = 'spellList';
     d.innerHTML = L.map((id, i) => `<button data-sp="${id}" class="${id === cur ? 'on' : ''}">${R.D.abilities[id].name}<small>${this.from(w.kind, id)}${this.cdLeft(id) ? ' · gathering' : ''}</small></button>`).join('') || '<p style="margin:8px;color:#cdbbe0">Nothing to cast yet.</p>';
     for (const ev of ['touchstart', 'mousedown']) d.addEventListener(ev, e => e.stopPropagation());
-    d.addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b) { this.pick(b.dataset.sp); d.remove(); } });
+    d.addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b) { this.pick(b.dataset.sp); d.remove(); if (this.g.lessons) { this.g.lessons.emit('pick'); this.g.lessons.emit('pick:' + b.dataset.sp); } } });
     document.body.appendChild(d);
   }
   cdLeft(id) { const A = this.R.D.abilities[id]; return A.kind === 'field' ? !this.field.ready(A.field) : false; }

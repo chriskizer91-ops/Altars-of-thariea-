@@ -10,7 +10,7 @@ import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
 HERE = os.path.dirname(os.path.abspath(__file__))
-SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-3d', 'screenshots'); os.makedirs(SH, exist_ok=True)
+SH = os.environ.get('ALTARS_SHOTS') or os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-3e', 'screenshots'); os.makedirs(SH, exist_ok=True)
 res = {'checks': [], 'io': {}}
 def check(name, ok, got=None):
     res['checks'].append({'name': name, 'pass': bool(ok), 'got': got}); print(('ok  ' if ok else 'FAIL') + ' ' + name, '' if ok else got, flush=True)
@@ -125,7 +125,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&level=4&have=all
     touch('touchEnd', 1)
     end = T("() => { const M = __M(), d = %s, p = M.player; return { y: p.pos.y, onIsland: p.ground && Math.abs(p.pos.y - d.y) < 2 && Math.hypot(p.pos.x - d.x, p.pos.z - d.z) < 12, t: M.S.t }; }" % D5)
     res['kore'] = {'casts': casts, 'bridges': steps, 'castBeforeReady': waited, 'seconds': round(end['t'] - start['t'], 1), 'from': round(start['y'], 1), 'end': end}
-    check('Kore, by touch (joystick, Jump, Cast): %d bridges (standing at %s m), %.0f s from the garden (%.1f m) to the island (%.1f m)' % (casts, steps, end['t'] - start['t'], start['y'], isl['y']), end['onIsland'] and not any(waited), res['kore'])
+    check('Kore, by touch (joystick, Jump, Cast): %d bridges (standing at %s m), %.0f s from the garden (%.1f m) to the island (%.1f m)' % (casts, steps, end['t'] - start['t'], start['y'], isl['y']), end['onIsland'] and not any(waited) and casts == int(os.environ.get('ALTARS_BRIDGES', '3')), res['kore'])
     T(QUIET); T("() => { const M = __M(); M.S.camPitch = 0.3; M.S.camDist = 7; M.S.snap = true; }"); shot('4-kore-on-the-island', 4)
     # ---------------------------------------------------------------- 3. what waits there
     T("() => { const G = __M().growth, f = G.finds.find(f => f.id === 'splinteredShards'); if (G.taken.has(f)) { G.taken.delete(f); G.st.held.splinteredShards = Math.max(0, (G.st.held.splinteredShards || 0) - 1); } }")      # (?have=all took it; put it back for the test)
@@ -136,6 +136,32 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&level=4&have=all
     m.pg.tap('#gAct'); frames(6)
     check("the Splintered shards are taken (they teach Kore's Last Laugh)", (T("() => __M().growth.st.held.splinteredShards") or 0) >= 1)
     T("() => { const M = __M(), d = %s, g = %s, u = Math.atan2(g.x - d.x, g.z - d.z), x = d.x + Math.sin(u) * (d.r - 1), z = d.z + Math.cos(u) * (d.r - 1); M.S.freeCam = { pos: [x, d.y + 2.5, z], look: [g.x, g.y, g.z] }; M.S.hideWitches = true; }" % (D5, GARDEN)); shot('6-view-down', 4); T("() => { __M().S.hideWitches = false; }"); m.nofree()
+    # ---------------------------------------------------------------- 2b. Kore's shortcuts (Dec 10): each would save a bridge; each must be refused
+    tries = T(r"""() => { const M = __M(), p = M.player, C = M.cast, g = %s, d = %s; const out = {};
+      const go = (n, jump) => { for (let i = 0; i < n; i++) { M.input.keys = {}; M.input.jump = jump; M.frame(1 / 30); } };
+      const toTop = () => { let k = 0; while (p.vy > 0.3 && k++ < 400) go(1, false); };
+      const moonleap = () => { go(1, false); go(1, true); go(1, false); };
+      const cast = id => { C.pick(id); if (p.cd) p.cd.cast = 0; C.field.cd = {}; return C.cast(); };
+      const stand = () => { const x = g.x + 12, z = g.z; p.pos.set(x, M.solids.floor(x, 200, z, 0.5, 200), z); p.vy = 0; p.ground = true; p.soar = false; p.flyV = null; for (const b of C.field.bridges) b.t = 0; go(4, false); return p.pos.y; };
+      for (const id of ['windcall', 'vinecall']) if (!M.growth.st.witches.kore.learned.includes(id)) M.growth.st.witches.kore.learned.push(id);      // (as if she had solved those rites)
+      const cast0 = cast; const casted = id => { const r = cast0(id); out.cast = out.cast || []; out.cast.push(id + ':' + r); return r === id; };
+      M.S.noDraw = true;
+      // the garden's updraft well, Moonleap at its top, then Threadbridge
+      { const w = M.marks.wells.find(w => w.of === 'garden'); p.pos.set(w.x, w.y0 + 0.5, w.z); p.vy = 0; p.ground = true; go(2, false); let k = 0; while ((p.vy > 0.2 || p.pos.y < w.top - 4) && k++ < 1200) go(1, false); moonleap(); let j = 0; while (p.vy > 4 && j++ < 200) go(1, false);
+        out.well = { y: +p.pos.y.toFixed(1), bridge: casted('threadbridge') }; }
+      // Windcall on the garden, ride it, Moonleap, then Threadbridge
+      { const h = stand(); cast('windcall'); let k = 0; while (k++ < 300 && !(p.pos.y > h + 26 && p.vy < 2)) go(1, false); moonleap(); let j = 0; while (p.vy > 4 && j++ < 200) go(1, false); out.windcall = { y: +p.pos.y.toFixed(1), bridge: casted('threadbridge') }; }
+      // Vinecall on the garden, Moonleap at its top, then Threadbridge
+      { stand(); cast('vinecall'); toTop(); moonleap(); let j = 0; while (p.vy > 4 && j++ < 200) go(1, false); out.vinecall = { y: +p.pos.y.toFixed(1), bridge: casted('threadbridge') }; }
+      // standing on a bridge: Windcall, Vinecall
+      { stand(); go(1, true); go(1, false); toTop(); moonleap(); let j = 0; while (p.vy > 4 && j++ < 200) go(1, false); const b = casted('threadbridge'); let k = 0; while (!p.ground && k++ < 400) { M.input.keys = { KeyW: true }; M.input.jump = p.vy < 0; M.frame(1 / 30); }
+        M.input.keys = {}; M.input.jump = false; go(3, false); const on = C.onBridge(p); out.onBridge = { y: +p.pos.y.toFixed(1), cast: !!b, standing: on, windcall: casted('windcall'), vinecall: casted('vinecall') }; }
+      M.S.noDraw = false; M.input.keys = {}; M.input.jump = false; return out; }""" % (GARDEN, D5))
+    res['koreShortcuts'] = tries
+    for k, label in (('well', "the garden's updraft well, Moonleap at its top"), ('windcall', 'Windcall on the garden, ride it, Moonleap'), ('vinecall', 'Vinecall on the garden, Moonleap at its top')):
+        check('Kore: %s, then Threadbridge at %.1f m: refused (no bridge spun after a lift)' % (label, tries[k]['y']), not tries[k]['bridge'], tries[k])
+    ob = tries['onBridge']
+    check('Kore standing on her bridge (%.1f m): Windcall and Vinecall refused (they rise only from the land)' % ob['y'], ob['cast'] and ob['standing'] and not ob['windcall'] and not ob['vinecall'], ob)
     # ---------------------------------------------------------------- a picture of the stair part way (two bridges, by touch)
     T(KORE_START); touch('touchStart', 1, *joy); touch('touchMove', 1, joy[0], joy[1] - 50)
     stair_step(); stair_step(turn=True); touch('touchEnd', 1)

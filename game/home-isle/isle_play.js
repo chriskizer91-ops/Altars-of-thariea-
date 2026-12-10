@@ -41,6 +41,7 @@ import { islePlace } from './isle_place.js';
 import { openSea } from './isle_sea.js';
 import { IsleMarks } from './isle_marks.js';          // Altars (step 2): the landmarks
 import { IsleGrowth } from './isle_growth.js';
+import { IsleLessons } from './isle_lessons.js';     // Altars (step 3e): the lessons
 import { IsleCast } from './isle_cast.js';            // Altars (step 3b, stage B): casting in the world        // Altars (step 3): the altar: XP, levels, altar pieces, gear
 import DATA from './isle_data.js';
 
@@ -71,7 +72,7 @@ function animateWitch(m, ...a) {
 // the panel's settings after a reload it made itself (its Trees switch): '#panel:' and the settings, in the address
 function panelHash() { try { const m = /^#panel:(.*)$/.exec(location.hash); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (_) { return null; } }
 
-let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth, cast = null;
+let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth, cast = null, lessons = null;
 const S = { started: false, paused: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.22, camDist: 6.5, talk: 0, talking: false };
 const input = { x: 0, y: 0, jump: false, keys: {} };
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n));
@@ -140,6 +141,10 @@ async function start(preset) {
   growth.build();
   cast = growth.cast = new IsleCast({ scene, world, solids, marks, parts, camera, renderer, U, S, input, WL, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally }, growth);
   if (growth.savedCast) { cast.load(growth.savedCast); cast.told = { ...growth.savedCastTold }; }
+  // Altars (step 3e): the lessons (on for players; in the tests only with &lessons)
+  lessons = growth.lessons = new IsleLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
+  lessons.load(growth.savedLessons, !!growth.loaded);
+  if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -218,7 +223,7 @@ function bindInput() {
   $('#bSwap').addEventListener('click', swap);
   $('#stats').addEventListener('click', () => { if (PANEL) PANEL.toggle(); else $('#stats').classList.toggle('more'); });   // Altars (panel): the numbers open the test panel (Tab still shows the little extra line)
 }
-function swap() { if (S.talking || S.panelBusy) return; [player, ally] = [ally, player]; $('#bSwap').textContent = player.kind === 'io' ? 'Io' : 'Kore'; toast(player.kind === 'io' ? 'Io' : 'Kore', 1200); }
+function swap() { if (S.talking || S.panelBusy) return; [player, ally] = [ally, player]; LES('swap'); $('#bSwap').textContent = player.kind === 'io' ? 'Io' : 'Kore'; toast(player.kind === 'io' ? 'Io' : 'Kore', 1200); }
 function look(dx, dy) { if (S.talking || S.panelBusy) return; S.camYaw -= dx * 0.0042; S.camPitch = Math.max(-0.35, Math.min(1.25, S.camPitch + dy * 0.0035)); }
 function camFwd() { return V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)); }
 function moveVec() {
@@ -255,12 +260,14 @@ function setTalk(on) {
 // ---------------------------------------------------------------- moving (main.js's stepWitch, as region play.js cuts it, with main.js's structures and updrafts)
 function dash(w) {
   if (w.cd.dash > 0 || S.talking || S.panelBusy) return;
-  w.cd.dash = 1.0; w.dashT = 0.22;
+  w.cd.dash = 1.0; w.dashT = 0.22; if (w === player) LES('dash');
   let f = moveVec(); if (f.lengthSq() < 0.01) f = V3(Math.sin(w.yaw), 0, Math.cos(w.yaw));
   w.dashDir = f.normalize();
   parts.burst(w.pos.clone().add(V3(0, 1, 0)), w.kind === 'io' ? COL.io : COL.kore, 24, 3, 0.35, 0.5);
 }
+const LES = (n, d) => { if (lessons) lessons.emit(n, d); };      // Altars (step 3e): what the player did, for the lessons
 function moonleap(w) {
+  if (w === player) LES('moonleap');
   w.vy = 24; w.soar = true; w.leapUsed = true; w.ground = false;
   w.flyV = V3(Math.sin(w.yaw), 0, Math.cos(w.yaw)).multiplyScalar(Math.max(4, w.speed));
   const c1 = w.kind === 'io' ? COL.ioB : COL.koreB, c2 = w.kind === 'io' ? COL.free : COL.kore;
@@ -304,14 +311,20 @@ function stepWitch(w, dt, want, jumpHeld) {
   const g = Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9, sf ?? -1e9, cast ? cast.waterFloor(w) : -1e9);
   // Altars (main.js): updraft wells: the wind lifts her, and she can Moonleap again from the top
   const up = marks.updraft(w.pos);         // Altars (step 2): the four wells (isle_marks.js)
-  if (up) { if (w.ground) { w.ground = false; w.vy = Math.max(w.vy, 5); } w.soar = true; w.leapUsed = false; w.pos.x += (up.x - w.pos.x) * Math.min(1, dt * 0.8); w.pos.z += (up.z - w.pos.z) * Math.min(1, dt * 0.8);
+  if (w === player && !up) w.inUp = false;
+  if (up) { if (w.ground) { w.ground = false; w.vy = Math.max(w.vy, 5); } w.soar = true; w.lifted = true; w.leapUsed = false; w.pos.x += (up.x - w.pos.x) * Math.min(1, dt * 0.8); w.pos.z += (up.z - w.pos.z) * Math.min(1, dt * 0.8);
+    if (w === player && !w.inUp) { w.inUp = true; LES('updraft'); }
     if (w === player && !S.windHint) { S.windHint = true; toast('An updraft! Ride it up, then hold jump to glide, or Moonleap from the top.', 4200); } }
   if (jumpHeld && w === player && !w.jumpLatch) {
     w.jumpLatch = true;
-    if (w.ground) { w.vy = 7.8; w.ground = false; parts.burst(w.pos.clone(), COL.free, 10, 2, 0.3, 0.4); }
+    if (w.ground) { w.vy = 7.8; w.ground = false; parts.burst(w.pos.clone(), COL.free, 10, 2, 0.3, 0.4); LES('jump'); }
     else if (!w.leapUsed) moonleap(w);
   }
   if (!jumpHeld) w.jumpLatch = false;
+  // Altars (step 3e): for the lessons: gliding (once a flight), and a long fall without gliding (once a fall)
+  if (w === player) { if (w.ground) { w.airTop = w.pos.y; w.glideTold = w.fellTold = false; } else { w.airTop = Math.max(w.airTop ?? w.pos.y, w.pos.y);
+    if (jumpHeld && w.vy < 0 && !w.glideTold) { w.glideTold = true; LES('glide'); }
+    if (!jumpHeld && w.vy < -6 && w.airTop - w.pos.y > 14 && !w.fellTold) { w.fellTold = true; LES('fell'); } } }
   if (!w.ground) {
     if (w.soar) {
       if (w.vy > 0) w.vy -= 13 * dt;
@@ -324,6 +337,7 @@ function stepWitch(w, dt, want, jumpHeld) {
     let gl = g; if (w.vy < 0) { const s2 = solids.floor(w.pos.x, prevY, w.pos.z, 0.15, prevY - w.pos.y + 1); if (s2 !== null) gl = Math.max(gl, s2); }
     if (w.pos.y <= gl) { if (w.soar) parts.ring(V3(w.pos.x, gl + 0.2, w.pos.z), w.kind === 'io' ? COL.ioB : COL.koreB, 40, 0.4, 6, 0.4, 0.6); w.pos.y = gl; w.ground = true; w.vy = 0; w.soar = false; w.leapUsed = false; }
   } else { if (g < w.pos.y - 0.6) { w.ground = false; w.vy = 0; } else { w.pos.y = g; w.leapUsed = false; } }
+  if (w.ground) w.lifted = false;      // Altars (Dec 10): she stands again: a bridge can be spun from her next leap
   const hs = Math.hypot(v.x, v.z); w.speed = hs;
   if (hs > 0.3 && w.m.cast <= 0.3) { const d = ((Math.atan2(v.x, v.z) - w.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; w.yaw += d * Math.min(1, dt * 12); }   // Altars (step 3): she keeps facing what she cast at a moment (main.js)
   if (hs > 1.5 && w.m.cast <= 0.3 && w.m.coven.busy && !S.talking) stopMove(w.m);      // Altars (step 3): a cure's or a strike's move stops when she runs on, so she never slides
@@ -435,6 +449,7 @@ function loop(t) { requestAnimationFrame(loop); if (!PACE.tick(t ?? performance.
 const NOW = () => performance.now();
 function frame(dt) {
   if (growth) growth.watch();          // Altars (step 3): the game goes on when the Gear screen is closed
+  if (lessons) lessons.update();       // Altars (step 3e): the lessons (also while Gear or the altar view pauses the game)
   if (S.paused) return;               // Altars: paused (step 3's staged fight): nothing moves or draws
   const T0 = PANEL ? PANEL.begin() : 0; let t1 = T0;
   S.t += dt; S.frame++; U.uTime.value = S.t;
@@ -542,6 +557,6 @@ const ISLE = window.ISLE = {
   gust: (strength = 1) => sendGust(strength),
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
-window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
+window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, lessons, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

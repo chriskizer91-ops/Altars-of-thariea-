@@ -361,8 +361,9 @@
     "rite": "bell",
     "text": "A column of wind rises where you stand. Ride it up, then glide.",
     "learn": {},
-    "fromGround": true,
-    "note": "'fromGround' is a PROPOSAL (Dec 9): Windcall rises only from ground (or a bridge) under her feet. Eleven Altars lets it be cast in the air, and cast again at the top of each column it climbs without end, so no place could be out of Io's reach."
+    "fromGround": "land",
+    "lifts": true,
+    "note": "'fromGround' is a PROPOSAL (Dec 9; Dec 10: 'land' = not from one of Kore's bridges either, so the highest island takes three bridges): Windcall rises only from the land under her feet. Eleven Altars lets it be cast in the air, and cast again at the top of each column it climbs without end, so no place could be out of Io's reach."
   },
   "moonstep": {
     "name": "Moonstep",
@@ -380,8 +381,9 @@
     "learn": {
       "kore": 60
     },
-    "note": "Dec 9 (Christopher: 'the bridge of thread is Kore's'): only the Basket of yarn teaches it, and only to Kore (hers for good at 60 XP); no rite teaches it. 'wait' 4 s is a PROPOSAL (Eleven Altars: 16 s, while its bridge holds 14 s, so bridges could not follow one another into a stair).",
-    "wait": 4
+    "note": "Dec 9 (Christopher: 'the bridge of thread is Kore's'): only the Basket of yarn teaches it, and only to Kore (hers for good at 60 XP); no rite teaches it. 'wait' 4 s is a PROPOSAL (Eleven Altars: 16 s, while its bridge holds 14 s, so bridges could not follow one another into a stair). 'notAfterLift' is a PROPOSAL (Dec 10, for 'three bridges'): a bridge is spun only from a leap off her own feet (the land or a bridge), not while an updraft, Windcall or Vinecall has carried her since she last stood; otherwise the garden's well or Windcall would save a bridge.",
+    "wait": 4,
+    "notAfterLift": true
   },
   "starfold": {
     "name": "Starfold",
@@ -396,7 +398,10 @@
     "kind": "field",
     "field": "vinecall",
     "rite": "graft",
-    "text": "A vine bursts up beneath you and throws you skyward. Once in the air.",
-    "learn": {}
+    "text": "A vine bursts up beneath you and throws you skyward, from the land under your feet.",
+    "learn": {},
+    "fromGround": "land",
+    "lifts": true,
+    "note": "'fromGround' is a PROPOSAL (Christopher, Dec 10: 'getting up to the highest island should take three Bridges'): Vinecall rises only from the land under her feet, not from one of Kore's bridges (from a bridge, Windcall or Vinecall would let her skip a bridge). Eleven Altars lets it be cast once in the air, and it lets her Moonleap again after it, which let Io climb about 35 m more."
   }
 }
