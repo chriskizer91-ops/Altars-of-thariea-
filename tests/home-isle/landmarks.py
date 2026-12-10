@@ -5,7 +5,8 @@ drawn while she moves (S.noDraw), as checks.py does. On the Phone setting.
   3. stairs: the Moonstair's and Elderhollow's stairs climbed to the top, the Wellstair's walked down to its floor and back
   4. updrafts: stepping into each well: the height reached and the seconds it took
   5. the Sky Garden: from the start, a walk to the garden's well, the ride up, the glide over and the landing: its time
-  6. the Drift: from the Moonstair's top, Moonleap and glide from island to island up to the garden
+  6. the Drift: from the Moonstair's top, Moonleap and glide from island to island up to the garden (Dec 9: islands 1 to 4,
+     then the garden; the fifth island is lifted where only Kore's bridge of thread reaches)
 Writes tests/home-isle/results-landmarks.json.   python3 -I tests/home-isle/landmarks.py"""
 import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -131,7 +132,7 @@ with Isle('phone', (480, 300)) as m:
     R['sky_garden_route'] = sg; print('garden route', {k: v for k, v in sg.items() if k not in ('trail',)}, flush=True)
     # ---------------------------------------------------------------- 6. the Drift from the Moonstair's top (Moonleap and glide)
     # from the Moonstair's top, then from each island: a Moonleap straight up, then gliding over to the next and down onto it
-    dr = m.js(r'''() => { const M = __M(), ms = M.marks.list.find(i => i.name === 'Moonstair'), isl = M.marks.list.filter(i => /^The Drift|Sky Garden/.test(i.name)), out = [];
+    dr = m.js(r'''() => { const M = __M(), ms = M.marks.list.find(i => i.name === 'Moonstair'), isl = M.marks.list.filter(i => /^The Drift|Sky Garden/.test(i.name) && i.name !== 'The Drift 5'), out = [];   // Dec 9: the fifth island is lifted (Kore's alone); the stair runs from the fourth to the garden
       __T.put(ms.x + 2, ms.z + 2, ms.y + 34.1); M.frame(1 / 30); let ok = true;
       for (const it of isl) { const top = M.solids.floor(it.x, it.y + 20, it.z, 0.5, 40) ?? it.y;
         const r = __T.fly([[it.x, it.z, { apex: true }], [it.x, it.z, { home: top }]], 40);

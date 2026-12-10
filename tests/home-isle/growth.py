@@ -208,7 +208,7 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, e
     near_place('Elderhollow'); T('() => __T3.run(70)'); log('found Elderhollow')
     s = S(); check('two landmarks: 155 XP, still level 2', s['level'] == 2 and s['xp'] == 155, [s['level'], s['xp']])
     # stage B: the great altar's three rites, solved here by the rules' own steps (each is solved through its panel in cast_rites.py)
-    T('''() => { const G = __M().growth; for (const k of ['bell', 'orrery', 'votive']) { const a = __M().marks.altars.find(a => a.spot.kind === k); a.kindled = true; G.st.rites = [...new Set([...(G.st.rites || []), k])];
+    T('''() => { const G = __M().growth; for (const k of ['basin', 'orrery', 'votive']) { const a = __M().marks.altars.find(a => a.spot.kind === k); a.kindled = true; G.st.rites = [...new Set([...(G.st.rites || []), k])];
       const id = Object.keys(G.R.D.abilities).find(i => G.R.D.abilities[i].rite === k); for (const w of ['io', 'kore']) if (!G.st.witches[w].learned.includes(id)) G.st.witches[w].learned.push(id); G.deed('solveRite', k); G.deed('lightAltar', a.name); } }''')
     s = S(); check('the three central rites (+45 XP each): level 3, the bar stopped at 180', s['level'] == 3 and s['xp'] == 180, [s['level'], s['xp']])
     T('() => __T3.run(700)')

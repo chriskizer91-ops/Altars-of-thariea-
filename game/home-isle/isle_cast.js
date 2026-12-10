@@ -86,7 +86,11 @@ export class IsleCast {
     w.cd = w.cd || {}; if (w.cd.cast > 0) return null;
     const A = this.R.D.abilities[id], fwd = V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)), from = w.pos.clone().add(V3(0, 1.35, 0)).addScaledVector(fwd, 0.45);
     let say = null;
-    if (A.kind === 'field') { say = this.field.cast(A.field, w, fwd); if (say && say.includes('gathering again')) { this.g.say(say, 2200); return null; } }
+    if (A.kind === 'field') {
+      if (A.fromGround && !w.ground) { this.g.say(`${A.name} rises only from the ground under her feet.`, 2400); return null; }      // Dec 9: a proposal (abilities.json)
+      say = this.field.cast(A.field, w, fwd); if (say && say.includes('gathering again')) { this.g.say(say, 2200); return null; }
+      if (A.wait != null && this.field.cd[A.field] > A.wait) this.field.cd[A.field] = A.wait;      // Dec 9: this game's wait, a proposal (abilities.json)
+    }
     else if (id === 'jestSparks') {
       w.cd.cast = 0.42; const tgt = this.target(w, fwd);
       for (let k = -1; k <= 1; k++) { const base = (tgt ? tgt.point().sub(from).normalize() : fwd.clone()); base.applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize();

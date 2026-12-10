@@ -66,13 +66,43 @@
    ]
   },
   {
-   "name": "Weaver's Altar: solved in the panel; the shrine kindles; threadbridge is both witches' for good; XP 180 -> 180",
+   "name": "Weaver's Altar: solved in the panel; the shrine kindles; it gives the Basket of yarn and teaches no spell; its last line: \"The shrine kindles. The Basket of yarn is yours.\"; XP 180 -> 180",
    "pass": true,
    "got": [
-    "votive",
-    "bell",
-    "basin",
-    "loom"
+    {
+     "lilacBlossom": 1,
+     "crystalCluster": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "galaxyPot": 1,
+     "brassCrescents": 1,
+     "bowlOfMoonstones": 1,
+     "potionBottle": 1,
+     "splinteredShards": 1,
+     "galaxyJar": 1,
+     "littleCrescentKnives": 1,
+     "basketOfYarn": 2
+    },
+    {
+     "io": [
+      "lanternSight",
+      "longReach",
+      "rootsnare",
+      "hearthheart",
+      "moonTithe",
+      "windcall",
+      "moonstep"
+     ],
+     "kore": [
+      "lanternSight",
+      "longReach",
+      "hearthheart",
+      "moonTithe",
+      "rootsnare",
+      "windcall",
+      "moonstep"
+     ]
+    }
    ]
   },
   {
@@ -109,11 +139,6 @@
    "name": "Windcall: a column of wind stands where she cast it",
    "pass": true,
    "got": null
-  },
-  {
-   "name": "Threadbridge: a bridge spins out ahead (a floor she can stand on: 1)",
-   "pass": true,
-   "got": 1
   },
   {
    "name": "Vinecall: the vine throws her up 12.5 m",
@@ -178,7 +203,7 @@
     75,
     120
    ],
-   "seconds": 4.4
+   "seconds": 4.9
   },
   "bell": {
    "shrine": "Briar Bell Altar",
@@ -187,7 +212,7 @@
     120,
     165
    ],
-   "seconds": 15.0
+   "seconds": 15.2
   },
   "basin": {
    "shrine": "Glasswater Altar",
@@ -196,16 +221,16 @@
     165,
     180
    ],
-   "seconds": 5.1
+   "seconds": 5.6
   },
   "loom": {
    "shrine": "Weaver's Altar",
-   "spell": "threadbridge",
+   "gives": "basketOfYarn",
+   "panelLine": "The shrine kindles. The Basket of yarn is yours.",
    "xp": [
     180,
     180
-   ],
-   "seconds": 4.0
+   ]
   },
   "orrery": {
    "shrine": "Star Orrery Altar",
@@ -214,7 +239,7 @@
     180,
     180
    ],
-   "seconds": 4.7
+   "seconds": 5.4
   },
   "graft": {
    "shrine": "Alderroot Altar",
@@ -223,7 +248,7 @@
     180,
     180
    ],
-   "seconds": 3.8
+   "seconds": 4.2
   }
  },
  "moonFrom": [
@@ -231,5 +256,5 @@
   -65,
   0
  ],
- "summary": "22 of 22 checks pass"
+ "summary": "21 of 21 checks pass"
 }

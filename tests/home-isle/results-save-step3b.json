@@ -124,7 +124,7 @@
      ],
      "saves": 0,
      "loaded": {
-      "when": 1796851640279,
+      "when": 1796859543187,
       "level": 1,
       "at": "home-lesser-1"
      },
@@ -175,6 +175,22 @@
     ],
     "kindled": true,
     "prompt": null
+   }
+  },
+  {
+   "name": "a stage B save where the Weaver's Rite taught Threadbridge: Io loses it, Kore keeps it, the Basket of yarn is given ({'io': False, 'kore': True, 'basket': 1, 'ioList': ['starbolt', 'moonwell', 'brambleCradle', 'lunarMend', 'windcall']})",
+   "pass": true,
+   "got": {
+    "io": false,
+    "kore": true,
+    "basket": 1,
+    "ioList": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "lunarMend",
+     "windcall"
+    ]
    }
   },
   {
@@ -279,7 +295,7 @@
   ],
   "saves": 0,
   "loaded": {
-   "when": 1796851640279,
+   "when": 1796859543187,
    "level": 1,
    "at": "home-lesser-1"
   },
@@ -289,5 +305,5 @@
    151.48362606518842
   ]
  },
- "summary": "11 of 11 checks pass"
+ "summary": "12 of 12 checks pass"
 }

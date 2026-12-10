@@ -122,18 +122,6 @@
    "planLevel": "1"
   },
   {
-   "id": "threadbridge",
-   "name": "Threadbridge",
-   "kind": "field",
-   "xp": {
-    "kore": 60
-   },
-   "taughtBy": "Basket of yarn",
-   "how": "altar piece",
-   "found": "Thimble Cottage",
-   "planLevel": "1"
-  },
-  {
    "id": "brambleCradle",
    "name": "Bramble Cradle",
    "kind": "action",
@@ -244,7 +232,7 @@
    },
    "taughtBy": "Splintered shards",
    "how": "altar piece",
-   "found": "home-lesser-3",
+   "found": "The Drift 5",
    "planLevel": "3"
   },
   {
@@ -271,6 +259,18 @@
    "how": "altar piece",
    "found": "home-lesser-8",
    "planLevel": "3"
+  },
+  {
+   "id": "threadbridge",
+   "name": "Threadbridge",
+   "kind": "field",
+   "xp": {
+    "kore": 60
+   },
+   "taughtBy": "Basket of yarn",
+   "how": "altar piece",
+   "found": "",
+   "planLevel": ""
   }
  ],
  "alwaysKnown": {
@@ -800,20 +800,19 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "raised",
-     "took the Splintered shards"
+     "raised"
     ],
     "set": {
-     "changed": 5,
-     "why": "level 3, new Bowl of moonstones, new Galaxy jar, new Splintered shards",
+     "changed": 3,
+     "why": "level 3, new Bowl of moonstones, new Galaxy jar",
      "because": "both",
-     "line": "SET (5 pieces changed; level 3, new Bowl of moonstones, new Galaxy jar, new Splintered shards)"
+     "line": "SET (3 pieces changed; level 3, new Bowl of moonstones, new Galaxy jar)"
     },
     "altar": [
      "Brass crescents",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -838,7 +837,7 @@
      "Brass crescents",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -852,7 +851,6 @@
     "did": [
      "rite solved: Windcall (+45 XP) [central]",
      "Io learns Tidewhisper for good",
-     "Kore learns Last Laugh for good",
      "Kore learns Rootsnare for good"
     ],
     "set": null,
@@ -860,7 +858,7 @@
      "Brass crescents",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -885,7 +883,7 @@
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -905,7 +903,7 @@
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -925,7 +923,7 @@
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -937,14 +935,14 @@
     "xp": 180,
     "level": 3,
     "did": [
-     "rite solved: Threadbridge (+45 XP)"
+     "rite solved: gives the Basket of yarn (+45 XP)"
     ],
     "set": null,
     "altar": [
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -963,7 +961,7 @@
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -982,7 +980,7 @@
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -1001,7 +999,7 @@
      "Little crescent knives",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -1015,12 +1013,17 @@
     "did": [
      "raised"
     ],
-    "set": null,
+    "set": {
+     "changed": 2,
+     "why": "new Basket of yarn",
+     "because": "found something to try",
+     "line": "SET (2 pieces changed; new Basket of yarn)"
+    },
     "altar": [
-     "Little crescent knives",
+     "Basket of yarn",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones"
     ],
     "candles": 3,
@@ -1040,10 +1043,10 @@
      "line": "SET there and then"
     },
     "altar": [
-     "Little crescent knives",
+     "Basket of yarn",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones",
      "Lilac blossom"
     ],
@@ -1060,10 +1063,10 @@
     ],
     "set": null,
     "altar": [
-     "Little crescent knives",
+     "Basket of yarn",
      "Galaxy pot",
      "Galaxy jar",
-     "Splintered shards",
+     "Moonstones",
      "Bowl of moonstones",
      "Lilac blossom"
     ],
@@ -1071,7 +1074,7 @@
     "flames": 12
    }
   ],
-  "sets": 7,
+  "sets": 8,
   "left": [],
   "end": {
    "level": 4,
@@ -1093,7 +1096,6 @@
      "Tidewhisper",
      "Moonstep",
      "Waken the Blade",
-     "Threadbridge",
      "Starfold",
      "Vinecall"
     ],
@@ -1106,11 +1108,9 @@
      "Moon's Tithe",
      "Hearthheart",
      "Windcall",
-     "Last Laugh",
      "Rootsnare",
      "Moonstep",
      "Waken the Blade",
-     "Threadbridge",
      "Starfold",
      "Vinecall"
     ]

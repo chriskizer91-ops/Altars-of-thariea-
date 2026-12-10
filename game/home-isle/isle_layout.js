@@ -18,6 +18,7 @@
 import { MOONSTAIR, NEEDLE, WELLS, DRIFT, FALLS, GROTTO, PLATEAU, MESAS, ELDERHOLLOW, COTTAGE, WELLSTAIR, OBSERVATORY, KEEPOUT } from 'ea/layout.js';
 import { ALTARS, eaHeightFn } from 'ea/world.js';
 import { HOME_SITES } from 'ea/altars2/sites.js';
+import FINDS from './finds.json';      // Dec 9: the Drift's fifth island lifted (finds.json driftLift)
 
 const K = 1 / 3;
 export const here = (X, Z) => ({ x: X * K, z: -Z * K });          // a spot: one third, z turned round
@@ -71,6 +72,8 @@ const DRIFT_NUDGE = [
 export const DRIFT_SPOTS = DRIFT.map((d, i) => {
   const p = here(d.x, d.z), o = { ...p, y: d.y, r: d.r, garden: !!d.garden, name: d.name || 'The Drift ' + (i + 1), spot: { ...p } };
   for (const n of DRIFT_NUDGE) if (n.i === i) { const dd = dist(o, n.away); if (dd < n.need) { const k = n.need / dd; o.x = n.away.x + (o.x - n.away.x) * k; o.z = n.away.z + (o.z - n.away.z) * k; } }
+  if (FINDS.driftLift && FINDS.driftLift.i === i) { o.y += FINDS.driftLift.up; o.lifted = FINDS.driftLift.up; }   // Christopher, Dec 9: 'Lift the Drift's top island'
+  if (FINDS.driftStep && FINDS.driftStep.i === i) { o.y += FINDS.driftStep.up; o.lifted = FINDS.driftStep.up; }   // Dec 9: so the fourth still steps up to the garden
   return o;
 });
 

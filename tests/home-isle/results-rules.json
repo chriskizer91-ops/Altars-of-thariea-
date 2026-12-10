@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09T22:05:14.924Z",
+ "when": "2026-12-10T00:17:18.876Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -509,7 +509,7 @@
      },
      {
       "what": "rite",
-      "id": "bell",
+      "id": "basin",
       "line": ""
      },
      {
@@ -520,7 +520,7 @@
      {
       "what": "rite",
       "id": "votive",
-      "line": "Still to do: bell, orrery and votive."
+      "line": "Still to do: basin, orrery and votive."
      }
     ],
     "canLight": false,
@@ -540,7 +540,7 @@
      "It asks for level 3. 1 holder stands empty.",
      "",
      "",
-     "Still to do: bell, orrery and votive."
+     "Still to do: basin, orrery and votive."
     ]
    },
    "want": "refused"
@@ -765,6 +765,57 @@
    "pass": true,
    "got": "full",
    "want": "full"
+  },
+  {
+   "name": "Threadbridge: no rite teaches it; only Kore can learn it (from the Basket of yarn, 60 XP); Io never",
+   "pass": true,
+   "got": {
+    "name": "Threadbridge",
+    "kind": "field",
+    "field": "threadbridge",
+    "text": "A silver bridge spins out ahead of you and holds for a little while.",
+    "learn": {
+     "kore": 60
+    },
+    "note": "Dec 9 (Christopher: 'the bridge of thread is Kore's'): only the Basket of yarn teaches it, and only to Kore (hers for good at 60 XP); no rite teaches it. 'wait' 4 s is a PROPOSAL (Eleven Altars: 16 s, while its bridge holds 14 s, so bridges could not follow one another into a stair).",
+    "wait": 4
+   },
+   "want": "Kore only"
+  },
+  {
+   "name": "the basket set: Kore can cast it at once, Io cannot",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "lunara",
+     "harvestCrescent",
+     "greenHands",
+     "hushWard"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "sealedFate",
+     "gildedRebuke",
+     "hushWard",
+     "threadbridge"
+    ]
+   ],
+   "want": "Kore only"
+  },
+  {
+   "name": "proposals in the data: Windcall rises only from the ground; the bridge waits 4 s (Eleven Altars 16)",
+   "pass": true,
+   "got": [
+    true,
+    4
+   ],
+   "want": [
+    true,
+    4
+   ]
   },
   {
    "name": "with 6 flames at level 1, Io lights Green Hands (3) but not Unquiet Tongue (5) as well (Eleven Altars' words)",
@@ -1072,7 +1123,7 @@
    },
    {
     "what": "rite",
-    "id": "bell",
+    "id": "basin",
     "line": ""
    },
    {
@@ -1083,7 +1134,7 @@
    {
     "what": "rite",
     "id": "votive",
-    "line": "Still to do: bell, orrery and votive."
+    "line": "Still to do: basin, orrery and votive."
    }
   ],
   "canLight": false,
@@ -1172,5 +1223,5 @@
   }
  },
  "saveSize": 821,
- "summary": "64 of 64 checks pass"
+ "summary": "67 of 67 checks pass"
 }

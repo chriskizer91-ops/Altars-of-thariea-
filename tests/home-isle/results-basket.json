@@ -1,0 +1,32 @@
+{
+ "checks": [
+  {
+   "name": "the basket set: Kore's chooser has Threadbridge (Jest Sparks \u00b7 hers for good | Mirage \u00b7 hers for good | Threadbridge \u00b7 from the altar); Io's does not",
+   "pass": true,
+   "got": [
+    [
+     "Jest Sparks \u00b7 hers for good",
+     "Mirage \u00b7 hers for good",
+     "Threadbridge \u00b7 from the altar"
+    ],
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "lunarMend"
+    ]
+   ]
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "summary": "3 of 3 checks pass"
+}

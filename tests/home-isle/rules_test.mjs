@@ -136,14 +136,14 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   const g2 = A.greatState(st, 'home');
   out.greatAtLevel2 = g2;
   ok('at level 2: two candles stand, one holder empty; one line: "It asks for level 3. 1 holder stands empty."', g2.standing === 2 && g2.holders === 3 && !g2.canLight && g2.missing[0].line === 'It asks for level 3. 1 holder stands empty.', g2, 'one empty');
-  ok('lighting at level 2 is refused (even with the three rites)', !A.lightGreat(st, 'home', { rites: ['bell', 'orrery', 'votive'] }).ok, A.lightGreat(st, 'home'), 'refused');
+  ok('lighting at level 2 is refused (even with the three rites)', !A.lightGreat(st, 'home', { rites: ['basin', 'orrery', 'votive'] }).ok, A.lightGreat(st, 'home'), 'refused');
   A.gain(st, 120); A.setPlan(st, 'c1');
   // stage B: it also asks three rites (levels.json, a proposal)
-  const names = { bell: 'the Rite of the Briar Bell', orrery: 'the Rite of the Star Orrery', votive: 'the Rite of Borrowed Flame' };
-  const g3 = A.greatState(st, 'home', { rites: ['bell'], names });
+  const names = { basin: 'the Rite of Glasswater', orrery: 'the Rite of the Star Orrery', votive: 'the Rite of Borrowed Flame' };
+  const g3 = A.greatState(st, 'home', { rites: ['basin'], names });
   out.greatAtLevel3OneRite = g3;
-  ok('stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: "' + g3.missing.map(m => m.line).filter(Boolean).join(' ') + '"', !g3.canLight && g3.missing.filter(m => m.what === 'rite').length === 2 && g3.missing.map(m => m.line).join(' ').includes('Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.') && !A.lightGreat(st, 'home', { rites: ['bell'] }).ok, g3.missing, 'two rites left');
-  st.rites = ['bell', 'orrery', 'votive'];
+  ok('stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: "' + g3.missing.map(m => m.line).filter(Boolean).join(' ') + '"', !g3.canLight && g3.missing.filter(m => m.what === 'rite').length === 2 && g3.missing.map(m => m.line).join(' ').includes('Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.') && !A.lightGreat(st, 'home', { rites: ['basin'] }).ok, g3.missing, 'two rites left');
+  st.rites = ['basin', 'orrery', 'votive'];
   ok('at level 3, 3 candles set, the three rites done: flames 10; the great altar can be lit', fl(st) === 10 && A.greatState(st, 'home', { rites: st.rites }).canLight, [fl(st), A.greatState(st, 'home', { rites: st.rites })], 10);
   const L = A.lightGreat(st, 'home', { rites: st.rites });
   out.greatLit = { level: st.level, plan: st.plan, set: st.altars[0], flames: fl(st) };
@@ -171,6 +171,14 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   ok('taken off at 20 of 40 XP: back to the first form (the 20 XP kept)', A.formOf(st, 'io', 'lunarMend') === 'first' && st.witches.io.progress.lunarMend === 20, [A.formOf(st, 'io', 'lunarMend'), st.witches.io.progress], 'first');
   st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1'); A.gain(st, 20); st.plan.pieces = []; A.setPlan(st, 'c1');
   ok('set again to 40 of 40: the full form is hers for good, with the piece off', A.formOf(st, 'io', 'lunarMend') === 'full' && R.isLearned(st, 'io', 'lunarMend'), A.formOf(st, 'io', 'lunarMend'), 'full');
+}
+
+// ---------------------------------------------------------------- Dec 9: the bridge of thread is Kore's alone
+{ const tb = D.abilities.threadbridge;
+  ok("Threadbridge: no rite teaches it; only Kore can learn it (from the Basket of yarn, 60 XP); Io never", !tb.rite && tb.learn.kore === 60 && tb.learn.io == null && D.items.basketOfYarn.teaches.includes('threadbridge'), tb, 'Kore only');
+  const st = A.newGame(); st.held.basketOfYarn = 1; st.plan.pieces = ['basketOfYarn']; A.setPlan(st, 'c1');
+  ok('the basket set: Kore can cast it at once, Io cannot', R.available(st, 'kore').includes('threadbridge') && !R.available(st, 'io').includes('threadbridge'), [R.available(st, 'io'), R.available(st, 'kore')], 'Kore only');
+  ok('proposals in the data: Windcall rises only from the ground; the bridge waits 4 s (Eleven Altars 16)', D.abilities.windcall.fromGround === true && tb.wait === 4, [D.abilities.windcall.fromGround, tb.wait], [true, 4]);
 }
 
 // ---------------------------------------------------------------- flames and passives

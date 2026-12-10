@@ -56,6 +56,12 @@ with Isle('phone', (412, 915), extra='', touch=True, mobile=True) as m:
     m.pg.goto('file://' + PAGE + '?test&preset=phone'); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 10)
     b = T("() => ({ rites: __M().growth.st.rites, spell: __M().cast.current(), list: __M().cast.list('io'), kindled: __M().marks.altars.find(a => a.spot.kind === 'bell').kindled, prompt: null })")
     check('stage B saved and opened again: the rite done, its spell, the shrine kindled, the chosen spell (%s)' % b['spell'], b['rites'] == ['bell'] and 'windcall' in b['list'] and b['spell'] == 'windcall' and b['kindled'], b)
+    # a stage B save in which the Weaver's Rite had taught Threadbridge to both (as stage B did)
+    T('''() => { const G = __M().growth, o = G.snapshot(); o.rules.rites = ['bell', 'loom']; for (const w of ['io', 'kore']) o.rules.witches[w].learned.push('threadbridge'); delete o.rules.held.basketOfYarn;
+      localStorage.setItem('altars-of-thariea.home-isle.3b', JSON.stringify(o)); }''')
+    m.pg.goto('file://' + PAGE + '?test&preset=phone'); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 10)
+    c = T("() => ({ io: __M().growth.st.witches.io.learned.includes('threadbridge'), kore: __M().growth.st.witches.kore.learned.includes('threadbridge'), basket: __M().growth.st.held.basketOfYarn || 0, ioList: __M().cast.list('io') })")
+    check('a stage B save where the Weaver\'s Rite taught Threadbridge: Io loses it, Kore keeps it, the Basket of yarn is given (%s)' % c, not c['io'] and c['kore'] and c['basket'] == 1 and 'threadbridge' not in c['ioList'], c)
     # a stage A save: as stage A wrote it (no rites, no chooser)
     T('''() => { const G = __M().growth, o = G.snapshot(); delete o.cast; delete o.castTold; delete o.rules.rites; o.rules.level = 2; o.rules.xp = 70; localStorage.setItem('altars-of-thariea.home-isle.3b', JSON.stringify(o)); }''')
     m.pg.goto('file://' + PAGE + '?test&preset=phone'); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 10)

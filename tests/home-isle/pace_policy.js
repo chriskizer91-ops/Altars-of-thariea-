@@ -18,7 +18,7 @@ const SECS = { raise: 3, kindle: 2, take: 2, wear: 8, set: 9, perPiece: 15, grea
 function pacePath(A, R, stops, start, opts = {}) {
   const S = { ...SECS, ...(opts.secs || {}) }, D = R.D, st = A.newGame(), rows = [], NAME = { io: 'Io', kore: 'Kore' };
   let x = start.x, z = start.z, y = start.y || 0, t = 0, moves = 0, sets = 0, pendingWhy = [];
-  const central = ((R.D.levels.greatAltars.home || {}).asks || {}).rites || [];
+  const central = opts.central || ((R.D.levels.greatAltars.home || {}).asks || {}).rites || [];
   const left = stops.filter(s => s.kind !== 'great' && s.kind !== 'exit'), great = stops.find(s => s.kind === 'great'), exit = stops.find(s => s.kind === 'exit');
   const teachesStill = id => ((D.items[id] || {}).teaches || []).some(a => R.WHO.some(w => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a)));
   const gearTeaches = id => ((D.gear[id] || {}).abilities || []).some(a => R.WHO.some(w => D.abilities[a].learn?.[w] != null && !R.isLearned(st, w, a)));
@@ -78,7 +78,8 @@ function pacePath(A, R, stops, start, opts = {}) {
     if (s.kind === 'shrine') { t += S.kindle; did.push(`kindled (+${D.xp.lightAltar} XP)`, ...deed('lightAltar')); }
     else if (s.kind === 'rite') { t += S.rite[s.rite] || 60; st.rites = [...(st.rites || []), s.rite]; const id = Object.keys(D.abilities).find(k => D.abilities[k].rite === s.rite);
       for (const w of R.WHO) if (id && !st.witches[w].learned.includes(id)) st.witches[w].learned.push(id);
-      did.push(`rite solved: ${D.abilities[id].name} (+${D.xp.solveRite + D.xp.lightAltar} XP)${central.includes(s.rite) ? ' [central]' : ''}`, ...deed('solveRite'), ...deed('lightAltar')); }
+      const gift = (opts.riteGives || {})[s.rite]; if (gift) { st.held[gift] = (st.held[gift] || 0) + 1; pendingWhy.push('new ' + D.items[gift].name); }
+      did.push(`rite solved: ${id ? D.abilities[id].name : 'gives the ' + D.items[gift].name} (+${D.xp.solveRite + D.xp.lightAltar} XP)${central.includes(s.rite) ? ' [central]' : ''}`, ...deed('solveRite'), ...deed('lightAltar')); }
     else if (s.kind === 'landmark') { did.push(`found (+${D.xp.findPlace} XP)`, ...deed('findPlace')); }
     else if (s.kind === 'find') { t += S.take; if (s.gear) { R.addGear(st, s.id); did.push('took the ' + D.gear[s.id].name); const m = wear(s.id); if (m) { did.push(m); t += S.wear; } } else { st.held[s.id] = (st.held[s.id] || 0) + 1; did.push('took the ' + D.items[s.id].name); pendingWhy.push('new ' + D.items[s.id].name); } }
     else if (s.kind === 'camp') { t += S.raise; did.push('raised'); for (const id of s.waiting || []) { st.held[id] = (st.held[id] || 0) + 1; did.push('took the ' + D.items[id].name); pendingWhy.push('new ' + D.items[id].name); } set = setHere(s.id); }

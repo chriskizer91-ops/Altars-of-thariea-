@@ -360,7 +360,9 @@
     "field": "windcall",
     "rite": "bell",
     "text": "A column of wind rises where you stand. Ride it up, then glide.",
-    "learn": {}
+    "learn": {},
+    "fromGround": true,
+    "note": "'fromGround' is a PROPOSAL (Dec 9): Windcall rises only from ground (or a bridge) under her feet. Eleven Altars lets it be cast in the air, and cast again at the top of each column it climbs without end, so no place could be out of Io's reach."
   },
   "moonstep": {
     "name": "Moonstep",
@@ -374,12 +376,12 @@
     "name": "Threadbridge",
     "kind": "field",
     "field": "threadbridge",
-    "rite": "loom",
     "text": "A silver bridge spins out ahead of you and holds for a little while.",
     "learn": {
       "kore": 60
     },
-    "note": "Stage B (a PROPOSAL): from the Basket of yarn, Kore only, hers for good at 60 XP; the Weaver's Rite teaches it to both."
+    "note": "Dec 9 (Christopher: 'the bridge of thread is Kore's'): only the Basket of yarn teaches it, and only to Kore (hers for good at 60 XP); no rite teaches it. 'wait' 4 s is a PROPOSAL (Eleven Altars: 16 s, while its bridge holds 14 s, so bridges could not follow one another into a stair).",
+    "wait": 4
   },
   "starfold": {
     "name": "Starfold",

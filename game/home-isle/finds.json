@@ -152,8 +152,14 @@
     },
     {
       "item": "splinteredShards",
-      "at": "home-lesser-3",
-      "level": 3
+      "at": "The Drift 5",
+      "level": 3,
+      "d": [
+        3,
+        3
+      ],
+      "up": 280,
+      "why": "Dec 9 (a PROPOSAL): on the Drift's fifth island, lifted where only Kore's bridge of thread reaches; the shards teach Kore's own Last Laugh. Camp altar 3 now holds nothing."
     },
     {
       "item": "galaxyJar",
@@ -170,17 +176,6 @@
       "item": "littleCrescentKnives",
       "at": "home-lesser-8",
       "level": 3
-    },
-    {
-      "item": "basketOfYarn",
-      "at": "Thimble Cottage",
-      "d": [
-        3.5,
-        7.5
-      ],
-      "up": 0,
-      "level": 1,
-      "why": "Stage B (a proposal): near the start, beside the cottage's other finds, so Kore's own piece comes in the first minutes"
     }
   ],
   "testPlan": {
@@ -223,5 +218,19 @@
     "calm": 110,
     "before": 0.6,
     "after": -0.85
+  },
+  "riteGives": {
+    "_about": "Dec 9 (Christopher): the Weaver's Rite gives the Basket of yarn (it teaches no spell). Shrine kind: piece given.",
+    "loom": "basketOfYarn"
+  },
+  "driftLift": {
+    "_about": "Dec 9 (Christopher: 'Lift the Drift's top island'): the fifth island is raised this many metres (from 78.1 m to 220.1 m), clear above anything Io can reach: her best anywhere on the island is about 199 m (the rim's top, 325 m away), her best near it about 182 m (docs/home-isle/step-3d/rules-as-built.md). A PROPOSAL.",
+    "i": 4,
+    "up": 142
+  },
+  "driftStep": {
+    "_about": "Dec 9 (the smallest move so the Drift still climbs to the Sky Garden without its fifth island): the fourth island is raised this many metres (68.1 m to 73.1 m). From it a Moonleap tops out about 96.8 m, clear above the garden's 90.1 m (before: 91.8 m, which met the garden's rock).",
+    "i": 3,
+    "up": 5
   }
 }

@@ -76,7 +76,7 @@ out.flames = [1, 2, 3, 4].map(L => {
   add('landmark', 'Veilfall'); add('find', 'Galaxy jar', { id: 'galaxyJar' }); camp('home-lesser-3'); add('rite', 'Borrowed Flame', { rite: 'votive' }); add('rite', 'Briar Bell', { rite: 'bell' }); camp('home-lesser-8'); add('rite', 'Glasswater', { rite: 'basin' });
   add('landmark', 'Windneedle'); add('rite', "Weaver's", { rite: 'loom' }); add('rite', 'Star Orrery', { rite: 'orrery' }); add('landmark', 'Sky Garden'); add('rite', 'Alderroot', { rite: 'graft' }); camp('home-lesser-2');
   add('great', 'the great altar'); add('exit', 'out');
-  const r = pacePath(A, R, stops, at0, { secs: { speed: 1e9 }, everything: true });
+  const r = pacePath(A, R, stops, at0, { secs: { speed: 1e9 }, everything: true, riteGives: FINDS.riteGives });
   out.playerA = { rows: r.rows.map(x => ({ n: x.n, name: x.name, xp: x.xp, level: x.level, did: x.did, set: x.set, altar: x.altar, candles: x.candles, flames: x.flames })), sets: r.sets, left: r.left,
     end: (() => { const L = r.rows[r.rows.length - 1]; return { level: L.level, xp: L.xp, flames: L.flames, hers: L.hers }; })() };
 }

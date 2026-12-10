@@ -1,85 +1,140 @@
 {
  "checks": [
   {
-   "name": "the Basket of yarn waits at Thimble Cottage, 105 m from the start: \"Take the Basket of yarn\"",
+   "name": "Io, with every spell she can get here, has no Threadbridge in her chooser: starbolt, moonwell, brambleCradle, lunarMend, tidewhisper, lanternSight, moonstep, starfold, vinecall, windcall",
    "pass": true,
    "got": [
-    "Take the Basket of yarn",
-    105.43376014245995
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "lunarMend",
+    "tidewhisper",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "vinecall",
+    "windcall"
    ]
   },
   {
-   "name": "the altar view says what it teaches: CLOTH, BOOKS, BELLS, THREADS \u00b7 Basket of yarn Teaches Threadbridge (Kore 0 of 60 XP) \u2713",
-   "pass": true,
-   "got": "CLOTH, BOOKS, BELLS, THREADS \u00b7 Basket of yarn Teaches Threadbridge (Kore 0 of 60 XP) \u2713"
-  },
-  {
-   "name": "set: Threadbridge is Kore's to cast at once, not Io's",
-   "pass": true,
-   "got": [
-    [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "lunarMend"
-    ],
-    [
-     "jestSparks",
-     "mirage",
-     "threadbridge"
-    ]
-   ]
-  },
-  {
-   "name": "Io, beside it: jump, Moonleap, glide: up to 29.6 m (the top is 38.1 m); she does not land on it",
+   "name": "Io: jump, Moonleap and glide from the garden's highest floor (from the garden, 90.7 m): up to 113.8 m (113.8 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
    "pass": true,
    "got": {
-    "maxY": 29.6,
-    "landedOn": null,
-    "bridge": false,
-    "steps": [],
-    "end": [
-     45.3,
-     23.9,
-     120.3
-    ],
-    "onTop": false
+    "kind": "leap",
+    "maxY": 113.8,
+    "onIsland": false,
+    "said": [],
+    "maxNear": 113.82998698551536,
+    "from": "the garden, 90.7 m"
    }
   },
   {
-   "name": "swapped to Kore: her chooser has Threadbridge, from the altar: Jest Sparks \u00b7 hers for good | Mirage \u00b7 hers for good | Threadbridge \u00b7 from the altar",
+   "name": "Io: the garden's updraft well, Moonleap, Vinecall, Moonleap, Starfold twice (from the garden's updraft well): up to 170.9 m (170.9 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "pass": true,
+   "got": {
+    "kind": "well",
+    "maxY": 170.9,
+    "onIsland": false,
+    "said": [],
+    "from": "the garden's updraft well",
+    "maxNear": 170.92052769357116
+   }
+  },
+  {
+   "name": "Io: Windcall on the garden, ride it, Moonleap, Vinecall, Moonleap, Starfold twice (from the garden, 90.7 m): up to 181.6 m (181.6 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "pass": true,
+   "got": {
+    "kind": "windcall",
+    "maxY": 181.6,
+    "onIsland": false,
+    "said": [],
+    "maxNear": 181.58672456967486,
+    "from": "the garden, 90.7 m"
+   }
+  },
+  {
+   "name": "Io: Windcall cast in the air at the top of a leap (from the garden, 90.7 m): up to 113.8 m (113.8 m within 40 m of it); the island stands at 220.1 m; she does not land on it (windcall refused)",
+   "pass": true,
+   "got": {
+    "kind": "windcallAir",
+    "maxY": 113.8,
+    "onIsland": false,
+    "said": [
+     "windcall refused"
+    ],
+    "maxNear": 113.82998698551536,
+    "from": "the garden, 90.7 m"
+   }
+  },
+  {
+   "name": "Io: the highest ground on the island (the rim): Windcall, Moonleap, Vinecall, Moonleap, Starfold twice, then glide to it (from the rim, 108.1 m, 325 m from the island): up to 198.9 m (169.7 m within 40 m of it); the island stands at 220.1 m; she does not land on it",
+   "pass": true,
+   "got": {
+    "kind": "rim",
+    "maxY": 198.9,
+    "onIsland": false,
+    "said": [],
+    "from": "the rim, 108.1 m, 325 m from the island",
+    "maxNear": 169.66693951465763
+   }
+  },
+  {
+   "name": "Io's best: 198.9 m; the island 220.1 m: 21.2 m clear above it",
    "pass": true,
    "got": [
-    "Jest Sparks \u00b7 hers for good",
-    "Mirage \u00b7 hers for good",
-    "Threadbridge \u00b7 from the altar"
+    198.9,
+    220.11579669717247
    ]
   },
   {
-   "name": "Kore: jump, Moonleap, Threadbridge at the top of the leap, onto the bridge, leap again: on the island's top ([{'at': 'near the top of the leap', 'y': 29.1}, {'at': 'on the bridge', 'y': 29.1, 'ground': True}])",
+   "name": "swapped to Kore, the basket set: Threadbridge is in her chooser",
+   "pass": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "threadbridge"
+   ]
+  },
+  {
+   "name": "Kore, by touch (joystick, Jump, Cast): 5 bridges (standing at [113.5, 136.2, 158.9, 181.5, 204.2] m), 32 s from the garden (90.8 m) to the island (220.1 m)",
    "pass": true,
    "got": {
-    "maxY": 52.2,
-    "landedOn": null,
-    "bridge": true,
-    "steps": [
-     {
-      "at": "near the top of the leap",
-      "y": 29.1
-     },
-     {
-      "at": "on the bridge",
-      "y": 29.1,
-      "ground": true
-     }
+    "casts": 5,
+    "bridges": [
+     113.5,
+     136.2,
+     158.9,
+     181.5,
+     204.2
     ],
-    "end": [
-     45.8,
-     38.6,
-     121.5
+    "castBeforeReady": [
+     false,
+     false,
+     false,
+     false,
+     false
     ],
-    "onTop": true
+    "seconds": 32.2,
+    "from": 90.8,
+    "end": {
+     "y": 220.60776564940355,
+     "onIsland": true,
+     "t": 310.60000000003146
+    }
    }
+  },
+  {
+   "name": "on the island: \"Take the Splintered shards\"",
+   "pass": true,
+   "got": "Take the Splintered shards"
+  },
+  {
+   "name": "the Splintered shards are taken (they teach Kore's Last Laugh)",
+   "pass": true,
+   "got": null
   },
   {
    "name": "0 page errors",
@@ -92,47 +147,91 @@
    "got": []
   }
  ],
- "spot": {
-  "x": 60.15656564898726,
-  "z": 120.19985572475615,
-  "ground": 6.408722106410792,
-  "top": 38.115796697172456,
-  "bottom": 23.185007703337007
- },
  "io": {
-  "maxY": 29.6,
-  "landedOn": null,
-  "bridge": false,
-  "steps": [],
-  "end": [
-   45.3,
-   23.9,
-   120.3
-  ],
-  "onTop": false
+  "leap": {
+   "kind": "leap",
+   "maxY": 113.8,
+   "onIsland": false,
+   "said": [],
+   "maxNear": 113.82998698551536,
+   "from": "the garden, 90.7 m"
+  },
+  "well": {
+   "kind": "well",
+   "maxY": 170.9,
+   "onIsland": false,
+   "said": [],
+   "from": "the garden's updraft well",
+   "maxNear": 170.92052769357116
+  },
+  "windcall": {
+   "kind": "windcall",
+   "maxY": 181.6,
+   "onIsland": false,
+   "said": [],
+   "maxNear": 181.58672456967486,
+   "from": "the garden, 90.7 m"
+  },
+  "windcallAir": {
+   "kind": "windcallAir",
+   "maxY": 113.8,
+   "onIsland": false,
+   "said": [
+    "windcall refused"
+   ],
+   "maxNear": 113.82998698551536,
+   "from": "the garden, 90.7 m"
+  },
+  "rim": {
+   "kind": "rim",
+   "maxY": 198.9,
+   "onIsland": false,
+   "said": [],
+   "from": "the rim, 108.1 m, 325 m from the island",
+   "maxNear": 169.66693951465763
+  }
  },
+ "island": {
+  "x": 57.58710006790075,
+  "z": 85.35115724955831,
+  "y": 220.11579669717247,
+  "bottom": 205.94005550149376,
+  "r": 9
+ },
+ "ioBest": 198.9,
+ "waitFrames": [
+  0,
+  102,
+  102,
+  102,
+  102,
+  0,
+  0
+ ],
  "kore": {
-  "maxY": 52.2,
-  "landedOn": null,
-  "bridge": true,
-  "steps": [
-   {
-    "at": "near the top of the leap",
-    "y": 29.1
-   },
-   {
-    "at": "on the bridge",
-    "y": 29.1,
-    "ground": true
-   }
+  "casts": 5,
+  "bridges": [
+   113.5,
+   136.2,
+   158.9,
+   181.5,
+   204.2
   ],
-  "end": [
-   45.8,
-   38.6,
-   121.5
+  "castBeforeReady": [
+   false,
+   false,
+   false,
+   false,
+   false
   ],
-  "onTop": true
+  "seconds": 32.2,
+  "from": 90.8,
+  "end": {
+   "y": 220.60776564940355,
+   "onIsland": true,
+   "t": 310.60000000003146
+  }
  },
- "otherWays": "the Moonstair's stair to its top (40.5 m, 19 m from the island) and a glide; the Sky Garden's updraft and a glide down",
- "summary": "8 of 8 checks pass"
+ "ioPictureY": 130.09454571382406,
+ "summary": "13 of 13 checks pass"
 }

@@ -21,12 +21,12 @@
   },
   "barStop": 3,
   "greatAltars": {
-    "_about": "Home Isle's great altar (it stands 24 m from Starfall Observatory). asks: level, rites (none built yet), shrines (none asked in stage A). holders: dark candle holders round it. gives: the level lighting it gives. Stage B (a PROPOSAL): it also asks three of the six rites (shrine kinds, Eleven Altars' rites.js): the Briar Bell (Windcall), the Star Orrery (Starfold) and Borrowed Flame (Lantern Sight). The other three (Glasswater, Weaver's, Alderroot) stay open after it is lit.",
+    "_about": "Home Isle's great altar (it stands 24 m from Starfall Observatory). asks: level, rites (none built yet), shrines (none asked in stage A). holders: dark candle holders round it. gives: the level lighting it gives. Stage B (a PROPOSAL): it also asks three of the six rites (shrine kinds, Eleven Altars' rites.js). Dec 9: Glasswater (Moonstep), the Star Orrery (Starfold) and Borrowed Flame (Lantern Sight), the three on the island's north side, toward the great altar and the way out (Glasswater in place of the Briar Bell: the shortest path is 119 m shorter, about the same time). The other three (Briar Bell, Weaver's, Alderroot) stay open after it is lit.",
     "home": {
       "asks": {
         "level": 3,
         "rites": [
-          "bell",
+          "basin",
           "orrery",
           "votive"
         ],

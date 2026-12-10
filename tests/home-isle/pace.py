@@ -19,12 +19,17 @@ STOPS = r'''() => { const M = __M(), G = M.growth, W = M.world, sp = W.SPAWN, ou
 with Isle('phone', (412, 915), extra='&fresh') as m:
     got = m.js(STOPS)
     m.js('(src) => { (0, eval)(src); }', POLICY)
-    res = m.js('([stops, start]) => { const G = __M().growth; return pacePath(G.A, G.R, stops, start); }', [got['stops'], got['start']])
-    res['everything'] = m.js('([stops, start]) => { const G = __M().growth; return pacePath(G.A, G.R, stops, start, { everything: true }); }', [got['stops'], got['start']])
+    res = m.js('([stops, start]) => { const G = __M().growth; return pacePath(G.A, G.R, stops, start, { riteGives: G.riteGives() }); }', [got['stops'], got['start']])
+    res['everything'] = m.js('([stops, start]) => { const G = __M().growth; return pacePath(G.A, G.R, stops, start, { everything: true, riteGives: G.riteGives() }); }', [got['stops'], got['start']])
+    res['alt'] = {}
+    for name, cen in (('briar bell', ['bell', 'orrery', 'votive']), ('glasswater', ['basin', 'orrery', 'votive'])):
+        r = m.js('([stops, start, cen]) => { const G = __M().growth; return pacePath(G.A, G.R, stops, start, { riteGives: G.riteGives(), central: cen }); }', [got['stops'], got['start'], cen])
+        res['alt'][name] = {'central': cen, 'greatAt': r.get('greatAt'), 'minutes': r['minutes'], 'metres': r['metres'], 'order': [x['name'] for x in r['rows'] if x['kind'] == 'rite']}
+        print('central', name, res['alt'][name])
     res['secs'] = m.js('() => PACE_SECS')
     res['errors'] = m.errors + m.requests
 res['counts'] = {k: sum(1 for s in got['stops'] if s['kind'] == k) for k in ('shrine', 'rite', 'landmark', 'camp', 'find')}
-json.dump(res, open(os.path.join(HERE, 'results-pace-step3c.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(HERE, 'results-pace-step3d.json'), 'w'), indent=1)
 for r in res['rows']:
     print('%2d %5.1f min %3d XP L%d %-32s %s | altar: %s +%d candles%s' % (r['n'], r['minute'], r['xp'], r['level'], r['name'][:32], '; '.join(r['did']), ', '.join(r['altar']) or '-', r['candles'], ('  ** ' + r['set']['line']) if r['set'] else ''))
 e = res['everything']

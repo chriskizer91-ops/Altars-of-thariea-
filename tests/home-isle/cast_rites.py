@@ -10,7 +10,7 @@ import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
 HERE = os.path.dirname(os.path.abspath(__file__))
-SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-3c', 'screenshots'); os.makedirs(SH, exist_ok=True)
+SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', os.environ.get('ALTARS_SHOTS', 'step-3c'), 'screenshots'); os.makedirs(SH, exist_ok=True)
 res = {'checks': [], 'rites': {}}
 def check(name, ok, got=None):
     res['checks'].append({'name': name, 'pass': bool(ok), 'got': got}); print(('ok  ' if ok else 'FAIL') + ' ' + name, '' if ok else got, flush=True)
@@ -19,7 +19,7 @@ QUIET = "() => { const G = __M().growth, t = document.getElementById('toast'); G
 TOASTS = "() => { const G = __M().growth, t0 = G.p.toast; window.__toasts = []; G.p.toast = (m, ms) => { window.__toasts.push(m); t0(m, ms); }; }"
 FRONT = '''([name, d]) => { const M = __M(), a = M.marks.altars.find(a => a.name === name), x = a.x + Math.sin(a.rot) * d, z = a.z + Math.cos(a.rot) * d; M.park(x, z, Math.atan2(a.x - x, a.z - z)); }'''
 RITE_SHRINE = {'votive': 'Borrowed Flame Altar', 'bell': 'Briar Bell Altar', 'basin': 'Glasswater Altar', 'loom': "Weaver's Altar", 'orrery': 'Star Orrery Altar', 'graft': 'Alderroot Altar'}
-SPELL = {'votive': 'lanternSight', 'bell': 'windcall', 'basin': 'moonstep', 'loom': 'threadbridge', 'orrery': 'starfold', 'graft': 'vinecall'}
+SPELL = {'votive': 'lanternSight', 'bell': 'windcall', 'basin': 'moonstep', 'loom': None, 'orrery': 'starfold', 'graft': 'vinecall'}
 
 with Isle('phone', (412, 915), touch=True, mobile=True, extra='&level=2&have=all') as m:
     T = lambda c, a=None: m.js(c, a)
@@ -51,7 +51,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&level=2&have=all
     # ---------------------------------------------------------------- 2. the six rites
     for kind in ('votive', 'bell', 'basin', 'loom', 'orrery', 'graft'):
         sh = RITE_SHRINE[kind]; T(FRONT, [sh, 3.0]); T(RUN, 10); T(QUIET)
-        p = T('() => __M().growth.ui.promptLabel'); xp0 = T('() => __M().growth.st.xp')
+        p = T('() => __M().growth.ui.promptLabel'); xp0 = T('() => __M().growth.st.xp'); b0 = T('() => __M().growth.st.held.basketOfYarn || 0')
         if p != 'Begin the rite': check('%s: the prompt says "Begin the rite"' % sh, False, p); continue
         tap('#gAct'); m.pg.wait_for_selector('#rite:not(.gone)', timeout=10000); time.sleep(0.6)
         still('rite-' + kind)
@@ -95,15 +95,21 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&level=2&have=all
                         if (st[0] + a + b) % 4 == 0 and (st[1] + a + b + c) % 4 == 0 and (st[2] + b + c) % 4 == 0: best = (a, b, c)
             for k, n in enumerate(best or (0, 0, 0)):
                 for _ in range(n): m.pg.tap('#rite .board > div >> nth=%d >> button' % k); time.sleep(0.2)
-        time.sleep(0.5); still('rite-' + kind + '-solved')
+        time.sleep(0.5); T("() => { window.__riteLine = document.querySelector('#rite .status').textContent; }"); still('rite-' + kind + '-solved')
         m.pg.wait_for_selector('#rite.gone', state='attached', timeout=15000); m.step(2)
         s = T('() => __M().growth.summary()'); sp = SPELL[kind]
+        if kind == 'loom':      # Dec 9 (Christopher): the Weaver's Rite gives the Basket of yarn and teaches no spell
+            line = T("() => window.__riteLine || ''")
+            ok = kind in s['rites'] and s['held'].get('basketOfYarn', 0) == b0 + 1 and 'threadbridge' not in s['learned']['io'] and 'threadbridge' not in s['learned']['kore'] and 'threadbridge' not in T("() => __M().cast.list('io')") and T('(n) => __M().marks.altars.find(a => a.name === n).kindled', sh)
+            res['rites'][kind] = {'shrine': sh, 'gives': 'basketOfYarn', 'panelLine': line, 'xp': [xp0, s['xp']]}
+            check("%s: solved in the panel; the shrine kindles; it gives the Basket of yarn and teaches no spell; its last line: \"%s\"; XP %d -> %d" % (sh, line, xp0, s['xp']), ok and 'Basket of yarn is yours' in line, [s['held'], s['learned']])
+            continue
         ok = kind in s['rites'] and sp in s['learned']['io'] and sp in s['learned']['kore'] and T('(n) => __M().marks.altars.find(a => a.name === n).kindled', sh)
         res['rites'][kind] = {'shrine': sh, 'spell': sp, 'xp': [xp0, s['xp']], 'seconds': round(time.time() - t0, 1)}
         check('%s: solved in the panel; the shrine kindles; %s is both witches\' for good; XP %d -> %d' % (sh, sp, xp0, s['xp']), ok, s['rites'])
     T('() => __M().growth.st.xp = Math.min(__M().growth.st.xp, 180)')
     # ---------------------------------------------------------------- 3. each rite's spell, cast in the world
-    for sp, where in (('lanternSight', 'Moon Circle Altar'), ('windcall', 'Moon Circle Altar'), ('threadbridge', 'Moon Circle Altar'), ('vinecall', 'Moon Circle Altar'), ('starfold', 'Moon Circle Altar'), ('moonstep', None)):
+    for sp, where in (('lanternSight', 'Moon Circle Altar'), ('windcall', 'Moon Circle Altar'), ('vinecall', 'Moon Circle Altar'), ('starfold', 'Moon Circle Altar'), ('moonstep', None)):
         if where: T(FRONT, [where, 16]); T('() => { const M = __M(); M.S.camYaw += Math.PI; M.player.yaw = M.S.camYaw; }')
         else: res['moonFrom'] = T('''() => { const M = __M(), W = M.world; for (let a = 0; a < 6.28; a += 0.4) { let wet = false; for (let r = 4; r < 300; r += 1) { const x = -87 + Math.cos(a) * r, z = -65 + Math.sin(a) * r;
               if (W.h(x, z) < W.wlAt(x, z) - 1.2) wet = true; else if (wet && W.h(x, z) > W.wlAt(x, z) + 0.3) { const bx = x + Math.cos(a) * 1.5, bz = z + Math.sin(a) * 1.5; M.park(bx, bz, Math.atan2(-87 - bx, -65 - bz)); return [bx, bz, a]; } } } return null; }''')
@@ -127,13 +133,13 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&level=2&have=all
             T(RUN, 4); check('Lantern Sight: a trail leads toward somewhere not yet done', T('() => !!__M().cast.field.trail'), T('() => window.__toasts.slice(-1)'))
         m.step(8); shot('spell-' + sp, 2)
     # ---------------------------------------------------------------- 4. the great altar
-    T('() => { const G = __M().growth; G.st.rites = ["bell"]; G.A.gain(G.st, 120); G.st.plan.candles = []; G.A.fillCandles(G.st, true); G.A.setPlan(G.st, "home-lesser-7"); }')
+    T('() => { const G = __M().growth; G.st.rites = ["basin"]; G.A.gain(G.st, 120); G.st.plan.candles = []; G.A.fillCandles(G.st, true); G.A.setPlan(G.st, "home-lesser-7"); }')
     T('''() => { const g = __M().growth.great; __M().park(g.x + Math.sin(g.rot) * 6.2, g.z + Math.cos(g.rot) * 6.2, g.rot + Math.PI); }'''); T(RUN, 10); T(QUIET)
     p = T('() => __M().growth.ui.promptLabel'); tap('#gAct'); T(RUN, 30)
     line = [t for t in T('() => window.__toasts') if 'great altar' in t]
     check('level 3, one rite of three: "%s"; the line: %s' % (p, line[-1] if line else '?'), p != 'Light the great altar' and line and 'Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.' in line[-1], [p, line[-2:]])
     T("() => { const G = __M().growth; G.say(G.greatLine(), 6000); __M().frame(1 / 30); }"); m.step(2); still('great-altar-rites-missing')
-    T('() => { __M().growth.st.rites = ["bell", "orrery", "votive"]; }'); T(RUN, 8)
+    T('() => { __M().growth.st.rites = ["basin", "orrery", "votive"]; }'); T(RUN, 8)
     p = T('() => __M().growth.ui.promptLabel'); check('with the three rites done: "Light the great altar"', p == 'Light the great altar', p)
     tap('#gAct'); m.pg.wait_for_selector('#gb .grew', timeout=30000); tap('#gb [data-a="done"]'); m.step(2)
     check('lit: level 4', T('() => __M().growth.st.level') == 4)

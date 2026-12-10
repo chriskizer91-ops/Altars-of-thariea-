@@ -164,6 +164,7 @@ export class IsleGrowth {
     const byName = { 'Thimble Cottage': S.cottage, Wellstair: S.wellstair, 'Hidden Library': { x: S.library.x, z: S.library.z }, 'Lantern Mesa beacon': S.beacon, Moonstair: S.moonstair,
       'Starfall Observatory': S.observatory, Elderhollow: S.elderhollow, Windneedle: S.needle };
     if (byName[name]) return { rot: 0, ...byName[name] };
+    const dr = DRIFT_SPOTS.find(d => d.name === name); if (dr) return { x: dr.x, z: dr.z, rot: 0 };     // (Dec 9: a find on a Drift island)
     const a = ALTAR_SPOTS.find(a => a.name === name); if (a) return { x: a.x, z: a.z, rot: a.rot };
     return null;
   }
@@ -444,13 +445,17 @@ export class IsleGrowth {
         a.kindled = true; this.st.rites = [...new Set([...(this.st.rites || []), kind])];
         const id = Object.keys(R.D.abilities).find(k => R.D.abilities[k].rite === kind);
         for (const w of ['io', 'kore']) { const W = this.st.witches[w]; if (id && !W.learned.includes(id)) W.learned.push(id); }
+        // Dec 9: a rite may give a piece instead of a spell (the Weaver's Rite: the Basket of yarn); its panel's last line says so
+        const gift = (FINDS.riteGives || {})[kind];
+        if (gift) { this.st.held[gift] = (this.st.held[gift] || 0) + 1; const el = document.querySelector('#rite .status'); if (el) el.textContent = `The shrine kindles. The ${R.D.items[gift].name} is yours.`; }
         this.deed('solveRite', RITES[kind].title); this.deed('lightAltar', a.name);
         this.events.push({ t: P.S.t, what: 'rite', kind, spell: id });
         if (this.cast && id) this.cast.chosen[P.player().kind] = id;
         this.save('rite');
       },
-      onLeave: solved => { this.riteBusy = false; P.resume(); if (solved) { const id = Object.keys(R.D.abilities).find(k => R.D.abilities[k].rite === kind), A = R.D.abilities[id];
-        this.say(`You learned ${A.name}, both of you, for good. ${A.text} Choose it beside the Cast button.`, 5600); if (this.great && !this.st.great.home) this.say(this.greatLine(), 4600); } if (o.onLeave) o.onLeave(solved); },
+      onLeave: solved => { this.riteBusy = false; P.resume(); if (solved) { const id = Object.keys(R.D.abilities).find(k => R.D.abilities[k].rite === kind), A = R.D.abilities[id], gift = (FINDS.riteGives || {})[kind];
+        if (gift) this.say(`The ${R.D.items[gift].name}: set it on your altar at a camp altar, then switch to Kore (the Io button) to cast its bridge of thread.`, 6500);
+        else this.say(`You learned ${A.name}, both of you, for good. ${A.text} Choose it beside the Cast button.`, 5600); if (this.great && !this.st.great.home) this.say(this.greatLine(), 4600); } if (o.onLeave) o.onLeave(solved); },
     });
     this.closeRite = close; return close;
   }
@@ -555,6 +560,10 @@ export class IsleGrowth {
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};      // (stage B: the chooser; a stage A save has none)
+    // Dec 9: a stage B save: the Weaver's Rite taught Threadbridge to both. Now it gives the Basket of yarn instead: Io
+    // loses the spell; Kore keeps it (it is hers, as the basket would make it); the basket is given if the rite was done
+    { const io = this.st.witches.io; io.learned = io.learned.filter(a => a !== 'threadbridge'); delete io.progress.threadbridge;
+      for (const [k, id] of Object.entries(FINDS.riteGives || {})) if (k !== '_about' && (this.st.rites || []).includes(k) && !(this.st.held[id] > 0)) this.st.held[id] = 1; }
     // the witches start at the altar they last used
     const at = this.sites.find(x => x.id === o.last);
     if (at) { const c = cos(at.rot), sn = sin(at.rot), d = at.kind === 'great' ? 8 : 3.2;
@@ -576,6 +585,7 @@ export class IsleGrowth {
   }
   haveAll() {
     for (const f of this.finds) if (!this.taken.has(f)) { this.taken.add(f); this.give(f); }
+    for (const [k, id] of Object.entries(FINDS.riteGives || {})) if (k !== '_about' && !(this.st.held[id] > 0)) this.st.held[id] = 1;     // (every piece, the rites' gifts too; the basket teaches only Kore)
     for (const s of this.sites) if (s.kind === 'lesser' && !s.raised) { s.raised = true; s.model.raise(1); }
   }
   // the next level at once (and the altar set with the test plan's pieces at the test plan's camp altar). first: level 1's set only
@@ -593,6 +603,7 @@ export class IsleGrowth {
     const r = A.setPlan(s, site.id); if (!r.ok) { console.warn(r.problems); return false; }
     this.shownAt = null; this.showSet(site); return true;
   }
+  riteGives() { return FINDS.riteGives || {}; }
   // for testing: the great altar's rites done at once (as solving them would: shrine kindled, spell to both, XP)
   quickRites() {
     const want = ((R.D.levels.greatAltars.home || {}).asks || {}).rites || [];
