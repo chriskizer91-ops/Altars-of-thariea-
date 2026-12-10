@@ -3,6 +3,17 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 10, 2026
+
+- **He played it and could not tell how to use the new spells (Dec 9, 21:00).** "Yeah I am not even sure how to use
+  vinecall or bridges"
+- **The game teaches each new thing the first time (Dec 10, 11:55).** "I do think the game should walk a player through
+  with instructions, at least the first time you encounter a new mechanic or a new part of the game."
+- **The highest island: three bridges, with a glow.** "I think that getting up to the highest island should take three
+  Bridges with a glow and add the teaching and then let's continue" (Three bridges means closing one of Io's tricks
+  with the vine, as the step 3d report set out: Vinecall rises only from the ground, and the island comes down to about
+  165 m.)
+
 ## December 9, 2026 (afternoon): the rules he chose, after reading the proposal
 
 All of this is from his message of 12:37, written after reading `docs/plans/leveling-rules.md`.
