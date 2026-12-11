@@ -5,6 +5,16 @@ proposal, not a decision, and does not belong here.
 
 ## December 10, 2026
 
+- **Creatures and fights on Home Isle: go (21:43).** Asked whether to put Eleven Altars' home valley six (Rot-Stag,
+  Thornhound, Wickstoat, Glowcap, Gloam Moth, and the Blight Wraith as a staged fight) on Home Isle, built by the Opus
+  5.5 helper at high effort: "Yes if that makes sense."
+- **How to choose where he has not said (21:43).** "I think at this point everything that I've given you go with what is
+  the most logical thing out of the lore and the story that we've built aligning with this like idea that we have
+  overarching theme and if that checks out then I think that's the direction. So let's continue on" (So: where a
+  choice follows from the lore and story already built, the coordinator makes it, says so, and he can overrule it. New
+  names, people and places are still his.)
+- **The list of creatures (21:27).** "Just list all the ones that we already have models of and then ones that we have
+  designed for but no models of". It is `docs/creatures-inventory.md`.
 - **He played it and could not tell how to use the new spells (Dec 9, 21:00).** "Yeah I am not even sure how to use
   vinecall or bridges"
 - **The game teaches each new thing the first time (Dec 10, 11:55).** "I do think the game should walk a player through
