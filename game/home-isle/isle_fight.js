@@ -93,9 +93,16 @@ export class IsleFight {
   }
   pickPack() { let r = Math.random(); for (const [n, p] of F.encounter.packs) { if ((r -= p) < 0) return n; } return 2; }
   // ---------------------------------------------------------------- the transition (the test meadow's iris)
-  iris(closed, ms = 520) {
+  // the night closing in and opening again (fights.json iris.seconds, each way: the one number); while it is dark the foes'
+  // line shows on it, so the screen is never just black (Dec 11 mend 3)
+  iris(closed, line) {
+    const ms = F.iris.seconds * 1000;
     let v = document.getElementById('iris'); if (!v) { v = document.createElement('div'); v.id = 'iris'; document.body.appendChild(v); }
+    let t = document.getElementById('irisSay'); if (!t) { t = document.createElement('div'); t.id = 'irisSay'; t.style.cssText = 'position:absolute;left:0;right:0;top:44%;text-align:center;font:italic 600 20px var(--serif,Georgia,serif);color:#fff3df;text-shadow:0 2px 10px #000;transition:opacity .2s'; v.appendChild(t); }
+    if (line !== undefined) t.textContent = line;
+    t.style.opacity = closed ? 1 : 0;
     v.classList.remove('gone'); v.style.transitionDuration = ms + 'ms'; void v.offsetWidth; v.classList.toggle('closed', closed);
+    (this.irisLog = this.irisLog || []).push({ closed, at: performance.now() });
     return wait(this.fast ? 5 : ms + 30);
   }
   hud(on) { for (const id of ['#hud', '#touch']) { const e = document.querySelector(id); if (e && (id !== '#touch' || this.p.touch)) e.classList.toggle('gone', !on); } }
@@ -109,13 +116,15 @@ export class IsleFight {
     S.hold = true; G.ui.prompt('');
     this.E.log.push({ kind, at: [Math.round(pl.pos.x), Math.round(pl.pos.z)], walked: Math.round(this.E.walked), t: S.t });
     this.events.push({ t: S.t, what: 'start', kind });
-    await this.iris(true);
+    const nFoes = kind === 'wraith' ? 1 : (o.pack || this.pickPack());
+    this.irisLog = [];
+    await this.iris(true, kind === 'wraith' ? 'The Blight Wraith!' : nFoes > 1 ? `${nFoes} snarls!` : 'A snarl!');
     this.hud(false); document.getElementById('spellList')?.remove();
     // the stage (Dec 11 mend, isle_stage.js): the clearest good ground near where they stood, facing the foes; its shots
     // fitted to the phone screen; what still stands in the way out of sight till the fight ends
-    const nFoes = kind === 'wraith' ? 1 : (o.pack || this.pickPack());
     let dir0 = kind === 'wraith' ? V3(this.wraith.x - pl.pos.x, 0, this.wraith.z - pl.pos.z) : V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)); if (dir0.lengthSq() < 1e-4) dir0.set(0, 0, 1); dir0.normalize();
-    const t0 = performance.now(), best = chooseStage(P, kind, pl.pos, dir0, nFoes, this.wraith), L = best.L;
+    const avoid = this.b && this.b.C ? this.b.C.list.filter(c => c.cursed).map(c => ({ x: c.x, z: c.z })) : [];      // (mend 2: not on a cursed animal's ground)
+    const t0 = performance.now(), best = chooseStage(P, kind, pl.pos, dir0, nFoes, this.wraith, avoid), L = best.L;
     const { c0, dir, perp, foeAt } = L;
     this.hider = this.hider || new Hider(P.world); this.hider.hide(best.hit);
     const put = (w, p) => { w.pos.copy(p); w.vy = 0; w.ground = true; w.soar = false; w.knock = null; w.yaw = Math.atan2(dir.x, dir.z); w.m.root.position.copy(p); w.m.root.rotation.y = w.yaw; w.m.root.visible = true; settle(w); };
@@ -142,7 +151,7 @@ export class IsleFight {
     this.ready = true; this.paint(true); document.getElementById('fight').classList.remove('gone');
     this.say(kind === 'wraith' ? 'The Blight Wraith!' : this.foes.length > 1 ? `${this.foes.length} snarls!` : 'A snarl!', 1600);
     this.emit(kind === 'wraith' ? 'wraithStart' : 'fightStart');
-    await this.iris(false, 480); document.getElementById('iris').classList.add('gone');
+    await this.iris(false); document.getElementById('iris').classList.add('gone');
     return true;
   }
   // ---------------------------------------------------------------- every frame
@@ -157,7 +166,7 @@ export class IsleFight {
     if (this.act) { this.act.t += dt; this.act.step(dt); if (this.act.t >= this.act.len) { const a = this.act; this.act = null; if (a.end) a.end(); this.check(); } this.paint(); return; }
     if (this.menuFor) { this.paint(); return; }          // wait mode: the bars stop while she chooses
     // the bars fill; witches before foes
-    for (const u of [...this.heroes, ...this.foes]) if (!this.downU(u)) u.gauge = Math.min(1, u.gauge + dt / (F.gauge[u.side === 'hero' ? u.kind : u.key] || 3.5));
+    for (const u of [...this.heroes, ...this.foes]) if (!this.downU(u)) u.gauge = Math.min(1, u.gauge + dt / ((F.gauge[u.side === 'hero' ? u.kind : u.key] || 3.5) * (u.wr ? 1 - F.wraith.rage * (1 - u.hp / u.max) : 1)));      // (the wraith: faster as its curse wears down)
     const h = this.heroes.find(u => !u.down && u.gauge >= 1);
     if (h) { this.openMenu(h); this.paint(); return; }
     const f = this.foes.find(u => u.hp > 0 && u.gauge >= 1);
@@ -224,14 +233,13 @@ export class IsleFight {
     const w = h.w, from = w.pos.clone(), to = foe.pos.clone().addScaledVector(this.stage.dir, foe.key === 'wraith' ? -2.6 : -1.4); to.y = this.p.world.h(to.x, to.z);
     let r = null; try { r = this.R.bladeHit(this.st(), h.kind, foe.key); } catch (_) { }
     let dmg = r && r.ok ? (r.hit ? r.damage : 0) : F.base.blade[h.kind];
-    if (foe.wr && dmg > 0 && F.wraith.bladeSnaps) { const each = foe.max / foe.threads, left = Math.ceil(foe.hp / each - 1e-6); dmg = Math.max(dmg, foe.hp - (left - 1) * each); }      // (Eleven Altars' lore: each Blade cut snaps one of a wraith's threads)
     this.face(w, foe.pos); this.camFocus = { w, t: 0, len: 1.4, foe, wide: true };
     let struck = false;
     this.act = { t: 0, len: 1.4, step: () => {
       const t = this.act.t, k = t < 0.35 ? t / 0.35 : t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.4);
       w.pos.lerpVectors(from, to, k); w.m.root.position.copy(w.pos);
       if (!struck && t > 0.4) { struck = true; playMove(w.m, h.kind === 'io' ? 'sickle' : 'gilded_rebuke'); this.p.parts.burst(foe.target.point(), h.kind === 'io' ? COL.ioB : COL.kore, 30, 5, 0.4, 0.6);
-        if (dmg > 0) this.hurtFoe(foe, dmg, w); else this.num(foe.target.point(), 'miss', '#cdbbe0'); }
+        if (dmg > 0) this.hurtFoe(foe, dmg, w, 'blade'); else this.num(foe.target.point(), 'miss', '#cdbbe0'); }
     }, end: () => { w.pos.copy(from); w.m.root.position.copy(from); this.face(w, foe.pos); } };
     this.events.push({ t: this.p.S.t, what: 'blade', who: h.kind, at: foe.name, dmg: Math.round(dmg) });
   }
@@ -257,11 +265,32 @@ export class IsleFight {
     this.act = { t: 0, len: 1.0, step: () => { }, end: () => { if (ok) { this.say('You slip away.', 1400); this.over = { result: 'fled', t: 0.8 }; } else this.say('No way out!', 1400); } };
     this.events.push({ t: this.p.S.t, what: 'run', ok });
   }
-  hurtFoe(u, dmg, by) {
+  hurtFoe(u, dmg, by, how = 'spell') {
     if (u.hp <= 0) return;
+    if (u.wr) return this.hurtWraith(u, dmg, how);
     u.hp = Math.max(0, u.hp - dmg); u.hitT = 0.25; this.num(u.target.point(), Math.round(dmg), '#ffe0a0');
-    if (u.wr) { const left = Math.ceil(u.hp / u.max * u.threads); if (left < (u.threadsLeft ?? u.threads)) { u.threadsLeft = left; this.p.parts.burst(u.target.point(), COL.curseB, 60, 9, 0.5, 1.2); this.say(`A thread snaps: ${left} of ${u.threads} left`, 1600); this.events.push({ t: this.p.S.t, what: 'thread', left }); } }
     if (u.hp <= 0) this.cutLoose(u);
+  }
+  // the Blight Wraith's threads (Dec 11, the coordinator's check: four Blades won the hard fight). Eleven Altars' lore
+  // (docs/lore/5-encounters.md): its threads are "cut with blades ... unwoven with spells". So: spells (and Bramble Cradle's
+  // thorns) unweave the thread in front, its share of the curse (700 / 4 = 175), down to nothing; then it frays, and a
+  // Blade cut snaps it. A Blade on a thread still whole only glances (fights.json wraith.bladeWhole of its blow), and no
+  // hit takes the curse past the frayed thread until it is cut.
+  hurtWraith(u, dmg, how) {
+    const each = u.max / u.threads, left = u.threadsLeft ?? u.threads, floor = (left - 1) * each;
+    u.hitT = 0.25;
+    if (how === 'blade' && u.frayed) {
+      u.frayed = false; u.threadsLeft = left - 1; u.hp = floor;
+      this.p.parts.burst(u.target.point(), COL.curseB, 60, 9, 0.5, 1.2); this.num(u.target.point(), 'snap', '#ffe0a0');
+      this.events.push({ t: this.p.S.t, what: 'thread', left: u.threadsLeft });
+      if (u.hp <= 0) { this.say('The last thread snaps.', 1600); return this.cutLoose(u); }
+      this.say(`A thread snaps: ${u.threadsLeft} of ${u.threads} left`, 1800); this.emit('wraithThread'); return;
+    }
+    const amt = how === 'blade' ? dmg * F.wraith.bladeWhole : dmg, was = u.hp;
+    u.hp = Math.max(floor, u.hp - amt); this.num(u.target.point(), Math.round(was - u.hp), how === 'blade' ? '#cdbbe0' : '#ffe0a0');
+    this.events.push({ t: this.p.S.t, what: 'unweave', how, dmg: +(was - u.hp).toFixed(1) });
+    if (u.hp <= floor + 0.01 && !u.frayed) { u.frayed = true; this.say('A thread frays: cut it with Blade!', 2200); this.events.push({ t: this.p.S.t, what: 'frayed', left }); this.emit('wraithFrayed'); }
+    else if (how === 'blade' && !u.frayed) this.say('The thread is still whole: wear it down with spells', 1800);
   }
   cutLoose(u) {
     const P = this.p, G = this.g; u.cutT = 0;
@@ -303,14 +332,14 @@ export class IsleFight {
     w.light = Math.max(0, w.light - pct); this.num(w.pos.clone().add(V3(0, 2.2, 0)), Math.round(pct), '#ff9ad8');
     if (this.h.hurtFlash && w === this.p.player()) this.h.hurtFlash();
     this.events.push({ t: this.p.S.t, what: 'hurt', who: h.kind, pct: +pct.toFixed(1), by: from.name });
-    if (this.thorns && this.thorns.turns > 0 && from.hp > 0) { this.thorns.turns--; const th = dmg * this.thorns.k; this.p.parts.burst(from.target.point(), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); this.hurtFoe(from, th, w); this.events.push({ t: this.p.S.t, what: 'thorns', k: this.thorns.k, dmg: +th.toFixed(1) }); }
+    if (this.thorns && this.thorns.turns > 0 && from.hp > 0) { this.thorns.turns--; const th = dmg * this.thorns.k; this.p.parts.burst(from.target.point(), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); this.hurtFoe(from, th, w, 'thorns'); this.events.push({ t: this.p.S.t, what: 'thorns', k: this.thorns.k, dmg: +th.toFixed(1) }); }
     if (w.light <= 0) { h.down = true; w.m.root.visible = false; this.p.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 4, 0.4, 0.8); this.say(`${NAME[h.kind]} is overwhelmed`, 1600); }
   }
   // ---------------------------------------------------------------- the end
   async finish(result) {
     const P = this.p, S = P.S, G = this.g, B = this.before;
     this.result = result; this.events.push({ t: S.t, what: 'end', result }); this.E.log[this.E.log.length - 1].result = result;
-    await this.iris(true);
+    await this.iris(true, '');
     document.getElementById('fight').classList.add('gone'); this.el.menu.classList.add('gone');
     for (const u of this.foes) if (u.snarl) { P.scene.remove(u.obj); }
     if (this.hider) this.hider.restore();                  // (the trees put out of sight for the fight: back)
@@ -324,7 +353,7 @@ export class IsleFight {
     else G.say(result === 'won' ? (this.kind === 'wraith' ? 'The air is lighter here.' : 'The snarls are gone. The island is quiet a while.') : 'You slip away. The island is quiet a while.', 3000);
     if (result === 'won' || result === 'lost') G.save('fight');
     this.emit('fightEnd', { result });
-    await this.iris(false, 480); document.getElementById('iris').classList.add('gone');
+    await this.iris(false); document.getElementById('iris').classList.add('gone');
   }
   // ---------------------------------------------------------------- the foes' looks
   poseFoe(u, dt) {
@@ -406,7 +435,7 @@ export class IsleFight {
   }
   paint(all) {
     const P = this.p; if (!this.heroes) return; if (!all && P.S.frame % 3) return;
-    this.el.foes.innerHTML = this.foes.map(u => `<div class="ff-foe${u.hp <= 0 ? ' down' : ''}">${u.name}${u.wr ? ` · threads ${u.threadsLeft ?? u.threads}` : ''}<i><b style="width:${Math.round(u.hp / u.max * 100)}%"></b></i></div>`).join('');
+    this.el.foes.innerHTML = this.foes.map(u => `<div class="ff-foe${u.hp <= 0 ? ' down' : ''}">${u.name}${u.wr ? ` · threads ${u.threadsLeft ?? u.threads}${u.frayed ? ' · frayed' : ''}` : ''}<i><b style="width:${Math.round(u.hp / u.max * 100)}%"></b></i></div>`).join('');
     this.el.party.innerHTML = this.heroes.map(h => `<div class="ff-row${h === this.menuFor ? ' turn' : ''}${h.down ? ' down' : ''}"><span>${NAME[h.kind]}</span><span class="lt"><i><b style="width:${Math.max(0, h.w.light)}%"></b></i></span><span class="gg"><i><b style="width:${Math.round(h.gauge * 100)}%"></b></i></span></div>`).join('');
   }
   say(m, ms = 1500) { const e = this.el.say; e.textContent = m; e.style.opacity = 1; clearTimeout(this._say); this._say = setTimeout(() => { e.style.opacity = 0; }, this.fast ? 50 : ms); }

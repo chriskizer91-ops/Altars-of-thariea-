@@ -1,0 +1,75 @@
+{
+ "checks": [
+  {
+   "name": "the night closes and opens over 0.30 s each way (the one number, fights.json iris.seconds)",
+   "pass": true,
+   "got": 0.3
+  },
+  {
+   "name": "fully dark for at most 322 ms on this machine (opening: [322, 36, 232]; closing: [32, 31, 32]); the foes' line shows on it: \"The Blight Wraith!\" (20 px)",
+   "pass": true,
+   "got": [
+    {
+     "kind": "snarls",
+     "irisSeconds": 0.3,
+     "openDarkMs": 322,
+     "closeDarkMs": 32,
+     "openTotalMs": 922,
+     "stageMs": 272
+    },
+    {
+     "kind": "wraith",
+     "irisSeconds": 0.3,
+     "openDarkMs": 36,
+     "closeDarkMs": 31,
+     "openTotalMs": 636,
+     "stageMs": 4
+    },
+    {
+     "kind": "snarls",
+     "irisSeconds": 0.3,
+     "openDarkMs": 232,
+     "closeDarkMs": 32,
+     "openTotalMs": 832,
+     "stageMs": 193
+    }
+   ]
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "fights": [
+  {
+   "kind": "snarls",
+   "irisSeconds": 0.3,
+   "openDarkMs": 322,
+   "closeDarkMs": 32,
+   "openTotalMs": 922,
+   "stageMs": 272
+  },
+  {
+   "kind": "wraith",
+   "irisSeconds": 0.3,
+   "openDarkMs": 36,
+   "closeDarkMs": 31,
+   "openTotalMs": 636,
+   "stageMs": 4
+  },
+  {
+   "kind": "snarls",
+   "irisSeconds": 0.3,
+   "openDarkMs": 232,
+   "closeDarkMs": 32,
+   "openTotalMs": 832,
+   "stageMs": 193
+  }
+ ],
+ "errors": [],
+ "requests": 0
+}

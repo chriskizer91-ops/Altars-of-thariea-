@@ -59,6 +59,19 @@ lines = ['# The wraith, measured']
 for c in WR.get('checks', []): lines.append(c['name'][:230].replace(', a sweep % of each', '') + ('' if c['pass'] else '  (FAILED)'))
 for c in WW.get('checks', [])[2:4]: lines.append('First-time walk: ' + c['name'][:200])
 parts.append(S4.text_block(lines, 16))
+# ---------------------------------------------------------------- Dec 11, second check: the hard fight, the animals, the dark
+WB, FA, FD = J('results-wraith-balance.json'), J('results-fight-animals.json'), J('results-fight-dark.json')
+if WB.get('log'):
+    NM = {'starbolt': 'Starbolt', 'jestSparks': 'Jest Sparks', 'blade': 'Blade', 'lunarMend': 'Lunar Mend', 'brambleCradle': 'Bramble Cradle', 'mirage': 'Mirage'}
+    lines = ['# The Blight Wraith, turn by turn, as a card-following player has it (wraith_balance.py)']
+    for r in WB['log']:
+        lines.append('Turn %d, %s: %s. Curse %d, threads %d%s; light Io %d, Kore %d (%.0f s in).' % (r['turn'], 'Io' if r['who'] == 'io' else 'Kore', NM.get(r['did'], r['did']), r['curse'], r['threads'], ', frayed' if r['frayed'] else '', r['light'][0], r['light'][1], r['t']))
+    for pol, words in (('blade', 'Blade on every turn'), ('cards', 'As the cards say'), ('careless', 'Never heals, never guards')):
+        rs = WB['runs'].get(pol, [])
+        if rs: lines.append('%s: %s.' % (words, '; '.join('%s in %d turns, %.0f s, at worst %d%% down%s' % (x['result'], x['turns'], x['seconds'], x.get('worst', 0), ', %d heals, %d guards' % (x['heals'], x['guards']) if x['heals'] + x['guards'] else '') for x in rs)))
+    parts.append(S4.text_block(lines, 15))
+parts.append(S4.head('The animals stay out of a fight · the dark has a line', 'Cursed animals put on the fight\'s spot: the stage is chosen off their ground, they are held and not drawn near it, and after it ends they wait 25 m away for 4 s. The night closes over 0.3 s; while it is shut the foes\' line shows.'))
+parts += S4.grid([('animals-wraith-fight', 'The wraith fight, animals held'), ('animals-wraith-after', 'After: none within 25 m'), ('dark-line', 'The dark, with its line')], 3, cap=14)
 # ---------------------------------------------------------------- part 5
 lines = ['# 5. Pace and level bars (tests/home-isle/pace4.py: the island\'s real places, animals and rules)']
 for k, r in PA.get('runs', {}).items():
@@ -66,7 +79,7 @@ for k, r in PA.get('runs', {}).items():
         s, e = r['shortest'], r['everything']
         lines.append('%s: shortest %.1f min (level 3 at minute %s, after %d%% of the places; great altar lit at minute %s; %d fights, %d animals calmed). Everything: %.1f min (%d fights, %d calmed).' % (
             'Bars now, 140 and 280' if 'now' in k else 'The old bars, 60 and 120 (Eleven Altars\' own)', s['minutes'], s['l3At'], (s['l3Share'] or 0) * 100, (s['greatAt'] or {}).get('minute'), s['fights'], s['calmed'], e['minutes'], e['fights'], e['calmed']))
-lines.append('His "about an hour": the model\'s player runs straight from place to place and never stops to read, look or get lost; the cards alone are 95 steps. Bars change when level 3 comes, not how long "everything" takes.')
+lines.append('His "about an hour": the model\'s player runs straight from place to place and never stops to read, look or get lost; the cards alone are 96 steps. Bars change when level 3 comes, not how long "everything" takes.')
 parts.append(S4.text_block(lines, 17))
 lines.append('Page: %.2f MB, one file, 0 internet requests.' % (os.path.getsize(os.path.join(REPO, 'build', 'home-isle.html')) / 1e6))
 parts[-1] = S4.text_block(lines, 17)

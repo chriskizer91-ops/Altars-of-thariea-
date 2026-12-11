@@ -4,7 +4,7 @@ Every lesson the page teaches, in order, with its words exactly as the card show
 
 How a lesson behaves: it starts by itself the first time its trigger happens; one shows at a time (others wait in line); each step is one sentence in a small card near the top of the screen, with a pulsing gold ring round the real button, or a gold marker over the thing in the world (an arrow at the screen's edge when it is off screen); a step moves on only when you do it (a step that only tells has a "Got it" button); a step about a place you are not at waits with no card and comes back when you are there; "Skip" ends the lesson. Each lesson is shown once and saved. Gear's first page ends with "How to play": every lesson met, each can be shown again. On a laptop the card names the key instead (Space, Shift, F, V, E, G, Q).
 
-39 lessons, 95 steps.
+39 lessons, 96 steps.
 
 ## 1. Walking and looking
 
@@ -553,12 +553,15 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
 
 - Starts: the first time this happens: wraithStart, once the "move" lesson is done.
 
-1. "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+1. "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays."
    - Points at: #ffFoes
    - Moves on when: fightMenu or ok or fightEnd
-2. "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+2. "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
    - Points at: #ffParty
    - Moves on when: fightAct or ok or fightEnd
+3. "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
+   - Points at: #ffFoes
+   - Moves on when: wraithThread or ok or fightEnd
 
 ## 38. Overwhelmed by the wraith
 

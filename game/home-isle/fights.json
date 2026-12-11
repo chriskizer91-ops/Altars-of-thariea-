@@ -52,17 +52,19 @@
   "_lift": "in a staged fight a snarl floats 0.25 m higher than Eleven Altars' own, so the grass does not hide its knot"
  },
  "wraith": {
-  "hit": 28,
-  "sweep": 18,
+  "hit": 32,
+  "sweep": 20,
   "sweepEvery": 3,
   "rise": 40,
   "_wraith": "the Blight Wraith (Eleven Altars' entity.js, its look; foes.json: 700, 4 threads). Its blow 20 on one witch; every third turn a sweep of 13 on both. It rises from the ground when the witches come within 40 m of it.",
   "at": "Ember Spire",
   "_at": "where it stands: the place of the Ember Spire (Eleven Altars' world.js SPIRES; its lore: three Blight Wraiths guard the Ember, Hollow and Tide Spires that pin the Hollow Star). Home Isle has one wraith, so it stands at the Spire's place nearest the great altar (the Ember Spire's, 125 m from it). The Spires and the Hollow Star are not built in this step. A PROPOSAL.",
-  "bladeSnaps": true,
   "away": 25,
-  "_bladeSnaps": "Eleven Altars' lore (docs/lore/5-encounters.md): 'their threads are cut with blades (each cut snaps a glowing thread), unwoven with spells'. So a Blade cut that lands on the wraith snaps one whole thread; spells take their own amount off",
-  "_away": "after a loss (they wake at a camp altar) or if it is left: it waits where it stood, and rises again only once the witches have been more than 40 + 25 = 65 m away from it"
+  "_away": "after a loss (they wake at a camp altar) or if it is left: it waits where it stood, and rises again only once the witches have been more than 40 + 25 = 65 m away from it",
+  "bladeWhole": 0.2,
+  "rage": 0.35,
+  "_threads": "Dec 11 (the coordinator's check: four Blades, one per thread, won the hard fight; Eleven Altars' own wraith has no threads in its code, its lore says threads are 'cut with blades ... unwoven with spells'). Now: spells (and thorns) unweave the thread in front, its share of the curse (175), down to nothing; then it frays and a Blade cut snaps it. A Blade on a thread still whole glances: 0.2 of its blow, and no hit goes past a frayed thread until it is cut. A PROPOSAL.",
+  "_rage": "Eleven Altars' entity.js: its attacks come up to 1.2 s sooner as its curse wears down (of about 3.4 s). Here its bar fills up to 35% faster as its curse wears down."
  },
  "base": {
   "spell": 20,
@@ -166,7 +168,14 @@
   "wraithWide": 3.8,
   "_wraithWide": "the Blight Wraith is framed 3.8 m out each side of its middle (its arms, and the stones that circle it 3.2 m out)",
   "castTurnWraith": 12,
-  "_castTurnWraith": "against the Blight Wraith the camera is only 12 degrees off her back: the wraith is so big that at 28 degrees she ended up small at the picture's edge (measured: 252 pixels, 94% in frame)"
+  "_castTurnWraith": "against the Blight Wraith the camera is only 12 degrees off her back: the wraith is so big that at 28 degrees she ended up small at the picture's edge (measured: 252 pixels, 94% in frame)",
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage"
  },
- "_dec11": "Part 5 (Dec 11, PROPOSALS): snarl bar 4.2 -> 3.6 s, snarl blow 9 -> 14 (Io loses about 13% of her light, Kore 9%), wraith blow 20 -> 28 (about 26% / 18%), sweep 13 -> 18 (17% / 11%): the coordinator's check found the snarls did no harm worth the name."
+ "_dec11": "Part 5 (Dec 11, PROPOSALS): snarl bar 4.2 -> 3.6 s, snarl blow 9 -> 14 (Io loses about 13% of her light, Kore 9%), wraith blow 20 -> 28 (about 26% / 18%), sweep 13 -> 18 (17% / 11%): the coordinator's check found the snarls did no harm worth the name.",
+ "iris": {
+  "seconds": 0.3
+ },
+ "_iris": "Dec 11 mend 3: the night closing in and opening again, each way, in seconds (was 0.52 in, 0.48 out). While it is dark, the foes' line ('The Blight Wraith!', '2 snarls!') shows on it. The dark between is the time the page takes to stage the fight.",
+ "_dec11b": "Dec 11, second check (PROPOSALS): wraith blow 28 -> 32 (Io about 30% of her light, Kore 21%), sweep 18 -> 20, with the thread rule and its rage below: a card-following player wins ending about half down; a player who never heals or guards can lose."
 }

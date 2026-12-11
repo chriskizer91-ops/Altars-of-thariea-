@@ -1,0 +1,808 @@
+{
+ "checks": [
+  {
+   "name": "snarls: the stage is chosen off their ground (nearest cursed animal to anyone on the stage: 8.1 m; need 6)",
+   "pass": true,
+   "got": {
+    "open": true,
+    "an": [
+     {
+      "n": 10,
+      "x": -58,
+      "z": 21,
+      "state": "alert",
+      "shown": false,
+      "dStage": 13.7,
+      "dPeople": 11.9,
+      "dWitch": 11.9
+     },
+     {
+      "n": 18,
+      "x": -61.93,
+      "z": 21.01,
+      "state": "windup",
+      "shown": false,
+      "dStage": 9.9,
+      "dPeople": 8.1,
+      "dWitch": 8.1
+     },
+     {
+      "n": 13,
+      "x": -59.99,
+      "z": 18,
+      "state": "wander",
+      "shown": false,
+      "dStage": 12.8,
+      "dPeople": 11.2,
+      "dWitch": 11.2
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0,
+    "shownNearStage": 0
+   }
+  },
+  {
+   "name": "snarls: while it is open they are held (moved 0.00 m in 3 s), none lunges (hurts 0 -> 0), none drawn within 25 m of the stage (0)",
+   "pass": true,
+   "got": [
+    {
+     "open": true,
+     "an": [
+      {
+       "n": 10,
+       "x": -58,
+       "z": 21,
+       "state": "alert",
+       "shown": false,
+       "dStage": 13.7,
+       "dPeople": 11.9,
+       "dWitch": 11.9
+      },
+      {
+       "n": 18,
+       "x": -61.93,
+       "z": 21.01,
+       "state": "windup",
+       "shown": false,
+       "dStage": 9.9,
+       "dPeople": 8.1,
+       "dWitch": 8.1
+      },
+      {
+       "n": 13,
+       "x": -59.99,
+       "z": 18,
+       "state": "wander",
+       "shown": false,
+       "dStage": 12.8,
+       "dPeople": 11.2,
+       "dWitch": 11.2
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 0,
+     "shownNearStage": 0
+    },
+    {
+     "open": true,
+     "an": [
+      {
+       "n": 10,
+       "x": -58,
+       "z": 21,
+       "state": "alert",
+       "shown": false,
+       "dStage": 13.7,
+       "dPeople": 11.9,
+       "dWitch": 11.9
+      },
+      {
+       "n": 18,
+       "x": -61.93,
+       "z": 21.01,
+       "state": "windup",
+       "shown": false,
+       "dStage": 9.9,
+       "dPeople": 8.1,
+       "dWitch": 8.1
+      },
+      {
+       "n": 13,
+       "x": -59.99,
+       "z": 18,
+       "state": "wander",
+       "shown": false,
+       "dStage": 12.8,
+       "dPeople": 11.2,
+       "dWitch": 11.2
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 0,
+     "shownNearStage": 0
+    }
+   ]
+  },
+  {
+   "name": "snarls: when it ends none is within 25 m of the witches (nearest 25 m); in the 4 s of grace none lunges (hurts 0 -> 0), light [100, 100] -> [100, 100]",
+   "pass": true,
+   "got": [
+    {
+     "open": false,
+     "an": [
+      {
+       "n": 10,
+       "x": -37.66,
+       "z": 31.16,
+       "state": "wander",
+       "shown": false,
+       "dStage": 34.6,
+       "dPeople": 32.6,
+       "dWitch": 25
+      },
+      {
+       "n": 18,
+       "x": -82.08,
+       "z": 31.63,
+       "state": "wander",
+       "shown": false,
+       "dStage": 13.3,
+       "dPeople": 9.6,
+       "dWitch": 25
+      },
+      {
+       "n": 13,
+       "x": -59.82,
+       "z": -4.97,
+       "state": "wander",
+       "shown": false,
+       "dStage": 30.9,
+       "dPeople": 30.3,
+       "dWitch": 25
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 3.9333333333333336,
+     "shownNearStage": 0
+    },
+    {
+     "open": false,
+     "an": [
+      {
+       "n": 10,
+       "x": -45.8,
+       "z": 33.13,
+       "state": "wander",
+       "shown": false,
+       "dStage": 27.3,
+       "dPeople": 24.6,
+       "dWitch": 19.3
+      },
+      {
+       "n": 18,
+       "x": -78.6,
+       "z": 37.05,
+       "state": "wander",
+       "shown": false,
+       "dStage": 15.2,
+       "dPeople": 9.1,
+       "dWitch": 25.2
+      },
+      {
+       "n": 13,
+       "x": -65.56,
+       "z": 1.92,
+       "state": "wander",
+       "shown": false,
+       "dStage": 22.6,
+       "dPeople": 22.2,
+       "dWitch": 18.9
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 0.2666666666666708,
+     "shownNearStage": 0
+    }
+   ]
+  },
+  {
+   "name": "wraith: the stage is chosen off their ground (nearest cursed animal to anyone on the stage: 6.6 m; need 6)",
+   "pass": true,
+   "got": {
+    "open": true,
+    "an": [
+     {
+      "n": 8,
+      "x": 148,
+      "z": 98.34,
+      "state": "wander",
+      "shown": false,
+      "dStage": 11.4,
+      "dPeople": 9.9,
+      "dWitch": 9.9
+     },
+     {
+      "n": 9,
+      "x": 143.99,
+      "z": 98.33,
+      "state": "wander",
+      "shown": false,
+      "dStage": 8.9,
+      "dPeople": 7.2,
+      "dWitch": 7.2
+     },
+     {
+      "n": 20,
+      "x": 146,
+      "z": 95.34,
+      "state": "wander",
+      "shown": false,
+      "dStage": 8,
+      "dPeople": 6.6,
+      "dWitch": 6.6
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0.13333333333333752,
+    "shownNearStage": 0
+   }
+  },
+  {
+   "name": "wraith: while it is open they are held (moved 0.00 m in 3 s), none lunges (hurts 0 -> 0), none drawn within 25 m of the stage (0)",
+   "pass": true,
+   "got": [
+    {
+     "open": true,
+     "an": [
+      {
+       "n": 8,
+       "x": 148,
+       "z": 98.34,
+       "state": "wander",
+       "shown": false,
+       "dStage": 11.4,
+       "dPeople": 9.9,
+       "dWitch": 9.9
+      },
+      {
+       "n": 9,
+       "x": 143.99,
+       "z": 98.33,
+       "state": "wander",
+       "shown": false,
+       "dStage": 8.9,
+       "dPeople": 7.2,
+       "dWitch": 7.2
+      },
+      {
+       "n": 20,
+       "x": 146,
+       "z": 95.34,
+       "state": "wander",
+       "shown": false,
+       "dStage": 8,
+       "dPeople": 6.6,
+       "dWitch": 6.6
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 0.13333333333333752,
+     "shownNearStage": 0
+    },
+    {
+     "open": true,
+     "an": [
+      {
+       "n": 8,
+       "x": 148,
+       "z": 98.34,
+       "state": "wander",
+       "shown": false,
+       "dStage": 11.4,
+       "dPeople": 9.9,
+       "dWitch": 9.9
+      },
+      {
+       "n": 9,
+       "x": 143.99,
+       "z": 98.33,
+       "state": "wander",
+       "shown": false,
+       "dStage": 8.9,
+       "dPeople": 7.2,
+       "dWitch": 7.2
+      },
+      {
+       "n": 20,
+       "x": 146,
+       "z": 95.34,
+       "state": "wander",
+       "shown": false,
+       "dStage": 8,
+       "dPeople": 6.6,
+       "dWitch": 6.6
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 0.13333333333333752,
+     "shownNearStage": 0
+    }
+   ]
+  },
+  {
+   "name": "wraith: when it ends none is within 25 m of the witches (nearest 25 m); in the 4 s of grace none lunges (hurts 0 -> 0), light [100, 100] -> [100, 100]",
+   "pass": true,
+   "got": [
+    {
+     "open": false,
+     "an": [
+      {
+       "n": 8,
+       "x": 168.33,
+       "z": 108.6,
+       "state": "wander",
+       "shown": false,
+       "dStage": 33.9,
+       "dPeople": 32.6,
+       "dWitch": 25
+      },
+      {
+       "n": 9,
+       "x": 123.56,
+       "z": 108.38,
+       "state": "wander",
+       "shown": true,
+       "dStage": 24,
+       "dPeople": 16.4,
+       "dWitch": 25
+      },
+      {
+       "n": 20,
+       "x": 146.06,
+       "z": 72.37,
+       "state": "wander",
+       "shown": false,
+       "dStage": 19.3,
+       "dPeople": 17.9,
+       "dWitch": 25
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 3.9333333333333336,
+     "shownNearStage": 2
+    },
+    {
+     "open": false,
+     "an": [
+      {
+       "n": 8,
+       "x": 163.67,
+       "z": 107.98,
+       "state": "wander",
+       "shown": false,
+       "dStage": 29.7,
+       "dPeople": 28.3,
+       "dWitch": 20.6
+      },
+      {
+       "n": 9,
+       "x": 124.77,
+       "z": 104.57,
+       "state": "wander",
+       "shown": true,
+       "dStage": 20.4,
+       "dPeople": 12.4,
+       "dWitch": 22.4
+      },
+      {
+       "n": 20,
+       "x": 141.28,
+       "z": 76.49,
+       "state": "wander",
+       "shown": false,
+       "dStage": 14.2,
+       "dPeople": 12.6,
+       "dWitch": 21.4
+      }
+     ],
+     "hurts": 0,
+     "light": [
+      100,
+      100
+     ],
+     "grace": 0.2666666666666708,
+     "shownNearStage": 2
+    }
+   ]
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "fights": {
+  "snarls": [
+   {
+    "open": true,
+    "an": [
+     {
+      "n": 10,
+      "x": -58,
+      "z": 21,
+      "state": "alert",
+      "shown": false,
+      "dStage": 13.7,
+      "dPeople": 11.9,
+      "dWitch": 11.9
+     },
+     {
+      "n": 18,
+      "x": -61.93,
+      "z": 21.01,
+      "state": "windup",
+      "shown": false,
+      "dStage": 9.9,
+      "dPeople": 8.1,
+      "dWitch": 8.1
+     },
+     {
+      "n": 13,
+      "x": -59.99,
+      "z": 18,
+      "state": "wander",
+      "shown": false,
+      "dStage": 12.8,
+      "dPeople": 11.2,
+      "dWitch": 11.2
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0,
+    "shownNearStage": 0
+   },
+   {
+    "open": true,
+    "an": [
+     {
+      "n": 10,
+      "x": -58,
+      "z": 21,
+      "state": "alert",
+      "shown": false,
+      "dStage": 13.7,
+      "dPeople": 11.9,
+      "dWitch": 11.9
+     },
+     {
+      "n": 18,
+      "x": -61.93,
+      "z": 21.01,
+      "state": "windup",
+      "shown": false,
+      "dStage": 9.9,
+      "dPeople": 8.1,
+      "dWitch": 8.1
+     },
+     {
+      "n": 13,
+      "x": -59.99,
+      "z": 18,
+      "state": "wander",
+      "shown": false,
+      "dStage": 12.8,
+      "dPeople": 11.2,
+      "dWitch": 11.2
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0,
+    "shownNearStage": 0
+   },
+   {
+    "open": false,
+    "an": [
+     {
+      "n": 10,
+      "x": -37.66,
+      "z": 31.16,
+      "state": "wander",
+      "shown": false,
+      "dStage": 34.6,
+      "dPeople": 32.6,
+      "dWitch": 25
+     },
+     {
+      "n": 18,
+      "x": -82.08,
+      "z": 31.63,
+      "state": "wander",
+      "shown": false,
+      "dStage": 13.3,
+      "dPeople": 9.6,
+      "dWitch": 25
+     },
+     {
+      "n": 13,
+      "x": -59.82,
+      "z": -4.97,
+      "state": "wander",
+      "shown": false,
+      "dStage": 30.9,
+      "dPeople": 30.3,
+      "dWitch": 25
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 3.9333333333333336,
+    "shownNearStage": 0
+   },
+   {
+    "open": false,
+    "an": [
+     {
+      "n": 10,
+      "x": -45.8,
+      "z": 33.13,
+      "state": "wander",
+      "shown": false,
+      "dStage": 27.3,
+      "dPeople": 24.6,
+      "dWitch": 19.3
+     },
+     {
+      "n": 18,
+      "x": -78.6,
+      "z": 37.05,
+      "state": "wander",
+      "shown": false,
+      "dStage": 15.2,
+      "dPeople": 9.1,
+      "dWitch": 25.2
+     },
+     {
+      "n": 13,
+      "x": -65.56,
+      "z": 1.92,
+      "state": "wander",
+      "shown": false,
+      "dStage": 22.6,
+      "dPeople": 22.2,
+      "dWitch": 18.9
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0.2666666666666708,
+    "shownNearStage": 0
+   }
+  ],
+  "wraith": [
+   {
+    "open": true,
+    "an": [
+     {
+      "n": 8,
+      "x": 148,
+      "z": 98.34,
+      "state": "wander",
+      "shown": false,
+      "dStage": 11.4,
+      "dPeople": 9.9,
+      "dWitch": 9.9
+     },
+     {
+      "n": 9,
+      "x": 143.99,
+      "z": 98.33,
+      "state": "wander",
+      "shown": false,
+      "dStage": 8.9,
+      "dPeople": 7.2,
+      "dWitch": 7.2
+     },
+     {
+      "n": 20,
+      "x": 146,
+      "z": 95.34,
+      "state": "wander",
+      "shown": false,
+      "dStage": 8,
+      "dPeople": 6.6,
+      "dWitch": 6.6
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0.13333333333333752,
+    "shownNearStage": 0
+   },
+   {
+    "open": true,
+    "an": [
+     {
+      "n": 8,
+      "x": 148,
+      "z": 98.34,
+      "state": "wander",
+      "shown": false,
+      "dStage": 11.4,
+      "dPeople": 9.9,
+      "dWitch": 9.9
+     },
+     {
+      "n": 9,
+      "x": 143.99,
+      "z": 98.33,
+      "state": "wander",
+      "shown": false,
+      "dStage": 8.9,
+      "dPeople": 7.2,
+      "dWitch": 7.2
+     },
+     {
+      "n": 20,
+      "x": 146,
+      "z": 95.34,
+      "state": "wander",
+      "shown": false,
+      "dStage": 8,
+      "dPeople": 6.6,
+      "dWitch": 6.6
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0.13333333333333752,
+    "shownNearStage": 0
+   },
+   {
+    "open": false,
+    "an": [
+     {
+      "n": 8,
+      "x": 168.33,
+      "z": 108.6,
+      "state": "wander",
+      "shown": false,
+      "dStage": 33.9,
+      "dPeople": 32.6,
+      "dWitch": 25
+     },
+     {
+      "n": 9,
+      "x": 123.56,
+      "z": 108.38,
+      "state": "wander",
+      "shown": true,
+      "dStage": 24,
+      "dPeople": 16.4,
+      "dWitch": 25
+     },
+     {
+      "n": 20,
+      "x": 146.06,
+      "z": 72.37,
+      "state": "wander",
+      "shown": false,
+      "dStage": 19.3,
+      "dPeople": 17.9,
+      "dWitch": 25
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 3.9333333333333336,
+    "shownNearStage": 2
+   },
+   {
+    "open": false,
+    "an": [
+     {
+      "n": 8,
+      "x": 163.67,
+      "z": 107.98,
+      "state": "wander",
+      "shown": false,
+      "dStage": 29.7,
+      "dPeople": 28.3,
+      "dWitch": 20.6
+     },
+     {
+      "n": 9,
+      "x": 124.77,
+      "z": 104.57,
+      "state": "wander",
+      "shown": true,
+      "dStage": 20.4,
+      "dPeople": 12.4,
+      "dWitch": 22.4
+     },
+     {
+      "n": 20,
+      "x": 141.28,
+      "z": 76.49,
+      "state": "wander",
+      "shown": false,
+      "dStage": 14.2,
+      "dPeople": 12.6,
+      "dWitch": 21.4
+     }
+    ],
+    "hurts": 0,
+    "light": [
+     100,
+     100
+    ],
+    "grace": 0.2666666666666708,
+    "shownNearStage": 2
+   }
+  ]
+ },
+ "errors": [],
+ "requests": 0
+}

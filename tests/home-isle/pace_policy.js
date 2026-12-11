@@ -17,7 +17,7 @@ const SECS = { raise: 3, kindle: 2, take: 2, wear: 8, set: 9, perPiece: 15, grea
   rite: { votive: 45, bell: 60, basin: 90, loom: 45, orrery: 60, graft: 60 },
   // step 4 (Dec 11): calming one cursed animal (it comes to her, a few casts, its thank-you) and the staged fights, as a
   // first-time player plays them: the bars fill, she reads her menu and taps (wait mode: the bars stop while she reads)
-  calm: 14, snarlFight: 12, perSnarl: 12, wraith: 120 };
+  calm: 14, snarlFight: 12, perSnarl: 12, wraith: 130 };      // (Dec 11: the wraith: about 85 s of play for a card-following player in wraith_balance.py, 17 to 21 turns, plus about 2 s to choose each)
 function pacePath(A, R, stops, start, opts = {}) {
   const S = { ...SECS, ...(opts.secs || {}) }, D = R.D, st = A.newGame(), rows = [], NAME = { io: 'Io', kore: 'Kore' };
   let x = start.x, z = start.z, y = start.y || 0, t = 0, moves = 0, sets = 0, pendingWhy = [];

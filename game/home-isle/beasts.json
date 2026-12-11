@@ -116,5 +116,10 @@
   "laptop": 0,
   "ultra": 0
  },
- "_drawCap": "Phone: animals are drawn nearest first only while the whole frame stays under 2.1 million triangles (the frame without them, from the last frame drawn, plus each animal's own count). 0: no cap."
+ "_drawCap": "Phone: animals are drawn nearest first only while the whole frame stays under 2.1 million triangles (the frame without them, from the last frame drawn, plus each animal's own count). 0: no cap.",
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "_afterFight": "Dec 11 mend 2: while a staged fight is open the animals are held and none is drawn within 25 m of the stage; when it ends, cursed ones within 25 m of the witches are moved back out to 25 m, and for 4 seconds none may chase or lunge. A PROPOSAL."
 }

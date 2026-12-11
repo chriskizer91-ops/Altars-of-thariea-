@@ -1,11 +1,13 @@
 """wraith.py: Home Isle, step 4, part 3: the Blight Wraith's own check. Phone, 412 x 915, level 3.
   1. where it stands (the Ember Spire's place) and the great altar's words while it stands
   2. it rises as the witches come within 40 m, and the staged fight starts
-  3. a Blade cut that lands snaps one whole thread (Eleven Altars' lore); spells take their own amount off
+  3. the threads (Eleven Altars' lore: cut with blades, unwoven with spells): spells wear the thread in front down
+     until it frays, then a Blade cut snaps it; a Blade on a whole thread only glances
   4. its blows: one witch, and every third turn a sweep on both; numbers from the events
   5. losing: they wake at a camp altar; it waits (no fight while they stand 20 m from it for 10 s); once they have
      been more than 65 m away it can rise again
-  6. won by taps with both witches' spells (Lunar Mend when light is low); the great altar no longer asks for it
+  6. won by taps as the cards say (spells; Blade when a thread frays; Lunar Mend under 45; Bramble Cradle under 70);
+     the great altar no longer asks for it
   7. saved: opened again, it stays cut loose (a second run, in a game that saves)
 Writes results-wraith.json and pictures docs/home-isle/step-4/screenshots/wraith-*.jpg."""
 import json, math, os, sys, time
@@ -41,28 +43,37 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&level=3&f
     s = T(SUM)
     check('it rose when the witches came within %s m (rule: 40), and the staged fight began: %s' % (rose, [f['name'] for f in s['foes']]), rose is not None and rose <= 40.5 and s['open'] and s['kind'] == 'wraith', s)
     shot('2-fight')
-    # ---------------------------------------------------------------- 3. a Blade cut snaps a thread
-    T("() => { const F = __M().fight(); F.heroes.forEach(h => h.gauge = 0); }")
-    cut = None
-    for k in range(12):
-        T("() => { const F = __M().fight(); if (!F.menuFor) F.openMenu(F.heroes[1]); }"); time.sleep(0.1)
-        before = T("() => { const u = __M().fight().foes[0]; return [u.hp, u.threadsLeft ?? u.threads]; }")
-        m.pg.tap('#ffMenu button[data-sp="blade"]'); T(RUN, 50)
-        after = T("() => { const u = __M().fight().foes[0]; return [u.hp, u.threadsLeft ?? u.threads]; }")
+    # ---------------------------------------------------------------- 3. the threads (Dec 11): spells wear the thread in front
+    # down until it frays; then a Blade cut snaps it; a Blade on a whole thread only glances
+    U = "() => { const u = __M().fight().foes[0]; return { hp: Math.round(u.hp * 10) / 10, left: u.threadsLeft ?? u.threads, frayed: !!u.frayed }; }"
+    HOLD = "() => { const F = __M().fight(); F.foes[0].gauge = -99; F.heroes.forEach(h => { h.gauge = 0; h.w.light = 100; }); }"
+    def turn(who, sp, frames=60):
+        T(HOLD); T("(i) => { const F = __M().fight(); if (F.menuFor) { F.el.menu.classList.add('gone'); F.menuFor = null; } F.openMenu(F.heroes[i]); }", who); time.sleep(0.1)
+        if T("() => !!document.querySelector('#ffMenu button[data-foe]')"): m.pg.tap('#ffMenu button[data-foe]')
+        m.pg.tap('#ffMenu button[data-sp="%s"]' % sp); T(RUN, frames); T(HOLD)
+    glance = None
+    for k in range(10):
+        b = T(U); turn(1, 'blade'); a = T(U)
         bl = T("() => __M().fight().events.filter(e => e.what === 'blade').slice(-1)[0]")
-        if bl and bl['dmg'] > 0: cut = {'before': before, 'after': after, 'event': bl}; break
-    res['bladeCut'] = cut
-    check('Kore\'s Blade cut landed: threads %s -> %s (curse %d -> %d of 700): one whole thread snapped' % (cut['before'][1], cut['after'][1], cut['before'][0], cut['after'][0]) if cut else 'a Blade cut landed', cut and cut['after'][1] == cut['before'][1] - 1, cut)
-    T("() => { const F = __M().fight(); F.heroes.forEach(h => h.gauge = 0); }")
-    sp = None
-    for k in range(6):
-        T("() => { const F = __M().fight(); if (!F.menuFor) F.openMenu(F.heroes[0]); }"); time.sleep(0.1)
-        before = T("() => { const u = __M().fight().foes[0]; return [u.hp, u.threadsLeft ?? u.threads]; }")
-        m.pg.tap('#ffMenu button[data-sp="starbolt"]'); T(RUN, 70)
-        after = T("() => { const u = __M().fight().foes[0]; return [u.hp, u.threadsLeft ?? u.threads]; }")
-        if after[0] < before[0]: sp = {'before': before, 'after': after}; break
-    res['spell'] = sp
-    check('Io\'s Starbolt unweaves its own amount: curse %d -> %d' % (sp['before'][0], sp['after'][0]) if sp else 'a Starbolt landed', sp and sp['after'][0] < sp['before'][0], sp)
+        if bl and bl['dmg'] > 0: glance = {'before': b, 'after': a, 'blow': bl['dmg']}; break
+    res['glance'] = glance
+    check('Kore\'s Blade on a whole thread only glances: curse %s -> %s (her blow %s; a glance is 0.2 of it), threads still %s' % (glance['before']['hp'], glance['after']['hp'], glance['blow'], glance['after']['left']) if glance else 'a Blade landed',
+          glance and glance['after']['left'] == 4 and glance['before']['hp'] - glance['after']['hp'] <= 0.2 * glance['blow'] + 0.5, glance)
+    wear = []
+    for k in range(30):
+        u = T(U)
+        if u['frayed']: break
+        turn(k % 2, 'starbolt' if k % 2 == 0 else 'jestSparks', 70); wear.append(T(U)['hp'])
+    u = T(U); res['wear'] = {'curse': wear, 'state': u}
+    check('spells wear the first thread down: curse %s, then it frays at %s (its floor: 525 of 700) and goes no lower' % ([round(x) for x in wear], u['hp']), u['frayed'] and abs(u['hp'] - 525) < 0.6 and u['left'] == 4, res['wear'])
+    turn(0, 'starbolt', 70); u2 = T(U)
+    check('a spell on a frayed thread takes nothing more (curse %s)' % u2['hp'], abs(u2['hp'] - 525) < 0.6 and u2['frayed'], u2)
+    snap = None
+    for k in range(10):
+        turn(1, 'blade'); u3 = T(U)
+        if u3['left'] < 4: snap = u3; break
+    res['snap'] = snap
+    check('then a Blade cut snaps it: threads 4 -> %s, curse %s' % (snap and snap['left'], snap and snap['hp']), snap and snap['left'] == 3 and abs(snap['hp'] - 525) < 0.6 and not snap['frayed'], snap)
     # ---------------------------------------------------------------- 4. its blows (the wraith acts on its own bar)
     T("() => { const F = __M().fight(); F.el.menu.classList.add('gone'); F.menuFor = null; F.heroes.forEach(h => { h.gauge = -99; h.w.light = 100; }); F.foes[0].gauge = 1; }")
     for k in range(12):
@@ -105,8 +116,10 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&level=3&f
             if who not in menus: menus[who] = T("() => [...document.querySelectorAll('#ffMenu button[data-sp]')].map(b => b.textContent.replace(/\\s+/g, ' '))")
             low = min(h['light'] for h in s['heroes'] if not h['down'])
             can = lambda sp: T("(s) => !!document.querySelector('#ffMenu button[data-sp=\"' + s + '\"]:not([disabled])')", sp)
+            fr = T("() => !!__M().fight().foes[0].frayed")
             if low < 45 and can('lunarMend'): want = 'lunarMend'
-            elif who == 'kore' and k % 3 == 0: want = 'blade'
+            elif low < 70 and can('brambleCradle') and not T("() => !!(__M().fight().thorns && __M().fight().thorns.turns > 0)"): want = 'brambleCradle'
+            elif fr: want = 'blade'
             else: want = 'starbolt' if who == 'io' else 'jestSparks'
             if not can(want): want = 'blade'
             m.pg.tap('#ffMenu button[data-sp="%s"]' % want); taps += 1; used[who].add(want)
@@ -129,7 +142,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&fresh') a
     T = lambda c, a=None: m.js(c, a)
     T(RUN, 10)
     T("() => { const M = __M(), F = M.fight(), w = F.wraith; F.fast = true; M.park(w.x + 15, w.z, -Math.PI / 2); F.start('wraith'); }"); time.sleep(0.6); T(RUN, 10)
-    T("() => { const F = __M().fight(), u = F.foes[0]; F.hurtFoe(u, u.hp, F.heroes[0].w); F.check(); }")
+    T("() => { const F = __M().fight(), u = F.foes[0]; u.threadsLeft = 1; u.hp = 0.01; u.frayed = true; F.hurtFoe(u, 1, F.heroes[0].w, 'blade'); F.check(); }")      # (the last thread, frayed, cut by a Blade: the rule since Dec 11)
     for k in range(30):
         T(RUN, 10); time.sleep(0.1)
         if not T("() => __M().fight().open"): break

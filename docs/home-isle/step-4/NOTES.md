@@ -91,3 +91,25 @@ Order: animals in world (+lesson, saving) -> staged fights -> wraith -> pace. Ru
 - 13:36 SUITE DONE on bars 140/280: all pass (switches 12/12, growth 53/53 x2, walk3e 15/15, rest as logged). pace4 + sheet next.
 - 13:36 pace4 rerun; sheet 4b built.
 - 13:36 All done; handing back (page 19577926 bytes).
+- 13:40 NEW: 3 mends: (1) wraith won by 4 Blades -> make hard (follow EA); (2) cursed animals on stage / after fight; (3) dark screen at fight open. Reading EA entity.js + lore.
+- 13:43 coded: wraith threads (spells unweave 175 each to 'frayed', Blade snaps; Blade on whole thread glances 0.2; rage 0.35); animals held in fights + 25 m clear + 4 s grace + stage avoids cursed animals 6 m; iris 0.3 s each way with foe line; wraith lesson 3 steps. Built. Next: wraith_balance.py (3 policies).
+- 13:50 wraith_balance run (hit 28): blade lost x3; cards won x3 ending 44% down; careless won x3 (86% down). Trying hit 32 sweep 20.
+- 14:00 wraith_balance 4/4 (hit 32 sweep 20). Running fight_animals.py.
+- 14:01 fight_animals 7/7. Running fight_dark.py.
+- 14:02 fight_dark 3/3 (dark <=0.32 s on this machine, foe line on it). Coordinator: virtual play testers next. PLAN: finish mends, rerun touched tests, hand mends back first; testers after. Tests restated: wraith.py (threads), fights.py/wraith_walk.py players follow the thread card.
+- 14:02 mends suite: rules: 68 of 68 checks pass 
+- 14:04 mends suite: wraith: FAIL 15 of 16 checks pass 
+- 14:05 mends suite: wraith_walk: 6 of 6 checks pass 
+- 14:12 wraith.py 15/16: its saving run killed the wraith with one big hit (no longer possible under the thread rule); now cuts the last frayed thread with Blade. Same in fights.py saving run. wraith rerun queued.
+- 14:18 mends suite: fights: FAIL FAIL 10 of 12 checks pass 
+- 14:22 mends suite: fight_view: 3 of 3 checks pass 
+- 14:22 fights.py: Run check ran out of loop after 4 failed tries (1 in 16 luck) -> loop 200; saving fail was the old file. Requeued.
+- 14:24 mends suite: beasts_walk: FAIL FAIL FAIL 
+- 14:25 mends suite: lesson_pics: 45 of 45 checks pass 
+- 14:26 mends suite: beasts: 13 of 13 checks pass 
+- 14:26 mends suite: pace4: 
+- 14:30 beasts_walk 5/9 this time (thanks lesson never came; a castShrine card then held off the random fight). Rerunning wraith, fights, beasts_walk to see if it is luck.
+- 14:32 mends suite: wraith: 16 of 16 checks pass 
+- 14:45 mends suite: fights: 12 of 12 checks pass 
+- 14:47 mends suite: beasts_walk: 9 of 9 checks pass 
+- 14:51 MENDS DONE: wraith 16/16, fights 12/12, wraith_walk 6/6, fight_view 3/3, beasts_walk 9/9 (5/9 once before: thanks lesson did not come, see report), lesson_pics 45/45, beasts 13/13, rules 68/68, wraith_balance 4/4, fight_animals 7/7, fight_dark 3/3, pace4 20.0/34.7 min. Sheet 4b rebuilt. Handing mends back FIRST (my choice); virtual play testers next session.

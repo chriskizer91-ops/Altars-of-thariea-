@@ -150,8 +150,9 @@
         { "say": "Then Kore's bar fills: both witches cast. Cut every snarl loose.", "point": "#ffParty", "done": "ev:fightKore|ev:fightEnd|ok" } ] },
     { "id": "wraith", "title": "The Blight Wraith", "trigger": "ev:wraithStart",
       "steps": [
-        { "say": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them.", "point": "#ffFoes", "done": "ev:fightMenu|ok|ev:fightEnd" },
-        { "say": "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.", "point": "#ffParty", "done": "ev:fightAct|ok|ev:fightEnd" } ] },
+        { "say": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.", "point": "#ffFoes", "done": "ev:fightMenu|ok|ev:fightEnd" },
+        { "say": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.", "point": "#ffParty", "done": "ev:fightAct|ok|ev:fightEnd" },
+        { "say": "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances.", "point": "#ffFoes", "done": "ev:wraithThread|ok|ev:fightEnd" } ] },
     { "id": "wraithLost", "title": "Overwhelmed by the wraith", "trigger": "ev:wraithLost",
       "steps": [ { "say": "They wake at a camp altar. The wraith waits where it stood: it rises again once you have walked away and come back.", "done": "ok" } ] },
     { "id": "wayOut", "title": "The way out", "trigger": "ev:nearWayOut", "oldSave": "st:leftOnce",

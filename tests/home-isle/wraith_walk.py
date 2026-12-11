@@ -70,7 +70,9 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&fights&f
             untaught += 1
             low = min(h['light'] for h in s_['heroes'] if not h['down'])
             can = lambda sp: T("(s) => !!document.querySelector('#ffMenu button[data-sp=\"' + s + '\"]:not([disabled])')", sp)
-            want = 'lunarMend' if low < 45 and can('lunarMend') else 'blade'
+            frayed = T("() => { const u = __M().fight().foes[0]; return !!(u && u.frayed); }")
+            want = 'lunarMend' if low < 45 and can('lunarMend') else 'blade' if frayed else ('starbolt' if s_['menu'] == 'io' else 'jestSparks')      # (as the cards say: spells wear a thread down, Blade snaps it when it frays)
+            if not can(want): want = 'blade'
             picks.append([s_['menu'], want]); w.tap_sel('#ffMenu button[data-sp="%s"]' % want)
         w.frames(6)
     w.frames(90)
@@ -79,7 +81,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&fights&f
     check('the wraith\'s cards shown: %s' % [c[2][:60] for c in res['fight']['cards']], any(c[1] == 'wraith' for c in res['fight']['cards']) and res['fight']['lessons']['wraith'], res['fight'])
     r = res['fight']['result']
     if r == 'won':
-        check('won, following the cards (turns with no card up: %d, all Blade or Lunar Mend); threads snapped down to %s' % (untaught, res['fight']['threads']), True, res['fight'])
+        check('won, following the cards (turns with no card up: %d, as the cards say); threads snapped down to %s' % (untaught, res['fight']['threads']), True, res['fight'])
     else:
         i = w.info(); snap('after', i)
         check('lost (%s): the lost card shows ("%s")' % (r, i['words']), i['id'] == 'wraithLost', res['fight'])

@@ -39,17 +39,17 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.96,
+      "gauge": 0.82,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 1,
+      "gauge": 0.84,
       "down": false
      }
     ],
-    "menu": "kore",
+    "menu": null,
     "result": null,
     "E": {
      "calm": 300,
@@ -76,131 +76,147 @@
    }
   },
   {
-   "name": "Kore's Blade cut landed: threads 4 -> 3 (curse 700 -> 525 of 700): one whole thread snapped",
+   "name": "Kore's Blade on a whole thread only glances: curse 700 -> 682 (her blow 90; a glance is 0.2 of it), threads still 4",
    "pass": true,
    "got": {
-    "before": [
-     700,
-     4
+    "before": {
+     "hp": 700,
+     "left": 4,
+     "frayed": false
+    },
+    "after": {
+     "hp": 682,
+     "left": 4,
+     "frayed": false
+    },
+    "blow": 90
+   }
+  },
+  {
+   "name": "spells wear the first thread down: curse [645, 561, 525], then it frays at 525 (its floor: 525 of 700) and goes no lower",
+   "pass": true,
+   "got": {
+    "curse": [
+     645,
+     561,
+     525
     ],
-    "after": [
-     525,
-     3
-    ],
-    "event": {
-     "t": 7.533333333333316,
-     "what": "blade",
-     "who": "kore",
-     "at": "Blight Wraith",
-     "dmg": 175
+    "state": {
+     "hp": 525,
+     "left": 4,
+     "frayed": true
     }
    }
   },
   {
-   "name": "Io's Starbolt unweaves its own amount: curse 525 -> 480",
+   "name": "a spell on a frayed thread takes nothing more (curse 525)",
    "pass": true,
    "got": {
-    "before": [
-     525,
-     3
-    ],
-    "after": [
-     480,
-     3
-    ]
+    "hp": 525,
+    "left": 4,
+    "frayed": true
    }
   },
   {
-   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; a blow takes [11, 16, 17, 24]% of her light, a sweep % of each",
+   "name": "then a Blade cut snaps it: threads 4 -> 3, curse 525",
+   "pass": true,
+   "got": {
+    "hp": 525,
+    "left": 3,
+    "frayed": false
+   }
+  },
+  {
+   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; the blows took [12, 18, 20, 28]% of a witch's light",
    "pass": true,
    "got": {
     "acts": [
      {
-      "t": 11.566666666666636,
+      "t": 20.900000000000198,
       "what": "wraithAct",
       "sweep": false
      },
      {
-      "t": 14.233333333333293,
+      "t": 23.566666666666997,
       "what": "wraithAct",
       "sweep": false
      },
      {
-      "t": 16.9,
+      "t": 26.233333333333796,
       "what": "wraithAct",
       "sweep": true
      },
      {
-      "t": 19.566666666666798,
+      "t": 28.900000000000595,
       "what": "wraithAct",
       "sweep": false
      },
      {
-      "t": 22.233333333333597,
+      "t": 31.566666666667395,
       "what": "wraithAct",
       "sweep": false
      },
      {
-      "t": 24.900000000000396,
+      "t": 34.23333333333395,
       "what": "wraithAct",
       "sweep": true
      }
     ],
     "hurts": [
      {
-      "t": 12.499999999999966,
+      "t": 21.833333333333577,
       "what": "hurt",
       "who": "io",
-      "pct": 24.5,
+      "pct": 28.3,
       "by": "Blight Wraith"
      },
      {
-      "t": 15.166666666666623,
+      "t": 24.500000000000377,
       "what": "hurt",
       "who": "io",
-      "pct": 24.5,
+      "pct": 28.3,
       "by": "Blight Wraith"
      },
      {
-      "t": 17.83333333333338,
+      "t": 27.166666666667176,
       "what": "hurt",
       "who": "io",
-      "pct": 16,
+      "pct": 17.9,
       "by": "Blight Wraith"
      },
      {
-      "t": 17.83333333333338,
+      "t": 27.166666666667176,
       "what": "hurt",
       "who": "kore",
-      "pct": 11,
+      "pct": 12.3,
       "by": "Blight Wraith"
      },
      {
-      "t": 20.500000000000178,
+      "t": 29.833333333333975,
       "what": "hurt",
       "who": "kore",
-      "pct": 17.1,
+      "pct": 19.9,
       "by": "Blight Wraith"
      },
      {
-      "t": 23.166666666666977,
-      "what": "hurt",
-      "who": "io",
-      "pct": 24.5,
-      "by": "Blight Wraith"
-     },
-     {
-      "t": 25.833333333333776,
-      "what": "hurt",
-      "who": "io",
-      "pct": 16,
-      "by": "Blight Wraith"
-     },
-     {
-      "t": 25.833333333333776,
+      "t": 32.50000000000072,
       "what": "hurt",
       "who": "kore",
-      "pct": 11,
+      "pct": 19.9,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 35.16666666666723,
+      "what": "hurt",
+      "who": "io",
+      "pct": 17.9,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 35.16666666666723,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 12.3,
       "by": "Blight Wraith"
      }
     ]
@@ -235,14 +251,16 @@
    ]
   },
   {
-   "name": "won by 11 taps in 53 s of play; Io used ['starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1, 0]",
+   "name": "won by 21 taps in 97 s of play; Io used ['brambleCradle', 'lunarMend', 'starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1]",
    "pass": true,
    "got": {
-    "taps": 11,
+    "taps": 21,
     "result": "won",
-    "seconds": 52.8,
+    "seconds": 96.7,
     "used": {
      "io": [
+      "brambleCradle",
+      "lunarMend",
       "starbolt"
      ],
      "kore": [
@@ -251,6 +269,11 @@
      ]
     },
     "menus": {
+     "kore": [
+      "Jest Sparkshers for good",
+      "Miragehers for good",
+      "Bladea strike"
+     ],
      "io": [
       "Starbolthers for good",
       "Moonwellhers for good",
@@ -258,19 +281,13 @@
       "Lunar Mendfirst form",
       "Tidewhisperfrom the altar",
       "Bladea strike"
-     ],
-     "kore": [
-      "Jest Sparkshers for good",
-      "Miragehers for good",
-      "Bladea strike"
      ]
     },
     "threads": [
      3,
      3,
      2,
-     1,
-     0
+     1
     ],
     "light": []
    }
@@ -321,121 +338,124 @@
   "fromGreat": 121,
   "compass": "south-east"
  },
- "bladeCut": {
-  "before": [
-   700,
-   4
+ "glance": {
+  "before": {
+   "hp": 700,
+   "left": 4,
+   "frayed": false
+  },
+  "after": {
+   "hp": 682,
+   "left": 4,
+   "frayed": false
+  },
+  "blow": 90
+ },
+ "wear": {
+  "curse": [
+   645,
+   561,
+   525
   ],
-  "after": [
-   525,
-   3
-  ],
-  "event": {
-   "t": 7.533333333333316,
-   "what": "blade",
-   "who": "kore",
-   "at": "Blight Wraith",
-   "dmg": 175
+  "state": {
+   "hp": 525,
+   "left": 4,
+   "frayed": true
   }
  },
- "spell": {
-  "before": [
-   525,
-   3
-  ],
-  "after": [
-   480,
-   3
-  ]
+ "snap": {
+  "hp": 525,
+  "left": 3,
+  "frayed": false
  },
  "blows": {
   "acts": [
    {
-    "t": 11.566666666666636,
+    "t": 20.900000000000198,
     "what": "wraithAct",
     "sweep": false
    },
    {
-    "t": 14.233333333333293,
+    "t": 23.566666666666997,
     "what": "wraithAct",
     "sweep": false
    },
    {
-    "t": 16.9,
+    "t": 26.233333333333796,
     "what": "wraithAct",
     "sweep": true
    },
    {
-    "t": 19.566666666666798,
+    "t": 28.900000000000595,
     "what": "wraithAct",
     "sweep": false
    },
    {
-    "t": 22.233333333333597,
+    "t": 31.566666666667395,
     "what": "wraithAct",
     "sweep": false
    },
    {
-    "t": 24.900000000000396,
+    "t": 34.23333333333395,
     "what": "wraithAct",
     "sweep": true
    }
   ],
   "hurts": [
    {
-    "t": 12.499999999999966,
+    "t": 21.833333333333577,
     "what": "hurt",
     "who": "io",
-    "pct": 24.5,
+    "pct": 28.3,
     "by": "Blight Wraith"
    },
    {
-    "t": 15.166666666666623,
+    "t": 24.500000000000377,
     "what": "hurt",
     "who": "io",
-    "pct": 24.5,
+    "pct": 28.3,
     "by": "Blight Wraith"
    },
    {
-    "t": 17.83333333333338,
+    "t": 27.166666666667176,
     "what": "hurt",
     "who": "io",
-    "pct": 16,
+    "pct": 17.9,
     "by": "Blight Wraith"
    },
    {
-    "t": 17.83333333333338,
+    "t": 27.166666666667176,
     "what": "hurt",
     "who": "kore",
-    "pct": 11,
+    "pct": 12.3,
     "by": "Blight Wraith"
    },
    {
-    "t": 20.500000000000178,
+    "t": 29.833333333333975,
     "what": "hurt",
     "who": "kore",
-    "pct": 17.1,
+    "pct": 19.9,
     "by": "Blight Wraith"
    },
    {
-    "t": 23.166666666666977,
-    "what": "hurt",
-    "who": "io",
-    "pct": 24.5,
-    "by": "Blight Wraith"
-   },
-   {
-    "t": 25.833333333333776,
-    "what": "hurt",
-    "who": "io",
-    "pct": 16,
-    "by": "Blight Wraith"
-   },
-   {
-    "t": 25.833333333333776,
+    "t": 32.50000000000072,
     "what": "hurt",
     "who": "kore",
-    "pct": 11,
+    "pct": 19.9,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 35.16666666666723,
+    "what": "hurt",
+    "who": "io",
+    "pct": 17.9,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 35.16666666666723,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 12.3,
     "by": "Blight Wraith"
    }
   ]
@@ -449,11 +469,13 @@
   "light": 100
  },
  "won": {
-  "taps": 11,
+  "taps": 21,
   "result": "won",
-  "seconds": 52.8,
+  "seconds": 96.7,
   "used": {
    "io": [
+    "brambleCradle",
+    "lunarMend",
     "starbolt"
    ],
    "kore": [
@@ -462,6 +484,11 @@
    ]
   },
   "menus": {
+   "kore": [
+    "Jest Sparkshers for good",
+    "Miragehers for good",
+    "Bladea strike"
+   ],
    "io": [
     "Starbolthers for good",
     "Moonwellhers for good",
@@ -469,19 +496,13 @@
     "Lunar Mendfirst form",
     "Tidewhisperfrom the altar",
     "Bladea strike"
-   ],
-   "kore": [
-    "Jest Sparkshers for good",
-    "Miragehers for good",
-    "Bladea strike"
    ]
   },
   "threads": [
    3,
    3,
    2,
-   1,
-   0
+   1
   ],
   "light": []
  },

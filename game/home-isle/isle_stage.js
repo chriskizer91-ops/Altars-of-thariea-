@@ -139,17 +139,18 @@ export function inTheWay(P, L, shots, blk) {
   return { hit: [...hit], ground };
 }
 // is this stage on good ground? (dry, not on a landmark, not too steep, on the island)
-function groundOK(P, L, blk) {
+function groundOK(P, L, blk, avoid = []) {
   const W = P.world, pts = [...L.heroes, ...L.foes];
   let lo = 1e9, hi = -1e9;
   for (const q of pts) { if (W.h(q.x, q.z) < W.wlAt(q.x, q.z) + T.dry) return false; if (W.edgeAt && W.edgeAt(q.x, q.z) > T.edge) return false; lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
   if (L.fk !== 'wraith' && hi - lo > T.steep) return false;
   for (const o of blk) if (!o.hideable) for (const q of pts) if (Math.hypot(q.x - o.x, q.z - o.z) < o.r + T.landmarkClear) return false;
+  for (const a of avoid) for (const q of pts) if (Math.hypot(q.x - a.x, q.z - a.z) < T.animalClear) return false;      // (Dec 11: not on a cursed animal's ground)
   return true;
 }
 
 // choose the stage: the clearest good ground near where they stood
-export function chooseStage(P, kind, from, dir0, nFoes, wraith) {
+export function chooseStage(P, kind, from, dir0, nFoes, wraith, avoid = []) {
   const W = P.world, box = T.box, tall = wraith ? wraith.tall : 0;
   const blk = blockersNear(W, P.marks, from.x, from.z, T.search + T.reach);
   const cands = [];
@@ -170,7 +171,7 @@ export function chooseStage(P, kind, from, dir0, nFoes, wraith) {
   for (const c of cands) {
     tried++;
     const L = layout(P, kind, c.c0, c.dir, nFoes, c.foeAt, tall);
-    if (!groundOK(P, L, blk)) continue;
+    if (!groundOK(P, L, blk, avoid)) continue;
     good++;
     const cheap = T.cost.moved * c.moved + T.cost.turn * c.turn; if (best && cheap >= best.cost) continue;
     const shots = shotsFor(P, L, box), w = inTheWay(P, L, shots, blk);

@@ -404,3 +404,108 @@ Not checked: a real Pixel 7a; real frames per second.
   night closing in, or my timing; the helper is asked how long the screen stays dark.
 - **Not re-run by the coordinator:** the 13-place camera test, losing to the wraith and coming back, saving, the
   first-time walks, the pace model, and the earlier tests. Those are the helper's results.
+
+---
+
+# Home Isle, step 4: three mends after the coordinator's part 3 check (Dec 11, 2026, afternoon)
+
+The helper's report, saved by the coordinator, whose own check is at the end. Christopher, told the wraith was won with
+four taps (14:01): "Yes fight balancing is extremely important I want the game to be playable there should be scripts
+for virtual play testers". The virtual play testers are the next piece and are not in this part.
+
+## Look at these first
+`home-isle-4b-sheet.jpg` (now 1080 x 6,648) has two new sections: the Blight Wraith turn by turn as a card-following
+player has it, with each kind of player's results; and the animals held out of a fight, with the dark and its line.
+`build/home-isle.html`: 19,581,616 bytes. `rules-as-built.md` updated; `lessons.md` regenerated (39 lessons, 96 steps).
+
+## Mend 1: the wraith is the island's one hard fight (`fights.json` `wraith`)
+**What Eleven Altars does:** its wraith has no threads in its code; small spells barely touch a wraith (12% of their
+power) and blades and the great rituals do the work. Its lore says threads are "cut with blades ... unwoven with
+spells".
+
+**What was built:**
+- 4 threads, 175 curse each. Spells (and Bramble Cradle's thorns) wear the thread in front down to nothing; then it
+  frays, and the foe bar says "frayed". A Blade cut snaps a frayed thread.
+- A Blade on a whole thread only glances (0.2 of its blow). Nothing gets past a frayed thread until it is cut.
+- Taken from Eleven Altars' wraith: its bar fills up to 35% faster as its curse wears down.
+- Harder blows: 28 to 32 on one witch (Io about 30% of her light, Kore 21%); sweep 18 to 20, still every third turn.
+- The cards, now three, say this truthfully: "Four threads hold it: spells wear the thread in front down until it
+  frays."; "Every third turn it sweeps both witches, and faster as it weakens; Lunar Mend; Bramble Cradle; no
+  running."; "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
+
+**Proof, `wraith_balance.py`, 4 of 4.** Each player fought 3 times by taps on the real menu, on the Phone at level 3.
+
+| Player | Result | Turns | Seconds of play | Light at its worst | Heals and guards |
+|---|---|---|---|---|---|
+| Blade every turn | lost, lost, lost | 20, 17, 20 | 86, 79, 83 | 100% down | none |
+| As the cards say | won, won, won | 20, 19, 17 | 96, 90, 79 | 54%, 64%, 59% down | 3+2, 2+2, 1+3 |
+| Never heals, never guards | won, lost, won | 15, 13, 17 | 70, 76, 80 | 88%, 100%, 96% down | none |
+
+"Light at its worst" is how far down the two witches' light was together at the lowest point of the fight. The helper
+chose that measure because a Lunar Mend near the end refills a lot. Counting every blow taken, the card players took
+118 to 142% of their two lights together, which is why healing is needed; a target of "40 to 70% in blows taken" cannot
+hold together with "a careless player can lose".
+
+## Mend 2: the animals and a staged fight
+During the fight the world's animals are held (no moving, no lunging) and none is drawn within 25 m of the stage. The
+stage is chosen so no witch or foe stands within 6 m of a cursed animal. When the fight ends, cursed animals within 25 m
+of the witches are moved back out to 25 m, and for 4 s none may chase or lunge (`beasts.json` `afterFight`;
+`fights.json` `stage.animalClear`).
+
+**Proof, `fight_animals.py`, 7 of 7** (three cursed animals put on the witches' spot, chasing):
+
+| Check | Snarl fight | Wraith |
+|---|---|---|
+| Nearest cursed animal to anyone on the stage | 8.1 m | 6.6 m |
+| How far they moved during 3 s of fight | 0.00 m | 0.00 m |
+| Lunges during the fight | 0 | 0 |
+| Animals drawn within 25 m of the stage | 0 | 0 |
+| Nearest cursed animal to the witches after | 25 m | 25 m |
+| Lunges in the 4 s of grace | 0 | 0 |
+
+## Mend 3: the dark
+One number, `fights.json` `iris.seconds` = 0.3, both ways (it was 0.52 s closing and 0.48 s opening). While the night
+is shut the foes' line ("The Blight Wraith!", "2 snarls!") shows on it, in 20 px. `fight_dark.py` 3 of 3: opening a
+fight, fully dark for 322, 36 and 232 ms of real time on this machine (the time to choose the stage); closing, about
+32 ms; the whole way in 0.64 to 0.92 s. The coordinator's black picture was taken by stepping frames while the night
+opens on the real clock. A phone has not been measured.
+
+## Tests rerun (all pass)
+rules 68/68; wraith 16/16; fights 12/12; wraith_walk 6/6; fight_view 3/3; beasts_walk 9/9; lesson_pics 45/45; beasts
+13/13; wraith_balance 4/4; fight_animals 7/7; fight_dark 3/3. The pace model: shortest 20.0 min (level 3 at minute
+14.3, the great altar at minute 18.3); everything 34.7 min (its time for the wraith raised from 120 s to 130 s).
+
+## Tests changed, and why (no check weakened)
+- `wraith.py`: its thread check now proves the new rule (Kore's Blade on a whole thread glances, curse 700 to 682;
+  spells wear it to 525 where it frays; another spell takes nothing more; a Blade then snaps it, threads 4 to 3).
+- The players in `wraith.py`, `fights.py` and `wraith_walk.py` now do what the cards say.
+- The saving runs used to kill the wraith with one huge hit; that is no longer possible, so they cut its last frayed
+  thread with Blade.
+- `fights.py`'s "Run" check gives the player up to 200 tries instead of 40 (with 40 it got 4 tries, and all four
+  failed once, a 1 in 16 chance).
+- **A possibly flaky test:** `beasts_walk.py` failed once (5 of 9) and passed 9 of 9 on a rerun. In the failed run the
+  "thank-you" lesson never came after two animals were calmed, and then a cast-at-a-shrine card held off the random
+  fight. No cause found.
+
+## Calls he can overrule
+The thread rule (spells unweave, Blade cuts a frayed thread, Blade glances on a whole one); the wraith growing up to
+35% faster as it weakens; its blows 32 and sweep 20; animals held, 25 m clear, 4 s grace, stage 6 m from a cursed
+animal; the dark 0.3 s each way with the foes' line; three wraith cards.
+
+## The coordinator's check (Dec 11, 2026, late afternoon)
+
+- **Looked at the sheet's two new sections:** the fight turn by turn reads as the cards describe, and the dark shows
+  the foes' line.
+- **Ran the rules test myself:** 68 of 68. Nothing was left running; the four other repos have no changed files.
+- **Opened the page myself** on the Phone setting, 0 page errors, 0 requests to the internet. I put a cursed animal 30
+  m from the wraith on Io's path, chasing, and walked Io in from 60 m; the fight began by itself.
+  - **The animal:** 22.5 m from Io during the fight and not drawn. After the fight the nearest cursed animal was 23 m
+    away.
+  - **Blade on every turn, 8 turns:** the bar still read "threads 4"; Io was down to 54 light and Kore to 68. Blade
+    alone no longer wins.
+  - **Then as the cards say** (spells until the bar says "frayed", Blade then, Lunar Mend when a witch was under 45):
+    won in 15 more turns with 2 heals; at the worst the two witches together had 93 light of 200.
+  - Picture: `coordinator-wraith-mend-check.jpg`.
+- **Not re-run by the coordinator:** the three-player balance runs, the three-animals-on-the-spot test, the timing of
+  the dark, the first-time walks, the pace model, and the earlier tests. Those are the helper's results.
+- **Still open:** the possibly flaky first-time walk (`beasts_walk.py`); the dark's length on a real phone.

@@ -210,7 +210,27 @@ export class IsleBeasts {
     if (this.thornsT > 0) { this.thornsT -= dt; if (Math.random() < dt * 20) for (const w of [pl, al]) P.parts.emit(w.pos.x + (Math.random() - 0.5) * 1.6, w.pos.y + Math.random() * 1.8, w.pos.z + (Math.random() - 0.5) * 1.6, 0, 0.3, 0, [0.55, 1.0, 0.45], 0.25, 0.8, 1); }
     { const show = B.aura.shown || !!this.auraShow; for (const c of C.list) c.aura.visible = show; }      // (beasts.json aura: the shell is not drawn here)
     for (const w of [pl, al]) { w.cd.blade = (w.cd.blade || 0) - dt; w.comboT = (w.comboT || 0) - dt; this.targetOf(w); }
-    const quiet = S.hold || this.g.left;
+    // Dec 11 mend 2 (the coordinator's check: a cursed animal walked onto the wraith's stage, and Io came out of the fight
+    // among cursed animals): while a fight is staged the world's animals are held (they do not move or lunge) and none is
+    // drawn within beasts.json afterFight.clear metres of the stage; when it ends, cursed ones within that distance of the
+    // witches are moved back out to it, and for afterFight.grace seconds none may chase or lunge
+    const Fi = this.g.fight;
+    if (Fi && Fi.open) {
+      const c0 = Fi.stage && Fi.stage.c0;
+      for (const c of C.list) if (c.active && (!c0 || Math.hypot(c.x - c0.x, c.z - c0.z) < B.afterFight.clear)) c.root.visible = false;
+      this.inFight = true; const b = document.getElementById('bBlade'); if (b) b.classList.add('gone'); return;
+    }
+    if (this.inFight) {
+      this.inFight = false; this.graceT = B.afterFight.grace;
+      for (const c of C.list) if (c.cursed) {
+        const dx = c.x - pl.pos.x, dz = c.z - pl.pos.z, d = Math.hypot(dx, dz) || 1;
+        if (d < B.afterFight.clear) { c.x = pl.pos.x + dx / d * B.afterFight.clear; c.z = pl.pos.z + dz / d * B.afterFight.clear; }
+        c.state = 'wander'; c.tgt = null; c.cd = Math.max(c.cd || 0, B.afterFight.grace);
+      }
+      this.events.push({ t: S.t, what: 'afterFight' });
+    }
+    if (this.graceT > 0) this.graceT -= dt;
+    const quiet = S.hold || this.g.left || this.graceT > 0;
     C.update(dt, S.t, {
       camera: P.camera, player: { pos: pl.pos, speed: pl.speed || 0, light: pl.light, asTarget: pl.target }, maxCreatures: (B.awake[P.preset] ?? B.awake.phone),
       targets: () => (quiet ? [] : [pl.target, al.target].filter(t => t.alive())),

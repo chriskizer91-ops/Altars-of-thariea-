@@ -2,18 +2,18 @@
  "runs": {
   "as now {\"2\": 140, \"3\": 280} rate 0.004 calm 200": {
    "shortest": {
-    "minutes": 19.8,
+    "minutes": 20,
     "metres": 2045,
     "fights": 2,
     "snarls": 4,
     "calmed": 7,
     "xp": 436,
     "level": 4,
-    "l2At": 6.6,
-    "l3At": 14.2,
+    "l2At": 6.8,
+    "l3At": 14.3,
     "l3Share": 0.64,
     "greatAt": {
-     "minute": 18.2,
+     "minute": 18.3,
      "ok": true
     },
     "sets": 4,
@@ -268,7 +268,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 64,
-      "minute": 6.6,
+      "minute": 6.8,
       "xp": 190,
       "level": 2,
       "did": [
@@ -306,7 +306,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 83,
-      "minute": 6.9,
+      "minute": 7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -338,7 +338,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 7.5,
+      "minute": 7.7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -376,7 +376,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 7.8,
+      "minute": 7.9,
       "xp": 220,
       "level": 2,
       "did": [
@@ -410,7 +410,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 83,
-      "minute": 8,
+      "minute": 8.1,
       "xp": 240,
       "level": 2,
       "did": [
@@ -447,7 +447,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 8.2,
+      "minute": 8.4,
       "xp": 240,
       "level": 2,
       "did": [
@@ -483,7 +483,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 75,
-      "minute": 9.2,
+      "minute": 9.3,
       "xp": 285,
       "level": 2,
       "did": [
@@ -520,7 +520,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 58,
-      "minute": 9.3,
+      "minute": 9.5,
       "xp": 285,
       "level": 2,
       "did": [
@@ -557,7 +557,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 59,
-      "minute": 10.7,
+      "minute": 10.9,
       "xp": 340,
       "level": 2,
       "did": [
@@ -599,7 +599,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 106,
-      "minute": 11,
+      "minute": 11.2,
       "xp": 355,
       "level": 2,
       "did": [
@@ -639,7 +639,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 4,
-      "minute": 11.2,
+      "minute": 11.3,
       "xp": 355,
       "level": 2,
       "did": [
@@ -680,7 +680,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 82,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -720,7 +720,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 375,
       "level": 2,
       "did": [
@@ -760,7 +760,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 11.5,
+      "minute": 11.6,
       "xp": 375,
       "level": 2,
       "did": [
@@ -800,7 +800,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 11.6,
+      "minute": 11.7,
       "xp": 395,
       "level": 2,
       "did": [
@@ -840,7 +840,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 11.7,
+      "minute": 11.9,
       "xp": 395,
       "level": 2,
       "did": [
@@ -881,7 +881,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 13,
+      "minute": 13.2,
       "xp": 395,
       "level": 2,
       "did": [
@@ -927,7 +927,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 251,
-      "minute": 13.6,
+      "minute": 13.8,
       "xp": 415,
       "level": 2,
       "did": [
@@ -967,7 +967,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 14.2,
+      "minute": 14.3,
       "xp": 420,
       "level": 3,
       "did": [
@@ -1011,7 +1011,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 424,
-      "minute": 17.3,
+      "minute": 17.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -1065,7 +1065,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 290,
-      "minute": 18.2,
+      "minute": 18.3,
       "xp": 420,
       "level": 4,
       "did": [
@@ -1119,7 +1119,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 19.8,
+      "minute": 20,
       "xp": 436,
       "level": 4,
       "did": [
@@ -1168,18 +1168,18 @@
     ]
    },
    "everything": {
-    "minutes": 34.5,
+    "minutes": 34.7,
     "metres": 3944,
     "fights": 5,
     "snarls": 10,
     "calmed": 22,
     "xp": 436,
     "level": 4,
-    "l2At": 7.6,
-    "l3At": 16.3,
+    "l2At": 7.7,
+    "l3At": 16.5,
     "l3Share": 0.55,
     "greatAt": {
-     "minute": 32.8,
+     "minute": 33,
      "ok": true
     },
     "sets": 7,
@@ -1424,7 +1424,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 25,
-      "minute": 7.6,
+      "minute": 7.7,
       "xp": 220,
       "level": 2,
       "did": [
@@ -1460,7 +1460,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 82,
-      "minute": 7.9,
+      "minute": 8.1,
       "xp": 235,
       "level": 2,
       "did": [
@@ -1492,7 +1492,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 8.6,
+      "minute": 8.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -1530,7 +1530,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 8.9,
+      "minute": 9,
       "xp": 250,
       "level": 2,
       "did": [
@@ -1564,7 +1564,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 55,
-      "minute": 10.3,
+      "minute": 10.4,
       "xp": 290,
       "level": 2,
       "did": [
@@ -1599,7 +1599,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 58,
-      "minute": 11.1,
+      "minute": 11.3,
       "xp": 335,
       "level": 2,
       "did": [
@@ -1636,7 +1636,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 41,
-      "minute": 11.2,
+      "minute": 11.4,
       "xp": 355,
       "level": 2,
       "did": [
@@ -1673,7 +1673,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 11.5,
+      "minute": 11.7,
       "xp": 355,
       "level": 2,
       "did": [
@@ -1711,7 +1711,7 @@
       "kind": "camp",
       "name": "camp altar 8",
       "metres": 96,
-      "minute": 12.4,
+      "minute": 12.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -1754,7 +1754,7 @@
       "kind": "landmark",
       "name": "Veilfall",
       "metres": 102,
-      "minute": 13.3,
+      "minute": 13.4,
       "xp": 391,
       "level": 2,
       "did": [
@@ -1792,7 +1792,7 @@
       "kind": "find",
       "name": "Galaxy jar (Hidden Library)",
       "metres": 13,
-      "minute": 13.3,
+      "minute": 13.5,
       "xp": 391,
       "level": 2,
       "did": [
@@ -1829,7 +1829,7 @@
       "kind": "find",
       "name": "Ember Bangle (Hidden Library)",
       "metres": 3,
-      "minute": 13.4,
+      "minute": 13.5,
       "xp": 391,
       "level": 2,
       "did": [
@@ -1866,7 +1866,7 @@
       "kind": "camp",
       "name": "camp altar 3",
       "metres": 91,
-      "minute": 14.3,
+      "minute": 14.4,
       "xp": 391,
       "level": 2,
       "did": [
@@ -1908,7 +1908,7 @@
       "kind": "shrine",
       "name": "Glowcap shrine",
       "metres": 49,
-      "minute": 14.7,
+      "minute": 14.8,
       "xp": 416,
       "level": 2,
       "did": [
@@ -1952,7 +1952,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 48,
-      "minute": 16.3,
+      "minute": 16.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -1997,7 +1997,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 119,
-      "minute": 16.6,
+      "minute": 16.8,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2040,7 +2040,7 @@
       "kind": "camp",
       "name": "camp altar 6",
       "metres": 34,
-      "minute": 18.3,
+      "minute": 18.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2090,7 +2090,7 @@
       "kind": "rite",
       "name": "Alderroot shrine",
       "metres": 52,
-      "minute": 19.4,
+      "minute": 19.6,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2138,7 +2138,7 @@
       "kind": "find",
       "name": "Bowl of moonstones (Wellstair)",
       "metres": 113,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2185,7 +2185,7 @@
       "kind": "landmark",
       "name": "Wellstair",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2232,7 +2232,7 @@
       "kind": "find",
       "name": "Bone Bangle (Wellstair)",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.3,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2279,7 +2279,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 72,
-      "minute": 21.9,
+      "minute": 22,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2329,7 +2329,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 295,
-      "minute": 24.6,
+      "minute": 24.8,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2379,7 +2379,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 25,
+      "minute": 25.1,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2428,7 +2428,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 324,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2477,7 +2477,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2526,7 +2526,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2575,7 +2575,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 26,
+      "minute": 26.1,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2624,7 +2624,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 26.1,
+      "minute": 26.3,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2674,7 +2674,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 28.4,
+      "minute": 28.6,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2729,7 +2729,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 126,
-      "minute": 28.9,
+      "minute": 29,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2779,7 +2779,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 4,
-      "minute": 28.9,
+      "minute": 29.1,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2828,7 +2828,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 106,
-      "minute": 30.4,
+      "minute": 30.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -2898,7 +2898,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 210,
-      "minute": 32.8,
+      "minute": 33,
       "xp": 420,
       "level": 4,
       "did": [
@@ -2963,7 +2963,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 34.5,
+      "minute": 34.7,
       "xp": 436,
       "level": 4,
       "did": [
@@ -3025,7 +3025,7 @@
   },
   "{\"2\": 60, \"3\": 120} rate 0.004 calm 200": {
    "shortest": {
-    "minutes": 13.8,
+    "minutes": 14,
     "metres": 987,
     "fights": 1,
     "snarls": 2,
@@ -3033,10 +3033,10 @@
     "xp": 180,
     "level": 4,
     "l2At": 1.8,
-    "l3At": 6.4,
+    "l3At": 6.5,
     "l3Share": 0.21,
     "greatAt": {
-     "minute": 12.8,
+     "minute": 12.9,
      "ok": true
     },
     "sets": 2,
@@ -3309,7 +3309,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 64,
-      "minute": 6.4,
+      "minute": 6.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3348,7 +3348,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 296,
-      "minute": 8.3,
+      "minute": 8.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3386,7 +3386,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 116,
-      "minute": 9.3,
+      "minute": 9.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3423,7 +3423,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 189,
-      "minute": 11.3,
+      "minute": 11.4,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3462,7 +3462,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 290,
-      "minute": 12.8,
+      "minute": 12.9,
       "xp": 180,
       "level": 4,
       "did": [
@@ -3506,7 +3506,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 13.8,
+      "minute": 14,
       "xp": 180,
       "level": 4,
       "did": [
@@ -3543,7 +3543,7 @@
     ]
    },
    "everything": {
-    "minutes": 34.5,
+    "minutes": 34.7,
     "metres": 3944,
     "fights": 5,
     "snarls": 10,
@@ -3551,10 +3551,10 @@
     "xp": 196,
     "level": 4,
     "l2At": 1.6,
-    "l3At": 7.3,
+    "l3At": 7.5,
     "l3Share": 0.21,
     "greatAt": {
-     "minute": 32.8,
+     "minute": 33,
      "ok": true
     },
     "sets": 7,
@@ -3801,7 +3801,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 25,
-      "minute": 7.3,
+      "minute": 7.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3839,7 +3839,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 82,
-      "minute": 7.7,
+      "minute": 7.8,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3872,7 +3872,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 8.4,
+      "minute": 8.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3911,7 +3911,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 8.6,
+      "minute": 8.8,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3946,7 +3946,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 55,
-      "minute": 10,
+      "minute": 10.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -3982,7 +3982,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 58,
-      "minute": 10.9,
+      "minute": 11.1,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4020,7 +4020,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 41,
-      "minute": 11,
+      "minute": 11.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4058,7 +4058,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 11.2,
+      "minute": 11.4,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4097,7 +4097,7 @@
       "kind": "camp",
       "name": "camp altar 8",
       "metres": 96,
-      "minute": 12.2,
+      "minute": 12.3,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4141,7 +4141,7 @@
       "kind": "landmark",
       "name": "Veilfall",
       "metres": 102,
-      "minute": 13,
+      "minute": 13.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4180,7 +4180,7 @@
       "kind": "find",
       "name": "Galaxy jar (Hidden Library)",
       "metres": 13,
-      "minute": 13.1,
+      "minute": 13.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4218,7 +4218,7 @@
       "kind": "find",
       "name": "Ember Bangle (Hidden Library)",
       "metres": 3,
-      "minute": 13.1,
+      "minute": 13.3,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4256,7 +4256,7 @@
       "kind": "camp",
       "name": "camp altar 3",
       "metres": 91,
-      "minute": 14,
+      "minute": 14.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4299,7 +4299,7 @@
       "kind": "shrine",
       "name": "Glowcap shrine",
       "metres": 49,
-      "minute": 14.4,
+      "minute": 14.6,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4344,7 +4344,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 48,
-      "minute": 16.1,
+      "minute": 16.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4389,7 +4389,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 119,
-      "minute": 16.3,
+      "minute": 16.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4433,7 +4433,7 @@
       "kind": "camp",
       "name": "camp altar 6",
       "metres": 34,
-      "minute": 18.3,
+      "minute": 18.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4483,7 +4483,7 @@
       "kind": "rite",
       "name": "Alderroot shrine",
       "metres": 52,
-      "minute": 19.4,
+      "minute": 19.6,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4531,7 +4531,7 @@
       "kind": "find",
       "name": "Bowl of moonstones (Wellstair)",
       "metres": 113,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4578,7 +4578,7 @@
       "kind": "landmark",
       "name": "Wellstair",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4625,7 +4625,7 @@
       "kind": "find",
       "name": "Bone Bangle (Wellstair)",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.3,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4672,7 +4672,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 72,
-      "minute": 21.9,
+      "minute": 22,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4722,7 +4722,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 295,
-      "minute": 24.6,
+      "minute": 24.8,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4772,7 +4772,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 25,
+      "minute": 25.1,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4821,7 +4821,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 324,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4870,7 +4870,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4919,7 +4919,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 180,
       "level": 3,
       "did": [
@@ -4968,7 +4968,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 26,
+      "minute": 26.1,
       "xp": 180,
       "level": 3,
       "did": [
@@ -5017,7 +5017,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 26.1,
+      "minute": 26.3,
       "xp": 180,
       "level": 3,
       "did": [
@@ -5067,7 +5067,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 28.4,
+      "minute": 28.6,
       "xp": 180,
       "level": 3,
       "did": [
@@ -5122,7 +5122,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 126,
-      "minute": 28.9,
+      "minute": 29,
       "xp": 180,
       "level": 3,
       "did": [
@@ -5172,7 +5172,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 4,
-      "minute": 28.9,
+      "minute": 29.1,
       "xp": 180,
       "level": 3,
       "did": [
@@ -5221,7 +5221,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 106,
-      "minute": 30.4,
+      "minute": 30.5,
       "xp": 180,
       "level": 3,
       "did": [
@@ -5291,7 +5291,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 210,
-      "minute": 32.8,
+      "minute": 33,
       "xp": 180,
       "level": 4,
       "did": [
@@ -5356,7 +5356,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 34.5,
+      "minute": 34.7,
       "xp": 196,
       "level": 4,
       "did": [
@@ -5418,7 +5418,7 @@
   },
   "{\"2\": 100, \"3\": 200} rate 0.004 calm 200": {
    "shortest": {
-    "minutes": 17,
+    "minutes": 17.1,
     "metres": 1241,
     "fights": 2,
     "snarls": 4,
@@ -5426,10 +5426,10 @@
     "xp": 316,
     "level": 4,
     "l2At": 2,
-    "l3At": 10.7,
+    "l3At": 10.9,
     "l3Share": 0.4,
     "greatAt": {
-     "minute": 15.3,
+     "minute": 15.5,
      "ok": true
     },
     "sets": 3,
@@ -5696,7 +5696,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 64,
-      "minute": 6.4,
+      "minute": 6.5,
       "xp": 190,
       "level": 2,
       "did": [
@@ -5734,7 +5734,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 83,
-      "minute": 6.6,
+      "minute": 6.8,
       "xp": 205,
       "level": 2,
       "did": [
@@ -5767,7 +5767,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 7.5,
+      "minute": 7.7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -5805,7 +5805,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 7.8,
+      "minute": 7.9,
       "xp": 220,
       "level": 2,
       "did": [
@@ -5839,7 +5839,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 83,
-      "minute": 8,
+      "minute": 8.1,
       "xp": 240,
       "level": 2,
       "did": [
@@ -5876,7 +5876,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 8.2,
+      "minute": 8.4,
       "xp": 240,
       "level": 2,
       "did": [
@@ -5912,7 +5912,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 75,
-      "minute": 9.2,
+      "minute": 9.3,
       "xp": 285,
       "level": 2,
       "did": [
@@ -5949,7 +5949,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 58,
-      "minute": 9.3,
+      "minute": 9.5,
       "xp": 285,
       "level": 2,
       "did": [
@@ -5986,7 +5986,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 59,
-      "minute": 10.7,
+      "minute": 10.9,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6029,7 +6029,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 277,
-      "minute": 13.8,
+      "minute": 14,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6075,7 +6075,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 290,
-      "minute": 15.3,
+      "minute": 15.5,
       "xp": 300,
       "level": 4,
       "did": [
@@ -6123,7 +6123,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 17,
+      "minute": 17.1,
       "xp": 316,
       "level": 4,
       "did": [
@@ -6165,7 +6165,7 @@
     ]
    },
    "everything": {
-    "minutes": 34.5,
+    "minutes": 34.7,
     "metres": 3944,
     "fights": 5,
     "snarls": 10,
@@ -6173,10 +6173,10 @@
     "xp": 316,
     "level": 4,
     "l2At": 2.7,
-    "l3At": 11.1,
+    "l3At": 11.3,
     "l3Share": 0.33,
     "greatAt": {
-     "minute": 32.8,
+     "minute": 33,
      "ok": true
     },
     "sets": 7,
@@ -6423,7 +6423,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 25,
-      "minute": 7.3,
+      "minute": 7.5,
       "xp": 220,
       "level": 2,
       "did": [
@@ -6460,7 +6460,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 82,
-      "minute": 7.7,
+      "minute": 7.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -6493,7 +6493,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 8.6,
+      "minute": 8.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -6531,7 +6531,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 8.9,
+      "minute": 9,
       "xp": 250,
       "level": 2,
       "did": [
@@ -6565,7 +6565,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 55,
-      "minute": 10.3,
+      "minute": 10.4,
       "xp": 290,
       "level": 2,
       "did": [
@@ -6600,7 +6600,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 58,
-      "minute": 11.1,
+      "minute": 11.3,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6638,7 +6638,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 41,
-      "minute": 11.2,
+      "minute": 11.4,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6675,7 +6675,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 11.5,
+      "minute": 11.7,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6713,7 +6713,7 @@
       "kind": "camp",
       "name": "camp altar 8",
       "metres": 96,
-      "minute": 12.2,
+      "minute": 12.3,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6757,7 +6757,7 @@
       "kind": "landmark",
       "name": "Veilfall",
       "metres": 102,
-      "minute": 13,
+      "minute": 13.2,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6796,7 +6796,7 @@
       "kind": "find",
       "name": "Galaxy jar (Hidden Library)",
       "metres": 13,
-      "minute": 13.1,
+      "minute": 13.2,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6834,7 +6834,7 @@
       "kind": "find",
       "name": "Ember Bangle (Hidden Library)",
       "metres": 3,
-      "minute": 13.1,
+      "minute": 13.3,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6872,7 +6872,7 @@
       "kind": "camp",
       "name": "camp altar 3",
       "metres": 91,
-      "minute": 14,
+      "minute": 14.2,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6915,7 +6915,7 @@
       "kind": "shrine",
       "name": "Glowcap shrine",
       "metres": 49,
-      "minute": 14.4,
+      "minute": 14.6,
       "xp": 300,
       "level": 3,
       "did": [
@@ -6960,7 +6960,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 48,
-      "minute": 16.1,
+      "minute": 16.2,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7005,7 +7005,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 119,
-      "minute": 16.3,
+      "minute": 16.5,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7049,7 +7049,7 @@
       "kind": "camp",
       "name": "camp altar 6",
       "metres": 34,
-      "minute": 18.3,
+      "minute": 18.5,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7099,7 +7099,7 @@
       "kind": "rite",
       "name": "Alderroot shrine",
       "metres": 52,
-      "minute": 19.4,
+      "minute": 19.6,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7147,7 +7147,7 @@
       "kind": "find",
       "name": "Bowl of moonstones (Wellstair)",
       "metres": 113,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7194,7 +7194,7 @@
       "kind": "landmark",
       "name": "Wellstair",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7241,7 +7241,7 @@
       "kind": "find",
       "name": "Bone Bangle (Wellstair)",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.3,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7288,7 +7288,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 72,
-      "minute": 21.9,
+      "minute": 22,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7338,7 +7338,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 295,
-      "minute": 24.6,
+      "minute": 24.8,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7388,7 +7388,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 25,
+      "minute": 25.1,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7437,7 +7437,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 324,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7486,7 +7486,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7535,7 +7535,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7584,7 +7584,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 26,
+      "minute": 26.1,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7633,7 +7633,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 26.1,
+      "minute": 26.3,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7683,7 +7683,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 28.4,
+      "minute": 28.6,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7738,7 +7738,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 126,
-      "minute": 28.9,
+      "minute": 29,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7788,7 +7788,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 4,
-      "minute": 28.9,
+      "minute": 29.1,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7837,7 +7837,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 106,
-      "minute": 30.4,
+      "minute": 30.5,
       "xp": 300,
       "level": 3,
       "did": [
@@ -7907,7 +7907,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 210,
-      "minute": 32.8,
+      "minute": 33,
       "xp": 300,
       "level": 4,
       "did": [
@@ -7972,7 +7972,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 34.5,
+      "minute": 34.7,
       "xp": 316,
       "level": 4,
       "did": [
@@ -8034,18 +8034,18 @@
   },
   "{\"2\": 120, \"3\": 240} rate 0.004 calm 200": {
    "shortest": {
-    "minutes": 16.8,
+    "minutes": 17,
     "metres": 1481,
     "fights": 2,
     "snarls": 4,
     "calmed": 6,
     "xp": 376,
     "level": 4,
-    "l2At": 6.6,
-    "l3At": 11.4,
+    "l2At": 6.8,
+    "l3At": 11.6,
     "l3Share": 0.5,
     "greatAt": {
-     "minute": 15.2,
+     "minute": 15.3,
      "ok": true
     },
     "sets": 3,
@@ -8306,7 +8306,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 64,
-      "minute": 6.6,
+      "minute": 6.8,
       "xp": 190,
       "level": 2,
       "did": [
@@ -8344,7 +8344,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 83,
-      "minute": 6.9,
+      "minute": 7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -8376,7 +8376,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 7.5,
+      "minute": 7.7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -8414,7 +8414,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 7.8,
+      "minute": 7.9,
       "xp": 220,
       "level": 2,
       "did": [
@@ -8448,7 +8448,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 83,
-      "minute": 8,
+      "minute": 8.1,
       "xp": 240,
       "level": 2,
       "did": [
@@ -8485,7 +8485,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 8.2,
+      "minute": 8.4,
       "xp": 240,
       "level": 2,
       "did": [
@@ -8521,7 +8521,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 75,
-      "minute": 9.2,
+      "minute": 9.3,
       "xp": 285,
       "level": 2,
       "did": [
@@ -8558,7 +8558,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 58,
-      "minute": 9.3,
+      "minute": 9.5,
       "xp": 285,
       "level": 2,
       "did": [
@@ -8595,7 +8595,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 59,
-      "minute": 10.7,
+      "minute": 10.9,
       "xp": 340,
       "level": 2,
       "did": [
@@ -8637,7 +8637,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 106,
-      "minute": 11,
+      "minute": 11.2,
       "xp": 355,
       "level": 2,
       "did": [
@@ -8677,7 +8677,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 4,
-      "minute": 11.2,
+      "minute": 11.3,
       "xp": 355,
       "level": 2,
       "did": [
@@ -8718,7 +8718,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 82,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -8758,7 +8758,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 360,
       "level": 3,
       "did": [
@@ -8799,7 +8799,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 321,
-      "minute": 14.3,
+      "minute": 14.4,
       "xp": 360,
       "level": 3,
       "did": [
@@ -8844,7 +8844,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 290,
-      "minute": 15.2,
+      "minute": 15.3,
       "xp": 360,
       "level": 4,
       "did": [
@@ -8893,7 +8893,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 16.8,
+      "minute": 17,
       "xp": 376,
       "level": 4,
       "did": [
@@ -8937,7 +8937,7 @@
     ]
    },
    "everything": {
-    "minutes": 34.5,
+    "minutes": 34.7,
     "metres": 3944,
     "fights": 5,
     "snarls": 10,
@@ -8945,10 +8945,10 @@
     "xp": 376,
     "level": 4,
     "l2At": 2.9,
-    "l3At": 13.3,
+    "l3At": 13.4,
     "l3Share": 0.43,
     "greatAt": {
-     "minute": 32.8,
+     "minute": 33,
      "ok": true
     },
     "sets": 7,
@@ -9195,7 +9195,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 25,
-      "minute": 7.3,
+      "minute": 7.5,
       "xp": 220,
       "level": 2,
       "did": [
@@ -9232,7 +9232,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 82,
-      "minute": 7.7,
+      "minute": 7.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -9265,7 +9265,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 8.6,
+      "minute": 8.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -9303,7 +9303,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 8.9,
+      "minute": 9,
       "xp": 250,
       "level": 2,
       "did": [
@@ -9337,7 +9337,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 55,
-      "minute": 10.3,
+      "minute": 10.4,
       "xp": 290,
       "level": 2,
       "did": [
@@ -9372,7 +9372,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 58,
-      "minute": 11.1,
+      "minute": 11.3,
       "xp": 335,
       "level": 2,
       "did": [
@@ -9409,7 +9409,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 41,
-      "minute": 11.2,
+      "minute": 11.4,
       "xp": 355,
       "level": 2,
       "did": [
@@ -9446,7 +9446,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 11.5,
+      "minute": 11.7,
       "xp": 355,
       "level": 2,
       "did": [
@@ -9484,7 +9484,7 @@
       "kind": "camp",
       "name": "camp altar 8",
       "metres": 96,
-      "minute": 12.4,
+      "minute": 12.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -9527,7 +9527,7 @@
       "kind": "landmark",
       "name": "Veilfall",
       "metres": 102,
-      "minute": 13.3,
+      "minute": 13.4,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9566,7 +9566,7 @@
       "kind": "find",
       "name": "Galaxy jar (Hidden Library)",
       "metres": 13,
-      "minute": 13.3,
+      "minute": 13.5,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9603,7 +9603,7 @@
       "kind": "find",
       "name": "Ember Bangle (Hidden Library)",
       "metres": 3,
-      "minute": 13.4,
+      "minute": 13.5,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9640,7 +9640,7 @@
       "kind": "camp",
       "name": "camp altar 3",
       "metres": 91,
-      "minute": 14,
+      "minute": 14.2,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9683,7 +9683,7 @@
       "kind": "shrine",
       "name": "Glowcap shrine",
       "metres": 49,
-      "minute": 14.4,
+      "minute": 14.6,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9728,7 +9728,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 48,
-      "minute": 16.1,
+      "minute": 16.2,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9773,7 +9773,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 119,
-      "minute": 16.3,
+      "minute": 16.5,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9817,7 +9817,7 @@
       "kind": "camp",
       "name": "camp altar 6",
       "metres": 34,
-      "minute": 18.3,
+      "minute": 18.5,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9867,7 +9867,7 @@
       "kind": "rite",
       "name": "Alderroot shrine",
       "metres": 52,
-      "minute": 19.4,
+      "minute": 19.6,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9915,7 +9915,7 @@
       "kind": "find",
       "name": "Bowl of moonstones (Wellstair)",
       "metres": 113,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 360,
       "level": 3,
       "did": [
@@ -9962,7 +9962,7 @@
       "kind": "landmark",
       "name": "Wellstair",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10009,7 +10009,7 @@
       "kind": "find",
       "name": "Bone Bangle (Wellstair)",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.3,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10056,7 +10056,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 72,
-      "minute": 21.9,
+      "minute": 22,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10106,7 +10106,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 295,
-      "minute": 24.6,
+      "minute": 24.8,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10156,7 +10156,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 25,
+      "minute": 25.1,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10205,7 +10205,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 324,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10254,7 +10254,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10303,7 +10303,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10352,7 +10352,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 26,
+      "minute": 26.1,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10401,7 +10401,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 26.1,
+      "minute": 26.3,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10451,7 +10451,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 28.4,
+      "minute": 28.6,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10506,7 +10506,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 126,
-      "minute": 28.9,
+      "minute": 29,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10556,7 +10556,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 4,
-      "minute": 28.9,
+      "minute": 29.1,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10605,7 +10605,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 106,
-      "minute": 30.4,
+      "minute": 30.5,
       "xp": 360,
       "level": 3,
       "did": [
@@ -10675,7 +10675,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 210,
-      "minute": 32.8,
+      "minute": 33,
       "xp": 360,
       "level": 4,
       "did": [
@@ -10740,7 +10740,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 34.5,
+      "minute": 34.7,
       "xp": 376,
       "level": 4,
       "did": [
@@ -10802,18 +10802,18 @@
   },
   "{\"2\": 140, \"3\": 280} rate 0.004 calm 200": {
    "shortest": {
-    "minutes": 19.8,
+    "minutes": 20,
     "metres": 2045,
     "fights": 2,
     "snarls": 4,
     "calmed": 7,
     "xp": 436,
     "level": 4,
-    "l2At": 6.6,
-    "l3At": 14.2,
+    "l2At": 6.8,
+    "l3At": 14.3,
     "l3Share": 0.64,
     "greatAt": {
-     "minute": 18.2,
+     "minute": 18.3,
      "ok": true
     },
     "sets": 4,
@@ -11068,7 +11068,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 64,
-      "minute": 6.6,
+      "minute": 6.8,
       "xp": 190,
       "level": 2,
       "did": [
@@ -11106,7 +11106,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 83,
-      "minute": 6.9,
+      "minute": 7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -11138,7 +11138,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 7.5,
+      "minute": 7.7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -11176,7 +11176,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 7.8,
+      "minute": 7.9,
       "xp": 220,
       "level": 2,
       "did": [
@@ -11210,7 +11210,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 83,
-      "minute": 8,
+      "minute": 8.1,
       "xp": 240,
       "level": 2,
       "did": [
@@ -11247,7 +11247,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 8.2,
+      "minute": 8.4,
       "xp": 240,
       "level": 2,
       "did": [
@@ -11283,7 +11283,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 75,
-      "minute": 9.2,
+      "minute": 9.3,
       "xp": 285,
       "level": 2,
       "did": [
@@ -11320,7 +11320,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 58,
-      "minute": 9.3,
+      "minute": 9.5,
       "xp": 285,
       "level": 2,
       "did": [
@@ -11357,7 +11357,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 59,
-      "minute": 10.7,
+      "minute": 10.9,
       "xp": 340,
       "level": 2,
       "did": [
@@ -11399,7 +11399,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 106,
-      "minute": 11,
+      "minute": 11.2,
       "xp": 355,
       "level": 2,
       "did": [
@@ -11439,7 +11439,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 4,
-      "minute": 11.2,
+      "minute": 11.3,
       "xp": 355,
       "level": 2,
       "did": [
@@ -11480,7 +11480,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 82,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -11520,7 +11520,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 375,
       "level": 2,
       "did": [
@@ -11560,7 +11560,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 11.5,
+      "minute": 11.6,
       "xp": 375,
       "level": 2,
       "did": [
@@ -11600,7 +11600,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 11.6,
+      "minute": 11.7,
       "xp": 395,
       "level": 2,
       "did": [
@@ -11640,7 +11640,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 11.7,
+      "minute": 11.9,
       "xp": 395,
       "level": 2,
       "did": [
@@ -11681,7 +11681,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 13,
+      "minute": 13.2,
       "xp": 395,
       "level": 2,
       "did": [
@@ -11727,7 +11727,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 251,
-      "minute": 13.6,
+      "minute": 13.8,
       "xp": 415,
       "level": 2,
       "did": [
@@ -11767,7 +11767,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 14.2,
+      "minute": 14.3,
       "xp": 420,
       "level": 3,
       "did": [
@@ -11811,7 +11811,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 424,
-      "minute": 17.3,
+      "minute": 17.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -11865,7 +11865,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 290,
-      "minute": 18.2,
+      "minute": 18.3,
       "xp": 420,
       "level": 4,
       "did": [
@@ -11919,7 +11919,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 19.8,
+      "minute": 20,
       "xp": 436,
       "level": 4,
       "did": [
@@ -11968,18 +11968,18 @@
     ]
    },
    "everything": {
-    "minutes": 34.5,
+    "minutes": 34.7,
     "metres": 3944,
     "fights": 5,
     "snarls": 10,
     "calmed": 22,
     "xp": 436,
     "level": 4,
-    "l2At": 7.6,
-    "l3At": 16.3,
+    "l2At": 7.7,
+    "l3At": 16.5,
     "l3Share": 0.55,
     "greatAt": {
-     "minute": 32.8,
+     "minute": 33,
      "ok": true
     },
     "sets": 7,
@@ -12224,7 +12224,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 25,
-      "minute": 7.6,
+      "minute": 7.7,
       "xp": 220,
       "level": 2,
       "did": [
@@ -12260,7 +12260,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 82,
-      "minute": 7.9,
+      "minute": 8.1,
       "xp": 235,
       "level": 2,
       "did": [
@@ -12292,7 +12292,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 8.6,
+      "minute": 8.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -12330,7 +12330,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 8.9,
+      "minute": 9,
       "xp": 250,
       "level": 2,
       "did": [
@@ -12364,7 +12364,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 55,
-      "minute": 10.3,
+      "minute": 10.4,
       "xp": 290,
       "level": 2,
       "did": [
@@ -12399,7 +12399,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 58,
-      "minute": 11.1,
+      "minute": 11.3,
       "xp": 335,
       "level": 2,
       "did": [
@@ -12436,7 +12436,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 41,
-      "minute": 11.2,
+      "minute": 11.4,
       "xp": 355,
       "level": 2,
       "did": [
@@ -12473,7 +12473,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 11.5,
+      "minute": 11.7,
       "xp": 355,
       "level": 2,
       "did": [
@@ -12511,7 +12511,7 @@
       "kind": "camp",
       "name": "camp altar 8",
       "metres": 96,
-      "minute": 12.4,
+      "minute": 12.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -12554,7 +12554,7 @@
       "kind": "landmark",
       "name": "Veilfall",
       "metres": 102,
-      "minute": 13.3,
+      "minute": 13.4,
       "xp": 391,
       "level": 2,
       "did": [
@@ -12592,7 +12592,7 @@
       "kind": "find",
       "name": "Galaxy jar (Hidden Library)",
       "metres": 13,
-      "minute": 13.3,
+      "minute": 13.5,
       "xp": 391,
       "level": 2,
       "did": [
@@ -12629,7 +12629,7 @@
       "kind": "find",
       "name": "Ember Bangle (Hidden Library)",
       "metres": 3,
-      "minute": 13.4,
+      "minute": 13.5,
       "xp": 391,
       "level": 2,
       "did": [
@@ -12666,7 +12666,7 @@
       "kind": "camp",
       "name": "camp altar 3",
       "metres": 91,
-      "minute": 14.3,
+      "minute": 14.4,
       "xp": 391,
       "level": 2,
       "did": [
@@ -12708,7 +12708,7 @@
       "kind": "shrine",
       "name": "Glowcap shrine",
       "metres": 49,
-      "minute": 14.7,
+      "minute": 14.8,
       "xp": 416,
       "level": 2,
       "did": [
@@ -12752,7 +12752,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 48,
-      "minute": 16.3,
+      "minute": 16.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -12797,7 +12797,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 119,
-      "minute": 16.6,
+      "minute": 16.8,
       "xp": 420,
       "level": 3,
       "did": [
@@ -12840,7 +12840,7 @@
       "kind": "camp",
       "name": "camp altar 6",
       "metres": 34,
-      "minute": 18.3,
+      "minute": 18.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -12890,7 +12890,7 @@
       "kind": "rite",
       "name": "Alderroot shrine",
       "metres": 52,
-      "minute": 19.4,
+      "minute": 19.6,
       "xp": 420,
       "level": 3,
       "did": [
@@ -12938,7 +12938,7 @@
       "kind": "find",
       "name": "Bowl of moonstones (Wellstair)",
       "metres": 113,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 420,
       "level": 3,
       "did": [
@@ -12985,7 +12985,7 @@
       "kind": "landmark",
       "name": "Wellstair",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13032,7 +13032,7 @@
       "kind": "find",
       "name": "Bone Bangle (Wellstair)",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.3,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13079,7 +13079,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 72,
-      "minute": 21.9,
+      "minute": 22,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13129,7 +13129,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 295,
-      "minute": 24.6,
+      "minute": 24.8,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13179,7 +13179,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 25,
+      "minute": 25.1,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13228,7 +13228,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 324,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13277,7 +13277,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13326,7 +13326,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13375,7 +13375,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 26,
+      "minute": 26.1,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13424,7 +13424,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 26.1,
+      "minute": 26.3,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13474,7 +13474,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 28.4,
+      "minute": 28.6,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13529,7 +13529,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 126,
-      "minute": 28.9,
+      "minute": 29,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13579,7 +13579,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 4,
-      "minute": 28.9,
+      "minute": 29.1,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13628,7 +13628,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 106,
-      "minute": 30.4,
+      "minute": 30.5,
       "xp": 420,
       "level": 3,
       "did": [
@@ -13698,7 +13698,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 210,
-      "minute": 32.8,
+      "minute": 33,
       "xp": 420,
       "level": 4,
       "did": [
@@ -13763,7 +13763,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 34.5,
+      "minute": 34.7,
       "xp": 436,
       "level": 4,
       "did": [
@@ -13825,18 +13825,18 @@
   },
   "{\"2\": 160, \"3\": 320} rate 0.004 calm 200": {
    "shortest": {
-    "minutes": 22.4,
+    "minutes": 22.6,
     "metres": 2264,
     "fights": 3,
     "snarls": 6,
     "calmed": 9,
     "xp": 496,
     "level": 4,
-    "l2At": 6.6,
-    "l3At": 16.8,
+    "l2At": 6.8,
+    "l3At": 17,
     "l3Share": 0.69,
     "greatAt": {
-     "minute": 20.8,
+     "minute": 20.9,
      "ok": true
     },
     "sets": 4,
@@ -14089,7 +14089,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 64,
-      "minute": 6.6,
+      "minute": 6.8,
       "xp": 190,
       "level": 2,
       "did": [
@@ -14127,7 +14127,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 83,
-      "minute": 6.9,
+      "minute": 7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -14159,7 +14159,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 7.5,
+      "minute": 7.7,
       "xp": 205,
       "level": 2,
       "did": [
@@ -14197,7 +14197,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 7.8,
+      "minute": 7.9,
       "xp": 220,
       "level": 2,
       "did": [
@@ -14231,7 +14231,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 83,
-      "minute": 8,
+      "minute": 8.1,
       "xp": 240,
       "level": 2,
       "did": [
@@ -14268,7 +14268,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 8.2,
+      "minute": 8.4,
       "xp": 240,
       "level": 2,
       "did": [
@@ -14304,7 +14304,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 75,
-      "minute": 9.2,
+      "minute": 9.3,
       "xp": 285,
       "level": 2,
       "did": [
@@ -14341,7 +14341,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 58,
-      "minute": 9.3,
+      "minute": 9.5,
       "xp": 285,
       "level": 2,
       "did": [
@@ -14378,7 +14378,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 59,
-      "minute": 10.7,
+      "minute": 10.9,
       "xp": 340,
       "level": 2,
       "did": [
@@ -14420,7 +14420,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 106,
-      "minute": 11,
+      "minute": 11.2,
       "xp": 355,
       "level": 2,
       "did": [
@@ -14460,7 +14460,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 4,
-      "minute": 11.2,
+      "minute": 11.3,
       "xp": 355,
       "level": 2,
       "did": [
@@ -14501,7 +14501,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 82,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -14541,7 +14541,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 11.4,
+      "minute": 11.6,
       "xp": 375,
       "level": 2,
       "did": [
@@ -14581,7 +14581,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 11.5,
+      "minute": 11.6,
       "xp": 375,
       "level": 2,
       "did": [
@@ -14621,7 +14621,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 11.6,
+      "minute": 11.7,
       "xp": 395,
       "level": 2,
       "did": [
@@ -14661,7 +14661,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 11.7,
+      "minute": 11.9,
       "xp": 395,
       "level": 2,
       "did": [
@@ -14702,7 +14702,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 13,
+      "minute": 13.2,
       "xp": 395,
       "level": 2,
       "did": [
@@ -14748,7 +14748,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 251,
-      "minute": 13.6,
+      "minute": 13.8,
       "xp": 415,
       "level": 2,
       "did": [
@@ -14788,7 +14788,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 14.2,
+      "minute": 14.3,
       "xp": 425,
       "level": 2,
       "did": [
@@ -14831,7 +14831,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 326,
-      "minute": 15.6,
+      "minute": 15.7,
       "xp": 461,
       "level": 2,
       "did": [
@@ -14883,7 +14883,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 106,
-      "minute": 16.8,
+      "minute": 17,
       "xp": 480,
       "level": 3,
       "did": [
@@ -14932,7 +14932,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 212,
-      "minute": 19.3,
+      "minute": 19.4,
       "xp": 480,
       "level": 3,
       "did": [
@@ -14984,7 +14984,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 290,
-      "minute": 20.8,
+      "minute": 20.9,
       "xp": 480,
       "level": 4,
       "did": [
@@ -15041,7 +15041,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 22.4,
+      "minute": 22.6,
       "xp": 496,
       "level": 4,
       "did": [
@@ -15092,18 +15092,18 @@
     ]
    },
    "everything": {
-    "minutes": 34.5,
+    "minutes": 34.7,
     "metres": 3944,
     "fights": 5,
     "snarls": 10,
     "calmed": 22,
     "xp": 496,
     "level": 4,
-    "l2At": 7.6,
-    "l3At": 16.6,
+    "l2At": 7.7,
+    "l3At": 16.8,
     "l3Share": 0.57,
     "greatAt": {
-     "minute": 32.8,
+     "minute": 33,
      "ok": true
     },
     "sets": 7,
@@ -15348,7 +15348,7 @@
       "kind": "wraith",
       "name": "the Blight Wraith",
       "metres": 25,
-      "minute": 7.6,
+      "minute": 7.7,
       "xp": 220,
       "level": 2,
       "did": [
@@ -15385,7 +15385,7 @@
       "kind": "shrine",
       "name": "Hollow Stump shrine",
       "metres": 82,
-      "minute": 7.9,
+      "minute": 8.1,
       "xp": 235,
       "level": 2,
       "did": [
@@ -15417,7 +15417,7 @@
       "kind": "camp",
       "name": "camp altar 5",
       "metres": 101,
-      "minute": 8.6,
+      "minute": 8.8,
       "xp": 235,
       "level": 2,
       "did": [
@@ -15455,7 +15455,7 @@
       "kind": "shrine",
       "name": "Rootcradle shrine",
       "metres": 85,
-      "minute": 8.9,
+      "minute": 9,
       "xp": 250,
       "level": 2,
       "did": [
@@ -15489,7 +15489,7 @@
       "kind": "camp",
       "name": "camp altar 2",
       "metres": 55,
-      "minute": 10.3,
+      "minute": 10.4,
       "xp": 290,
       "level": 2,
       "did": [
@@ -15524,7 +15524,7 @@
       "kind": "rite",
       "name": "Borrowed Flame shrine",
       "metres": 58,
-      "minute": 11.1,
+      "minute": 11.3,
       "xp": 335,
       "level": 2,
       "did": [
@@ -15561,7 +15561,7 @@
       "kind": "landmark",
       "name": "Elderhollow",
       "metres": 41,
-      "minute": 11.2,
+      "minute": 11.4,
       "xp": 355,
       "level": 2,
       "did": [
@@ -15598,7 +15598,7 @@
       "kind": "find",
       "name": "Silver Thimble (Elderhollow)",
       "metres": 34,
-      "minute": 11.5,
+      "minute": 11.7,
       "xp": 355,
       "level": 2,
       "did": [
@@ -15636,7 +15636,7 @@
       "kind": "camp",
       "name": "camp altar 8",
       "metres": 96,
-      "minute": 12.4,
+      "minute": 12.6,
       "xp": 355,
       "level": 2,
       "did": [
@@ -15679,7 +15679,7 @@
       "kind": "landmark",
       "name": "Veilfall",
       "metres": 102,
-      "minute": 13.3,
+      "minute": 13.4,
       "xp": 391,
       "level": 2,
       "did": [
@@ -15717,7 +15717,7 @@
       "kind": "find",
       "name": "Galaxy jar (Hidden Library)",
       "metres": 13,
-      "minute": 13.3,
+      "minute": 13.5,
       "xp": 391,
       "level": 2,
       "did": [
@@ -15754,7 +15754,7 @@
       "kind": "find",
       "name": "Ember Bangle (Hidden Library)",
       "metres": 3,
-      "minute": 13.4,
+      "minute": 13.5,
       "xp": 391,
       "level": 2,
       "did": [
@@ -15791,7 +15791,7 @@
       "kind": "camp",
       "name": "camp altar 3",
       "metres": 91,
-      "minute": 14.3,
+      "minute": 14.4,
       "xp": 391,
       "level": 2,
       "did": [
@@ -15833,7 +15833,7 @@
       "kind": "shrine",
       "name": "Glowcap shrine",
       "metres": 49,
-      "minute": 14.7,
+      "minute": 14.8,
       "xp": 416,
       "level": 2,
       "did": [
@@ -15877,7 +15877,7 @@
       "kind": "rite",
       "name": "Glasswater shrine",
       "metres": 48,
-      "minute": 16.3,
+      "minute": 16.5,
       "xp": 461,
       "level": 2,
       "did": [
@@ -15921,7 +15921,7 @@
       "kind": "landmark",
       "name": "Windneedle",
       "metres": 119,
-      "minute": 16.6,
+      "minute": 16.8,
       "xp": 480,
       "level": 3,
       "did": [
@@ -15965,7 +15965,7 @@
       "kind": "camp",
       "name": "camp altar 6",
       "metres": 34,
-      "minute": 18.3,
+      "minute": 18.5,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16015,7 +16015,7 @@
       "kind": "rite",
       "name": "Alderroot shrine",
       "metres": 52,
-      "minute": 19.4,
+      "minute": 19.6,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16063,7 +16063,7 @@
       "kind": "find",
       "name": "Bowl of moonstones (Wellstair)",
       "metres": 113,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16110,7 +16110,7 @@
       "kind": "landmark",
       "name": "Wellstair",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.2,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16157,7 +16157,7 @@
       "kind": "find",
       "name": "Bone Bangle (Wellstair)",
       "metres": 2,
-      "minute": 20.1,
+      "minute": 20.3,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16204,7 +16204,7 @@
       "kind": "rite",
       "name": "Briar Bell shrine",
       "metres": 72,
-      "minute": 21.9,
+      "minute": 22,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16254,7 +16254,7 @@
       "kind": "landmark",
       "name": "Sky Garden",
       "metres": 295,
-      "minute": 24.6,
+      "minute": 24.8,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16304,7 +16304,7 @@
       "kind": "find",
       "name": "Splintered shards (The Drift 5)",
       "metres": 129,
-      "minute": 25,
+      "minute": 25.1,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16353,7 +16353,7 @@
       "kind": "find",
       "name": "Brass crescents (Starfall Observatory)",
       "metres": 324,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16402,7 +16402,7 @@
       "kind": "landmark",
       "name": "Starfall Observatory",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16451,7 +16451,7 @@
       "kind": "find",
       "name": "Moonsilver Knife (Starfall Observatory)",
       "metres": 4,
-      "minute": 25.8,
+      "minute": 26,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16500,7 +16500,7 @@
       "kind": "landmark",
       "name": "Lantern Mesa",
       "metres": 49,
-      "minute": 26,
+      "minute": 26.1,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16549,7 +16549,7 @@
       "kind": "find",
       "name": "Leather Bracers (Lantern Mesa beacon)",
       "metres": 2,
-      "minute": 26.1,
+      "minute": 26.3,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16599,7 +16599,7 @@
       "kind": "camp",
       "name": "camp altar 4",
       "metres": 24,
-      "minute": 28.4,
+      "minute": 28.6,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16654,7 +16654,7 @@
       "kind": "find",
       "name": "Briar Sickle (Thornroot Altar)",
       "metres": 126,
-      "minute": 28.9,
+      "minute": 29,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16704,7 +16704,7 @@
       "kind": "shrine",
       "name": "Thornroot shrine",
       "metres": 4,
-      "minute": 28.9,
+      "minute": 29.1,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16753,7 +16753,7 @@
       "kind": "rite",
       "name": "Star Orrery shrine",
       "metres": 106,
-      "minute": 30.4,
+      "minute": 30.5,
       "xp": 480,
       "level": 3,
       "did": [
@@ -16823,7 +16823,7 @@
       "kind": "great",
       "name": "the great altar",
       "metres": 210,
-      "minute": 32.8,
+      "minute": 33,
       "xp": 480,
       "level": 4,
       "did": [
@@ -16888,7 +16888,7 @@
       "kind": "exit",
       "name": "out over the north-east edge",
       "metres": 451,
-      "minute": 34.5,
+      "minute": 34.7,
       "xp": 496,
       "level": 4,
       "did": [
@@ -16991,7 +16991,7 @@
   "calm": 14,
   "snarlFight": 12,
   "perSnarl": 12,
-  "wraith": 120
+  "wraith": 130
  },
  "errors": []
 }

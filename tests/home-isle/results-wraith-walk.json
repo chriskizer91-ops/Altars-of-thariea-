@@ -14,15 +14,59 @@
    }
   },
   {
-   "name": "the wraith's cards shown: ['The Blight Wraith: the curse given a body, and a hard fight.', 'Every third turn it sweeps both witches. When light runs low']",
+   "name": "the wraith's cards shown: ['The Blight Wraith: the curse given a body, and a hard fight.', 'Every third turn it sweeps both witches, and faster as it we', 'When a thread frays (its bar says so), a Blade cut snaps it.']",
    "pass": true,
    "got": {
     "result": "won",
-    "untaught": 4,
+    "untaught": 17,
     "picks": [
      [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
       "io",
       "blade"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "blade"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "lunarMend"
      ],
      [
       "kore",
@@ -30,23 +74,36 @@
      ],
      [
       "io",
-      "blade"
+      "starbolt"
      ],
      [
       "kore",
-      "blade"
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
      ]
     ],
     "cards": [
      [
       "wraith-walk-2.jpg",
       "wraith",
-      "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+      "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays."
      ],
      [
       "wraith-walk-3.jpg",
       "wraith",
-      "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+      "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+     ],
+     [
+      "wraith-walk-4.jpg",
+      "wraith",
+      "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
      ]
     ],
     "lessons": {
@@ -56,21 +113,64 @@
     "threads": [
      3,
      2,
-     1,
-     0
+     1
     ]
    }
   },
   {
-   "name": "won, following the cards (turns with no card up: 4, all Blade or Lunar Mend); threads snapped down to [3, 2, 1, 0]",
+   "name": "won, following the cards (turns with no card up: 17, as the cards say); threads snapped down to [3, 2, 1]",
    "pass": true,
    "got": {
     "result": "won",
-    "untaught": 4,
+    "untaught": 17,
     "picks": [
      [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
       "io",
       "blade"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "blade"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
+     ],
+     [
+      "io",
+      "lunarMend"
      ],
      [
       "kore",
@@ -78,23 +178,36 @@
      ],
      [
       "io",
-      "blade"
+      "starbolt"
      ],
      [
       "kore",
-      "blade"
+      "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
      ]
     ],
     "cards": [
      [
       "wraith-walk-2.jpg",
       "wraith",
-      "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+      "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays."
      ],
      [
       "wraith-walk-3.jpg",
       "wraith",
-      "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+      "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+     ],
+     [
+      "wraith-walk-4.jpg",
+      "wraith",
+      "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
      ]
     ],
     "lessons": {
@@ -104,8 +217,7 @@
     "threads": [
      3,
      2,
-     1,
-     0
+     1
     ]
    }
   },
@@ -124,7 +236,7 @@
   }
  ],
  "stuck": [],
- "actions": 95,
+ "actions": 108,
  "shots": [
   [
    "wraith-walk-1.jpg",
@@ -134,17 +246,22 @@
   [
    "wraith-walk-2.jpg",
    "wraith",
-   "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+   "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays."
   ],
   [
    "wraith-walk-3.jpg",
    "wraith",
-   "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+   "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
   ],
   [
    "wraith-walk-4.jpg",
+   "wraith",
+   "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
+  ],
+  [
+   "wraith-walk-5.jpg",
    "after",
-   "Waken the Blade is hers for good now: keep its piece for its strength, or make room for another."
+   "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
   ]
  ],
  "travel": [
@@ -153,11 +270,55 @@
  "puzzles": [],
  "fight": {
   "result": "won",
-  "untaught": 4,
+  "untaught": 17,
   "picks": [
    [
+    "kore",
+    "jestSparks"
+   ],
+   [
+    "io",
+    "starbolt"
+   ],
+   [
+    "kore",
+    "jestSparks"
+   ],
+   [
     "io",
     "blade"
+   ],
+   [
+    "kore",
+    "jestSparks"
+   ],
+   [
+    "io",
+    "starbolt"
+   ],
+   [
+    "kore",
+    "jestSparks"
+   ],
+   [
+    "io",
+    "blade"
+   ],
+   [
+    "kore",
+    "jestSparks"
+   ],
+   [
+    "io",
+    "starbolt"
+   ],
+   [
+    "kore",
+    "jestSparks"
+   ],
+   [
+    "io",
+    "lunarMend"
    ],
    [
     "kore",
@@ -165,23 +326,36 @@
    ],
    [
     "io",
-    "blade"
+    "starbolt"
    ],
    [
     "kore",
-    "blade"
+    "jestSparks"
+   ],
+   [
+    "io",
+    "starbolt"
+   ],
+   [
+    "kore",
+    "jestSparks"
    ]
   ],
   "cards": [
    [
     "wraith-walk-2.jpg",
     "wraith",
-    "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+    "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays."
    ],
    [
     "wraith-walk-3.jpg",
     "wraith",
-    "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+    "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+   ],
+   [
+    "wraith-walk-4.jpg",
+    "wraith",
+    "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
    ]
   ],
   "lessons": {
@@ -191,8 +365,7 @@
   "threads": [
    3,
    2,
-   1,
-   0
+   1
   ]
  },
  "line": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.",
