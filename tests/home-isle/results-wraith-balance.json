@@ -1,14 +1,14 @@
 {
  "checks": [
   {
-   "name": "(a) Blade alone does not win quickly: [('lost', 20, 85.9), ('lost', 17, 78.7), ('lost', 20, 82.9)]",
+   "name": "(a) Blade alone does not win quickly: [('lost', 19, 76.1), ('lost', 16, 71.5), ('lost', 20, 76.7)]",
    "pass": true,
    "got": [
     {
      "result": "lost",
-     "turns": 20,
-     "taps": 20,
-     "seconds": 85.9,
+     "turns": 19,
+     "taps": 19,
+     "seconds": 76.1,
      "lightLost": 100,
      "lostPoints": 201,
      "heals": 0,
@@ -16,7 +16,7 @@
      "threads": [
       3
      ],
-     "wraithTurns": 11,
+     "wraithTurns": 9,
      "end": [
       0,
       0
@@ -26,9 +26,9 @@
     },
     {
      "result": "lost",
-     "turns": 17,
-     "taps": 17,
-     "seconds": 78.7,
+     "turns": 16,
+     "taps": 16,
+     "seconds": 71.5,
      "lightLost": 100,
      "lostPoints": 200,
      "heals": 0,
@@ -36,7 +36,7 @@
      "threads": [
       3
      ],
-     "wraithTurns": 10,
+     "wraithTurns": 9,
      "end": [
       0,
       0
@@ -48,15 +48,15 @@
      "result": "lost",
      "turns": 20,
      "taps": 20,
-     "seconds": 82.9,
+     "seconds": 76.7,
      "lightLost": 100,
-     "lostPoints": 200,
+     "lostPoints": 201,
      "heals": 0,
      "guards": 0,
      "threads": [
       3
      ],
-     "wraithTurns": 10,
+     "wraithTurns": 9,
      "end": [
       0,
       0
@@ -67,62 +67,93 @@
    ]
   },
   {
-   "name": "(b) the card player wins, at the worst moment 40 to 70% down on the two witches' light together, having healed or guarded (worst, at the end, heals, guards): [('won', 54, 14, 3, 2), ('won', 64, 14, 2, 2), ('won', 59, 58, 1, 3)]",
+   "name": "(b) the card player wins, at the worst moment 40 to 70% down on the two witches' light together, having healed or guarded (worst, at the end, heals, guards): [('won', 66, 10, 2, 2), ('won', 66, 15, 2, 2), ('won', 62, 26, 2, 1)]",
    "pass": true,
    "got": [
     {
      "result": "won",
      "turns": 20,
      "taps": 20,
-     "seconds": 95.9,
-     "lightLost": 142,
-     "lostPoints": 283,
-     "heals": 3,
-     "guards": 2,
-     "threads": [
-      3,
-      2,
-      1
-     ],
-     "wraithTurns": 11,
-     "end": [
-      72,
-      100
-     ],
-     "netLost": 14,
-     "worst": 54
-    },
-    {
-     "result": "won",
-     "turns": 19,
-     "taps": 19,
-     "seconds": 89.5,
-     "lightLost": 132,
-     "lostPoints": 264,
+     "seconds": 91.1,
+     "lightLost": 124,
+     "lostPoints": 248,
      "heals": 2,
      "guards": 2,
      "threads": [
       3,
       2,
-      1
+      1,
+      0
      ],
      "wraithTurns": 10,
      "end": [
-      72,
-      100
+      100,
+      79
      ],
-     "netLost": 14,
-     "worst": 64
+     "netLost": 10,
+     "worst": 66
     },
     {
      "result": "won",
-     "turns": 17,
-     "taps": 17,
-     "seconds": 79.3,
-     "lightLost": 118,
-     "lostPoints": 235,
-     "heals": 1,
-     "guards": 3,
+     "turns": 18,
+     "taps": 18,
+     "seconds": 81.0,
+     "lightLost": 127,
+     "lostPoints": 254,
+     "heals": 2,
+     "guards": 2,
+     "threads": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "wraithTurns": 9,
+     "end": [
+      82,
+      88
+     ],
+     "netLost": 15,
+     "worst": 66
+    },
+    {
+     "result": "won",
+     "turns": 19,
+     "taps": 19,
+     "seconds": 88.7,
+     "lightLost": 133,
+     "lostPoints": 266,
+     "heals": 2,
+     "guards": 1,
+     "threads": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "wraithTurns": 10,
+     "end": [
+      82,
+      66
+     ],
+     "netLost": 26,
+     "worst": 62
+    }
+   ]
+  },
+  {
+   "name": "(c) the careless player can lose: ['lost', 'lost', 'lost']",
+   "pass": true,
+   "got": [
+    {
+     "result": "lost",
+     "turns": 14,
+     "taps": 14,
+     "seconds": 73.9,
+     "lightLost": 100,
+     "lostPoints": 200,
+     "heals": 0,
+     "guards": 0,
      "threads": [
       3,
       2,
@@ -130,45 +161,17 @@
      ],
      "wraithTurns": 9,
      "end": [
-      8,
-      75
+      0,
+      0
      ],
-     "netLost": 58,
-     "worst": 59
-    }
-   ]
-  },
-  {
-   "name": "(c) the careless player can lose: ['won', 'lost', 'won']",
-   "pass": true,
-   "got": [
-    {
-     "result": "won",
-     "turns": 15,
-     "taps": 15,
-     "seconds": 70.4,
-     "lightLost": 88,
-     "lostPoints": 177,
-     "heals": 0,
-     "guards": 0,
-     "threads": [
-      3,
-      2,
-      1
-     ],
-     "wraithTurns": 7,
-     "end": [
-      8,
-      16
-     ],
-     "netLost": 88,
-     "worst": 88
+     "netLost": 100,
+     "worst": 100
     },
     {
      "result": "lost",
-     "turns": 13,
-     "taps": 13,
-     "seconds": 75.5,
+     "turns": 14,
+     "taps": 14,
+     "seconds": 74.1,
      "lightLost": 100,
      "lostPoints": 200,
      "heals": 0,
@@ -178,7 +181,7 @@
       2,
       1
      ],
-     "wraithTurns": 10,
+     "wraithTurns": 9,
      "end": [
       0,
       0
@@ -187,26 +190,25 @@
      "worst": 100
     },
     {
-     "result": "won",
-     "turns": 17,
-     "taps": 17,
-     "seconds": 79.9,
-     "lightLost": 96,
-     "lostPoints": 192,
+     "result": "lost",
+     "turns": 13,
+     "taps": 13,
+     "seconds": 72.9,
+     "lightLost": 100,
+     "lostPoints": 200,
      "heals": 0,
      "guards": 0,
      "threads": [
       3,
-      2,
-      1
+      2
      ],
-     "wraithTurns": 8,
+     "wraithTurns": 9,
      "end": [
-      8,
+      0,
       0
      ],
-     "netLost": 96,
-     "worst": 96
+     "netLost": 100,
+     "worst": 100
     }
    ]
   },
@@ -223,9 +225,9 @@
   "blade": [
    {
     "result": "lost",
-    "turns": 20,
-    "taps": 20,
-    "seconds": 85.9,
+    "turns": 19,
+    "taps": 19,
+    "seconds": 76.1,
     "lightLost": 100,
     "lostPoints": 201,
     "heals": 0,
@@ -233,7 +235,7 @@
     "threads": [
      3
     ],
-    "wraithTurns": 11,
+    "wraithTurns": 9,
     "end": [
      0,
      0
@@ -243,9 +245,9 @@
    },
    {
     "result": "lost",
-    "turns": 17,
-    "taps": 17,
-    "seconds": 78.7,
+    "turns": 16,
+    "taps": 16,
+    "seconds": 71.5,
     "lightLost": 100,
     "lostPoints": 200,
     "heals": 0,
@@ -253,7 +255,7 @@
     "threads": [
      3
     ],
-    "wraithTurns": 10,
+    "wraithTurns": 9,
     "end": [
      0,
      0
@@ -265,15 +267,15 @@
     "result": "lost",
     "turns": 20,
     "taps": 20,
-    "seconds": 82.9,
+    "seconds": 76.7,
     "lightLost": 100,
-    "lostPoints": 200,
+    "lostPoints": 201,
     "heals": 0,
     "guards": 0,
     "threads": [
      3
     ],
-    "wraithTurns": 10,
+    "wraithTurns": 9,
     "end": [
      0,
      0
@@ -287,97 +289,78 @@
     "result": "won",
     "turns": 20,
     "taps": 20,
-    "seconds": 95.9,
-    "lightLost": 142,
-    "lostPoints": 283,
-    "heals": 3,
-    "guards": 2,
-    "threads": [
-     3,
-     2,
-     1
-    ],
-    "wraithTurns": 11,
-    "end": [
-     72,
-     100
-    ],
-    "netLost": 14,
-    "worst": 54
-   },
-   {
-    "result": "won",
-    "turns": 19,
-    "taps": 19,
-    "seconds": 89.5,
-    "lightLost": 132,
-    "lostPoints": 264,
+    "seconds": 91.1,
+    "lightLost": 124,
+    "lostPoints": 248,
     "heals": 2,
     "guards": 2,
     "threads": [
      3,
      2,
-     1
+     1,
+     0
     ],
     "wraithTurns": 10,
     "end": [
-     72,
-     100
+     100,
+     79
     ],
-    "netLost": 14,
-    "worst": 64
+    "netLost": 10,
+    "worst": 66
    },
    {
     "result": "won",
-    "turns": 17,
-    "taps": 17,
-    "seconds": 79.3,
-    "lightLost": 118,
-    "lostPoints": 235,
-    "heals": 1,
-    "guards": 3,
+    "turns": 18,
+    "taps": 18,
+    "seconds": 81.0,
+    "lightLost": 127,
+    "lostPoints": 254,
+    "heals": 2,
+    "guards": 2,
     "threads": [
      3,
      2,
-     1
+     1,
+     0
     ],
     "wraithTurns": 9,
     "end": [
-     8,
-     75
+     82,
+     88
     ],
-    "netLost": 58,
-    "worst": 59
+    "netLost": 15,
+    "worst": 66
+   },
+   {
+    "result": "won",
+    "turns": 19,
+    "taps": 19,
+    "seconds": 88.7,
+    "lightLost": 133,
+    "lostPoints": 266,
+    "heals": 2,
+    "guards": 1,
+    "threads": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "wraithTurns": 10,
+    "end": [
+     82,
+     66
+    ],
+    "netLost": 26,
+    "worst": 62
    }
   ],
   "careless": [
    {
-    "result": "won",
-    "turns": 15,
-    "taps": 15,
-    "seconds": 70.4,
-    "lightLost": 88,
-    "lostPoints": 177,
-    "heals": 0,
-    "guards": 0,
-    "threads": [
-     3,
-     2,
-     1
-    ],
-    "wraithTurns": 7,
-    "end": [
-     8,
-     16
-    ],
-    "netLost": 88,
-    "worst": 88
-   },
-   {
     "result": "lost",
-    "turns": 13,
-    "taps": 13,
-    "seconds": 75.5,
+    "turns": 14,
+    "taps": 14,
+    "seconds": 73.9,
     "lightLost": 100,
     "lostPoints": 200,
     "heals": 0,
@@ -387,7 +370,7 @@
      2,
      1
     ],
-    "wraithTurns": 10,
+    "wraithTurns": 9,
     "end": [
      0,
      0
@@ -396,12 +379,12 @@
     "worst": 100
    },
    {
-    "result": "won",
-    "turns": 17,
-    "taps": 17,
-    "seconds": 79.9,
-    "lightLost": 96,
-    "lostPoints": 192,
+    "result": "lost",
+    "turns": 14,
+    "taps": 14,
+    "seconds": 74.1,
+    "lightLost": 100,
+    "lostPoints": 200,
     "heals": 0,
     "guards": 0,
     "threads": [
@@ -409,21 +392,42 @@
      2,
      1
     ],
-    "wraithTurns": 8,
+    "wraithTurns": 9,
     "end": [
-     8,
+     0,
      0
     ],
-    "netLost": 96,
-    "worst": 96
+    "netLost": 100,
+    "worst": 100
+   },
+   {
+    "result": "lost",
+    "turns": 13,
+    "taps": 13,
+    "seconds": 72.9,
+    "lightLost": 100,
+    "lostPoints": 200,
+    "heals": 0,
+    "guards": 0,
+    "threads": [
+     3,
+     2
+    ],
+    "wraithTurns": 9,
+    "end": [
+     0,
+     0
+    ],
+    "netLost": 100,
+    "worst": 100
    }
   ]
  },
  "log": [
   {
    "turn": 1,
-   "who": "io",
-   "did": "starbolt",
+   "who": "kore",
+   "did": "jestSparks",
    "curse": 700,
    "threads": 4,
    "frayed": false,
@@ -431,62 +435,49 @@
     100,
     100
    ],
-   "t": 0.8
+   "t": 1.4
   },
   {
    "turn": 2,
-   "who": "kore",
-   "did": "jestSparks",
-   "curse": 680,
+   "who": "io",
+   "did": "starbolt",
+   "curse": 640,
    "threads": 4,
    "frayed": false,
    "light": [
     100,
     100
    ],
-   "t": 3.5
+   "t": 3.7
   },
   {
    "turn": 3,
-   "who": "io",
-   "did": "starbolt",
+   "who": "kore",
+   "did": "jestSparks",
    "curse": 620,
    "threads": 4,
    "frayed": false,
    "light": [
-    72,
-    100
+    100,
+    79
    ],
-   "t": 10.5
+   "t": 10.7
   },
   {
    "turn": 4,
-   "who": "kore",
-   "did": "jestSparks",
-   "curse": 583,
+   "who": "io",
+   "did": "starbolt",
+   "curse": 536,
    "threads": 4,
    "frayed": false,
    "light": [
-    72,
-    100
+    100,
+    79
    ],
-   "t": 13.0
+   "t": 13.2
   },
   {
    "turn": 5,
-   "who": "io",
-   "did": "lunarMend",
-   "curse": 525,
-   "threads": 4,
-   "frayed": true,
-   "light": [
-    43,
-    100
-   ],
-   "t": 20.1
-  },
-  {
-   "turn": 6,
    "who": "kore",
    "did": "blade",
    "curse": 525,
@@ -494,7 +485,20 @@
    "frayed": true,
    "light": [
     100,
-    100
+    58
+   ],
+   "t": 19.9
+  },
+  {
+   "turn": 6,
+   "who": "io",
+   "did": "brambleCradle",
+   "curse": 525,
+   "threads": 3,
+   "frayed": false,
+   "light": [
+    100,
+    58
    ],
    "t": 21.9
   },
@@ -502,25 +506,25 @@
    "turn": 7,
    "who": "kore",
    "did": "jestSparks",
-   "curse": 525,
+   "curse": 517,
    "threads": 3,
    "frayed": false,
    "light": [
     82,
-    88
+    45
    ],
-   "t": 28.2
+   "t": 27.8
   },
   {
    "turn": 8,
    "who": "io",
    "did": "starbolt",
-   "curse": 441,
+   "curse": 433,
    "threads": 3,
    "frayed": false,
    "light": [
     82,
-    88
+    45
    ],
    "t": 30.7
   },
@@ -528,27 +532,27 @@
    "turn": 9,
    "who": "kore",
    "did": "jestSparks",
-   "curse": 404,
+   "curse": 389,
    "threads": 3,
    "frayed": false,
    "light": [
-    54,
-    88
+    82,
+    24
    ],
-   "t": 37.7
+   "t": 37.1
   },
   {
    "turn": 10,
    "who": "io",
-   "did": "brambleCradle",
+   "did": "lunarMend",
    "curse": 350,
    "threads": 3,
    "frayed": true,
    "light": [
-    54,
-    88
+    82,
+    24
    ],
-   "t": 40.4
+   "t": 40.2
   },
   {
    "turn": 11,
@@ -558,10 +562,10 @@
    "threads": 3,
    "frayed": true,
    "light": [
-    54,
-    68
+    100,
+    79
    ],
-   "t": 46.5
+   "t": 45.7
   },
   {
    "turn": 12,
@@ -571,10 +575,10 @@
    "threads": 2,
    "frayed": false,
    "light": [
-    54,
-    68
+    100,
+    79
    ],
-   "t": 48.7
+   "t": 48.3
   },
   {
    "turn": 13,
@@ -584,36 +588,36 @@
    "threads": 2,
    "frayed": false,
    "light": [
-    36,
-    55
+    82,
+    66
    ],
-   "t": 55.2
+   "t": 54.2
   },
   {
    "turn": 14,
    "who": "io",
-   "did": "lunarMend",
+   "did": "brambleCradle",
    "curse": 221,
    "threads": 2,
    "frayed": false,
    "light": [
-    36,
-    55
+    82,
+    66
    ],
-   "t": 58.3
+   "t": 57.7
   },
   {
    "turn": 15,
    "who": "kore",
    "did": "jestSparks",
-   "curse": 221,
+   "curse": 214,
    "threads": 2,
    "frayed": false,
    "light": [
-    100,
-    80
+    82,
+    45
    ],
-   "t": 64.1
+   "t": 62.9
   },
   {
    "turn": 16,
@@ -623,62 +627,62 @@
    "threads": 2,
    "frayed": true,
    "light": [
-    100,
-    80
+    82,
+    45
    ],
-   "t": 67.4
+   "t": 66.6
   },
   {
    "turn": 17,
    "who": "kore",
    "did": "jestSparks",
-   "curse": 175,
+   "curse": 168,
    "threads": 1,
    "frayed": false,
    "light": [
-    100,
-    60
+    52,
+    45
    ],
-   "t": 72.7
+   "t": 71.3
   },
   {
    "turn": 18,
    "who": "io",
-   "did": "brambleCradle",
-   "curse": 91,
+   "did": "lunarMend",
+   "curse": 80,
    "threads": 1,
    "frayed": false,
    "light": [
-    82,
-    48
+    34,
+    33
    ],
-   "t": 78.1
+   "t": 77.1
   },
   {
    "turn": 19,
    "who": "kore",
    "did": "jestSparks",
-   "curse": 91,
+   "curse": 80,
    "threads": 1,
    "frayed": false,
    "light": [
-    82,
-    48
+    100,
+    100
    ],
-   "t": 81.6
+   "t": 80.0
   },
   {
    "turn": 20,
    "who": "io",
-   "did": "lunarMend",
+   "did": "blade",
    "curse": 1,
    "threads": 1,
-   "frayed": false,
+   "frayed": true,
    "light": [
-    82,
-    28
+    100,
+    79
    ],
-   "t": 87.1
+   "t": 85.9
   }
  ],
  "errors": [],

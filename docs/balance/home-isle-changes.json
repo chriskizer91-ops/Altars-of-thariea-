@@ -1,0 +1,19 @@
+{
+ "_about": "What was changed to meet the targets, old to new, with why (written by hand as the tuning goes; the report lists it).",
+ "changes": [
+  {
+   "where": "game/home-isle/fights.json",
+   "what": "snarl.hit (a snarl's blow, before her Guard)",
+   "old": 14,
+   "new": 16,
+   "why": "With 14 the random tapper never lost to three snarls at level 1 (1 in 100); at 16 it sometimes does, and the card-follower is still at worst under 50% down against three."
+  },
+  {
+   "where": "game/home-isle/fights.json",
+   "what": "wraith.hit (its blow on one witch)",
+   "old": 32,
+   "new": 34,
+   "why": "With 32 the player who never heals or guards still won 44% at level 3 (target: at most 40%); at 34 that falls under 40% while the careful player and the card-follower still always win."
+  }
+ ]
+}

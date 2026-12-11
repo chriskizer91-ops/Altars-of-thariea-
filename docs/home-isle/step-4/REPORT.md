@@ -509,3 +509,155 @@ animal; the dark 0.3 s each way with the foes' line; three wraith cards.
 - **Not re-run by the coordinator:** the three-player balance runs, the three-animals-on-the-spot test, the timing of
   the dark, the first-time walks, the pace model, and the earlier tests. Those are the helper's results.
 - **Still open:** the possibly flaky first-time walk (`beasts_walk.py`); the dark's length on a real phone.
+
+---
+
+# Home Isle, step 4: the virtual play testers, and the fights tuned to targets (Dec 11, 2026, evening)
+
+The helper's report, saved by the coordinator, whose own check is at the end. Christopher (Dec 11, 14:01): "Yes fight
+balancing is extremely important I want the game to be playable there should be scripts for virtual play testers". The
+machine restarted a third time during this run (about 16:00); the helper picked up from its notes.
+
+## Look at these first
+- **`docs/balance/home-isle.md`**: the balance report, with a plain-words top. Its numbers are `home-isle.json`; the
+  targets are `home-isle-targets.json` (proposals); what was changed to meet them is `home-isle-changes.json`.
+- **To make the report again (about 10 seconds):** `node tests/home-isle/playtest.mjs`. **As a test that fails when a
+  fight leaves its targets:** `node tests/home-isle/playtest.mjs --check`. It is in the list of tests to run after every
+  change in `docs/how-it-is-built.md`.
+- `build/home-isle.html`: 19,587,319 bytes.
+
+## What the testers are
+**One rules file for every fight.** `game/home-isle/fight_rules.js` holds the whole staged fight with no drawing in
+it: the turns, what every choice does, the foes' turns and the wraith's threads, the end of the fight, and the luck,
+which comes from one number (a seed) so any fight can be replayed exactly. The page (`isle_fight.js`) now runs every
+fight through this file and only draws what it reports. Her fight menu comes from `game/home-isle/spell_list.js`, which
+the chooser uses too.
+
+**The testers, `tests/home-isle/testers.js`.** One short plain rule per player; each sees only what a player sees (her
+menu, both light bars, the foes' names and bars, "frayed" on the wraith's bar, how many times each foe has acted,
+whether thorns are up). To add a tester, copy one block.
+
+| Tester | Habit |
+|---|---|
+| Card-follower | does what the lesson cards say |
+| Blade masher | Blade every turn |
+| One-spell player | always her first spell |
+| Never heals, never guards | spells and Blade, no healing or guarding |
+| Careful player | heals under 55, guards before the wraith's sweep, Blade on a frayed thread, otherwise her strongest spell at the weakest foe |
+| Random tapper | taps anything |
+| Runner | taps Run whenever it is there |
+
+They play 4 fights (1, 2 and 3 snarls; the Blight Wraith) at 4 kits, 200 fights each: 22,400 fights in about 9 s.
+
+## Proof the page and the fast runner agree (`playtest_page.py`, 2 of 2)
+8 fights at level 3 on the Phone setting (two each of 1, 2 and 3 snarls and two wraith fights, by the card-follower and
+the careful player): the page's own game state goes to the runner, then each fight is played on the page with the same
+seed and every choice made by touch on the page's menu. Every event (each choice, blow, thread, heal, the end) matched
+in order and at the same moment on the fight's clock: 474 events. One difference was found and fixed (on a heal the
+page logged a foe and the runner did not; the blows were already the same).
+
+## The kits (made by the pace model on the island's real places)
+
+| Kit | When | Altar | Worn | Fight menu |
+|---|---|---|---|---|
+| L1 | a new game, level 1 | nothing set | Io: Crescent Herb Knife; Kore: Moon Sickle | Io: Starbolt, Moonwell, Bramble Cradle, Lunar Mend; Kore: Jest Sparks, Mirage |
+| L2 | shortest way, the moment level 2 comes (minute 4.2) | Moonstones, Basket of yarn, Potion bottle, 1 candle | as L1 | Kore gains Gale Knot |
+| L3, "typical" | shortest way, the moment level 3 comes (minute 14) | Brass crescents, Galaxy pot, Potion bottle, Briar crowns, 2 candles | Io adds Leather Bracers and Silver Thimble; Kore: Briar Sickle | as L2 |
+| L3best | every place visited, every find taken and worn, just before the great altar (minute 32) | Bowl of moonstones, Splintered shards, Brass crescents, Galaxy pot, Crystal cluster, 3 candles | as L3 | Io adds Emberleaf, Rootsnare, Tidewhisper; Kore adds Rootsnare |
+
+## The targets (proposals), as corrected
+The targets use **"at its worst"** (how far down the two witches' light was together at the lowest point of a fight
+they won) and "healed or guarded". The report also shows "blows taken" and each witch's own loss.
+1. **Snarl bands depend on the pack:** 2 to 20% down against one snarl, 10 to 35% against two, 20 to 50% against
+   three. One band for every pack could not hold: a single snarl often acts once or not at all, three act many times.
+2. **The bands apply at levels 1 to 3.** With the best kit the island gives, snarls only have to be won.
+3. **"The masher pays more" applies at levels 1 and 2 only.** From level 3 Kore's Briar Sickle cuts a snarl as well as
+   her Jest Sparks, which fits the lore (threads are cut with blades).
+The wraith targets are as the coordinator set them; it only has to be winnable from level 3.
+
+**Result: 52 of 52 targets met** at 200 fights a cell, and again at 600. The wraith at level 3:
+
+| Tester | Won of 200 | Turns | Seconds | At its worst (won) | Heals |
+|---|---|---|---|---|---|
+| Card-follower | 200 | 20 | 90 | 61% down | 2.2 |
+| Careful player | 200 | 27 | 119 | 46% down | 4 |
+| Never heals, never guards | 56 | 15 | 74 | 95% down | 0 |
+| Random tapper | 97 | 37 | 166 | (not shown) | 6.4 |
+| Blade masher | 0 | 17 | 73 | | 0 |
+| One-spell player | 0 | 17 | 86 | | 0 |
+
+Nobody wins it in fewer than 16 turns at level 3, or 14 with the best kit.
+
+## Every number changed in this piece
+- `fights.json` `snarl.hit`: 14 to 16 (at 14 the random tapper never lost to three snarls at level 1).
+- `fights.json` `wraith.hit`: 32 to 34 (at 32 the player who never heals or guards still won 44% at level 3).
+- `fights.json`, a new `timing` table: the old animation times, now the moments each effect lands (a bolt 0.8 s after
+  she casts, a Blade 0.4 s, a heal 0.5 s, the wraith's blow 0.9 s).
+- A rule fix in `fight_rules.js`: the wraith's last thread holds 1 curse until a Blade cuts it. Before, spells could
+  finish the wraith without any cut, and the XP was not given.
+- A mend in `game/shared/ea_patches.mjs`: a calmed animal on its way to say thank-you stays awake.
+
+## What the report says
+- **Too easy:** one snarl at every kit, and two snarls from level 3 (even the masher is at worst 3 to 14% down).
+- **Too hard:** nothing. **Decided by luck:** nothing.
+- **Spells no sensible tester wants in a fight** (proposals for Christopher):
+
+| Spell | Who, when | Problem | What could be done |
+|---|---|---|---|
+| Moonwell | Io, from level 1 | heals 24, against Lunar Mend's 228 (first form) | a small heal over time, or a heal that also calms; or off her fight menu while she knows Lunar Mend |
+| Gale Knot | Kore, levels 2 to 3 | 84 to a snarl and 70 to the wraith, against Jest Sparks' 126 and 84 | a foe weak to Gale, or a side effect such as pushing back the wraith's bar |
+| Rootsnare | both, best kit | weaker than either witch's best spell | let it hold a foe a turn |
+| Tidewhisper | Io, best kit | 78, beats her Starbolt's 67, still never chosen | needs a reason to be picked |
+
+Emberleaf (78) also beats Io's Starbolt with the best kit. No foe on Home Isle is weak to an element; which foe is weak
+to what is lore, so it is Christopher's call.
+
+## Real-time calming: not driven
+The animals' behaviour (Eleven Altars' `creatures.js`) runs inside the drawn 3D scene. Running it without drawing
+would mean a second copy of that code. A named next piece: "playtest the five animals' calming in real time"; it needs
+the creatures' behaviour moved into a no-drawing file, as was done for the fights.
+
+## The thank-you that never came
+- **The cause, proven by `thanks_awake.py`:** on the Phone only the 5 animals nearest the witches are awake. A calmed
+  animal pushed out of those five stops where it is and never comes for its thank-you. Before the fix the test failed
+  (the calmed hound sat 20 m away, asleep, still "coming"); after, it passes.
+- **The fix:** animals still owing a thank-you are first in the awake list. Drawing is still capped by triangles.
+- **Not fully closed:** `beasts_walk.py` passed 7 of the 8 runs since the fix. The one miss came right after the
+  rebuild with the same signature (hound 4 and stag 18 calmed, no thank-you). There is a second, rarer cause not yet
+  found. The test now saves what each calmed animal was doing for the next time it fails.
+
+## Tests, on the final build
+After the last rebuild: thanks_awake 1/1; beasts 13/13; beasts_mend 9/9; growth (laptop) 53/53; save_load 12/12; the
+3e walk 15/15; landmarks (all landed); checks (0 errors); balance 52/52 targets; rules 68/68; beasts_walk 7 of 8 runs;
+the pace model (shortest 20.0 min, everything 34.7 min). Earlier in the same run, before that rebuild (which changed
+only how the awake animals are picked): playtest_page 2/2; wraith_balance 4/4; fight_animals 7/7; fight_dark 3/3;
+fights 12/12; wraith 16/16; fight_view 3/3; wraith_walk 6/6; lesson_pics 45/45; reload_lessons 10/10; kore 17/17;
+cast_rites 21/21; basket 3/3; gear_forms 5/5; switches 12/12; weave 9/9; growth (Phone) 53/53; fight_tris.
+
+## Rough, and not checked
+- Seconds of play are on the fight's own clock; a first-time player's time choosing is not counted (add about 2 s a
+  turn).
+- The testers read "frayed" off the wraith's bar; a real first-timer may not notice it so readily.
+- The kits come from the pace model's players, not real play.
+- Not checked: a real Pixel 7a.
+
+## The coordinator's check (Dec 11, 2026, evening)
+
+- **Ran the play testers' check myself, twice:** 52 of 52 targets met, 112 kinds of fight x 200 fights in under 9
+  seconds. **Rules test:** 68 of 68. Nothing was left running; the four other repos have no changed files.
+- **Read the balance report's top and the wraith's table.**
+- **Opened the page myself** on the Phone setting, to see it still plays after the fight rules were moved: 0 page
+  errors, 0 requests to the internet.
+  - **Three snarls, her first spell every turn:** won in 7 turns; at the worst the two witches together had 148 light
+    of 200 (26% down; the testers' band for three snarls is 20 to 50%).
+  - **The Blight Wraith, as the cards say:** won in 19 turns (12 spells, 4 Blades, 3 heals); at the worst 110 of 200
+    (45% down). The testers' card-follower: 20 turns.
+- **Two things I found in the report:**
+  1. **A random tapper beats the wraith 97 times in 200.** It takes 37 turns, but tapping anything wins nearly half the
+     time, more often than the player who never heals (56 in 200). No target covers the random tapper against the
+     wraith. Whether that is acceptable is for Christopher; a fight with no time pressure lets random healing carry it.
+  2. The random tapper's "at its worst" cell for the wraith prints "NaN%"; a small fault in the report.
+- **Not re-run by the coordinator:** the page-against-runner agreement (8 fights, 474 events), the thank-you test and
+  the first-time walks, and the earlier page tests. Those are the helper's results.
+- **Still open:** the first-time walk that misses the thank-you 1 time in 8; real-time calming is not play tested; the
+  spells no tester wants; one snarl is no threat at all.

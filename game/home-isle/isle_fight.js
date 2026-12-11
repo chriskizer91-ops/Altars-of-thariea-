@@ -22,6 +22,7 @@ import { playMove, stopMove } from '../shared/coven_chars.js';
 import F from './fights.json';
 import { chooseStage, inTheWay, fitShot, Hider } from './isle_stage.js';
 import { wakeAt } from './isle_beasts.js';
+import { FightCore } from './fight_rules.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const chooseStageBlk = st => st.blk;
@@ -130,11 +131,11 @@ export class IsleFight {
     const put = (w, p) => { w.pos.copy(p); w.vy = 0; w.ground = true; w.soar = false; w.knock = null; w.yaw = Math.atan2(dir.x, dir.z); w.m.root.position.copy(p); w.m.root.rotation.y = w.yaw; w.m.root.visible = true; settle(w); };
     put(pl, L.heroes[0]); put(al, L.heroes[1]);
     this.stage = { c0, dir, perp, foeAt, L, shots: best.shots, blk: best.blk, menuShot: null, chose: { moved: +best.moved.toFixed(1), turn: +(best.turn * 180 / Math.PI).toFixed(0), hidden: this.hider.count, landmarks: best.lm, ground: best.ground, tried: best.tried, good: best.good, ms: Math.round(performance.now() - t0) } };
-    this.heroes = [pl, al].map(w => ({ side: 'hero', w, kind: w.kind, gauge: 0.5 + Math.random() * 0.3, down: w.light <= 0, dodge: 0 }));
-    this.foes = [];
+    // the fight's rules (fight_rules.js, shared with the virtual play testers): the page's own objects, filled in by them
+    const H = [pl, al].map(w => ({ w, kind: w.kind, get light() { return w.light; }, set light(v) { w.light = v; } })), FO = [];
     if (kind === 'wraith') {
       const wr = this.wraith, f = this.R.D.foes.wraith;
-      this.foes.push({ side: 'foe', key: 'wraith', name: f.name, hp: f.curse, max: f.curse, threads: f.threads, gauge: 0.2, obj: wr.m.root, pos: foeAt.clone(), wr, turns: 0 });
+      FO.push({ obj: wr.m.root, pos: foeAt.clone(), wr }); void f;
       wr.state = 'fight'; wr.rise = 3.2; wr.m.root.visible = true;      // (risen, in sight: also when a fight is started straight away)
     } else {
       const n = nFoes, f = this.R.D.foes.snarl;
@@ -143,11 +144,14 @@ export class IsleFight {
         const s = makeSnarl({ size: F.snarl.size, seed: 7 + i * 5 + this.E.n, thing });
         const pos = L.foes[i].clone();
         s.root.position.copy(pos); P.scene.add(s.root); s.root.traverse(m => { if (m.isMesh) m.frustumCulled = false; });
-        this.foes.push({ side: 'foe', key: 'snarl', name: n > 1 ? `${f.name} ${i + 1}` : f.name, hp: f.curse, max: f.curse, gauge: Math.random() * 0.4, obj: s.root, snarl: s, thing, pos, alive: 1 });
+        FO.push({ obj: s.root, snarl: s, thing, pos, alive: 1 }); void f;
       }
     }
+    this.events = this.events || [];
+    this.core = new FightCore({ R: this.R, A: this.A, F, st: this.st(), kind, nFoes, seed: o.seed, heroes: H, foes: FO, now: () => P.S.t, on: e => this.onEv(e), events: this.events });
+    this.seed = this.core.seed; this.heroes = this.core.heroes; this.foes = this.core.foes; this.anims = [];
     for (const u of this.foes) u.target = { alive: () => u.hp > 0, point: () => u.pos.clone().add(V3(0, u.key === 'wraith' ? 5 : F.snarl.size * 0.8 + F.snarl.lift, 0)), radius: u.key === 'wraith' ? 2.2 : 0.8, unit: u };
-    this.act = null; this.menuFor = null; this.thorns = null; this.camFocus = null; this.over = null; this.snapCam = true;
+    this.camFocus = null; this.snapCam = true;
     this.ready = true; this.paint(true); document.getElementById('fight').classList.remove('gone');
     this.say(kind === 'wraith' ? 'The Blight Wraith!' : this.foes.length > 1 ? `${this.foes.length} snarls!` : 'A snarl!', 1600);
     this.emit(kind === 'wraith' ? 'wraithStart' : 'fightStart');
@@ -155,29 +159,92 @@ export class IsleFight {
     return true;
   }
   // ---------------------------------------------------------------- every frame
+  // the rules' state, seen through the page (tests set these as they did before the rules moved out)
+  get act() { return this.core ? this.core.act : null; } set act(v) { if (this.core) this.core.act = v; }
+  get menuFor() { return this.core ? this.core.menuFor : null; } set menuFor(v) { if (this.core) this.core.menuFor = v; }
+  get over() { return this.core ? this.core.over : null; } set over(v) { if (this.core) this.core.over = v; }
+  get thorns() { return this.core ? this.core.thorns : null; } set thorns(v) { if (this.core) this.core.thorns = v; }
+  check() { if (this.core) this.core.check(); }
+  hurtFoe(u, dmg, by, how = 'spell') { if (this.core) this.core.hurtFoe(u, dmg, by && by.kind ? by : null, how); }
+  // ---------------------------------------------------------------- every frame
   update(dt) {
     CLOCK.value += dt;
     if (!this.open) { this.encounterTick(dt); this.worldWraith(dt); return; }
-    const P = this.p, S = P.S; if (!this.ready) return;      // (the night still closing in)
-    this.bolts.update(dt, () => this.foes.filter(u => u.hp > 0).map(u => u.target), (b, t) => this.onBolt(b, t), (x, z) => P.world.h(x, z));
+    const P = this.p; if (!this.ready) return;      // (the night still closing in)
+    this.bolts.update(dt, () => this.foes.filter(u => u.hp > 0).map(u => u.target), () => { }, (x, z) => P.world.h(x, z));      // (the bolts are only drawn: the rules land each hit)
     for (const u of this.foes) this.poseFoe(u, dt);
+    for (const a of this.anims.slice()) { a.t += dt; a.step(a.t); if (a.t >= a.len) { this.anims.splice(this.anims.indexOf(a), 1); if (a.end) a.end(); } }
     this.camera(dt);
-    if (this.over) { this.over.t -= dt; if (this.over.t <= 0 && !this.over.done) { this.over.done = true; this.finish(this.over.result); } return; }
-    if (this.act) { this.act.t += dt; this.act.step(dt); if (this.act.t >= this.act.len) { const a = this.act; this.act = null; if (a.end) a.end(); this.check(); } this.paint(); return; }
-    if (this.menuFor) { this.paint(); return; }          // wait mode: the bars stop while she chooses
-    // the bars fill; witches before foes
-    for (const u of [...this.heroes, ...this.foes]) if (!this.downU(u)) u.gauge = Math.min(1, u.gauge + dt / ((F.gauge[u.side === 'hero' ? u.kind : u.key] || 3.5) * (u.wr ? 1 - F.wraith.rage * (1 - u.hp / u.max) : 1)));      // (the wraith: faster as its curse wears down)
-    const h = this.heroes.find(u => !u.down && u.gauge >= 1);
-    if (h) { this.openMenu(h); this.paint(); return; }
-    const f = this.foes.find(u => u.hp > 0 && u.gauge >= 1);
-    if (f) { f.gauge = 0; this.foeAct(f); }
+    this.core.update(dt);
     this.paint();
   }
-  downU(u) { return u.side === 'hero' ? u.down : u.hp <= 0; }
-  check() {
-    if (this.over) return;
-    if (this.foes.every(u => u.hp <= 0)) { this.over = { result: 'won', t: this.kind === 'wraith' ? 3.6 : 2.0 }; this.say(this.kind === 'wraith' ? 'The Blight Wraith is cut loose.' : this.foes.length > 1 ? 'The snarls are cut loose.' : 'The snarl is cut loose.', 2400); }
-    else if (this.heroes.every(u => u.down)) { this.over = { result: 'lost', t: 1.6 }; this.say('Overwhelmed…', 1800); }
+  anim(len, step, end) { this.anims.push({ t: 0, len, step, end }); }
+  // what the rules say happened, drawn and said
+  onEv(e) {
+    const P = this.p, G = this.g, C = this.core, foe = e.foe != null ? this.foes[e.foe] : null, hero = e.who ? this.heroes.find(h => h.kind === e.who) : null, T = F.timing;
+    switch (e.what) {
+      case 'menu': this.showMenu(C.menuFor); break;
+      case 'act': {
+        this.el.menu.classList.add('gone'); this.picked = null;
+        this.emit('fightAct', { who: e.who, id: e.id }); if (e.who === 'kore') this.emit('fightKore');
+        const a = this.R.D.abilities[e.id];
+        if (a && a.kind !== 'spell') {      // a heal, a guard, Mirage: her ring
+          const w = hero.w; this.camFocus = { w, t: 0, len: T.other, wide: true }; playMove(w.m, e.who === 'io' ? 'e_throw' : 'taunt_heal');
+          P.parts.ring(w.pos.clone().add(V3(0, 0.4, 0)), a.kind === 'heal' ? COL.heal : [0.55, 1.0, 0.45], 90, 0.5, 14, 0.6, 0.9);
+        }
+        break; }
+      case 'spell': {
+        const w = hero.w; this.face(w, foe.pos); playMove(w.m, e.who === 'io' ? 'e_throw' : 'ill_omen');
+        this.camFocus = { w, t: 0, len: F.cam.castFor, foe }; let fired = false;
+        this.anim(T.bolt, t => { if (fired || t < T.boltFire) return; fired = true;
+          const from = w.pos.clone().add(V3(0, 1.4, 0)).addScaledVector(V3(Math.sin(w.yaw), 0, Math.cos(w.yaw)), 0.5);
+          for (let k = 0; k < e.n; k++) { const d = foe.target.point().sub(from).normalize(); if (e.n > 1) d.applyAxisAngle(V3(0, 1, 0), (k - 1) * 0.45); d.add(V3(0, 0.2, 0)).normalize();
+            this.bolts.fire({ pos: from, dir: d, speed: 26, turn: 8, color: e.who === 'io' ? COL.io : COL.kore, color2: e.who === 'io' ? COL.ioB : COL.koreB, target: foe.target, owner: w, dmg: 0, spell: e.id, life: T.boltFly + 0.3 }); } });
+        break; }
+      case 'blade': {
+        const w = hero.w, from = w.pos.clone(), to = foe.pos.clone().addScaledVector(this.stage.dir, foe.key === 'wraith' ? -2.6 : -1.4); to.y = P.world.h(to.x, to.z);
+        this.face(w, foe.pos); this.camFocus = { w, t: 0, len: T.blade, foe, wide: true }; let struck = false;
+        this.anim(T.blade, t => { const k = t < 0.35 ? t / 0.35 : t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.4); w.pos.lerpVectors(from, to, k); w.m.root.position.copy(w.pos);
+          if (!struck && t >= T.bladeHit) { struck = true; playMove(w.m, e.who === 'io' ? 'sickle' : 'gilded_rebuke'); P.parts.burst(foe.target.point(), e.who === 'io' ? COL.ioB : COL.kore, 30, 5, 0.4, 0.6); } },
+          () => { w.pos.copy(from); w.m.root.position.copy(from); this.face(w, foe.pos); });
+        break; }
+      case 'miss': this.num(foe.target.point(), 'miss', '#cdbbe0'); break;
+      case 'hit': foe.hitT = 0.25; this.num(foe.target.point(), Math.round(e.dmg), '#ffe0a0'); break;
+      case 'unweave': foe.hitT = 0.25; this.num(foe.target.point(), Math.round(e.dmg), e.glance ? '#cdbbe0' : '#ffe0a0');
+        if (e.glance && !foe.frayed) this.say('The thread is still whole: wear it down with spells', 1800); break;
+      case 'frayed': this.say('A thread frays: cut it with Blade!', 2200); this.emit('wraithFrayed'); break;
+      case 'thread': foe.hitT = 0.25; P.parts.burst(foe.target.point(), COL.curseB, 60, 9, 0.5, 1.2); this.num(foe.target.point(), 'snap', '#ffe0a0');
+        if (e.left > 0) { this.say(`A thread snaps: ${e.left} of ${foe.threads} left`, 1800); this.emit('wraithThread'); } else this.say('The last thread snaps.', 1600); break;
+      case 'cut': {
+        foe.cutT = 0; P.parts.burst(foe.target.point(), COL.free, foe.wr ? 260 : 60, foe.wr ? 14 : 6, 0.6, foe.wr ? 2.4 : 1.2, 2);
+        if (foe.wr) { G.deed('cutEntity', foe.name); G.say(`The Blight Wraith is cut loose. +${this.R.D.xp.cutEntity} XP`, 3200); }      // (shown when the fight ends)
+        else { G.deed('cutSnarl', foe.name); this.say(`Its candle drops, ordinary again. +${this.R.D.xp.cutSnarl} XP`, 2200); }      // (in the fight's own line: the island's lines wait till it ends)
+        this.emit('cutLoose'); break; }
+      case 'heal': this.heroes.forEach((u, i) => { if (!u.down) this.num(u.w.pos.clone().add(V3(0, 2.2, 0)), '+' + Math.round(e.got[i]), '#c8ffc0'); }); break;
+      case 'cradle': this.say(`Bramble Cradle: ${Math.round(e.k * 100)}% of a blow comes back as thorns`, 2000); break;
+      case 'mirage': this.say('Mirage: the next blow at Kore will miss', 1800); break;
+      case 'nothing': this.say(`${this.R.D.abilities[e.id].name}`, 1400); break;
+      case 'fled': this.say('You slip away.', 1400); break;
+      case 'noWayOut': this.say('No way out!', 1400); break;
+      case 'lunge': {
+        const u = foe, h = this.heroes.find(x => x.kind === e.target), from = u.pos.clone(), to = h.w.pos.clone().lerp(from, 0.25), L = F.snarl.lunge;
+        this.camFocus = { wide: true, t: 0, len: L + 0.4 };
+        this.anim(L + 0.5, t => { const k = t < L * 0.5 ? t / (L * 0.5) : Math.max(0, 1 - (t - L * 0.5) / (L * 0.6)); u.pos.lerpVectors(from, to, k); u.pos.y = P.world.h(u.pos.x, u.pos.z) + Math.sin(Math.min(1, k) * Math.PI) * 0.8; }, () => { u.pos.copy(from); });
+        break; }
+      case 'wraithAct': {
+        const wr = foe.wr; this.camFocus = { wide: true, t: 0, len: T.wraith }; let rung = false;
+        this.anim(T.wraith, t => { wr.cast = Math.min(1, t * 2); if (e.sweep) wr.slamUp = Math.min(1, t * 1.5);
+          if (e.sweep && !rung && t >= T.wraithHit) { rung = true; P.parts.ring(this.stage.c0.clone().add(V3(0, 0.3, 0)), COL.curseB, 80, 0.5, 10, 0.6, 0.6); } });
+        break; }
+      case 'hurt': { const w = hero.w; if (foe && foe.wr) P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 6, 0.5, 0.8);
+        this.num(w.pos.clone().add(V3(0, 2.2, 0)), Math.round(e.pct), '#ff9ad8'); if (this.h.hurtFlash && w === P.player()) this.h.hurtFlash(); break; }
+      case 'dodged': this.num(hero.w.pos.clone().add(V3(0, 2.2, 0)), 'miss', '#cdbbe0'); break;
+      case 'thorns': P.parts.burst(foe.target.point(), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); break;
+      case 'down': { const w = hero.w; w.m.root.visible = false; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 4, 0.4, 0.8); this.say(`${NAME[e.who]} is overwhelmed`, 1600); break; }
+      case 'won': this.say(this.kind === 'wraith' ? 'The Blight Wraith is cut loose.' : this.foes.length > 1 ? 'The snarls are cut loose.' : 'The snarl is cut loose.', 2400); break;
+      case 'lost': this.say('Overwhelmed…', 1800); break;
+      case 'over': this.finish(e.result); break;
+    }
   }
   // ---------------------------------------------------------------- her turn: the menu
   spells(kind) {
@@ -185,156 +252,26 @@ export class IsleFight {
     for (const id of C.list(kind)) { const a = R.D.abilities[id]; out.push({ id, name: a.name, kind: a.kind, from: C.from(kind, id), ok: a.kind !== 'field', why: a.kind === 'field' ? 'a travel spell, not for a fight' : null }); }
     return out;
   }
-  openMenu(h) {
-    this.menuFor = h; const m = this.el.menu, sp = this.spells(h.kind);
-    this.camFocus = { menu: true, t: 0, len: 99 };
+  openMenu(h) { this.core.openMenu(h); }      // (the rules open it; 'menu' shows it)
+  showMenu(h) {
+    const m = this.el.menu, sp = this.spells(h.kind);
+    this.camFocus = { menu: true, t: 0, len: 99 }; this.stage.menuShot = null;
     m.innerHTML = `<div class="h">${NAME[h.kind]}: her turn</div>` + sp.map(s => `<button data-sp="${s.id}" ${s.ok ? '' : 'disabled'}>${s.name}<small>${s.ok ? s.from : s.why}</small></button>`).join('')
       + `<button data-sp="blade">Blade<small>a strike</small></button>` + (this.kind === 'wraith' ? '' : `<button data-sp="run">Run<small>slip away (one try in two)</small></button>`);
-    m.classList.remove('gone'); this.emit('fightMenu', { who: h.kind }); this.events.push({ t: this.p.S.t, what: 'menu', who: h.kind });
+    m.classList.remove('gone'); this.emit('fightMenu', { who: h.kind });
   }
   pick(id) {
     const h = this.menuFor; if (!h) return;
-    const a = this.R.D.abilities[id], needsFoe = id === 'blade' || (a && a.kind === 'spell'), live = this.foes.filter(u => u.hp > 0);
+    const live = this.foes.filter(u => u.hp > 0);
     this.emit('fightPick', { id });
-    if (needsFoe && live.length > 1) {
-      const m = this.el.menu; m.innerHTML = `<div class="h">${a ? a.name : 'Blade'}: at which?</div>` + live.map(u => `<button data-foe="${this.foes.indexOf(u)}">${u.name}<small>${Math.ceil(u.hp)} of ${u.max}</small></button>`).join('') + `<button data-back="1">Back<small>another spell</small></button>`;
+    if (this.core.needsFoe(id) && live.length > 1) {
+      const a = this.R.D.abilities[id], m = this.el.menu; m.innerHTML = `<div class="h">${a ? a.name : 'Blade'}: at which?</div>` + live.map(u => `<button data-foe="${this.foes.indexOf(u)}">${u.name}<small>${Math.ceil(u.hp)} of ${u.max}</small></button>`).join('') + `<button data-back="1">Back<small>another spell</small></button>`;
       this.picked = id; return;
     }
     this.doIt(h, id, live[0]);
   }
-  doIt(h, id, foe) {
-    this.el.menu.classList.add('gone'); this.menuFor = null; h.gauge = 0; this.picked = null;
-    this.emit('fightAct', { who: h.kind, id }); if (h.kind === 'kore') this.emit('fightKore');
-    this.events.push({ t: this.p.S.t, what: 'act', who: h.kind, id, at: foe ? foe.name : null });
-    if (id === 'run') return this.run(h);
-    if (id === 'blade') return this.blade(h, foe);
-    const a = this.R.D.abilities[id];
-    if (a.kind === 'spell') return this.bolt(h, id, foe);
-    return this.other(h, id);
-  }
-  // ---------------------------------------------------------------- what she does
+  doIt(h, id, foe) { this.core.choose(id, foe); }
   face(w, p) { w.yaw = Math.atan2(p.x - w.pos.x, p.z - w.pos.z); w.m.root.rotation.y = w.yaw; w.m.cast = 1.3; }
-  bolt(h, id, foe) {
-    const P = this.p, w = h.w, a = this.R.D.abilities[id];
-    let r = null; try { r = this.R.spellHit(this.st(), h.kind, id, foe.key); } catch (_) { }
-    const total = r && r.ok ? r.damage : F.base.spell * (a.count || 1);
-    this.face(w, foe.pos); playMove(w.m, h.kind === 'io' ? 'e_throw' : 'ill_omen');
-    this.camFocus = { w, t: 0, len: F.cam.castFor, foe };
-    let fired = false;
-    this.act = { t: 0, len: 2.2, step: () => {
-      if (!fired && this.act.t > 0.45) { fired = true; const from = w.pos.clone().add(V3(0, 1.4, 0)).addScaledVector(V3(Math.sin(w.yaw), 0, Math.cos(w.yaw)), 0.5), n = id === 'jestSparks' ? 3 : 1;
-        for (let k = 0; k < n; k++) { const d = foe.target.point().sub(from).normalize(); if (n > 1) d.applyAxisAngle(V3(0, 1, 0), (k - 1) * 0.45); d.add(V3(0, 0.2, 0)).normalize();
-          this.bolts.fire({ pos: from, dir: d, speed: 26, turn: 8, color: h.kind === 'io' ? COL.io : COL.kore, color2: h.kind === 'io' ? COL.ioB : COL.koreB, target: foe.target, owner: w, dmg: total / n, spell: id, life: 3 }); } }
-    } };
-    this.events.push({ t: this.p.S.t, what: 'spell', who: h.kind, id, at: foe.name, dmg: Math.round(total) });
-  }
-  onBolt(b, t) { const u = t.unit; if (!u || u.hp <= 0) return; this.hurtFoe(u, b.dmg || F.base.spell, b.owner); }
-  blade(h, foe) {
-    const w = h.w, from = w.pos.clone(), to = foe.pos.clone().addScaledVector(this.stage.dir, foe.key === 'wraith' ? -2.6 : -1.4); to.y = this.p.world.h(to.x, to.z);
-    let r = null; try { r = this.R.bladeHit(this.st(), h.kind, foe.key); } catch (_) { }
-    let dmg = r && r.ok ? (r.hit ? r.damage : 0) : F.base.blade[h.kind];
-    this.face(w, foe.pos); this.camFocus = { w, t: 0, len: 1.4, foe, wide: true };
-    let struck = false;
-    this.act = { t: 0, len: 1.4, step: () => {
-      const t = this.act.t, k = t < 0.35 ? t / 0.35 : t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.4);
-      w.pos.lerpVectors(from, to, k); w.m.root.position.copy(w.pos);
-      if (!struck && t > 0.4) { struck = true; playMove(w.m, h.kind === 'io' ? 'sickle' : 'gilded_rebuke'); this.p.parts.burst(foe.target.point(), h.kind === 'io' ? COL.ioB : COL.kore, 30, 5, 0.4, 0.6);
-        if (dmg > 0) this.hurtFoe(foe, dmg, w, 'blade'); else this.num(foe.target.point(), 'miss', '#cdbbe0'); }
-    }, end: () => { w.pos.copy(from); w.m.root.position.copy(from); this.face(w, foe.pos); } };
-    this.events.push({ t: this.p.S.t, what: 'blade', who: h.kind, at: foe.name, dmg: Math.round(dmg) });
-  }
-  other(h, id) {
-    const P = this.p, w = h.w, a = this.R.D.abilities[id], st = this.st(), A = this.A, form = A.formOf(st, h.kind, id), k = form === 'first' ? (this.R.D.levels.firstForm ?? 0.6) : 1;
-    this.camFocus = { w, t: 0, len: 1.6, wide: true };
-    playMove(w.m, h.kind === 'io' ? 'e_throw' : 'taunt_heal');
-    const p = w.pos.clone(), c = a.kind === 'heal' ? COL.heal : [0.55, 1.0, 0.45];
-    P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9);
-    let done = false;
-    this.act = { t: 0, len: 1.6, step: () => { if (done || this.act.t < 0.5) return; done = true;
-      if (a.kind === 'heal') {
-        let amt = 0; if (id === 'lunarMend' && a.forms) amt = a.forms.full.heal * k; else { try { amt = this.R.heal(st, h.kind, id).amount; } catch (_) { amt = 60; } }
-        for (const u of this.heroes) { if (u.down) continue; let mx = 100; try { mx = this.R.stats(st, u.kind).light; } catch (_) { } const add = amt / mx * 100, before = u.w.light; u.w.light = Math.min(100, u.w.light + add); this.num(u.w.pos.clone().add(V3(0, 2.2, 0)), '+' + Math.round(u.w.light - before), '#c8ffc0'); }
-        this.events.push({ t: P.S.t, what: 'heal', who: h.kind, id, form, amount: Math.round(amt) });
-      } else if (id === 'brambleCradle' && a.forms) { this.thorns = { k: a.forms.full.thorns * k, turns: F.thornsTurns, form }; this.say(`Bramble Cradle: ${Math.round(this.thorns.k * 100)}% of a blow comes back as thorns`, 2000); this.events.push({ t: P.S.t, what: 'cradle', form, k: this.thorns.k }); }
-      else if (id === 'mirage') { h.dodge = F.mirageTurns; this.say('Mirage: the next blow at Kore will miss', 1800); this.events.push({ t: P.S.t, what: 'mirage' }); }
-      else { this.say(`${a.name}`, 1400); }
-    } };
-  }
-  run(h) {
-    const ok = Math.random() < F.run;
-    this.act = { t: 0, len: 1.0, step: () => { }, end: () => { if (ok) { this.say('You slip away.', 1400); this.over = { result: 'fled', t: 0.8 }; } else this.say('No way out!', 1400); } };
-    this.events.push({ t: this.p.S.t, what: 'run', ok });
-  }
-  hurtFoe(u, dmg, by, how = 'spell') {
-    if (u.hp <= 0) return;
-    if (u.wr) return this.hurtWraith(u, dmg, how);
-    u.hp = Math.max(0, u.hp - dmg); u.hitT = 0.25; this.num(u.target.point(), Math.round(dmg), '#ffe0a0');
-    if (u.hp <= 0) this.cutLoose(u);
-  }
-  // the Blight Wraith's threads (Dec 11, the coordinator's check: four Blades won the hard fight). Eleven Altars' lore
-  // (docs/lore/5-encounters.md): its threads are "cut with blades ... unwoven with spells". So: spells (and Bramble Cradle's
-  // thorns) unweave the thread in front, its share of the curse (700 / 4 = 175), down to nothing; then it frays, and a
-  // Blade cut snaps it. A Blade on a thread still whole only glances (fights.json wraith.bladeWhole of its blow), and no
-  // hit takes the curse past the frayed thread until it is cut.
-  hurtWraith(u, dmg, how) {
-    const each = u.max / u.threads, left = u.threadsLeft ?? u.threads, floor = (left - 1) * each;
-    u.hitT = 0.25;
-    if (how === 'blade' && u.frayed) {
-      u.frayed = false; u.threadsLeft = left - 1; u.hp = floor;
-      this.p.parts.burst(u.target.point(), COL.curseB, 60, 9, 0.5, 1.2); this.num(u.target.point(), 'snap', '#ffe0a0');
-      this.events.push({ t: this.p.S.t, what: 'thread', left: u.threadsLeft });
-      if (u.hp <= 0) { this.say('The last thread snaps.', 1600); return this.cutLoose(u); }
-      this.say(`A thread snaps: ${u.threadsLeft} of ${u.threads} left`, 1800); this.emit('wraithThread'); return;
-    }
-    const amt = how === 'blade' ? dmg * F.wraith.bladeWhole : dmg, was = u.hp;
-    u.hp = Math.max(floor, u.hp - amt); this.num(u.target.point(), Math.round(was - u.hp), how === 'blade' ? '#cdbbe0' : '#ffe0a0');
-    this.events.push({ t: this.p.S.t, what: 'unweave', how, dmg: +(was - u.hp).toFixed(1) });
-    if (u.hp <= floor + 0.01 && !u.frayed) { u.frayed = true; this.say('A thread frays: cut it with Blade!', 2200); this.events.push({ t: this.p.S.t, what: 'frayed', left }); this.emit('wraithFrayed'); }
-    else if (how === 'blade' && !u.frayed) this.say('The thread is still whole: wear it down with spells', 1800);
-  }
-  cutLoose(u) {
-    const P = this.p, G = this.g; u.cutT = 0;
-    P.parts.burst(u.target.point(), COL.free, u.wr ? 260 : 60, u.wr ? 14 : 6, 0.6, u.wr ? 2.4 : 1.2, 2);
-    if (u.wr) { G.deed('cutEntity', u.name); G.say(`The Blight Wraith is cut loose. +${this.R.D.xp.cutEntity} XP`, 3200); }      // (shown when the fight ends)
-    else { G.deed('cutSnarl', u.name); this.say(`Its candle drops, ordinary again. +${this.R.D.xp.cutSnarl} XP`, 2200); }      // (in the fight's own line: the island's lines wait till it ends)
-    this.events.push({ t: P.S.t, what: 'cut', who: u.name }); this.emit('cutLoose');
-  }
-  // ---------------------------------------------------------------- the foes' turn
-  foeAct(u) {
-    const live = this.heroes.filter(h => !h.down); if (!live.length) return;
-    if (u.key === 'wraith') return this.wraithAct(u, live);
-    const h = live[Math.floor(Math.random() * live.length)], from = u.pos.clone(), to = h.w.pos.clone().lerp(from, 0.25);
-    this.camFocus = { wide: true, t: 0, len: F.snarl.lunge + 0.4 };
-    let hit = false;
-    this.act = { t: 0, len: F.snarl.lunge + 0.5, step: () => {
-      const t = this.act.t, L = F.snarl.lunge, k = t < L * 0.5 ? t / (L * 0.5) : Math.max(0, 1 - (t - L * 0.5) / (L * 0.6));
-      u.pos.lerpVectors(from, to, k); u.pos.y = this.p.world.h(u.pos.x, u.pos.z) + Math.sin(Math.min(1, k) * Math.PI) * 0.8;
-      if (!hit && t > L * 0.5) { hit = true; this.hurtWitch(h, F.snarl.hit, u); }
-    }, end: () => { u.pos.copy(from); } };
-  }
-  wraithAct(u, live) {
-    u.turns++; const sweep = u.turns % F.wraith.sweepEvery === 0, wr = u.wr;
-    this.camFocus = { wide: true, t: 0, len: 1.8 };
-    const targets = sweep ? live : [live[Math.floor(Math.random() * live.length)]];
-    let hit = false;
-    this.act = { t: 0, len: 1.8, step: () => {
-      wr.cast = Math.min(1, this.act.t * 2); if (sweep) wr.slamUp = Math.min(1, this.act.t * 1.5);
-      if (!hit && this.act.t > 0.9) { hit = true;
-        for (const h of targets) { this.p.parts.burst(h.w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 6, 0.5, 0.8); this.hurtWitch(h, sweep ? F.wraith.sweep : F.wraith.hit, u); }
-        if (sweep) this.p.parts.ring(this.stage.c0.clone().add(V3(0, 0.3, 0)), COL.curseB, 80, 0.5, 10, 0.6, 0.6); }
-    } };
-    this.events.push({ t: this.p.S.t, what: 'wraithAct', sweep });
-  }
-  hurtWitch(h, dmg, from) {
-    const w = h.w, st = this.st();
-    if (h.dodge > 0) { h.dodge--; this.num(w.pos.clone().add(V3(0, 2.2, 0)), 'miss', '#cdbbe0'); this.events.push({ t: this.p.S.t, what: 'dodged', who: h.kind }); return; }
-    let pct = dmg; try { const mx = this.R.stats(st, h.kind).light; st.witches[h.kind].light = Math.max(1, w.light) / 100 * mx; st.witches[h.kind].fainted = false; pct = this.R.hurt(st, h.kind, dmg).taken / mx * 100; } catch (_) { }
-    w.light = Math.max(0, w.light - pct); this.num(w.pos.clone().add(V3(0, 2.2, 0)), Math.round(pct), '#ff9ad8');
-    if (this.h.hurtFlash && w === this.p.player()) this.h.hurtFlash();
-    this.events.push({ t: this.p.S.t, what: 'hurt', who: h.kind, pct: +pct.toFixed(1), by: from.name });
-    if (this.thorns && this.thorns.turns > 0 && from.hp > 0) { this.thorns.turns--; const th = dmg * this.thorns.k; this.p.parts.burst(from.target.point(), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); this.hurtFoe(from, th, w, 'thorns'); this.events.push({ t: this.p.S.t, what: 'thorns', k: this.thorns.k, dmg: +th.toFixed(1) }); }
-    if (w.light <= 0) { h.down = true; w.m.root.visible = false; this.p.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 4, 0.4, 0.8); this.say(`${NAME[h.kind]} is overwhelmed`, 1600); }
-  }
   // ---------------------------------------------------------------- the end
   async finish(result) {
     const P = this.p, S = P.S, G = this.g, B = this.before;

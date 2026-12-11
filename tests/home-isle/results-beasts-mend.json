@@ -19,12 +19,12 @@
    ]
   },
   {
-   "name": "Blade in the open (Kore; the button showing: True): curse 25.0 -> 18.4 (mend-blade-open.jpg)",
+   "name": "Blade in the open (Kore; the button showing: True): curse 55.0 -> 48.4 (mend-blade-open.jpg)",
    "pass": true,
    "got": [
     true,
-    25,
-    18.4
+    55,
+    48.4
    ]
   },
   {
@@ -32,7 +32,7 @@
    "pass": true,
    "got": [
     {
-     "t": 29.13333333333394,
+     "t": 26.366666666667136,
      "what": "woke",
      "at": "the camp altar"
     },
@@ -60,8 +60,8 @@
    "pass": true,
    "got": {
     "animals": [
-     10,
-     7,
+     12,
+     9,
      20
     ],
     "hurts": 5,
@@ -121,8 +121,8 @@
  },
  "three": {
   "animals": [
-   10,
-   7,
+   12,
+   9,
    20
   ],
   "hurts": 5,

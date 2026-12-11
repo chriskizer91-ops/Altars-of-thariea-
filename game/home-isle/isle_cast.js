@@ -24,11 +24,10 @@ const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 // Eleven Altars' own colours (magic.js COL; fieldspells.js LEAF, WIND, MOON)
 const LEAF = [0.55, 1.0, 0.45], WIND = [0.8, 1.0, 0.95], MOON = [0.7, 0.85, 1.0];
 const ELEMENT = { Moon: [COL.io, COL.ioB], Ember: [COL.io, COL.free], Tide: [MOON, COL.koreB], Root: [LEAF, COL.heal], Gale: [WIND, COL.koreB], Hollow: [COL.kore, COL.koreB] };
-const CASTABLE = new Set(['spell', 'heal', 'action', 'field']);
+import { CASTABLE, LOOK, spellList, spellFrom } from './spell_list.js';
+export { LOOK };
 const NAME = { io: 'Io', kore: 'Kore' };
-// which look each castable spell uses here, for the report and the tests
-export const LOOK = { starbolt: 'own (Starbolt)', jestSparks: 'own (Jest Sparks)', mirage: "own (Kore's special)", lanternSight: 'own', windcall: 'own', moonstep: 'own', threadbridge: 'own', starfold: 'own', vinecall: 'own',
-  emberleaf: 'nearest: a bolt in Ember', tidewhisper: 'nearest: a bolt in Tide', rootsnare: 'nearest: a bolt in Root', galeKnot: 'nearest: a bolt in Gale', moonwell: "nearest: Io's ring, heal colour", lunarMend: "nearest: Io's ring, heal colour", brambleCradle: "nearest: Io's ring, leaf colour" };
+// (which look each castable spell uses, and the chooser's list: spell_list.js, shared with the virtual play testers)
 
 const CSS = `
 #bCast{right:4px;bottom:96px;width:76px;height:76px;font:700 16px var(--serif)!important;border-color:rgba(255,226,170,.85)!important;background:radial-gradient(circle at 50% 40%,rgba(255,236,190,.25),rgba(30,10,44,.6) 64%)!important;color:#fff3df}
@@ -59,18 +58,8 @@ export class IsleCast {
   }
   st() { return this.g.st; }
   // ---------------------------------------------------------------- what she can cast now
-  list(who) {
-    const R = this.R, s = this.st(), out = [];
-    for (const id of [...R.available(s, who), ...this.g.A.firstForms(s, who)]) { const a = R.D.abilities[id]; if (a && CASTABLE.has(a.kind) && LOOK[id] && !out.includes(id)) out.push(id); }
-    const order = id => { const A = R.D.abilities[id]; return id === 'starbolt' || id === 'jestSparks' ? 0 : A.innate ? 1 : A.kind === 'field' ? 3 : 2; };   // her own bolt first
-    return out.sort((a, b) => order(a) - order(b) || R.D.abilities[a].name.localeCompare(R.D.abilities[b].name));
-  }
-  from(who, id) {     // where it comes from: for good, from the altar, from what she wears
-    const R = this.R, s = this.st();
-    if (this.g.A.formOf(s, who, id) === 'first') return 'first form';
-    if (R.isLearned(s, who, id)) return 'hers for good';
-    const t = this.g.A.teaching(s, who).find(x => x.id === id); return t && t.from === 'altar' ? 'from the altar' : 'from what she wears';
-  }
+  list(who) { return spellList(this.R, this.g.A, this.st(), who); }
+  from(who, id) { return spellFrom(this.R, this.g.A, this.st(), who, id); }      // where it comes from: for good, from the altar, from what she wears
   current() {
     const w = this.p.player(), L = this.list(w.kind);
     if (!L.includes(this.chosen[w.kind])) this.chosen[w.kind] = L[0] || null;   // a spell lost at camp leaves the chooser at once

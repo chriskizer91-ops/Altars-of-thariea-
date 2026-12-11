@@ -18,21 +18,21 @@
      },
      {
       "n": 18,
-      "x": -61.93,
-      "z": 21.01,
+      "x": -62.04,
+      "z": 20.95,
       "state": "windup",
       "shown": false,
-      "dStage": 9.9,
+      "dStage": 9.8,
       "dPeople": 8.1,
       "dWitch": 8.1
      },
      {
       "n": 13,
-      "x": -59.99,
-      "z": 18,
+      "x": -60.01,
+      "z": 18.01,
       "state": "wander",
       "shown": false,
-      "dStage": 12.8,
+      "dStage": 12.7,
       "dPeople": 11.2,
       "dWitch": 11.2
      }
@@ -65,21 +65,21 @@
       },
       {
        "n": 18,
-       "x": -61.93,
-       "z": 21.01,
+       "x": -62.04,
+       "z": 20.95,
        "state": "windup",
        "shown": false,
-       "dStage": 9.9,
+       "dStage": 9.8,
        "dPeople": 8.1,
        "dWitch": 8.1
       },
       {
        "n": 13,
-       "x": -59.99,
-       "z": 18,
+       "x": -60.01,
+       "z": 18.01,
        "state": "wander",
        "shown": false,
-       "dStage": 12.8,
+       "dStage": 12.7,
        "dPeople": 11.2,
        "dWitch": 11.2
       }
@@ -107,21 +107,21 @@
       },
       {
        "n": 18,
-       "x": -61.93,
-       "z": 21.01,
+       "x": -62.04,
+       "z": 20.95,
        "state": "windup",
        "shown": false,
-       "dStage": 9.9,
+       "dStage": 9.8,
        "dPeople": 8.1,
        "dWitch": 8.1
       },
       {
        "n": 13,
-       "x": -59.99,
-       "z": 18,
+       "x": -60.01,
+       "z": 18.01,
        "state": "wander",
        "shown": false,
-       "dStage": 12.8,
+       "dStage": 12.7,
        "dPeople": 11.2,
        "dWitch": 11.2
       }
@@ -155,22 +155,22 @@
       },
       {
        "n": 18,
-       "x": -82.08,
-       "z": 31.63,
+       "x": -82.7,
+       "z": 30.46,
        "state": "wander",
        "shown": false,
-       "dStage": 13.3,
-       "dPeople": 9.6,
+       "dStage": 13.2,
+       "dPeople": 10.1,
        "dWitch": 25
       },
       {
        "n": 13,
-       "x": -59.82,
-       "z": -4.97,
+       "x": -60.15,
+       "z": -4.96,
        "state": "wander",
        "shown": false,
-       "dStage": 30.9,
-       "dPeople": 30.3,
+       "dStage": 30.8,
+       "dPeople": 30.2,
        "dWitch": 25
       }
      ],
@@ -187,33 +187,33 @@
      "an": [
       {
        "n": 10,
-       "x": -45.8,
-       "z": 33.13,
+       "x": -45.2,
+       "z": 34.82,
        "state": "wander",
        "shown": false,
-       "dStage": 27.3,
-       "dPeople": 24.6,
-       "dWitch": 19.3
+       "dStage": 28.5,
+       "dPeople": 25.4,
+       "dWitch": 20.9
       },
       {
        "n": 18,
-       "x": -78.6,
-       "z": 37.05,
+       "x": -78.24,
+       "z": 34.17,
        "state": "wander",
        "shown": false,
-       "dStage": 15.2,
-       "dPeople": 9.1,
-       "dWitch": 25.2
+       "dStage": 12.5,
+       "dPeople": 6.9,
+       "dWitch": 23.1
       },
       {
        "n": 13,
-       "x": -65.56,
-       "z": 1.92,
+       "x": -60.8,
+       "z": -4.12,
        "state": "wander",
        "shown": false,
-       "dStage": 22.6,
-       "dPeople": 22.2,
-       "dWitch": 18.9
+       "dStage": 29.8,
+       "dPeople": 29.2,
+       "dWitch": 24.1
       }
      ],
      "hurts": 0,
@@ -235,7 +235,7 @@
      {
       "n": 8,
       "x": 148,
-      "z": 98.34,
+      "z": 98.33,
       "state": "wander",
       "shown": false,
       "dStage": 11.4,
@@ -244,8 +244,8 @@
      },
      {
       "n": 9,
-      "x": 143.99,
-      "z": 98.33,
+      "x": 144,
+      "z": 98.34,
       "state": "wander",
       "shown": false,
       "dStage": 8.9,
@@ -254,8 +254,8 @@
      },
      {
       "n": 20,
-      "x": 146,
-      "z": 95.34,
+      "x": 145.99,
+      "z": 95.33,
       "state": "wander",
       "shown": false,
       "dStage": 8,
@@ -282,7 +282,7 @@
       {
        "n": 8,
        "x": 148,
-       "z": 98.34,
+       "z": 98.33,
        "state": "wander",
        "shown": false,
        "dStage": 11.4,
@@ -291,8 +291,8 @@
       },
       {
        "n": 9,
-       "x": 143.99,
-       "z": 98.33,
+       "x": 144,
+       "z": 98.34,
        "state": "wander",
        "shown": false,
        "dStage": 8.9,
@@ -301,8 +301,8 @@
       },
       {
        "n": 20,
-       "x": 146,
-       "z": 95.34,
+       "x": 145.99,
+       "z": 95.33,
        "state": "wander",
        "shown": false,
        "dStage": 8,
@@ -324,7 +324,7 @@
       {
        "n": 8,
        "x": 148,
-       "z": 98.34,
+       "z": 98.33,
        "state": "wander",
        "shown": false,
        "dStage": 11.4,
@@ -333,8 +333,8 @@
       },
       {
        "n": 9,
-       "x": 143.99,
-       "z": 98.33,
+       "x": 144,
+       "z": 98.34,
        "state": "wander",
        "shown": false,
        "dStage": 8.9,
@@ -343,8 +343,8 @@
       },
       {
        "n": 20,
-       "x": 146,
-       "z": 95.34,
+       "x": 145.99,
+       "z": 95.33,
        "state": "wander",
        "shown": false,
        "dStage": 8,
@@ -371,32 +371,32 @@
      "an": [
       {
        "n": 8,
-       "x": 168.33,
-       "z": 108.6,
+       "x": 168.35,
+       "z": 108.47,
        "state": "wander",
        "shown": false,
-       "dStage": 33.9,
-       "dPeople": 32.6,
+       "dStage": 33.8,
+       "dPeople": 32.5,
        "dWitch": 25
       },
       {
        "n": 9,
-       "x": 123.56,
-       "z": 108.38,
+       "x": 123.68,
+       "z": 108.62,
        "state": "wander",
        "shown": true,
-       "dStage": 24,
-       "dPeople": 16.4,
+       "dStage": 24.1,
+       "dPeople": 16.5,
        "dWitch": 25
       },
       {
        "n": 20,
-       "x": 146.06,
-       "z": 72.37,
+       "x": 145.87,
+       "z": 72.35,
        "state": "wander",
        "shown": false,
        "dStage": 19.3,
-       "dPeople": 17.9,
+       "dPeople": 17.8,
        "dWitch": 25
       }
      ],
@@ -413,33 +413,33 @@
      "an": [
       {
        "n": 8,
-       "x": 163.67,
-       "z": 107.98,
+       "x": 167.92,
+       "z": 108.46,
        "state": "wander",
        "shown": false,
-       "dStage": 29.7,
-       "dPeople": 28.3,
-       "dWitch": 20.6
+       "dStage": 33.5,
+       "dPeople": 32.2,
+       "dWitch": 24.6
       },
       {
        "n": 9,
-       "x": 124.77,
-       "z": 104.57,
+       "x": 123.68,
+       "z": 108.67,
        "state": "wander",
        "shown": true,
-       "dStage": 20.4,
-       "dPeople": 12.4,
-       "dWitch": 22.4
+       "dStage": 24.1,
+       "dPeople": 16.6,
+       "dWitch": 25
       },
       {
        "n": 20,
-       "x": 141.28,
-       "z": 76.49,
+       "x": 142.05,
+       "z": 77.09,
        "state": "wander",
        "shown": false,
-       "dStage": 14.2,
-       "dPeople": 12.6,
-       "dWitch": 21.4
+       "dStage": 13.7,
+       "dPeople": 12.1,
+       "dWitch": 20.6
       }
      ],
      "hurts": 0,
@@ -478,21 +478,21 @@
      },
      {
       "n": 18,
-      "x": -61.93,
-      "z": 21.01,
+      "x": -62.04,
+      "z": 20.95,
       "state": "windup",
       "shown": false,
-      "dStage": 9.9,
+      "dStage": 9.8,
       "dPeople": 8.1,
       "dWitch": 8.1
      },
      {
       "n": 13,
-      "x": -59.99,
-      "z": 18,
+      "x": -60.01,
+      "z": 18.01,
       "state": "wander",
       "shown": false,
-      "dStage": 12.8,
+      "dStage": 12.7,
       "dPeople": 11.2,
       "dWitch": 11.2
      }
@@ -520,21 +520,21 @@
      },
      {
       "n": 18,
-      "x": -61.93,
-      "z": 21.01,
+      "x": -62.04,
+      "z": 20.95,
       "state": "windup",
       "shown": false,
-      "dStage": 9.9,
+      "dStage": 9.8,
       "dPeople": 8.1,
       "dWitch": 8.1
      },
      {
       "n": 13,
-      "x": -59.99,
-      "z": 18,
+      "x": -60.01,
+      "z": 18.01,
       "state": "wander",
       "shown": false,
-      "dStage": 12.8,
+      "dStage": 12.7,
       "dPeople": 11.2,
       "dWitch": 11.2
      }
@@ -562,22 +562,22 @@
      },
      {
       "n": 18,
-      "x": -82.08,
-      "z": 31.63,
+      "x": -82.7,
+      "z": 30.46,
       "state": "wander",
       "shown": false,
-      "dStage": 13.3,
-      "dPeople": 9.6,
+      "dStage": 13.2,
+      "dPeople": 10.1,
       "dWitch": 25
      },
      {
       "n": 13,
-      "x": -59.82,
-      "z": -4.97,
+      "x": -60.15,
+      "z": -4.96,
       "state": "wander",
       "shown": false,
-      "dStage": 30.9,
-      "dPeople": 30.3,
+      "dStage": 30.8,
+      "dPeople": 30.2,
       "dWitch": 25
      }
     ],
@@ -594,33 +594,33 @@
     "an": [
      {
       "n": 10,
-      "x": -45.8,
-      "z": 33.13,
+      "x": -45.2,
+      "z": 34.82,
       "state": "wander",
       "shown": false,
-      "dStage": 27.3,
-      "dPeople": 24.6,
-      "dWitch": 19.3
+      "dStage": 28.5,
+      "dPeople": 25.4,
+      "dWitch": 20.9
      },
      {
       "n": 18,
-      "x": -78.6,
-      "z": 37.05,
+      "x": -78.24,
+      "z": 34.17,
       "state": "wander",
       "shown": false,
-      "dStage": 15.2,
-      "dPeople": 9.1,
-      "dWitch": 25.2
+      "dStage": 12.5,
+      "dPeople": 6.9,
+      "dWitch": 23.1
      },
      {
       "n": 13,
-      "x": -65.56,
-      "z": 1.92,
+      "x": -60.8,
+      "z": -4.12,
       "state": "wander",
       "shown": false,
-      "dStage": 22.6,
-      "dPeople": 22.2,
-      "dWitch": 18.9
+      "dStage": 29.8,
+      "dPeople": 29.2,
+      "dWitch": 24.1
      }
     ],
     "hurts": 0,
@@ -639,7 +639,7 @@
      {
       "n": 8,
       "x": 148,
-      "z": 98.34,
+      "z": 98.33,
       "state": "wander",
       "shown": false,
       "dStage": 11.4,
@@ -648,8 +648,8 @@
      },
      {
       "n": 9,
-      "x": 143.99,
-      "z": 98.33,
+      "x": 144,
+      "z": 98.34,
       "state": "wander",
       "shown": false,
       "dStage": 8.9,
@@ -658,8 +658,8 @@
      },
      {
       "n": 20,
-      "x": 146,
-      "z": 95.34,
+      "x": 145.99,
+      "z": 95.33,
       "state": "wander",
       "shown": false,
       "dStage": 8,
@@ -681,7 +681,7 @@
      {
       "n": 8,
       "x": 148,
-      "z": 98.34,
+      "z": 98.33,
       "state": "wander",
       "shown": false,
       "dStage": 11.4,
@@ -690,8 +690,8 @@
      },
      {
       "n": 9,
-      "x": 143.99,
-      "z": 98.33,
+      "x": 144,
+      "z": 98.34,
       "state": "wander",
       "shown": false,
       "dStage": 8.9,
@@ -700,8 +700,8 @@
      },
      {
       "n": 20,
-      "x": 146,
-      "z": 95.34,
+      "x": 145.99,
+      "z": 95.33,
       "state": "wander",
       "shown": false,
       "dStage": 8,
@@ -722,32 +722,32 @@
     "an": [
      {
       "n": 8,
-      "x": 168.33,
-      "z": 108.6,
+      "x": 168.35,
+      "z": 108.47,
       "state": "wander",
       "shown": false,
-      "dStage": 33.9,
-      "dPeople": 32.6,
+      "dStage": 33.8,
+      "dPeople": 32.5,
       "dWitch": 25
      },
      {
       "n": 9,
-      "x": 123.56,
-      "z": 108.38,
+      "x": 123.68,
+      "z": 108.62,
       "state": "wander",
       "shown": true,
-      "dStage": 24,
-      "dPeople": 16.4,
+      "dStage": 24.1,
+      "dPeople": 16.5,
       "dWitch": 25
      },
      {
       "n": 20,
-      "x": 146.06,
-      "z": 72.37,
+      "x": 145.87,
+      "z": 72.35,
       "state": "wander",
       "shown": false,
       "dStage": 19.3,
-      "dPeople": 17.9,
+      "dPeople": 17.8,
       "dWitch": 25
      }
     ],
@@ -764,33 +764,33 @@
     "an": [
      {
       "n": 8,
-      "x": 163.67,
-      "z": 107.98,
+      "x": 167.92,
+      "z": 108.46,
       "state": "wander",
       "shown": false,
-      "dStage": 29.7,
-      "dPeople": 28.3,
-      "dWitch": 20.6
+      "dStage": 33.5,
+      "dPeople": 32.2,
+      "dWitch": 24.6
      },
      {
       "n": 9,
-      "x": 124.77,
-      "z": 104.57,
+      "x": 123.68,
+      "z": 108.67,
       "state": "wander",
       "shown": true,
-      "dStage": 20.4,
-      "dPeople": 12.4,
-      "dWitch": 22.4
+      "dStage": 24.1,
+      "dPeople": 16.6,
+      "dWitch": 25
      },
      {
       "n": 20,
-      "x": 141.28,
-      "z": 76.49,
+      "x": 142.05,
+      "z": 77.09,
       "state": "wander",
       "shown": false,
-      "dStage": 14.2,
-      "dPeople": 12.6,
-      "dWitch": 21.4
+      "dStage": 13.7,
+      "dPeople": 12.1,
+      "dWitch": 20.6
      }
     ],
     "hurts": 0,

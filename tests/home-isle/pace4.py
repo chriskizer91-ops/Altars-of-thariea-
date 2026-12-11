@@ -57,6 +57,8 @@ with Isle('phone', (412, 915), extra='&fresh&creatures&fights') as m:
              tag, s['minutes'], s['l2At'], s['l3At'], s['l3Share'], s['fights'], s['calmed'], (s['greatAt'] or {}).get('minute'), e['minutes'], e['l3At'], e['fights'], e['calmed']), flush=True)
     m.js('() => { if (window.__bars0) Object.assign(__M().growth.R.D.levels.bars, window.__bars0); }')
     res['secs'] = m.js('() => PACE_SECS')
+    # (Dec 11: what the virtual play testers' kits are made from: the island's stops and what each rite gives)
+    res['forKits'] = {'stops': got['stops'], 'start': got['start'], 'riteGives': m.js('() => __M().growth.riteGives()'), 'fights': fights}
     res['errors'] = [x for x in m.errors if 'accounts.google' not in x] + m.requests
 json.dump(res, open(os.path.join(HERE, 'results-pace-step4.json'), 'w'), indent=1)
 print('errors', res['errors'][:3])

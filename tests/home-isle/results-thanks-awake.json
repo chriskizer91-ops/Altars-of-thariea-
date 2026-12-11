@@ -1,0 +1,27 @@
+{
+ "checks": [
+  {
+   "name": "a calmed animal 20 m away, with five others nearer: its thank-you came within 12 s ({'thanks': True, 'phase': 'done', 'active': False, 'd': 4})",
+   "pass": true,
+   "got": {
+    "n": 4,
+    "calmed": true,
+    "hits": 3,
+    "thanks": true,
+    "phase": "done",
+    "active": false,
+    "d": 4
+   }
+  }
+ ],
+ "run": {
+  "n": 4,
+  "calmed": true,
+  "hits": 3,
+  "thanks": true,
+  "phase": "done",
+  "active": false,
+  "d": 4
+ },
+ "errors": []
+}

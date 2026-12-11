@@ -31,7 +31,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&creature
         else: w.frames(6)
         if T("() => __M().player.light") < 25: T("() => { __M().player.light = 100; }")
     res['shots'] = shots
-    res['calmDiag'] = T("() => ({ s: __M().fight().summary(), lessons: __M().lessons.log.slice(-30), q: __M().lessons.queue, cur: __M().lessons.cur && __M().lessons.cur.id })")
+    res['calmDiag'] = T("() => { const B = __M().beasts(), p = __M().player.pos; return { s: __M().fight().summary(), lessons: __M().lessons.log.slice(-30), q: __M().lessons.queue, cur: __M().lessons.cur && __M().lessons.cur.id, bev: B.events.filter(e => /calmed|thanks|woke|overwhelmed/.test(e.what)), calmed: B.C.list.filter(c => !c.cursed && c.thanks).map(c => ({ n: c.n, sp: c.sp, phase: c.thanks.phase, t: +c.thanks.t.toFixed(1), active: c.active, d: Math.round(Math.hypot(c.x - p.x, c.z - p.z)), to: c.thanks.to && c.thanks.to.kind, state: c.state })), t: __M().S.t }; }")      # (Dec 11: what the animals were doing, for the once-in-a-while miss of the thank-you)
     L = T("() => { const L = __M().lessons; return { done: L.done, log: L.log.filter(l => ['beast', 'thanks', 'blade', 'hurt'].includes(l.id)) }; }")
     res['lessons'] = L
     calmedL = T("() => __M().beasts().C.list.filter(c => c.calmedBy).map(c => c.sp + ' ' + c.n)"); calmed = len(calmedL) > 0      # (the Thornhound, or whichever cursed animal near the start came at her first)

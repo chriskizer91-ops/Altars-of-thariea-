@@ -1,0 +1,181 @@
+{
+ "checks": [
+  {
+   "name": "8 fights, the same seed and the same choices (made by touch on the page): page and runner agree event by event, with the same times on the fight's clock (['s1 won/won 19 events', 's1 won/won 13 events', 's2 won/won 32 events', 's2 won/won 26 events', 's3 won/won 55 events', 's3 won/won 55 events', 'w1 won/won 124 events', 'w1 won/won 150 events'])",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "fights": [
+  {
+   "kind": "snarls",
+   "n": 1,
+   "seed": 1101,
+   "tester": "cards",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 3,
+   "taps": 3,
+   "events": [
+    19,
+    19
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "snarls",
+   "n": 1,
+   "seed": 1102,
+   "tester": "careful",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 2,
+   "taps": 2,
+   "events": [
+    13,
+    13
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "snarls",
+   "n": 2,
+   "seed": 2201,
+   "tester": "cards",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 5,
+   "taps": 7,
+   "events": [
+    32,
+    32
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "snarls",
+   "n": 2,
+   "seed": 2202,
+   "tester": "careful",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 4,
+   "taps": 6,
+   "events": [
+    26,
+    26
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "snarls",
+   "n": 3,
+   "seed": 3301,
+   "tester": "cards",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 8,
+   "taps": 13,
+   "events": [
+    55,
+    55
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "snarls",
+   "n": 3,
+   "seed": 3302,
+   "tester": "careful",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 8,
+   "taps": 14,
+   "events": [
+    55,
+    55
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "wraith",
+   "n": 1,
+   "seed": 4401,
+   "tester": "cards",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 18,
+   "taps": 18,
+   "events": [
+    124,
+    124
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "wraith",
+   "n": 1,
+   "seed": 4402,
+   "tester": "careful",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 23,
+   "taps": 23,
+   "events": [
+    150,
+    150
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  }
+ ],
+ "errors": [],
+ "requests": 0
+}

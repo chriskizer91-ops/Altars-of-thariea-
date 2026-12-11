@@ -66,6 +66,7 @@ function pacePath(A, R, stops, start, opts = {}) {
     for (const w of R.WHO) for (const a of r.learned[w] || []) out.push(`${NAME[w]} learns ${D.abilities[a].name} for good`);
     for (const L of r.grew) out.push(`LEVEL ${L} (bar filled)`);
     if (r.grew.length) pendingWhy.push('level ' + st.level);
+    if (r.grew.length && opts.snap) opts.snap('L' + st.level, st, t);      // (Dec 11: the kits for the virtual play testers)
     // gear that has taught all it can comes off for the next teacher (the Silver Thimble: Io, then Kore)
     for (const w of R.WHO) for (const [slot, id] of Object.entries(st.witches[w].worn)) if (id && !gearTeaches(id)) for (const g of Object.keys(st.bag)) if (st.bag[g] > 0 && D.gear[g].slot === slot && gearTeaches(g)) { const m = wear(g); if (m) { out.push(m); t += S.wear; } }
     return out;
@@ -110,6 +111,7 @@ function pacePath(A, R, stops, start, opts = {}) {
     else if (s.kind === 'camp') { t += S.raise; did.push('raised'); for (const id of s.waiting || []) { st.held[id] = (st.held[id] || 0) + 1; did.push('took the ' + D.items[id].name); pendingWhy.push('new ' + D.items[id].name); } set = setHere(s.id); }
     row(s, d, did, set);
   }
+  if (opts.snap) opts.snap('beforeGreat', st, t);
   // the great altar, and out
   const out = { rows, sets, metres: Math.round(moves) };
   if (great && A.barOf(st).last === 'great' && central.every(r => (st.rites || []).includes(r)) && (!wantsWraith || st.wraith)) {

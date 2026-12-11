@@ -39,17 +39,17 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.82,
+      "gauge": 1,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.84,
+      "gauge": 0.93,
       "down": false
      }
     ],
-    "menu": null,
+    "menu": "io",
     "result": null,
     "E": {
      "calm": 300,
@@ -93,12 +93,12 @@
    }
   },
   {
-   "name": "spells wear the first thread down: curse [645, 561, 525], then it frays at 525 (its floor: 525 of 700) and goes no lower",
+   "name": "spells wear the first thread down: curse [637, 553, 525], then it frays at 525 (its floor: 525 of 700) and goes no lower",
    "pass": true,
    "got": {
     "curse": [
-     645,
-     561,
+     637,
+     553,
      525
     ],
     "state": {
@@ -127,97 +127,145 @@
    }
   },
   {
-   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; the blows took [12, 18, 20, 28]% of a witch's light",
+   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; the blows took [12, 18, 21]% of a witch's light",
    "pass": true,
    "got": {
     "acts": [
      {
       "t": 20.900000000000198,
+      "ct": 14.4333,
       "what": "wraithAct",
-      "sweep": false
+      "sweep": false,
+      "foe": 0,
+      "targets": [
+       "kore"
+      ]
      },
      {
       "t": 23.566666666666997,
+      "ct": 17.1,
       "what": "wraithAct",
-      "sweep": false
+      "sweep": false,
+      "foe": 0,
+      "targets": [
+       "kore"
+      ]
      },
      {
       "t": 26.233333333333796,
+      "ct": 19.7667,
       "what": "wraithAct",
-      "sweep": true
+      "sweep": true,
+      "foe": 0,
+      "targets": [
+       "io",
+       "kore"
+      ]
      },
      {
       "t": 28.900000000000595,
+      "ct": 22.4333,
       "what": "wraithAct",
-      "sweep": false
+      "sweep": false,
+      "foe": 0,
+      "targets": [
+       "kore"
+      ]
      },
      {
       "t": 31.566666666667395,
+      "ct": 25.1,
       "what": "wraithAct",
-      "sweep": false
+      "sweep": false,
+      "foe": 0,
+      "targets": [
+       "kore"
+      ]
      },
      {
       "t": 34.23333333333395,
+      "ct": 27.7667,
       "what": "wraithAct",
-      "sweep": true
+      "sweep": true,
+      "foe": 0,
+      "targets": [
+       "io",
+       "kore"
+      ]
      }
     ],
     "hurts": [
      {
       "t": 21.833333333333577,
+      "ct": 15.3667,
       "what": "hurt",
-      "who": "io",
-      "pct": 28.3,
-      "by": "Blight Wraith"
+      "who": "kore",
+      "pct": 21.2,
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 24.500000000000377,
+      "ct": 18.0333,
       "what": "hurt",
-      "who": "io",
-      "pct": 28.3,
-      "by": "Blight Wraith"
+      "who": "kore",
+      "pct": 21.2,
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 27.166666666667176,
+      "ct": 20.7,
       "what": "hurt",
       "who": "io",
       "pct": 17.9,
-      "by": "Blight Wraith"
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 27.166666666667176,
+      "ct": 20.7,
       "what": "hurt",
       "who": "kore",
       "pct": 12.3,
-      "by": "Blight Wraith"
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 29.833333333333975,
+      "ct": 23.3667,
       "what": "hurt",
       "who": "kore",
-      "pct": 19.9,
-      "by": "Blight Wraith"
+      "pct": 21.2,
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 32.50000000000072,
+      "ct": 26.0333,
       "what": "hurt",
       "who": "kore",
-      "pct": 19.9,
-      "by": "Blight Wraith"
+      "pct": 21.2,
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 35.16666666666723,
+      "ct": 28.7,
       "what": "hurt",
       "who": "io",
       "pct": 17.9,
-      "by": "Blight Wraith"
+      "by": "Blight Wraith",
+      "foe": 0
      },
      {
       "t": 35.16666666666723,
+      "ct": 28.7,
       "what": "hurt",
       "who": "kore",
       "pct": 12.3,
-      "by": "Blight Wraith"
+      "by": "Blight Wraith",
+      "foe": 0
      }
     ]
    }
@@ -251,14 +299,15 @@
    ]
   },
   {
-   "name": "won by 21 taps in 97 s of play; Io used ['brambleCradle', 'lunarMend', 'starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1]",
+   "name": "won by 19 taps in 86 s of play; Io used ['blade', 'brambleCradle', 'lunarMend', 'starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1, 0]",
    "pass": true,
    "got": {
-    "taps": 21,
+    "taps": 19,
     "result": "won",
-    "seconds": 96.7,
+    "seconds": 85.9,
     "used": {
      "io": [
+      "blade",
       "brambleCradle",
       "lunarMend",
       "starbolt"
@@ -269,11 +318,6 @@
      ]
     },
     "menus": {
-     "kore": [
-      "Jest Sparkshers for good",
-      "Miragehers for good",
-      "Bladea strike"
-     ],
      "io": [
       "Starbolthers for good",
       "Moonwellhers for good",
@@ -281,13 +325,19 @@
       "Lunar Mendfirst form",
       "Tidewhisperfrom the altar",
       "Bladea strike"
+     ],
+     "kore": [
+      "Jest Sparkshers for good",
+      "Miragehers for good",
+      "Bladea strike"
      ]
     },
     "threads": [
      3,
      3,
      2,
-     1
+     1,
+     0
     ],
     "light": []
    }
@@ -353,8 +403,8 @@
  },
  "wear": {
   "curse": [
-   645,
-   561,
+   637,
+   553,
    525
   ],
   "state": {
@@ -372,91 +422,139 @@
   "acts": [
    {
     "t": 20.900000000000198,
+    "ct": 14.4333,
     "what": "wraithAct",
-    "sweep": false
+    "sweep": false,
+    "foe": 0,
+    "targets": [
+     "kore"
+    ]
    },
    {
     "t": 23.566666666666997,
+    "ct": 17.1,
     "what": "wraithAct",
-    "sweep": false
+    "sweep": false,
+    "foe": 0,
+    "targets": [
+     "kore"
+    ]
    },
    {
     "t": 26.233333333333796,
+    "ct": 19.7667,
     "what": "wraithAct",
-    "sweep": true
+    "sweep": true,
+    "foe": 0,
+    "targets": [
+     "io",
+     "kore"
+    ]
    },
    {
     "t": 28.900000000000595,
+    "ct": 22.4333,
     "what": "wraithAct",
-    "sweep": false
+    "sweep": false,
+    "foe": 0,
+    "targets": [
+     "kore"
+    ]
    },
    {
     "t": 31.566666666667395,
+    "ct": 25.1,
     "what": "wraithAct",
-    "sweep": false
+    "sweep": false,
+    "foe": 0,
+    "targets": [
+     "kore"
+    ]
    },
    {
     "t": 34.23333333333395,
+    "ct": 27.7667,
     "what": "wraithAct",
-    "sweep": true
+    "sweep": true,
+    "foe": 0,
+    "targets": [
+     "io",
+     "kore"
+    ]
    }
   ],
   "hurts": [
    {
     "t": 21.833333333333577,
+    "ct": 15.3667,
     "what": "hurt",
-    "who": "io",
-    "pct": 28.3,
-    "by": "Blight Wraith"
+    "who": "kore",
+    "pct": 21.2,
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 24.500000000000377,
+    "ct": 18.0333,
     "what": "hurt",
-    "who": "io",
-    "pct": 28.3,
-    "by": "Blight Wraith"
+    "who": "kore",
+    "pct": 21.2,
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 27.166666666667176,
+    "ct": 20.7,
     "what": "hurt",
     "who": "io",
     "pct": 17.9,
-    "by": "Blight Wraith"
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 27.166666666667176,
+    "ct": 20.7,
     "what": "hurt",
     "who": "kore",
     "pct": 12.3,
-    "by": "Blight Wraith"
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 29.833333333333975,
+    "ct": 23.3667,
     "what": "hurt",
     "who": "kore",
-    "pct": 19.9,
-    "by": "Blight Wraith"
+    "pct": 21.2,
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 32.50000000000072,
+    "ct": 26.0333,
     "what": "hurt",
     "who": "kore",
-    "pct": 19.9,
-    "by": "Blight Wraith"
+    "pct": 21.2,
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 35.16666666666723,
+    "ct": 28.7,
     "what": "hurt",
     "who": "io",
     "pct": 17.9,
-    "by": "Blight Wraith"
+    "by": "Blight Wraith",
+    "foe": 0
    },
    {
     "t": 35.16666666666723,
+    "ct": 28.7,
     "what": "hurt",
     "who": "kore",
     "pct": 12.3,
-    "by": "Blight Wraith"
+    "by": "Blight Wraith",
+    "foe": 0
    }
   ]
  },
@@ -469,11 +567,12 @@
   "light": 100
  },
  "won": {
-  "taps": 21,
+  "taps": 19,
   "result": "won",
-  "seconds": 96.7,
+  "seconds": 85.9,
   "used": {
    "io": [
+    "blade",
     "brambleCradle",
     "lunarMend",
     "starbolt"
@@ -484,11 +583,6 @@
    ]
   },
   "menus": {
-   "kore": [
-    "Jest Sparkshers for good",
-    "Miragehers for good",
-    "Bladea strike"
-   ],
    "io": [
     "Starbolthers for good",
     "Moonwellhers for good",
@@ -496,13 +590,19 @@
     "Lunar Mendfirst form",
     "Tidewhisperfrom the altar",
     "Bladea strike"
+   ],
+   "kore": [
+    "Jest Sparkshers for good",
+    "Miragehers for good",
+    "Bladea strike"
    ]
   },
   "threads": [
    3,
    3,
    2,
-   1
+   1,
+   0
   ],
   "light": []
  },

@@ -39,7 +39,7 @@
  },
  "snarl": {
   "size": 0.9,
-  "hit": 14,
+  "hit": 16,
   "lunge": 0.7,
   "_snarl": "the small Gnaw: Eleven Altars' snarl knot (its threads.js makeSnarl), 0.9 m across (Eleven Altars' are 0.3 to 0.5 m; bigger here so a staged snarl reads on a phone), wearing one of Christopher's drip candles (the lore's candle stub; no model of the stub, thimble, spoon or star shard exists). Its blow: 9 before her Guard.",
   "thing": {
@@ -52,7 +52,7 @@
   "_lift": "in a staged fight a snarl floats 0.25 m higher than Eleven Altars' own, so the grass does not hide its knot"
  },
  "wraith": {
-  "hit": 32,
+  "hit": 34,
   "sweep": 20,
   "sweepEvery": 3,
   "rise": 40,
@@ -177,5 +177,20 @@
   "seconds": 0.3
  },
  "_iris": "Dec 11 mend 3: the night closing in and opening again, each way, in seconds (was 0.52 in, 0.48 out). While it is dark, the foes' line ('The Blight Wraith!', '2 snarls!') shows on it. The dark between is the time the page takes to stage the fight.",
- "_dec11b": "Dec 11, second check (PROPOSALS): wraith blow 28 -> 32 (Io about 30% of her light, Kore 21%), sweep 18 -> 20, with the thread rule and its rage below: a card-following player wins ending about half down; a player who never heals or guards can lose."
+ "_dec11b": "Dec 11, second check (PROPOSALS): wraith blow 28 -> 32 (Io about 30% of her light, Kore 21%), sweep 18 -> 20, with the thread rule and its rage below: a card-following player wins ending about half down; a player who never heals or guards can lose.",
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "run": 1.0,
+  "wraith": 1.8,
+  "wraithHit": 0.9
+ },
+ "_timing": "Dec 11 (fight_rules.js): how long each action takes, in seconds of the fight's own time, and when its effect lands: a bolt is thrown 0.45 s in and lands 0.35 s later (Jest Sparks' three 0.08 s apart); a Blade strikes 0.4 s in; a heal or guard lands 0.5 s in; the wraith's blow 0.9 s in. These were the page's animation times; the effects now land at these set moments whatever is drawn, so the page and the play testers agree.",
+ "_dec11c": "Dec 11, tuned with the virtual play testers (docs/balance/home-isle.md): snarl blow 14 -> 16, wraith blow 32 -> 34. PROPOSALS."
 }

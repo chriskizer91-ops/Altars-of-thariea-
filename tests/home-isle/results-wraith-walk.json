@@ -18,15 +18,15 @@
    "pass": true,
    "got": {
     "result": "won",
-    "untaught": 17,
+    "untaught": 20,
     "picks": [
      [
-      "kore",
-      "jestSparks"
-     ],
-     [
       "io",
       "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
      ],
      [
       "kore",
@@ -42,7 +42,7 @@
      ],
      [
       "io",
-      "starbolt"
+      "lunarMend"
      ],
      [
       "kore",
@@ -50,7 +50,15 @@
      ],
      [
       "io",
+      "starbolt"
+     ],
+     [
+      "kore",
       "blade"
+     ],
+     [
+      "io",
+      "starbolt"
      ],
      [
       "kore",
@@ -87,6 +95,10 @@
      [
       "kore",
       "jestSparks"
+     ],
+     [
+      "io",
+      "blade"
      ]
     ],
     "cards": [
@@ -113,24 +125,25 @@
     "threads": [
      3,
      2,
-     1
+     1,
+     0
     ]
    }
   },
   {
-   "name": "won, following the cards (turns with no card up: 17, as the cards say); threads snapped down to [3, 2, 1]",
+   "name": "won, following the cards (turns with no card up: 20, as the cards say); threads snapped down to [3, 2, 1, 0]",
    "pass": true,
    "got": {
     "result": "won",
-    "untaught": 17,
+    "untaught": 20,
     "picks": [
      [
-      "kore",
-      "jestSparks"
-     ],
-     [
       "io",
       "starbolt"
+     ],
+     [
+      "kore",
+      "jestSparks"
      ],
      [
       "kore",
@@ -146,7 +159,7 @@
      ],
      [
       "io",
-      "starbolt"
+      "lunarMend"
      ],
      [
       "kore",
@@ -154,7 +167,15 @@
      ],
      [
       "io",
+      "starbolt"
+     ],
+     [
+      "kore",
       "blade"
+     ],
+     [
+      "io",
+      "starbolt"
      ],
      [
       "kore",
@@ -191,6 +212,10 @@
      [
       "kore",
       "jestSparks"
+     ],
+     [
+      "io",
+      "blade"
      ]
     ],
     "cards": [
@@ -217,7 +242,8 @@
     "threads": [
      3,
      2,
-     1
+     1,
+     0
     ]
    }
   },
@@ -236,7 +262,7 @@
   }
  ],
  "stuck": [],
- "actions": 108,
+ "actions": 112,
  "shots": [
   [
    "wraith-walk-1.jpg",
@@ -261,7 +287,7 @@
   [
    "wraith-walk-5.jpg",
    "after",
-   "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances."
+   "Waken the Blade is hers for good now: keep its piece for its strength, or make room for another."
   ]
  ],
  "travel": [
@@ -270,15 +296,15 @@
  "puzzles": [],
  "fight": {
   "result": "won",
-  "untaught": 17,
+  "untaught": 20,
   "picks": [
    [
-    "kore",
-    "jestSparks"
-   ],
-   [
     "io",
     "starbolt"
+   ],
+   [
+    "kore",
+    "jestSparks"
    ],
    [
     "kore",
@@ -294,7 +320,7 @@
    ],
    [
     "io",
-    "starbolt"
+    "lunarMend"
    ],
    [
     "kore",
@@ -302,7 +328,15 @@
    ],
    [
     "io",
+    "starbolt"
+   ],
+   [
+    "kore",
     "blade"
+   ],
+   [
+    "io",
+    "starbolt"
    ],
    [
     "kore",
@@ -339,6 +373,10 @@
    [
     "kore",
     "jestSparks"
+   ],
+   [
+    "io",
+    "blade"
    ]
   ],
   "cards": [
@@ -365,7 +403,8 @@
   "threads": [
    3,
    2,
-   1
+   1,
+   0
   ]
  },
  "line": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.",

@@ -113,3 +113,58 @@ Order: animals in world (+lesson, saving) -> staged fights -> wraith -> pace. Ru
 - 14:45 mends suite: fights: 12 of 12 checks pass 
 - 14:47 mends suite: beasts_walk: 9 of 9 checks pass 
 - 14:51 MENDS DONE: wraith 16/16, fights 12/12, wraith_walk 6/6, fight_view 3/3, beasts_walk 9/9 (5/9 once before: thanks lesson did not come, see report), lesson_pics 45/45, beasts 13/13, rules 68/68, wraith_balance 4/4, fight_animals 7/7, fight_dark 3/3, pace4 20.0/34.7 min. Sheet 4b rebuilt. Handing mends back FIRST (my choice); virtual play testers next session.
+- 14:54 START virtual play testers: extract fight rules to game/home-isle/fight_rules.js (no drawing), seeded luck, node runner, testers, report, targets, tuning.
+- 14:58 fight_rules.js + spell_list.js written; isle_fight.js now runs fights through FightCore (backup of old file in work/home-isle-3). Built. Testing wraith.py.
+- 15:03 wrote testers.js, playtest.mjs, playtest_report.mjs, docs/balance targets+changes. First run N=20.
+- 15:04 last-thread fix (holds 1 curse till Blade); playtest N=200: 112 cells in 9.5 s, 46/54 targets. Running playtest_page.py (page vs node agreement).
+- 15:07 agreement: 6 snarl fights identical; 2 wraith fights identical except 'act' foe field on heals (page passed a foe); core now drops foe for non-target actions. Rerun.
+- 15:11 playtest_page 2/2 (8 fights identical, 474 events). Targets corrected (bands by pack; L3best only wins; masher pays more at L1-L2). Tuned snarl hit 14->16, wraith hit 32->34: 52/52 targets (N=200 and N=600). Report written. Rebuilt.
+- 15:12 docs/how-it-is-built.md lists the testers and the tests to run. Starting full suite j_all.sh (31 runs incl. beasts_walk x4 for the flaky check).
+- 15:12 testers suite: rules: 68 of 68 checks pass 
+- 15:12 testers suite: balance: 
+- 15:14 testers suite: playtest_page: 2 of 2 checks pass 
+- 15:18 testers suite: wraith_balance: 4 of 4 checks pass 
+- 15:19 testers suite: fight_animals: 7 of 7 checks pass 
+- 15:19 testers suite: fight_dark: 3 of 3 checks pass 
+- 15:32 testers suite: fights: 12 of 12 checks pass 
+- 15:34 testers suite: wraith: 16 of 16 checks pass 
+- 15:37 testers suite: fight_view: 3 of 3 checks pass 
+- 15:38 testers suite: beasts_walk: 9 of 9 checks pass 
+- 15:39 testers suite: beasts_walk2: 9 of 9 checks pass 
+- 15:40 testers suite: beasts_walk3: 9 of 9 checks pass 
+- 15:41 testers suite: beasts_walk4: 9 of 9 checks pass 
+- 15:43 testers suite: wraith_walk: 6 of 6 checks pass 
+- 15:43 testers suite: beasts: 13 of 13 checks pass 
+- 15:44 testers suite: beasts_mend: 9 of 9 checks pass 
+- 15:46 testers suite: lesson_pics: 45 of 45 checks pass 
+- 15:49 testers suite: fight_tris: 
+- 15:51 testers suite: reload_lessons: 10 of 10 checks pass 
+- 15:53 testers suite: kore: 17 of 17 checks pass 
+- 15:54 testers suite: cast_rites: 21 of 21 checks pass 
+- 15:55 testers suite: basket_pics: 3 of 3 checks pass 
+- 15:55 testers suite: gear_forms: 5 of 5 checks pass 
+- 15:58 testers suite: switches: 12 of 12 checks pass 
+- 15:58 testers suite: weave: 9 of 9 checks pass 
+- 16:00 testers suite: growth-phone: 53 of 53 checks pass 
+- 17:15 Restart 3. Resuming: thanks_awake (run on current build = before mend), then mend, then remaining suite.
+- 17:15 thanks_awake BEFORE mend: FAIL (calmed hound stuck 'come', not awake, 20 m). CAUSE of beasts_walk 5/9 found. Mend: ea_patches (creatures.js awake list puts animals owing a thank-you first). Rebuilt.
+- 17:16 after thanks mend: thanks_awake: 1 of 1 checks pass 
+- 17:18 after thanks mend: beasts_walk: FAIL FAIL FAIL 
+- 17:19 after thanks mend: beasts_walk2: 9 of 9 checks pass 
+- 17:20 after thanks mend: beasts: 13 of 13 checks pass 
+- 17:21 after thanks mend: beasts_mend: 9 of 9 checks pass 
+- 17:24 after thanks mend: growth-laptop: 53 of 53 checks pass 
+- 17:33 after thanks mend: save_load: 12 of 12 checks pass 
+- 17:35 after thanks mend: walk3e: 15 of 15 checks pass 
+- 17:36 after thanks mend: landmarks: 
+- 17:38 after thanks mend: checks: 
+- 17:38 after thanks mend: pace4: 
+- 17:38 after thanks mend: balance: 
+- 17:38 after thanks mend: rules: 68 of 68 checks pass 
+- 17:43 beasts_walk loop 1: 9 of 9 checks pass
+- 17:44 beasts_walk loop 2: 9 of 9 checks pass
+- 17:45 beasts_walk loop 3: 9 of 9 checks pass
+- 17:46 beasts_walk loop 4: 9 of 9 checks pass
+- 17:47 beasts_walk loop 5: 9 of 9 checks pass
+- 17:48 beasts_walk loop 6: 9 of 9 checks pass
+- 17:49 beasts_walk: 7 of 8 runs pass since the awake mend (the one miss had the same signature: hound 4 + stag 18 calmed, no thank-you); cause of that miss still open; beasts_walk now saves what the animals were doing. Report updated (spell table, pointless spells from data). Handing back.

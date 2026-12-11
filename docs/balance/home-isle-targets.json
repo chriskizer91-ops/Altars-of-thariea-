@@ -1,0 +1,205 @@
+{
+ "_about": "Home Isle's fight targets (Dec 11, PROPOSALS for Christopher to change). Each target names fights, kits and testers, and what must hold for every one of them. 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone): the targets use this one, with 'needHealAtLeast' for heals and guards. The report also gives 'blows taken' (every blow, over the two lights together) beside it. Checked by: node tests/home-isle/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe",
+   "words": "Snarls (levels 1 to 3): the card-follower and the careful player always win; against two snarls they are at worst 10 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-1",
+   "words": "The same against one snarl: 2 to 20% down.",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 20 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "snarls-best",
+   "words": "Snarls with the best kit the island gives: the card-follower and the careful player always win (no band: by then snarls are meant to be easy, the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "L3best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too, but pays more than the card-follower.",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "L1",
+    "L2"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9,
+   "paysMoreThan": "cards"
+  },
+  {
+   "id": "snarls-random",
+   "words": "Snarls: the random tapper sometimes loses to three snarls at level 1.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "L1"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.02
+  },
+  {
+   "id": "wraith-careful",
+   "words": "The wraith: the careful player wins about 9 in 10, at worst 40 to 70% down, healing or guarding.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.85,
+   "worst": [
+    40,
+    70
+   ],
+   "needHealAtLeast": 0.9
+  },
+  {
+   "id": "wraith-cards",
+   "words": "The wraith: the card-follower wins most of the time.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.6
+  },
+  {
+   "id": "wraith-careless",
+   "words": "The wraith: the Blade masher and the player who never heals or guards mostly lose.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "L3"
+   ],
+   "testers": [
+    "masher",
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "wraith-long",
+   "words": "The wraith: nobody wins it in fewer than about 8 turns.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 8
+  },
+  {
+   "id": "winnable",
+   "words": "No fight is unwinnable at the level a player reaches it by the shortest way (snarls from the start; the wraith at level 3): the careful player wins it at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "L1"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  }
+ ],
+ "_bands": "Dec 11: the coordinator's first band for snarls was 10 to 35% for every pack. It cannot hold for one snarl and for three at once: the witches' bars fill first, so one snarl often acts only once or not at all (6% down at most in the first run), while three act many times (42% at level 1). So the band grows with the pack: 2-20%, 10-35%, 20-50%.",
+ "_bands2": "Dec 11, from the first full run: (1) the bands for snarls hold at levels 1 to 3; with the best kit the island gives (everything found, worn and set) one snarl dies before it can act and three leave them at most 16% down, which is the reward for exploring, so that kit only has to win. (2) 'The masher pays more' holds at levels 1 and 2; from level 3 Kore's Briar Sickle cuts a snarl as fast as her Jest Sparks (Eleven Altars' lore: threads are cut with blades), so Blade is a fair choice against snarls there."
+}

@@ -212,7 +212,7 @@
     200,
     245
    ],
-   "seconds": 14.9
+   "seconds": 14.6
   },
   "basin": {
    "shrine": "Glasswater Altar",
@@ -221,7 +221,7 @@
     245,
     290
    ],
-   "seconds": 5.3
+   "seconds": 5.1
   },
   "loom": {
    "shrine": "Weaver's Altar",
@@ -239,7 +239,7 @@
     335,
     380
    ],
-   "seconds": 6.1
+   "seconds": 6.8
   },
   "graft": {
    "shrine": "Alderroot Altar",
@@ -248,7 +248,7 @@
     380,
     420
    ],
-   "seconds": 3.9
+   "seconds": 4.8
   }
  },
  "moonFrom": [

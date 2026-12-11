@@ -83,6 +83,21 @@ What belongs to this repo already: the Look A tree models (`game/shared/trees/`)
 - **Tests**: `tests/home-isle/rules_test.mjs` and `balance.mjs` run with node and no page; `growth.py`, `weave.py`,
   `switches.py`, `altar_sites.py`, `where.py` drive the page.
 
+## The staged fights and the virtual play testers (Home Isle, step 4)
+
+- **One rules file for the fights**: `game/home-isle/fight_rules.js` holds the staged fight's rules with no drawing in
+  them (turns, choices, blows, the wraith's threads, the end, luck from one seed). The page (`isle_fight.js`) runs every
+  fight through it and only draws what it says; `game/home-isle/spell_list.js` gives her menu to both.
+- **The virtual play testers**: `tests/home-isle/testers.js` (one plain rule per player: the card-follower, the Blade
+  masher, the one-spell player, the one who never heals or guards, the careful player, the random tapper, the runner).
+  `node tests/home-isle/playtest.mjs` plays every fight x kit x tester 200 times in node and writes
+  `docs/balance/home-isle.md` and `.json`; the targets are `docs/balance/home-isle-targets.json`.
+- **Tests to run after every change** (one at a time): `node tests/home-isle/rules_test.mjs`;
+  `node tests/home-isle/playtest.mjs --check` (fails when a fight leaves its targets); and on the page `fights.py`,
+  `wraith.py`, `wraith_walk.py`, `wraith_balance.py`, `fight_view.py`, `fight_animals.py`, `fight_dark.py`,
+  `beasts_walk.py`, `lesson_pics.py`, `playtest_page.py` (the page and the node runner agree, fight by fight), and the
+  earlier ones (`growth.py`, `switches.py`, `walk.py`, `save_load.py`, ...).
+
 ## Making the page again
 
 ```

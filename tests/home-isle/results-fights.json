@@ -1,7 +1,7 @@
 {
  "checks": [
   {
-   "name": "walking (keys held, rate raised 40 times for the test), a random encounter after 3 m: []",
+   "name": "walking (keys held, rate raised 40 times for the test), a random encounter after 0 m: []",
    "pass": true,
    "got": {
     "open": true,
@@ -12,17 +12,17 @@
     "result": null,
     "E": {
      "calm": 0,
-     "walked": 3,
+     "walked": 0,
      "n": 1,
      "log": [
       {
        "kind": "snarls",
        "at": [
         -60,
-        23
+        20
        ],
-       "walked": 3,
-       "t": 0.7333333333333333
+       "walked": 0,
+       "t": 0.39999999999999997
       }
      ]
     },
@@ -35,185 +35,336 @@
    }
   },
   {
-   "name": "won by 7 taps (Io and Kore both cast: ['io', 'kore']); back at the same spot (0.000 m off)",
+   "name": "won by 10 taps (Io and Kore both cast: ['io', 'kore']); back at the same spot (0.000 m off)",
    "pass": true,
    "got": {
-    "taps": 7,
+    "taps": 10,
     "acts": [
      {
       "t": 1.9666666666666694,
+      "ct": 1.4333,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
       "at": "Snarl 1",
-      "dmg": 126
+      "foe": 0,
+      "dmg": 126,
+      "n": 3
      },
      {
-      "t": 4.499999999999994,
+      "t": 4.899999999999992,
+      "ct": 4.3667,
       "what": "spell",
       "who": "io",
       "id": "starbolt",
       "at": "Snarl 1",
-      "dmg": 54
+      "foe": 0,
+      "dmg": 54,
+      "n": 1
      },
      {
-      "t": 10.899999999999972,
+      "t": 12.466666666666633,
+      "ct": 11.9333,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
       "at": "Snarl 2",
-      "dmg": 126
+      "foe": 1,
+      "dmg": 126,
+      "n": 3
      },
      {
-      "t": 13.46666666666663,
+      "t": 15.533333333333289,
+      "ct": 15,
       "what": "spell",
       "who": "io",
       "id": "starbolt",
       "at": "Snarl 2",
-      "dmg": 45
+      "foe": 1,
+      "dmg": 54,
+      "n": 1
      },
      {
-      "t": 19.833333333333478,
+      "t": 20.300000000000168,
+      "ct": 19.7667,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 2",
-      "dmg": 126
+      "at": "Snarl 3",
+      "foe": 2,
+      "dmg": 126,
+      "n": 3
+     },
+     {
+      "t": 24.66666666666705,
+      "ct": 24.1333,
+      "what": "spell",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 3",
+      "foe": 2,
+      "dmg": 54,
+      "n": 1
      }
     ],
     "result": "won",
     "events": [
      {
-      "t": 0.7333333333333333,
-      "what": "start",
-      "kind": "snarls"
+      "t": 9.033333333333312,
+      "ct": 8.5,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 10.3,
+      "by": "Snarl 2",
+      "foe": 1
      },
      {
-      "t": 1.633333333333335,
+      "t": 10.36666666666664,
+      "ct": 9.8333,
+      "what": "lunge",
+      "foe": 2,
+      "target": "io"
+     },
+     {
+      "t": 10.733333333333306,
+      "ct": 10.2,
+      "what": "hurt",
+      "who": "io",
+      "pct": 14.2,
+      "by": "Snarl 3",
+      "foe": 2
+     },
+     {
+      "t": 12.1333333333333,
+      "ct": 11.6,
       "what": "menu",
       "who": "kore"
      },
      {
-      "t": 1.9666666666666694,
+      "t": 12.466666666666633,
+      "ct": 11.9333,
       "what": "act",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 1"
+      "at": "Snarl 2",
+      "foe": 1
      },
      {
-      "t": 1.9666666666666694,
+      "t": 12.466666666666633,
+      "ct": 11.9333,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 1",
-      "dmg": 126
+      "at": "Snarl 2",
+      "foe": 1,
+      "dmg": 126,
+      "n": 3
      },
      {
-      "t": 4.199999999999995,
+      "t": 13.299999999999963,
+      "ct": 12.7667,
+      "what": "hit",
+      "foe": 1,
+      "dmg": 42,
+      "how": "spell",
+      "id": "jestSparks",
+      "by": "kore"
+     },
+     {
+      "t": 13.36666666666663,
+      "ct": 12.8333,
+      "what": "hit",
+      "foe": 1,
+      "dmg": 42,
+      "how": "spell",
+      "id": "jestSparks",
+      "by": "kore"
+     },
+     {
+      "t": 13.433333333333296,
+      "ct": 12.9,
+      "what": "hit",
+      "foe": 1,
+      "dmg": 42,
+      "how": "spell",
+      "id": "jestSparks",
+      "by": "kore"
+     },
+     {
+      "t": 15.266666666666623,
+      "ct": 14.7333,
       "what": "menu",
       "who": "io"
      },
      {
-      "t": 4.499999999999994,
+      "t": 15.533333333333289,
+      "ct": 15,
       "what": "act",
       "who": "io",
       "id": "starbolt",
-      "at": "Snarl 1"
+      "at": "Snarl 2",
+      "foe": 1
      },
      {
-      "t": 4.499999999999994,
+      "t": 15.533333333333289,
+      "ct": 15,
       "what": "spell",
       "who": "io",
       "id": "starbolt",
-      "at": "Snarl 1",
-      "dmg": 54
+      "at": "Snarl 2",
+      "foe": 1,
+      "dmg": 54,
+      "n": 1
      },
      {
-      "t": 5.166666666666658,
+      "t": 16.36666666666664,
+      "ct": 15.8333,
+      "what": "hit",
+      "foe": 1,
+      "dmg": 54,
+      "how": "spell",
+      "id": "starbolt",
+      "by": "io"
+     },
+     {
+      "t": 16.36666666666664,
+      "ct": 15.8333,
       "what": "cut",
-      "who": "Snarl 1"
+      "who": "Snarl 2",
+      "foe": 1,
+      "key": "snarl",
+      "xp": 8
      },
      {
-      "t": 8.333333333333314,
-      "what": "hurt",
-      "who": "io",
-      "pct": 12.3,
-      "by": "Snarl 2"
-     },
-     {
-      "t": 10.899999999999972,
+      "t": 20.166666666666828,
+      "ct": 19.6333,
       "what": "menu",
       "who": "kore"
      },
      {
-      "t": 10.899999999999972,
+      "t": 20.300000000000168,
+      "ct": 19.7667,
       "what": "act",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 2"
+      "at": "Snarl 3",
+      "foe": 2
      },
      {
-      "t": 10.899999999999972,
+      "t": 20.300000000000168,
+      "ct": 19.7667,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 2",
-      "dmg": 126
+      "at": "Snarl 3",
+      "foe": 2,
+      "dmg": 126,
+      "n": 3
      },
      {
-      "t": 13.333333333333297,
+      "t": 21.133333333333542,
+      "ct": 20.6,
+      "what": "hit",
+      "foe": 2,
+      "dmg": 42,
+      "how": "spell",
+      "id": "jestSparks",
+      "by": "kore"
+     },
+     {
+      "t": 21.200000000000212,
+      "ct": 20.6667,
+      "what": "hit",
+      "foe": 2,
+      "dmg": 42,
+      "how": "spell",
+      "id": "jestSparks",
+      "by": "kore"
+     },
+     {
+      "t": 21.266666666666882,
+      "ct": 20.7333,
+      "what": "hit",
+      "foe": 2,
+      "dmg": 42,
+      "how": "spell",
+      "id": "jestSparks",
+      "by": "kore"
+     },
+     {
+      "t": 22.533333333333612,
+      "ct": 22,
+      "what": "lunge",
+      "foe": 2,
+      "target": "kore"
+     },
+     {
+      "t": 22.900000000000297,
+      "ct": 22.3667,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 10.3,
+      "by": "Snarl 3",
+      "foe": 2
+     },
+     {
+      "t": 24.500000000000377,
+      "ct": 23.9667,
       "what": "menu",
       "who": "io"
      },
      {
-      "t": 13.46666666666663,
+      "t": 24.66666666666705,
+      "ct": 24.1333,
       "what": "act",
       "who": "io",
       "id": "starbolt",
-      "at": "Snarl 2"
+      "at": "Snarl 3",
+      "foe": 2
      },
      {
-      "t": 13.46666666666663,
+      "t": 24.66666666666705,
+      "ct": 24.1333,
       "what": "spell",
       "who": "io",
       "id": "starbolt",
-      "at": "Snarl 2",
-      "dmg": 45
+      "at": "Snarl 3",
+      "foe": 2,
+      "dmg": 54,
+      "n": 1
      },
      {
-      "t": 17.666666666666703,
-      "what": "hurt",
-      "who": "io",
-      "pct": 12.3,
-      "by": "Snarl 2"
+      "t": 25.500000000000426,
+      "ct": 24.9667,
+      "what": "hit",
+      "foe": 2,
+      "dmg": 54,
+      "how": "spell",
+      "id": "starbolt",
+      "by": "io"
      },
      {
-      "t": 19.666666666666803,
-      "what": "menu",
-      "who": "kore"
-     },
-     {
-      "t": 19.833333333333478,
-      "what": "act",
-      "who": "kore",
-      "id": "jestSparks",
-      "at": "Snarl 2"
-     },
-     {
-      "t": 19.833333333333478,
-      "what": "spell",
-      "who": "kore",
-      "id": "jestSparks",
-      "at": "Snarl 2",
-      "dmg": 126
-     },
-     {
-      "t": 20.500000000000178,
+      "t": 25.500000000000426,
+      "ct": 24.9667,
       "what": "cut",
-      "who": "Snarl 2"
+      "who": "Snarl 3",
+      "foe": 2,
+      "key": "snarl",
+      "xp": 8
      },
      {
-      "t": 24.033333333333687,
+      "t": 26.86666666666716,
+      "ct": 26.3333,
+      "what": "won"
+     },
+     {
+      "t": 28.86666666666726,
+      "ct": 28.3333,
+      "what": "over",
+      "result": "won"
+     },
+     {
+      "t": 28.86666666666726,
       "what": "end",
       "result": "won"
      }
@@ -221,11 +372,11 @@
    }
   },
   {
-   "name": "a snarl cut loose gives 8 XP each (xp.json cutSnarl): 2 given",
+   "name": "a snarl cut loose gives 8 XP each (xp.json cutSnarl): 3 given",
    "pass": true,
    "got": [
     {
-     "t": 5.166666666666658,
+     "t": 5.733333333333323,
      "what": "cutSnarl",
      "xp": 8,
      "kept": 0,
@@ -234,13 +385,22 @@
      "why": "Snarl 1"
     },
     {
-     "t": 20.500000000000178,
+     "t": 16.36666666666664,
      "what": "cutSnarl",
      "xp": 8,
      "kept": 0,
      "total": 420,
      "level": 3,
      "why": "Snarl 2"
+    },
+    {
+     "t": 25.500000000000426,
+     "what": "cutSnarl",
+     "xp": 8,
+     "kept": 0,
+     "total": 420,
+     "level": 3,
+     "why": "Snarl 3"
     }
    ]
   },
@@ -249,8 +409,10 @@
    "pass": true,
    "got": [
     {
-     "t": 29.20000000000061,
+     "t": 34.43333333333394,
+     "ct": 0.9333,
      "what": "run",
+     "who": "kore",
      "ok": true
     }
    ]
@@ -259,33 +421,58 @@
    "name": "lost (both at 1 light against three snarls): \"lost\"; both woke at the start, light [100, 100]",
    "pass": true,
    "got": {
-    "t": 41.33333333333355,
+    "t": 46.366666666666596,
     "what": "woke",
     "at": "the start"
    }
   },
   {
-   "name": "the Blight Wraith: rose as the witches came within 40 m, the staged fight won by 21 taps in 102 s of play (threads snapped: 3)",
+   "name": "the Blight Wraith: rose as the witches came within 40 m, the staged fight won by 20 taps in 98 s of play (threads snapped: 4)",
    "pass": true,
    "got": {
-    "taps": 21,
+    "taps": 20,
     "result": "won",
-    "seconds": 101.7,
+    "seconds": 98.1,
     "threads": [
      {
-      "t": 73.26666666666507,
+      "t": 78.49999999999811,
+      "ct": 20.5667,
       "what": "thread",
-      "left": 3
+      "foe": 0,
+      "left": 3,
+      "dmg": 0,
+      "id": "blade",
+      "by": "kore"
      },
      {
-      "t": 99.86666666666356,
+      "t": 99.49999999999692,
+      "ct": 41.5667,
       "what": "thread",
-      "left": 2
+      "foe": 0,
+      "left": 2,
+      "dmg": 0,
+      "id": "blade",
+      "by": "io"
      },
      {
-      "t": 126.43333333332872,
+      "t": 122.93333333332892,
+      "ct": 65,
       "what": "thread",
-      "left": 1
+      "foe": 0,
+      "left": 1,
+      "dmg": 0,
+      "id": "blade",
+      "by": "kore"
+     },
+     {
+      "t": 146.16666666666094,
+      "ct": 88.2333,
+      "what": "thread",
+      "foe": 0,
+      "left": 0,
+      "dmg": 1,
+      "id": "blade",
+      "by": "io"
      }
     ],
     "acts": 28,
@@ -301,34 +488,34 @@
    ]
   },
   {
-   "name": "triangles drawn in the fights (Phone): at most 1.75 M (25 samples)",
+   "name": "triangles drawn in the fights (Phone): at most 1.77 M (25 samples)",
    "pass": true,
    "got": [
-    1728341,
-    1713229,
-    1713523,
-    1713229,
-    1698117,
-    1751013,
-    1731795,
-    1739153,
-    1731795,
-    1730687,
-    1731795,
-    1750274,
-    1731795,
-    1732075,
-    1731795,
-    1731529,
-    1732625,
-    1731509,
-    1731953,
-    1731795,
-    1731795,
-    1731795,
-    1731795,
-    1741563,
-    1731795
+    1745588,
+    1730476,
+    1730080,
+    1732904,
+    1714860,
+    1700252,
+    1773010,
+    1746171,
+    1748006,
+    1746171,
+    1745351,
+    1746171,
+    1746171,
+    1746171,
+    1746171,
+    1764650,
+    1746191,
+    1753531,
+    1745885,
+    1745063,
+    1746191,
+    1746171,
+    1746171,
+    1746171,
+    1746171
    ]
   },
   {
@@ -364,237 +551,413 @@
   }
  ],
  "first": {
-  "taps": 7,
+  "taps": 10,
   "acts": [
    {
     "t": 1.9666666666666694,
+    "ct": 1.4333,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
     "at": "Snarl 1",
-    "dmg": 126
+    "foe": 0,
+    "dmg": 126,
+    "n": 3
    },
    {
-    "t": 4.499999999999994,
+    "t": 4.899999999999992,
+    "ct": 4.3667,
     "what": "spell",
     "who": "io",
     "id": "starbolt",
     "at": "Snarl 1",
-    "dmg": 54
+    "foe": 0,
+    "dmg": 54,
+    "n": 1
    },
    {
-    "t": 10.899999999999972,
+    "t": 12.466666666666633,
+    "ct": 11.9333,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
     "at": "Snarl 2",
-    "dmg": 126
+    "foe": 1,
+    "dmg": 126,
+    "n": 3
    },
    {
-    "t": 13.46666666666663,
+    "t": 15.533333333333289,
+    "ct": 15,
     "what": "spell",
     "who": "io",
     "id": "starbolt",
     "at": "Snarl 2",
-    "dmg": 45
+    "foe": 1,
+    "dmg": 54,
+    "n": 1
    },
    {
-    "t": 19.833333333333478,
+    "t": 20.300000000000168,
+    "ct": 19.7667,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 2",
-    "dmg": 126
+    "at": "Snarl 3",
+    "foe": 2,
+    "dmg": 126,
+    "n": 3
+   },
+   {
+    "t": 24.66666666666705,
+    "ct": 24.1333,
+    "what": "spell",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 3",
+    "foe": 2,
+    "dmg": 54,
+    "n": 1
    }
   ],
   "result": "won",
   "events": [
    {
-    "t": 0.7333333333333333,
-    "what": "start",
-    "kind": "snarls"
+    "t": 9.033333333333312,
+    "ct": 8.5,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 10.3,
+    "by": "Snarl 2",
+    "foe": 1
    },
    {
-    "t": 1.633333333333335,
+    "t": 10.36666666666664,
+    "ct": 9.8333,
+    "what": "lunge",
+    "foe": 2,
+    "target": "io"
+   },
+   {
+    "t": 10.733333333333306,
+    "ct": 10.2,
+    "what": "hurt",
+    "who": "io",
+    "pct": 14.2,
+    "by": "Snarl 3",
+    "foe": 2
+   },
+   {
+    "t": 12.1333333333333,
+    "ct": 11.6,
     "what": "menu",
     "who": "kore"
    },
    {
-    "t": 1.9666666666666694,
+    "t": 12.466666666666633,
+    "ct": 11.9333,
     "what": "act",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 1"
+    "at": "Snarl 2",
+    "foe": 1
    },
    {
-    "t": 1.9666666666666694,
+    "t": 12.466666666666633,
+    "ct": 11.9333,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 1",
-    "dmg": 126
+    "at": "Snarl 2",
+    "foe": 1,
+    "dmg": 126,
+    "n": 3
    },
    {
-    "t": 4.199999999999995,
+    "t": 13.299999999999963,
+    "ct": 12.7667,
+    "what": "hit",
+    "foe": 1,
+    "dmg": 42,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 13.36666666666663,
+    "ct": 12.8333,
+    "what": "hit",
+    "foe": 1,
+    "dmg": 42,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 13.433333333333296,
+    "ct": 12.9,
+    "what": "hit",
+    "foe": 1,
+    "dmg": 42,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 15.266666666666623,
+    "ct": 14.7333,
     "what": "menu",
     "who": "io"
    },
    {
-    "t": 4.499999999999994,
+    "t": 15.533333333333289,
+    "ct": 15,
     "what": "act",
     "who": "io",
     "id": "starbolt",
-    "at": "Snarl 1"
+    "at": "Snarl 2",
+    "foe": 1
    },
    {
-    "t": 4.499999999999994,
+    "t": 15.533333333333289,
+    "ct": 15,
     "what": "spell",
     "who": "io",
     "id": "starbolt",
-    "at": "Snarl 1",
-    "dmg": 54
+    "at": "Snarl 2",
+    "foe": 1,
+    "dmg": 54,
+    "n": 1
    },
    {
-    "t": 5.166666666666658,
+    "t": 16.36666666666664,
+    "ct": 15.8333,
+    "what": "hit",
+    "foe": 1,
+    "dmg": 54,
+    "how": "spell",
+    "id": "starbolt",
+    "by": "io"
+   },
+   {
+    "t": 16.36666666666664,
+    "ct": 15.8333,
     "what": "cut",
-    "who": "Snarl 1"
+    "who": "Snarl 2",
+    "foe": 1,
+    "key": "snarl",
+    "xp": 8
    },
    {
-    "t": 8.333333333333314,
-    "what": "hurt",
-    "who": "io",
-    "pct": 12.3,
-    "by": "Snarl 2"
-   },
-   {
-    "t": 10.899999999999972,
+    "t": 20.166666666666828,
+    "ct": 19.6333,
     "what": "menu",
     "who": "kore"
    },
    {
-    "t": 10.899999999999972,
+    "t": 20.300000000000168,
+    "ct": 19.7667,
     "what": "act",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 2"
+    "at": "Snarl 3",
+    "foe": 2
    },
    {
-    "t": 10.899999999999972,
+    "t": 20.300000000000168,
+    "ct": 19.7667,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 2",
-    "dmg": 126
+    "at": "Snarl 3",
+    "foe": 2,
+    "dmg": 126,
+    "n": 3
    },
    {
-    "t": 13.333333333333297,
+    "t": 21.133333333333542,
+    "ct": 20.6,
+    "what": "hit",
+    "foe": 2,
+    "dmg": 42,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 21.200000000000212,
+    "ct": 20.6667,
+    "what": "hit",
+    "foe": 2,
+    "dmg": 42,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 21.266666666666882,
+    "ct": 20.7333,
+    "what": "hit",
+    "foe": 2,
+    "dmg": 42,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 22.533333333333612,
+    "ct": 22,
+    "what": "lunge",
+    "foe": 2,
+    "target": "kore"
+   },
+   {
+    "t": 22.900000000000297,
+    "ct": 22.3667,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 10.3,
+    "by": "Snarl 3",
+    "foe": 2
+   },
+   {
+    "t": 24.500000000000377,
+    "ct": 23.9667,
     "what": "menu",
     "who": "io"
    },
    {
-    "t": 13.46666666666663,
+    "t": 24.66666666666705,
+    "ct": 24.1333,
     "what": "act",
     "who": "io",
     "id": "starbolt",
-    "at": "Snarl 2"
+    "at": "Snarl 3",
+    "foe": 2
    },
    {
-    "t": 13.46666666666663,
+    "t": 24.66666666666705,
+    "ct": 24.1333,
     "what": "spell",
     "who": "io",
     "id": "starbolt",
-    "at": "Snarl 2",
-    "dmg": 45
+    "at": "Snarl 3",
+    "foe": 2,
+    "dmg": 54,
+    "n": 1
    },
    {
-    "t": 17.666666666666703,
-    "what": "hurt",
-    "who": "io",
-    "pct": 12.3,
-    "by": "Snarl 2"
+    "t": 25.500000000000426,
+    "ct": 24.9667,
+    "what": "hit",
+    "foe": 2,
+    "dmg": 54,
+    "how": "spell",
+    "id": "starbolt",
+    "by": "io"
    },
    {
-    "t": 19.666666666666803,
-    "what": "menu",
-    "who": "kore"
-   },
-   {
-    "t": 19.833333333333478,
-    "what": "act",
-    "who": "kore",
-    "id": "jestSparks",
-    "at": "Snarl 2"
-   },
-   {
-    "t": 19.833333333333478,
-    "what": "spell",
-    "who": "kore",
-    "id": "jestSparks",
-    "at": "Snarl 2",
-    "dmg": 126
-   },
-   {
-    "t": 20.500000000000178,
+    "t": 25.500000000000426,
+    "ct": 24.9667,
     "what": "cut",
-    "who": "Snarl 2"
+    "who": "Snarl 3",
+    "foe": 2,
+    "key": "snarl",
+    "xp": 8
    },
    {
-    "t": 24.033333333333687,
+    "t": 26.86666666666716,
+    "ct": 26.3333,
+    "what": "won"
+   },
+   {
+    "t": 28.86666666666726,
+    "ct": 28.3333,
+    "what": "over",
+    "result": "won"
+   },
+   {
+    "t": 28.86666666666726,
     "what": "end",
     "result": "won"
    }
   ]
  },
  "wraith": {
-  "taps": 21,
+  "taps": 20,
   "result": "won",
-  "seconds": 101.7,
+  "seconds": 98.1,
   "threads": [
    {
-    "t": 73.26666666666507,
+    "t": 78.49999999999811,
+    "ct": 20.5667,
     "what": "thread",
-    "left": 3
+    "foe": 0,
+    "left": 3,
+    "dmg": 0,
+    "id": "blade",
+    "by": "kore"
    },
    {
-    "t": 99.86666666666356,
+    "t": 99.49999999999692,
+    "ct": 41.5667,
     "what": "thread",
-    "left": 2
+    "foe": 0,
+    "left": 2,
+    "dmg": 0,
+    "id": "blade",
+    "by": "io"
    },
    {
-    "t": 126.43333333332872,
+    "t": 122.93333333332892,
+    "ct": 65,
     "what": "thread",
-    "left": 1
+    "foe": 0,
+    "left": 1,
+    "dmg": 0,
+    "id": "blade",
+    "by": "kore"
+   },
+   {
+    "t": 146.16666666666094,
+    "ct": 88.2333,
+    "what": "thread",
+    "foe": 0,
+    "left": 0,
+    "dmg": 1,
+    "id": "blade",
+    "by": "io"
    }
   ],
   "acts": 28,
   "hurts": 13
  },
  "tris": [
-  1728341,
-  1713229,
-  1713523,
-  1713229,
-  1698117,
-  1751013,
-  1731795,
-  1739153,
-  1731795,
-  1730687,
-  1731795,
-  1750274,
-  1731795,
-  1732075,
-  1731795,
-  1731529,
-  1732625,
-  1731509,
-  1731953,
-  1731795,
-  1731795,
-  1731795,
-  1731795,
-  1741563,
-  1731795
+  1745588,
+  1730476,
+  1730080,
+  1732904,
+  1714860,
+  1700252,
+  1773010,
+  1746171,
+  1748006,
+  1746171,
+  1745351,
+  1746171,
+  1746171,
+  1746171,
+  1746171,
+  1764650,
+  1746191,
+  1753531,
+  1745885,
+  1745063,
+  1746191,
+  1746171,
+  1746171,
+  1746171,
+  1746171
  ],
  "saved": null,
  "summary": "12 of 12 checks pass"
