@@ -1,0 +1,156 @@
+{
+ "checks": [
+  {
+   "name": "five animals, close and from the side, struck: as it was (Eleven Altars shell, flash 0.4), now (no shell: the model in its cursed colours), and calmed (mend-*.jpg)",
+   "pass": true,
+   "got": {
+    "hound": 6,
+    "cap": 8,
+    "moth": 13,
+    "stag": 18,
+    "stoat": 19
+   }
+  },
+  {
+   "name": "the first Starbolt at an animal: \"Io casts Starbolt (hers for good). A homing bolt of moonlight.\" (no \"kindles a shrine\")",
+   "pass": true,
+   "got": [
+    "Io casts Starbolt (hers for good). A homing bolt of moonlight."
+   ]
+  },
+  {
+   "name": "Blade in the open (Kore; the button showing: True): curse 25.0 -> 18.4 (mend-blade-open.jpg)",
+   "pass": true,
+   "got": [
+    true,
+    25,
+    18.4
+   ]
+  },
+  {
+   "name": "overwhelmed 30 m from a camp altar: the screen faded (True); both woke at the camp altar (the nearest of the start and the raised camp altars), 3.0 m from it, light 100 and 100",
+   "pass": true,
+   "got": [
+    {
+     "t": 26.66666666666715,
+     "what": "woke",
+     "at": "the camp altar"
+    },
+    {
+     "p": [
+      141.95508371993,
+      152.4716000600452
+     ],
+     "light": 100,
+     "allyLight": 100,
+     "fromCamp": 2.9999999999999893,
+     "fade": false
+    },
+    [
+     [
+      "home-lesser-7",
+      144,
+      155
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "three animals chasing at once: 7 lunges landed (from ['hound', 'stag']); all awake; 0 errors so far",
+   "pass": true,
+   "got": {
+    "animals": [
+     7,
+     9,
+     10
+    ],
+    "hurts": 7,
+    "by": [
+     "hound",
+     "stag"
+    ],
+    "awake": 5,
+    "drawn": 4
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "the heaviest view (215, -135, facing north): 2.002 M without animals; five Rot-Stags in it: 2.168 M with no cap (5 drawn); with the cap 2.076 M (2 drawn, 3 held back)",
+   "pass": true,
+   "got": {
+    "base": 2001584,
+    "nocap": {
+     "tris": 2168281,
+     "drawn": 5
+    },
+    "cap": {
+     "tris": 2076250,
+     "drawn": 2,
+     "held": 3
+    },
+    "stags": [
+     0,
+     5,
+     18,
+     20,
+     22
+    ]
+   }
+  },
+  {
+   "name": "0 page errors (the worst-case page)",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "picked": {
+  "hound": 6,
+  "cap": 8,
+  "moth": 13,
+  "stag": 18,
+  "stoat": 19
+ },
+ "three": {
+  "animals": [
+   7,
+   9,
+   10
+  ],
+  "hurts": 7,
+  "by": [
+   "hound",
+   "stag"
+  ],
+  "awake": 5,
+  "drawn": 4
+ },
+ "worst": {
+  "base": 2001584,
+  "nocap": {
+   "tris": 2168281,
+   "drawn": 5
+  },
+  "cap": {
+   "tris": 2076250,
+   "drawn": 2,
+   "held": 3
+  },
+  "stags": [
+   0,
+   5,
+   18,
+   20,
+   22
+  ]
+ },
+ "summary": "9 of 9 checks pass"
+}

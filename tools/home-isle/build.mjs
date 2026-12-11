@@ -45,7 +45,7 @@ const plugin = {
     b.onResolve({ filter: /^\.\/items_home\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'items_home.js') }));
     // the changes to Eleven Altars' files (ea_patches.mjs), each found exactly once
     const byFile = {}; for (const [f, a, c] of PATCHES) (byFile[f] = byFile[f] || []).push([a, c]);
-    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks|creatures)\.js$/ }, (a) => {
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks|creatures|entity)\.js$/ }, (a) => {
       let s = fs.readFileSync(a.path, 'utf8'); const f = path.basename(a.path);
       for (const [from, to] of byFile[f] || []) {
         const n = s.split(from).length - 1;

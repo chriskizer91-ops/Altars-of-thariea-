@@ -1,9 +1,11 @@
 {
-  "_about": "XP for each deed. One total: the same XP raises the level and teaches the abilities on worn gear.",
-  "calmBeast": 10,
-  "cutThread": 4,
-  "cutEntity": 40,
-  "solveRite": 30,
-  "lightAltar": 15,
-  "findPlace": 20
+ "_about": "XP for each deed. One total: the same XP raises the level and teaches the abilities on worn gear.",
+ "calmBeast": 10,
+ "cutThread": 4,
+ "cutEntity": 40,
+ "solveRite": 30,
+ "lightAltar": 15,
+ "findPlace": 20,
+ "cutSnarl": 8,
+ "_cutSnarl": "Dec 10 (step 4, a PROPOSAL): a snarl cut loose in a staged fight. Eleven Altars has no snarl fights; between its cutThread (4) and calmBeast (10)."
 }

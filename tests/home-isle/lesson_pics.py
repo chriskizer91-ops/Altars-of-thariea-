@@ -36,9 +36,9 @@ SET = {
   'fell': "() => { const M = __M(), p = M.player; p.pos.y += 40; p.ground = false; p.vy = -9; }",
 }
 NEAR = "() => { const M = __M(), B = M.beasts(), c = B.C.list.find(c => c.cursed && c.sp === 'hound'), x = c.x + %s, z = c.z; M.park(x, z, Math.atan2(c.x - x, c.z - z)); c.state = 'chase'; c.tgt = M.player.target; }"
-SET.update({'beast': NEAR % 14, 'thanks': NEAR % 14, 'blade': NEAR % 2.5, 'hurt': NEAR % 10})
+SET.update({'fight': "() => { const M = __M(), F = M.fight(); F.fast = true; M.park(-60, 20, 0); F.start('snarls', { pack: 2 }); }", 'wraith': "() => { const M = __M(), F = M.fight(), w = F.wraith; F.fast = true; M.park(w.x + 15, w.z, -Math.PI / 2); F.start('wraith'); }", 'beast': NEAR % 14, 'thanks': NEAR % 14, 'blade': NEAR % 2.5, 'hurt': NEAR % 10})
 FILL = {'learned': {'spell': 'Lunar Mend'}, 'thanks': {'beast': 'Thornhound'}, 'greatLit': {'places': 6, 'candles': 4}}
-with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&have=all&creatures') as m:
+with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&have=all&creatures&fights') as m:
     T = lambda c, a=None: m.js(c, a)
     T("() => { const M = __M(), G = M.growth; for (const id of ['windcall', 'vinecall', 'moonstep', 'starfold', 'lanternSight']) for (const w of ['io', 'kore']) if (!G.st.witches[w].learned.includes(id)) G.st.witches[w].learned.push(id); }")
     T(RUN, 30)
@@ -48,8 +48,10 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&
     for l in LESSONS:
         lid = l['id']
         T("() => { const M = __M(), G = M.growth; if (G.ui.viewing) G.ui.viewClose(); if (G.ui.setting) G.ui.setClose(); const x = document.querySelector('#gearView .gr-x'); if (G.ui.gear.isOpen() && x) x.click(); const s = document.getElementById('spellList'); if (s) s.remove(); M.S.freeCam = null; }")
+        if T("() => { const F = __M().fight(); return !!(F && F.open); }"): T("() => { const F = __M().fight(); F.over = { result: 'fled', t: 0 }; }"); time.sleep(0.4); T(RUN, 20); time.sleep(0.4); T("() => { const M = __M(); M.park(0, 175, Math.PI); M.fight().wraith.state = 'dormant'; M.fight().wraith.m.root.visible = false; }"); T(RUN, 5)      # (away from the wraith, so it does not rise again)
         T(RUN, 3)
         if lid in SET: T(SET[lid]); T(RUN, 6)
+        if lid in ('fight', 'wraith'): time.sleep(0.6); T(RUN, 30)
         T("([id, fill]) => { const L = __M().lessons; L.cur = null; L.queue = []; if (fill) L.data[id] = fill; L.replay(id); }", [lid, FILL.get(lid)])
         if lid in ('weave',): T("() => { const M = __M(); M.growth.act(M.growth.nearest()); }"); T(RUN, 4)
         if lid in ('passive',): T("() => __M().growth.openGear()")

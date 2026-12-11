@@ -309,7 +309,7 @@ export class IsleGrowth {
       if (i >= n && h.candle) { h.grp.remove(h.candle); h.candle = null; }
     });
   }
-  greatDone() { return { rites: this.st.rites || [], names: Object.fromEntries(Object.entries(RITES).map(([k, r]) => [k, r.title.replace(/^The /, 'the ')])) }; }
+  greatDone() { return { wraith: !!this.wraithBeaten || !this.fight, rites: this.st.rites || [], names: Object.fromEntries(Object.entries(RITES).map(([k, r]) => [k, r.title.replace(/^The /, 'the ')])) }; }
   greatLine() {
     const gs = A.greatState(this.st, 'home', this.greatDone());
     if (gs.lit) return 'The great altar is lit.';
@@ -525,7 +525,7 @@ export class IsleGrowth {
       // a landmark reached for the first time
       for (const l of this.places) if (!this.found.has(l.name) && hypot(w.pos.x - l.x, w.pos.z - l.z) < l.r && (!l.above || w.pos.y > DRIFT_SPOTS[DRIFT_SPOTS.length - 1].y + this.p.marks.msFoot - 20)) {
         this.found.add(l.name); this.say(`${l.say} +${R.D.xp.findPlace} XP`, 3800); this.deed('findPlace', l.name); break; }
-      const n = S.talking || this.ui.gear.isOpen() ? null : this.nearest(); this.lastNear = n;
+      const n = S.talking || (this.fight && this.fight.open) || this.ui.gear.isOpen() ? null : this.nearest(); this.lastNear = n;      // (step 4: none in a fight)
       this.ui.prompt(this.label(n), () => this.act(this.lastNear));
       const g = this.great; if (g && !this.told.great && hypot(w.pos.x - g.x, w.pos.z - g.z) < 9) { this.told.great = 1; if (!this.st.great.home) this.say(this.greatLine(), 4200); }
       // going out where the wind has eased ends the build
@@ -546,7 +546,7 @@ export class IsleGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: this.p.marks.altars.map((a, i) => (a.kindled ? i : -1)).filter(i => i >= 0),
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null) };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten };
   }
   save(why) {
     if (this.noSave) return false;
@@ -568,7 +568,7 @@ export class IsleGrowth {
     if (this.st.great.home) { this.great.lit.value = 1; this.standGreat(this.great.holders.length); }
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
-    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null;      // (step 4: the animals calmed)      // (step 3e; a save from before has none)
+    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null; this.wraithBeaten = !!o.wraith;      // (step 4: the animals calmed)      // (step 3e; a save from before has none)
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};      // (stage B: the chooser; a stage A save has none)
     // Dec 9: a stage B save: the Weaver's Rite taught Threadbridge to both. Now it gives the Basket of yarn instead: Io
     // loses the spell; Kore keeps it (it is hers, as the basket would make it); the basket is given if the rite was done

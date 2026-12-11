@@ -144,14 +144,16 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   out.greatAtLevel3OneRite = g3;
   ok('stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: "' + g3.missing.map(m => m.line).filter(Boolean).join(' ') + '"', !g3.canLight && g3.missing.filter(m => m.what === 'rite').length === 2 && g3.missing.map(m => m.line).join(' ').includes('Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.') && !A.lightGreat(st, 'home', { rites: ['basin'] }).ok, g3.missing, 'two rites left');
   st.rites = ['basin', 'orrery', 'votive'];
-  ok('at level 3, 3 candles set, the three rites done: flames 10; the great altar can be lit', fl(st) === 10 && A.greatState(st, 'home', { rites: st.rites }).canLight, [fl(st), A.greatState(st, 'home', { rites: st.rites })], 10);
-  const L = A.lightGreat(st, 'home', { rites: st.rites });
+  // step 4 (Dec 10): the great altar also asks for the Blight Wraith cut loose (levels.json asks.wraith)
+  { const gw = A.greatState(st, 'home', { rites: st.rites }); ok('step 4: with the three rites done but the Blight Wraith still standing it is refused, and says so: "' + gw.missing.map(m => m.line).join(' ') + '"', !gw.canLight && gw.missing.some(m => m.what === 'wraith'), gw.missing, 'wraith asked'); }
+  ok('at level 3, 3 candles set, the three rites done and the wraith cut loose: flames 10; the great altar can be lit', fl(st) === 10 && A.greatState(st, 'home', { rites: st.rites, wraith: true }).canLight, [fl(st), A.greatState(st, 'home', { rites: st.rites, wraith: true })], 10);
+  const L = A.lightGreat(st, 'home', { rites: st.rites, wraith: true });
   out.greatLit = { level: st.level, plan: st.plan, set: st.altars[0], flames: fl(st) };
   ok('lit: level 4, and the altar grows there and then: set with a cluster of 3 (the Drip candles) and a single', L.ok && st.level === 4 && st.altars[0].pieces.filter(p => A.isCandle(p.item)).map(p => p.item).sort().join() === 'candle,dripCandles' && st.altars[0].at === 'home', out.greatLit, 'level 4');
   ok('flames 12 at level 4 (6, 8, 10, 12 at levels 1 to 4)', fl(st) === 12, fl(st), 12);
   ok('6 places at level 4 (the pieces kept: 2 of 6)', A.allows(st.level).pieces === 6 && st.altars[0].pieces.filter(p => !A.isCandle(p.item)).length === 2, st.altars[0], 6);
   ok('the bar: level 4 is as far as the build goes', A.barOf(st).last === 'end', A.barOf(st), 'end');
-  ok('lit once only', !A.lightGreat(st, 'home', { rites: st.rites }).ok, A.lightGreat(st, 'home', { rites: st.rites }), 'refused');
+  ok('lit once only', !A.lightGreat(st, 'home', { rites: st.rites, wraith: true }).ok, A.lightGreat(st, 'home', { rites: st.rites, wraith: true }), 'refused');
   // the asks are a small table able to hold "level", "these rites", "these shrines"
   D.levels.greatAltars.__test = { asks: { level: 1, rites: ['a rite'], shrines: ['a shrine'] }, holders: 3, gives: { level: 4 } };
   const gt = A.greatState(A.newGame(), '__test'); delete D.levels.greatAltars.__test;

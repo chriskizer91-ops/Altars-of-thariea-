@@ -4,7 +4,7 @@ Every lesson the page teaches, in order, with its words exactly as the card show
 
 How a lesson behaves: it starts by itself the first time its trigger happens; one shows at a time (others wait in line); each step is one sentence in a small card near the top of the screen, with a pulsing gold ring round the real button, or a gold marker over the thing in the world (an arrow at the screen's edge when it is off screen); a step moves on only when you do it (a step that only tells has a "Got it" button); a step about a place you are not at waits with no card and comes back when you are there; "Skip" ends the lesson. Each lesson is shown once and saved. Gear's first page ends with "How to play": every lesson met, each can be shown again. On a laptop the card names the key instead (Space, Shift, F, V, E, G, Q).
 
-36 lessons, 88 steps.
+38 lessons, 93 steps.
 
 ## 1. Walking and looking
 
@@ -532,7 +532,32 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
    - Points at: #light
    - Moves on when: ok
 
-## 36. The way out
+## 36. A staged fight
+
+- Starts: the first time this happens: fightStart, once the "move" lesson is done.
+
+1. "A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up."
+   - Points at: #ffParty
+   - Moves on when: fightMenu
+2. "Pick one of her spells: every spell she has works here."
+   - Points at: #ffMenu button[data-sp]
+   - Moves on when: fightPick
+3. "Pick which snarl it goes at."
+   - Points at: #ffMenu button[data-foe]
+   - Moves on when: fightAct
+4. "Then Kore's bar fills: both witches cast. Cut every snarl loose."
+   - Points at: #ffParty
+   - Moves on when: fightKore or fightEnd or ok
+
+## 37. The Blight Wraith
+
+- Starts: the first time this happens: wraithStart, once the "move" lesson is done.
+
+1. "The Blight Wraith: the curse given a body. Spells and blades cut its four threads; keep your light up with Lunar Mend."
+   - Points at: (nothing: a step that only tells)
+   - Moves on when: ok or fightEnd
+
+## 38. The way out
 
 - Starts: the first time this happens: nearWayOut, once the "move" lesson is done.
 - In a save from before the lessons, counted as done if: st:leftOnce.

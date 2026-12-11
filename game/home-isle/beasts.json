@@ -1,26 +1,120 @@
 {
-  "_about": "Home Isle, step 4 (Dec 10): the home valley's animals in the world (Eleven Altars' Rot-Stag, Thornhound, Wickstoat, Glowcap, Gloam Moth: its game/src/creatures.js, Christopher's M7 models and the moth). Christopher (Dec 7): 'corrupted animals that you like, heal and help ... the animals that are moving around the world, you're just healing them.' Lore (Eleven Altars' docs/lore): the Gnaw have only just arrived here; a snarl gnaws a beast's light; calming pulls it out; the beast makes its thank-you (a bow, a nuzzle, a wag, a hop, a slow blink) and goes back to the wild; never killed. Their numbers (curse, sight, lunge) are Eleven Altars' own (creatures.js SPECIES; foes.json). WHERE THEY LIVE follows Eleven Altars' own placing (creatures.js populate) moved into this island (one third the land, the animals full size): a few calm ones near the start and a cursed Thornhound and Rot-Stag close by; packs round each of the three Spires' places (Ember, Hollow, Tide: where the Gnaw pin the Hollow Star; the Spires themselves are not built in this step); the rest scattered, a little over half of them cursed. Counts are fewer than Eleven Altars' (its valley is nine times this island's land). Everything here is a PROPOSAL.",
-  "seed": 77,
-  "startCalm": [["stag", 15, 20], ["moth", 21, 24], ["cap", 27, 28], ["stoat", 33, 32]],
-  "startCursed": [["hound", -30, 55], ["stag", 45, 70]],
-  "_start": "metres from the start, Eleven Altars' own offsets (east, north), full size: its four calm ones and its two cursed ones",
-  "perSpire": 4, "spireR": [10, 26], "spireHounds": 2,
-  "scattered": 10, "scatteredCursed": 0.55, "notNearStart": 25, "fromWall": 30,
-  "mix": { "hound": 0.28, "stag": 0.2, "moth": 0.18, "stoat": 0.18, "cap": 0.16 },
-  "_mix": "Eleven Altars' pickSp: hound 28%, stag 20%, moth 18%, stoat 18%, cap 16%",
-  "awake": { "phone": 5, "laptop": 12, "ultra": 16, "within": 170 },
-  "_awake": "how many of the nearest are awake (moving, drawn) at once. Eleven Altars: 16, 28, 34; fewer here so the phone stays under 2.1 million triangles (each M7 animal is 17,000 to 31,000). Only those the camera can see are drawn.",
-  "bolt": { "starbolt": 20, "jestSparks": 8, "other": 20 },
-  "_bolt": "a bolt's calming before the rules (Eleven Altars' main.js: Io's Starbolt 20, Kore's Jest Sparks 8 each); the rules (boltPower) raise it with her Magic, the foe's Ward and its element",
-  "blade": { "io": [16, 16, 24], "kore": [22, 22, 34], "beast": 0.3, "reach": 2.4, "arc": 1.25, "push": 2, "dur": { "io": 0.3, "kore": 0.42 }, "combo": 0.5, "showWithin": 12 },
-  "_blade": "Eleven Altars' light blade strikes (a combo of three), of which a beast takes 0.3 ('blades are gentle with beasts'); pushed back 2 m (the test meadow's). The Blade button shows only while a cursed animal is within 12 m.",
-  "calmLight": 12,
-  "thorns": { "seconds": 8 },
-  "_thorns": "Bramble Cradle: for 8 s a blow an animal lands on either witch sends back its share as calming (first form 20%, full form 33%: abilities.json forms). A PROPOSAL: the 8 s.",
-  "thanks": { "come": 6, "near": 3.2, "bow": 1.4 },
-  "_thanks": "after calming, it walks up to the nearest witch (up to 6 s), stops 3.2 m away and bows (1.4 s): a moth hops in the air instead; then back to the wild",
-  "wake": "camp",
-  "_wake": "overwhelmed: both wake at the nearest raised camp altar (or the start), light full (Eleven Altars: the nearest lit altar)",
-  "calmedStay": true,
-  "_calmedStay": "a calmed animal stays calmed for good, and so in the save (Eleven Altars keeps no rule for this: its valley makes them afresh each time it opens; the lore says a calmed beast goes back to its wild life). A PROPOSAL."
+ "_about": "Home Isle, step 4 (Dec 10): the home valley's animals in the world (Eleven Altars' Rot-Stag, Thornhound, Wickstoat, Glowcap, Gloam Moth: its game/src/creatures.js, Christopher's M7 models and the moth). Christopher (Dec 7): 'corrupted animals that you like, heal and help ... the animals that are moving around the world, you're just healing them.' Lore (Eleven Altars' docs/lore): the Gnaw have only just arrived here; a snarl gnaws a beast's light; calming pulls it out; the beast makes its thank-you (a bow, a nuzzle, a wag, a hop, a slow blink) and goes back to the wild; never killed. Their numbers (curse, sight, lunge) are Eleven Altars' own (creatures.js SPECIES; foes.json). WHERE THEY LIVE follows Eleven Altars' own placing (creatures.js populate) moved into this island (one third the land, the animals full size): a few calm ones near the start and a cursed Thornhound and Rot-Stag close by; packs round each of the three Spires' places (Ember, Hollow, Tide: where the Gnaw pin the Hollow Star; the Spires themselves are not built in this step); the rest scattered, a little over half of them cursed. Counts are fewer than Eleven Altars' (its valley is nine times this island's land). Everything here is a PROPOSAL.",
+ "seed": 77,
+ "startCalm": [
+  [
+   "stag",
+   15,
+   20
+  ],
+  [
+   "moth",
+   21,
+   24
+  ],
+  [
+   "cap",
+   27,
+   28
+  ],
+  [
+   "stoat",
+   33,
+   32
+  ]
+ ],
+ "startCursed": [
+  [
+   "hound",
+   -30,
+   55
+  ],
+  [
+   "stag",
+   45,
+   70
+  ]
+ ],
+ "_start": "metres from the start, Eleven Altars' own offsets (east, north), full size: its four calm ones and its two cursed ones",
+ "perSpire": 4,
+ "spireR": [
+  10,
+  26
+ ],
+ "spireHounds": 2,
+ "scattered": 10,
+ "scatteredCursed": 0.55,
+ "notNearStart": 25,
+ "fromWall": 30,
+ "mix": {
+  "hound": 0.28,
+  "stag": 0.2,
+  "moth": 0.18,
+  "stoat": 0.18,
+  "cap": 0.16
+ },
+ "_mix": "Eleven Altars' pickSp: hound 28%, stag 20%, moth 18%, stoat 18%, cap 16%",
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16,
+  "within": 170
+ },
+ "_awake": "how many of the nearest are awake (moving, drawn) at once. Eleven Altars: 16, 28, 34; fewer here so the phone stays under 2.1 million triangles (each M7 animal is 17,000 to 31,000). Only those the camera can see are drawn.",
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20
+ },
+ "_bolt": "a bolt's calming before the rules (Eleven Altars' main.js: Io's Starbolt 20, Kore's Jest Sparks 8 each); the rules (boltPower) raise it with her Magic, the foe's Ward and its element",
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "_blade": "Eleven Altars' light blade strikes (a combo of three), of which a beast takes 0.3 ('blades are gentle with beasts'); pushed back 2 m (the test meadow's). The Blade button shows only while a cursed animal is within 12 m.",
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "_thorns": "Bramble Cradle: for 8 s a blow an animal lands on either witch sends back its share as calming (first form 20%, full form 33%: abilities.json forms). A PROPOSAL: the 8 s.",
+ "thanks": {
+  "come": 6,
+  "near": 3.2,
+  "bow": 1.4
+ },
+ "_thanks": "after calming, it walks up to the nearest witch (up to 6 s), stops 3.2 m away and bows (1.4 s): a moth hops in the air instead; then back to the wild",
+ "wake": "camp",
+ "_wake": "overwhelmed: both wake at the nearest raised camp altar (or the start), light full (Eleven Altars: the nearest lit altar)",
+ "calmedStay": true,
+ "_calmedStay": "a calmed animal stays calmed for good, and so in the save (Eleven Altars keeps no rule for this: its valley makes them afresh each time it opens; the lore says a calmed beast goes back to its wild life). A PROPOSAL.",
+ "aura": {
+  "shown": false,
+  "hit": 0.08,
+  "windup": 0.05
+ },
+ "_aura": "Eleven Altars draws a see-through violet shell (its 'aura') round a cursed animal and flashes it when struck. On this page, with this island's look, the shell reads as a solid violet ball that hides the animal, even at a fifth of Eleven Altars' flash (the coordinator's check, Dec 10; before and after pictures in docs/home-isle/step-4/screenshots/mend-*). So it is not drawn: the cursed animal is Christopher's model in its own cursed colours (Eleven Altars' cursed material: violet, glowing), with its violet sparks, as in Eleven Altars' own pictures. 'hit' and 'windup' are the flash if it is ever shown again. A PROPOSAL.",
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "_drawCap": "Phone: animals are drawn nearest first only while the whole frame stays under 2.1 million triangles (the frame without them, from the last frame drawn, plus each animal's own count). 0: no cap."
 }

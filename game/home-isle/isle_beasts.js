@@ -39,7 +39,9 @@ export class IsleBeasts {
     const C = this.C = new Creatures(P.scene, P.world, P.parts);
     // the island keeps them in (its wall), away from the sea's deep water
     C.keepIn = c => { const W = P.world, d = W.wallDist(c.x, c.z); if (d < B.fromWall) { const e = 2, gx = W.wallDist(c.x + e, c.z) - W.wallDist(c.x - e, c.z), gz = W.wallDist(c.x, c.z + e) - W.wallDist(c.x, c.z - e), l = Math.hypot(gx, gz) || 1; c.x += gx / l * 0.3; c.z += gz / l * 0.3; c.wt = null; } };
+    C.auraHit = B.aura.hit; C.auraWindup = B.aura.windup;      // (the struck flash, softened: beasts.json aura)
     this.populate();
+    for (const c of C.list) { let n = 0; c.root.traverse(o => { if (o.isMesh && o.geometry) n += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); c.tris = Math.round(n); }
     for (const w of [P.player(), P.ally()]) this.targetOf(w);
     this.ui();
     if (this.g.savedBeasts) this.restore(this.g.savedBeasts);
@@ -99,7 +101,7 @@ export class IsleBeasts {
     w.light -= pct; w.hurtT = 0.5; w.regenWait = 3;
     const k = V3(w.pos.x - c.x, 0, w.pos.z - c.z).normalize(); w.knock = k.multiplyScalar(9); w.vy = 4; w.ground = false;
     P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 30, 5, 0.4, 0.7); stopMove(w.m);
-    this.events.push({ t: P.S.t, what: 'hurt', who: w.kind, sp: c.sp, light: +pct.toFixed(1) });
+    this.events.push({ t: P.S.t, what: 'hurt', who: w.kind, sp: c.sp, n: c.n, light: +pct.toFixed(1) });
     if (G.lessons) G.lessons.emit('hurt');
     // Bramble Cradle: thorns send back a share of the blow as calming
     if (this.thornsT > 0 && c.cursed) { const th = dmg * this.thornsK; this.events.push({ t: P.S.t, what: 'thorns', k: this.thornsK, calm: +th.toFixed(1) }); P.parts.burst(V3(c.x, c.y + 1, c.z), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); this.onFree(this.C.hit(c, th, w.target), c, null); }
@@ -199,6 +201,7 @@ export class IsleBeasts {
     const pl = P.player(), al = P.ally();
     if (this.waking > 0) { this.waking -= dt; if (this.waking <= 0) this.wake(); }
     if (this.thornsT > 0) { this.thornsT -= dt; if (Math.random() < dt * 20) for (const w of [pl, al]) P.parts.emit(w.pos.x + (Math.random() - 0.5) * 1.6, w.pos.y + Math.random() * 1.8, w.pos.z + (Math.random() - 0.5) * 1.6, 0, 0.3, 0, [0.55, 1.0, 0.45], 0.25, 0.8, 1); }
+    { const show = B.aura.shown || !!this.auraShow; for (const c of C.list) c.aura.visible = show; }      // (beasts.json aura: the shell is not drawn here)
     for (const w of [pl, al]) { w.cd.blade = (w.cd.blade || 0) - dt; w.comboT = (w.comboT || 0) - dt; this.targetOf(w); }
     const quiet = S.hold || this.g.left;
     C.update(dt, S.t, {
@@ -221,11 +224,19 @@ export class IsleBeasts {
     }
     // only what the camera can see is drawn (Eleven Altars drew every awake one)
     this.pm.multiplyMatrices(P.camera.projectionMatrix, P.camera.matrixWorldInverse); this.frustum.setFromProjectionMatrix(this.pm);
-    let drawn = 0; for (const c of C.list) if (c.active) { this.sph.center.set(c.x, c.y + 1, c.z); this.sph.radius = 3; c.root.visible = this.frustum.intersectsSphere(this.sph); if (c.root.visible) drawn++; }
-    this.drawn = drawn;
+    // Phone: nearest first, only while the whole frame stays under the cap (beasts.json drawCap): the frame without the
+    // animals is the last frame's triangles less what the animals drew in it
+    const cap = this.capOff ? 0 : (B.drawCap || {})[P.preset] || 0, last = P.renderer.info.render.triangles || 0, scene = Math.max(0, last - (this.animalTris || 0));
+    let drawn = 0, tris = 0, held = 0;
+    for (const c of C.list.filter(c => c.active).sort((a, b) => a.d - b.d)) {
+      this.sph.center.set(c.x, c.y + 1, c.z); this.sph.radius = 3; let v = this.frustum.intersectsSphere(this.sph);
+      if (v && cap && last && scene + tris + c.tris > cap) { v = false; held++; }
+      c.root.visible = v; if (v) { drawn++; tris += c.tris; }
+    }
+    this.drawn = drawn; this.animalTris = tris; this.held = held;
     if (!quiet) this.allyThink(dt);
     if (S.frame % 3 === 0) this.paintUI();
   }
-  summary() { const C = this.C; return C ? { total: C.list.length, cursed: C.list.filter(c => c.cursed).length, calmed: C.list.filter(c => c.calmedBy).length, awake: C.activeCount, drawn: this.drawn, list: C.list.map(c => ({ n: c.n, sp: c.sp, x: Math.round(c.x), z: Math.round(c.z), cursed: c.cursed, where: c.where })) } : null; }
+  summary() { const C = this.C; return C ? { total: C.list.length, cursed: C.list.filter(c => c.cursed).length, calmed: C.list.filter(c => c.calmedBy).length, awake: C.activeCount, drawn: this.drawn, held: this.held, animalTris: this.animalTris, list: C.list.map(c => ({ n: c.n, sp: c.sp, x: Math.round(c.x), z: Math.round(c.z), cursed: c.cursed, where: c.where })) } : null; }
 }
 export { SPECIES };

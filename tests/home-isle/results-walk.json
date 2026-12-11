@@ -43,39 +43,39 @@
    "pass": true,
    "got": [
     {
-     "t": 77.9,
+     "t": 77.6,
      "id": "climb",
      "what": "step",
      "step": 7
     },
     {
-     "t": 77.9,
+     "t": 77.6,
      "id": "climb",
      "what": "show",
      "step": 7,
      "words": "Cast is dim while the bridge gathers again: wait on the bridge until it lights."
     },
     {
-     "t": 80.7,
+     "t": 80.4,
      "id": "climb",
      "what": "step",
      "step": 8
     },
     {
-     "t": 80.7,
+     "t": 80.4,
      "id": "climb",
      "what": "show",
      "step": 8,
      "words": "Now Jump, Jump again, and glide onto the island."
     },
     {
-     "t": 87.7,
+     "t": 87.5,
      "id": "climb",
      "what": "step",
      "step": 9
     },
     {
-     "t": 87.7,
+     "t": 87.5,
      "id": "climb",
      "what": "done"
     }
@@ -132,11 +132,11 @@
    "name": "10. out through the eased wind: the end card",
    "pass": true,
    "got": {
-    "x": 405.2828824335217,
-    "y": 18.353523782894197,
-    "z": -404.76679512496895,
+    "x": 405.63643568787586,
+    "y": 18.27352378293077,
+    "z": -405.1203483793231,
     "ground": false,
-    "vy": -2.399999998780882,
+    "vy": -2.399999998902794,
     "kind": "kore"
    }
   },
@@ -173,7 +173,7 @@
   "to the north-east shore"
  ],
  "stuck": [],
- "actions": 446,
+ "actions": 447,
  "shots": {
   "move": "walk-move.jpg",
   "jump": "walk-jump.jpg",
@@ -198,7 +198,7 @@
  "puzzles": [
   {
    "rite": "loom",
-   "seconds": 4.1
+   "seconds": 3.8
   },
   {
    "rite": "votive",
@@ -543,210 +543,210 @@
     "words": "Tap Done."
    },
    {
-    "t": 13.9,
+    "t": 13.8,
     "id": "altar",
     "what": "step",
     "step": 7
    },
    {
-    "t": 13.9,
+    "t": 13.8,
     "id": "altar",
     "what": "done"
    },
    {
-    "t": 13.9,
+    "t": 13.8,
     "id": "learning",
     "what": "start",
     "step": 0
    },
    {
-    "t": 13.9,
+    "t": 13.8,
     "id": "learning",
     "what": "show",
     "step": 0,
     "words": "Tap Gear to see your level and what each witch is learning."
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "step",
     "step": 1
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "show",
     "step": 1,
     "words": "Kindling shrines, solving rites and finding places fill this bar with XP."
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "step",
     "step": 2
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "show",
     "step": 2,
     "words": "A spell 'from the altar' is hers while its piece stands set; 'hers for good' once she has learned it."
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "step",
     "step": 3
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "show",
     "step": 3,
     "words": "Tap Your altar to plan it any time; it is set at a camp altar."
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "step",
     "step": 4
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "show",
     "step": 4,
     "words": "Close Gear with the cross."
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "step",
     "step": 5
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "learning",
     "what": "done"
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "rest",
     "what": "start",
     "step": 0
    },
    {
-    "t": 14.3,
+    "t": 14.2,
     "id": "rest",
     "what": "show",
     "step": 0,
     "words": "Tap Rest: her light comes back and the game is saved."
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "rest",
     "what": "step",
     "step": 1
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "rest",
     "what": "done"
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "passive",
     "what": "start",
     "step": 0
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "passive",
     "what": "step",
     "step": 1
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "passive",
     "what": "done"
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "chooser",
     "what": "start",
     "step": 0
    },
    {
-    "t": 14.5,
+    "t": 14.3,
     "id": "chooser",
     "what": "show",
     "step": 0,
     "words": "The small button beside Cast shows the spell in her hand: tap it."
    },
    {
-    "t": 14.6,
+    "t": 14.4,
     "id": "chooser",
     "what": "step",
     "step": 1
    },
    {
-    "t": 14.6,
+    "t": 14.4,
     "id": "chooser",
     "what": "show",
     "step": 1,
     "words": "Pick a spell: under each it says where it comes from."
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "chooser",
     "what": "step",
     "step": 2
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "chooser",
     "what": "show",
     "step": 2,
     "words": "Tap Cast."
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "chooser",
     "what": "step",
     "step": 3
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "chooser",
     "what": "done"
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "castShrine",
     "what": "start",
     "step": 0
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "castShrine",
     "what": "step",
     "step": 1
    },
    {
-    "t": 14.7,
+    "t": 14.5,
     "id": "castShrine",
     "what": "show",
     "step": 1,
     "words": "Face the marked shrine and tap Cast."
    },
    {
-    "t": 30.2,
+    "t": 30.1,
     "id": "castShrine",
     "what": "step",
     "step": 2
    },
    {
-    "t": 30.2,
+    "t": 30.1,
     "id": "castShrine",
     "what": "done"
    },
@@ -764,72 +764,72 @@
     "words": "This shrine holds a rite, a small puzzle: tap Begin the rite."
    },
    {
-    "t": 30.8,
+    "t": 30.7,
     "id": "rite",
     "what": "step",
     "step": 1
    },
    {
-    "t": 30.8,
+    "t": 30.7,
     "id": "rite",
     "what": "done"
    },
    {
-    "t": 30.8,
+    "t": 30.7,
     "id": "learned",
     "what": "start",
     "step": 0
    },
    {
-    "t": 30.8,
+    "t": 30.7,
     "id": "learned",
     "what": "show",
     "step": 0,
     "words": "Lunar Mend is hers for good now: keep its piece for its strength, or make room for another."
    },
    {
-    "t": 31,
+    "t": 30.8,
     "id": "learned",
     "what": "step",
     "step": 1
    },
    {
-    "t": 31,
+    "t": 30.8,
     "id": "learned",
     "what": "done"
    },
    {
-    "t": 31,
+    "t": 30.8,
     "id": "level",
     "what": "start",
     "step": 0
    },
    {
-    "t": 31,
+    "t": 30.8,
     "id": "level",
     "what": "show",
     "step": 0,
     "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them."
    },
    {
-    "t": 31,
+    "t": 30.9,
     "id": "level",
     "what": "step",
     "step": 1
    },
    {
-    "t": 31,
+    "t": 30.9,
     "id": "level",
     "what": "done"
    },
    {
-    "t": 31,
+    "t": 30.9,
     "id": "basket",
     "what": "start",
     "step": 0
    },
    {
-    "t": 31,
+    "t": 30.9,
     "id": "basket",
     "what": "show",
     "step": 0,
@@ -849,613 +849,613 @@
     "words": "Tap Gear."
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "step",
     "step": 2
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "show",
     "step": 2,
     "words": "Tap Your altar."
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "step",
     "step": 3
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "show",
     "step": 3,
     "words": "Tap the Basket of yarn to put it on your altar (if the altar is full, take a piece off first)."
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "step",
     "step": 4
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "show",
     "step": 4,
     "words": "Tap Back, then close Gear with the cross."
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "step",
     "step": 5
    },
    {
-    "t": 48.9,
+    "t": 48.7,
     "id": "basket",
     "what": "show",
     "step": 5,
     "words": "Tap Set my altar."
    },
    {
-    "t": 49.1,
+    "t": 48.9,
     "id": "basket",
     "what": "step",
     "step": 6
    },
    {
-    "t": 49.1,
+    "t": 48.9,
     "id": "basket",
     "what": "show",
     "step": 6,
     "words": "Tap Done."
    },
    {
-    "t": 50.1,
+    "t": 49.9,
     "id": "basket",
     "what": "step",
     "step": 7
    },
    {
-    "t": 50.1,
+    "t": 49.9,
     "id": "basket",
     "what": "show",
     "step": 7,
     "words": "The bridge is Kore's: tap the Io button to play as Kore."
    },
    {
-    "t": 50.2,
+    "t": 49.9,
     "id": "basket",
     "what": "step",
     "step": 8
    },
    {
-    "t": 50.2,
+    "t": 49.9,
     "id": "basket",
     "what": "show",
     "step": 8,
     "words": "Tap the small button beside Cast to see her spells."
    },
    {
-    "t": 50.2,
+    "t": 50,
     "id": "basket",
     "what": "step",
     "step": 9
    },
    {
-    "t": 50.2,
+    "t": 50,
     "id": "basket",
     "what": "show",
     "step": 9,
     "words": "Pick Threadbridge."
    },
    {
-    "t": 50.3,
+    "t": 50.1,
     "id": "basket",
     "what": "step",
     "step": 10
    },
    {
-    "t": 50.3,
+    "t": 50.1,
     "id": "basket",
     "what": "show",
     "step": 10,
     "words": "On flat ground, tap Cast: a bridge spins out ahead of her."
    },
    {
-    "t": 50.3,
+    "t": 50.1,
     "id": "basket",
     "what": "step",
     "step": 11
    },
    {
-    "t": 50.3,
+    "t": 50.1,
     "id": "basket",
     "what": "show",
     "step": 11,
     "words": "Walk onto the bridge."
    },
    {
-    "t": 50.4,
+    "t": 50.2,
     "id": "basket",
     "what": "step",
     "step": 12
    },
    {
-    "t": 50.4,
+    "t": 50.2,
     "id": "basket",
     "what": "done"
    },
    {
-    "t": 50.5,
+    "t": 50.2,
     "id": "climb",
     "what": "start",
     "step": 0
    },
    {
-    "t": 50.5,
+    "t": 50.2,
     "id": "climb",
     "what": "show",
     "step": 0,
     "words": "Kore can climb on her own bridges: practise below the Drift's lowest island, at the marker."
    },
    {
-    "t": 58.9,
+    "t": 58.7,
     "id": "climb",
     "what": "step",
     "step": 1
    },
    {
-    "t": 58.9,
+    "t": 58.7,
     "id": "climb",
     "what": "step",
     "step": 2
    },
    {
-    "t": 58.9,
+    "t": 58.7,
     "id": "climb",
     "what": "step",
     "step": 3
    },
    {
-    "t": 58.9,
+    "t": 58.7,
     "id": "climb",
     "what": "show",
     "step": 3,
     "words": "Face the island and tap Jump."
    },
    {
-    "t": 59.6,
+    "t": 59.4,
     "id": "climb",
     "what": "step",
     "step": 4
    },
    {
-    "t": 59.6,
+    "t": 59.4,
     "id": "climb",
     "what": "show",
     "step": 4,
     "words": "Tap Jump again: Moonleap."
    },
    {
-    "t": 59.7,
+    "t": 59.4,
     "id": "climb",
     "what": "step",
     "step": 5
    },
    {
-    "t": 59.7,
+    "t": 59.4,
     "id": "climb",
     "what": "show",
     "step": 5,
     "words": "Near the top of the leap, tap Cast: the ring shows when."
    },
    {
-    "t": 61,
+    "t": 60.8,
     "id": "climb",
     "what": "step",
     "step": 6
    },
    {
-    "t": 61,
+    "t": 60.8,
     "id": "climb",
     "what": "show",
     "step": 6,
     "words": "Hold Jump and steer forward onto the bridge."
    },
    {
-    "t": 71.6,
+    "t": 71.3,
     "id": "climb",
     "what": "back",
     "step": 3
    },
    {
-    "t": 71.6,
+    "t": 71.3,
     "id": "climb",
     "what": "show",
     "step": 3,
     "words": "Face the island and tap Jump."
    },
    {
-    "t": 75.2,
+    "t": 75,
     "id": "climb",
     "what": "step",
     "step": 4
    },
    {
-    "t": 75.2,
+    "t": 75,
     "id": "climb",
     "what": "show",
     "step": 4,
     "words": "Tap Jump again: Moonleap."
    },
    {
-    "t": 75.3,
+    "t": 75,
     "id": "climb",
     "what": "step",
     "step": 5
    },
    {
-    "t": 75.3,
+    "t": 75,
     "id": "climb",
     "what": "show",
     "step": 5,
     "words": "Near the top of the leap, tap Cast: the ring shows when."
    },
    {
-    "t": 76.6,
+    "t": 76.4,
     "id": "climb",
     "what": "step",
     "step": 6
    },
    {
-    "t": 76.6,
+    "t": 76.4,
     "id": "climb",
     "what": "show",
     "step": 6,
     "words": "Hold Jump and steer forward onto the bridge."
    },
    {
-    "t": 77.9,
+    "t": 77.6,
     "id": "climb",
     "what": "step",
     "step": 7
    },
    {
-    "t": 77.9,
+    "t": 77.6,
     "id": "climb",
     "what": "show",
     "step": 7,
     "words": "Cast is dim while the bridge gathers again: wait on the bridge until it lights."
    },
    {
-    "t": 80.7,
+    "t": 80.4,
     "id": "climb",
     "what": "step",
     "step": 8
    },
    {
-    "t": 80.7,
+    "t": 80.4,
     "id": "climb",
     "what": "show",
     "step": 8,
     "words": "Now Jump, Jump again, and glide onto the island."
    },
    {
-    "t": 87.7,
+    "t": 87.5,
     "id": "climb",
     "what": "step",
     "step": 9
    },
    {
-    "t": 87.7,
+    "t": 87.5,
     "id": "climb",
     "what": "done"
    },
    {
-    "t": 89.3,
+    "t": 89.1,
     "id": "rite:lanternSight",
     "what": "start",
     "step": 0
    },
    {
-    "t": 89.3,
+    "t": 89.1,
     "id": "rite:lanternSight",
     "what": "step",
     "step": 1
    },
    {
-    "t": 89.3,
+    "t": 89.1,
     "id": "rite:lanternSight",
     "what": "show",
     "step": 1,
     "words": "Tap Cast and follow the trail of light toward somewhere you have not yet been."
    },
    {
-    "t": 89.4,
+    "t": 89.2,
     "id": "rite:lanternSight",
     "what": "step",
     "step": 2
    },
    {
-    "t": 89.4,
+    "t": 89.2,
     "id": "rite:lanternSight",
     "what": "done"
    },
    {
-    "t": 90.4,
+    "t": 90.2,
     "id": "rite:moonstep",
     "what": "start",
     "step": 0
    },
    {
-    "t": 90.4,
+    "t": 90.2,
     "id": "rite:moonstep",
     "what": "step",
     "step": 1
    },
    {
-    "t": 90.9,
+    "t": 90.6,
     "id": "rite:moonstep",
     "what": "start",
     "step": 1
    },
    {
-    "t": 90.9,
+    "t": 90.6,
     "id": "rite:moonstep",
     "what": "show",
     "step": 1,
     "words": "At the water's edge, tap Cast."
    },
    {
-    "t": 91.1,
+    "t": 90.8,
     "id": "rite:moonstep",
     "what": "step",
     "step": 2
    },
    {
-    "t": 91.1,
+    "t": 90.8,
     "id": "rite:moonstep",
     "what": "show",
     "step": 2,
     "words": "Walk out onto the water: for a while it bears her like stone."
    },
    {
-    "t": 91.5,
+    "t": 91.3,
     "id": "rite:moonstep",
     "what": "step",
     "step": 3
    },
    {
-    "t": 91.5,
+    "t": 91.3,
     "id": "rite:moonstep",
     "what": "done"
    },
    {
-    "t": 92.7,
+    "t": 92.5,
     "id": "barStop",
     "what": "start",
     "step": 0
    },
    {
-    "t": 92.7,
+    "t": 92.5,
     "id": "barStop",
     "what": "show",
     "step": 0,
     "words": "On Home Isle the bar stops at level 3: light the great altar to grow, and it asks for three rites."
    },
    {
-    "t": 92.9,
+    "t": 92.6,
     "id": "barStop",
     "what": "step",
     "step": 1
    },
    {
-    "t": 92.9,
+    "t": 92.6,
     "id": "barStop",
     "what": "done"
    },
    {
-    "t": 92.9,
+    "t": 92.6,
     "id": "rite:starfold",
     "what": "start",
     "step": 0
    },
    {
-    "t": 92.9,
+    "t": 92.6,
     "id": "rite:starfold",
     "what": "step",
     "step": 1
    },
    {
-    "t": 92.9,
+    "t": 92.6,
     "id": "rite:starfold",
     "what": "show",
     "step": 1,
     "words": "Tap Cast: she folds a few steps of space and appears ahead."
    },
    {
-    "t": 92.9,
+    "t": 92.7,
     "id": "rite:starfold",
     "what": "step",
     "step": 2
    },
    {
-    "t": 92.9,
+    "t": 92.7,
     "id": "rite:starfold",
     "what": "done"
    },
    {
-    "t": 93.4,
+    "t": 93.2,
     "id": "great",
     "what": "start",
     "step": 0
    },
    {
-    "t": 93.4,
+    "t": 93.2,
     "id": "great",
     "what": "show",
     "step": 0,
     "words": "The great altar: tap the button to stand your candles in its holders."
    },
    {
-    "t": 93.9,
+    "t": 93.7,
     "id": "great",
     "what": "step",
     "step": 1
    },
    {
-    "t": 93.9,
+    "t": 93.7,
     "id": "great",
     "what": "step",
     "step": 2
    },
    {
-    "t": 93.9,
+    "t": 93.7,
     "id": "great",
     "what": "done"
    },
    {
-    "t": 93.9,
+    "t": 93.7,
     "id": "greatLit",
     "what": "start",
     "step": 0
    },
    {
-    "t": 93.9,
+    "t": 93.7,
     "id": "greatLit",
     "what": "show",
     "step": 0,
     "words": "Your altar has grown to 6 places and 4 candles, and three candles can now stand together as one."
    },
    {
-    "t": 94.1,
+    "t": 93.8,
     "id": "greatLit",
     "what": "step",
     "step": 1
    },
    {
-    "t": 94.1,
+    "t": 93.8,
     "id": "greatLit",
     "what": "show",
     "step": 1,
     "words": "The wind has eased on the island's north-east edge: that is the way out."
    },
    {
-    "t": 94.1,
+    "t": 93.9,
     "id": "greatLit",
     "what": "step",
     "step": 2
    },
    {
-    "t": 94.1,
+    "t": 93.9,
     "id": "greatLit",
     "what": "done"
    },
    {
-    "t": 95.8,
+    "t": 95.5,
     "id": "island",
     "what": "start",
     "step": 0
    },
    {
-    "t": 95.8,
+    "t": 95.5,
     "id": "island",
     "what": "show",
     "step": 0,
     "words": "Look up: high above the Sky Garden an island glimmers gold, and something waits on it."
    },
    {
-    "t": 96,
+    "t": 95.8,
     "id": "island",
     "what": "step",
     "step": 1
    },
    {
-    "t": 96,
+    "t": 95.8,
     "id": "island",
     "what": "step",
     "step": 2
    },
    {
-    "t": 96,
+    "t": 95.8,
     "id": "island",
     "what": "show",
     "step": 2,
     "words": "Pick Threadbridge beside Cast."
    },
    {
-    "t": 96.1,
+    "t": 95.9,
     "id": "island",
     "what": "step",
     "step": 3
    },
    {
-    "t": 96.1,
+    "t": 95.9,
     "id": "island",
     "what": "show",
     "step": 3,
     "words": "Three bridges take Kore there: Jump, Jump again, Cast near the top, wait on the bridge for Cast to light, and again."
    },
    {
-    "t": 117.7,
+    "t": 117.5,
     "id": "island",
     "what": "step",
     "step": 4
    },
    {
-    "t": 117.7,
+    "t": 117.5,
     "id": "island",
     "what": "done"
    },
    {
-    "t": 117.8,
+    "t": 117.6,
     "id": "take",
     "what": "start",
     "step": 0
    },
    {
-    "t": 117.8,
+    "t": 117.6,
     "id": "take",
     "what": "show",
     "step": 0,
     "words": "Something waits here: tap Take."
    },
    {
-    "t": 118,
+    "t": 117.8,
     "id": "take",
     "what": "step",
     "step": 1
    },
    {
-    "t": 118,
+    "t": 117.8,
     "id": "take",
     "what": "done"
    },
    {
-    "t": 118.8,
+    "t": 118.6,
     "id": "wayOut",
     "what": "start",
     "step": 0
    },
    {
-    "t": 118.8,
+    "t": 118.6,
     "id": "wayOut",
     "what": "show",
     "step": 0,
     "words": "The wind has eased here: from the shore, Jump, Jump again, and glide out over the sea."
    },
    {
-    "t": 121.7,
+    "t": 121.5,
     "id": "wayOut",
     "what": "step",
     "step": 1
    },
    {
-    "t": 121.7,
+    "t": 121.5,
     "id": "wayOut",
     "what": "done"
    }
@@ -1467,31 +1467,31 @@
  },
  "gaps": [
   [
-   21.60000000000001,
-   96.1,
-   117.7
+   21.599999999999994,
+   95.9,
+   117.5
   ],
   [
-   17.6,
-   31,
+   17.700000000000003,
+   30.9,
    48.6
   ],
   [
-   15.5,
-   14.7,
-   30.2
+   15.600000000000001,
+   14.5,
+   30.1
   ],
   [
-   10.599999999999994,
-   61,
-   71.6
+   10.5,
+   60.8,
+   71.3
   ],
   [
-   8.399999999999999,
-   50.5,
-   58.9
+   8.5,
+   50.2,
+   58.7
   ]
  ],
- "seconds": 118,
+ "seconds": 126,
  "summary": "15 of 15 checks pass"
 }

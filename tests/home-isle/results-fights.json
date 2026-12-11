@@ -1,0 +1,525 @@
+{
+ "checks": [
+  {
+   "name": "walking (keys held, rate raised 40 times for the test), a random encounter after 10 m: []",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "snarls",
+    "foes": [],
+    "heroes": [],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 0,
+     "walked": 10,
+     "n": 1,
+     "log": [
+      {
+       "kind": "snarls",
+       "at": [
+        -60,
+        30
+       ],
+       "walked": 10,
+       "t": 1.7333333333333354
+      }
+     ]
+    },
+    "wraith": {
+     "state": "dormant",
+     "beaten": false,
+     "x": 130,
+     "z": 93
+    }
+   }
+  },
+  {
+   "name": "won by 6 taps (Io and Kore both cast: ['io', 'kore']); back at the same spot (0.000 m off)",
+   "pass": true,
+   "got": {
+    "taps": 6,
+    "acts": [
+     {
+      "t": 2.966666666666666,
+      "what": "spell",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 1",
+      "dmg": 45
+     },
+     {
+      "t": 5.899999999999989,
+      "what": "spell",
+      "who": "kore",
+      "id": "jestSparks",
+      "at": "Snarl 1",
+      "dmg": 126
+     },
+     {
+      "t": 12.299999999999967,
+      "what": "spell",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 2",
+      "dmg": 45
+     },
+     {
+      "t": 14.866666666666625,
+      "what": "spell",
+      "who": "kore",
+      "id": "jestSparks",
+      "at": "Snarl 2",
+      "dmg": 126
+     }
+    ],
+    "result": "won",
+    "events": [
+     {
+      "t": 1.7333333333333354,
+      "what": "start",
+      "kind": "snarls"
+     },
+     {
+      "t": 2.666666666666667,
+      "what": "menu",
+      "who": "io"
+     },
+     {
+      "t": 2.966666666666666,
+      "what": "act",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 1"
+     },
+     {
+      "t": 2.966666666666666,
+      "what": "spell",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 1",
+      "dmg": 45
+     },
+     {
+      "t": 5.566666666666657,
+      "what": "menu",
+      "who": "kore"
+     },
+     {
+      "t": 5.899999999999989,
+      "what": "act",
+      "who": "kore",
+      "id": "jestSparks",
+      "at": "Snarl 1"
+     },
+     {
+      "t": 5.899999999999989,
+      "what": "spell",
+      "who": "kore",
+      "id": "jestSparks",
+      "at": "Snarl 1",
+      "dmg": 126
+     },
+     {
+      "t": 6.566666666666653,
+      "what": "cut",
+      "who": "Snarl 1"
+     },
+     {
+      "t": 11.166666666666638,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 5.5,
+      "by": "Snarl 2"
+     },
+     {
+      "t": 12.1333333333333,
+      "what": "menu",
+      "who": "io"
+     },
+     {
+      "t": 12.299999999999967,
+      "what": "act",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 2"
+     },
+     {
+      "t": 12.299999999999967,
+      "what": "spell",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl 2",
+      "dmg": 45
+     },
+     {
+      "t": 14.699999999999958,
+      "what": "menu",
+      "who": "kore"
+     },
+     {
+      "t": 14.866666666666625,
+      "what": "act",
+      "who": "kore",
+      "id": "jestSparks",
+      "at": "Snarl 2"
+     },
+     {
+      "t": 14.866666666666625,
+      "what": "spell",
+      "who": "kore",
+      "id": "jestSparks",
+      "at": "Snarl 2",
+      "dmg": 126
+     },
+     {
+      "t": 15.566666666666622,
+      "what": "cut",
+      "who": "Snarl 2"
+     },
+     {
+      "t": 19.066666666666773,
+      "what": "end",
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a snarl cut loose gives 8 XP each (xp.json cutSnarl): 2 given",
+   "pass": true,
+   "got": [
+    {
+     "t": 6.566666666666653,
+     "what": "cutSnarl",
+     "xp": 8,
+     "kept": 0,
+     "total": 180,
+     "level": 3,
+     "why": "Snarl 1"
+    },
+    {
+     "t": 15.566666666666622,
+     "what": "cutSnarl",
+     "xp": 8,
+     "kept": 0,
+     "total": 180,
+     "level": 3,
+     "why": "Snarl 2"
+    }
+   ]
+  },
+  {
+   "name": "Run (one try in two): 1 tries, the fight ends \"fled\"",
+   "pass": true,
+   "got": [
+    {
+     "t": 26.033333333333786,
+     "what": "run",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "lost (both at 1 light against three snarls): \"lost\"; both woke at the start, light [100, 100]",
+   "pass": true,
+   "got": {
+    "t": 38.16666666666706,
+    "what": "woke",
+    "at": "the start"
+   }
+  },
+  {
+   "name": "the Blight Wraith: rose as the witches came within 40 m, the staged fight won by 13 taps in 68 s of play (threads snapped: 4)",
+   "pass": true,
+   "got": {
+    "taps": 13,
+    "result": "won",
+    "seconds": 68.1,
+    "threads": [
+     {
+      "t": 64.09999999999893,
+      "what": "thread",
+      "left": 3
+     },
+     {
+      "t": 80.399999999998,
+      "what": "thread",
+      "left": 2
+     },
+     {
+      "t": 93.29999999999727,
+      "what": "thread",
+      "left": 1
+     },
+     {
+      "t": 107.19999999999648,
+      "what": "thread",
+      "left": 0
+     }
+    ],
+    "acts": 19,
+    "hurts": 6
+   }
+  },
+  {
+   "name": "the great altar asks for it before (\"The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.\") and not after (\"The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.\")",
+   "pass": true,
+   "got": [
+    "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.",
+    "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame."
+   ]
+  },
+  {
+   "name": "triangles drawn in the fights (Phone): at most 1.83 M (17 samples)",
+   "pass": true,
+   "got": [
+    1707264,
+    1672301,
+    1692679,
+    1686160,
+    1764001,
+    1781432,
+    1762372,
+    1781432,
+    1788308,
+    1798716,
+    1792937,
+    1798716,
+    1798716,
+    1798716,
+    1829393,
+    1829393,
+    1829393
+   ]
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "saved: the wraith cut loose (True, in the save: True); opened again it stays cut loose and the great altar no longer asks for it (The great altar stands dark. It asks for level 3. 2 holders stand empty. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.)",
+   "pass": true,
+   "got": [
+    {
+     "beaten": true,
+     "saved": true
+    },
+    {
+     "beaten": true,
+     "shown": false,
+     "state": "dormant",
+     "line": "The great altar stands dark. It asks for level 3. 2 holders stand empty. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame."
+    }
+   ]
+  },
+  {
+   "name": "0 page errors (saving run)",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "first": {
+  "taps": 6,
+  "acts": [
+   {
+    "t": 2.966666666666666,
+    "what": "spell",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 1",
+    "dmg": 45
+   },
+   {
+    "t": 5.899999999999989,
+    "what": "spell",
+    "who": "kore",
+    "id": "jestSparks",
+    "at": "Snarl 1",
+    "dmg": 126
+   },
+   {
+    "t": 12.299999999999967,
+    "what": "spell",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 2",
+    "dmg": 45
+   },
+   {
+    "t": 14.866666666666625,
+    "what": "spell",
+    "who": "kore",
+    "id": "jestSparks",
+    "at": "Snarl 2",
+    "dmg": 126
+   }
+  ],
+  "result": "won",
+  "events": [
+   {
+    "t": 1.7333333333333354,
+    "what": "start",
+    "kind": "snarls"
+   },
+   {
+    "t": 2.666666666666667,
+    "what": "menu",
+    "who": "io"
+   },
+   {
+    "t": 2.966666666666666,
+    "what": "act",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 1"
+   },
+   {
+    "t": 2.966666666666666,
+    "what": "spell",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 1",
+    "dmg": 45
+   },
+   {
+    "t": 5.566666666666657,
+    "what": "menu",
+    "who": "kore"
+   },
+   {
+    "t": 5.899999999999989,
+    "what": "act",
+    "who": "kore",
+    "id": "jestSparks",
+    "at": "Snarl 1"
+   },
+   {
+    "t": 5.899999999999989,
+    "what": "spell",
+    "who": "kore",
+    "id": "jestSparks",
+    "at": "Snarl 1",
+    "dmg": 126
+   },
+   {
+    "t": 6.566666666666653,
+    "what": "cut",
+    "who": "Snarl 1"
+   },
+   {
+    "t": 11.166666666666638,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 5.5,
+    "by": "Snarl 2"
+   },
+   {
+    "t": 12.1333333333333,
+    "what": "menu",
+    "who": "io"
+   },
+   {
+    "t": 12.299999999999967,
+    "what": "act",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 2"
+   },
+   {
+    "t": 12.299999999999967,
+    "what": "spell",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl 2",
+    "dmg": 45
+   },
+   {
+    "t": 14.699999999999958,
+    "what": "menu",
+    "who": "kore"
+   },
+   {
+    "t": 14.866666666666625,
+    "what": "act",
+    "who": "kore",
+    "id": "jestSparks",
+    "at": "Snarl 2"
+   },
+   {
+    "t": 14.866666666666625,
+    "what": "spell",
+    "who": "kore",
+    "id": "jestSparks",
+    "at": "Snarl 2",
+    "dmg": 126
+   },
+   {
+    "t": 15.566666666666622,
+    "what": "cut",
+    "who": "Snarl 2"
+   },
+   {
+    "t": 19.066666666666773,
+    "what": "end",
+    "result": "won"
+   }
+  ]
+ },
+ "wraith": {
+  "taps": 13,
+  "result": "won",
+  "seconds": 68.1,
+  "threads": [
+   {
+    "t": 64.09999999999893,
+    "what": "thread",
+    "left": 3
+   },
+   {
+    "t": 80.399999999998,
+    "what": "thread",
+    "left": 2
+   },
+   {
+    "t": 93.29999999999727,
+    "what": "thread",
+    "left": 1
+   },
+   {
+    "t": 107.19999999999648,
+    "what": "thread",
+    "left": 0
+   }
+  ],
+  "acts": 19,
+  "hurts": 6
+ },
+ "tris": [
+  1707264,
+  1672301,
+  1692679,
+  1686160,
+  1764001,
+  1781432,
+  1762372,
+  1781432,
+  1788308,
+  1798716,
+  1792937,
+  1798716,
+  1798716,
+  1798716,
+  1829393,
+  1829393,
+  1829393
+ ],
+ "saved": null,
+ "summary": "12 of 12 checks pass"
+}

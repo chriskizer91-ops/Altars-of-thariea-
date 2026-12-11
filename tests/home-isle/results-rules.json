@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11T04:36:14.310Z",
+ "when": "2026-12-11T14:10:24.610Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -521,6 +521,10 @@
       "what": "rite",
       "id": "votive",
       "line": "Still to do: basin, orrery and votive."
+     },
+     {
+      "what": "wraith",
+      "line": "A Blight Wraith still stands on the island, in the south-east."
      }
     ],
     "canLight": false,
@@ -540,13 +544,14 @@
      "It asks for level 3. 1 holder stands empty.",
      "",
      "",
-     "Still to do: basin, orrery and votive."
+     "Still to do: basin, orrery and votive.",
+     "A Blight Wraith still stands on the island, in the south-east."
     ]
    },
    "want": "refused"
   },
   {
-   "name": "stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: \"Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame.\"",
+   "name": "stage B: at level 3 with one rite of three done it is refused, and says in plain words what is left: \"Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.\"",
    "pass": true,
    "got": [
     {
@@ -558,12 +563,27 @@
      "what": "rite",
      "id": "votive",
      "line": "Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame."
+    },
+    {
+     "what": "wraith",
+     "line": "A Blight Wraith still stands on the island, in the south-east."
     }
    ],
    "want": "two rites left"
   },
   {
-   "name": "at level 3, 3 candles set, the three rites done: flames 10; the great altar can be lit",
+   "name": "step 4: with the three rites done but the Blight Wraith still standing it is refused, and says so: \"A Blight Wraith still stands on the island, in the south-east.\"",
+   "pass": true,
+   "got": [
+    {
+     "what": "wraith",
+     "line": "A Blight Wraith still stands on the island, in the south-east."
+    }
+   ],
+   "want": "wraith asked"
+  },
+  {
+   "name": "at level 3, 3 candles set, the three rites done and the wraith cut loose: flames 10; the great altar can be lit",
    "pass": true,
    "got": [
     10,
@@ -1140,6 +1160,10 @@
     "what": "rite",
     "id": "votive",
     "line": "Still to do: basin, orrery and votive."
+   },
+   {
+    "what": "wraith",
+    "line": "A Blight Wraith still stands on the island, in the south-east."
    }
   ],
   "canLight": false,
@@ -1161,6 +1185,10 @@
     "what": "rite",
     "id": "votive",
     "line": "Still to do: the Rite of the Star Orrery and the Rite of Borrowed Flame."
+   },
+   {
+    "what": "wraith",
+    "line": "A Blight Wraith still stands on the island, in the south-east."
    }
   ],
   "canLight": false,
@@ -1228,5 +1256,5 @@
   }
  },
  "saveSize": 821,
- "summary": "67 of 67 checks pass"
+ "summary": "68 of 68 checks pass"
 }

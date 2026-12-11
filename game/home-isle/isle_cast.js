@@ -85,7 +85,7 @@ export class IsleCast {
     const id = this.current(); if (!id) { this.g.say('Nothing to cast yet.', 2000); return null; }
     w.cd = w.cd || {}; if (w.cd.cast > 0) return null;
     const A = this.R.D.abilities[id], fwd = V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)), from = w.pos.clone().add(V3(0, 1.35, 0)).addScaledVector(fwd, 0.45);
-    let say = null;
+    let say = null; this.lastTgt = null;
     if (A.kind === 'field') {
       if (A.fromGround && !w.ground) { this.g.say(`${A.name} rises only from the ground under her feet.`, 2400); return null; }      // Dec 9: a proposal (abilities.json)
       if (A.fromGround === 'land' && this.onBridge(w)) { this.g.say(`${A.name} rises only from the land, not from a bridge of thread.`, 2600); return null; }      // Dec 10: a proposal (abilities.json)
@@ -95,11 +95,11 @@ export class IsleCast {
       if (A.lifts) w.lifted = true;      // Dec 10: carried by her own wind or vine (no bridge until she stands again)
     }
     else if (id === 'jestSparks') {
-      w.cd.cast = 0.42; const tgt = this.target(w, fwd);
+      w.cd.cast = 0.42; const tgt = this.lastTgt = this.target(w, fwd);
       for (let k = -1; k <= 1; k++) { const base = (tgt ? tgt.point().sub(from).normalize() : fwd.clone()); base.applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize();
         this.bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: tgt, owner: w, radius: 0.7, spell: id }); }
     } else if (A.kind === 'spell') {
-      w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
+      w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.lastTgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
       const d = tgt ? tgt.point().sub(from).normalize() : fwd.clone();
       this.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: c1, color2: c2, target: tgt, owner: w, spell: id });
     } else if (id === 'mirage') {
@@ -116,7 +116,7 @@ export class IsleCast {
     { const L = this.g.lessons; if (L) { L.emit('castAny'); L.emit('cast:' + id); if (!w.ground) L.emit('castAir:' + id); } }      // (step 3e: for the lessons)
     // the first time: what it is and what it does, in one clear line
     const key = w.kind + ':' + id;
-    if (!this.told[key]) { this.told[key] = 1; this.g.say(`${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}). ${A.text || ''}${A.kind === 'spell' ? ' Here it kindles a shrine it strikes.' : ''}`, 5200); }
+    if (!this.told[key]) { this.told[key] = 1; this.g.say(`${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}). ${A.text || ''}${A.kind === 'spell' && this.lastTgt && this.lastTgt.altar ? ' Here it kindles a shrine it strikes.' : ''}`, 5200); }
     else if (say) this.g.say(say, 3200);
     return id;
   }

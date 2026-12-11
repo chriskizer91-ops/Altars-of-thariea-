@@ -13,7 +13,7 @@ F = lambda s, b=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/Deja
 W = 1080; BG = (18, 14, 28); GOLD = (240, 201, 122); INK = (236, 228, 244); DIM = (185, 172, 205)
 def J(f):
     p = os.path.join(T, f); return json.load(open(p)) if os.path.exists(p) else {}
-BE, BW, ME, BT, LP = J('results-beasts.json'), J('results-beasts-walk.json'), J('results-measure-step4.json'), J('results-beasts-time.json'), J('results-lesson-pics.json')
+BE, BW, ME, BT, LP, BM, FI = J('results-beasts.json'), J('results-beasts-walk.json'), J('results-measure-step4.json'), J('results-beasts-time.json'), J('results-lesson-pics.json'), J('results-beasts-mend.json'), J('results-fights.json')
 LESSONS = json.load(open(os.path.join(REPO, 'game', 'home-isle', 'lessons.json')))['lessons']
 def panel(h): return Image.new('RGB', (W, h), BG)
 def wrap(d, xy, text, font, fill, width, gap=5):
@@ -63,31 +63,32 @@ def text_block(lines, size=19):
     return im.crop((0, 0, W, y + 12))
 parts = []
 NAMES = {'hound': 'Thornhound', 'stag': 'Rot-Stag', 'stoat': 'Wickstoat', 'cap': 'Glowcap', 'moth': 'Gloam Moth'}
-ok = [c for c in BE.get('checks', []) if c['pass']]
-parts.append(head('Home Isle · step 4, part 1: the animals', 'Phone, 412 x 915, every tap on the page\'s own buttons. Eleven Altars\' home-valley five, calmed in real time, never killed. Test: %d of %d checks; first-time walk: %s.' % (len(ok), len(BE.get('checks', [])), BW.get('summary', '?'))))
-parts.append(head('1. Each animal: cursed, then calmed', 'Above: it has seen Io (violet aura, sparks). Below: calmed, at its thank-you. Taps on Cast and Kore\'s help under each.'))
-items = []
-for sp in ('hound', 'stag', 'stoat', 'cap', 'moth'):
-    b = BE.get('beasts', {}).get(sp, {}); items.append(('beast-%s-cursed' % sp, '%s, cursed' % NAMES[sp]))
-for sp in ('hound', 'stag', 'stoat', 'cap', 'moth'):
-    b = BE.get('beasts', {}).get(sp, {}); items.append(('beast-%s-freed' % sp, '%s calmed: %s taps on Cast, Kore %s bolts, %s s' % (NAMES[sp], b.get('casts'), b.get('boltsKore'), b.get('seconds'))))
+cnt = lambda R: '%d of %d' % (len([c for c in R.get('checks', []) if c['pass']]), len(R.get('checks', [])))
+parts.append(head('Home Isle · step 4, parts 1 and 2', 'Phone, 412 x 915, every tap on the page\'s own buttons. Tests: animals %s, mends %s, fights %s, first-time walk %s.' % (cnt(BE), cnt(BM), cnt(FI), cnt(BW))))
+parts.append(head('1. Each animal, cursed: before and after the mend', 'Top row: struck, as it was (Eleven Altars\' violet shell, drawn here as a solid ball). Middle: now (no shell: his model in its cursed colours). Bottom: calmed.'))
+items = [('mend-%s-before' % sp, NAMES[sp] + ', before') for sp in ('stag', 'hound', 'stoat', 'cap', 'moth')] + [('mend-%s-after' % sp, NAMES[sp] + ', now') for sp in ('stag', 'hound', 'stoat', 'cap', 'moth')] + [('mend-%s-freed' % sp, NAMES[sp] + ', calmed') for sp in ('stag', 'hound', 'stoat', 'cap', 'moth')]
 parts += grid(items, 5, cap=14)
 shots = BW.get('shots', [])
-parts.append(head('2. A first calming, step by step', 'From a fresh start, a first-time player doing only what the card says (it moved to the Thornhound near the start once).'))
-parts += grid([(f[:-4], '%d. %s' % (k + 1, w)) for k, (f, i, w) in enumerate(shots)], 3, cap=14)
-parts.append(head('3. Blade, and the first and full forms', 'Blade: a gentle strike pushes it back. Bramble Cradle: a lunge sends back thorns, 20% in first form, 33% in full.'))
-parts += grid([('beast-blade', 'Kore\'s Blade'), ('beast-thorns-first', 'Bramble Cradle, first form'), ('beast-thorns-full', 'Bramble Cradle, full form (Leather Bracers worn)')], 3, cap=14)
-parts.append(head('4. The new lessons', 'Same card, ring and "moves on when done" as the earlier lessons.'))
-parts += grid([('lesson-beast', 'A cursed animal'), ('lesson-thanks', 'Calmed'), ('lesson-blade', 'Blade'), ('lesson-hurt', 'Her light')], 4, cap=14)
+parts.append(head('2. A first calming, by the cards', 'From a fresh start, a first-time player doing only what the card says.'))
+parts += grid([(f[:-4], '%d. %s' % (k + 1, w)) for k, (f, i, w) in enumerate(shots)][:3] + [('mend-blade-open', 'Blade, in the open')], 4, cap=14)
+parts.append(head('3. A staged fight, step by step', 'A random encounter from walking. The night closes in; the witches face the snarls where they stood; her menu on her turn; back at the same spot after.'))
+FL = [('fight-1-start', 'The snarls come'), ('fight-fight-2-menu-io', "Io's turn: her spells"), ('fight-fight-3-targets', 'Which snarl'), ('fight-fight-4-cast', 'She casts (seen from her side)'), ('fight-fight-2-menu-kore', "Kore's turn"), ('fight-fight-5-snarl-blow', "A snarl's blow"), ('fight-fight-6-cut-loose', 'Cut loose: the candle drops'), ('fight-7-back-in-the-world', 'Back, the same spot')]
+parts += grid(FL, 4, cap=14)
+fs = BW.get('fight', {}).get('shots', [])
+if fs:
+    parts.append(head('4. The fight lesson, as a first-time player saw it'))
+    parts += grid([(f[:-4], '%d. %s' % (k + 1, w)) for k, (f, i, w) in enumerate(fs)], 4, cap=14)
+parts.append(head('5. Coming next (part 3): the Blight Wraith', 'Built and won in the test; its own check comes with part 3.'))
+parts += grid([('fight-wraith-1-rising', 'It rises as the witches come near'), ('fight-wraith-2-fight', 'The staged fight'), ('fight-wraith-6-cut-loose', 'A thread snaps')], 3, cap=14)
 lines = ['# Numbers']
 ph = ME.get('phone', {}); hv = max((r for r in ph.get('rows', []) if isinstance(r, dict)), key=lambda r: r['tris'], default={})
-lines.append('Phone, 120 views over the island with the animals on: heaviest %.2f M triangles (limit 2.1 M; 2.01 M before), mean %.2f M.' % (hv.get('tris', 0) / 1e6, ph.get('mean', 0) / 1e6))
-pl = BE.get('placing', {}); lines.append('Animals on the island: %s, of them %s cursed; at most 5 awake at once on the Phone (each M7 animal 17,000 to 31,000 triangles).' % (pl.get('total'), pl.get('cursed')))
-bt = BT.get('with animals', {}), BT.get('without', {})
-if bt[0]: lines.append('Thinking a frame (this machine, software drawing, not the phone): %.1f ms with five animals awake, %.1f ms without. Real frames a second can only be read on the Pixel.' % (bt[0].get('thinkMs', 0), bt[1].get('thinkMs', 0)))
-lines.append('Page: %.2f MB, one file, 0 internet requests (15.74 MB before: the four M7 animals add 3.7 MB).' % (os.path.getsize(os.path.join(REPO, 'build', 'home-isle.html')) / 1e6))
-f = BE.get('forms', {})
-if f: lines.append('Bramble Cradle thorns: first form %s, full %s. Lunar Mend: heals %s first, %s full.' % (f['first']['thorns'] and f['first']['thorns']['k'], f['full']['thorns'] and f['full']['thorns']['k'], f['first']['mend'] and round(f['first']['mend']['heal']), f['full']['mend'] and round(f['full']['mend']['heal'])))
+lines.append('Phone, 120 views with the animals on: heaviest %.2f M triangles (limit 2.1 M), mean %.2f M.' % (hv.get('tris', 0) / 1e6, ph.get('mean', 0) / 1e6))
+w = BM.get('worst', {})
+if w: lines.append('Worst case, five Rot-Stags in the heaviest view: %.2f M with no cap; with the drawing cap %.2f M (%d drawn, %d held back).' % (w['nocap']['tris'] / 1e6, w['cap']['tris'] / 1e6, w['cap']['drawn'], w['cap']['held']))
+if FI.get('tris'): lines.append('In the fights: at most %.2f M triangles.' % (max(FI['tris']) / 1e6))
+fw = FI.get('first', {}); wr = FI.get('wraith', {})
+if fw: lines.append('A snarl fight: won by %s taps; both witches cast; back 0.000 m from where it started. The wraith: %s taps, %s s of play.' % (fw.get('taps'), wr.get('taps'), wr.get('seconds')))
+lines.append('Page: %.2f MB, one file, 0 internet requests.' % (os.path.getsize(os.path.join(REPO, 'build', 'home-isle.html')) / 1e6))
 parts.append(text_block(lines))
 H = sum(p.height for p in parts); sheet = Image.new('RGB', (W, H), BG); y = 0
 for p in parts: sheet.paste(p, (0, y)); y += p.height

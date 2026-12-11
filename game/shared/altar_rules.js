@@ -137,6 +137,7 @@ export function greatState(st, id, done = {}) {
   { const todo = (A.rites || []).filter(r => !(done.rites || []).includes(r)), nm = r => (done.names && done.names[r]) || r;
     const said = todo.map(nm), list = said.length > 1 ? said.slice(0, -1).join(', ') + ' and ' + said[said.length - 1] : said[0];
     todo.forEach((r, k) => missing.push({ what: 'rite', id: r, line: k === todo.length - 1 ? `Still to do: ${list}.` : '' })); }
+  if (A.wraith && !done.wraith) missing.push({ what: 'wraith', line: 'A Blight Wraith still stands on the island, in the south-east.' });      // (step 4: levels.json asks.wraith)
   for (const s of A.shrines || []) if (!(done.shrines || []).includes(s)) missing.push({ what: 'shrine', id: s, line: `A shrine is still to be kindled: ${s}.` });
   return { holders: G.holders, standing: Math.min(G.holders, st.level), missing, canLight: !missing.length && !(st.great || {})[id], lit: !!(st.great || {})[id], gives: G.gives };
 }

@@ -88,6 +88,8 @@ export const PATCHES = [
   // its wall is the island's (the host keeps them in), and its world has no collide (the host may give one)
   ['creatures.js', 'if (S.fly || gh > WL - 0.5) { c.x = nx; c.z = nz; }', 'if (S.fly || gh > (W.wlAt ? W.wlAt(nx, nz) : WL) - 0.5) { c.x = nx; c.z = nz; } /* Altars: the water here, not one level */'],
   ['creatures.js', '{ const ed = edgeD(c.x, c.z); if (ed > 0.95) { c.x *= 0.95 / ed; c.z *= 0.95 / ed; } }', 'if (this.keepIn) this.keepIn(c); else { const ed = edgeD(c.x, c.z); if (ed > 0.95) { c.x *= 0.95 / ed; c.z *= 0.95 / ed; } } /* Altars: the island keeps them in */'],
+  ['creatures.js', "(c.hitT > 0 ? 0.4 : 0) + (c.state === 'windup' ? 0.15 : 0)", "(c.hitT > 0 ? (this.auraHit ?? 0.4) : 0) + (c.state === 'windup' ? (this.auraWindup ?? 0.15) : 0) /* Altars (step 4): the host may soften the flash */"],
+  ['entity.js', 'function buildWraith() {', 'export function buildWraith() { /* Altars (step 4): Home Isle stages the Blight Wraith itself */'],
   ['creatures.js', 'W.collide(p, S.R * 0.6);', 'if (W.collide) W.collide(p, S.R * 0.6); /* Altars */'],
   ['creatures.js', 'const g = Math.max(W.h(c.x, c.z), S.fly ? WL : -99);', 'const g = Math.max(W.h(c.x, c.z), S.fly ? (W.wlAt ? W.wlAt(c.x, c.z) : WL) : -99); /* Altars */'],
   ['landmarks.js', 'y = floorY + 6 + (k % 3) * 1.5;', 'y = Math.min(floorY + 6 + (k % 3) * 1.5, lidY - 4.6); // Altars: under the lid'],

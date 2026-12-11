@@ -203,7 +203,7 @@
     75,
     120
    ],
-   "seconds": 4.1
+   "seconds": 4.2
   },
   "bell": {
    "shrine": "Briar Bell Altar",
@@ -212,7 +212,7 @@
     120,
     165
    ],
-   "seconds": 14.6
+   "seconds": 14.7
   },
   "basin": {
    "shrine": "Glasswater Altar",
@@ -221,7 +221,7 @@
     165,
     180
    ],
-   "seconds": 5.0
+   "seconds": 5.1
   },
   "loom": {
    "shrine": "Weaver's Altar",
@@ -239,7 +239,7 @@
     180,
     180
    ],
-   "seconds": 6.2
+   "seconds": 6.1
   },
   "graft": {
    "shrine": "Alderroot Altar",
@@ -248,7 +248,7 @@
     180,
     180
    ],
-   "seconds": 4.1
+   "seconds": 3.6
   }
  },
  "moonFrom": [

@@ -142,6 +142,15 @@
       "steps": [ { "say": "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little.", "point": "#bBlade", "done": "ev:blade|ok|st:bladeGone" } ] },
     { "id": "hurt", "title": "Her light", "trigger": "ev:hurt",
       "steps": [ { "say": "A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back.", "point": "#light", "done": "ok" } ] },
+    { "id": "fight", "title": "A staged fight", "trigger": "ev:fightStart",
+      "steps": [
+        { "say": "A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up.", "point": "#ffParty", "done": "ev:fightMenu" },
+        { "say": "Pick one of her spells: every spell she has works here.", "point": "#ffMenu button[data-sp]", "done": "ev:fightPick" },
+        { "say": "Pick which snarl it goes at.", "point": "#ffMenu button[data-foe]", "done": "ev:fightAct|st:noTargetList" },
+        { "say": "Then Kore's bar fills: both witches cast. Cut every snarl loose.", "point": "#ffParty", "done": "ev:fightKore|ev:fightEnd|ok" } ] },
+    { "id": "wraith", "title": "The Blight Wraith", "trigger": "ev:wraithStart",
+      "steps": [
+        { "say": "The Blight Wraith: the curse given a body. Spells and blades cut its four threads; keep your light up with Lunar Mend.", "done": "ok|ev:fightEnd" } ] },
     { "id": "wayOut", "title": "The way out", "trigger": "ev:nearWayOut", "oldSave": "st:leftOnce",
       "steps": [ { "say": "The wind has eased here: from the shore, Jump, Jump again, and glide out over the sea.", "point": "#bJump", "done": "ev:glide|st:leftOnce" } ] }
   ]

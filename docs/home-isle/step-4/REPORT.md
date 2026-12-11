@@ -133,3 +133,115 @@ overrule it.
 **Words for Christopher to confirm:** the first new lesson says "A cursed animal: a snarl is gnawing its light." That
 takes the names *snarl* and *the Gnaw* from Eleven Altars' lore; whether those names stand in this game was an open
 question of his.
+
+---
+
+# Home Isle, step 4, part 2 of 4: staged fights, and the mends to part 1 (Dec 11, 2026)
+
+The helper's report, saved by the coordinator, whose own check is at the end. The machine restarted during this run
+and stopped the helper for about six and a half hours; it picked up from its notes.
+
+## Look at these first
+- `home-isle-4-sheet.jpg` (now 1080 x 5,582). Section 1: the five cursed animals before the mend (inside a solid
+  violet ball), now (the animal in its cursed colours), and calmed. Sections 2 to 5: a first calming by the cards, a
+  staged fight step by step, the fight lesson cards, and a first look at the wraith.
+- `build/home-isle.html`: 19.56 MB (15.74 MB before step 4), one file, 0 internet requests.
+- `rules-as-built.md` (now with the drawing cap, the aura, the staged fights and the Blight Wraith); `lessons.md` (38
+  lessons, 93 steps).
+
+## Part 2: staged fights inside the page (the coordinator's choice B)
+- **How a fight starts:** walking can start a fight with snarls at random. The night closes in like an iris, and the
+  fight is staged where the witches stand. Both full-size witches stand side by side, facing 1 to 3 snarls (25% / 50% /
+  25%). Each snarl wears his drip candle; the lore's candle stub has no model.
+- **How turns work:** Coven's turn rule, wait mode. Each has a bar that fills: Io in 3.2 s, Kore in 3.0 s, a snarl in
+  4.2 s. When her bar is full, the fight waits and her menu opens.
+- **What she can choose:** every spell she has, plus Blade and Run (Run works one try in two). Travel spells are shown
+  dimmed.
+- **Snarl numbers:** 120 points of curse; it hits for 9. Starbolt takes off about 36 to 54; Jest Sparks about 156 over
+  three hits.
+- **Winning and losing:** cutting a snarl loose gives 8 XP (new deed `cutSnarl` in `xp.json`). A win puts them back at
+  the exact same spot (0.000 m) and saves. A loss wakes them at a camp altar.
+- **The camera**, following his Dec 7 words: a wide shot from behind and above takes in the whole fight; when a witch
+  casts, the camera looks at her from her side and a little in front, so she is never seen side-on; the witches always
+  face the foes.
+- **Where fights cannot start:** within 45 m of a camp altar, 30 m of a shrine, 60 m of the great altar and 60 m of
+  the start; never during a shrine rite, a lesson, a talk or another fight. After a fight there is a calm stretch of
+  250 m (300 m before the first fight). The rate is one number: `fights.json` `encounter.perMetre` = 0.0012, about one
+  fight every 830 m walked.
+- **The fight lesson:** 4 cards. Step 3 is skipped when there is only one snarl to aim at.
+
+## The mends to part 1
+1. **The violet ball:** the shell is no longer drawn; the animal shows in its cursed colours (`beasts.json`
+   `aura.shown: false`).
+2. **The first-cast line** "Here it kindles a shrine it strikes" shows only when the bolt hits an altar or shrine.
+3. **Blade:** pictures retaken in the open.
+4. **Overwhelmed** 30 m from a camp altar: they wake at that camp altar. **Three animals lunging at once:** tested.
+   **Worst case for triangles** (five Rot-Stags in the heaviest view): 2.17 M with nothing done. New rule: on the
+   Phone, animals are drawn nearest first, and only while the picture stays under 2.1 M (`beasts.json` `drawCap`).
+   With the rule that view is 2.08 M (2 drawn, 3 held back).
+
+## Why the rules test said 62 of 67 after the restart
+The new switch `levels.json` `greatAltars.home.asks.wraith: true`: the great altar now refuses while the wraith
+stands, so the old checks that lit it were refused. Those checks now pass "wraith beaten" when they light the altar,
+and a new check confirms the altar refuses while the wraith stands. No check was weakened. Now 68 of 68.
+
+## Two test changes to know about
+1. **A bug the helper made and fixed:** one edit switched off the button for talking to things nearby. Six earlier
+   tests caught it; fixed; everything rerun.
+2. **A test rate raised:** in `fights.py` the walking check raises the encounter rate for the test only, from 15 times
+   to 40 times (at 15 times a 141 m walk with no fight happens about 8% of the time by chance, and it did once). The
+   game's own rate is unchanged. That test's triangle count had read 0.00 M (read before a frame was drawn); it now
+   reads at most 1.83 M. A separate measure, `fight_tris.py`: 3 snarls at 5 places, wide view and while casting, at
+   most 1.77 M; the wraith fight 1.74 M.
+
+## Tests (all on the final build, one at a time)
+New: fights 12 of 12; beasts 13 of 13; beasts_mend 9 of 9; beasts_walk (first-time walk: calming, then a random fight,
+save, reload) 8 of 8; lesson_pics 44 of 44.
+Earlier: rules 68 of 68; reload 10 of 10; kore 17 of 17; cast_rites 21 of 21; basket 3 of 3; gear 5 of 5; switches 12
+of 12; weave 9 of 9; growth 53 of 53 on the phone and the laptop; save_load 12 of 12; walk3e 15 of 15; landmarks (the
+Drift lands); checks (0 errors). Creatures and fights stay off in tests unless the address asks (`&creatures`,
+`&fights`, `&encounters`).
+
+## Numbers
+Phone triangles out walking: heaviest view 2.02 M, average 1.77 M (120 views, animals on). In fights: at most 1.83 M.
+Frames per second cannot be measured here (software drawing, about 5 in the pictures); thinking time 7.6 ms a frame
+with animals, 7.4 ms without. Card text at least 13 px.
+
+## Calls he can overrule
+Snarl 120 points of curse and 8 XP each; the bar times; the fight camera; not drawing the aura shell; the drawing cap;
+staging fights where the witches stand; the snarl wearing his drip candle; travel spells dimmed in fights.
+
+## Built, waiting for part 3's check: the Blight Wraith
+At the Ember Spire's place, in the south-east. It rises when the witches come within 40 m and starts a staged fight; in
+the test it was won in 13 taps, about 68 s, cutting 4 threads. It stays beaten after a reload. `levels.json`
+`asks.wraith: true` means it must be beaten before the great altar can be lit. The place and the switch are proposals.
+
+## Rough
+- Grass and trees partly hide the Glowcap in its "now" and "calmed" pictures.
+- The candle on a snarl is small and hard to see.
+- On the first fight card, the "itself again +10 XP" line from the calming just before overlaps the card.
+- In the first fight a player has about 4 turns with no lesson card.
+- After a loss the witches wake at a far camp, so the wraith should not start again at once; if they are somehow still
+  near it, it could.
+- Not checked: a real Pixel 7a; real frames per second.
+
+## The coordinator's check (Dec 11, 2026)
+
+- **Looked at the sheet.** The before-and-after row is clear: each cursed animal is now his model in violet, not a
+  ball. The fight screens are uncluttered: names of the foes at the top, one menu, two bars at the bottom.
+- **Ran the rules test myself:** 68 of 68, and read how the helper changed it: the old lighting checks now say "wraith
+  beaten", and one new check confirms the altar refuses while the wraith stands. Nothing was weakened.
+- **Nothing was left running;** the changed files match the helper's list; the four other repos have no changed files.
+- **Opened the page myself** on the Phone setting. Looked at a cursed Rot-Stag from the side: the animal reads, violet
+  over its coat. Started a fight with two snarls where Io stood and won it with the page's own menu: 5 taps, both
+  witches cast, XP 60 to 76 (8 for each snarl), back 0.0 m from where it began, "The snarls are gone. The island is
+  quiet a while." 0 page errors, 0 requests to the internet. Smallest menu text 13 px. Picture:
+  `coordinator-part2-check.jpg`.
+- **One thing I found: the fight camera can end up inside a tree.** My fight began beside a tree, and the wide view was
+  filled with leaves; neither snarl could be seen in the wide view or while Io cast, and Io was cut off at the edge of
+  the screen. Fights are staged where the witches stand, so this will happen in any wood. The helper is asked to mend
+  it before the wraith.
+- **One thing to weigh in part 5:** in my fight Io ended at 99 light of 100 and Kore at 100. Two snarls did no harm
+  worth the name. That is a pace question, with the level bars.
+- **Not re-run by the coordinator:** the random start while walking, Run, losing and waking at camp, the wraith fight,
+  the first-time walk through a calming and a fight, saving, and the earlier tests. Those are the helper's results.

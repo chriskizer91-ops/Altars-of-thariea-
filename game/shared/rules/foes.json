@@ -5,5 +5,6 @@
   "stoat":  { "name": "Wickstoat", "kind": "beast", "curse": 60, "guard": 2, "ward": 3, "elements": { "weak": ["Tide"] } },
   "cap":    { "name": "Glowcap", "kind": "beast", "curse": 50, "guard": 2, "ward": 3, "elements": { "weak": ["Ember"], "absorb": ["Root"] } },
   "moth":   { "name": "Gloam Moth", "kind": "beast", "curse": 45, "guard": 2, "ward": 3, "elements": { "weak": ["Gale"] } },
+  "snarl":  { "name": "Snarl", "kind": "entity", "curse": 120, "guard": 1, "ward": 2, "elements": {} },
   "wraith": { "name": "Blight Wraith", "kind": "entity", "curse": 700, "threads": 4, "guard": 2, "ward": 3, "elements": {} }
 }
