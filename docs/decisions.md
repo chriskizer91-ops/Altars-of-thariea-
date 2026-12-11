@@ -3,6 +3,11 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 11, 2026
+
+- **Fight balance, and virtual play testers (14:01).** Told the Blight Wraith was won with four taps: "Yes fight
+  balancing is extremely important I want the game to be playable there should be scripts for virtual play testers"
+
 ## December 10, 2026
 
 - **Creatures and fights on Home Isle: go (21:43).** Asked whether to put Eleven Altars' home valley six (Rot-Stag,
