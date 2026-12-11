@@ -1,0 +1,777 @@
+{
+ "checks": [
+  {
+   "name": "every one of the five has a cursed one on the island: {'Thornhound': (4, 'start'), 'Rot-Stag': (5, 'start'), 'Glowcap': (8, 'Ember Spire'), 'Gloam Moth': (13, 'Hollow Spire'), 'Wickstoat': (19, 'wild')}",
+   "pass": true,
+   "got": [
+    "hound",
+    "stag",
+    "cap",
+    "moth",
+    "stoat"
+   ]
+  },
+  {
+   "name": "Thornhound: noticed Io, calmed by 1 taps on Cast (Io's bolts 1, Kore helping 12), 4 s; thank-you played; XP 60 -> 80",
+   "pass": true,
+   "got": {
+    "n": 4,
+    "casts": 1,
+    "boltsIo": 1,
+    "boltsKore": 12,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      35
+     ],
+     [
+      "kore",
+      "jestSparks",
+      10
+     ]
+    ],
+    "seconds": 4.5,
+    "xp": [
+     60,
+     80
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 4.133333333333328
+     },
+     "active": true,
+     "state": "peace",
+     "d": 3.114066805853497
+    }
+   }
+  },
+  {
+   "name": "Rot-Stag: noticed Io, calmed by 2 taps on Cast (Io's bolts 2, Kore helping 3), 6 s; thank-you played; XP 80 -> 90",
+   "pass": true,
+   "got": {
+    "n": 5,
+    "casts": 2,
+    "boltsIo": 2,
+    "boltsKore": 3,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      30
+     ],
+     [
+      "io",
+      "starbolt",
+      35
+     ],
+     [
+      "kore",
+      "jestSparks",
+      10
+     ]
+    ],
+    "seconds": 5.5,
+    "xp": [
+     80,
+     90
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 4.699999999999993
+     },
+     "active": true,
+     "state": "peace",
+     "d": 3.153481929041767
+    }
+   }
+  },
+  {
+   "name": "Wickstoat: noticed Io, calmed by 1 taps on Cast (Io's bolts 1, Kore helping 3), 5 s; thank-you played; XP 90 -> 100",
+   "pass": true,
+   "got": {
+    "n": 19,
+    "casts": 1,
+    "boltsIo": 1,
+    "boltsKore": 3,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      35
+     ],
+     [
+      "kore",
+      "jestSparks",
+      10
+     ]
+    ],
+    "seconds": 4.9,
+    "xp": [
+     90,
+     100
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 4.466666666666661
+     },
+     "active": true,
+     "state": "peace",
+     "d": 3.1380424273635903
+    }
+   }
+  },
+  {
+   "name": "Glowcap: noticed Io, calmed by 1 taps on Cast (Io's bolts 1, Kore helping 3), 6 s; thank-you played; XP 100 -> 110",
+   "pass": true,
+   "got": {
+    "n": 8,
+    "casts": 1,
+    "boltsIo": 1,
+    "boltsKore": 3,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      35
+     ],
+     [
+      "kore",
+      "jestSparks",
+      10
+     ]
+    ],
+    "seconds": 6.5,
+    "xp": [
+     100,
+     110
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 6.133333333333321
+     },
+     "active": true,
+     "state": "peace",
+     "d": 5.039057506752856
+    }
+   }
+  },
+  {
+   "name": "Gloam Moth: noticed Io, calmed by 2 taps on Cast (Io's bolts 1, Kore helping 8), 6 s; thank-you played; XP 110 -> 130",
+   "pass": true,
+   "got": {
+    "n": 13,
+    "casts": 2,
+    "boltsIo": 1,
+    "boltsKore": 8,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      30
+     ],
+     [
+      "kore",
+      "jestSparks",
+      10
+     ]
+    ],
+    "seconds": 5.5,
+    "xp": [
+     110,
+     130
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 4.899999999999992
+     },
+     "active": true,
+     "state": "peace",
+     "d": 1.7914861212266942
+    }
+   }
+  },
+  {
+   "name": "a Thornhound's lunge that lands takes 10.0 of Io's 100 light (Eleven Altars' 11, through her Guard)",
+   "pass": true,
+   "got": {
+    "t": 35.63333333333387,
+    "what": "hurt",
+    "who": "io",
+    "sp": "hound",
+    "light": 10
+   }
+  },
+  {
+   "name": "Blade shows only with a cursed animal near (True); Kore's strike: curse 55.0 -> 48.4, pushed from 1.7 to 3.3 m",
+   "pass": true,
+   "got": [
+    55,
+    48.4,
+    1.6943421239811585,
+    3.314536874882549
+   ]
+  },
+  {
+   "name": "Lunar Mend: first form heals 228, full form 380 (Coven's 380 x 0.6); the witches' light holds [100, 140] at this level, so from 5% both fill them (+[95, 95]%)",
+   "pass": true,
+   "got": [
+    {
+     "t": 36.00000000000052,
+     "what": "mend",
+     "form": "first",
+     "heal": 228,
+     "got": [
+      95,
+      95
+     ],
+     "max": [
+      100,
+      140
+     ]
+    },
+    {
+     "t": 39.56666666666698,
+     "what": "mend",
+     "form": "full",
+     "heal": 380,
+     "got": [
+      95,
+      95
+     ],
+     "max": [
+      100,
+      140
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bramble Cradle: a lunge sends back 0.198 of its blow as calming in first form, 0.33 in full",
+   "pass": true,
+   "got": [
+    {
+     "t": 39.400000000000325,
+     "what": "thorns",
+     "k": 0.198,
+     "calm": 2.2
+    },
+    {
+     "t": 42.400000000000155,
+     "what": "thorns",
+     "k": 0.33,
+     "calm": 3.6
+    }
+   ]
+  },
+  {
+   "name": "awake at once on the Phone: at most 5 (now 5, drawn 3)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "beasts": {
+  "hound": {
+   "n": 4,
+   "casts": 1,
+   "boltsIo": 1,
+   "boltsKore": 12,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     35
+    ],
+    [
+     "kore",
+     "jestSparks",
+     10
+    ]
+   ],
+   "seconds": 4.5,
+   "xp": [
+    60,
+    80
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 4.133333333333328
+    },
+    "active": true,
+    "state": "peace",
+    "d": 3.114066805853497
+   }
+  },
+  "stag": {
+   "n": 5,
+   "casts": 2,
+   "boltsIo": 2,
+   "boltsKore": 3,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     30
+    ],
+    [
+     "io",
+     "starbolt",
+     35
+    ],
+    [
+     "kore",
+     "jestSparks",
+     10
+    ]
+   ],
+   "seconds": 5.5,
+   "xp": [
+    80,
+    90
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 4.699999999999993
+    },
+    "active": true,
+    "state": "peace",
+    "d": 3.153481929041767
+   }
+  },
+  "stoat": {
+   "n": 19,
+   "casts": 1,
+   "boltsIo": 1,
+   "boltsKore": 3,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     35
+    ],
+    [
+     "kore",
+     "jestSparks",
+     10
+    ]
+   ],
+   "seconds": 4.9,
+   "xp": [
+    90,
+    100
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 4.466666666666661
+    },
+    "active": true,
+    "state": "peace",
+    "d": 3.1380424273635903
+   }
+  },
+  "cap": {
+   "n": 8,
+   "casts": 1,
+   "boltsIo": 1,
+   "boltsKore": 3,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     35
+    ],
+    [
+     "kore",
+     "jestSparks",
+     10
+    ]
+   ],
+   "seconds": 6.5,
+   "xp": [
+    100,
+    110
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 6.133333333333321
+    },
+    "active": true,
+    "state": "peace",
+    "d": 5.039057506752856
+   }
+  },
+  "moth": {
+   "n": 13,
+   "casts": 2,
+   "boltsIo": 1,
+   "boltsKore": 8,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     30
+    ],
+    [
+     "kore",
+     "jestSparks",
+     10
+    ]
+   ],
+   "seconds": 5.5,
+   "xp": [
+    110,
+    130
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 4.899999999999992
+    },
+    "active": true,
+    "state": "peace",
+    "d": 1.7914861212266942
+   }
+  }
+ },
+ "placing": {
+  "total": 28,
+  "cursed": 22,
+  "calmed": 0,
+  "awake": 5,
+  "drawn": 0
+ },
+ "list": [
+  {
+   "n": 0,
+   "sp": "stag",
+   "x": 15,
+   "z": 155,
+   "cursed": false,
+   "where": "start"
+  },
+  {
+   "n": 1,
+   "sp": "moth",
+   "x": 21,
+   "z": 151,
+   "cursed": false,
+   "where": "start"
+  },
+  {
+   "n": 2,
+   "sp": "cap",
+   "x": 27,
+   "z": 147,
+   "cursed": false,
+   "where": "start"
+  },
+  {
+   "n": 3,
+   "sp": "stoat",
+   "x": 33,
+   "z": 143,
+   "cursed": false,
+   "where": "start"
+  },
+  {
+   "n": 4,
+   "sp": "hound",
+   "x": -30,
+   "z": 120,
+   "cursed": true,
+   "where": "start"
+  },
+  {
+   "n": 5,
+   "sp": "stag",
+   "x": 45,
+   "z": 105,
+   "cursed": true,
+   "where": "start"
+  },
+  {
+   "n": 6,
+   "sp": "hound",
+   "x": 120,
+   "z": 98,
+   "cursed": true,
+   "where": "Ember Spire"
+  },
+  {
+   "n": 7,
+   "sp": "hound",
+   "x": 124,
+   "z": 77,
+   "cursed": true,
+   "where": "Ember Spire"
+  },
+  {
+   "n": 8,
+   "sp": "cap",
+   "x": 147,
+   "z": 109,
+   "cursed": true,
+   "where": "Ember Spire"
+  },
+  {
+   "n": 9,
+   "sp": "hound",
+   "x": 132,
+   "z": 83,
+   "cursed": true,
+   "where": "Ember Spire"
+  },
+  {
+   "n": 10,
+   "sp": "hound",
+   "x": -129,
+   "z": 75,
+   "cursed": true,
+   "where": "Hollow Spire"
+  },
+  {
+   "n": 11,
+   "sp": "hound",
+   "x": -167,
+   "z": 78,
+   "cursed": true,
+   "where": "Hollow Spire"
+  },
+  {
+   "n": 12,
+   "sp": "hound",
+   "x": -153,
+   "z": 82,
+   "cursed": true,
+   "where": "Hollow Spire"
+  },
+  {
+   "n": 13,
+   "sp": "moth",
+   "x": -128,
+   "z": 84,
+   "cursed": true,
+   "where": "Hollow Spire"
+  },
+  {
+   "n": 14,
+   "sp": "hound",
+   "x": 47,
+   "z": -158,
+   "cursed": true,
+   "where": "Tide Spire"
+  },
+  {
+   "n": 15,
+   "sp": "hound",
+   "x": 33,
+   "z": -143,
+   "cursed": true,
+   "where": "Tide Spire"
+  },
+  {
+   "n": 16,
+   "sp": "hound",
+   "x": 45,
+   "z": -147,
+   "cursed": true,
+   "where": "Tide Spire"
+  },
+  {
+   "n": 17,
+   "sp": "moth",
+   "x": 60,
+   "z": -155,
+   "cursed": true,
+   "where": "Tide Spire"
+  },
+  {
+   "n": 18,
+   "sp": "stag",
+   "x": -24,
+   "z": 106,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 19,
+   "sp": "stoat",
+   "x": 98,
+   "z": -224,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 20,
+   "sp": "stag",
+   "x": 125,
+   "z": 88,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 21,
+   "sp": "hound",
+   "x": -194,
+   "z": 61,
+   "cursed": false,
+   "where": "wild"
+  },
+  {
+   "n": 22,
+   "sp": "stag",
+   "x": -11,
+   "z": 316,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 23,
+   "sp": "cap",
+   "x": -227,
+   "z": 150,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 24,
+   "sp": "stag",
+   "x": -202,
+   "z": 262,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 25,
+   "sp": "moth",
+   "x": -162,
+   "z": -25,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 26,
+   "sp": "moth",
+   "x": 308,
+   "z": 11,
+   "cursed": true,
+   "where": "wild"
+  },
+  {
+   "n": 27,
+   "sp": "moth",
+   "x": -143,
+   "z": -30,
+   "cursed": false,
+   "where": "wild"
+  }
+ ],
+ "teachers": {
+  "lunarMend": [
+   "lilacBlossom"
+  ]
+ },
+ "formNow": {
+  "first": {
+   "lunarMend": "first",
+   "brambleCradle": "first"
+  },
+  "full": {
+   "lunarMend": "full",
+   "brambleCradle": "full"
+  }
+ },
+ "forms": {
+  "first": {
+   "mend": {
+    "t": 36.00000000000052,
+    "what": "mend",
+    "form": "first",
+    "heal": 228,
+    "got": [
+     95,
+     95
+    ],
+    "max": [
+     100,
+     140
+    ]
+   },
+   "thorns": {
+    "t": 39.400000000000325,
+    "what": "thorns",
+    "k": 0.198,
+    "calm": 2.2
+   }
+  },
+  "full": {
+   "mend": {
+    "t": 39.56666666666698,
+    "what": "mend",
+    "form": "full",
+    "heal": 380,
+    "got": [
+     95,
+     95
+    ],
+    "max": [
+     100,
+     140
+    ]
+   },
+   "thorns": {
+    "t": 42.400000000000155,
+    "what": "thorns",
+    "k": 0.33,
+    "calm": 3.6
+   }
+  }
+ },
+ "end": {
+  "total": 28,
+  "cursed": 15,
+  "calmed": 7,
+  "awake": 5,
+  "drawn": 3
+ },
+ "summary": "13 of 13 checks pass"
+}

@@ -84,6 +84,12 @@ export const PATCHES = [
   // Altars (Home Isle, step 2): the Hidden Library's hanging lanterns stay under its lid (on Home Isle the lid sits at the
   // one-third plateau's top, 14 m, not Eleven Altars' 36 m, so the two higher lanterns would hang inside the rock)
   ['landmarks.js', "if (abs(sin(a * 5 + v.y * 0.7 + seed)) > 0.988 && v.y < -0.8) return ['#c8a8ff', -1.3];", "if (abs(sin(a * 5 + v.y * 0.7 + seed)) > (o.veins || 0.988) && v.y < -0.8) return ['#c8a8ff', -1.3]; // Altars (Dec 10): o.veins: wider glowing veins (finds.json driftGlow)"],
+  // Altars (Home Isle, step 4): Eleven Altars' home-valley creatures on Home Isle: its water is not one level everywhere,
+  // its wall is the island's (the host keeps them in), and its world has no collide (the host may give one)
+  ['creatures.js', 'if (S.fly || gh > WL - 0.5) { c.x = nx; c.z = nz; }', 'if (S.fly || gh > (W.wlAt ? W.wlAt(nx, nz) : WL) - 0.5) { c.x = nx; c.z = nz; } /* Altars: the water here, not one level */'],
+  ['creatures.js', '{ const ed = edgeD(c.x, c.z); if (ed > 0.95) { c.x *= 0.95 / ed; c.z *= 0.95 / ed; } }', 'if (this.keepIn) this.keepIn(c); else { const ed = edgeD(c.x, c.z); if (ed > 0.95) { c.x *= 0.95 / ed; c.z *= 0.95 / ed; } } /* Altars: the island keeps them in */'],
+  ['creatures.js', 'W.collide(p, S.R * 0.6);', 'if (W.collide) W.collide(p, S.R * 0.6); /* Altars */'],
+  ['creatures.js', 'const g = Math.max(W.h(c.x, c.z), S.fly ? WL : -99);', 'const g = Math.max(W.h(c.x, c.z), S.fly ? (W.wlAt ? W.wlAt(c.x, c.z) : WL) : -99); /* Altars */'],
   ['landmarks.js', 'y = floorY + 6 + (k % 3) * 1.5;', 'y = Math.min(floorY + 6 + (k % 3) * 1.5, lidY - 4.6); // Altars: under the lid'],
   // Altars (Home Isle, step 2): two of Eleven Altars' own solid shapes stood in the way of its own stairs, so they could
   // not be walked. Elderhollow: the trunk's wall shape (one radius all the way up) stood across the first twelve

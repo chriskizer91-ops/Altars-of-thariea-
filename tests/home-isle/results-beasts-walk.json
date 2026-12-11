@@ -1,0 +1,252 @@
+{
+ "checks": [
+  {
+   "name": "fresh start, following only the cards: the cursed Thornhound calmed (True); lessons done: ['beast', 'thanks']",
+   "pass": true,
+   "got": {
+    "done": {
+     "move": 1,
+     "jump": 1,
+     "dash": 1,
+     "swap": 1,
+     "altar": "s",
+     "learning": "s",
+     "chooser": 1,
+     "beast": 1,
+     "thanks": 1
+    },
+    "log": [
+     {
+      "t": 6.2,
+      "id": "beast",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 6.2,
+      "id": "beast",
+      "what": "show",
+      "step": 0,
+      "words": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
+     },
+     {
+      "t": 6.7,
+      "id": "beast",
+      "what": "step",
+      "step": 1
+     },
+     {
+      "t": 6.7,
+      "id": "beast",
+      "what": "show",
+      "step": 1,
+      "words": "Keep casting until its curse is gone; Kore helps."
+     },
+     {
+      "t": 7.4,
+      "id": "beast",
+      "what": "step",
+      "step": 2
+     },
+     {
+      "t": 7.4,
+      "id": "beast",
+      "what": "done"
+     },
+     {
+      "t": 7.4,
+      "id": "thanks",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 7.4,
+      "id": "thanks",
+      "what": "show",
+      "step": 0,
+      "words": "Calmed: it comes to make its thank-you, then goes back to its wild life."
+     },
+     {
+      "t": 7.5,
+      "id": "thanks",
+      "what": "step",
+      "step": 1
+     },
+     {
+      "t": 7.5,
+      "id": "thanks",
+      "what": "done"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the cards shown: ['A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it.', 'Keep casting until its curse is gone; Kore helps.', 'Calmed: it comes to make its thank-you, then goes back to its wild life.']",
+   "pass": true,
+   "got": [
+    [
+     "calm-step-1.jpg",
+     "beast",
+     "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
+    ],
+    [
+     "calm-step-2.jpg",
+     "beast",
+     "Keep casting until its curse is gone; Kore helps."
+    ],
+    [
+     "calm-step-3.jpg",
+     "thanks",
+     "Calmed: it comes to make its thank-you, then goes back to its wild life."
+    ]
+   ]
+  },
+  {
+   "name": "the save holds the calmed animals: [4]",
+   "pass": true,
+   "got": [
+    4
+   ]
+  },
+  {
+   "name": "opened again: the calmed animals are still calmed ([4]; before [4])",
+   "pass": true,
+   "got": [
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  {
+   "name": "and the animal lessons are not shown again (showing now: castShrine)",
+   "pass": true,
+   "got": {
+    "cur": "castShrine",
+    "done": {
+     "move": 1,
+     "jump": 1,
+     "dash": 1,
+     "swap": 1,
+     "altar": "s",
+     "learning": "s",
+     "chooser": 1,
+     "beast": 1,
+     "thanks": 1
+    }
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "stuck": [],
+ "actions": 27,
+ "shots": [
+  [
+   "calm-step-1.jpg",
+   "beast",
+   "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
+  ],
+  [
+   "calm-step-2.jpg",
+   "beast",
+   "Keep casting until its curse is gone; Kore helps."
+  ],
+  [
+   "calm-step-3.jpg",
+   "thanks",
+   "Calmed: it comes to make its thank-you, then goes back to its wild life."
+  ]
+ ],
+ "travel": [
+  "20 m from the cursed Thornhound near the start"
+ ],
+ "puzzles": [],
+ "lessons": {
+  "done": {
+   "move": 1,
+   "jump": 1,
+   "dash": 1,
+   "swap": 1,
+   "altar": "s",
+   "learning": "s",
+   "chooser": 1,
+   "beast": 1,
+   "thanks": 1
+  },
+  "log": [
+   {
+    "t": 6.2,
+    "id": "beast",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 6.2,
+    "id": "beast",
+    "what": "show",
+    "step": 0,
+    "words": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
+   },
+   {
+    "t": 6.7,
+    "id": "beast",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 6.7,
+    "id": "beast",
+    "what": "show",
+    "step": 1,
+    "words": "Keep casting until its curse is gone; Kore helps."
+   },
+   {
+    "t": 7.4,
+    "id": "beast",
+    "what": "step",
+    "step": 2
+   },
+   {
+    "t": 7.4,
+    "id": "beast",
+    "what": "done"
+   },
+   {
+    "t": 7.4,
+    "id": "thanks",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 7.4,
+    "id": "thanks",
+    "what": "show",
+    "step": 0,
+    "words": "Calmed: it comes to make its thank-you, then goes back to its wild life."
+   },
+   {
+    "t": 7.5,
+    "id": "thanks",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 7.5,
+    "id": "thanks",
+    "what": "done"
+   }
+  ]
+ },
+ "summary": "7 of 7 checks pass"
+}

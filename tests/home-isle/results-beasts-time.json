@@ -1,0 +1,22 @@
+{
+ "with animals": {
+  "thinkMs": 7.600000000093132,
+  "drawMs": 1.5999999998603016,
+  "fps": 108.6956521744632,
+  "beastsMs": 0,
+  "awake": 5,
+  "drawn": 3,
+  "tris": 1929752,
+  "drawnNow": 3
+ },
+ "without": {
+  "thinkMs": 7.400000000139698,
+  "drawMs": 1.4000000001396984,
+  "fps": 113.63636363275572,
+  "beastsMs": 0,
+  "awake": 0,
+  "drawn": 0,
+  "tris": 1823590,
+  "drawnNow": 0
+ }
+}

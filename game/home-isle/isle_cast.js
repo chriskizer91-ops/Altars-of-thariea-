@@ -97,11 +97,11 @@ export class IsleCast {
     else if (id === 'jestSparks') {
       w.cd.cast = 0.42; const tgt = this.target(w, fwd);
       for (let k = -1; k <= 1; k++) { const base = (tgt ? tgt.point().sub(from).normalize() : fwd.clone()); base.applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize();
-        this.bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: tgt, owner: w, radius: 0.7 }); }
+        this.bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: tgt, owner: w, radius: 0.7, spell: id }); }
     } else if (A.kind === 'spell') {
       w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
       const d = tgt ? tgt.point().sub(from).normalize() : fwd.clone();
-      this.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: c1, color2: c2, target: tgt, owner: w });
+      this.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: c1, color2: c2, target: tgt, owner: w, spell: id });
     } else if (id === 'mirage') {
       w.cd.cast = 1.2; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.kore, 60, 6, 0.45, 1); w.dashT = 0.3; w.dashDir = fwd.clone(); w.invT = 0.5;
     } else {      // heals and Bramble Cradle: Io's special ring (Eleven Altars), in the heal or leaf colour
@@ -109,6 +109,7 @@ export class IsleCast {
       P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
       for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
       chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
+      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: Lunar Mend's light, Bramble Cradle's thorns, in first or full form)
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
     this.events.push({ t: S.t, id, who: w.kind });
@@ -140,9 +141,11 @@ export class IsleCast {
     if (!this._t) this._t = new Map();
     const out = [];
     for (const a of M.altars) if (!a.kindled) { let t = this._t.get(a); if (!t) { t = { altar: a, alive: () => !a.kindled, point: () => V3(a.x, a.y + 1.1, a.z), radius: 1.8 }; this._t.set(a, t); } out.push(t); }
+    if (this.beasts) out.push(...this.beasts.targets());      // (step 4: the cursed animals awake)
     return out;
   }
   onHit(b, t) {
+    if (t.sp) { if (this.beasts) this.beasts.hitBy(t, b); return; }      // (step 4: a cursed animal)
     const a = t.altar, G = this.g;
     if (G.riteOf(a)) { if (!this.riteT || this.p.S.t - this.riteT > 6) { this.riteT = this.p.S.t; G.say('This shrine holds a rite. Walk up to it to begin.', 3400); } return; }
     G.kindleShrine(a, 'cast');

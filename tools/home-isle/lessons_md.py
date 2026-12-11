@@ -4,6 +4,9 @@ points at and what moves it on. Run: python3 tools/home-isle/lessons_md.py"""
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 D = json.load(open(os.path.join(ROOT, 'game', 'home-isle', 'lessons.json')))
+STEP = os.environ.get('LESSONS_STEP', 'step-4')
+NEW4 = {'beast', 'thanks', 'blade', 'hurt', 'fight', 'fightTurn', 'wraith'}
+if STEP == 'step-3e': D['lessons'] = [l for l in D['lessons'] if l['id'] not in NEW4]      # (step 3e's list, as it was handed back)
 KEYS = {'#bJump': 'Space', '#bDash': 'Shift', '#bCast': 'F', '#bSpell': 'V', '#gAct': 'E', '#bGear': 'G', '#bSwap': 'Q'}
 POINT = {'#bJump': 'the Jump button', '#bDash': 'the Dash button', '#bCast': 'the Cast button', '#bSpell': 'the chooser (the small button beside Cast)',
          '#gAct': 'the prompt button (Raise, Set my altar, Take, Kindle, Begin the rite, Rest)', '#bGear': 'the Gear button', '#bSwap': 'the Io / Kore button',
@@ -23,7 +26,7 @@ def point(p):
     return ' (or, if that is not on screen, '.join(out) + ')' * (len(out) - 1)
 TRIG = lambda t: ('a moment after the game begins' if t == 'start' else 'when the "%s" lesson is done or skipped' % t[6:] if t.startswith('after:')
                   else 'the first time this is true: ' + t[3:] if t.startswith('st:') else 'the first time this happens: ' + t[3:])
-L = ['# Home Isle, step 3e: the lessons, as built', '',
+L = ['# Home Isle, %s: the lessons, as built' % STEP.replace('step-', 'step '), '',
      'Every lesson the page teaches, in order, with its words exactly as the card shows them on a phone. All of it comes from one data file, `game/home-isle/lessons.json`: change a word there and the game changes; no code needs touching. These are proposals: the words are the helper\'s, using Eleven Altars\', Coven\'s and your own names for things.', '',
      'How a lesson behaves: it starts by itself the first time its trigger happens; one shows at a time (others wait in line); each step is one sentence in a small card near the top of the screen, with a pulsing gold ring round the real button, or a gold marker over the thing in the world (an arrow at the screen\'s edge when it is off screen); a step moves on only when you do it (a step that only tells has a "Got it" button); a step about a place you are not at waits with no card and comes back when you are there; "Skip" ends the lesson. Each lesson is shown once and saved. Gear\'s first page ends with "How to play": every lesson met, each can be shown again. On a laptop the card names the key instead (Space, Shift, F, V, E, G, Q).', '',
      '%d lessons, %d steps.' % (len(D['lessons']), sum(len(l['steps']) for l in D['lessons'])), '']
@@ -44,5 +47,5 @@ for n, l in enumerate(D['lessons'], 1):
         if s.get('glance'): L.append('   - While it shows, the camera looks up at it from just behind her')
         L.append('   - Moves on when: ' + s['done'].replace('|', ' or ').replace('ev:', '').replace('st:', '') + (' (if instead: %s, back to step %d)' % (s['back']['if'][3:], s['back']['to'] + 1) if s.get('back') else ''))
     L.append('')
-open(os.path.join(ROOT, 'docs', 'home-isle', 'step-3e', 'lessons.md'), 'w').write('\n'.join(L) + '\n')
+open(os.path.join(ROOT, 'docs', 'home-isle', STEP, 'lessons.md'), 'w').write('\n'.join(L) + '\n')
 print('lessons.md: %d lessons, %d steps' % (len(D['lessons']), sum(len(l['steps']) for l in D['lessons'])))

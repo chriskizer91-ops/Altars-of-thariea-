@@ -132,6 +132,16 @@
         { "say": "The wind has eased on the island's north-east edge: that is the way out.", "done": "ok" } ] },
     { "id": "wind", "title": "The wind at the edge", "trigger": "ev:windEdge", "oldSave": "st:greatLit",
       "steps": [ { "say": "A strong wind off the sea holds the witches on the island until the great altar is lit.", "done": "ok" } ] },
+    { "id": "beast", "title": "A cursed animal", "trigger": "ev:beastSeen",
+      "steps": [
+        { "say": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it.", "point": "#bCast", "done": "ev:beastHit|ev:calmed" },
+        { "say": "Keep casting until its curse is gone; Kore helps.", "point": "#bCast", "done": "ev:calmed" } ] },
+    { "id": "thanks", "title": "Calmed", "trigger": "ev:calmed",
+      "steps": [ { "say": "Calmed: it comes to make its thank-you, then goes back to its wild life.", "done": "ev:thanks|ok" } ] },
+    { "id": "blade", "title": "Blade", "trigger": "st:bladeShown",
+      "steps": [ { "say": "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little.", "point": "#bBlade", "done": "ev:blade|ok|st:bladeGone" } ] },
+    { "id": "hurt", "title": "Her light", "trigger": "ev:hurt",
+      "steps": [ { "say": "A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back.", "point": "#light", "done": "ok" } ] },
     { "id": "wayOut", "title": "The way out", "trigger": "ev:nearWayOut", "oldSave": "st:leftOnce",
       "steps": [ { "say": "The wind has eased here: from the shore, Jump, Jump again, and glide out over the sea.", "point": "#bJump", "done": "ev:glide|st:leftOnce" } ] }
   ]

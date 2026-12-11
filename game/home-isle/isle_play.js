@@ -41,7 +41,8 @@ import { islePlace } from './isle_place.js';
 import { openSea } from './isle_sea.js';
 import { IsleMarks } from './isle_marks.js';          // Altars (step 2): the landmarks
 import { IsleGrowth } from './isle_growth.js';
-import { IsleLessons } from './isle_lessons.js';     // Altars (step 3e): the lessons
+import { IsleLessons } from './isle_lessons.js';
+import { IsleBeasts } from './isle_beasts.js';     // Altars (step 4): the animals, calmed in real time     // Altars (step 3e): the lessons
 import { IsleCast } from './isle_cast.js';            // Altars (step 3b, stage B): casting in the world        // Altars (step 3): the altar: XP, levels, altar pieces, gear
 import DATA from './isle_data.js';
 
@@ -72,7 +73,7 @@ function animateWitch(m, ...a) {
 // the panel's settings after a reload it made itself (its Trees switch): '#panel:' and the settings, in the address
 function panelHash() { try { const m = /^#panel:(.*)$/.exec(location.hash); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (_) { return null; } }
 
-let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth, cast = null, lessons = null;
+let Q, renderer, scene, camera, composer, bloom, world, parts, clock, player, ally, solids, sea, mood, hemiL, moonL, marks, growth, cast = null, lessons = null, beasts = null;
 const S = { started: false, paused: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.22, camDist: 6.5, talk: 0, talking: false };
 const input = { x: 0, y: 0, jump: false, keys: {} };
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n));
@@ -145,6 +146,13 @@ async function start(preset) {
   lessons = growth.lessons = new IsleLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead
+  // Altars (step 4): the home valley's animals (on for players; in the tests only with &creatures)
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    for (const [id, cls] of [['hurt', ''], ['fade', '']]) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; d.className = cls; document.body.appendChild(d); }
+    beasts = growth.beasts = new IsleBeasts(growth.p, growth, cast, { hurtFlash: () => { const h = $('#hurt'); h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); }, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -498,6 +506,7 @@ function frame(dt) {
   if (PANEL) { const t = NOW(); PANEL.mark('marks', t - t1); t1 = t; }
   growth.update(dt);              // Altars (step 3): the altars, the prompt, XP for places found
   if (cast && !growth.ui.building) cast.update(dt);     // Altars (stage B): bolts and field rites
+  if (beasts && !growth.ui.building) beasts.update(dt);     // Altars (step 4): the animals
   if (PANEL) { const t = NOW(); PANEL.mark('growth', t - t1); t1 = t; }
   sea.update(camera);              // Altars: the open sea follows the camera out to the horizon
   renderer.info.reset();
@@ -557,6 +566,6 @@ const ISLE = window.ISLE = {
   gust: (strength = 1) => sendGust(strength),
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
-window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, lessons, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
+window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, lessons, beasts: () => beasts, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

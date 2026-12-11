@@ -546,7 +546,7 @@ export class IsleGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: this.p.marks.altars.map((a, i) => (a.kindled ? i : -1)).filter(i => i >= 0),
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null) };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null) };
   }
   save(why) {
     if (this.noSave) return false;
@@ -568,7 +568,7 @@ export class IsleGrowth {
     if (this.st.great.home) { this.great.lit.value = 1; this.standGreat(this.great.holders.length); }
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
-    this.savedLessons = o.lessons || null;      // (step 3e; a save from before has none)
+    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null;      // (step 4: the animals calmed)      // (step 3e; a save from before has none)
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};      // (stage B: the chooser; a stage A save has none)
     // Dec 9: a stage B save: the Weaver's Rite taught Threadbridge to both. Now it gives the Basket of yarn instead: Io
     // loses the spell; Kore keeps it (it is hers, as the basket would make it); the basket is given if the rite was done

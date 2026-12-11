@@ -45,7 +45,7 @@ const plugin = {
     b.onResolve({ filter: /^\.\/items_home\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'items_home.js') }));
     // the changes to Eleven Altars' files (ea_patches.mjs), each found exactly once
     const byFile = {}; for (const [f, a, c] of PATCHES) (byFile[f] = byFile[f] || []).push([a, c]);
-    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks)\.js$/ }, (a) => {
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks|creatures)\.js$/ }, (a) => {
       let s = fs.readFileSync(a.path, 'utf8'); const f = path.basename(a.path);
       for (const [from, to] of byFile[f] || []) {
         const n = s.split(from).length - 1;
@@ -61,7 +61,7 @@ const plugin = {
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     // what this step does not use is left out: every creature's data, Chris's M7 creatures' data, the far land
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
+    // (step 4: the M7 creatures' data, Christopher's four home-valley models, is carried now: no stub for m7data.js)
     b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));
   },

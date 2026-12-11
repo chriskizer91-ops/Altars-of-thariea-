@@ -103,6 +103,8 @@ export class IsleLessons {
       case 'nearWater': { for (let a = 0; a < 6.28; a += 0.785) { const x = w.pos.x + Math.cos(a) * 7, z = w.pos.z + Math.sin(a) * 7; if (P.world.h(x, z) < P.world.wlAt(x, z) - 0.9) return true; } return false; }
       case 'greatLit': return !!s.great.home;
       case 'leftOnce': return !!G.left;
+      case 'bladeShown': { const b = document.getElementById('bBlade'); return !!b && !b.classList.contains('gone') && !document.querySelector('#touch.gone'); }
+      case 'bladeGone': { const b = document.getElementById('bBlade'); return !b || b.classList.contains('gone'); }
       case 'nearIsland': { const d = this.drift(4); return Math.hypot(w.pos.x - d.x, w.pos.z - d.z) < 120 && w.pos.y > P.marks.garden.y - 10; }
       case 'notHud': return !!document.querySelector('#hud.gone');
       case 'groundQuiet': return w.ground && this.groundT > 0.5;
@@ -194,7 +196,7 @@ export class IsleLessons {
     const w = P.player(), dt = Math.min(0.1, Math.max(0, S.t - (this.lastT ?? S.t))); this.lastT = S.t;
     this.groundT = w.ground ? this.groundT + dt : 0;
     if (w.ground && w.speed > 2 && S.t - this.moveT > 0.5) { this.moveT = S.t; this.emit('moved'); }
-    if (this.lastYaw != null && !S.freeCam) { this.yawSum += Math.abs(S.camYaw - this.lastYaw); if (this.yawSum > 0.8) { this.yawSum = 0; this.emit('looked'); } } this.lastYaw = S.camYaw;
+    if (this.lastYaw != null && !S.freeCam) { this.yawSum += Math.abs(S.camYaw - this.lastYaw); if (this.yawSum > 0.4) { this.yawSum = 0; this.emit('looked'); } } this.lastYaw = S.camYaw;
     this.triggers();
     // the current lesson: steps already done move on at once; a lesson whose step waits for a place steps aside
     for (let guard = 0; guard < 12; guard++) {

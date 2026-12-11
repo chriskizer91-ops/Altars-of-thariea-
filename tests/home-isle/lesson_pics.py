@@ -7,7 +7,7 @@ import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
 HERE = os.path.dirname(os.path.abspath(__file__))
-SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-3e', 'screenshots'); os.makedirs(SH, exist_ok=True)
+SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', os.environ.get('ALTARS_SHOTS', 'step-4'), 'screenshots'); os.makedirs(SH, exist_ok=True)
 LESSONS = json.load(open(os.path.join(HERE, '..', '..', 'game', 'home-isle', 'lessons.json')))['lessons']
 res = {'checks': [], 'lessons': {}}
 def check(name, ok, got=None):
@@ -35,11 +35,14 @@ SET = {
   'rite:moonstep': "() => { const M = __M(), a = M.marks.altars.find(a => a.spot.kind === 'basin'); M.park(a.x + 3, a.z + 3, 0); }",
   'fell': "() => { const M = __M(), p = M.player; p.pos.y += 40; p.ground = false; p.vy = -9; }",
 }
-FILL = {'learned': {'spell': 'Lunar Mend'}, 'greatLit': {'places': 6, 'candles': 4}}
-with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&have=all') as m:
+NEAR = "() => { const M = __M(), B = M.beasts(), c = B.C.list.find(c => c.cursed && c.sp === 'hound'), x = c.x + %s, z = c.z; M.park(x, z, Math.atan2(c.x - x, c.z - z)); c.state = 'chase'; c.tgt = M.player.target; }"
+SET.update({'beast': NEAR % 14, 'thanks': NEAR % 14, 'blade': NEAR % 2.5, 'hurt': NEAR % 10})
+FILL = {'learned': {'spell': 'Lunar Mend'}, 'thanks': {'beast': 'Thornhound'}, 'greatLit': {'places': 6, 'candles': 4}}
+with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&have=all&creatures') as m:
     T = lambda c, a=None: m.js(c, a)
     T("() => { const M = __M(), G = M.growth; for (const id of ['windcall', 'vinecall', 'moonstep', 'starfold', 'lanternSight']) for (const w of ['io', 'kore']) if (!G.st.witches[w].learned.includes(id)) G.st.witches[w].learned.push(id); }")
     T(RUN, 30)
+    T("() => { const M = __M(), B = M.beasts(); if (B) B.noAllyHelp = true; for (const w of [M.player, M.ally]) w.invT = 1e9; }")      # (quiet pictures: Kore does not join in; no lunge lands)
     # every lesson, in order
     think = []
     for l in LESSONS:
