@@ -4,7 +4,7 @@ Every lesson the page teaches, in order, with its words exactly as the card show
 
 How a lesson behaves: it starts by itself the first time its trigger happens; one shows at a time (others wait in line); each step is one sentence in a small card near the top of the screen, with a pulsing gold ring round the real button, or a gold marker over the thing in the world (an arrow at the screen's edge when it is off screen); a step moves on only when you do it (a step that only tells has a "Got it" button); a step about a place you are not at waits with no card and comes back when you are there; "Skip" ends the lesson. Each lesson is shown once and saved. Gear's first page ends with "How to play": every lesson met, each can be shown again. On a laptop the card names the key instead (Space, Shift, F, V, E, G, Q).
 
-38 lessons, 93 steps.
+39 lessons, 95 steps.
 
 ## 1. Walking and looking
 
@@ -544,7 +544,7 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
    - Moves on when: fightPick
 3. "Pick which snarl it goes at."
    - Points at: #ffMenu button[data-foe]
-   - Moves on when: fightAct
+   - Moves on when: fightAct or noTargetList
 4. "Then Kore's bar fills: both witches cast. Cut every snarl loose."
    - Points at: #ffParty
    - Moves on when: fightKore or fightEnd or ok
@@ -553,11 +553,22 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
 
 - Starts: the first time this happens: wraithStart, once the "move" lesson is done.
 
-1. "The Blight Wraith: the curse given a body. Spells and blades cut its four threads; keep your light up with Lunar Mend."
-   - Points at: (nothing: a step that only tells)
-   - Moves on when: ok or fightEnd
+1. "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+   - Points at: #ffFoes
+   - Moves on when: fightMenu or ok or fightEnd
+2. "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+   - Points at: #ffParty
+   - Moves on when: fightAct or ok or fightEnd
 
-## 38. The way out
+## 38. Overwhelmed by the wraith
+
+- Starts: the first time this happens: wraithLost, once the "move" lesson is done.
+
+1. "They wake at a camp altar. The wraith waits where it stood: it rises again once you have walked away and come back."
+   - Points at: (nothing: a step that only tells)
+   - Moves on when: ok
+
+## 39. The way out
 
 - Starts: the first time this happens: nearWayOut, once the "move" lesson is done.
 - In a save from before the lessons, counted as done if: st:leftOnce.

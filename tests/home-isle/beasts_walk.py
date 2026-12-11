@@ -39,6 +39,10 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&creature
     check('the cards shown: %s' % [s[2] for s in shots], len(shots) >= 2, shots)
     # ---------------------------------------------------------------- then a fight: walking on until a snarl comes (rate raised for the test)
     T("() => { const M = __M(), F = M.fight(); F.rateK = 20; F.E.calm = 0; M.park(-60, 20, 0); for (const c of M.beasts().C.list) if (c.cursed) M.beasts().C.setFree(c, true); }")
+    # (the coordinator's mend 2: a calming's line just before a fight must not lie over the fight's first card: the same line
+    # as a calming gives is put up just as the walk starts, so it is still waiting or showing when the fight opens)
+    T("() => { __M().growth.say('The Rot-Stag is itself again. +10 XP', 2600); }")
+    toastSeen = []
     for k in range(300):
         if T("() => __M().fight().open"): break
         T("() => { const M = __M(); M.input.keys = { KeyW: true }; M.S.camYaw += 0.01; }"); w.frames(6)
@@ -50,6 +54,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&creature
         i = w.info()
         if i['id'] in ('fight',) and i['card'] and (i['id'], i['si']) not in fseen:
             fseen.add((i['id'], i['si'])); m.step(1); time.sleep(0.2); f = 'fight-step-%d.jpg' % (len(fshots) + 1); m.pg.screenshot(path=os.path.join(SH, f), type='jpeg', quality=84); fshots.append((f, i['id'], i['words']))
+            toastSeen.append(T("() => { const t = document.getElementById('toast'); return t.classList.contains('on') ? t.textContent : null; }"))
         if i['id'] and i['card'] and i['ring']: w.follow(i); continue
         if i['id'] and i['card'] and i['lok']: w.tap_sel('#lesson .lok'); continue
         if s_['menu'] and T("() => !document.getElementById('ffMenu').classList.contains('gone')"):      # a turn with no card up: as a player would, her first spell, the first foe
@@ -58,6 +63,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&creature
         w.frames(6)
     w.frames(90)
     Lf = T("() => { const L = __M().lessons; return { done: L.done.fight, log: L.log.filter(l => l.id === 'fight') }; }")
+    check('while the fight cards show, no island line lies over them (lines showing at each card: %s)' % toastSeen, toastSeen and not any(toastSeen), toastSeen)
     res['fightDiag'] = T("() => ({ s: __M().fight().summary(), ev: __M().fight().events.slice(-15), lessons: __M().lessons.log.slice(-25), hold: __M().S.hold })")
     res['fight'] = {'shots': fshots, 'lesson': Lf, 'untaught': untaught, 'result': T("() => __M().fight().result")}
     check('then a random fight, following the cards: won ("%s"); the fight lesson done (%s); cards: %s' % (res['fight']['result'], Lf['done'], [x[2] for x in fshots]), res['fight']['result'] == 'won' and Lf['done'] == 1, res['fight'])

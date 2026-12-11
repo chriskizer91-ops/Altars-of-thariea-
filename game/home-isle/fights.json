@@ -1,16 +1,16 @@
 {
  "_about": "Home Isle, step 4 (Dec 10): the staged fights. Christopher (Dec 7): 'beasties throughout the wild that are random encounters that take you to a battle' and 'cutscene combat arena fighting ... the entity things with the lesser versions of them'; 'both the witches should be able to use all of their spells In most combat.' The fight is staged where the witches stand (the island is the backdrop: no second copy of the witches or of a stage is loaded), with Coven of the Moon Faire's turn rule (its engine.js: each one's bar fills while nobody acts and stops while anyone does; a witch whose bar fills gets her menu; witches go before foes when both are ready) and this game's own spells and numbers (Eleven Altars' rules: spellHit, heal, bladeHit, hurt; foes.json). Final Fantasy 9 is the feel only. Everything here is a PROPOSAL.",
  "encounter": {
-  "perMetre": 0.0012,
-  "_perMetre": "THE ONE RATE: the chance of a fight for each metre walked on open ground (about one every 830 m; at a run, 7 m a second, about one every 2 minutes). The test meadow's was 1/700 in its open meadow.",
-  "calm": 250,
+  "perMetre": 0.004,
+  "_perMetre": "THE ONE RATE: the chance of a fight for each metre walked on open ground. Dec 11 (part 5, a PROPOSAL): 0.0012 -> 0.004 (about one every 250 m of open ground, then none for the next 200 m): at 0.0012, with the no-fight rings round every altar, shrine and the start, the pace model found 0 fights on the shortest way and 1 in the whole island.",
+  "calm": 200,
   "calm0": 300,
-  "_calm": "after a fight none for the next 250 m walked; none in the first 300 m of a game",
+  "_calm": "after a fight none for the next 200 m walked (was 250); none in the first 300 m of a game",
   "notNear": {
-   "campAltar": 45,
-   "shrine": 30,
-   "greatAltar": 60,
-   "start": 60
+   "campAltar": 30,
+   "shrine": 20,
+   "greatAltar": 45,
+   "start": 45
   },
   "_never": "none in the air, swimming, while a cursed animal is chasing her, mid-rite, while a lesson card is showing, in Gear or the altar view, or within these metres of a camp altar, a shrine, the great altar or the start",
   "packs": [
@@ -27,29 +27,42 @@
     0.25
    ]
   ],
-  "_packs": "how many snarls: 1 (a quarter of the time), 2 (half), 3 (a quarter)"
+  "_packs": "how many snarls: 1 (a quarter of the time), 2 (half), 3 (a quarter)",
+  "_notNear": "Dec 11: the rings were 45 (camp altar), 30 (shrine), 60 (great altar), 60 (start): together they covered most of the ways between places"
  },
  "gauge": {
   "io": 3.2,
   "kore": 3.0,
-  "snarl": 4.2,
+  "snarl": 3.6,
   "wraith": 3.6,
   "_gauge": "seconds for each one's bar to fill (Coven: its witches about 3 s)"
  },
  "snarl": {
   "size": 0.9,
-  "hit": 9,
+  "hit": 14,
   "lunge": 0.7,
-  "_snarl": "the small Gnaw: Eleven Altars' snarl knot (its threads.js makeSnarl), 0.9 m across (Eleven Altars' are 0.3 to 0.5 m; bigger here so a staged snarl reads on a phone), wearing one of Christopher's drip candles (the lore's candle stub; no model of the stub, thimble, spoon or star shard exists). Its blow: 9 before her Guard."
+  "_snarl": "the small Gnaw: Eleven Altars' snarl knot (its threads.js makeSnarl), 0.9 m across (Eleven Altars' are 0.3 to 0.5 m; bigger here so a staged snarl reads on a phone), wearing one of Christopher's drip candles (the lore's candle stub; no model of the stub, thimble, spoon or star shard exists). Its blow: 9 before her Guard.",
+  "thing": {
+   "tall": 0.72,
+   "base": -0.22,
+   "lit": true
+  },
+  "_thing": "Dec 11 mend (the coordinator: the candle was hard to see). The stolen thing, his drip candle (24.2 cm), is held 0.72 m tall in the middle of the 0.9 m knot, its foot 0.22 m below the knot's middle, so its lit wick and flame stand out of the top of the threads: the lore's 'a knot of threads round a stolen thing' read at a glance. When the snarl is cut loose it drops, ordinary again. No new model.",
+  "lift": 0.25,
+  "_lift": "in a staged fight a snarl floats 0.25 m higher than Eleven Altars' own, so the grass does not hide its knot"
  },
  "wraith": {
-  "hit": 20,
-  "sweep": 13,
+  "hit": 28,
+  "sweep": 18,
   "sweepEvery": 3,
   "rise": 40,
   "_wraith": "the Blight Wraith (Eleven Altars' entity.js, its look; foes.json: 700, 4 threads). Its blow 20 on one witch; every third turn a sweep of 13 on both. It rises from the ground when the witches come within 40 m of it.",
   "at": "Ember Spire",
-  "_at": "where it stands: the place of the Ember Spire (Eleven Altars' world.js SPIRES; its lore: three Blight Wraiths guard the Ember, Hollow and Tide Spires that pin the Hollow Star). Home Isle has one wraith, so it stands at the Spire's place nearest the great altar (the Ember Spire's, 125 m from it). The Spires and the Hollow Star are not built in this step. A PROPOSAL."
+  "_at": "where it stands: the place of the Ember Spire (Eleven Altars' world.js SPIRES; its lore: three Blight Wraiths guard the Ember, Hollow and Tide Spires that pin the Hollow Star). Home Isle has one wraith, so it stands at the Spire's place nearest the great altar (the Ember Spire's, 125 m from it). The Spires and the Hollow Star are not built in this step. A PROPOSAL.",
+  "bladeSnaps": true,
+  "away": 25,
+  "_bladeSnaps": "Eleven Altars' lore (docs/lore/5-encounters.md): 'their threads are cut with blades (each cut snaps a glowing thread), unwoven with spells'. So a Blade cut that lands on the wraith snaps one whole thread; spells take their own amount off",
+  "_away": "after a loss (they wake at a camp altar) or if it is left: it waits where it stood, and rises again only once the witches have been more than 40 + 25 = 65 m away from it"
  },
  "base": {
   "spell": 20,
@@ -69,6 +82,91 @@
   "side": 0.0,
   "up": 4.2,
   "castFor": 0.8,
-  "_cam": "the fight's camera (the test meadow's camera lessons, Dec 7): wide enough for the whole of each move, the witches face the foes, and it turns to the witch as she casts"
- }
+  "_cam": "the fight's camera (the test meadow's camera lessons, Dec 7): wide enough for the whole of each move, the witches face the foes, and it turns to the witch as she casts. Since Dec 11 its shots are fitted by measurement (stage below); back, side and up are no longer used. castFor: seconds the camera stays on her as she casts."
+ },
+ "stage": {
+  "_about": "Dec 11 mend (the coordinator's check: in a wood the camera ended up inside a tree). Where a staged fight stands and how its shots are framed: isle_stage.js. The stage is the clearest good ground within 'search' metres of where they stood; each shot backs away until everyone it must show fits in the free part of the screen; trees, bushes and rocks still in the way are put out of sight for the fight and back after; landmarks are never hidden, so a stage they would block is not chosen.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "wraithDist": [
+   10,
+   12,
+   14
+  ],
+  "_wraithDist": "for the Blight Wraith: the witches stand this far from it (it does not move), from any side",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "pitchWraith": 10,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "wraithWide": 3.8,
+  "_wraithWide": "the Blight Wraith is framed 3.8 m out each side of its middle (its arms, and the stones that circle it 3.2 m out)",
+  "castTurnWraith": 12,
+  "_castTurnWraith": "against the Blight Wraith the camera is only 12 degrees off her back: the wraith is so big that at 28 degrees she ended up small at the picture's edge (measured: 252 pixels, 94% in frame)"
+ },
+ "_dec11": "Part 5 (Dec 11, PROPOSALS): snarl bar 4.2 -> 3.6 s, snarl blow 9 -> 14 (Io loses about 13% of her light, Kore 9%), wraith blow 20 -> 28 (about 26% / 18%), sweep 13 -> 18 (17% / 11%): the coordinator's check found the snarls did no harm worth the name."
 }

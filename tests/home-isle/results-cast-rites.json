@@ -10,8 +10,8 @@
    "pass": true,
    "got": [
     true,
-    60,
-    75
+    140,
+    155
    ]
   },
   {
@@ -42,14 +42,14 @@
    ]
   },
   {
-   "name": "Borrowed Flame Altar: solved in the panel; the shrine kindles; lanternSight is both witches' for good; XP 75 -> 120",
+   "name": "Borrowed Flame Altar: solved in the panel; the shrine kindles; lanternSight is both witches' for good; XP 155 -> 200",
    "pass": true,
    "got": [
     "votive"
    ]
   },
   {
-   "name": "Briar Bell Altar: solved in the panel; the shrine kindles; windcall is both witches' for good; XP 120 -> 165",
+   "name": "Briar Bell Altar: solved in the panel; the shrine kindles; windcall is both witches' for good; XP 200 -> 245",
    "pass": true,
    "got": [
     "votive",
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "name": "Glasswater Altar: solved in the panel; the shrine kindles; moonstep is both witches' for good; XP 165 -> 180",
+   "name": "Glasswater Altar: solved in the panel; the shrine kindles; moonstep is both witches' for good; XP 245 -> 290",
    "pass": true,
    "got": [
     "votive",
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "name": "Weaver's Altar: solved in the panel; the shrine kindles; it gives the Basket of yarn and teaches no spell; its last line: \"The shrine kindles. The Basket of yarn is yours.\"; XP 180 -> 180",
+   "name": "Weaver's Altar: solved in the panel; the shrine kindles; it gives the Basket of yarn and teaches no spell; its last line: \"The shrine kindles. The Basket of yarn is yours.\"; XP 290 -> 335",
    "pass": true,
    "got": [
     {
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "name": "Star Orrery Altar: solved in the panel; the shrine kindles; starfold is both witches' for good; XP 180 -> 180",
+   "name": "Star Orrery Altar: solved in the panel; the shrine kindles; starfold is both witches' for good; XP 335 -> 380",
    "pass": true,
    "got": [
     "votive",
@@ -117,7 +117,7 @@
    ]
   },
   {
-   "name": "Alderroot Altar: solved in the panel; the shrine kindles; vinecall is both witches' for good; XP 180 -> 180",
+   "name": "Alderroot Altar: solved in the panel; the shrine kindles; vinecall is both witches' for good; XP 380 -> 420",
    "pass": true,
    "got": [
     "votive",
@@ -200,44 +200,44 @@
    "shrine": "Borrowed Flame Altar",
    "spell": "lanternSight",
    "xp": [
-    75,
-    120
+    155,
+    200
    ],
-   "seconds": 4.2
+   "seconds": 4.4
   },
   "bell": {
    "shrine": "Briar Bell Altar",
    "spell": "windcall",
    "xp": [
-    120,
-    165
+    200,
+    245
    ],
-   "seconds": 14.7
+   "seconds": 14.9
   },
   "basin": {
    "shrine": "Glasswater Altar",
    "spell": "moonstep",
    "xp": [
-    165,
-    180
+    245,
+    290
    ],
-   "seconds": 5.1
+   "seconds": 5.3
   },
   "loom": {
    "shrine": "Weaver's Altar",
    "gives": "basketOfYarn",
    "panelLine": "The shrine kindles. The Basket of yarn is yours.",
    "xp": [
-    180,
-    180
+    290,
+    335
    ]
   },
   "orrery": {
    "shrine": "Star Orrery Altar",
    "spell": "starfold",
    "xp": [
-    180,
-    180
+    335,
+    380
    ],
    "seconds": 6.1
   },
@@ -245,10 +245,10 @@
    "shrine": "Alderroot Altar",
    "spell": "vinecall",
    "xp": [
-    180,
-    180
+    380,
+    420
    ],
-   "seconds": 3.6
+   "seconds": 3.9
   }
  },
  "moonFrom": [

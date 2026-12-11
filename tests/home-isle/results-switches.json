@@ -1,11 +1,11 @@
 {
  "checks": [
   {
-   "name": "the page address xp=200 gives: {'level': 3, 'xp': 180, 'held': 0, 'bag': 0, 'candles': 0, 'great': False}",
+   "name": "the page address xp=200 gives: {'level': 2, 'xp': 200, 'held': 0, 'bag': 0, 'candles': 0, 'great': False}",
    "pass": true,
    "got": {
-    "level": 3,
-    "xp": 180,
+    "level": 2,
+    "xp": 200,
     "held": 0,
     "bag": 0,
     "set": null,
@@ -17,11 +17,11 @@
    }
   },
   {
-   "name": "the page address level=2 gives: {'level': 2, 'xp': 60, 'held': 5, 'bag': 0, 'candles': 2, 'great': False}",
+   "name": "the page address level=2 gives: {'level': 2, 'xp': 140, 'held': 5, 'bag': 0, 'candles': 2, 'great': False}",
    "pass": true,
    "got": {
     "level": 2,
-    "xp": 60,
+    "xp": 140,
     "held": 5,
     "bag": 0,
     "set": {
@@ -44,11 +44,11 @@
    }
   },
   {
-   "name": "in the test panel, \"+60 XP\" twice: 60 -> 180 XP, level 3",
+   "name": "in the test panel, \"+60 XP\" 5 times: 140 -> 420 XP (the bar stops there), level 3",
    "pass": true,
    "got": {
     "level": 3,
-    "xp": 180,
+    "xp": 420,
     "held": 5,
     "bag": 0,
     "set": {
@@ -75,7 +75,7 @@
    "pass": true,
    "got": {
     "level": 4,
-    "xp": 180,
+    "xp": 420,
     "held": 5,
     "bag": 0,
     "set": {
@@ -98,11 +98,11 @@
    }
   },
   {
-   "name": "the page address level=4 gives: {'level': 4, 'xp': 180, 'held': 9, 'bag': 0, 'candles': 2, 'great': True}",
+   "name": "the page address level=4 gives: {'level': 4, 'xp': 420, 'held': 9, 'bag': 0, 'candles': 2, 'great': True}",
    "pass": true,
    "got": {
     "level": 4,
-    "xp": 180,
+    "xp": 420,
     "held": 9,
     "bag": 0,
     "set": {

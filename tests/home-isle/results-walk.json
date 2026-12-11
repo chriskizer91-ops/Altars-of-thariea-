@@ -29,12 +29,11 @@
    "pass": true,
    "got": {
     "at": "home-lesser-1",
-    "level": 2,
+    "level": 1,
     "pieces": [
      "lilacBlossom",
      "basketOfYarn",
-     "candle@0",
-     "candle@1"
+     "candle@0"
     ]
    }
   },
@@ -69,13 +68,13 @@
      "words": "Now Jump, Jump again, and glide onto the island."
     },
     {
-     "t": 87.5,
+     "t": 87.4,
      "id": "climb",
      "what": "step",
      "step": 9
     },
     {
-     "t": 87.5,
+     "t": 87.4,
      "id": "climb",
      "what": "done"
     }
@@ -86,7 +85,7 @@
    "pass": true,
    "got": [
     3,
-    180,
+    420,
     [
      "loom",
      "votive",
@@ -185,9 +184,9 @@
   "chooser": "walk-chooser.jpg",
   "rite": "walk-rite.jpg",
   "learned": "walk-learned.jpg",
-  "level": "walk-level.jpg",
   "basket": "walk-basket.jpg",
   "climb": "walk-climb.jpg",
+  "level": "walk-level.jpg",
   "barStop": "walk-barStop.jpg",
   "great": "walk-great.jpg",
   "greatLit": "walk-greatLit.jpg",
@@ -198,7 +197,7 @@
  "puzzles": [
   {
    "rite": "loom",
-   "seconds": 3.8
+   "seconds": 3.5
   },
   {
    "rite": "votive",
@@ -210,9 +209,10 @@
   },
   {
    "rite": "orrery",
-   "seconds": 6.3
+   "seconds": 6.0
   }
  ],
+ "extraXP": 240,
  "climb": {
   "bridges": 3,
   "heights": [
@@ -238,13 +238,13 @@
    "castShrine": 1,
    "rite": 1,
    "learned": 1,
-   "level": 1,
    "basket": 1,
    "climb": 1,
    "rite:lanternSight": 1,
+   "level": 1,
    "rite:moonstep": 1,
-   "barStop": 1,
    "rite:starfold": 1,
+   "barStop": 1,
    "great": 1,
    "greatLit": 1,
    "island": 1,
@@ -265,13 +265,13 @@
    "castShrine",
    "rite",
    "learned",
-   "level",
    "basket",
    "climb",
    "rite:lanternSight",
+   "level",
    "rite:moonstep",
-   "barStop",
    "rite:starfold",
+   "barStop",
    "great",
    "greatLit",
    "island",
@@ -800,49 +800,25 @@
    },
    {
     "t": 30.8,
-    "id": "level",
-    "what": "start",
-    "step": 0
-   },
-   {
-    "t": 30.8,
-    "id": "level",
-    "what": "show",
-    "step": 0,
-    "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them."
-   },
-   {
-    "t": 30.9,
-    "id": "level",
-    "what": "step",
-    "step": 1
-   },
-   {
-    "t": 30.9,
-    "id": "level",
-    "what": "done"
-   },
-   {
-    "t": 30.9,
     "id": "basket",
     "what": "start",
     "step": 0
    },
    {
-    "t": 30.9,
+    "t": 30.8,
     "id": "basket",
     "what": "show",
     "step": 0,
     "words": "The Basket of yarn lends Kore a bridge of thread: take it to a camp altar."
    },
    {
-    "t": 48.6,
+    "t": 48.4,
     "id": "basket",
     "what": "step",
     "step": 1
    },
    {
-    "t": 48.6,
+    "t": 48.4,
     "id": "basket",
     "what": "show",
     "step": 1,
@@ -914,13 +890,13 @@
     "words": "Tap Done."
    },
    {
-    "t": 49.9,
+    "t": 49.8,
     "id": "basket",
     "what": "step",
     "step": 7
    },
    {
-    "t": 49.9,
+    "t": 49.8,
     "id": "basket",
     "what": "show",
     "step": 7,
@@ -940,52 +916,52 @@
     "words": "Tap the small button beside Cast to see her spells."
    },
    {
-    "t": 50,
+    "t": 49.9,
     "id": "basket",
     "what": "step",
     "step": 9
    },
    {
-    "t": 50,
+    "t": 49.9,
     "id": "basket",
     "what": "show",
     "step": 9,
     "words": "Pick Threadbridge."
    },
    {
-    "t": 50.1,
+    "t": 50,
     "id": "basket",
     "what": "step",
     "step": 10
    },
    {
-    "t": 50.1,
+    "t": 50,
     "id": "basket",
     "what": "show",
     "step": 10,
     "words": "On flat ground, tap Cast: a bridge spins out ahead of her."
    },
    {
-    "t": 50.1,
+    "t": 50,
     "id": "basket",
     "what": "step",
     "step": 11
    },
    {
-    "t": 50.1,
+    "t": 50,
     "id": "basket",
     "what": "show",
     "step": 11,
     "words": "Walk onto the bridge."
    },
    {
-    "t": 50.2,
+    "t": 50.1,
     "id": "basket",
     "what": "step",
     "step": 12
    },
    {
-    "t": 50.2,
+    "t": 50.1,
     "id": "basket",
     "what": "done"
    },
@@ -1003,38 +979,38 @@
     "words": "Kore can climb on her own bridges: practise below the Drift's lowest island, at the marker."
    },
    {
-    "t": 58.7,
+    "t": 58.6,
     "id": "climb",
     "what": "step",
     "step": 1
    },
    {
-    "t": 58.7,
+    "t": 58.6,
     "id": "climb",
     "what": "step",
     "step": 2
    },
    {
-    "t": 58.7,
+    "t": 58.6,
     "id": "climb",
     "what": "step",
     "step": 3
    },
    {
-    "t": 58.7,
+    "t": 58.6,
     "id": "climb",
     "what": "show",
     "step": 3,
     "words": "Face the island and tap Jump."
    },
    {
-    "t": 59.4,
+    "t": 59.3,
     "id": "climb",
     "what": "step",
     "step": 4
    },
    {
-    "t": 59.4,
+    "t": 59.3,
     "id": "climb",
     "what": "show",
     "step": 4,
@@ -1054,13 +1030,13 @@
     "words": "Near the top of the leap, tap Cast: the ring shows when."
    },
    {
-    "t": 60.8,
+    "t": 60.7,
     "id": "climb",
     "what": "step",
     "step": 6
    },
    {
-    "t": 60.8,
+    "t": 60.7,
     "id": "climb",
     "what": "show",
     "step": 6,
@@ -1080,13 +1056,13 @@
     "words": "Face the island and tap Jump."
    },
    {
-    "t": 75,
+    "t": 74.9,
     "id": "climb",
     "what": "step",
     "step": 4
    },
    {
-    "t": 75,
+    "t": 74.9,
     "id": "climb",
     "what": "show",
     "step": 4,
@@ -1106,13 +1082,13 @@
     "words": "Near the top of the leap, tap Cast: the ring shows when."
    },
    {
-    "t": 76.4,
+    "t": 76.3,
     "id": "climb",
     "what": "step",
     "step": 6
    },
    {
-    "t": 76.4,
+    "t": 76.3,
     "id": "climb",
     "what": "show",
     "step": 6,
@@ -1145,54 +1121,78 @@
     "words": "Now Jump, Jump again, and glide onto the island."
    },
    {
-    "t": 87.5,
+    "t": 87.4,
     "id": "climb",
     "what": "step",
     "step": 9
    },
    {
-    "t": 87.5,
+    "t": 87.4,
     "id": "climb",
     "what": "done"
    },
    {
-    "t": 89.1,
+    "t": 89,
     "id": "rite:lanternSight",
     "what": "start",
     "step": 0
    },
    {
-    "t": 89.1,
+    "t": 89,
     "id": "rite:lanternSight",
     "what": "step",
     "step": 1
    },
    {
-    "t": 89.1,
+    "t": 89,
     "id": "rite:lanternSight",
     "what": "show",
     "step": 1,
     "words": "Tap Cast and follow the trail of light toward somewhere you have not yet been."
    },
    {
-    "t": 89.2,
+    "t": 89.1,
     "id": "rite:lanternSight",
     "what": "step",
     "step": 2
    },
    {
-    "t": 89.2,
+    "t": 89.1,
     "id": "rite:lanternSight",
     "what": "done"
    },
    {
-    "t": 90.2,
+    "t": 90.1,
+    "id": "level",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 90.1,
+    "id": "level",
+    "what": "show",
+    "step": 0,
+    "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them."
+   },
+   {
+    "t": 90.3,
+    "id": "level",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 90.3,
+    "id": "level",
+    "what": "done"
+   },
+   {
+    "t": 90.3,
     "id": "rite:moonstep",
     "what": "start",
     "step": 0
    },
    {
-    "t": 90.2,
+    "t": 90.3,
     "id": "rite:moonstep",
     "what": "step",
     "step": 1
@@ -1236,56 +1236,56 @@
    },
    {
     "t": 92.5,
-    "id": "barStop",
+    "id": "rite:starfold",
     "what": "start",
     "step": 0
    },
    {
     "t": 92.5,
-    "id": "barStop",
-    "what": "show",
-    "step": 0,
-    "words": "On Home Isle the bar stops at level 3: light the great altar to grow, and it asks for three rites."
-   },
-   {
-    "t": 92.6,
-    "id": "barStop",
-    "what": "step",
-    "step": 1
-   },
-   {
-    "t": 92.6,
-    "id": "barStop",
-    "what": "done"
-   },
-   {
-    "t": 92.6,
-    "id": "rite:starfold",
-    "what": "start",
-    "step": 0
-   },
-   {
-    "t": 92.6,
     "id": "rite:starfold",
     "what": "step",
     "step": 1
    },
    {
-    "t": 92.6,
+    "t": 92.5,
     "id": "rite:starfold",
     "what": "show",
     "step": 1,
     "words": "Tap Cast: she folds a few steps of space and appears ahead."
    },
    {
-    "t": 92.7,
+    "t": 92.6,
     "id": "rite:starfold",
     "what": "step",
     "step": 2
    },
    {
-    "t": 92.7,
+    "t": 92.6,
     "id": "rite:starfold",
+    "what": "done"
+   },
+   {
+    "t": 93,
+    "id": "barStop",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 93,
+    "id": "barStop",
+    "what": "show",
+    "step": 0,
+    "words": "On Home Isle the bar stops at level 3: light the great altar to grow, and it asks for three rites."
+   },
+   {
+    "t": 93.2,
+    "id": "barStop",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 93.2,
+    "id": "barStop",
     "what": "done"
    },
    {
@@ -1472,9 +1472,9 @@
    117.5
   ],
   [
-   17.700000000000003,
-   30.9,
-   48.6
+   17.599999999999998,
+   30.8,
+   48.4
   ],
   [
    15.600000000000001,
@@ -1482,16 +1482,16 @@
    30.1
   ],
   [
-   10.5,
-   60.8,
+   10.599999999999994,
+   60.7,
    71.3
   ],
   [
-   8.5,
+   8.399999999999999,
    50.2,
-   58.7
+   58.6
   ]
  ],
- "seconds": 126,
+ "seconds": 129,
  "summary": "15 of 15 checks pass"
 }

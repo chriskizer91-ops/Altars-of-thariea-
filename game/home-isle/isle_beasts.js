@@ -27,6 +27,18 @@ const CSS = `
 `;
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
+// overwhelmed: they wake at the nearest camp altar they have raised (or the start), their light full (also after a lost
+// staged fight when the animals are off)
+export function wakeAt(P, G) {
+  const pl = P.player();
+  const spots = [{ x: P.world.SPAWN.x, z: P.world.SPAWN.z, yaw: P.world.SPAWN.yaw, name: 'the start' }, ...G.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => ({ x: o.x + Math.sin(o.rot) * 3, z: o.z + Math.cos(o.rot) * 3, yaw: o.rot + Math.PI, name: 'the camp altar' }))];
+  spots.sort((a, b) => Math.hypot(a.x - pl.pos.x, a.z - pl.pos.z) - Math.hypot(b.x - pl.pos.x, b.z - pl.pos.z));
+  const s = spots[0];
+  for (const w of [pl, P.ally()]) { w.pos.set(s.x + (w === pl ? 0 : -1.6), 0, s.z + (w === pl ? 0 : 1.2)); w.pos.y = P.world.h(w.pos.x, w.pos.z); w.light = 100; w.faint = 0; w.vy = 0; w.ground = true; w.soar = false; w.knock = null; w.m.root.visible = true; stopMove(w.m); }
+  pl.yaw = P.ally().yaw = s.yaw; for (const w of [pl, P.ally()]) { w.m.root.position.copy(w.pos); w.m.root.updateMatrixWorld(true); try { if (w.m.model && w.m.model.reset) w.m.model.reset(); } catch (_) { } }      // (her cloth starts again where she wakes) P.S.camYaw = s.yaw; P.S.snap = true;
+  G.say(`You wake at ${s.name}, your light full.`, 3000);
+  return s;
+}
 export class IsleBeasts {
   // page: the play page's things; growth, cast: IsleGrowth and IsleCast; hooks: { touch, toast, hurtFlash, fade }
   constructor(page, growth, cast, hooks = {}) {
@@ -116,15 +128,10 @@ export class IsleBeasts {
     this.events.push({ t: P.S.t, what: 'overwhelmed' });
   }
   wake() {
-    const P = this.p, G = this.g, pl = P.player();
-    const spots = [{ x: P.world.SPAWN.x, z: P.world.SPAWN.z, yaw: P.world.SPAWN.yaw, name: 'the start' }, ...G.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => ({ x: o.x + Math.sin(o.rot) * 3, z: o.z + Math.cos(o.rot) * 3, yaw: o.rot + Math.PI, name: 'the camp altar' }))];
-    spots.sort((a, b) => Math.hypot(a.x - pl.pos.x, a.z - pl.pos.z) - Math.hypot(b.x - pl.pos.x, b.z - pl.pos.z));
-    const s = spots[0];
-    for (const w of [pl, P.ally()]) { w.pos.set(s.x + (w === pl ? 0 : -1.6), 0, s.z + (w === pl ? 0 : 1.2)); w.pos.y = P.world.h(w.pos.x, w.pos.z); w.light = 100; w.faint = 0; w.vy = 0; w.ground = true; w.soar = false; w.knock = null; w.m.root.visible = true; stopMove(w.m); }
-    pl.yaw = P.ally().yaw = s.yaw; P.S.camYaw = s.yaw; P.S.snap = true;
-    for (const c of this.C.list) if (c.cursed) { c.state = 'wander'; c.tgt = null; }
+    const P = this.p, G = this.g, s = wakeAt(P, G);
+    if (this.C) for (const c of this.C.list) if (c.cursed) { c.state = 'wander'; c.tgt = null; }
     this.waking = 0; if (this.h.fade) this.h.fade(false);
-    G.say(`You wake at ${s.name}, your light full.`, 3000); this.events.push({ t: P.S.t, what: 'woke', at: s.name });
+    this.events.push({ t: P.S.t, what: 'woke', at: s.name });
   }
   // ---------------------------------------------------------------- spells that are not bolts (IsleCast calls this)
   castOther(id, w) {

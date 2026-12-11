@@ -1,0 +1,497 @@
+{
+ "checks": [
+  {
+   "name": "it stands at the Ember Spire place (130, 93), in the island's south-east, 120 m from the great altar; 10.0 m tall",
+   "pass": true,
+   "got": {
+    "x": 130,
+    "z": 93.33333333333333,
+    "name": "Ember Spire",
+    "tall": 10,
+    "great": [
+     147.04498095313897,
+     -26.422145015017158
+    ],
+    "line": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.",
+    "fromGreat": 121,
+    "compass": "south-east"
+   }
+  },
+  {
+   "name": "while it stands the great altar says: \"The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.\"",
+   "pass": true,
+   "got": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east."
+  },
+  {
+   "name": "it rose when the witches came within 39.5 m (rule: 40), and the staged fight began: ['Blight Wraith']",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "wraith",
+    "foes": [
+     {
+      "name": "Blight Wraith",
+      "hp": 700,
+      "max": 700
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.96,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 1,
+      "down": false
+     }
+    ],
+    "menu": "kore",
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "wraith",
+       "at": [
+        155,
+        93
+       ],
+       "walked": 0,
+       "t": 6.399999999999987
+      }
+     ]
+    },
+    "wraith": {
+     "state": "fight",
+     "beaten": false,
+     "x": 130,
+     "z": 93
+    }
+   }
+  },
+  {
+   "name": "Kore's Blade cut landed: threads 4 -> 3 (curse 700 -> 525 of 700): one whole thread snapped",
+   "pass": true,
+   "got": {
+    "before": [
+     700,
+     4
+    ],
+    "after": [
+     525,
+     3
+    ],
+    "event": {
+     "t": 7.533333333333316,
+     "what": "blade",
+     "who": "kore",
+     "at": "Blight Wraith",
+     "dmg": 175
+    }
+   }
+  },
+  {
+   "name": "Io's Starbolt unweaves its own amount: curse 525 -> 480",
+   "pass": true,
+   "got": {
+    "before": [
+     525,
+     3
+    ],
+    "after": [
+     480,
+     3
+    ]
+   }
+  },
+  {
+   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; a blow takes [11, 16, 17, 24]% of her light, a sweep % of each",
+   "pass": true,
+   "got": {
+    "acts": [
+     {
+      "t": 11.566666666666636,
+      "what": "wraithAct",
+      "sweep": false
+     },
+     {
+      "t": 14.233333333333293,
+      "what": "wraithAct",
+      "sweep": false
+     },
+     {
+      "t": 16.9,
+      "what": "wraithAct",
+      "sweep": true
+     },
+     {
+      "t": 19.566666666666798,
+      "what": "wraithAct",
+      "sweep": false
+     },
+     {
+      "t": 22.233333333333597,
+      "what": "wraithAct",
+      "sweep": false
+     },
+     {
+      "t": 24.900000000000396,
+      "what": "wraithAct",
+      "sweep": true
+     }
+    ],
+    "hurts": [
+     {
+      "t": 12.499999999999966,
+      "what": "hurt",
+      "who": "io",
+      "pct": 24.5,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 15.166666666666623,
+      "what": "hurt",
+      "who": "io",
+      "pct": 24.5,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 17.83333333333338,
+      "what": "hurt",
+      "who": "io",
+      "pct": 16,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 17.83333333333338,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 11,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 20.500000000000178,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 17.1,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 23.166666666666977,
+      "what": "hurt",
+      "who": "io",
+      "pct": 24.5,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 25.833333333333776,
+      "what": "hurt",
+      "who": "io",
+      "pct": 16,
+      "by": "Blight Wraith"
+     },
+     {
+      "t": 25.833333333333776,
+      "what": "hurt",
+      "who": "kore",
+      "pct": 11,
+      "by": "Blight Wraith"
+     }
+    ]
+   }
+  },
+  {
+   "name": "overwhelmed: the fight is lost; they wake 3 m from the nearest raised camp altar or the start (2 raised), 60 m from the wraith, which waits (\"spent\")",
+   "pass": true,
+   "got": {
+    "result": "lost",
+    "state": "spent",
+    "d": 60.33455575530702,
+    "camp": 2.9999999999999893,
+    "raised": 2,
+    "light": 100
+   }
+  },
+  {
+   "name": "standing 20 m from it for 10 s after the loss: no fight starts ({'open': False, 'state': 'spent'})",
+   "pass": true,
+   "got": {
+    "open": false,
+    "state": "spent"
+   }
+  },
+  {
+   "name": "75 m away it sinks back (\"dormant\"); walking back within 40 m it rises and the fight starts again (True)",
+   "pass": true,
+   "got": [
+    "dormant",
+    true
+   ]
+  },
+  {
+   "name": "won by 11 taps in 53 s of play; Io used ['starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1, 0]",
+   "pass": true,
+   "got": {
+    "taps": 11,
+    "result": "won",
+    "seconds": 52.8,
+    "used": {
+     "io": [
+      "starbolt"
+     ],
+     "kore": [
+      "blade",
+      "jestSparks"
+     ]
+    },
+    "menus": {
+     "io": [
+      "Starbolthers for good",
+      "Moonwellhers for good",
+      "Bramble Cradlefirst form",
+      "Lunar Mendfirst form",
+      "Tidewhisperfrom the altar",
+      "Bladea strike"
+     ],
+     "kore": [
+      "Jest Sparkshers for good",
+      "Miragehers for good",
+      "Bladea strike"
+     ]
+    },
+    "threads": [
+     3,
+     3,
+     2,
+     1,
+     0
+    ],
+    "light": []
+   }
+  },
+  {
+   "name": "the great altar no longer asks for it: \"The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.\"",
+   "pass": true,
+   "got": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame."
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  },
+  {
+   "name": "saved (True); opened again and standing 10 m from its place: cut loose, not shown, no fight, the great altar does not ask for it",
+   "pass": true,
+   "got": {
+    "saved": true,
+    "beaten": true,
+    "shown": false,
+    "open": false,
+    "line": "The great altar stands dark. It asks for level 3. 2 holders stand empty. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame."
+   }
+  },
+  {
+   "name": "no page errors in the saving run, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "where": {
+  "x": 130,
+  "z": 93.33333333333333,
+  "name": "Ember Spire",
+  "tall": 10,
+  "great": [
+   147.04498095313897,
+   -26.422145015017158
+  ],
+  "line": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.",
+  "fromGreat": 121,
+  "compass": "south-east"
+ },
+ "bladeCut": {
+  "before": [
+   700,
+   4
+  ],
+  "after": [
+   525,
+   3
+  ],
+  "event": {
+   "t": 7.533333333333316,
+   "what": "blade",
+   "who": "kore",
+   "at": "Blight Wraith",
+   "dmg": 175
+  }
+ },
+ "spell": {
+  "before": [
+   525,
+   3
+  ],
+  "after": [
+   480,
+   3
+  ]
+ },
+ "blows": {
+  "acts": [
+   {
+    "t": 11.566666666666636,
+    "what": "wraithAct",
+    "sweep": false
+   },
+   {
+    "t": 14.233333333333293,
+    "what": "wraithAct",
+    "sweep": false
+   },
+   {
+    "t": 16.9,
+    "what": "wraithAct",
+    "sweep": true
+   },
+   {
+    "t": 19.566666666666798,
+    "what": "wraithAct",
+    "sweep": false
+   },
+   {
+    "t": 22.233333333333597,
+    "what": "wraithAct",
+    "sweep": false
+   },
+   {
+    "t": 24.900000000000396,
+    "what": "wraithAct",
+    "sweep": true
+   }
+  ],
+  "hurts": [
+   {
+    "t": 12.499999999999966,
+    "what": "hurt",
+    "who": "io",
+    "pct": 24.5,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 15.166666666666623,
+    "what": "hurt",
+    "who": "io",
+    "pct": 24.5,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 17.83333333333338,
+    "what": "hurt",
+    "who": "io",
+    "pct": 16,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 17.83333333333338,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 11,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 20.500000000000178,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 17.1,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 23.166666666666977,
+    "what": "hurt",
+    "who": "io",
+    "pct": 24.5,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 25.833333333333776,
+    "what": "hurt",
+    "who": "io",
+    "pct": 16,
+    "by": "Blight Wraith"
+   },
+   {
+    "t": 25.833333333333776,
+    "what": "hurt",
+    "who": "kore",
+    "pct": 11,
+    "by": "Blight Wraith"
+   }
+  ]
+ },
+ "lost": {
+  "result": "lost",
+  "state": "spent",
+  "d": 60.33455575530702,
+  "camp": 2.9999999999999893,
+  "raised": 2,
+  "light": 100
+ },
+ "won": {
+  "taps": 11,
+  "result": "won",
+  "seconds": 52.8,
+  "used": {
+   "io": [
+    "starbolt"
+   ],
+   "kore": [
+    "blade",
+    "jestSparks"
+   ]
+  },
+  "menus": {
+   "io": [
+    "Starbolthers for good",
+    "Moonwellhers for good",
+    "Bramble Cradlefirst form",
+    "Lunar Mendfirst form",
+    "Tidewhisperfrom the altar",
+    "Bladea strike"
+   ],
+   "kore": [
+    "Jest Sparkshers for good",
+    "Miragehers for good",
+    "Bladea strike"
+   ]
+  },
+  "threads": [
+   3,
+   3,
+   2,
+   1,
+   0
+  ],
+  "light": []
+ },
+ "errors": [],
+ "requests": 0,
+ "reload": {
+  "saved": true,
+  "beaten": true,
+  "shown": false,
+  "open": false,
+  "line": "The great altar stands dark. It asks for level 3. 2 holders stand empty. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame."
+ }
+}

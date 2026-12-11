@@ -1,7 +1,7 @@
 {
  "checks": [
   {
-   "name": "walking (keys held, rate raised 40 times for the test), a random encounter after 10 m: []",
+   "name": "walking (keys held, rate raised 40 times for the test), a random encounter after 5 m: []",
    "pass": true,
    "got": {
     "open": true,
@@ -12,17 +12,17 @@
     "result": null,
     "E": {
      "calm": 0,
-     "walked": 10,
+     "walked": 5,
      "n": 1,
      "log": [
       {
        "kind": "snarls",
        "at": [
         -60,
-        30
+        25
        ],
-       "walked": 10,
-       "t": 1.7333333333333354
+       "walked": 5,
+       "t": 1.1
       }
      ]
     },
@@ -35,150 +35,117 @@
    }
   },
   {
-   "name": "won by 6 taps (Io and Kore both cast: ['io', 'kore']); back at the same spot (0.000 m off)",
+   "name": "won by 3 taps (Io and Kore both cast: ['io', 'kore']); back at the same spot (0.000 m off)",
    "pass": true,
    "got": {
-    "taps": 6,
+    "taps": 3,
     "acts": [
      {
-      "t": 2.966666666666666,
-      "what": "spell",
-      "who": "io",
-      "id": "starbolt",
-      "at": "Snarl 1",
-      "dmg": 45
-     },
-     {
-      "t": 5.899999999999989,
+      "t": 1.933333333333336,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 1",
+      "at": "Snarl",
       "dmg": 126
      },
      {
-      "t": 12.299999999999967,
+      "t": 4.56666666666666,
       "what": "spell",
       "who": "io",
       "id": "starbolt",
-      "at": "Snarl 2",
+      "at": "Snarl",
       "dmg": 45
      },
      {
-      "t": 14.866666666666625,
+      "t": 10.799999999999972,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 2",
+      "at": "Snarl",
       "dmg": 126
      }
     ],
     "result": "won",
     "events": [
      {
-      "t": 1.7333333333333354,
+      "t": 1.1,
       "what": "start",
       "kind": "snarls"
      },
      {
-      "t": 2.666666666666667,
-      "what": "menu",
-      "who": "io"
-     },
-     {
-      "t": 2.966666666666666,
-      "what": "act",
-      "who": "io",
-      "id": "starbolt",
-      "at": "Snarl 1"
-     },
-     {
-      "t": 2.966666666666666,
-      "what": "spell",
-      "who": "io",
-      "id": "starbolt",
-      "at": "Snarl 1",
-      "dmg": 45
-     },
-     {
-      "t": 5.566666666666657,
+      "t": 1.7666666666666688,
       "what": "menu",
       "who": "kore"
      },
      {
-      "t": 5.899999999999989,
+      "t": 1.933333333333336,
       "what": "act",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 1"
+      "at": "Snarl"
      },
      {
-      "t": 5.899999999999989,
+      "t": 1.933333333333336,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 1",
+      "at": "Snarl",
       "dmg": 126
      },
      {
-      "t": 6.566666666666653,
-      "what": "cut",
-      "who": "Snarl 1"
+      "t": 4.366666666666661,
+      "what": "menu",
+      "who": "io"
      },
      {
-      "t": 11.166666666666638,
+      "t": 4.56666666666666,
+      "what": "act",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl"
+     },
+     {
+      "t": 4.56666666666666,
+      "what": "spell",
+      "who": "io",
+      "id": "starbolt",
+      "at": "Snarl",
+      "dmg": 45
+     },
+     {
+      "t": 9.73333333333331,
       "what": "hurt",
-      "who": "kore",
-      "pct": 5.5,
-      "by": "Snarl 2"
-     },
-     {
-      "t": 12.1333333333333,
-      "what": "menu",
-      "who": "io"
-     },
-     {
-      "t": 12.299999999999967,
-      "what": "act",
       "who": "io",
-      "id": "starbolt",
-      "at": "Snarl 2"
+      "pct": 12.3,
+      "by": "Snarl"
      },
      {
-      "t": 12.299999999999967,
-      "what": "spell",
-      "who": "io",
-      "id": "starbolt",
-      "at": "Snarl 2",
-      "dmg": 45
-     },
-     {
-      "t": 14.699999999999958,
+      "t": 10.766666666666639,
       "what": "menu",
       "who": "kore"
      },
      {
-      "t": 14.866666666666625,
+      "t": 10.799999999999972,
       "what": "act",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 2"
+      "at": "Snarl"
      },
      {
-      "t": 14.866666666666625,
+      "t": 10.799999999999972,
       "what": "spell",
       "who": "kore",
       "id": "jestSparks",
-      "at": "Snarl 2",
+      "at": "Snarl",
       "dmg": 126
      },
      {
-      "t": 15.566666666666622,
+      "t": 11.466666666666637,
       "what": "cut",
-      "who": "Snarl 2"
+      "who": "Snarl"
      },
      {
-      "t": 19.066666666666773,
+      "t": 14.999999999999957,
       "what": "end",
       "result": "won"
      }
@@ -186,35 +153,31 @@
    }
   },
   {
-   "name": "a snarl cut loose gives 8 XP each (xp.json cutSnarl): 2 given",
+   "name": "a snarl cut loose gives 8 XP each (xp.json cutSnarl): 1 given",
    "pass": true,
    "got": [
     {
-     "t": 6.566666666666653,
+     "t": 11.466666666666637,
      "what": "cutSnarl",
      "xp": 8,
      "kept": 0,
-     "total": 180,
+     "total": 420,
      "level": 3,
-     "why": "Snarl 1"
-    },
-    {
-     "t": 15.566666666666622,
-     "what": "cutSnarl",
-     "xp": 8,
-     "kept": 0,
-     "total": 180,
-     "level": 3,
-     "why": "Snarl 2"
+     "why": "Snarl"
     }
    ]
   },
   {
-   "name": "Run (one try in two): 1 tries, the fight ends \"fled\"",
+   "name": "Run (one try in two): 2 tries, the fight ends \"fled\"",
    "pass": true,
    "got": [
     {
-     "t": 26.033333333333786,
+     "t": 21.133333333333542,
+     "what": "run",
+     "ok": false
+    },
+    {
+     "t": 22.666666666666952,
      "what": "run",
      "ok": true
     }
@@ -224,41 +187,41 @@
    "name": "lost (both at 1 light against three snarls): \"lost\"; both woke at the start, light [100, 100]",
    "pass": true,
    "got": {
-    "t": 38.16666666666706,
+    "t": 35.60000000000054,
     "what": "woke",
     "at": "the start"
    }
   },
   {
-   "name": "the Blight Wraith: rose as the witches came within 40 m, the staged fight won by 13 taps in 68 s of play (threads snapped: 4)",
+   "name": "the Blight Wraith: rose as the witches came within 40 m, the staged fight won by 13 taps in 66 s of play (threads snapped: 4)",
    "pass": true,
    "got": {
     "taps": 13,
     "result": "won",
-    "seconds": 68.1,
+    "seconds": 65.9,
     "threads": [
      {
-      "t": 64.09999999999893,
+      "t": 61.433333333332406,
       "what": "thread",
       "left": 3
      },
      {
-      "t": 80.399999999998,
+      "t": 77.5333333333315,
       "what": "thread",
       "left": 2
      },
      {
-      "t": 93.29999999999727,
+      "t": 90.03333333333079,
       "what": "thread",
       "left": 1
      },
      {
-      "t": 107.19999999999648,
+      "t": 103.09999999999671,
       "what": "thread",
       "left": 0
      }
     ],
-    "acts": 19,
+    "acts": 18,
     "hurts": 6
    }
   },
@@ -271,26 +234,25 @@
    ]
   },
   {
-   "name": "triangles drawn in the fights (Phone): at most 1.83 M (17 samples)",
+   "name": "triangles drawn in the fights (Phone): at most 1.82 M (16 samples)",
    "pass": true,
    "got": [
-    1707264,
-    1672301,
-    1692679,
-    1686160,
-    1764001,
-    1781432,
-    1762372,
-    1781432,
-    1788308,
-    1798716,
-    1792937,
-    1798716,
-    1798716,
-    1798716,
-    1829393,
-    1829393,
-    1829393
+    1736441,
+    1760065,
+    1744449,
+    1776348,
+    1796061,
+    1818141,
+    1785633,
+    1786643,
+    1785633,
+    1785543,
+    1785633,
+    1816310,
+    1823480,
+    1816846,
+    1816468,
+    1816310
    ]
   },
   {
@@ -326,147 +288,114 @@
   }
  ],
  "first": {
-  "taps": 6,
+  "taps": 3,
   "acts": [
    {
-    "t": 2.966666666666666,
-    "what": "spell",
-    "who": "io",
-    "id": "starbolt",
-    "at": "Snarl 1",
-    "dmg": 45
-   },
-   {
-    "t": 5.899999999999989,
+    "t": 1.933333333333336,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 1",
+    "at": "Snarl",
     "dmg": 126
    },
    {
-    "t": 12.299999999999967,
+    "t": 4.56666666666666,
     "what": "spell",
     "who": "io",
     "id": "starbolt",
-    "at": "Snarl 2",
+    "at": "Snarl",
     "dmg": 45
    },
    {
-    "t": 14.866666666666625,
+    "t": 10.799999999999972,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 2",
+    "at": "Snarl",
     "dmg": 126
    }
   ],
   "result": "won",
   "events": [
    {
-    "t": 1.7333333333333354,
+    "t": 1.1,
     "what": "start",
     "kind": "snarls"
    },
    {
-    "t": 2.666666666666667,
-    "what": "menu",
-    "who": "io"
-   },
-   {
-    "t": 2.966666666666666,
-    "what": "act",
-    "who": "io",
-    "id": "starbolt",
-    "at": "Snarl 1"
-   },
-   {
-    "t": 2.966666666666666,
-    "what": "spell",
-    "who": "io",
-    "id": "starbolt",
-    "at": "Snarl 1",
-    "dmg": 45
-   },
-   {
-    "t": 5.566666666666657,
+    "t": 1.7666666666666688,
     "what": "menu",
     "who": "kore"
    },
    {
-    "t": 5.899999999999989,
+    "t": 1.933333333333336,
     "what": "act",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 1"
+    "at": "Snarl"
    },
    {
-    "t": 5.899999999999989,
+    "t": 1.933333333333336,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 1",
+    "at": "Snarl",
     "dmg": 126
    },
    {
-    "t": 6.566666666666653,
-    "what": "cut",
-    "who": "Snarl 1"
+    "t": 4.366666666666661,
+    "what": "menu",
+    "who": "io"
    },
    {
-    "t": 11.166666666666638,
+    "t": 4.56666666666666,
+    "what": "act",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl"
+   },
+   {
+    "t": 4.56666666666666,
+    "what": "spell",
+    "who": "io",
+    "id": "starbolt",
+    "at": "Snarl",
+    "dmg": 45
+   },
+   {
+    "t": 9.73333333333331,
     "what": "hurt",
-    "who": "kore",
-    "pct": 5.5,
-    "by": "Snarl 2"
-   },
-   {
-    "t": 12.1333333333333,
-    "what": "menu",
-    "who": "io"
-   },
-   {
-    "t": 12.299999999999967,
-    "what": "act",
     "who": "io",
-    "id": "starbolt",
-    "at": "Snarl 2"
+    "pct": 12.3,
+    "by": "Snarl"
    },
    {
-    "t": 12.299999999999967,
-    "what": "spell",
-    "who": "io",
-    "id": "starbolt",
-    "at": "Snarl 2",
-    "dmg": 45
-   },
-   {
-    "t": 14.699999999999958,
+    "t": 10.766666666666639,
     "what": "menu",
     "who": "kore"
    },
    {
-    "t": 14.866666666666625,
+    "t": 10.799999999999972,
     "what": "act",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 2"
+    "at": "Snarl"
    },
    {
-    "t": 14.866666666666625,
+    "t": 10.799999999999972,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
-    "at": "Snarl 2",
+    "at": "Snarl",
     "dmg": 126
    },
    {
-    "t": 15.566666666666622,
+    "t": 11.466666666666637,
     "what": "cut",
-    "who": "Snarl 2"
+    "who": "Snarl"
    },
    {
-    "t": 19.066666666666773,
+    "t": 14.999999999999957,
     "what": "end",
     "result": "won"
    }
@@ -475,50 +404,49 @@
  "wraith": {
   "taps": 13,
   "result": "won",
-  "seconds": 68.1,
+  "seconds": 65.9,
   "threads": [
    {
-    "t": 64.09999999999893,
+    "t": 61.433333333332406,
     "what": "thread",
     "left": 3
    },
    {
-    "t": 80.399999999998,
+    "t": 77.5333333333315,
     "what": "thread",
     "left": 2
    },
    {
-    "t": 93.29999999999727,
+    "t": 90.03333333333079,
     "what": "thread",
     "left": 1
    },
    {
-    "t": 107.19999999999648,
+    "t": 103.09999999999671,
     "what": "thread",
     "left": 0
    }
   ],
-  "acts": 19,
+  "acts": 18,
   "hurts": 6
  },
  "tris": [
-  1707264,
-  1672301,
-  1692679,
-  1686160,
-  1764001,
-  1781432,
-  1762372,
-  1781432,
-  1788308,
-  1798716,
-  1792937,
-  1798716,
-  1798716,
-  1798716,
-  1829393,
-  1829393,
-  1829393
+  1736441,
+  1760065,
+  1744449,
+  1776348,
+  1796061,
+  1818141,
+  1785633,
+  1786643,
+  1785633,
+  1785543,
+  1785633,
+  1816310,
+  1823480,
+  1816846,
+  1816468,
+  1816310
  ],
  "saved": null,
  "summary": "12 of 12 checks pass"

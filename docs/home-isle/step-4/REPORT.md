@@ -245,3 +245,162 @@ the test it was won in 13 taps, about 68 s, cutting 4 threads. It stays beaten a
   worth the name. That is a pace question, with the level bars.
 - **Not re-run by the coordinator:** the random start while walking, Run, losing and waking at camp, the wraith fight,
   the first-time walk through a calming and a fight, saving, and the earlier tests. Those are the helper's results.
+
+---
+
+# Home Isle, step 4, parts 3 and 5: the fight camera mended, the Blight Wraith, pace and level bars (Dec 11, 2026)
+
+The helper's report, saved by the coordinator, whose own check is at the end. The machine restarted a second time
+during this run (about 09:36) and stopped the helper mid-tests for about two and a half hours; it picked up from its
+notes.
+
+## Look at these first
+- `home-isle-4b-sheet.jpg` (1080 x 5,043): the camera mend (the coordinator's before pictures, the same spot now, and
+  10 woods and landmark places), the measured numbers, the snarl's candle, the wraith (rising, the fight, its blow, a
+  cast, cut loose), the first-time walk with the wraith's two cards, the pace numbers. The part 2 sheet is unchanged.
+- `build/home-isle.html`: 19.58 MB, one file, 0 internet requests. `rules-as-built.md` and `lessons.md` (39 lessons,
+  95 steps) are up to date.
+
+## Mend 1: the camera no longer ends up in a tree (`game/home-isle/isle_stage.js`; numbers in `fights.json` `stage`)
+1. **Choosing the ground.** The fight is staged on the clearest good ground within 20 m of where the witches stood (6
+   rings, 10 spots a ring, 12 facings). Good ground: dry, inside the island's edge, not steep, 2 m clear of any
+   landmark. It prefers spots nearer to where they stood and facing the way she faced.
+2. **Fitting each shot.** Each shot backs away until both witches and every foe fit inside the free part of the screen
+   (above the witches' bar, below the foes' bar, above her menu while it is open), then checks again.
+   **The cast shot is new:** from behind her shoulder on her outer side, 28 degrees off her back (12 against the
+   wraith), so she and her target are both in the picture. She is never seen side-on, but the old "look at her as she
+   casts" view is gone.
+3. **Hiding what is still in the way.** Trees, bushes and rocks between the camera and the fight are hidden until the
+   fight ends, then put back. Landmarks are never hidden; a spot a landmark would block is not chosen.
+
+**The test, `fight_view.py`: 3 of 3.** 13 fights at 13 places (the coordinator's spot facing two ways, the four
+thickest woods, the foot of 6 landmarks, the wraith). It measures in the real picture: each witch or foe is painted one
+flat colour and the test counts how much of it shows, outside the bars and menu, against how much there would be with
+nothing in front. 178 measurements.
+
+| Measure | Result | Needed |
+|---|---|---|
+| Least anyone was seen | 81% | 50% |
+| Least anyone was in frame | 96% | 95% |
+| Furthest the stage moved from where they stood | 16 m | at most 20 m |
+| Trees and rocks hidden, all 13 fights | 6, all back after | |
+| Most triangles in a fight (Phone) | 1.78 M | under 2.1 M |
+
+Also: after the witches are moved at once, the witch model's own reset is called so her cloth starts where she now
+stands. The test at first missed most of Kore (her outer cloth is moved by the graphics card, so painting it one colour
+loses it); it now measures her body with her cloth hidden while measured. A fix to the test, not a loosened check.
+
+## Mend 2: nothing lies over the fight cards
+While a fight is open the island's own lines (a calming's "+10 XP", a spell learned) are held back and shown after. A
+snarl's "+8 XP" shows in the fight's own line. Checked in the first-time walk (9 of 9).
+
+## Mend 3: the stolen thing reads
+His drip candle is held big inside each snarl's knot: 0.72 m tall, lit, its flame standing out of the top of the
+threads (no new model). Snarls float 0.25 m higher so the grass does not hide them.
+
+## Part 3: the Blight Wraith (`wraith.py` 14 of 14; `wraith_walk.py` 6 of 6)
+- **Where:** the Ember Spire's place, (130, 93), in the south-east, 120 m south of the great altar. In Eleven Altars'
+  lore (`docs/lore/3-places.md`) the home valley's guards are three Blight Wraiths at the Ember, Hollow and Tide
+  Spires. **The lore has three; this step builds one**, because the brief asked for one hard fight. How many, and
+  where, is Christopher's to decide.
+- **Rising:** it rose at 39.5 m (the rule is 40) and the fight began.
+- **Threads:** a Blade cut that lands snaps one whole thread (4 to 3, curse 700 to 525). Spells take their own amount
+  off (Starbolt took off 45).
+- **Its blows:** every third turn it sweeps both witches. Its blows took 11 to 24% of a witch's light.
+- **The win in the test:** 11 taps and 53 s of play (Io cast Starbolt; Kore used Blade and Jest Sparks).
+- **Losing:** they wake at the nearest raised camp altar, 60 m from it. Standing 20 m from it for 10 s after a loss, no
+  fight starts. Going 75 m away makes it sink back; coming within 40 m again makes it rise.
+- **The great altar's line** while it stands: "A Blight Wraith still stands on the island, in the south-east."
+- **Saving:** after reopening a saved game it stays cut loose, is not shown, no fight starts, the altar no longer asks.
+- **The hard-fight lesson:** two cards when the fight starts (four threads, Blade snaps one; every third turn it sweeps
+  both, Lunar Mend, Bramble Cradle, no running) and a card if it is lost.
+- **First-time walk by the cards:** from the great altar into the south-east. Rough: the test's walker steers straight
+  at the wraith's spot rather than following the words. Won by following the cards.
+
+## Part 5: pace and level bars (`pace4.py`, `results-pace-step4.json`)
+The bars are now **140 and 280** (the coordinator's decision, a proposal Christopher can overrule), with Eleven
+Altars' 60 and 120 recorded beside them in `levels.json` (`bars._from`).
+
+| Bars | Shortest way | Level 3 arrives | Great altar lit | Everything |
+|---|---|---|---|---|
+| Old, 60 / 120 | 13.8 min | minute 6.4, after 21% of places | minute 12.8 | 34.5 min |
+| Now, 140 / 280 | 19.8 min | minute 14.2, after 64% of places | minute 18.2 | 34.5 min |
+
+Shortest way: 2 snarl fights, 7 animals calmed. Everything: every place, 22 cursed animals, 5 fights, the wraith.
+**Against his "about an hour":** the model's player runs straight from place to place and never stops to read, look
+around or get lost. 35 minutes of pure doing is short of an hour; the model cannot promise the hour.
+
+## The rules checks changed for the new bars (none deleted, none weakened)
+`rules_test.mjs` 68 of 68. The bars are read from `levels.json` (B2 = 140, B3 = 280, the stop TOP = 420).
+1. "XP to reach levels 1, 2, 3: 0, 60, 180" became "0, B2, TOP", and the bars must be numbers in the file.
+2. "the same as Eleven Altars' own XP" became: Eleven Altars' bars are recorded beside them (60, 120) and match Eleven
+   Altars' own XP.
+3. "level 2 at 70 XP (the bar is 60)" became: level 2 comes on the deed that fills B2, not the one before.
+4. "200 XP in all, the bar stops at 180, 10 not kept" became TOP+20 in all, stops at TOP, 10 not kept.
+5. "all 200 XP taught: Eager Hands" became "all TOP+20 XP taught".
+6. "at the stop, 25 XP more still teaches, 180 kept" became TOP kept.
+7. The great-altar setup gains B2 and B3 instead of 60 and 120 (setup lines; the 9 checks after are unchanged).
+
+Other tests changed the same way: `switches.py` (`?xp=200` now level 2; `?level=2` now 140 XP; the panel's "+60 XP"
+tapped 5 times to level 3); `growth.py` and `walk.py` (animals and fights are off in these walks, so they add the
+amount the bars grew by as one plain amount labelled "the animals and fights on the way").
+
+## All tests, on the final build, one at a time
+rules 68/68; fights 12/12; wraith 14/14; fight_view 3/3; beasts_walk 9/9; wraith_walk 6/6; beasts 13/13; beasts_mend
+9/9; lesson_pics 45/45; reload_lessons 10/10; kore 17/17; cast_rites 21/21; basket 3/3; gear_forms 5/5; switches
+12/12; weave 9/9; growth 53/53 on the phone and the laptop; save_load 12/12; walk3e 15/15; fight_tris at most 1.78 M;
+checks 0 errors; landmarks (the Drift: all landed). `fights.py`'s random-fight check raises the encounter rate 40
+times for the test only.
+
+## Every change since part 2: calls Christopher can overrule
+
+| What | Old | New | Why |
+|---|---|---|---|
+| Level bars (`levels.json`) | 60 / 120 | 140 / 280 | Level 3 at 6.4 min was too early once animals and fights add XP |
+| A Blade cut on the wraith (`wraith.bladeSnaps`) | an ordinary hit | snaps one whole thread | Eleven Altars' lore: "each cut snaps a glowing thread" |
+| After a loss or leaving (`wraith.away`) | could start again at once | waits until they have been 65 m away | Losing should not drop them straight back in |
+| Snarl curse (`foes.json`) | 120 | 180 | A pair was cut loose before they had acted more than once |
+| Snarl blow (`snarl.hit`) | 9 | 14 | Io now loses about 13% of her light a blow, Kore 9% |
+| Snarl bar | 4.2 s | 3.6 s | So snarls get their turns |
+| Wraith blow / sweep | 20 / 13 | 28 / 18 | A hard fight should threaten |
+| Encounter rate (`encounter.perMetre`) | 0.0012 | 0.004 | The old rate gave 0 fights on the shortest way, 1 on the whole island; now 2 and 5 |
+| Quiet stretch after a fight | 250 m | 200 m | The same reason |
+| No-fight rings: camp altar / shrine / great altar / start | 45 / 30 / 60 / 60 m | 30 / 20 / 45 / 45 m | The old rings covered most of the ways between places |
+| Fight camera and stage | on the spot; fixed camera | chosen ground; fitted shots; things in the way hidden | The camera was inside a tree |
+| Cast shot | from her side | behind her outer shoulder | So she and her target are both in view |
+| The stolen candle | 0.18 m, inside the knot | 0.72 m, lit, flame out of the top | So it reads |
+| Snarl float | Eleven Altars' height | 0.25 m higher | So the grass does not hide the knot |
+| Island lines during a fight | shown over the fight | held until it ends | They lay over the first fight card |
+| One wraith, at the Ember Spire's place | | | The lore has three wraiths at three Spires |
+| The great altar asks for the wraith (`asks.wraith`) | | true | |
+| The pace model's timings | | calming 14 s; a snarl fight 12 s + 12 s a snarl; the wraith 120 s | Guesses for a first-time player |
+
+Not checked: a real Pixel 7a; real frames per second.
+
+## The coordinator's check (Dec 11, 2026, afternoon)
+
+- **Looked at the sheet.** At the spot where my check had found the camera in the leaves, both snarls and both witches
+  are now in view in the wide shot, with her menu open and as each witch casts. The same in the woods and at the foot
+  of the landmarks.
+- **Ran the rules test myself: 68 of 68,** and counted its changes: 6 checks reworded, 6 in their place, none removed.
+  Nothing was left running; the four other repos have no changed files.
+- **One wording corrected by me** in `levels.json` (and the page rebuilt, 19,577,974 bytes, rules 68 of 68 again): it
+  said the bars were "the coordinator's decision on Christopher's Dec 9 word". It was the coordinator who said on Dec 9
+  that the bars would need to grow; Christopher has not decided the bars.
+- **Opened the page myself** on the Phone setting, 0 page errors, 0 requests to the internet:
+  - **Snarls at my old spot (-60, 20):** both snarls and both witches in view, each candle's flame showing; won in 7
+    taps; Io ended at 82 light of 100 and Kore at 100 (before: 99 and 100); back 0.0 m from where it began.
+  - **The great altar's line** with the wraith standing ended "A Blight Wraith still stands on the island, in the
+    south-east."; with it beaten that sentence was gone.
+  - **The wraith:** I walked Io in from 60 m and the fight began by itself. The whole wraith and both witches were in
+    view. Picture: `coordinator-part3-check.jpg`.
+- **Found 1: the hard fight is won with four taps.** I chose Blade every turn: four Blades, four threads, the wraith
+  cut loose, Io at 91 light and Kore at 90. The lesson card itself says Blade snaps a thread, so a first-time player
+  will do exactly this. The island's one hard fight is not hard.
+- **Found 2: a cursed animal walked into the staged fight.** In my wraith picture a cursed animal with its curse bar
+  stands beside Io on the stage, and the moment the fight ended Io was in the middle of cursed animals. The world's
+  animals are not held off while a fight is staged.
+- **Found 3, to be looked at:** my picture one second after the wraith fight opened was wholly black. It may be the
+  night closing in, or my timing; the helper is asked how long the screen stays dark.
+- **Not re-run by the coordinator:** the 13-place camera test, losing to the wraith and coming back, saving, the
+  first-time walks, the pace model, and the earlier tests. Those are the helper's results.

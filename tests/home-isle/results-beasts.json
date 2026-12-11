@@ -12,7 +12,7 @@
    ]
   },
   {
-   "name": "Thornhound: noticed Io, calmed by 2 taps on Cast (Io's bolts 2, Kore helping 9), 4 s; thank-you played; XP 60 -> 80",
+   "name": "Thornhound: noticed Io, calmed by 2 taps on Cast (Io's bolts 2, Kore helping 9), 4 s; thank-you played; XP 140 -> 160",
    "pass": true,
    "got": {
     "n": 4,
@@ -23,7 +23,7 @@
      [
       "io",
       "starbolt",
-      35
+      30
      ],
      [
       "kore",
@@ -33,8 +33,8 @@
     ],
     "seconds": 4.5,
     "xp": [
-     60,
-     80
+     140,
+     160
     ],
     "thanks": true,
     "hurt": [],
@@ -45,99 +45,18 @@
      },
      "active": true,
      "state": "peace",
-     "d": 3.1859167729493225
+     "d": 3.187657521464687
     }
    }
   },
   {
-   "name": "Rot-Stag: noticed Io, calmed by 2 taps on Cast (Io's bolts 2, Kore helping 3), 6 s; thank-you played; XP 80 -> 90",
+   "name": "Rot-Stag: noticed Io, calmed by 2 taps on Cast (Io's bolts 1, Kore helping 6), 6 s; thank-you played; XP 160 -> 170",
    "pass": true,
    "got": {
     "n": 5,
     "casts": 2,
-    "boltsIo": 2,
-    "boltsKore": 3,
-    "powers": [
-     [
-      "io",
-      "starbolt",
-      30
-     ],
-     [
-      "io",
-      "starbolt",
-      35
-     ],
-     [
-      "kore",
-      "jestSparks",
-      10
-     ]
-    ],
-    "seconds": 6.3,
-    "xp": [
-     80,
-     90
-    ],
-    "thanks": true,
-    "hurt": [],
-    "th": {
-     "thanks": {
-      "phase": "bow",
-      "t": 5.49999999999999
-     },
-     "active": true,
-     "state": "peace",
-     "d": 3.1546768580900846
-    }
-   }
-  },
-  {
-   "name": "Wickstoat: noticed Io, calmed by 1 taps on Cast (Io's bolts 1, Kore helping 3), 4 s; thank-you played; XP 90 -> 100",
-   "pass": true,
-   "got": {
-    "n": 19,
-    "casts": 1,
     "boltsIo": 1,
-    "boltsKore": 3,
-    "powers": [
-     [
-      "io",
-      "starbolt",
-      35
-     ],
-     [
-      "kore",
-      "jestSparks",
-      10
-     ]
-    ],
-    "seconds": 4.4,
-    "xp": [
-     90,
-     100
-    ],
-    "thanks": true,
-    "hurt": [],
-    "th": {
-     "thanks": {
-      "phase": "bow",
-      "t": 3.9666666666666623
-     },
-     "active": true,
-     "state": "peace",
-     "d": 3.1526727331364652
-    }
-   }
-  },
-  {
-   "name": "Glowcap: noticed Io, calmed by 1 taps on Cast (Io's bolts 1, Kore helping 9), 6 s; thank-you played; XP 100 -> 120",
-   "pass": true,
-   "got": {
-    "n": 8,
-    "casts": 1,
-    "boltsIo": 1,
-    "boltsKore": 9,
+    "boltsKore": 6,
     "powers": [
      [
       "io",
@@ -152,35 +71,35 @@
     ],
     "seconds": 6.5,
     "xp": [
-     100,
-     120
+     160,
+     170
     ],
     "thanks": true,
     "hurt": [],
     "th": {
      "thanks": {
       "phase": "bow",
-      "t": 6.133333333333321
+      "t": 5.733333333333323
      },
      "active": true,
      "state": "peace",
-     "d": 5.338902172235835
+     "d": 1.823702787737608
     }
    }
   },
   {
-   "name": "Gloam Moth: noticed Io, calmed by 2 taps on Cast (Io's bolts 1, Kore helping 8), 5 s; thank-you played; XP 120 -> 140",
+   "name": "Wickstoat: noticed Io, calmed by 2 taps on Cast (Io's bolts 1, Kore helping 3), 6 s; thank-you played; XP 170 -> 180",
    "pass": true,
    "got": {
-    "n": 13,
+    "n": 19,
     "casts": 2,
     "boltsIo": 1,
-    "boltsKore": 8,
+    "boltsKore": 3,
     "powers": [
      [
       "io",
       "starbolt",
-      30
+      35
      ],
      [
       "kore",
@@ -188,21 +107,97 @@
       10
      ]
     ],
-    "seconds": 5.2,
+    "seconds": 5.5,
     "xp": [
-     120,
-     140
+     170,
+     180
     ],
     "thanks": true,
     "hurt": [],
     "th": {
      "thanks": {
       "phase": "bow",
-      "t": 4.366666666666661
+      "t": 4.966666666666659
      },
      "active": true,
      "state": "peace",
-     "d": 1.8203985421095308
+     "d": 1.770440866016832
+    }
+   }
+  },
+  {
+   "name": "Glowcap: noticed Io, calmed by 2 taps on Cast (Io's bolts 2, Kore helping 0), 7 s; thank-you played; XP 180 -> 190",
+   "pass": true,
+   "got": {
+    "n": 8,
+    "casts": 2,
+    "boltsIo": 2,
+    "boltsKore": 0,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      30
+     ]
+    ],
+    "seconds": 7.0,
+    "xp": [
+     180,
+     190
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 6.1666666666666545
+     },
+     "active": true,
+     "state": "peace",
+     "d": 3.7902243950408945
+    }
+   }
+  },
+  {
+   "name": "Gloam Moth: noticed Io, calmed by 2 taps on Cast (Io's bolts 2, Kore helping 6), 4 s; thank-you played; XP 190 -> 210",
+   "pass": true,
+   "got": {
+    "n": 13,
+    "casts": 2,
+    "boltsIo": 2,
+    "boltsKore": 6,
+    "powers": [
+     [
+      "io",
+      "starbolt",
+      30
+     ],
+     [
+      "io",
+      "starbolt",
+      35
+     ],
+     [
+      "kore",
+      "jestSparks",
+      10
+     ]
+    ],
+    "seconds": 4.5,
+    "xp": [
+     190,
+     210
+    ],
+    "thanks": true,
+    "hurt": [],
+    "th": {
+     "thanks": {
+      "phase": "bow",
+      "t": 3.6666666666666634
+     },
+     "active": true,
+     "state": "peace",
+     "d": 3.184155921821964
     }
    }
   },
@@ -210,7 +205,7 @@
    "name": "a Thornhound's lunge that lands takes 10.0 of Io's 100 light (Eleven Altars' 11, through her Guard)",
    "pass": true,
    "got": {
-    "t": 32.000000000000746,
+    "t": 31.966666666667415,
     "what": "hurt",
     "who": "io",
     "sp": "hound",
@@ -224,8 +219,8 @@
    "got": [
     55,
     48.4,
-    1.6390805285628574,
-    3.217767681127839
+    1.627749289396803,
+    3.1979254223215037
    ]
   },
   {
@@ -247,7 +242,7 @@
      ]
     },
     {
-     "t": 35.73333333333387,
+     "t": 35.933333333333856,
      "what": "mend",
      "form": "full",
      "heal": 380,
@@ -267,13 +262,13 @@
    "pass": true,
    "got": [
     {
-     "t": 35.60000000000054,
+     "t": 35.80000000000053,
      "what": "thorns",
      "k": 0.198,
      "calm": 2.2
     },
     {
-     "t": 38.233333333333725,
+     "t": 38.56666666666704,
      "what": "thorns",
      "k": 0.33,
      "calm": 3.6
@@ -281,7 +276,7 @@
    ]
   },
   {
-   "name": "awake at once on the Phone: at most 5 (now 5, drawn 5)",
+   "name": "awake at once on the Phone: at most 5 (now 5, drawn 3)",
    "pass": true,
    "got": null
   },
@@ -306,7 +301,7 @@
     [
      "io",
      "starbolt",
-     35
+     30
     ],
     [
      "kore",
@@ -316,8 +311,8 @@
    ],
    "seconds": 4.5,
    "xp": [
-    60,
-    80
+    140,
+    160
    ],
    "thanks": true,
    "hurt": [],
@@ -328,87 +323,14 @@
     },
     "active": true,
     "state": "peace",
-    "d": 3.1859167729493225
+    "d": 3.187657521464687
    }
   },
   "stag": {
    "n": 5,
    "casts": 2,
-   "boltsIo": 2,
-   "boltsKore": 3,
-   "powers": [
-    [
-     "io",
-     "starbolt",
-     30
-    ],
-    [
-     "io",
-     "starbolt",
-     35
-    ],
-    [
-     "kore",
-     "jestSparks",
-     10
-    ]
-   ],
-   "seconds": 6.3,
-   "xp": [
-    80,
-    90
-   ],
-   "thanks": true,
-   "hurt": [],
-   "th": {
-    "thanks": {
-     "phase": "bow",
-     "t": 5.49999999999999
-    },
-    "active": true,
-    "state": "peace",
-    "d": 3.1546768580900846
-   }
-  },
-  "stoat": {
-   "n": 19,
-   "casts": 1,
    "boltsIo": 1,
-   "boltsKore": 3,
-   "powers": [
-    [
-     "io",
-     "starbolt",
-     35
-    ],
-    [
-     "kore",
-     "jestSparks",
-     10
-    ]
-   ],
-   "seconds": 4.4,
-   "xp": [
-    90,
-    100
-   ],
-   "thanks": true,
-   "hurt": [],
-   "th": {
-    "thanks": {
-     "phase": "bow",
-     "t": 3.9666666666666623
-    },
-    "active": true,
-    "state": "peace",
-    "d": 3.1526727331364652
-   }
-  },
-  "cap": {
-   "n": 8,
-   "casts": 1,
-   "boltsIo": 1,
-   "boltsKore": 9,
+   "boltsKore": 6,
    "powers": [
     [
      "io",
@@ -423,31 +345,31 @@
    ],
    "seconds": 6.5,
    "xp": [
-    100,
-    120
+    160,
+    170
    ],
    "thanks": true,
    "hurt": [],
    "th": {
     "thanks": {
      "phase": "bow",
-     "t": 6.133333333333321
+     "t": 5.733333333333323
     },
     "active": true,
     "state": "peace",
-    "d": 5.338902172235835
+    "d": 1.823702787737608
    }
   },
-  "moth": {
-   "n": 13,
+  "stoat": {
+   "n": 19,
    "casts": 2,
    "boltsIo": 1,
-   "boltsKore": 8,
+   "boltsKore": 3,
    "powers": [
     [
      "io",
      "starbolt",
-     30
+     35
     ],
     [
      "kore",
@@ -455,21 +377,89 @@
      10
     ]
    ],
-   "seconds": 5.2,
+   "seconds": 5.5,
    "xp": [
-    120,
-    140
+    170,
+    180
    ],
    "thanks": true,
    "hurt": [],
    "th": {
     "thanks": {
      "phase": "bow",
-     "t": 4.366666666666661
+     "t": 4.966666666666659
     },
     "active": true,
     "state": "peace",
-    "d": 1.8203985421095308
+    "d": 1.770440866016832
+   }
+  },
+  "cap": {
+   "n": 8,
+   "casts": 2,
+   "boltsIo": 2,
+   "boltsKore": 0,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     30
+    ]
+   ],
+   "seconds": 7.0,
+   "xp": [
+    180,
+    190
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 6.1666666666666545
+    },
+    "active": true,
+    "state": "peace",
+    "d": 3.7902243950408945
+   }
+  },
+  "moth": {
+   "n": 13,
+   "casts": 2,
+   "boltsIo": 2,
+   "boltsKore": 6,
+   "powers": [
+    [
+     "io",
+     "starbolt",
+     30
+    ],
+    [
+     "io",
+     "starbolt",
+     35
+    ],
+    [
+     "kore",
+     "jestSparks",
+     10
+    ]
+   ],
+   "seconds": 4.5,
+   "xp": [
+    190,
+    210
+   ],
+   "thanks": true,
+   "hurt": [],
+   "th": {
+    "thanks": {
+     "phase": "bow",
+     "t": 3.6666666666666634
+    },
+    "active": true,
+    "state": "peace",
+    "d": 3.184155921821964
    }
   }
  },
@@ -740,7 +730,7 @@
     ]
    },
    "thorns": {
-    "t": 35.60000000000054,
+    "t": 35.80000000000053,
     "what": "thorns",
     "k": 0.198,
     "calm": 2.2
@@ -748,7 +738,7 @@
   },
   "full": {
    "mend": {
-    "t": 35.73333333333387,
+    "t": 35.933333333333856,
     "what": "mend",
     "form": "full",
     "heal": 380,
@@ -762,7 +752,7 @@
     ]
    },
    "thorns": {
-    "t": 38.233333333333725,
+    "t": 38.56666666666704,
     "what": "thorns",
     "k": 0.33,
     "calm": 3.6
@@ -771,12 +761,12 @@
  },
  "end": {
   "total": 28,
-  "cursed": 14,
-  "calmed": 8,
+  "cursed": 15,
+  "calmed": 7,
   "awake": 5,
-  "drawn": 5,
+  "drawn": 3,
   "held": 0,
-  "animalTris": 86640
+  "animalTris": 61515
  },
  "summary": "13 of 13 checks pass"
 }

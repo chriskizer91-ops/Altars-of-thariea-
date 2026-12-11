@@ -40,8 +40,11 @@ ok("this game's tables point only at things that exist", R.checkData().length ==
 
 // ---------------------------------------------------------------- levels: a bar each
 out.levels = [1, 2, 3, 4, 5].map(L => ({ level: L, xp: A.xpFor(L), altar: A.allows(L) }));
-ok('XP to reach levels 1, 2, 3: 0, 60, 180 (bars of 60 and 120, levels.json)', [1, 2, 3].map(A.xpFor).join() === '0,60,180', out.levels.map(l => l.xp), [0, 60, 180]);
-ok("the same as Eleven Altars' own XP for those levels", [1, 2, 3].every(L => A.xpFor(L) === E.xpFor(L)), [1, 2, 3].map(E.xpFor), 'equal');
+// (Dec 11: the bars are this game's own, read from levels.json; until then they were Eleven Altars' 60 and 120, and these
+// checks named those numbers. Now they check the file's bars, and that Eleven Altars' are recorded beside them.)
+const B2 = D.levels.bars['2'], B3 = D.levels.bars['3'], TOP = B2 + B3;
+ok(`XP to reach levels 1, 2, 3: 0, ${B2}, ${TOP} (the bars in levels.json: ${B2} and ${B3})`, typeof B2 === 'number' && typeof B3 === 'number' && [1, 2, 3].map(A.xpFor).join() === [0, B2, TOP].join(), out.levels.map(l => l.xp), [0, B2, TOP]);
+ok("Eleven Altars' own bars are recorded beside them as where they came from (levels.json bars._from: " + JSON.stringify(D.levels.bars._from && [D.levels.bars._from['2'], D.levels.bars._from['3']]) + ", and they are Eleven Altars' XP for those levels)", D.levels.bars._from && D.levels.bars._from['2'] === E.xpFor(2) - E.xpFor(1) && D.levels.bars._from['3'] === E.xpFor(3) - E.xpFor(2), [D.levels.bars._from, [1, 2, 3].map(E.xpFor)], 'recorded');
 ok('the one altar holds 3, 4, 5, 6 pieces at levels 1 to 4 (level + 2)', [1, 2, 3, 4].map(L => A.allows(L).pieces).join() === '3,4,5,6', [1, 2, 3, 4].map(L => A.allows(L).pieces), [3, 4, 5, 6]);
 ok('and exactly 1, 2, 3, 4 candles (level 20: 20)', [1, 2, 3, 4].map(L => A.allows(L).candles).join() === '1,2,3,4' && A.allows(20).candles === 20, [1, 2, 3, 4, 20].map(L => A.allows(L).candles), [1, 2, 3, 4, 20]);
 ok('a candle gives 2 flames (altar-pieces.json, a proposal; Eleven Altars: 2 as well)', D.pieces.candle.gives.flames === 2 && E.D.pieces.candle.gives.flames === 2, [D.pieces.candle.gives, E.D.pieces.candle.gives], 2);
@@ -111,9 +114,12 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
 // ---------------------------------------------------------------- levels on the spot; the candle counts from the next set
 { const st = A.newGame(); carry(st, 'lilacBlossom'); st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1');
   const trail = [];
-  for (const d of ['findPlace', 'findPlace', 'lightAltar', 'lightAltar']) { const r = A.gain(st, d); trail.push({ d, xp: st.xp, level: st.level, grew: r.grew, candles: st.plan.candles.length, flames: fl(st), differs: A.planDiffers(st) }); }
+  // (deeds of 20 and 15 XP, one after another, until the bar is full)
+  for (let k = 0; k < 40 && st.level < 2; k++) { const d = k % 2 ? 'lightAltar' : 'findPlace', r = A.gain(st, d); trail.push({ d, xp: st.xp, level: st.level, grew: r.grew, candles: st.plan.candles.length, flames: fl(st), differs: A.planDiffers(st) }); }
   out.levelTrail = trail;
-  ok('level 2 is theirs the moment the bar fills: 20, 40, 55 XP, then 70 (the bar is 60), level 2 on that deed', trail[2].level === 1 && trail[3].level === 2 && trail[3].grew.join() === '2', trail, 'level 2 at 70');
+  const last = trail.length - 1;
+  trail[3] = trail[last]; trail[2] = trail[last - 1];      // (the deed that fills the bar, and the one before it)
+  ok(`level 2 is theirs the moment the bar fills: ${trail[2].xp} XP, then ${trail[3].xp} (the bar is ${B2}), level 2 on that deed`, trail[2].level === 1 && trail[2].xp < B2 && trail[3].xp >= B2 && trail[3].level === 2 && trail[3].grew.join() === '2', trail.slice(-2), 'level 2 when the bar fills');
   ok('the plan gets its second candle; flames stay 6 until it is set (counts from the next set)', trail[3].candles === 2 && trail[3].flames === 6 && trail[3].differs, trail[3], { candles: 2, flames: 6 });
   A.setPlan(st, 'c2'); ok('set: flames 8', fl(st) === 8, fl(st), 8);
   ok("the new candle stands in a free spot (the data's order: spot 1 after spot 0)", st.plan.candles.map(c => c.spot).join() === '0,1', st.plan.candles, [0, 1]);
@@ -121,23 +127,23 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
 
 // ---------------------------------------------------------------- the bar stops at level 3; XP past it teaches but is not kept
 { const st = A.newGame(); R.addGear(st, 'silverThimble'); R.equip(st, 'kore', 'silverThimble');
-  A.gain(st, 170); const r = A.gain(st, 30);
-  ok('200 XP in all: level 3, the bar stops at 180 (XP past the stop is not kept)', st.level === 3 && st.xp === 180 && r.stopped && r.kept === 10, [st.level, st.xp, r.kept], [3, 180, 10]);
+  A.gain(st, TOP - 10); const r = A.gain(st, 30);
+  ok(`${TOP + 20} XP in all: level 3, the bar stops at ${TOP} (XP past the stop is not kept)`, st.level === 3 && st.xp === TOP && r.stopped && r.kept === 10, [st.level, st.xp, r.kept], [3, TOP, 10]);
   ok('the bar reads that the great altar must be lit', A.barOf(st).last === 'great', A.barOf(st), 'great');
-  ok('but all 200 XP taught: Eager Hands (Kore, 60) learned from the thimble', st.witches.kore.learned.includes('eagerHands'), st.witches.kore.learned, 'eagerHands');
+  ok(`but all ${TOP + 20} XP taught: Eager Hands (Kore, 60) learned from the thimble`, st.witches.kore.learned.includes('eagerHands'), st.witches.kore.learned, 'eagerHands');
   R.addGear(st, 'briarSickle'); R.equip(st, 'kore', 'briarSickle'); A.gain(st, 25);
   // (Eager Hands, now learned but not lit, does not change how fast she learns)
-  ok('at the stop, 25 XP more still teaches (Thorn Waltz 25 of 70) and 180 is kept', st.witches.kore.progress.thornWaltz === 25 && st.xp === 180, [st.witches.kore.progress, st.xp], [25, 180]);
+  ok(`at the stop, 25 XP more still teaches (Thorn Waltz 25 of 70) and ${TOP} is kept`, st.witches.kore.progress.thornWaltz === 25 && st.xp === TOP, [st.witches.kore.progress, st.xp], [25, TOP]);
 }
 
 // ---------------------------------------------------------------- the great altar
 { const st = A.newGame(); carry(st, 'lilacBlossom', 'briarCrowns'); st.plan.pieces = ['lilacBlossom', 'briarCrowns']; A.setPlan(st, 'c1');
-  A.gain(st, 60); A.setPlan(st, 'c1');
+  A.gain(st, B2); A.setPlan(st, 'c1');
   const g2 = A.greatState(st, 'home');
   out.greatAtLevel2 = g2;
   ok('at level 2: two candles stand, one holder empty; one line: "It asks for level 3. 1 holder stands empty."', g2.standing === 2 && g2.holders === 3 && !g2.canLight && g2.missing[0].line === 'It asks for level 3. 1 holder stands empty.', g2, 'one empty');
   ok('lighting at level 2 is refused (even with the three rites)', !A.lightGreat(st, 'home', { rites: ['basin', 'orrery', 'votive'] }).ok, A.lightGreat(st, 'home'), 'refused');
-  A.gain(st, 120); A.setPlan(st, 'c1');
+  A.gain(st, B3); A.setPlan(st, 'c1');
   // stage B: it also asks three rites (levels.json, a proposal)
   const names = { basin: 'the Rite of Glasswater', orrery: 'the Rite of the Star Orrery', votive: 'the Rite of Borrowed Flame' };
   const g3 = A.greatState(st, 'home', { rites: ['basin'], names });

@@ -61,6 +61,11 @@ with Isle('phone', (W, H), touch=True, mobile=True, extra='&lessons&fresh') as m
             travel("to the nearest water's edge", r'''() => { const M = __M(), p = M.player.pos, W = M.world; let b = null; for (let r = 4; r < 200 && !b; r += 3) for (let a = 0; a < 6.28; a += 0.2) { const x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; if (W.h(x, z) < W.wlAt(x, z) - 1.2) { b = { x: p.x + Math.cos(a) * (r - 5), z: p.z + Math.sin(a) * (r - 5), a }; break; } }
               if (b) M.park(b.x, b.z, Math.atan2(Math.cos(b.a), Math.sin(b.a))); return b; }''')
             run_lessons()
+    # (Dec 11: the bars grew from Eleven Altars' 60 and 120 to levels.json's own; this walk has the animals and fights
+    # off, so the XP the bars grew by, what the animals and snarl fights give on the way, is added here as one amount)
+    _B = json.load(open(os.path.join(HERE, '..', '..', 'game', 'shared', 'rules', 'levels.json')))['bars']
+    extra = (_B['2'] - 60) + (_B['3'] - 120)
+    if extra: T('(n) => __M().growth.deed(n, "the animals and fights on the way")', extra); res['extraXP'] = extra
     s = T('() => __M().growth.summary()')
     lv = s['level']
     while s['level'] < 3:

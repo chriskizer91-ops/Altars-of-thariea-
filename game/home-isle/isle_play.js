@@ -506,7 +506,7 @@ function frame(dt) {
   // Altars: a witch is drawn only when the camera can see her (MEASURE-SCENE.md: both were always drawn, 1.3 million)
   for (const w of [player, ally]) { wsph.center.set(w.pos.x, w.pos.y + 1, w.pos.z); wsph.radius = 2.4; showWitch(w.m, !S.hideWitches && w.faint <= 0 && !(PANEL && PANEL.hidden(w)) && (S.allWitches || frustum.intersectsSphere(wsph))); }
   { const t = PANEL ? NOW() : 0; world.updateTiles(camera, frustum); if (PANEL) { const t2 = NOW(); PANEL.mark('ground', t2 - t); t1 = t2; } }
-  if (camera.position.distanceTo(lastCam) > 1.2 || Math.abs(S.camYaw - lastYaw) > 0.03 || S.frame % 20 === 0 || S.snap) { world.updateKinds(camera, frustum); lastCam.copy(camera.position); lastYaw = S.camYaw; }
+  if (camera.position.distanceTo(lastCam) > 1.2 || Math.abs(S.camYaw - lastYaw) > 0.03 || S.frame % 20 === 0 || S.snap || world.dirtyKinds) { world.dirtyKinds = false; world.updateKinds(camera, frustum); lastCam.copy(camera.position); lastYaw = S.camYaw; }
   if (PANEL) { const t = NOW(); PANEL.mark('plants', t - t1); t1 = t; }
   marks.update(dt, camera.position);       // Altars (step 2): which copy of each landmark, and its moving parts
   if (PANEL) { const t = NOW(); PANEL.mark('marks', t - t1); t1 = t; }
@@ -573,6 +573,7 @@ const ISLE = window.ISLE = {
   gust: (strength = 1) => sendGust(strength),
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
+if (QS.has('test')) window.THREE_FOR_TESTS = THREE;      // (step 4: fight_view.py measures what the camera sees)
 window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, lessons, beasts: () => beasts, fight: () => fight, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

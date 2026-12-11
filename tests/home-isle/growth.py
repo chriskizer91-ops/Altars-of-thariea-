@@ -10,6 +10,12 @@ import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Isle
 HERE = os.path.dirname(os.path.abspath(__file__))
+# (Dec 11: the bars grew from Eleven Altars' 60 and 120 to this game's own, read from levels.json; the walk below was
+# written to 60 and 120 with only shrines, rites and landmarks. The XP the bars grew by is what the animals and the snarl
+# fights now give on the way: it is added at two points as one plain amount (as the test panel's "+XP" does), so the walk's
+# level 2 and level 3 still come on the same deeds as before.)
+_B = json.load(open(os.path.join(HERE, '..', '..', 'game', 'shared', 'rules', 'levels.json')))['bars']
+B2, B3 = _B['2'], _B['3']; TOP = B2 + B3; X2 = B2 - 70; X3 = B3 - 120
 SHOTS = os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-3b', 'screenshots'); os.makedirs(SHOTS, exist_ok=True)
 SET = sys.argv[1] if len(sys.argv) > 1 else 'phone'
 PHONE = SET == 'phone'
@@ -171,10 +177,11 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, e
     check('Lunar Mend stays hers for good with the Lilac blossom off the altar', 'lunarMend' in s['learned']['io'] and 'lunarMend' in T("() => __M().growth.R.available(__M().growth.st, 'io')"))
 
     # ---------------------------------------------------------------- level 2: its second candle
+    if X2: T('(n) => __M().growth.deed(n, "the animals and fights on the way")', X2)
     for nm in shrines[:2]:
         front_altar(nm); act('Kindle the shrine'); T('() => __T3.run(10)')
-    s = S(); check('two shrines kindled (+15 XP each): 70 XP, level 2 on the spot', s['level'] == 2 and s['xp'] == 70, [s['level'], s['xp']])
-    T('() => __T3.run(200)')
+    s = S(); check('two shrines kindled (+15 XP each; %d XP from the animals and fights before them): %d XP, level 2 on the spot' % (X2, 70 + X2), s['level'] == 2 and s['xp'] == 70 + X2, [s['level'], s['xp']])
+    T('() => __T3.run(500)')      # (Dec 11: longer: the extra XP also teaches, so two "learned" lines wait before this one)
     check('a line: "Level 2. One more candle and one more place are yours..."', any(t.startswith('Level 2. One more candle') for t in toasts()), toasts()[-4:])
     check('the plan has its second candle; not set yet (the Gear mark)', len(s['plan']['candles']) == 2 and s['differs'] and S()['gearMark'], [s['plan'], s['differs']])
     check('it counts from the next set: still 6 flames until then', s['stats']['io']['flames'] == 6, s['stats']['io']['flames'])
@@ -203,18 +210,19 @@ with Isle(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, e
     # ---------------------------------------------------------------- level 3: the bar stops
     for nm in shrines[2:5]:
         front_altar(nm); act('Kindle the shrine'); T('() => __T3.run(10)')
-    s = S(); check('the other three shrines with no rite: 115 XP, still level 2', s['level'] == 2 and s['xp'] == 115, [s['level'], s['xp']])
+    s = S(); check('the other three shrines with no rite: %d XP, still level 2' % (115 + X2), s['level'] == 2 and s['xp'] == 115 + X2, [s['level'], s['xp']])
     near_place('Lantern Mesa'); T('() => __T3.run(70)'); log('found Lantern Mesa')
     near_place('Elderhollow'); T('() => __T3.run(70)'); log('found Elderhollow')
-    s = S(); check('two landmarks: 155 XP, still level 2', s['level'] == 2 and s['xp'] == 155, [s['level'], s['xp']])
+    s = S(); check('two landmarks: %d XP, still level 2' % (155 + X2), s['level'] == 2 and s['xp'] == 155 + X2, [s['level'], s['xp']])
+    if X3: T('(n) => __M().growth.deed(n, "the animals and fights on the way")', X3)
     # stage B: the great altar's three rites, solved here by the rules' own steps (each is solved through its panel in cast_rites.py)
     T('''() => { const G = __M().growth; for (const k of ['basin', 'orrery', 'votive']) { const a = __M().marks.altars.find(a => a.spot.kind === k); a.kindled = true; G.st.rites = [...new Set([...(G.st.rites || []), k])];
       const id = Object.keys(G.R.D.abilities).find(i => G.R.D.abilities[i].rite === k); for (const w of ['io', 'kore']) if (!G.st.witches[w].learned.includes(id)) G.st.witches[w].learned.push(id); G.deed('solveRite', k); G.deed('lightAltar', a.name); } }''')
-    s = S(); check('the three central rites (+45 XP each): level 3, the bar stopped at 180', s['level'] == 3 and s['xp'] == 180, [s['level'], s['xp']])
+    s = S(); check('the three central rites (+45 XP each; %d more from the animals and fights before them): level 3, the bar stopped at %d' % (X3, TOP), s['level'] == 3 and s['xp'] == TOP, [s['level'], s['xp']])
     T('() => __T3.run(700)')
     check('a line: the bar stops at level 3, the great altar must be lit to grow', any('The bar stops here on Home Isle' in t for t in toasts()), toasts()[-3:])
     near_place('Moonstair'); T('() => __T3.run(70)'); log('found Moonstair (bar stopped)')
-    s = S(); check('XP past the stop is not kept (still 180)', s['xp'] == 180 and s['level'] == 3, s['xp'])
+    s = S(); check('XP past the stop is not kept (still %d)' % TOP, s['xp'] == TOP and s['level'] == 3, s['xp'])
     tap('#bGear'); m.step(1); box = T("() => document.querySelector('#gearView .gr-lv').innerText.replace(/\\n/g, ' ')")
     check('the level box says: ' + box, 'the great altar must be lit to grow' in box, box); still('gear-bar-stopped'); tap('.gr-x'); m.step(2)
     front_site('home-lesser-7'); T('() => __T3.quiet()'); tap('#gAct'); done_card(); tap('#gb [data-a="done"]'); m.step(3); log('set: level 3, third candle')

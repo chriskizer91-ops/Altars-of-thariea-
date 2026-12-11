@@ -41,34 +41,49 @@ helper's, not yet Christopher's. The rules of steps 3b to 3e are unchanged (`doc
 
 ## The lessons (parts 1 and 2)
 
-Six new lessons (a cursed animal, calmed, Blade, her light; a staged fight in four steps; the Blight Wraith), same card, ring and "moves on when done" as step 3e (`lessons.md` in this folder, all 36):
+Seven new lessons (a cursed animal, calmed, Blade, her light; a staged fight in four steps; the Blight Wraith in two; overwhelmed by the wraith), same card, ring and "moves on when done" as step 3e (`lessons.md` in this folder: 39 lessons, 95 steps).
 
 
-## Staged fights (part 2)
+## Staged fights (part 2, with the Dec 11 mends and part 5's numbers)
 
 | Rule | Number | Where it lives |
 |---|---|---|
-| Walking on open ground, a fight can start: one chance per metre walked. About one every 830 m (at a run, about every 2 minutes). *proposal* | `encounter.perMetre` 0.0012 | `game/home-isle/fights.json` |
-| None in the first 300 m of a game, none for 250 m after a fight; none in the air, swimming, while an animal chases her, mid-rite, while a lesson card shows, in Gear or the altar view, or within 45 m of a camp altar, 30 m of a shrine, 60 m of the great altar or the start. | `calm0` 300, `calm` 250, `notNear` | `fights.json` |
-| The fight is staged where the witches stand (no second copy of the witches, no stage model): the night closes in, the witches stand side by side facing the foes, it opens again; won or fled, they are back exactly where they were (0.000 m off in the test). | | `game/home-isle/isle_fight.js` |
-| Turns: Coven's rule (its engine.js): each one's bar fills while nobody acts and stops while anyone does; a witch whose bar fills gets her menu; witches before foes. *proposal seconds* | Io 3.2 s, Kore 3.0, snarl 4.2, wraith 3.6 | `fights.json` `gauge` |
+| Walking on open ground, a fight can start: one chance per metre walked. About one every 250 m of open ground. *proposal (part 5; was 0.0012)* | `encounter.perMetre` 0.004 | `game/home-isle/fights.json` |
+| None in the first 300 m of a game, none for 200 m after a fight (was 250); none in the air, swimming, while an animal chases her, mid-rite, while a lesson card shows, in Gear or the altar view, or within 30 m of a camp altar, 20 m of a shrine, 45 m of the great altar or the start (were 45, 30, 60, 60), or 60 m of the Blight Wraith while it stands. | `calm0` 300, `calm` 200, `notNear` | `fights.json` |
+| **Where the fight stands (Dec 11 mend).** It is staged near where the witches stood: of the ground within 20 m (6 rings, 10 spots each, 12 facings), the clearest good ground is chosen (dry, inside the island's edge, not steep, 2 m clear of any landmark), with as little as possible between the camera and anyone it must show; nearer and facing as she faced are better. Trees, mushroom caps, bushes and rocks still in the way are put out of sight for the fight and back after; landmarks are never hidden, so a place they would block is not chosen. Won or fled, they are back exactly where they were. | `stage` (`search` 20, `rings`, `spokes` 10, `facings` 12, `cost`) | `fights.json`; `game/home-isle/isle_stage.js` |
+| **The camera (Dec 11 mend).** Every shot is fitted by measurement: it backs away along its view until every witch (2.25 m to her hat, 0.7 m each side) and every foe fits inside the free part of the phone screen (below the foes' bar, above the witches' bar; while her menu is open, above the menu), then checks again and backs off more if anyone is still outside. Wide shot: from behind the witches, looking down 28 degrees. As she casts: from behind her shoulder on her outer side, 28 degrees off her back (12 against the wraith), so she and the one she casts at are both in the picture and she is never side-on. | `stage.box`, `menuBox`, `pitchWide` 28, `pitchCast` 12, `castTurn` 28, `castTurnWraith` 12, `witchTall` 2.25, `witchWide` 0.7 | `fights.json`; `isle_stage.js` |
+| Turns: Coven's rule (its engine.js): each one's bar fills while nobody acts and stops while anyone does; a witch whose bar fills gets her menu; witches before foes. *proposal seconds; the snarl's was 4.2* | Io 3.2 s, Kore 3.0, snarl 3.6, wraith 3.6 | `fights.json` `gauge` |
 | Her menu: every spell in her chooser (what she knows, what the altar lends, what she wears; first or full form), Blade, Run. Travel spells (the six rite spells) show, dimmed: "a travel spell, not for a fight". | | `isle_fight.js` |
 | Numbers: this game's rules (Eleven Altars' spellHit, heal, bladeHit, hurt). Lunar Mend heals both (first 228, full 380); Bramble Cradle sends back thorns from the next 3 blows; Mirage makes the next blow at Kore miss. | `thornsTurns` 3, `mirageTurns` 1 | the rules; `fights.json` |
-| Snarls: 1 (a quarter of the time), 2 (half) or 3. Each is Eleven Altars' snarl knot (its `threads.js` makeSnarl), 0.9 m, wearing one of Christopher's drip candles (the lore's candle stub; no model of the stub, thimble, spoon or star shard exists). Its blow: 9 before her Guard. *proposal* | `packs`; `snarl.size` 0.9, `hit` 9; snarl `curse` 120 | `fights.json`; `game/shared/rules/foes.json` |
-| A snarl cut loose: its threads fade and its candle drops, ordinary again. +8 XP each. *proposal* | `cutSnarl` 8 | `game/shared/rules/xp.json` |
+| Snarls: 1 (a quarter of the time), 2 (half) or 3. Each is Eleven Altars' snarl knot (its `threads.js` makeSnarl), 0.9 m, floating 0.25 m higher than Eleven Altars' so the grass does not hide it. Its blow: 14 before her Guard (Io loses about 13% of her light, Kore 9%). *proposal (part 5: blow was 9, curse 120)* | `packs`; `snarl.size` 0.9, `lift` 0.25, `hit` 14; snarl `curse` 180 | `fights.json`; `game/shared/rules/foes.json` |
+| **The stolen thing (Dec 11 mend).** The lore: a snarl is a knot of threads round a stolen thing. Christopher's drip candle (24.2 cm) is held 0.72 m tall in the middle of the knot, lit, its flame standing out of the top of the threads. No new model. | `snarl.thing` (`tall` 0.72, `base` -0.22, `lit`) | `fights.json` |
+| A snarl cut loose: its threads fade and its candle drops, ordinary again. +8 XP each, said in the fight's own line. *proposal* | `cutSnarl` 8 | `game/shared/rules/xp.json` |
+| **The island's lines wait (Dec 11 mend).** While a fight is open, the island's own lines (a calming's "+10 XP", a spell learned) are held back and shown after it ends, so none lies over the fight's cards. | | `isle_growth.js` |
 | Run works one try in two (Coven). Lost: both wake at the nearest raised camp altar or the start, light full. | `run` 0.5 | `fights.json` |
-| The camera (the test meadow's lessons): behind and above the witches so the whole stage and each move fit an upright phone; it turns to a witch from her side as she casts (her face stays under her hat or veil). | `cam` | `fights.json` |
 | The fight's screen: the foes' names and curse bars at the top; the two witches' light and turn bars at the bottom; her menu only on her turn. Text 13 px or more. | | `isle_fight.js` |
 
-## The Blight Wraith (part 3, built, its full check still to come)
+## The Blight Wraith (part 3)
 
 | Rule | Number | Where it lives |
 |---|---|---|
-| Eleven Altars' Blight Wraith (its entity.js look, without its light), at the Ember Spire's place (its lore: three wraiths guard the Ember, Hollow and Tide Spires; Home Isle has one, at the Spire's place nearest the great altar, 125 m from it). It rises when the witches come within 40 m, then the staged fight. *proposal* | `wraith.at`, `rise` 40 | `fights.json` |
-| 700 curse, 4 threads (each quarter snaps); its blow 20, every third turn a sweep of 13 on both; no running. | `hit` 20, `sweep` 13, `sweepEvery` 3 | `foes.json`, `fights.json` |
-| The great altar asks for it cut loose first (one switch). *proposal* | `asks.wraith` true | `game/shared/rules/levels.json` |
-| Cut loose, it is saved and stays gone. | | `isle_growth.js` |
+| Where: the Ember Spire's place, (130, 93) here: in the island's south-east, 120 m south of the great altar. Why: Eleven Altars' lore (`docs/lore/3-places.md`, `1-spine.md`): Home Isle's guards are three Blight Wraiths at the Ember, Hollow and Tide Spires, which pin the Hollow Star. This step has one wraith (the brief: the island's one hard staged fight), at the Spire's place nearest the great altar. The Spires and the Hollow Star are not built. *proposal: how many wraiths, and where, are Christopher's to decide* | `wraith.at` "Ember Spire" | `fights.json` |
+| Its look: Eleven Altars' Blight Wraith (`entity.js`), 10 m tall, without its own light. It rises from the ground when the witches come within 40 m, then the staged fight. | `rise` 40 | `fights.json` |
+| 700 curse, 4 threads. A Blade cut that lands snaps one whole thread (Eleven Altars' lore, `5-encounters.md`: "their threads are cut with blades (each cut snaps a glowing thread), unwoven with spells"); spells take their own amount off, and a thread snaps at each quarter. No running. | `curse` 700, `threads` 4; `bladeSnaps` true | `foes.json`; `fights.json` |
+| Its blow: 28 on one witch (Io about 26% of her light, Kore 18%); every third turn a sweep of 18 on both (17%, 11%). *proposal (part 5: were 20 and 13)* | `hit` 28, `sweep` 18, `sweepEvery` 3 | `fights.json` |
+| Lost: they wake at the nearest raised camp altar or the start. The wraith waits where it stood and does not start again while they stand near; once they have been more than 65 m away it sinks back, and it rises again when they come within 40 m. | `away` 25 (40 + 25 m) | `fights.json` |
+| The great altar asks for it cut loose first (one switch). While it stands, the altar's words end: "A Blight Wraith still stands on the island, in the south-east." | `asks.wraith` true | `game/shared/rules/levels.json`; `game/shared/altar_rules.js` |
+| Cut loose: +40 XP, saved, and it stays gone after a reload. | `cutEntity` 40 | `xp.json`; `isle_growth.js` |
+| Its lessons: on the fight, two cards ("a hard fight; four threads hold it: each Blade cut snaps one; spells unweave them"; "every third turn it sweeps both witches; Lunar Mend; Bramble Cradle; no running"); if lost, one card ("they wake at a camp altar; it waits; walk away and come back"). | | `lessons.json` |
+
+## Level bars and pace (part 5)
+
+| Rule | Number | Where it lives |
+|---|---|---|
+| XP for each level's bar: **140 and 280** (were 60 and 120, Eleven Altars' own, recorded beside them in the file as `_from`). Applied Dec 11 on the coordinator's decision (Christopher was told on Dec 9 the bars would need to grow when creatures add XP). With the animals (22 cursed, 10 XP each), the snarls (8 each) and the wraith (40) in, at 60 and 120 level 3 came 6.4 minutes in, after a fifth of the island's places; at 140 and 280 it comes 14.2 minutes in, after about two thirds of them, on the shortest way. *proposal Christopher can overrule* | level 2: 140, level 3: 280 | `game/shared/rules/levels.json` `bars` |
+| The pace model's seconds for the new things (a first-time player; proposals): calming one animal 14 s; a snarl fight 12 s plus 12 s for each snarl; the wraith 120 s. She calms the cursed animals that come to her within 25 m of her way. | `SECS` | `tests/home-isle/pace_policy.js` |
 
 ## Tests
 
 In the tests (`?test`) the animals are off unless the address has `&creatures`, fights unless `&fights`, random fights unless `&encounters`; without fights on the page the great altar does not ask for the wraith. So the earlier tests run as before.
+
+The rules checks (`tests/home-isle/rules_test.mjs`) that named 60, 120 and 180 now read the bars from `levels.json` and check the game against them; one checks that Eleven Altars' 60 and 120 are recorded beside them as where they came from.

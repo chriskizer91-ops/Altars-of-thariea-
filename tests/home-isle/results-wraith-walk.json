@@ -1,0 +1,201 @@
+{
+ "checks": [
+  {
+   "name": "at the great altar, its words: \"The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east.\"",
+   "pass": true,
+   "got": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame. A Blight Wraith still stands on the island, in the south-east."
+  },
+  {
+   "name": "walking from the great altar into the island's south-east (it stands 120 m south of the altar), the wraith rose 39.4 m away (rule: 40) and the fight began",
+   "pass": true,
+   "got": {
+    "rose": 39.4,
+    "walked": 81
+   }
+  },
+  {
+   "name": "the wraith's cards shown: ['The Blight Wraith: the curse given a body, and a hard fight.', 'Every third turn it sweeps both witches. When light runs low']",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "untaught": 4,
+    "picks": [
+     [
+      "io",
+      "blade"
+     ],
+     [
+      "kore",
+      "blade"
+     ],
+     [
+      "io",
+      "blade"
+     ],
+     [
+      "kore",
+      "blade"
+     ]
+    ],
+    "cards": [
+     [
+      "wraith-walk-2.jpg",
+      "wraith",
+      "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+     ],
+     [
+      "wraith-walk-3.jpg",
+      "wraith",
+      "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+     ]
+    ],
+    "lessons": {
+     "wraith": 1,
+     "lost": null
+    },
+    "threads": [
+     3,
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "name": "won, following the cards (turns with no card up: 4, all Blade or Lunar Mend); threads snapped down to [3, 2, 1, 0]",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "untaught": 4,
+    "picks": [
+     [
+      "io",
+      "blade"
+     ],
+     [
+      "kore",
+      "blade"
+     ],
+     [
+      "io",
+      "blade"
+     ],
+     [
+      "kore",
+      "blade"
+     ]
+    ],
+    "cards": [
+     [
+      "wraith-walk-2.jpg",
+      "wraith",
+      "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+     ],
+     [
+      "wraith-walk-3.jpg",
+      "wraith",
+      "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+     ]
+    ],
+    "lessons": {
+     "wraith": 1,
+     "lost": null
+    },
+    "threads": [
+     3,
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "name": "the great altar's words now: \"The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.\"",
+   "pass": true,
+   "got": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame."
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "stuck": [],
+ "actions": 95,
+ "shots": [
+  [
+   "wraith-walk-1.jpg",
+   "rises",
+   ""
+  ],
+  [
+   "wraith-walk-2.jpg",
+   "wraith",
+   "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+  ],
+  [
+   "wraith-walk-3.jpg",
+   "wraith",
+   "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+  ],
+  [
+   "wraith-walk-4.jpg",
+   "after",
+   "Waken the Blade is hers for good now: keep its piece for its strength, or make room for another."
+  ]
+ ],
+ "travel": [
+  "8 m from the great altar"
+ ],
+ "puzzles": [],
+ "fight": {
+  "result": "won",
+  "untaught": 4,
+  "picks": [
+   [
+    "io",
+    "blade"
+   ],
+   [
+    "kore",
+    "blade"
+   ],
+   [
+    "io",
+    "blade"
+   ],
+   [
+    "kore",
+    "blade"
+   ]
+  ],
+  "cards": [
+   [
+    "wraith-walk-2.jpg",
+    "wraith",
+    "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: each Blade cut snaps one; spells unweave them."
+   ],
+   [
+    "wraith-walk-3.jpg",
+    "wraith",
+    "Every third turn it sweeps both witches. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it."
+   ]
+  ],
+  "lessons": {
+   "wraith": 1,
+   "lost": null
+  },
+  "threads": [
+   3,
+   2,
+   1,
+   0
+  ]
+ },
+ "line": "The great altar stands dark. Still to do: the Rite of Glasswater, the Rite of the Star Orrery and the Rite of Borrowed Flame.",
+ "errors": [],
+ "requests": 0
+}

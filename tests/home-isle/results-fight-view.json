@@ -1,0 +1,1516 @@
+{
+ "places": [
+  {
+   "place": "the coordinator's spot, facing north",
+   "at": [
+    -60,
+    20
+   ],
+   "chose": {
+    "moved": 12,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 541,
+    "ms": 313
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 920,
+      "seen": 0.954,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 574,
+      "seen": 0.965,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 503,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 512,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1109,
+      "seen": 0.97,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 706,
+      "seen": 0.993,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 548,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 576,
+      "seen": 0.991,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3348,
+      "seen": 0.967,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 938,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 0.983
+     }
+    },
+    "cast kore at foe1": {
+     "kore": {
+      "px": 2152,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 981,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 0.972
+     }
+    }
+   },
+   "worstSeen": 0.954,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "the coordinator's spot, facing east",
+   "at": [
+    -60,
+    20
+   ],
+   "chose": {
+    "moved": 16,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 534,
+    "ms": 395
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 910,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 578,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 482,
+      "seen": 0.99,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 455,
+      "seen": 0.952,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 493,
+      "seen": 0.968,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1087,
+      "seen": 0.988,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 709,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 539,
+      "seen": 0.98,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 523,
+      "seen": 0.935,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 553,
+      "seen": 0.966,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 2951,
+      "seen": 0.989,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 777,
+      "seen": 0.986,
+      "underUI": 0,
+      "inFrame": 0.985
+     }
+    },
+    "cast kore at foe2": {
+     "kore": {
+      "px": 1875,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 817,
+      "seen": 0.973,
+      "underUI": 0,
+      "inFrame": 0.991
+     }
+    },
+    "cast io at foe1": {
+     "io": {
+      "px": 3621,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1045,
+      "seen": 0.938,
+      "underUI": 0,
+      "inFrame": 0.985
+     }
+    }
+   },
+   "worstSeen": 0.935,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "thick wood 1 (7 trees within 9 m)",
+   "at": [
+    154,
+    232
+   ],
+   "chose": {
+    "moved": 16,
+    "turn": 30,
+    "hidden": 1,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 228,
+    "ms": 190
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 997,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 588,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 527,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 519,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 577,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1188,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 732,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 580,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 568,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 645,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3087,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 850,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 0.986
+     }
+    },
+    "cast kore at foe2": {
+     "kore": {
+      "px": 1977,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 914,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 0.987
+     }
+    },
+    "cast io at foe1": {
+     "io": {
+      "px": 3434,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1047,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 0.989
+     }
+    }
+   },
+   "worstSeen": 0.995,
+   "hidden": 1,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "thick wood 2 (7 trees within 9 m)",
+   "at": [
+    226,
+    -146
+   ],
+   "chose": {
+    "moved": 4,
+    "turn": 30,
+    "hidden": 2,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 360,
+    "ms": 172
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 1016,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 596,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 555,
+      "seen": 0.968,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 565,
+      "seen": 0.942,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1219,
+      "seen": 0.996,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 742,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 612,
+      "seen": 0.953,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 623,
+      "seen": 0.947,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3506,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 1051,
+      "seen": 0.922,
+      "underUI": 0,
+      "inFrame": 0.985
+     }
+    },
+    "cast kore at foe1": {
+     "kore": {
+      "px": 2208,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1026,
+      "seen": 0.951,
+      "underUI": 0,
+      "inFrame": 0.973
+     }
+    }
+   },
+   "worstSeen": 0.922,
+   "hidden": 2,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "thick wood 3 (6 trees within 9 m)",
+   "at": [
+    -158,
+    202
+   ],
+   "chose": {
+    "moved": 8,
+    "turn": 60,
+    "hidden": 2,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 318,
+    "ms": 256
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 939,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 649,
+      "seen": 0.972,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 592,
+      "seen": 0.988,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 521,
+      "seen": 0.99,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 527,
+      "seen": 0.939,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 985,
+      "seen": 0.969,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 704,
+      "seen": 0.974,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 616,
+      "seen": 0.878,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 521,
+      "seen": 0.977,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 565,
+      "seen": 0.819,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3163,
+      "seen": 0.976,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 951,
+      "seen": 0.968,
+      "underUI": 0,
+      "inFrame": 0.98
+     }
+    },
+    "cast kore at foe2": {
+     "kore": {
+      "px": 2011,
+      "seen": 0.977,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 906,
+      "seen": 0.906,
+      "underUI": 0,
+      "inFrame": 0.991
+     }
+    },
+    "cast io at foe1": {
+     "io": {
+      "px": 3785,
+      "seen": 0.97,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1104,
+      "seen": 0.968,
+      "underUI": 0,
+      "inFrame": 0.964
+     }
+    }
+   },
+   "worstSeen": 0.819,
+   "hidden": 2,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "thick wood 4 (6 trees within 9 m)",
+   "at": [
+    -116,
+    250
+   ],
+   "chose": {
+    "moved": 12,
+    "turn": 60,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 251,
+    "ms": 148
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 792,
+      "seen": 0.992,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 512,
+      "seen": 0.982,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 441,
+      "seen": 0.991,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 432,
+      "seen": 0.993,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 568,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 363,
+      "seen": 0.81,
+      "underUI": 0.179,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 368,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 366,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 2655,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 877,
+      "seen": 0.99,
+      "underUI": 0,
+      "inFrame": 0.995
+     }
+    },
+    "cast kore at foe1": {
+     "kore": {
+      "px": 1946,
+      "seen": 0.982,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 896,
+      "seen": 0.984,
+      "underUI": 0,
+      "inFrame": 0.987
+     }
+    }
+   },
+   "worstSeen": 0.81,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "foot of Windneedle, facing toward it",
+   "at": [
+    -85,
+    50
+   ],
+   "chose": {
+    "moved": 8,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 186,
+    "ms": 26
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 907,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 583,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 450,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 496,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1074,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 719,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 527,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 547,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3323,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 907,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 0.987
+     }
+    },
+    "cast kore at foe1": {
+     "kore": {
+      "px": 2143,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 951,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 0.98
+     }
+    }
+   },
+   "worstSeen": 0.998,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "foot of Moonstair, facing away from it",
+   "at": [
+    51,
+    145
+   ],
+   "chose": {
+    "moved": 4,
+    "turn": 60,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 324,
+    "ms": 62
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 992,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 635,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 542,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 563,
+      "seen": 0.996,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 537,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1042,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 684,
+      "seen": 0.988,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 541,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 567,
+      "seen": 0.988,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 565,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3283,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 872,
+      "seen": 0.993,
+      "underUI": 0,
+      "inFrame": 0.987
+     }
+    },
+    "cast kore at foe2": {
+     "kore": {
+      "px": 1959,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 835,
+      "seen": 0.987,
+      "underUI": 0,
+      "inFrame": 0.986
+     }
+    },
+    "cast io at foe1": {
+     "io": {
+      "px": 3709,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1098,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 0.979
+     }
+    }
+   },
+   "worstSeen": 0.987,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "foot of Elderhollow, facing toward it",
+   "at": [
+    -21,
+    -199
+   ],
+   "chose": {
+    "moved": 12,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 149,
+    "ms": 5
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 892,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 564,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 505,
+      "seen": 0.982,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 486,
+      "seen": 0.996,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1052,
+      "seen": 0.99,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 690,
+      "seen": 0.993,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 558,
+      "seen": 0.973,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 539,
+      "seen": 0.987,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3600,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 1060,
+      "seen": 0.976,
+      "underUI": 0,
+      "inFrame": 0.977
+     }
+    },
+    "cast kore at foe1": {
+     "kore": {
+      "px": 2166,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 962,
+      "seen": 0.981,
+      "underUI": 0,
+      "inFrame": 0.987
+     }
+    }
+   },
+   "worstSeen": 0.973,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "foot of Hidden Library, facing away from it",
+   "at": [
+    -215,
+    -179
+   ],
+   "chose": {
+    "moved": 4,
+    "turn": 30,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 35,
+    "ms": 13
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 977,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 607,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 538,
+      "seen": 0.81,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 580,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 585,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1025,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 667,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 548,
+      "seen": 0.974,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 597,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 607,
+      "seen": 0.99,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3349,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 904,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 0.982
+     }
+    },
+    "cast kore at foe2": {
+     "kore": {
+      "px": 1931,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 875,
+      "seen": 0.992,
+      "underUI": 0,
+      "inFrame": 0.978
+     }
+    },
+    "cast io at foe1": {
+     "io": {
+      "px": 3554,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1172,
+      "seen": 0.997,
+      "underUI": 0,
+      "inFrame": 0.974
+     }
+    }
+   },
+   "worstSeen": 0.81,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "foot of Starfall Observatory, facing toward it",
+   "at": [
+    150,
+    -37
+   ],
+   "chose": {
+    "moved": 8,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 308,
+    "ms": 13
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 936,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 580,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 512,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 474,
+      "seen": 0.989,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1113,
+      "seen": 0.996,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 728,
+      "seen": 0.978,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 532,
+      "seen": 0.953,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 539,
+      "seen": 0.981,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3290,
+      "seen": 0.998,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 928,
+      "seen": 0.955,
+      "underUI": 0,
+      "inFrame": 0.975
+     }
+    },
+    "cast kore at foe1": {
+     "kore": {
+      "px": 2304,
+      "seen": 0.99,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 959,
+      "seen": 0.956,
+      "underUI": 0,
+      "inFrame": 0.988
+     }
+    }
+   },
+   "worstSeen": 0.953,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "foot of Sky Garden, facing away from it",
+   "at": [
+    22,
+    74
+   ],
+   "chose": {
+    "moved": 8,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 234,
+    "ms": 48
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 1015,
+      "seen": 0.994,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 615,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 549,
+      "seen": 0.985,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 573,
+      "seen": 0.956,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 581,
+      "seen": 0.979,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 1204,
+      "seen": 0.973,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 745,
+      "seen": 0.989,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 606,
+      "seen": 0.96,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 649,
+      "seen": 0.912,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 640,
+      "seen": 0.944,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 3290,
+      "seen": 0.982,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 890,
+      "seen": 0.935,
+      "underUI": 0,
+      "inFrame": 0.977
+     }
+    },
+    "cast kore at foe2": {
+     "kore": {
+      "px": 2061,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe2": {
+      "px": 929,
+      "seen": 0.919,
+      "underUI": 0,
+      "inFrame": 0.987
+     }
+    },
+    "cast io at foe1": {
+     "io": {
+      "px": 3565,
+      "seen": 0.995,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe1": {
+      "px": 1159,
+      "seen": 0.901,
+      "underUI": 0,
+      "inFrame": 0.99
+     }
+    }
+   },
+   "worstSeen": 0.901,
+   "hidden": 0,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  },
+  {
+   "place": "the Blight Wraith",
+   "at": [
+    0,
+    0
+   ],
+   "chose": {
+    "moved": 4.5,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 36,
+    "good": 36,
+    "ms": 4
+   },
+   "shots": {
+    "wide": {
+     "io": {
+      "px": 878,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 560,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 6555,
+      "seen": 0.982,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "menu": {
+     "io": {
+      "px": 320,
+      "seen": 0.925,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "kore": {
+      "px": 206,
+      "seen": 0.893,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 3714,
+      "seen": 0.917,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast io at foe0": {
+     "io": {
+      "px": 1266,
+      "seen": 1,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 7983,
+      "seen": 0.981,
+      "underUI": 0,
+      "inFrame": 1
+     }
+    },
+    "cast kore at foe0": {
+     "kore": {
+      "px": 737,
+      "seen": 0.999,
+      "underUI": 0,
+      "inFrame": 1
+     },
+     "foe0": {
+      "px": 7635,
+      "seen": 0.983,
+      "underUI": 0,
+      "inFrame": 0.998
+     }
+    }
+   },
+   "worstSeen": 0.893,
+   "hidden": 1,
+   "after": {
+    "open": false,
+    "hidden": 0
+   }
+  }
+ ],
+ "fails": [],
+ "errors": [],
+ "requests": 0
+}

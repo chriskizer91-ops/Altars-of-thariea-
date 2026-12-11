@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11T14:10:24.610Z",
+ "when": "2026-12-11T19:37:49.887Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -8,30 +8,37 @@
    "want": []
   },
   {
-   "name": "XP to reach levels 1, 2, 3: 0, 60, 180 (bars of 60 and 120, levels.json)",
+   "name": "XP to reach levels 1, 2, 3: 0, 140, 420 (the bars in levels.json: 140 and 280)",
    "pass": true,
    "got": [
     0,
-    60,
-    180,
+    140,
+    420,
     null,
     null
    ],
    "want": [
     0,
-    60,
-    180
+    140,
+    420
    ]
   },
   {
-   "name": "the same as Eleven Altars' own XP for those levels",
+   "name": "Eleven Altars' own bars are recorded beside them as where they came from (levels.json bars._from: [60,120], and they are Eleven Altars' XP for those levels)",
    "pass": true,
    "got": [
-    0,
-    60,
-    180
+    {
+     "2": 60,
+     "3": 120,
+     "_about": "Eleven Altars' own bars, where these came from (the game used them until Dec 11)"
+    },
+    [
+     0,
+     60,
+     180
+    ]
    ],
-   "want": "equal"
+   "want": "recorded"
   },
   {
    "name": "the one altar holds 3, 4, 5, 6 pieces at levels 1 to 4 (level + 2)",
@@ -358,21 +365,12 @@
    "want": "at 50"
   },
   {
-   "name": "level 2 is theirs the moment the bar fills: 20, 40, 55 XP, then 70 (the bar is 60), level 2 on that deed",
+   "name": "level 2 is theirs the moment the bar fills: 125 XP, then 140 (the bar is 140), level 2 on that deed",
    "pass": true,
    "got": [
     {
      "d": "findPlace",
-     "xp": 20,
-     "level": 1,
-     "grew": [],
-     "candles": 1,
-     "flames": 6,
-     "differs": false
-    },
-    {
-     "d": "findPlace",
-     "xp": 40,
+     "xp": 125,
      "level": 1,
      "grew": [],
      "candles": 1,
@@ -381,16 +379,7 @@
     },
     {
      "d": "lightAltar",
-     "xp": 55,
-     "level": 1,
-     "grew": [],
-     "candles": 1,
-     "flames": 6,
-     "differs": false
-    },
-    {
-     "d": "lightAltar",
-     "xp": 70,
+     "xp": 140,
      "level": 2,
      "grew": [
       2
@@ -400,14 +389,14 @@
      "differs": true
     }
    ],
-   "want": "level 2 at 70"
+   "want": "level 2 when the bar fills"
   },
   {
    "name": "the plan gets its second candle; flames stay 6 until it is set (counts from the next set)",
    "pass": true,
    "got": {
     "d": "lightAltar",
-    "xp": 70,
+    "xp": 140,
     "level": 2,
     "grew": [
      2
@@ -446,16 +435,16 @@
    ]
   },
   {
-   "name": "200 XP in all: level 3, the bar stops at 180 (XP past the stop is not kept)",
+   "name": "440 XP in all: level 3, the bar stops at 420 (XP past the stop is not kept)",
    "pass": true,
    "got": [
     3,
-    180,
+    420,
     10
    ],
    "want": [
     3,
-    180,
+    420,
     10
    ]
   },
@@ -464,9 +453,9 @@
    "pass": true,
    "got": {
     "level": 3,
-    "from": 180,
+    "from": 420,
     "to": null,
-    "have": 180,
+    "have": 420,
     "k": 1,
     "stopped": true,
     "toGo": 0,
@@ -475,7 +464,7 @@
    "want": "great"
   },
   {
-   "name": "but all 200 XP taught: Eager Hands (Kore, 60) learned from the thimble",
+   "name": "but all 440 XP taught: Eager Hands (Kore, 60) learned from the thimble",
    "pass": true,
    "got": [
     "eagerHands"
@@ -483,17 +472,17 @@
    "want": "eagerHands"
   },
   {
-   "name": "at the stop, 25 XP more still teaches (Thorn Waltz 25 of 70) and 180 is kept",
+   "name": "at the stop, 25 XP more still teaches (Thorn Waltz 25 of 70) and 420 is kept",
    "pass": true,
    "got": [
     {
      "thornWaltz": 25
     },
-    180
+    420
    ],
    "want": [
     25,
-    180
+    420
    ]
   },
   {
@@ -691,7 +680,7 @@
     "level": 4,
     "from": null,
     "to": null,
-    "have": 180,
+    "have": 420,
     "k": 1,
     "stopped": true,
     "toGo": 0,
@@ -1048,7 +1037,7 @@
   },
   {
    "level": 2,
-   "xp": 60,
+   "xp": 140,
    "altar": {
     "pieces": 4,
     "candles": 2,
@@ -1057,7 +1046,7 @@
   },
   {
    "level": 3,
-   "xp": 180,
+   "xp": 420,
    "altar": {
     "pieces": 5,
     "candles": 3,
@@ -1109,8 +1098,17 @@
    "differs": false
   },
   {
+   "d": "lightAltar",
+   "xp": 35,
+   "level": 1,
+   "grew": [],
+   "candles": 1,
+   "flames": 6,
+   "differs": false
+  },
+  {
    "d": "findPlace",
-   "xp": 40,
+   "xp": 125,
    "level": 1,
    "grew": [],
    "candles": 1,
@@ -1119,7 +1117,18 @@
   },
   {
    "d": "lightAltar",
-   "xp": 55,
+   "xp": 140,
+   "level": 2,
+   "grew": [
+    2
+   ],
+   "candles": 2,
+   "flames": 6,
+   "differs": true
+  },
+  {
+   "d": "findPlace",
+   "xp": 90,
    "level": 1,
    "grew": [],
    "candles": 1,
@@ -1128,7 +1137,25 @@
   },
   {
    "d": "lightAltar",
-   "xp": 70,
+   "xp": 105,
+   "level": 1,
+   "grew": [],
+   "candles": 1,
+   "flames": 6,
+   "differs": false
+  },
+  {
+   "d": "findPlace",
+   "xp": 125,
+   "level": 1,
+   "grew": [],
+   "candles": 1,
+   "flames": 6,
+   "differs": false
+  },
+  {
+   "d": "lightAltar",
+   "xp": 140,
    "level": 2,
    "grew": [
     2

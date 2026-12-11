@@ -20,10 +20,16 @@ import { SPIRES } from 'ea/world.js';
 import { here } from './isle_layout.js';
 import { playMove, stopMove } from '../shared/coven_chars.js';
 import F from './fights.json';
+import { chooseStage, inTheWay, fitShot, Hider } from './isle_stage.js';
+import { wakeAt } from './isle_beasts.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const chooseStageBlk = st => st.blk;
 const NAME = { io: 'Io', kore: 'Kore' };
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// after a witch is moved at once (to the stage, back, or to wake): her cloth starts again where she now stands (Kore's cloth
+// is worked out in the world; left alone after a jump it stayed where she had been: found by fight_view.py, Dec 11)
+export const settle = w => { w.m.root.position.copy(w.pos); w.m.root.updateMatrixWorld(true); try { if (w.m.model && w.m.model.reset) w.m.model.reset(); } catch (_) { } };
 const CSS = `
 #fight{position:fixed;inset:0;z-index:20;pointer-events:none;font:600 15px var(--serif,Georgia,serif);color:#fff3df}
 #fight.gone{display:none}
@@ -105,33 +111,34 @@ export class IsleFight {
     this.events.push({ t: S.t, what: 'start', kind });
     await this.iris(true);
     this.hud(false); document.getElementById('spellList')?.remove();
-    // the stage: the witches where they stood, side by side, facing the foes
-    let dir, foeAt;
-    if (kind === 'wraith') { const wr = this.wraith; foeAt = V3(wr.x, P.world.h(wr.x, wr.z), wr.z); dir = V3(wr.x - pl.pos.x, 0, wr.z - pl.pos.z).normalize(); }
-    else { dir = V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)); }
-    const c0 = kind === 'wraith' ? foeAt.clone().addScaledVector(dir, -11) : pl.pos.clone(), perp = V3(dir.z, 0, -dir.x);
-    if (kind !== 'wraith') foeAt = c0.clone().addScaledVector(dir, 6.5);
-    const put = (w, side) => { const p = c0.clone().addScaledVector(perp, side * 1.8); p.y = P.world.h(p.x, p.z); w.pos.copy(p); w.vy = 0; w.ground = true; w.soar = false; w.knock = null; w.yaw = Math.atan2(dir.x, dir.z); w.m.root.position.copy(p); w.m.root.rotation.y = w.yaw; w.m.root.visible = true; };
-    put(pl, 1); put(al, -1);
-    this.stage = { c0, dir, perp, foeAt };
+    // the stage (Dec 11 mend, isle_stage.js): the clearest good ground near where they stood, facing the foes; its shots
+    // fitted to the phone screen; what still stands in the way out of sight till the fight ends
+    const nFoes = kind === 'wraith' ? 1 : (o.pack || this.pickPack());
+    let dir0 = kind === 'wraith' ? V3(this.wraith.x - pl.pos.x, 0, this.wraith.z - pl.pos.z) : V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)); if (dir0.lengthSq() < 1e-4) dir0.set(0, 0, 1); dir0.normalize();
+    const t0 = performance.now(), best = chooseStage(P, kind, pl.pos, dir0, nFoes, this.wraith), L = best.L;
+    const { c0, dir, perp, foeAt } = L;
+    this.hider = this.hider || new Hider(P.world); this.hider.hide(best.hit);
+    const put = (w, p) => { w.pos.copy(p); w.vy = 0; w.ground = true; w.soar = false; w.knock = null; w.yaw = Math.atan2(dir.x, dir.z); w.m.root.position.copy(p); w.m.root.rotation.y = w.yaw; w.m.root.visible = true; settle(w); };
+    put(pl, L.heroes[0]); put(al, L.heroes[1]);
+    this.stage = { c0, dir, perp, foeAt, L, shots: best.shots, blk: best.blk, menuShot: null, chose: { moved: +best.moved.toFixed(1), turn: +(best.turn * 180 / Math.PI).toFixed(0), hidden: this.hider.count, landmarks: best.lm, ground: best.ground, tried: best.tried, good: best.good, ms: Math.round(performance.now() - t0) } };
     this.heroes = [pl, al].map(w => ({ side: 'hero', w, kind: w.kind, gauge: 0.5 + Math.random() * 0.3, down: w.light <= 0, dodge: 0 }));
     this.foes = [];
     if (kind === 'wraith') {
       const wr = this.wraith, f = this.R.D.foes.wraith;
       this.foes.push({ side: 'foe', key: 'wraith', name: f.name, hp: f.curse, max: f.curse, threads: f.threads, gauge: 0.2, obj: wr.m.root, pos: foeAt.clone(), wr, turns: 0 });
-      wr.state = 'fight';
+      wr.state = 'fight'; wr.rise = 3.2; wr.m.root.visible = true;      // (risen, in sight: also when a fight is started straight away)
     } else {
-      const n = o.pack || this.pickPack(), f = this.R.D.foes.snarl;
+      const n = nFoes, f = this.R.D.foes.snarl;
       for (let i = 0; i < n; i++) {
-        const thing = candleGroup('drip-candle-1', { k: 0.9 }) || new THREE.Group(); thing.scale.setScalar(F.snarl.size * 0.9); thing.position.y = -F.snarl.size * 0.2;
+        const TH = F.snarl.thing, thing = candleGroup('drip-candle-1', { k: 1, lit: TH.lit }) || new THREE.Group(); thing.scale.setScalar(TH.tall / 0.242); thing.position.y = TH.base;      // (his candle is 24.2 cm: held big, its flame out of the top of the knot)
         const s = makeSnarl({ size: F.snarl.size, seed: 7 + i * 5 + this.E.n, thing });
-        const pos = foeAt.clone().addScaledVector(perp, (i - (n - 1) / 2) * 2.4); pos.y = P.world.h(pos.x, pos.z);
+        const pos = L.foes[i].clone();
         s.root.position.copy(pos); P.scene.add(s.root); s.root.traverse(m => { if (m.isMesh) m.frustumCulled = false; });
         this.foes.push({ side: 'foe', key: 'snarl', name: n > 1 ? `${f.name} ${i + 1}` : f.name, hp: f.curse, max: f.curse, gauge: Math.random() * 0.4, obj: s.root, snarl: s, thing, pos, alive: 1 });
       }
     }
-    for (const u of this.foes) u.target = { alive: () => u.hp > 0, point: () => u.pos.clone().add(V3(0, u.key === 'wraith' ? 5 : F.snarl.size * 0.8, 0)), radius: u.key === 'wraith' ? 2.2 : 0.8, unit: u };
-    this.act = null; this.menuFor = null; this.thorns = null; this.camFocus = null; this.over = null;
+    for (const u of this.foes) u.target = { alive: () => u.hp > 0, point: () => u.pos.clone().add(V3(0, u.key === 'wraith' ? 5 : F.snarl.size * 0.8 + F.snarl.lift, 0)), radius: u.key === 'wraith' ? 2.2 : 0.8, unit: u };
+    this.act = null; this.menuFor = null; this.thorns = null; this.camFocus = null; this.over = null; this.snapCam = true;
     this.ready = true; this.paint(true); document.getElementById('fight').classList.remove('gone');
     this.say(kind === 'wraith' ? 'The Blight Wraith!' : this.foes.length > 1 ? `${this.foes.length} snarls!` : 'A snarl!', 1600);
     this.emit(kind === 'wraith' ? 'wraithStart' : 'fightStart');
@@ -171,7 +178,7 @@ export class IsleFight {
   }
   openMenu(h) {
     this.menuFor = h; const m = this.el.menu, sp = this.spells(h.kind);
-    this.camFocus = { w: h.w, t: 0, len: 99 };
+    this.camFocus = { menu: true, t: 0, len: 99 };
     m.innerHTML = `<div class="h">${NAME[h.kind]}: her turn</div>` + sp.map(s => `<button data-sp="${s.id}" ${s.ok ? '' : 'disabled'}>${s.name}<small>${s.ok ? s.from : s.why}</small></button>`).join('')
       + `<button data-sp="blade">Blade<small>a strike</small></button>` + (this.kind === 'wraith' ? '' : `<button data-sp="run">Run<small>slip away (one try in two)</small></button>`);
     m.classList.remove('gone'); this.emit('fightMenu', { who: h.kind }); this.events.push({ t: this.p.S.t, what: 'menu', who: h.kind });
@@ -216,7 +223,8 @@ export class IsleFight {
   blade(h, foe) {
     const w = h.w, from = w.pos.clone(), to = foe.pos.clone().addScaledVector(this.stage.dir, foe.key === 'wraith' ? -2.6 : -1.4); to.y = this.p.world.h(to.x, to.z);
     let r = null; try { r = this.R.bladeHit(this.st(), h.kind, foe.key); } catch (_) { }
-    const dmg = r && r.ok ? (r.hit ? r.damage : 0) : F.base.blade[h.kind];
+    let dmg = r && r.ok ? (r.hit ? r.damage : 0) : F.base.blade[h.kind];
+    if (foe.wr && dmg > 0 && F.wraith.bladeSnaps) { const each = foe.max / foe.threads, left = Math.ceil(foe.hp / each - 1e-6); dmg = Math.max(dmg, foe.hp - (left - 1) * each); }      // (Eleven Altars' lore: each Blade cut snaps one of a wraith's threads)
     this.face(w, foe.pos); this.camFocus = { w, t: 0, len: 1.4, foe, wide: true };
     let struck = false;
     this.act = { t: 0, len: 1.4, step: () => {
@@ -258,8 +266,8 @@ export class IsleFight {
   cutLoose(u) {
     const P = this.p, G = this.g; u.cutT = 0;
     P.parts.burst(u.target.point(), COL.free, u.wr ? 260 : 60, u.wr ? 14 : 6, 0.6, u.wr ? 2.4 : 1.2, 2);
-    if (u.wr) { G.deed('cutEntity', u.name); G.say(`The Blight Wraith is cut loose. +${this.R.D.xp.cutEntity} XP`, 3200); }
-    else { G.deed('cutSnarl', u.name); G.say(`A snarl is cut loose; its candle drops, ordinary again. +${this.R.D.xp.cutSnarl} XP`, 2600); }
+    if (u.wr) { G.deed('cutEntity', u.name); G.say(`The Blight Wraith is cut loose. +${this.R.D.xp.cutEntity} XP`, 3200); }      // (shown when the fight ends)
+    else { G.deed('cutSnarl', u.name); this.say(`Its candle drops, ordinary again. +${this.R.D.xp.cutSnarl} XP`, 2200); }      // (in the fight's own line: the island's lines wait till it ends)
     this.events.push({ t: P.S.t, what: 'cut', who: u.name }); this.emit('cutLoose');
   }
   // ---------------------------------------------------------------- the foes' turn
@@ -305,13 +313,14 @@ export class IsleFight {
     await this.iris(true);
     document.getElementById('fight').classList.add('gone'); this.el.menu.classList.add('gone');
     for (const u of this.foes) if (u.snarl) { P.scene.remove(u.obj); }
+    if (this.hider) this.hider.restore();                  // (the trees put out of sight for the fight: back)
     if (this.kind === 'wraith' && result === 'won') { this.wraith.beaten = true; this.wraith.m.root.visible = false; G.wraithBeaten = true; this.emit('wraithBeaten'); }
-    if (this.kind === 'wraith' && result !== 'won' && this.wraith) { this.wraith.state = 'idle'; }
+    if (this.kind === 'wraith' && result !== 'won' && this.wraith) { this.wraith.state = 'spent'; if (result === 'lost') this.emit('wraithLost'); }      // (it rises again only once they have walked away and come back)
     const pl = P.player(), al = P.ally();
-    for (const [w, p, y] of [[pl, B.pl, B.plYaw], [al, B.al, B.alYaw]]) { w.pos.copy(p); w.yaw = y; w.vy = 0; w.ground = true; w.m.root.visible = true; if (w.light <= 0) w.light = 1; w.faint = 0; }
+    for (const [w, p, y] of [[pl, B.pl, B.plYaw], [al, B.al, B.alYaw]]) { w.pos.copy(p); w.yaw = y; w.vy = 0; w.ground = true; w.m.root.visible = true; w.m.root.rotation.y = y; if (w.light <= 0) w.light = 1; w.faint = 0; settle(w); }
     S.camYaw = B.camYaw; S.camPitch = B.camPitch; S.freeCam = null; S.snap = true; S.hold = false;
     this.hud(true); this.open = false; this.ready = false; this.E.calm = F.encounter.calm; this.foes = []; this.heroes = [];
-    if (result === 'lost') { for (const w of [pl, al]) w.light = 0; if (this.b) this.b.wake(); else { for (const w of [pl, al]) w.light = 100; } }
+    if (result === 'lost') { for (const w of [pl, al]) w.light = 0; if (this.b) this.b.wake(); else wakeAt(P, G); }
     else G.say(result === 'won' ? (this.kind === 'wraith' ? 'The air is lighter here.' : 'The snarls are gone. The island is quiet a while.') : 'You slip away. The island is quiet a while.', 3000);
     if (result === 'won' || result === 'lost') G.save('fight');
     this.emit('fightEnd', { result });
@@ -323,7 +332,7 @@ export class IsleFight {
     if (u.snarl) {
       let alive = 1; if (u.hp <= 0) { u.cutT = (u.cutT || 0) + dt; alive = Math.max(0, 1 - u.cutT / 1.2);
         if (u.thing && u.cutT > 0.2 && u.thing.parent !== this.p.scene) { const wp = u.thing.getWorldPosition(V3()); u.snarl.body.remove(u.thing); this.p.scene.add(u.thing); u.thing.position.set(wp.x, this.p.world.h(wp.x, wp.z) + 0.02, wp.z); u.thing.rotation.set(Math.PI / 2 * 0.95, 0, 0.3); u.dropped = true; } }
-      u.snarl.update(dt, alive); u.obj.position.copy(u.pos); if (u.hitT > 0) u.snarl.body.scale.multiplyScalar(0.92);
+      u.snarl.update(dt, alive); u.obj.position.copy(u.pos); u.obj.position.y += F.snarl.lift; if (u.hitT > 0) u.snarl.body.scale.multiplyScalar(0.92);
       u.obj.rotation.y = Math.atan2(this.stage.c0.x - u.pos.x, this.stage.c0.z - u.pos.z);
       if (alive <= 0) u.obj.visible = false;
     }
@@ -333,12 +342,14 @@ export class IsleFight {
   placeWraith(at, build) {
     const P = this.p, m = build(); m.root.traverse(o => { if (o.isLight) o.parent.remove(o); }); m.light = null;
     m.root.position.set(at.x, P.world.h(at.x, at.z) - 7, at.z); m.root.visible = false; P.scene.add(m.root);
-    this.wraith = { m, x: at.x, z: at.z, name: at.name, state: 'dormant', beaten: !!this.g.wraithBeaten, rise: 0 };      // (cut loose in the save: it stays gone)
+    const bb = new THREE.Box3().setFromObject(m.root), tall = bb.max.y - m.root.position.y + 1.6;      // (its height above the ground as it hovers)
+    this.wraith = { m, x: at.x, z: at.z, name: at.name, state: 'dormant', beaten: !!this.g.wraithBeaten, rise: 0, tall };      // (cut loose in the save: it stays gone)
   }
   worldWraith(dt) {
     const wr = this.wraith; if (!wr || wr.beaten) return;
     const P = this.p, pl = P.player(), d = Math.hypot(pl.pos.x - wr.x, pl.pos.z - wr.z);
     if (wr.state === 'dormant' && d < F.wraith.rise && !P.S.hold && !this.g.ui.building && pl.ground) { wr.state = 'rising'; wr.rise = 0; wr.m.root.visible = true; this.events.push({ t: P.S.t, what: 'wraithRises' }); this.emit('wraithRises'); }
+    if (wr.state === 'spent') { if (d > F.wraith.rise + F.wraith.away) { wr.state = 'dormant'; wr.m.root.visible = false; } }
     if (wr.state === 'idle') { if (d > F.wraith.rise + 25) { wr.state = 'dormant'; wr.m.root.visible = false; } else if (d < F.wraith.rise * 0.6 && pl.ground && !P.S.hold) this.start('wraith'); }
     if (wr.state === 'rising') { wr.rise += dt; if (Math.random() < dt * 40) { const a = Math.random() * 6.28, r = Math.random() * 5; P.parts.emit(wr.x + Math.cos(a) * r, P.world.h(wr.x, wr.z) + 0.2, wr.z + Math.sin(a) * r, 0, 3 + Math.random() * 5, 0, Math.random() < 0.5 ? COL.curse : COL.curseB, 0.6, 1.5, 0.4); }
       if (wr.rise > 3.2) { wr.state = 'idle'; if (!this.off) this.start('wraith'); } }
@@ -358,22 +369,25 @@ export class IsleFight {
   // ---------------------------------------------------------------- the camera (the test meadow's lessons)
   camera(dt) {
     const S = this.p.S, st = this.stage; if (!st) return;
-    const live = this.foes.filter(u => u.hp > 0 || (u.cutT || 0) < 1.5), fc = live.length ? live.reduce((a, u) => a.add(u.pos), V3()).multiplyScalar(1 / live.length) : st.foeAt;
-    const wc = st.c0, mid = wc.clone().lerp(fc, 0.5), big = this.kind === 'wraith';
-    let pos, look;
-    const f = this.camFocus;
-    if (f && f.w && !f.wide && f.t < f.len) {       // she casts: the camera turns to her, from the foes' side and a little off, so she faces it
-      f.t += dt; const w = f.w.pos, out = st.dir.clone().multiplyScalar(1.4).addScaledVector(st.perp, (f.w === this.p.player() ? 1 : -1) * 4.4);      // (from her side, a little in front: she is seen casting; her face stays under her hat or veil)
-      pos = [w.x + out.x, w.y + 1.9, w.z + out.z]; look = [w.x + st.dir.x * 0.4, w.y + 1.1, w.z + st.dir.z * 0.4];
-    } else {                                       // the whole stage: both witches, every foe, the whole of each move
-      if (f) f.t += dt;
-      const back = F.cam.back * (big ? 2.4 : 1), side = F.cam.side * (big ? 1.8 : 1), up = F.cam.up * (big ? 1.5 : 1);
-      const p = wc.clone().addScaledVector(st.dir, -back).addScaledVector(st.perp, side); p.y = Math.max(wc.y + up, this.p.world.h(p.x, p.z) + 1.2);      // (behind the witches and above: on an upright phone the stage runs up the screen)
-      pos = [p.x, p.y, p.z]; look = [mid.x, mid.y + (big ? 2.4 : 0.9), mid.z];
+    const f = this.camFocus; if (f) f.t += dt;
+    let shot = st.shots.wide;
+    if (f && f.menu && this.menuFor) shot = st.menuShot || (st.menuShot = this.fitMenu());
+    else if (f && f.w && !f.wide && f.foe && f.t < f.len) {       // she casts: from behind her shoulder, she and her target both in view
+      const i = this.heroes.findIndex(h => h.w === f.w), j = this.foes.indexOf(f.foe);
+      if (i >= 0 && j >= 0) shot = st.shots.cast[i][j];
     }
+    const pos = shot.pos.toArray(), look = shot.look.toArray();
     const cur = S.freeCam;
-    if (!cur) S.freeCam = { pos, look };
+    if (!cur || this.snapCam) { S.freeCam = { pos, look }; this.snapCam = false; }
     else { const k = Math.min(1, dt * 3); for (let i = 0; i < 3; i++) { cur.pos[i] += (pos[i] - cur.pos[i]) * k; cur.look[i] += (look[i] - cur.look[i]) * k; } }
+  }
+  // her menu covers the lower screen: the whole stage, fitted above it (measured from the menu as it stands)
+  fitMenu() {
+    const P = this.p, st = this.stage, L = st.L, box = { x: F.stage.menuBox.x, y: [F.stage.menuBox.y[0], F.stage.menuBox.y[1]] };
+    const r = this.el.menu.getBoundingClientRect(); if (r.height > 0) box.y[0] = Math.max(box.y[0], 1 - 2 * r.top / innerHeight + 0.04);
+    const s = fitShot(P.camera, P.world, [...L.hp.flat(), ...L.fp.flat()], L.dir, L.fk === 'wraith' ? F.stage.pitchWraith : F.stage.pitchWide, box);
+    this.hider.hide(inTheWay(P, L, { wide: s }, chooseStageBlk(st)).hit);
+    return s;
   }
   // ---------------------------------------------------------------- the screen: only what is needed
   ui() {

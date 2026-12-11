@@ -14,8 +14,11 @@ def check(name, ok, got=None):
 SUM = '''() => { const G = __M().growth, s = G.summary(); return { level: s.level, xp: s.xp, held: Object.keys(s.held).length, bag: Object.keys(s.bag).length,
   set: s.set, candles: s.set ? s.set.pieces.filter(p => /^(candle|drip)/.test(p)).length : 0, great: s.great.lit, eased: s.eased, noSave: s.noSave, raised: s.raised.length }; }'''
 errors = []
-CASES = (('&xp=200', lambda s: s['xp'] == 180 and s['level'] == 3 and not s['set']),
-         ('&level=2', lambda s: s['level'] == 2 and s['xp'] == 60 and s['set'] and s['candles'] == 2),
+# (Dec 11: the bars are read from levels.json; these checks named Eleven Altars' 60 and 120 until the bars grew to 140 and 280)
+_B = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'game', 'shared', 'rules', 'levels.json')))['bars']
+B2, B3 = _B['2'], _B['3']; TOP = B2 + B3
+CASES = (('&xp=200', lambda s: s['xp'] == min(200, TOP) and s['level'] == (3 if 200 >= TOP else 2 if 200 >= B2 else 1) and not s['set']),
+         ('&level=2', lambda s: s['level'] == 2 and s['xp'] == B2 and s['set'] and s['candles'] == 2),
          ('&level=4', lambda s: s['level'] == 4 and s['great'] and s['eased'] and s['set'] and s['set']['at'] == 'home'),
          ('&have=all', lambda s: s['held'] == 12 and s['bag'] == 8 and s['raised'] == 8),
          ('&level=1&candles=old', lambda s: s['level'] == 1 and s['set'] and s['candles'] == 1))
@@ -25,8 +28,10 @@ for q, want in CASES:
         if q == '&level=2':
             m.pg.tap('#stats'); time.sleep(1)
             m.js("() => document.querySelector('#tpGrow').scrollIntoView({ block: 'center' })"); time.sleep(0.5)
-            m.pg.tap('#tp [data-g=xp60]'); m.pg.tap('#tp [data-g=xp60]'); time.sleep(1.2)
-            s2 = m.js(SUM); check('in the test panel, "+60 XP" twice: 60 -> 180 XP, level 3', s2['xp'] == 180 and s2['level'] == 3, s2)
+            taps = -(-B3 // 60)      # (as many "+60 XP" as the level-3 bar takes)
+            for _ in range(taps): m.pg.tap('#tp [data-g=xp60]'); time.sleep(0.2)
+            time.sleep(1.2)
+            s2 = m.js(SUM); check('in the test panel, "+60 XP" %d times: %d -> %d XP (the bar stops there), level 3' % (taps, B2, TOP), s2['xp'] == TOP and s2['level'] == 3, s2)
             m.pg.tap('#tp [data-g=level]'); time.sleep(1.2)
             s3 = m.js(SUM); check('"Next level now" at level 3: its three rites done, the great altar lit, level 4', s3['level'] == 4 and s3['great'], s3)
             m.pg.screenshot(path=os.path.join(SHOTS, 'phone-panel-growing.jpg'), type='jpeg', quality=86)

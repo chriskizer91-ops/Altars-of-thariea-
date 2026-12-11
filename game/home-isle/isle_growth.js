@@ -491,7 +491,7 @@ export class IsleGrowth {
     tickCandles(S.t);
     // the toasts, one after another (quicker when several wait); none while the altar is being set
     this.toastT -= dt;
-    if (this.ui.building || this.lighting) { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }
+    if (this.ui.building || this.lighting || (this.fight && this.fight.open)) { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }      // (step 4: none over a fight; they wait till it ends)
     else if (this.toastT <= 0 && this.toastQ.length) { const [m, ms] = this.toastQ.shift(), k = this.toastQ.length > 1 ? 0.55 : 1; P.toast(m, ms * k); this.toastT = Math.min(ms, 2800) * k / 1000; }
     // the altars: rising, kindling (Eleven Altars' rest.js and altars.js easing)
     for (const o of this.sites) {

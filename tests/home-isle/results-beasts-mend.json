@@ -32,7 +32,7 @@
    "pass": true,
    "got": [
     {
-     "t": 26.66666666666715,
+     "t": 29.13333333333394,
      "what": "woke",
      "at": "the camp altar"
     },
@@ -56,21 +56,21 @@
    ]
   },
   {
-   "name": "three animals chasing at once: 7 lunges landed (from ['hound', 'stag']); all awake; 0 errors so far",
+   "name": "three animals chasing at once: 5 lunges landed (from ['hound', 'stag']); all awake; 0 errors so far",
    "pass": true,
    "got": {
     "animals": [
+     10,
      7,
-     9,
-     10
+     20
     ],
-    "hurts": 7,
+    "hurts": 5,
     "by": [
      "hound",
      "stag"
     ],
     "awake": 5,
-    "drawn": 4
+    "drawn": 5
    }
   },
   {
@@ -121,17 +121,17 @@
  },
  "three": {
   "animals": [
+   10,
    7,
-   9,
-   10
+   20
   ],
-  "hurts": 7,
+  "hurts": 5,
   "by": [
    "hound",
    "stag"
   ],
   "awake": 5,
-  "drawn": 4
+  "drawn": 5
  },
  "worst": {
   "base": 2001584,
