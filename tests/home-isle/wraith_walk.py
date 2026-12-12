@@ -15,7 +15,7 @@ SH = os.path.join(HERE, '..', '..', 'docs', 'home-isle', 'step-4', 'screenshots'
 res = {'checks': []}
 def check(name, ok, got=None, must=False):
     res['checks'].append({'name': name, 'pass': bool(ok), 'got': got}); print(('ok  ' if ok else 'FAIL') + ' ' + name, '' if ok else json.dumps(got)[:700], flush=True)
-with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&fights&fresh&level=3') as m:
+with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&fights&fresh&level=3&boss=medium') as m:
     w = walker(m, res, SH, check); T = w.T
     w.frames(60)
     w.run_lessons(limit=120, until=lambda i: i['id'] == 'altar')

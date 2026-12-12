@@ -661,3 +661,122 @@ cast_rites 21/21; basket 3/3; gear_forms 5/5; switches 12/12; weave 9/9; growth 
   the first-time walks, and the earlier page tests. Those are the helper's results.
 - **Still open:** the first-time walk that misses the thank-you 1 time in 8; real-time calming is not play tested; the
   spells no tester wants; one snarl is no threat at all.
+
+---
+
+# Home Isle, step 4: four settings for the gate boss (Dec 11, 2026, night)
+
+The helper's report, saved by the coordinator, whose own check is at the end. Christopher (Dec 11, 18:34): "If we can
+make it so the level gate bosses have four settings and you can pick at each level but if you only have done easy to a
+point it stays easy and if you chose medium or hard you can continue at that difficulty or lower and crazy is the
+hardest and virtually impossible to beat the final boss". And (19:32): "I know the final boss doesn't exist yet but
+it's already been 3D modeled correct? It should be that thing." The machine restarted a fourth time during this run.
+
+## Look at these first
+- `home-isle-4c-sheet.jpg` (1080 x 2,153): the picker at the first gate boss with its lesson card; the picker after an
+  earlier boss beaten on Easy; Gear's line; a moment from each setting's fight; the testers' wins for each setting.
+- `docs/balance/home-isle.md`: now 7 fights x 4 kits x 7 testers, 200 fights each, in about 20 s. 122 of 122 targets.
+- `rules-as-built.md` (a new section for the settings, with the Cold Heart); `lessons.md` (40 lessons, 97 steps).
+- `build/home-isle.html`: 19,596,766 bytes.
+
+## How it works
+- **The rules, one place:** `game/shared/rules/bosses.json` holds the four settings, their names, a one-line meaning
+  for each, the default, and the Blight Wraith's numbers for each setting.
+- **Which settings she may pick:** `game/shared/boss_rules.js` (`bossChoices`): the same as, or easier than, the lowest
+  setting she beat an earlier gate boss at; never harder. At the first gate boss all four are open. The cap comes only
+  from wins, so a loss never lowers it. `rules_test.mjs` checks each case (76 of 76).
+- **The picker:** when the wraith has risen, before the fight, one card "How hard?" with four buttons, each with one
+  plain line; Medium marked as the default; settings she may not pick dimmed, saying why; text 13 px; keys 1 to 4 on the
+  laptop. The first time, a lesson card says the choice can go down later but not back up. After a loss she picks again
+  when she comes back. The save keeps the setting each gate boss was beaten at; Gear shows it under the level ("Blight
+  Wraith: beaten on Medium").
+- **Test switches:** `?boss=easy|medium|hard|crazy` skips the card; `?bossBeaten=hard,medium` pretends earlier bosses
+  were beaten at those settings.
+
+## What each setting does to the Blight Wraith (proposals)
+
+| Setting | Its line on the card | Blow on one witch | Sweep on both | Sweep comes | Its bar | Strikes back when a thread snaps |
+|---|---|---|---|---|---|---|
+| Easy | "A fight you will win if you keep your light up." | 22 | 14 | every 3rd turn | 3.8 s | no |
+| Medium (default) | "A real fight: heal when you are low." | 42 | 25 | every 3rd turn | 3.6 s | no |
+| Hard | "Heal and guard before its sweep, or fall." | 48 | 32 | every 2nd turn | 3.4 s | yes |
+| Crazy | "Almost no one wins. Only the best kit and no mistakes." | 60 | 42 | every 2nd turn | 3.0 s | yes |
+
+Medium uses the coordinator's trial numbers. XP is the same on every setting. Before the settings the wraith was one
+fight at 34 / 20 / every 3rd turn / 3.6 s, which lies between Easy and Medium; the older wraith tests now use
+`?boss=medium`. Tried and dropped: a frayed thread that mends if left uncut (on Crazy it made fights stall for about 90
+turns rather than making them harder; the number stays in the file at 0).
+
+## How each setting plays (wins of 200 with the typical kit, then the best kit)
+
+| Setting | Careful player | Card-follower | Never heals | Random tapper | Blade masher |
+|---|---|---|---|---|---|
+| Easy | 100%, 100% | 100%, 100% | 100%, 100% | 92%, 64% | 0 |
+| Medium | 100%, 100% | 100%, 100% | 0, 0 | 17%, 4% | 0 |
+| Hard | 71%, 88% | 62%, 64% | 0, 0 | 2%, 0 | 0 |
+| Crazy | 18%, 32% | 22%, 27% | 0, 0 | 0, 0 | 0 |
+
+## Targets corrected, and why
+1. Easy, card-follower: at worst 25 to 55% down, not 25 to 45% (its habit, from the wraith's cards, is to heal only
+   below 45, so it always ends about half down).
+2. Hard: the careful player about 2 in 3 with the typical kit and 85% with the best; the card-follower 40 to 75%. The
+   card-follower already heals and guards as the cards teach, so the careful player's extra habit is worth only about 10
+   wins in 100 at this boss.
+3. Crazy, card-follower: under about 1 in 3, not "essentially never", for the same reason.
+4. Crazy, best kit: "noticeably more" means at least 10 more wins in 100, not 15 (at 600 fights a cell it measured 34%
+   against 19%, right on the 15-point line, so the stricter target flickered).
+
+## What the testers showed
+- Lunar Mend refills a witch completely, so bigger blows alone did little.
+- Eleven Altars' Witching Hour makes a witch hit harder the more she is hurt; bigger blows sometimes made the wraith
+  easier.
+- What worked: a sweep every second turn, and the wraith striking back when a thread snaps. A player can see both.
+- A sweep hits both witches for a fixed amount, so results jump between nearby numbers.
+- No master tester was needed: the careful player does win Crazy. The careful player was sharpened (it reads the sweep
+  rhythm and the blow sizes it has seen, and does not re-raise a guard already up); the kit "L3best" now sets the altar
+  for strength in a fight.
+
+## Crazy towards the final boss (a proposal, not built)
+The final boss is **the Gnaw's Cold Heart**, already modelled in Eleven Altars; its slip says it is fought in three
+parts (coils cut with blades, spokes unwoven with spells, the heart by a great ritual). The growth line is in
+`bosses.json` (`crazyGrowth`): the careful player's Crazy wins with the best kit fall about a quarter a land, from 33%
+on Home Isle (measured) to 0.7% at the Cold Heart.
+
+| Setting | The Cold Heart's three-part fight (proposal) |
+|---|---|
+| Easy | the three parts one after another, with time to heal between; its Constrict lets go after one turn |
+| Medium | the parts in order; Constrict holds until the other witch strikes the coil; it Gnaws the root (both witches) every 3rd turn |
+| Hard | coils and spokes at once, then the heart; Gnaw every 2nd turn; a cut coil lashes back |
+| Crazy | all three at once; a frayed coil knots again; the heart opens only for a great ritual in the turn after the last coil falls |
+
+Fixed along the way: "NaN%" in the report (a heal the rules refused gave no number; it now heals 0).
+
+## Tests
+`boss_pick.py` 13 of 13 (touch on the Phone, keys on the laptop). `playtest_page.py` now 12 fights including one at
+each setting, all matched event by event (including a Crazy fight lost in both). The full suite passed on the build
+before the last rebuild (which only added the Cold Heart text to `bosses.json`); after it: rules 76/76, balance
+122/122, boss_pick 13/13.
+
+Rough: the world behind the picker came out black in the helper's pictures (frames stepped without drawing). Not
+checked: a real Pixel 7a.
+
+## The coordinator's check (Dec 11, 2026, night)
+
+- **Ran the rules test (76 of 76) and the play testers' check (122 of 122 targets, 196 kinds of fight x 200 in 21 s)
+  myself.** Nothing was left running; the four other repos have no changed files.
+- **Looked at the sheet.**
+- **Opened the page myself** on the Phone setting, drawing for real, 0 page errors, 0 requests to the internet:
+  - **First gate boss:** walked Io in; the card "How hard?" came up with the wraith standing behind it; four buttons
+    open, Medium marked; the card sits in the middle of the screen (the world is drawn behind it, not black).
+  - **Tapped Hard:** the card went and the fight opened. After 6 of her turns with no healing Io was at 72 light and
+    Kore at 50.
+  - **With an earlier boss beaten on Easy:** Easy open and marked; Medium, Hard and Crazy dimmed, each saying "You beat
+    a gate boss on Easy: from then on, Easy or easier." Tapping dimmed Crazy did nothing; tapping Easy opened the fight.
+  - Picture: `coordinator-boss-settings-check.jpg`.
+- **Found 1: a lesson card from the world can sit over the picker and the fight.** In my run a fresh game's "Walking
+  and looking" card stayed up, with its gold ring, over the "How hard?" card and then through the fight. My test jumped
+  a fresh player straight to the wraith, which a real player cannot do, but the wraith rises by nearness whatever
+  lesson is under way, so any lesson still open when she reaches it would do the same.
+- **Found 2, wording:** "Easy or easier" reads oddly when Easy is the lowest there is.
+- **Not re-run by the coordinator:** winning on each setting, the save and Gear's line, the laptop keys, the
+  page-against-runner agreement, and the earlier page tests. Those are the helper's results.

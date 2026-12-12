@@ -6,32 +6,32 @@
    "got": 0.3
   },
   {
-   "name": "fully dark for at most 329 ms on this machine (opening: [329, 34, 266]; closing: [34, 32, 32]); the foes' line shows on it: \"The Blight Wraith!\" (20 px)",
+   "name": "fully dark for at most 288 ms on this machine (opening: [288, 38, 237]; closing: [32, 32, 32]); the foes' line shows on it: \"The Blight Wraith!\" (20 px)",
    "pass": true,
    "got": [
     {
      "kind": "snarls",
      "irisSeconds": 0.3,
-     "openDarkMs": 329,
-     "closeDarkMs": 34,
-     "openTotalMs": 929,
-     "stageMs": 276
+     "openDarkMs": 288,
+     "closeDarkMs": 32,
+     "openTotalMs": 888,
+     "stageMs": 235
     },
     {
      "kind": "wraith",
      "irisSeconds": 0.3,
-     "openDarkMs": 34,
+     "openDarkMs": 38,
      "closeDarkMs": 32,
-     "openTotalMs": 634,
-     "stageMs": 3
+     "openTotalMs": 638,
+     "stageMs": 4
     },
     {
      "kind": "snarls",
      "irisSeconds": 0.3,
-     "openDarkMs": 266,
+     "openDarkMs": 237,
      "closeDarkMs": 32,
-     "openTotalMs": 866,
-     "stageMs": 224
+     "openTotalMs": 837,
+     "stageMs": 196
     }
    ]
   },
@@ -48,26 +48,26 @@
   {
    "kind": "snarls",
    "irisSeconds": 0.3,
-   "openDarkMs": 329,
-   "closeDarkMs": 34,
-   "openTotalMs": 929,
-   "stageMs": 276
+   "openDarkMs": 288,
+   "closeDarkMs": 32,
+   "openTotalMs": 888,
+   "stageMs": 235
   },
   {
    "kind": "wraith",
    "irisSeconds": 0.3,
-   "openDarkMs": 34,
+   "openDarkMs": 38,
    "closeDarkMs": 32,
-   "openTotalMs": 634,
-   "stageMs": 3
+   "openTotalMs": 638,
+   "stageMs": 4
   },
   {
    "kind": "snarls",
    "irisSeconds": 0.3,
-   "openDarkMs": 266,
+   "openDarkMs": 237,
    "closeDarkMs": 32,
-   "openTotalMs": 866,
-   "stageMs": 224
+   "openTotalMs": 837,
+   "stageMs": 196
   }
  ],
  "errors": [],

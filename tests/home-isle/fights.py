@@ -18,7 +18,7 @@ def check(name, ok, got=None):
 RUN = '(n) => { const M = __M(); M.S.noDraw = true; for (let i = 0; i < n; i++) M.frame(1 / 30); M.S.noDraw = false; }'
 QUIET = "() => { const G = __M().growth, t = document.getElementById('toast'); G.toastQ.length = 0; G.toastT = 0; t.style.transition = 'none'; t.classList.remove('on'); }"
 SUM = "() => __M().fight().summary()"
-with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&encounters&creatures&level=3') as m:
+with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&encounters&creatures&level=3&boss=medium') as m:
     T = lambda c, a=None: m.js(c, a)
     def shot(name): T(QUIET); m.step(2); time.sleep(0.2); m.pg.screenshot(path=os.path.join(SH, 'fight-%s.jpg' % name), type='jpeg', quality=86)
     tris = []
@@ -124,7 +124,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&fresh') a
     T("() => { const M = __M(), F = M.fight(), w = F.wraith; M.park(w.x + 15, w.z, -Math.PI / 2); F.start('wraith'); }"); time.sleep(0.5); T(RUN, 10)
     T("() => { const F = __M().fight(); for (const u of F.foes) { if (u.wr) { u.threadsLeft = 1; u.hp = 0.01; u.frayed = true; F.hurtFoe(u, 1, __M().player, 'blade'); } else F.hurtFoe(u, 9999, __M().player); } F.check(); }"); T(RUN, 200); time.sleep(0.5); T(RUN, 30)
     s1 = T("() => ({ beaten: __M().growth.wraithBeaten, saved: (JSON.parse(localStorage.getItem('altars-of-thariea.home-isle.3b') || '{}')).wraith })")
-    m.pg.goto('file://' + PAGE + '?test&preset=phone&fights', timeout=600000); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 20)
+    m.pg.goto('file://' + PAGE + '?test&preset=phone&fights&boss=medium', timeout=600000); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); T(RUN, 20)
     s2 = T("() => ({ beaten: __M().growth.wraithBeaten, shown: __M().fight().wraith.m.root.visible, state: __M().fight().wraith.state, line: __M().growth.greatLine() })")
     check('saved: the wraith cut loose (%s, in the save: %s); opened again it stays cut loose and the great altar no longer asks for it (%s)' % (s1['beaten'], s1['saved'], s2['line']), s1['saved'] and s2['beaten'] and 'Wraith' not in s2['line'], [s1, s2])
     check('0 page errors (saving run)', not m.errors, m.errors[:5])

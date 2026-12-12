@@ -4,7 +4,7 @@ Every lesson the page teaches, in order, with its words exactly as the card show
 
 How a lesson behaves: it starts by itself the first time its trigger happens; one shows at a time (others wait in line); each step is one sentence in a small card near the top of the screen, with a pulsing gold ring round the real button, or a gold marker over the thing in the world (an arrow at the screen's edge when it is off screen); a step moves on only when you do it (a step that only tells has a "Got it" button); a step about a place you are not at waits with no card and comes back when you are there; "Skip" ends the lesson. Each lesson is shown once and saved. Gear's first page ends with "How to play": every lesson met, each can be shown again. On a laptop the card names the key instead (Space, Shift, F, V, E, G, Q).
 
-39 lessons, 96 steps.
+40 lessons, 97 steps.
 
 ## 1. Walking and looking
 
@@ -563,7 +563,15 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
    - Points at: #ffFoes
    - Moves on when: wraithThread or ok or fightEnd
 
-## 38. Overwhelmed by the wraith
+## 38. How hard?
+
+- Starts: the first time this happens: bossPicker, once the "move" lesson is done.
+
+1. "A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder."
+   - Points at: (nothing: a step that only tells)
+   - Moves on when: ok or bossPick
+
+## 39. Overwhelmed by the wraith
 
 - Starts: the first time this happens: wraithLost, once the "move" lesson is done.
 
@@ -571,7 +579,7 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
    - Points at: (nothing: a step that only tells)
    - Moves on when: ok
 
-## 39. The way out
+## 40. The way out
 
 - Starts: the first time this happens: nearWayOut, once the "move" lesson is done.
 - In a save from before the lessons, counted as done if: st:leftOnce.

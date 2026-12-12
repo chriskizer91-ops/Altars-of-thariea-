@@ -1,7 +1,7 @@
 {
  "checks": [
   {
-   "name": "8 fights, the same seed and the same choices (made by touch on the page): page and runner agree event by event, with the same times on the fight's clock (['s1 won/won 19 events', 's1 won/won 13 events', 's2 won/won 32 events', 's2 won/won 26 events', 's3 won/won 55 events', 's3 won/won 55 events', 'w1 won/won 124 events', 'w1 won/won 150 events'])",
+   "name": "12 fights, the same seed and the same choices (made by touch on the page): page and runner agree event by event, with the same times on the fight's clock (['s1 won/won 19 events', 's1 won/won 13 events', 's2 won/won 32 events', 's2 won/won 26 events', 's3 won/won 55 events', 's3 won/won 55 events', 'w1 won/won 138 events', 'w1 won/won 138 events', 'w1-easy won/won 131 events', 'w1-medium won/won 125 events', 'w1-hard won/won 172 events', 'w1-crazy lost/lost 111 events'])",
    "pass": true,
    "got": []
   },
@@ -20,6 +20,7 @@
    "n": 1,
    "seed": 1101,
    "tester": "cards",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
    "turns": 3,
@@ -40,6 +41,7 @@
    "n": 1,
    "seed": 1102,
    "tester": "careful",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
    "turns": 2,
@@ -60,6 +62,7 @@
    "n": 2,
    "seed": 2201,
    "tester": "cards",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
    "turns": 5,
@@ -80,6 +83,7 @@
    "n": 2,
    "seed": 2202,
    "tester": "careful",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
    "turns": 4,
@@ -100,6 +104,7 @@
    "n": 3,
    "seed": 3301,
    "tester": "cards",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
    "turns": 8,
@@ -120,6 +125,7 @@
    "n": 3,
    "seed": 3302,
    "tester": "careful",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
    "turns": 8,
@@ -140,13 +146,14 @@
    "n": 1,
    "seed": 4401,
    "tester": "cards",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
-   "turns": 18,
-   "taps": 18,
+   "turns": 20,
+   "taps": 20,
    "events": [
-    124,
-    124
+    138,
+    138
    ],
    "firstDiff": null,
    "diff": [
@@ -160,13 +167,98 @@
    "n": 1,
    "seed": 4402,
    "tester": "careful",
+   "setting": null,
    "nodeResult": "won",
    "pageResult": "won",
-   "turns": 23,
-   "taps": 23,
+   "turns": 20,
+   "taps": 20,
    "events": [
-    150,
-    150
+    138,
+    138
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "wraith",
+   "n": 1,
+   "seed": 5500,
+   "tester": "careful",
+   "setting": "easy",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 19,
+   "taps": 19,
+   "events": [
+    131,
+    131
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "wraith",
+   "n": 1,
+   "seed": 5501,
+   "tester": "careful",
+   "setting": "medium",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 21,
+   "taps": 21,
+   "events": [
+    125,
+    125
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "wraith",
+   "n": 1,
+   "seed": 5502,
+   "tester": "careful",
+   "setting": "hard",
+   "nodeResult": "won",
+   "pageResult": "won",
+   "turns": 25,
+   "taps": 25,
+   "events": [
+    172,
+    172
+   ],
+   "firstDiff": null,
+   "diff": [
+    null,
+    null
+   ],
+   "bad": null
+  },
+  {
+   "kind": "wraith",
+   "n": 1,
+   "seed": 5503,
+   "tester": "careful",
+   "setting": "crazy",
+   "nodeResult": "lost",
+   "pageResult": "lost",
+   "turns": 16,
+   "taps": 16,
+   "events": [
+    111,
+    111
    ],
    "firstDiff": null,
    "diff": [

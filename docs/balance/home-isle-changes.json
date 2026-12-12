@@ -14,6 +14,48 @@
    "old": 32,
    "new": 34,
    "why": "With 32 the player who never heals or guards still won 44% at level 3 (target: at most 40%); at 34 that falls under 40% while the careful player and the card-follower still always win."
+  },
+  {
+   "where": "game/shared/rules/bosses.json",
+   "what": "the Blight Wraith on Easy (new): blow, sweep, sweep every, bar, strikes back, mends",
+   "old": "(one setting: 34, 20, 3rd turn, 3.6 s, no, 0)",
+   "new": "22, 14, 3rd, 3.8 s, no, 0",
+   "why": "Easy's targets: the careful player 41% down at worst, the player who never heals still wins, the random tapper wins 92% (typical kit)."
+  },
+  {
+   "where": "game/shared/rules/bosses.json",
+   "what": "Medium (the default)",
+   "old": "(34, 20, 3rd, 3.6 s)",
+   "new": "42, 25, 3rd, 3.6 s, no, 0",
+   "why": "The coordinator's trial numbers: card-follower and careful always win about half down; never-heals 0 of 200; random tapper 17%."
+  },
+  {
+   "where": "game/shared/rules/bosses.json",
+   "what": "Hard",
+   "old": "-",
+   "new": "48, 32, every 2nd turn, 3.4 s, strikes back when a thread snaps, 0",
+   "why": "Careful 71% (typical) and 88% (best kit); card-follower 62%; never-heals and random essentially 0."
+  },
+  {
+   "where": "game/shared/rules/bosses.json",
+   "what": "Crazy",
+   "old": "-",
+   "new": "60, 42, every 2nd turn, 3.0 s, strikes back, 0",
+   "why": "Careful 1 in 6 with the typical kit and 1 in 3 with the best (exploring matters); the players who never heal or guard 0."
+  },
+  {
+   "where": "tests/home-isle/testers.js",
+   "what": "the careful player",
+   "old": "heals under 55; guards before every sweep",
+   "new": "also heals before a sweep that could take a witch down (she has seen its blows); does not raise a guard that is already up",
+   "why": "On Hard and Crazy the sweep comes every second turn: the old rule spent every turn guarding."
+  },
+  {
+   "where": "game/home-isle/fight_rules.js",
+   "what": "a heal the rules refuse",
+   "old": "gave no number (the light became NaN: the report's 'NaN%')",
+   "new": "heals 0",
+   "why": "The random tapper's Moonwell after a witch had fainted."
   }
  ]
 }

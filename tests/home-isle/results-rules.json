@@ -1,5 +1,5 @@
 {
- "when": "2026-12-11T23:50:33.700Z",
+ "when": "2026-12-12T02:03:36.203Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -1023,6 +1023,102 @@
     ]
    ],
    "want": "equal"
+  },
+  {
+   "name": "gate bosses: four settings, in order (bosses.json)",
+   "pass": true,
+   "got": [
+    "easy",
+    "medium",
+    "hard",
+    "crazy"
+   ],
+   "want": "easy,medium,hard,crazy"
+  },
+  {
+   "name": "the first gate boss: all four open",
+   "pass": true,
+   "got": "easy,medium,hard,crazy",
+   "want": "all four"
+  },
+  {
+   "name": "an earlier boss beaten on Easy: only Easy after",
+   "pass": true,
+   "got": "easy",
+   "want": "easy"
+  },
+  {
+   "name": "beaten on Hard: Hard, Medium, Easy",
+   "pass": true,
+   "got": "easy,medium,hard",
+   "want": "easy,medium,hard"
+  },
+  {
+   "name": "beaten on Hard, then Medium: Medium and Easy",
+   "pass": true,
+   "got": "easy,medium",
+   "want": "easy,medium"
+  },
+  {
+   "name": "beaten on Crazy, then Crazy: all four",
+   "pass": true,
+   "got": "easy,medium,hard,crazy",
+   "want": "all four"
+  },
+  {
+   "name": "a setting she cannot pick says why: \"You beat a gate boss on Medium: from then on, Medium or easier.\"",
+   "pass": true,
+   "got": {
+    "id": "hard",
+    "name": "Hard",
+    "line": "Heal and guard before its sweep, or fall.",
+    "ok": false,
+    "why": "You beat a gate boss on Medium: from then on, Medium or easier."
+   },
+   "want": "why"
+  },
+  {
+   "name": "every setting has its one plain line, and the Blight Wraith has numbers for each",
+   "pass": true,
+   "got": [
+    {
+     "setting": "easy",
+     "hit": 22,
+     "sweep": 14,
+     "sweepEvery": 3,
+     "gauge": 3.8,
+     "retort": false,
+     "mend": 0
+    },
+    {
+     "setting": "medium",
+     "hit": 42,
+     "sweep": 25,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    },
+    {
+     "setting": "hard",
+     "hit": 48,
+     "sweep": 32,
+     "sweepEvery": 2,
+     "gauge": 3.4,
+     "retort": true,
+     "mend": 0
+    },
+    {
+     "setting": "crazy",
+     "hit": 60,
+     "sweep": 42,
+     "sweepEvery": 2,
+     "gauge": 3,
+     "retort": true,
+     "mend": 0
+    }
+   ],
+   "want": "all set"
   }
  ],
  "levels": [
@@ -1283,5 +1379,5 @@
   }
  },
  "saveSize": 821,
- "summary": "68 of 68 checks pass"
+ "summary": "76 of 76 checks pass"
 }

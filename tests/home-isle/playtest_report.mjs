@@ -2,7 +2,7 @@
 const P = x => x == null ? '-' : Math.round(x * 100) + '%';
 const R0 = x => x == null ? '-' : String(Math.round(x));
 const R1 = x => x == null ? '-' : (Math.round(x * 10) / 10).toString();
-const FN = { snarl1: '1 snarl', snarl2: '2 snarls', snarl3: '3 snarls', wraith: 'Blight Wraith' };
+const FN = { snarl1: '1 snarl', snarl2: '2 snarls', snarl3: '3 snarls', wraith: 'Blight Wraith', 'wraith-easy': 'Blight Wraith, Easy', 'wraith-medium': 'Blight Wraith, Medium', 'wraith-hard': 'Blight Wraith, Hard', 'wraith-crazy': 'Blight Wraith, Crazy' };
 const SPELL = { starbolt: 'Starbolt', jestSparks: 'Jest Sparks', blade: 'Blade (glance or strike)', 'blade (a thread cut)': 'Blade (a thread cut)', brambleCradle: 'Bramble Cradle thorns', emberleaf: 'Emberleaf', tidewhisper: 'Tidewhisper', rootsnare: 'Rootsnare', galeKnot: 'Gale Knot' };
 
 export function report(o, changes, TG) {
@@ -17,10 +17,10 @@ export function report(o, changes, TG) {
   const easy = [], hard = [], luck = [];
   for (const f of fights) for (const k of kits) {
     const ca = c(f, k, 'cards'), cf = c(f, k, 'careful'), mm = c(f, k, 'masher'), rnd = c(f, k, 'random');
-    if (f !== 'wraith' && ca && mm && mm.won / mm.n > 0.99 && (mm.worstWon ?? 0) < 15) easy.push(`${FN[f]} at ${k}: even the Blade masher always wins and is at worst ${R0(mm.worstWon)}% down`);
-    if (f === 'wraith' && mm && mm.won / mm.n > 0.5 && (k === 'L3' || k === 'L3best')) easy.push(`the wraith at ${k}: the Blade masher wins ${P(mm.won / mm.n)}`);
-    if (cf && cf.won / cf.n < 0.5 && !(f === 'wraith' && (k === 'L1' || k === 'L2'))) hard.push(`${FN[f]} at ${k}: even the careful player wins only ${P(cf.won / cf.n)}`);
-    if (f === 'wraith' && (k === 'L1' || k === 'L2') && cf && cf.won / cf.n < 0.5) hard.push(`the wraith at ${k} (before the shortest way reaches it): the careful player wins only ${P(cf.won / cf.n)}`);
+    if (!f.startsWith('wraith') && ca && mm && mm.won / mm.n > 0.99 && (mm.worstWon ?? 0) < 15) easy.push(`${FN[f]} at ${k}: even the Blade masher always wins and is at worst ${R0(mm.worstWon)}% down`);
+    if (f.startsWith('wraith') && mm && mm.won / mm.n > 0.5 && (k === 'L3' || k === 'L3best')) easy.push(`the wraith at ${k}: the Blade masher wins ${P(mm.won / mm.n)}`);
+    if (cf && cf.won / cf.n < 0.5 && !(f.startsWith('wraith') && (k === 'L1' || k === 'L2' || f.endsWith('crazy')))) hard.push(`${FN[f]} at ${k}: even the careful player wins only ${P(cf.won / cf.n)}`);
+    if (f.startsWith('wraith') && !f.endsWith('crazy') && (k === 'L1' || k === 'L2') && cf && cf.won / cf.n < 0.5) hard.push(`the wraith at ${k} (before the shortest way reaches it): the careful player wins only ${P(cf.won / cf.n)}`);
     if (ca && ca.won > 0 && ca.won < ca.n && ca.won / ca.n > 0.15 && ca.won / ca.n < 0.85) luck.push(`${FN[f]} at ${k}: the card-follower, playing the same way every time, wins ${P(ca.won / ca.n)}: luck decides`);
   }
   // pointless: a spell on her menu that no sensible tester ever wants, or that does almost none of the work
@@ -82,7 +82,7 @@ export function report(o, changes, TG) {
     for (const k of kits) for (const t of testers) {
       const x = c(f, k, t); if (!x) continue;
       const wk = Object.entries(x.work).slice(0, 3).map(([id, s]) => `${SPELL[id] || id} ${P(s)}`).join(', ');
-      L.push(`| ${k} | ${o.testers[t].name} | ${x.won}/${x.n} | ${x.lost} | ${x.fled} | ${R1(x.turns)} | ${R1(x.taps)} | ${R0(x.seconds)} | ${R0(x.worstWon)}% | ${R0(x.blows)}% | ${R0(x.lostIo)}% | ${R0(x.lostKore)}% | ${P(x.fell)} | ${R1(x.heals)} | ${R1(x.guards)} | ${R0(x.xp)} | ${wk} |`);
+      L.push(`| ${k} | ${o.testers[t].name} | ${x.won}/${x.n} | ${x.lost} | ${x.fled} | ${R1(x.turns)} | ${R1(x.taps)} | ${R0(x.seconds)} | ${x.worstWon == null ? '-' : R0(x.worstWon) + '%'} | ${R0(x.blows)}% | ${R0(x.lostIo)}% | ${R0(x.lostKore)}% | ${P(x.fell)} | ${R1(x.heals)} | ${R1(x.guards)} | ${R0(x.xp)} | ${wk} |`);
     }
     L.push('');
   }

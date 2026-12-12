@@ -23,6 +23,8 @@ import F from './fights.json';
 import { chooseStage, inTheWay, fitShot, Hider } from './isle_stage.js';
 import { wakeAt } from './isle_beasts.js';
 import { FightCore } from './fight_rules.js';
+import { BOSSES, bossChoices, bossSetting } from '../shared/boss_rules.js';
+const QS = new URLSearchParams(location.search);
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const chooseStageBlk = st => st.blk;
@@ -125,6 +127,7 @@ export class IsleFight {
     // fitted to the phone screen; what still stands in the way out of sight till the fight ends
     let dir0 = kind === 'wraith' ? V3(this.wraith.x - pl.pos.x, 0, this.wraith.z - pl.pos.z) : V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)); if (dir0.lengthSq() < 1e-4) dir0.set(0, 0, 1); dir0.normalize();
     const avoid = this.b && this.b.C ? this.b.C.list.filter(c => c.cursed).map(c => ({ x: c.x, z: c.z })) : [];      // (mend 2: not on a cursed animal's ground)
+    this.setting = kind === 'wraith' ? (o.setting || QS.get('boss') || BOSSES.default) : null;
     const t0 = performance.now(), best = chooseStage(P, kind, pl.pos, dir0, nFoes, this.wraith, avoid), L = best.L;
     const { c0, dir, perp, foeAt } = L;
     this.hider = this.hider || new Hider(P.world); this.hider.hide(best.hit);
@@ -148,7 +151,7 @@ export class IsleFight {
       }
     }
     this.events = this.events || [];
-    this.core = new FightCore({ R: this.R, A: this.A, F, st: this.st(), kind, nFoes, seed: o.seed, heroes: H, foes: FO, now: () => P.S.t, on: e => this.onEv(e), events: this.events });
+    this.core = new FightCore({ R: this.R, A: this.A, F, st: this.st(), kind, nFoes, seed: o.seed, boss: kind === 'wraith' ? bossSetting('wraith', this.setting) : null, heroes: H, foes: FO, now: () => P.S.t, on: e => this.onEv(e), events: this.events });
     this.seed = this.core.seed; this.heroes = this.core.heroes; this.foes = this.core.foes; this.anims = [];
     for (const u of this.foes) u.target = { alive: () => u.hp > 0, point: () => u.pos.clone().add(V3(0, u.key === 'wraith' ? 5 : F.snarl.size * 0.8 + F.snarl.lift, 0)), radius: u.key === 'wraith' ? 2.2 : 0.8, unit: u };
     this.camFocus = null; this.snapCam = true;
@@ -177,6 +180,39 @@ export class IsleFight {
     this.camera(dt);
     this.core.update(dt);
     this.paint();
+  }
+  // ---------------------------------------------------------------- a gate boss: how hard? (Christopher, Dec 11)
+  // When the wraith has risen, before the fight: one card, four settings. She may pick the same as, or easier than, the
+  // lowest setting she beat an earlier gate boss at (boss_rules.js); the ones she cannot pick are dimmed, with why.
+  bossBeatenEarlier() {      // (the settings earlier gate bosses were beaten at; ?bossBeaten=hard,medium pretends, for tests)
+    const t = QS.get('bossBeaten'); if (t) return t.split(',').filter(Boolean);
+    return Object.entries(this.g.bosses || {}).filter(([k]) => k !== 'wraith').map(([, v]) => v);
+  }
+  meetBoss() {
+    if (this.open || this.picking) return;
+    const sw = QS.get('boss'); if (sw && BOSSES.settings.includes(sw)) return this.start('wraith', { setting: sw });
+    this.pickBoss('wraith').then(s => { if (s) this.start('wraith', { setting: s }); });
+  }
+  pickBoss(boss) {
+    const P = this.p, ch = bossChoices(this.bossBeatenEarlier()), def = (ch.find(c => c.id === BOSSES.default && c.ok) || [...ch].reverse().find(c => c.ok)).id;
+    this.picking = true; P.S.hold = true; P.input.keys = {}; P.input.x = P.input.y = 0; this.g.ui.prompt('');
+    let el = document.getElementById('bossPick');
+    if (!el) { el = document.createElement('div'); el.id = 'bossPick'; document.body.appendChild(el);
+      const st = document.createElement('style'); st.textContent = `#bossPick{position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);z-index:22;max-width:420px;margin:0 auto;background:rgba(24,10,36,.95);border:1px solid rgba(240,201,122,.55);border-radius:16px;padding:12px 12px 8px;font:600 15px var(--serif,Georgia,serif);color:#f6ead4;pointer-events:auto}
+#bossPick.gone{display:none}#bossPick h3{margin:0 0 2px;font:700 19px var(--serif,Georgia,serif);color:#f0c97a;text-align:center}#bossPick .who{text-align:center;font-size:14px;color:#cdbbe0;margin-bottom:8px}
+#bossPick button{display:block;width:100%;min-height:48px;margin:6px 0;padding:6px 12px;text-align:left;border-radius:12px;border:1px solid rgba(240,201,122,.3);background:rgba(42,18,54,.85);color:#f6ead4;font:700 16px var(--serif,Georgia,serif)}
+#bossPick button small{display:block;font:500 13px var(--serif,Georgia,serif);color:#d8c8e8}#bossPick button.def{border-color:#f0c97a;box-shadow:0 0 0 1px #f0c97a inset}#bossPick button[disabled]{opacity:.42}
+#bossPick .k{float:right;font:500 13px var(--serif,Georgia,serif);color:#a99bbf}`; document.head.appendChild(st); }
+    el.innerHTML = `<h3>How hard?</h3><div class="who">The Blight Wraith</div>` + ch.map((c, i) => `<button data-b="${c.id}" ${c.ok ? '' : 'disabled'} class="${c.id === def ? 'def' : ''}">${c.name}${P.touch ? '' : `<span class="k">${i + 1}</span>`}<small>${c.ok ? c.line : c.why}</small></button>`).join('');
+    el.classList.remove('gone'); this.hud(false);
+    for (const ev of ['touchstart', 'mousedown']) el.addEventListener(ev, e => e.stopPropagation());
+    this.emit('bossPicker', { boss });
+    return new Promise(res => {
+      const done = s => { el.classList.add('gone'); removeEventListener('keydown', key); this.picking = false; this.hud(true); P.S.hold = false; this.events.push({ t: P.S.t, what: 'bossPick', boss, setting: s }); this.emit('bossPick', { setting: s }); res(s); };
+      el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; done(b.dataset.b); };
+      const key = e => { const i = '1234'.indexOf(e.key); if (i >= 0 && ch[i] && ch[i].ok) done(ch[i].id); };
+      addEventListener('keydown', key);
+    });
   }
   anim(len, step, end) { this.anims.push({ t: 0, len, step, end }); }
   // what the rules say happened, drawn and said
@@ -243,6 +279,8 @@ export class IsleFight {
       case 'down': { const w = hero.w; w.m.root.visible = false; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 4, 0.4, 0.8); this.say(`${NAME[e.who]} is overwhelmed`, 1600); break; }
       case 'won': this.say(this.kind === 'wraith' ? 'The Blight Wraith is cut loose.' : this.foes.length > 1 ? 'The snarls are cut loose.' : 'The snarl is cut loose.', 2400); break;
       case 'lost': this.say('Overwhelmed…', 1800); break;
+      case 'mend': this.say('The frayed thread mends!', 1800); break;
+      case 'retort': this.say('It lashes back!', 1400); break;
       case 'over': this.finish(e.result); break;
     }
   }
@@ -280,7 +318,7 @@ export class IsleFight {
     document.getElementById('fight').classList.add('gone'); this.el.menu.classList.add('gone');
     for (const u of this.foes) if (u.snarl) { P.scene.remove(u.obj); }
     if (this.hider) this.hider.restore();                  // (the trees put out of sight for the fight: back)
-    if (this.kind === 'wraith' && result === 'won') { this.wraith.beaten = true; this.wraith.m.root.visible = false; G.wraithBeaten = true; this.emit('wraithBeaten'); }
+    if (this.kind === 'wraith' && result === 'won') { this.wraith.beaten = true; this.wraith.m.root.visible = false; G.wraithBeaten = true; G.bosses = { ...(G.bosses || {}), wraith: this.setting }; this.emit('wraithBeaten'); }      // (the setting it was beaten at: the cap for later gate bosses)
     if (this.kind === 'wraith' && result !== 'won' && this.wraith) { this.wraith.state = 'spent'; if (result === 'lost') this.emit('wraithLost'); }      // (it rises again only once they have walked away and come back)
     const pl = P.player(), al = P.ally();
     for (const [w, p, y] of [[pl, B.pl, B.plYaw], [al, B.al, B.alYaw]]) { w.pos.copy(p); w.yaw = y; w.vy = 0; w.ground = true; w.m.root.visible = true; w.m.root.rotation.y = y; if (w.light <= 0) w.light = 1; w.faint = 0; settle(w); }
@@ -316,9 +354,9 @@ export class IsleFight {
     const P = this.p, pl = P.player(), d = Math.hypot(pl.pos.x - wr.x, pl.pos.z - wr.z);
     if (wr.state === 'dormant' && d < F.wraith.rise && !P.S.hold && !this.g.ui.building && pl.ground) { wr.state = 'rising'; wr.rise = 0; wr.m.root.visible = true; this.events.push({ t: P.S.t, what: 'wraithRises' }); this.emit('wraithRises'); }
     if (wr.state === 'spent') { if (d > F.wraith.rise + F.wraith.away) { wr.state = 'dormant'; wr.m.root.visible = false; } }
-    if (wr.state === 'idle') { if (d > F.wraith.rise + 25) { wr.state = 'dormant'; wr.m.root.visible = false; } else if (d < F.wraith.rise * 0.6 && pl.ground && !P.S.hold) this.start('wraith'); }
+    if (wr.state === 'idle') { if (d > F.wraith.rise + 25) { wr.state = 'dormant'; wr.m.root.visible = false; } else if (d < F.wraith.rise * 0.6 && pl.ground && !P.S.hold) this.meetBoss(); }
     if (wr.state === 'rising') { wr.rise += dt; if (Math.random() < dt * 40) { const a = Math.random() * 6.28, r = Math.random() * 5; P.parts.emit(wr.x + Math.cos(a) * r, P.world.h(wr.x, wr.z) + 0.2, wr.z + Math.sin(a) * r, 0, 3 + Math.random() * 5, 0, Math.random() < 0.5 ? COL.curse : COL.curseB, 0.6, 1.5, 0.4); }
-      if (wr.rise > 3.2) { wr.state = 'idle'; if (!this.off) this.start('wraith'); } }
+      if (wr.rise > 3.2) { wr.state = 'idle'; if (!this.off) this.meetBoss(); } }
     if (wr.m.root.visible) this.poseWraith(wr, dt, null, pl.pos);
   }
   poseWraith(wr, dt, banishT, face) {

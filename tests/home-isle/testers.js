@@ -50,11 +50,13 @@ export const TESTERS = {
   },
   careful: {
     name: 'Careful player',
-    words: 'Heals when a witch is under 55 (Lunar Mend, else Moonwell); before the wraith\'s sweep (it has acted 2, 5, 8... times) Io raises Bramble Cradle and Kore Mirage; Blade on a frayed thread; otherwise her strongest spell at the weakest foe.',
+    words: 'Has learned the wraith\'s rhythm (it sweeps every third turn, every second on Hard and Crazy) and the size of its blows (the numbers she has seen): heals when a witch is under 55, and also when the next blow could take a witch to the ground; before a sweep Io raises Bramble Cradle if its thorns are not up, and Kore Mirage if she is under 70 and has none; Blade on a frayed thread; otherwise her strongest spell at the weakest foe.',
     choose(v) {
-      if (lowest(v) < 55) { if (has(v, 'lunarMend')) return { id: 'lunarMend' }; if (has(v, 'moonwell')) return { id: 'moonwell' }; }
-      const w = wraith(v);
-      if (w && w.acted % 3 === 2) { if (v.who === 'io' && !v.thorns && has(v, 'brambleCradle')) return { id: 'brambleCradle' }; if (v.who === 'kore' && has(v, 'mirage')) return { id: 'mirage' }; }
+      const w = wraith(v), every = w && w.sweepEvery ? w.sweepEvery : 3, sweepNext = !!w && w.acted % every === every - 1;
+      const next = h => w ? (sweepNext ? v.seen[h.kind].sweep : v.seen[h.kind].hit) : 0;
+      const risk = v.heroes.some(h => !h.down && h.light < 99 && h.light <= next(h) + 5);      // (a heal only helps a witch who is not full)
+      if (lowest(v) < 55 || risk) { if (has(v, 'lunarMend')) return { id: 'lunarMend' }; if (has(v, 'moonwell')) return { id: 'moonwell' }; }
+      if (sweepNext) { const k = v.heroes.find(h => h.kind === 'kore'), kd = v.dodge[v.heroes.indexOf(k)]; if (v.who === 'io' && !v.thorns && has(v, 'brambleCradle')) return { id: 'brambleCradle' }; if (v.who === 'kore' && !kd && k.light < 70 && has(v, 'mirage')) return { id: 'mirage' }; }      // (a guard that is already up is not raised again)
       if (frayed(v)) return { id: 'blade', foe: firstFoe(v) };
       const spells = v.menu.filter(m => m.ok && m.kind === 'spell');
       const best = spells.sort((a, b) => (b.power || 0) - (a.power || 0))[0];

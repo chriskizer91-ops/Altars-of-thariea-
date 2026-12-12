@@ -38,6 +38,7 @@ import { itemMesh } from '../shared/items3d.js';
 import { candleGroup, tickCandles, setLit as candleLit } from '../shared/candles3d.js';
 import * as A from '../shared/altar_rules.js';
 import { makeGrowthUI } from '../shared/growth_ui.js';
+import { BOSSES } from '../shared/boss_rules.js';
 import { here, SPOTS, ALTAR_SPOTS, DRIFT_SPOTS, SITE_SPOTS } from './isle_layout.js';
 import FINDS from './finds.json';
 import { fixNormals } from './isle_marks.js';
@@ -133,6 +134,7 @@ export class IsleGrowth {
     this.view = this.menuView();
     this.ui = makeGrowthUI({
       R, st: () => this.st, toast: (m, ms) => this.say(m, ms),
+      bossLine: () => Object.entries(this.bosses || {}).map(([k, v]) => `${k === 'wraith' ? 'Blight Wraith' : k}: beaten on ${BOSSES.names[v] || v}`).join(' · '),      // (Gear: quietly, the setting each gate boss was beaten at)
       pause: () => P.pause(), resume: () => P.resume(),
       hold: on => { P.S.hold = on; P.S.panelBusy = on; P.input.keys = {}; P.input.x = P.input.y = 0; },
       hud: on => { for (const id of ['#hud', '#touch']) { const e = document.querySelector(id); if (e && (id !== '#touch' || P.touch)) e.classList.toggle('gone', !on); } if (!on) { this.ui.prompt(''); const t = document.getElementById('toast'); if (t) t.classList.remove('on'); } },
@@ -546,7 +548,7 @@ export class IsleGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: this.p.marks.altars.map((a, i) => (a.kindled ? i : -1)).filter(i => i >= 0),
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, bosses: this.bosses || {} };
   }
   save(why) {
     if (this.noSave) return false;
@@ -568,7 +570,7 @@ export class IsleGrowth {
     if (this.st.great.home) { this.great.lit.value = 1; this.standGreat(this.great.holders.length); }
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
-    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null; this.wraithBeaten = !!o.wraith;      // (step 4: the animals calmed)      // (step 3e; a save from before has none)
+    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null; this.wraithBeaten = !!o.wraith; this.bosses = o.bosses || {};      // (the setting each gate boss was beaten at)      // (step 4: the animals calmed)      // (step 3e; a save from before has none)
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};      // (stage B: the chooser; a stage A save has none)
     // Dec 9: a stage B save: the Weaver's Rite taught Threadbridge to both. Now it gives the Basket of yarn instead: Io
     // loses the spell; Kore keeps it (it is hers, as the basket would make it); the basket is given if the rite was done

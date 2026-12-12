@@ -24,10 +24,10 @@ async function bundle(name, entry, plugins) {
 }
 // one bundle: the altar rules and Eleven Altars' rules they sit on (the same copy, so both see the same state)
 export async function rules3b() {
-  fs.writeFileSync(path.join(TMP, 'rules-3b-entry.js'), `export * as A from '${path.join(REPO, 'game', 'shared', 'altar_rules.js')}';\nexport * as R from 'ea/rules/index.js';\n`);
+  fs.writeFileSync(path.join(TMP, 'rules-3b-entry.js'), `export * as A from '${path.join(REPO, 'game', 'shared', 'altar_rules.js')}';\nexport * as R from 'ea/rules/index.js';\nexport * as BR from '${path.join(REPO, 'game', 'shared', 'boss_rules.js')}';\n`);
   return bundle('rules-3b', path.join(TMP, 'rules-3b-entry.js'), [eaPath, growthPlugin(EA)]);
 }
-const { A, R } = await rules3b();
+const { A, R, BR } = await rules3b();
 const E = await bundle('rules-ea', path.join(EA, 'rules', 'index.js'), []);       // Eleven Altars' own, untouched
 
 const checks = [], out = { when: new Date().toISOString(), checks };
@@ -215,6 +215,18 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   ok("what each kind of piece gives is Eleven Altars' own (the candle too, now: 2 flames; the tall candle stays this game's 2)", kinds.filter(k => k !== 'tallCandle').every(k => JSON.stringify(R.piecesGive([{ kind: k }])) === JSON.stringify(E.piecesGive([{ kind: k }]))), kinds.map(k => [k, R.piecesGive([{ kind: k }]), E.piecesGive([{ kind: k }])]), 'equal');
 }
 
+// ---------------------------------------------------------------- gate bosses: which settings she may pick (Dec 11)
+{ const open = b => BR.bossChoices(b).filter(c => c.ok).map(c => c.id).join(',');
+  ok('gate bosses: four settings, in order (bosses.json)', BR.BOSSES.settings.join() === 'easy,medium,hard,crazy', BR.BOSSES.settings, 'easy,medium,hard,crazy');
+  ok('the first gate boss: all four open', open([]) === 'easy,medium,hard,crazy', open([]), 'all four');
+  ok('an earlier boss beaten on Easy: only Easy after', open(['easy']) === 'easy', open(['easy']), 'easy');
+  ok('beaten on Hard: Hard, Medium, Easy', open(['hard']) === 'easy,medium,hard', open(['hard']), 'easy,medium,hard');
+  ok('beaten on Hard, then Medium: Medium and Easy', open(['hard', 'medium']) === 'easy,medium', open(['hard', 'medium']), 'easy,medium');
+  ok('beaten on Crazy, then Crazy: all four', open(['crazy', 'crazy']) === 'easy,medium,hard,crazy', open(['crazy', 'crazy']), 'all four');
+  const why = BR.bossChoices(['medium']).find(c => c.id === 'hard');
+  ok('a setting she cannot pick says why: "' + why.why + '"', !why.ok && /Medium or easier/.test(why.why), why, 'why');
+  ok('every setting has its one plain line, and the Blight Wraith has numbers for each', BR.BOSSES.settings.every(s => BR.BOSSES.lines[s] && BR.bossSetting('wraith', s) && BR.bossSetting('wraith', s).hit > 0), BR.BOSSES.settings.map(s => BR.bossSetting('wraith', s)), 'all set');
+}
 const failed = checks.filter(c => !c.pass).length;
 out.summary = `${checks.length - failed} of ${checks.length} checks pass`;
 fs.writeFileSync(path.join(HERE, 'results-rules.json'), JSON.stringify(out, null, 1) + '\n');

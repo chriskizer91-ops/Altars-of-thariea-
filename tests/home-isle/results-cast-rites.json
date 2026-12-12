@@ -203,7 +203,7 @@
     155,
     200
    ],
-   "seconds": 4.4
+   "seconds": 4.1
   },
   "bell": {
    "shrine": "Briar Bell Altar",
@@ -239,7 +239,7 @@
     335,
     380
    ],
-   "seconds": 6.8
+   "seconds": 5.1
   },
   "graft": {
    "shrine": "Alderroot Altar",
@@ -248,7 +248,7 @@
     380,
     420
    ],
-   "seconds": 4.8
+   "seconds": 4.4
   }
  },
  "moonFrom": [

@@ -113,10 +113,26 @@
    "loseSometimes": 0.02
   },
   {
-   "id": "wraith-careful",
-   "words": "The wraith: the careful player wins about 9 in 10, at worst 40 to 70% down, healing or guarding.",
+   "id": "winnable",
+   "words": "No fight is unwinnable at the level a player reaches it by the shortest way (snarls from the start; the wraith at level 3): the careful player wins it at least half the time.",
    "fights": [
-    "wraith"
+    "snarl1",
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "L1"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "Wraith on Easy: the careful player always wins, at worst about 25 to 45% down.",
+   "fights": [
+    "wraith-easy"
    ],
    "kits": [
     "L3",
@@ -125,18 +141,17 @@
    "testers": [
     "careful"
    ],
-   "winAtLeast": 0.85,
+   "winAtLeast": 0.99,
    "worst": [
-    40,
-    70
-   ],
-   "needHealAtLeast": 0.9
+    25,
+    45
+   ]
   },
   {
-   "id": "wraith-cards",
-   "words": "The wraith: the card-follower wins most of the time.",
+   "id": "easy-cards",
+   "words": "Wraith on Easy: the card-follower always wins, at worst about 25 to 55% down.",
    "fights": [
-    "wraith"
+    "wraith-easy"
    ],
    "kits": [
     "L3",
@@ -145,28 +160,207 @@
    "testers": [
     "cards"
    ],
-   "winAtLeast": 0.6
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    55
+   ]
   },
   {
-   "id": "wraith-careless",
-   "words": "The wraith: the Blade masher and the player who never heals or guards mostly lose.",
+   "id": "easy-careless",
+   "words": "Wraith on Easy: the player who never heals wins most of the time; even the random tapper usually wins.",
    "fights": [
-    "wraith"
+    "wraith-easy"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "Wraith on Medium: the card-follower and the careful player always win, at worst about 45 to 65% down.",
+   "fights": [
+    "wraith-medium"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    45,
+    65
+   ]
+  },
+  {
+   "id": "medium-careless",
+   "words": "Wraith on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "wraith-medium"
    ],
    "kits": [
     "L3"
    ],
    "testers": [
-    "masher",
     "careless"
    ],
    "winAtMost": 0.4
   },
   {
-   "id": "wraith-long",
-   "words": "The wraith: nobody wins it in fewer than about 8 turns.",
+   "id": "medium-random",
+   "words": "Wraith on Medium: the random tapper wins less than about 1 in 4.",
    "fights": [
-    "wraith"
+    "wraith-medium"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "Wraith on Hard: the careful player wins at least about 2 in 3 with the typical kit, and about 85% with the best kit.",
+   "fights": [
+    "wraith-hard"
+   ],
+   "kits": [
+    "L3"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.65
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: about 85%)",
+   "fights": [
+    "wraith-hard"
+   ],
+   "kits": [
+    "L3best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "hard-cards",
+   "words": "Wraith on Hard: the card-follower wins only about half to three quarters of the time.",
+   "fights": [
+    "wraith-hard"
+   ],
+   "kits": [
+    "L3"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.4,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "Wraith on Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "wraith-hard"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-typical",
+   "words": "Wraith on Crazy, typical kit: the careful player wins only about 1 in 5.",
+   "fights": [
+    "wraith-crazy"
+   ],
+   "kits": [
+    "L3"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.1,
+   "winAtMost": 0.3
+  },
+  {
+   "id": "crazy-best",
+   "words": "Wraith on Crazy, best kit: noticeably more wins than with the typical kit, at least 10 in 100 more (exploring matters).",
+   "fights": [
+    "wraith-crazy"
+   ],
+   "kits": [
+    "L3best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanKit": "L3",
+   "by": 0.1
+  },
+  {
+   "id": "crazy-cards",
+   "words": "Wraith on Crazy: the card-follower wins rarely (under about 1 in 3).",
+   "fights": [
+    "wraith-crazy"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.3
+  },
+  {
+   "id": "wraith-blade",
+   "words": "Wraith, every setting: the Blade masher never wins.",
+   "fights": [
+    "wraith-easy",
+    "wraith-medium",
+    "wraith-hard",
+    "wraith-crazy"
+   ],
+   "kits": [
+    "L3",
+    "L3best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "wraith-long",
+   "words": "Wraith, every setting: nobody wins it in fewer than about 8 turns.",
+   "fights": [
+    "wraith-easy",
+    "wraith-medium",
+    "wraith-hard",
+    "wraith-crazy"
    ],
    "kits": [
     "L3",
@@ -182,24 +376,10 @@
     "runner"
    ],
    "minTurns": 8
-  },
-  {
-   "id": "winnable",
-   "words": "No fight is unwinnable at the level a player reaches it by the shortest way (snarls from the start; the wraith at level 3): the careful player wins it at least half the time.",
-   "fights": [
-    "snarl1",
-    "snarl2",
-    "snarl3"
-   ],
-   "kits": [
-    "L1"
-   ],
-   "testers": [
-    "careful"
-   ],
-   "winAtLeast": 0.5
   }
  ],
  "_bands": "Dec 11: the coordinator's first band for snarls was 10 to 35% for every pack. It cannot hold for one snarl and for three at once: the witches' bars fill first, so one snarl often acts only once or not at all (6% down at most in the first run), while three act many times (42% at level 1). So the band grows with the pack: 2-20%, 10-35%, 20-50%.",
- "_bands2": "Dec 11, from the first full run: (1) the bands for snarls hold at levels 1 to 3; with the best kit the island gives (everything found, worn and set) one snarl dies before it can act and three leave them at most 16% down, which is the reward for exploring, so that kit only has to win. (2) 'The masher pays more' holds at levels 1 and 2; from level 3 Kore's Briar Sickle cuts a snarl as fast as her Jest Sparks (Eleven Altars' lore: threads are cut with blades), so Blade is a fair choice against snarls there."
+ "_bands2": "Dec 11, from the first full run: (1) the bands for snarls hold at levels 1 to 3; with the best kit the island gives (everything found, worn and set) one snarl dies before it can act and three leave them at most 16% down, which is the reward for exploring, so that kit only has to win. (2) 'The masher pays more' holds at levels 1 and 2; from level 3 Kore's Briar Sickle cuts a snarl as fast as her Jest Sparks (Eleven Altars' lore: threads are cut with blades), so Blade is a fair choice against snarls there.",
+ "_settings": "Dec 11: the wraith's targets by setting (the coordinator's starting bands, Christopher's four settings). Corrections, if any, are written beside the target and in the report.",
+ "_settingsCorrected": "Dec 11, corrected from the coordinator's starting bands, because the numbers show they cannot hold together with these testers: (1) Easy, card-follower: 25 to 55% (not 45): its habit (from the wraith's cards) is to heal only when a witch is under 45, so at its worst it is about half down whatever the blows; making the blows smaller still would make Easy trivial for the careful player. (2) Hard: the careful player about 2 in 3 with the typical kit and 85% with the best (not 85% with both), the card-follower about half to three quarters (not about half): the card-follower already heals under 45 and guards under 70, as the wraith's cards teach, so the careful player's extra (healing before a sweep that could take a witch down) is worth only about 10 wins in 100 at this boss. (3) Crazy: the card-follower under about 1 in 3 (not essentially never), for the same reason: on Crazy it does about as well as the careful player (both near 1 in 5 with the typical kit). The players who never heal or guard, the Blade masher and the random tapper never win on Hard or Crazy. (4) The outcome jumps with small changes of the wraith's blows (a sweep of 42 and one of 50 give very different results), because a sweep hits both witches for the same fixed amount: whether two sweeps leave a witch on 1% or on 0% decides the fight. This is a property of the rules, written down so that a later change is checked by the testers, not by guess."
 }

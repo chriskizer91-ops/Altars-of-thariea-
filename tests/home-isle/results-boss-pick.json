@@ -1,0 +1,331 @@
+{
+ "checks": [
+  {
+   "name": "the first gate boss: as it rises, \"How hard?\" with four buttons, all open, Medium marked: [('easy', 'open', ''), ('medium', 'open', 'marked'), ('hard', 'open', ''), ('crazy', 'open', '')]",
+   "pass": true,
+   "got": {
+    "rect": [
+     314.5,
+     600.5
+    ],
+    "buttons": [
+     {
+      "id": "easy",
+      "dim": false,
+      "def": false,
+      "text": "Easy A fight you will win if you keep your light up.",
+      "small": 13
+     },
+     {
+      "id": "medium",
+      "dim": false,
+      "def": true,
+      "text": "Medium A real fight: heal when you are low.",
+      "small": 13
+     },
+     {
+      "id": "hard",
+      "dim": false,
+      "def": false,
+      "text": "Hard Heal and guard before its sweep, or fall.",
+      "small": 13
+     },
+     {
+      "id": "crazy",
+      "dim": false,
+      "def": false,
+      "text": "Crazy Almost no one wins. Only the best kit and no mistakes.",
+      "small": 13
+     }
+    ],
+    "lesson": {
+     "text": "How hard? Skip A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. Got it",
+     "rect": [
+      66,
+      224.328125
+     ]
+    }
+   }
+  },
+  {
+   "name": "each with one plain line, text at least 13 px ([13] px)",
+   "pass": true,
+   "got": {
+    "rect": [
+     314.5,
+     600.5
+    ],
+    "buttons": [
+     {
+      "id": "easy",
+      "dim": false,
+      "def": false,
+      "text": "Easy A fight you will win if you keep your light up.",
+      "small": 13
+     },
+     {
+      "id": "medium",
+      "dim": false,
+      "def": true,
+      "text": "Medium A real fight: heal when you are low.",
+      "small": 13
+     },
+     {
+      "id": "hard",
+      "dim": false,
+      "def": false,
+      "text": "Hard Heal and guard before its sweep, or fall.",
+      "small": 13
+     },
+     {
+      "id": "crazy",
+      "dim": false,
+      "def": false,
+      "text": "Crazy Almost no one wins. Only the best kit and no mistakes.",
+      "small": 13
+     }
+    ],
+    "lesson": {
+     "text": "How hard? Skip A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. Got it",
+     "rect": [
+      66,
+      224.328125
+     ]
+    }
+   }
+  },
+  {
+   "name": "the first time, a lesson card: \"How hard? Skip A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. Go\"; it does not lie over the picker",
+   "pass": true,
+   "got": {
+    "text": "How hard? Skip A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. Got it",
+    "rect": [
+     66,
+     224.328125
+    ]
+   }
+  },
+  {
+   "name": "no fight opens until she picks (False)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "Medium tapped: the fight opens on Medium (its blow 42)",
+   "pass": true,
+   "got": {
+    "open": true,
+    "setting": "medium",
+    "hit": 42
+   }
+  },
+  {
+   "name": "lost (lost); back again it rises and she picks again, all four still open (the first gate boss): ['easy', 'medium', 'hard', 'crazy']",
+   "pass": true,
+   "got": {
+    "rect": [
+     314.5,
+     600.5
+    ],
+    "buttons": [
+     {
+      "id": "easy",
+      "dim": false,
+      "def": false,
+      "text": "Easy A fight you will win if you keep your light up.",
+      "small": 13
+     },
+     {
+      "id": "medium",
+      "dim": false,
+      "def": true,
+      "text": "Medium A real fight: heal when you are low.",
+      "small": 13
+     },
+     {
+      "id": "hard",
+      "dim": false,
+      "def": false,
+      "text": "Hard Heal and guard before its sweep, or fall.",
+      "small": 13
+     },
+     {
+      "id": "crazy",
+      "dim": false,
+      "def": false,
+      "text": "Crazy Almost no one wins. Only the best kit and no mistakes.",
+      "small": 13
+     }
+    ],
+    "lesson": null
+   }
+  },
+  {
+   "name": "won on Medium: saved as {'wraith': 'medium'}",
+   "pass": true,
+   "got": {
+    "wraith": "medium"
+   }
+  },
+  {
+   "name": "opened again: Gear shows, quietly, \"Blight Wraith: beaten on Medium\" (13 px)",
+   "pass": true,
+   "got": [
+    "Blight Wraith: beaten on Medium",
+    13
+   ]
+  },
+  {
+   "name": "an earlier gate boss beaten on Easy: only Easy open; the others dimmed, each saying why (\"Medium You beat a gate boss on Easy: from then on, Easy or easier.\")",
+   "pass": true,
+   "got": {
+    "rect": [
+     314.5,
+     600.5
+    ],
+    "buttons": [
+     {
+      "id": "easy",
+      "dim": false,
+      "def": true,
+      "text": "Easy A fight you will win if you keep your light up.",
+      "small": 13
+     },
+     {
+      "id": "medium",
+      "dim": true,
+      "def": false,
+      "text": "Medium You beat a gate boss on Easy: from then on, Easy or easier.",
+      "small": 13
+     },
+     {
+      "id": "hard",
+      "dim": true,
+      "def": false,
+      "text": "Hard You beat a gate boss on Easy: from then on, Easy or easier.",
+      "small": 13
+     },
+     {
+      "id": "crazy",
+      "dim": true,
+      "def": false,
+      "text": "Crazy You beat a gate boss on Easy: from then on, Easy or easier.",
+      "small": 13
+     }
+    ],
+    "lesson": null
+   }
+  },
+  {
+   "name": "tapping dimmed Hard does nothing (the card stays, no fight)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "Easy tapped: the fight opens on Easy",
+   "pass": true,
+   "got": {
+    "open": true,
+    "setting": "easy"
+   }
+  },
+  {
+   "name": "laptop: the same card, keys shown (['Easy 1 A fight', 'Medium 2 A rea', 'Hard 3 Heal an', 'Crazy 4 Almost']); key 3 picks Hard",
+   "pass": true,
+   "got": {
+    "open": true,
+    "setting": "hard"
+   }
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "first": {
+  "rect": [
+   314.5,
+   600.5
+  ],
+  "buttons": [
+   {
+    "id": "easy",
+    "dim": false,
+    "def": false,
+    "text": "Easy A fight you will win if you keep your light up.",
+    "small": 13
+   },
+   {
+    "id": "medium",
+    "dim": false,
+    "def": true,
+    "text": "Medium A real fight: heal when you are low.",
+    "small": 13
+   },
+   {
+    "id": "hard",
+    "dim": false,
+    "def": false,
+    "text": "Hard Heal and guard before its sweep, or fall.",
+    "small": 13
+   },
+   {
+    "id": "crazy",
+    "dim": false,
+    "def": false,
+    "text": "Crazy Almost no one wins. Only the best kit and no mistakes.",
+    "small": 13
+   }
+  ],
+  "lesson": {
+   "text": "How hard? Skip A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. Got it",
+   "rect": [
+    66,
+    224.328125
+   ]
+  }
+ },
+ "errors": [],
+ "requests": 0,
+ "dimmed": {
+  "rect": [
+   314.5,
+   600.5
+  ],
+  "buttons": [
+   {
+    "id": "easy",
+    "dim": false,
+    "def": true,
+    "text": "Easy A fight you will win if you keep your light up.",
+    "small": 13
+   },
+   {
+    "id": "medium",
+    "dim": true,
+    "def": false,
+    "text": "Medium You beat a gate boss on Easy: from then on, Easy or easier.",
+    "small": 13
+   },
+   {
+    "id": "hard",
+    "dim": true,
+    "def": false,
+    "text": "Hard You beat a gate boss on Easy: from then on, Easy or easier.",
+    "small": 13
+   },
+   {
+    "id": "crazy",
+    "dim": true,
+    "def": false,
+    "text": "Crazy You beat a gate boss on Easy: from then on, Easy or easier.",
+    "small": 13
+   }
+  ],
+  "lesson": null
+ }
+}

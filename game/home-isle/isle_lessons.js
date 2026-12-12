@@ -277,7 +277,7 @@ export class IsleLessons {
     // the card: near the top, clear of what it points at, of a screen's own heading, of the spell list, and (on the play
     // screen) of the lower part where the thumbs and the witches are
     const H = innerHeight, ch = this.card.offsetHeight || 80, avoid = [rr, mr].filter(Boolean);
-    for (const sel of ['#gv .top', '#gearView .gr-head', '#gearView .gr-tabs', '#gearView .gr-acts', '#spellList', '#gb .grew', '#ffMenu', '#ffParty', '#ffFoes']) { const e = document.querySelector(sel); if (this.visible(e)) { const r = e.getBoundingClientRect(); avoid.push({ x: r.x, y: r.y, w: r.width, h: r.height }); } }
+    for (const sel of ['#gv .top', '#gearView .gr-head', '#gearView .gr-tabs', '#gearView .gr-acts', '#spellList', '#gb .grew', '#ffMenu', '#ffParty', '#ffFoes', '#bossPick']) { const e = document.querySelector(sel); if (this.visible(e)) { const r = e.getBoundingClientRect(); avoid.push({ x: r.x, y: r.y, w: r.width, h: r.height }); } }
     const play = !document.querySelector('#hud.gone') && !G.ui.gear.isOpen() && !(G.fight && G.fight.open);
     const hit = top => avoid.some(a => a.y < top + ch + 8 && a.y + a.h > top - 8) || top + ch > (play ? H * 0.62 : H - 8);
     let top = 66; if (hit(top)) { for (const t of [...avoid.map(a => Math.round(a.y + a.h + 10)), ...avoid.map(a => Math.round(a.y - ch - 10)), Math.round(H * 0.3), Math.round(H * 0.45), Math.round(H * 0.12)].sort((a, b) => a - b)) if (t >= 56 && !hit(t)) { top = t; break; } }

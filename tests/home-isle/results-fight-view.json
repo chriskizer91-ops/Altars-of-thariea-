@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 541,
-    "ms": 266
+    "ms": 239
    },
    "shots": {
     "wide": {
@@ -38,7 +38,7 @@
      },
      "foe1": {
       "px": 512,
-      "seen": 0.988,
+      "seen": 0.994,
       "underUI": 0,
       "inFrame": 1
      }
@@ -119,7 +119,7 @@
     "ground": 0,
     "tried": 612,
     "good": 534,
-    "ms": 255
+    "ms": 258
    },
    "shots": {
     "wide": {
@@ -131,19 +131,19 @@
      },
      "kore": {
       "px": 578,
-      "seen": 0.99,
+      "seen": 0.998,
       "underUI": 0,
       "inFrame": 1
      },
      "foe0": {
       "px": 482,
-      "seen": 0.99,
+      "seen": 0.983,
       "underUI": 0,
       "inFrame": 1
      },
      "foe1": {
       "px": 455,
-      "seen": 0.952,
+      "seen": 0.884,
       "underUI": 0,
       "inFrame": 1
      },
@@ -169,13 +169,13 @@
      },
      "foe0": {
       "px": 539,
-      "seen": 0.98,
+      "seen": 0.97,
       "underUI": 0,
       "inFrame": 1
      },
      "foe1": {
       "px": 523,
-      "seen": 0.935,
+      "seen": 0.929,
       "underUI": 0,
       "inFrame": 1
      },
@@ -195,7 +195,7 @@
      },
      "foe0": {
       "px": 777,
-      "seen": 0.986,
+      "seen": 0.88,
       "underUI": 0,
       "inFrame": 0.985
      }
@@ -223,13 +223,13 @@
      },
      "foe1": {
       "px": 1045,
-      "seen": 0.938,
+      "seen": 0.93,
       "underUI": 0,
       "inFrame": 0.985
      }
     }
    },
-   "worstSeen": 0.935,
+   "worstSeen": 0.88,
    "hidden": 0,
    "after": {
     "open": false,
@@ -250,7 +250,7 @@
     "ground": 0,
     "tried": 612,
     "good": 228,
-    "ms": 179
+    "ms": 168
    },
    "shots": {
     "wide": {
@@ -274,13 +274,13 @@
      },
      "foe1": {
       "px": 519,
-      "seen": 0.985,
+      "seen": 1,
       "underUI": 0,
       "inFrame": 1
      },
      "foe2": {
       "px": 577,
-      "seen": 1,
+      "seen": 0.983,
       "underUI": 0,
       "inFrame": 1
      }
@@ -312,7 +312,7 @@
      },
      "foe2": {
       "px": 645,
-      "seen": 0.995,
+      "seen": 0.998,
       "underUI": 0,
       "inFrame": 1
      }
@@ -360,7 +360,7 @@
      }
     }
    },
-   "worstSeen": 0.985,
+   "worstSeen": 0.983,
    "hidden": 1,
    "after": {
     "open": false,
@@ -381,7 +381,7 @@
     "ground": 0,
     "tried": 612,
     "good": 360,
-    "ms": 153
+    "ms": 163
    },
    "shots": {
     "wide": {
@@ -486,7 +486,7 @@
     "ground": 0,
     "tried": 612,
     "good": 318,
-    "ms": 239
+    "ms": 217
    },
    "shots": {
     "wide": {
@@ -530,7 +530,7 @@
      },
      "kore": {
       "px": 704,
-      "seen": 0.947,
+      "seen": 0.974,
       "underUI": 0,
       "inFrame": 1
      },
@@ -589,8 +589,8 @@
       "inFrame": 1
      },
      "foe1": {
-      "px": 1105,
-      "seen": 0.967,
+      "px": 1104,
+      "seen": 0.968,
       "underUI": 0,
       "inFrame": 0.964
      }
@@ -617,19 +617,19 @@
     "ground": 0,
     "tried": 612,
     "good": 251,
-    "ms": 101
+    "ms": 106
    },
    "shots": {
     "wide": {
      "io": {
       "px": 792,
-      "seen": 0.936,
+      "seen": 0.992,
       "underUI": 0,
       "inFrame": 1
      },
      "kore": {
       "px": 512,
-      "seen": 0.98,
+      "seen": 0.982,
       "underUI": 0,
       "inFrame": 1
      },
@@ -649,7 +649,7 @@
     "menu": {
      "io": {
       "px": 568,
-      "seen": 0.847,
+      "seen": 1,
       "underUI": 0,
       "inFrame": 1
      },
@@ -675,7 +675,7 @@
     "cast io at foe0": {
      "io": {
       "px": 2655,
-      "seen": 0.96,
+      "seen": 0.995,
       "underUI": 0,
       "inFrame": 1
      },
@@ -689,7 +689,7 @@
     "cast kore at foe1": {
      "kore": {
       "px": 1946,
-      "seen": 0.973,
+      "seen": 0.982,
       "underUI": 0,
       "inFrame": 1
      },
@@ -722,7 +722,7 @@
     "ground": 0,
     "tried": 612,
     "good": 186,
-    "ms": 9
+    "ms": 10
    },
    "shots": {
     "wide": {
@@ -799,7 +799,7 @@
       "inFrame": 1
      },
      "foe1": {
-      "px": 951,
+      "px": 952,
       "seen": 1,
       "underUI": 0,
       "inFrame": 0.98
@@ -827,7 +827,7 @@
     "ground": 0,
     "tried": 612,
     "good": 324,
-    "ms": 118
+    "ms": 38
    },
    "shots": {
     "wide": {
@@ -958,7 +958,7 @@
     "ground": 0,
     "tried": 612,
     "good": 149,
-    "ms": 7
+    "ms": 6
    },
    "shots": {
     "wide": {
@@ -1002,7 +1002,7 @@
      },
      "foe0": {
       "px": 558,
-      "seen": 0.943,
+      "seen": 0.975,
       "underUI": 0,
       "inFrame": 1
      },
@@ -1022,7 +1022,7 @@
      },
      "foe0": {
       "px": 1060,
-      "seen": 0.903,
+      "seen": 0.976,
       "underUI": 0,
       "inFrame": 0.977
      }
@@ -1042,7 +1042,7 @@
      }
     }
    },
-   "worstSeen": 0.903,
+   "worstSeen": 0.975,
    "hidden": 0,
    "after": {
     "open": false,
@@ -1101,7 +1101,7 @@
     "menu": {
      "io": {
       "px": 1025,
-      "seen": 0.927,
+      "seen": 1,
       "underUI": 0,
       "inFrame": 1
      },
@@ -1173,7 +1173,7 @@
      }
     }
    },
-   "worstSeen": 0.927,
+   "worstSeen": 0.99,
    "hidden": 0,
    "after": {
     "open": false,
@@ -1194,13 +1194,13 @@
     "ground": 0,
     "tried": 612,
     "good": 308,
-    "ms": 11
+    "ms": 6
    },
    "shots": {
     "wide": {
      "io": {
       "px": 936,
-      "seen": 0.991,
+      "seen": 0.995,
       "underUI": 0,
       "inFrame": 1
      },
@@ -1238,13 +1238,13 @@
      },
      "foe0": {
       "px": 532,
-      "seen": 0.951,
+      "seen": 0.953,
       "underUI": 0,
       "inFrame": 1
      },
      "foe1": {
       "px": 539,
-      "seen": 0.981,
+      "seen": 0.976,
       "underUI": 0,
       "inFrame": 1
      }
@@ -1278,7 +1278,7 @@
      }
     }
    },
-   "worstSeen": 0.951,
+   "worstSeen": 0.953,
    "hidden": 0,
    "after": {
     "open": false,
@@ -1299,7 +1299,7 @@
     "ground": 0,
     "tried": 612,
     "good": 234,
-    "ms": 22
+    "ms": 25
    },
    "shots": {
     "wide": {
@@ -1430,7 +1430,7 @@
     "ground": 0,
     "tried": 36,
     "good": 36,
-    "ms": 4
+    "ms": 5
    },
    "shots": {
     "wide": {
@@ -1448,7 +1448,7 @@
      },
      "foe0": {
       "px": 6555,
-      "seen": 0.985,
+      "seen": 0.976,
       "underUI": 0,
       "inFrame": 1
      }
@@ -1456,7 +1456,7 @@
     "menu": {
      "io": {
       "px": 320,
-      "seen": 0.925,
+      "seen": 0.725,
       "underUI": 0,
       "inFrame": 1
      },
@@ -1468,7 +1468,7 @@
      },
      "foe0": {
       "px": 3714,
-      "seen": 0.929,
+      "seen": 0.922,
       "underUI": 0,
       "inFrame": 1
      }
@@ -1482,7 +1482,7 @@
      },
      "foe0": {
       "px": 7983,
-      "seen": 0.983,
+      "seen": 0.976,
       "underUI": 0,
       "inFrame": 1
      }
@@ -1496,13 +1496,13 @@
      },
      "foe0": {
       "px": 7635,
-      "seen": 0.985,
+      "seen": 0.976,
       "underUI": 0,
       "inFrame": 0.998
      }
     }
    },
-   "worstSeen": 0.893,
+   "worstSeen": 0.725,
    "hidden": 1,
    "after": {
     "open": false,

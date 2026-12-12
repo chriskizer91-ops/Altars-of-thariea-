@@ -168,3 +168,42 @@ Order: animals in world (+lesson, saving) -> staged fights -> wraith -> pace. Ru
 - 17:47 beasts_walk loop 5: 9 of 9 checks pass
 - 17:48 beasts_walk loop 6: 9 of 9 checks pass
 - 17:49 beasts_walk: 7 of 8 runs pass since the awake mend (the one miss had the same signature: hound 4 + stag 18 calmed, no thank-you); cause of that miss still open; beasts_walk now saves what the animals were doing. Report updated (spell table, pointless spells from data). Handing back.
+- 18:36 START boss settings (Easy/Medium/Hard/Crazy) for gate bosses: rules, picker, save, switches, testers per setting, Crazy growth proposal, NaN fix.
+- 18:38 coded: bosses.json, boss_rules.js (cap), core boss settings (+retort, mend, NaN heal fix), picker card, Gear line, bossPick lesson, ?boss / ?bossBeaten switches. Built.
+- 18:44 tuning settings: careful tester now reads the wraith's rhythm and seen blows; mend dropped from Crazy (made fights stall); trying easy 22/14, medium 42/25, hard 48/32 every 2nd + retort, crazy 60/42 every 2nd + retort.
+- 18:46 settings tuned: 122/122 targets (N=200; N=600 check above). Bands corrected (easy cards 25-55; hard careful >=65% typical/80% best, cards 40-75%; crazy cards <=30%). crazyGrowth proposal written. Rebuilt.
+- 18:49 running boss_pick.py (picker by touch).
+- 18:52 boss_pick: see results-boss-pick.json
+- 18:53 boss_pick 13/13. Tests point at ?boss=medium. Starting l_all.sh (26 runs).
+- 18:53 boss settings suite: rules: 76 of 76 checks pass 
+- 18:53 boss settings suite: balance: 
+- 18:57 boss settings suite: playtest_page: 2 of 2 checks pass 
+- 18:59 boss settings suite: wraith: 16 of 16 checks pass 
+- 19:00 boss settings suite: wraith_walk: 6 of 6 checks pass 
+- 19:03 boss settings suite: wraith_balance: 4 of 4 checks pass 
+- 19:04 boss settings suite: fight_animals: 7 of 7 checks pass 
+- 19:04 boss settings suite: fight_dark: 3 of 3 checks pass 
+- 19:05 boss settings suite: lesson_pics: 46 of 46 checks pass 
+- 19:18 boss settings suite: fights: 12 of 12 checks pass 
+- 19:21 boss settings suite: fight_view: 3 of 3 checks pass 
+- 19:22 boss settings suite: beasts_walk: 9 of 9 checks pass 
+- 19:24 boss settings suite: growth-phone: 53 of 53 checks pass 
+- 19:32 Restart 4. Resuming l_all.sh (resumable) + Cold Heart naming in crazyGrowth.
+- 19:33 crazyGrowth names the Gnaw's Cold Heart as final boss, with a per-setting proposal for its three-part fight (bosses.json + rules-as-built). Not built.
+- 19:41 boss settings suite: save_load: 12 of 12 checks pass 
+- 19:44 boss settings suite: switches: 12 of 12 checks pass 
+- 19:46 boss settings suite: reload_lessons: 10 of 10 checks pass 
+- 19:46 boss settings suite: gear_forms: 5 of 5 checks pass 
+- 19:48 boss settings suite: walk3e: 15 of 15 checks pass 
+- 19:49 boss settings suite: beasts: 13 of 13 checks pass 
+- 19:51 boss settings suite: kore: 17 of 17 checks pass 
+- 19:52 boss settings suite: cast_rites: 21 of 21 checks pass 
+- 19:53 boss settings suite: weave: 9 of 9 checks pass 
+- 19:53 boss settings suite: basket_pics: 3 of 3 checks pass 
+- 19:55 boss settings suite: checks: 
+- 19:56 boss settings suite: landmarks: 
+- 19:56 boss settings suite: pace4: 
+- 20:00 l_all suite ALL DONE: every test passed (see l_all.log). Rebuilding for the Cold Heart text in bosses.json; then crazy picture, rules, balance, boss_pick.
+- 20:01 after rebuild: rules + balance as above; running boss_pick.
+- 20:02 boss_pick on final build: 13 of 13
+- 20:02 sheet 4c built (1080x2153). Handing back the boss settings.

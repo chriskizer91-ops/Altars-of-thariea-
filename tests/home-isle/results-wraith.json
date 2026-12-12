@@ -39,17 +39,17 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 1,
+      "gauge": 0.86,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.93,
+      "gauge": 1,
       "down": false
      }
     ],
-    "menu": "io",
+    "menu": "kore",
     "result": null,
     "E": {
      "calm": 300,
@@ -127,7 +127,7 @@
    }
   },
   {
-   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; the blows took [12, 18, 21]% of a witch's light",
+   "name": "its blows: 6 turns, sweeps on turns [3, 6] (every third), 8 witches hurt; the blows took [16, 22, 26, 37]% of a witch's light",
    "pass": true,
    "got": {
     "acts": [
@@ -148,7 +148,7 @@
       "sweep": false,
       "foe": 0,
       "targets": [
-       "kore"
+       "io"
       ]
      },
      {
@@ -169,7 +169,7 @@
       "sweep": false,
       "foe": 0,
       "targets": [
-       "kore"
+       "io"
       ]
      },
      {
@@ -200,7 +200,7 @@
       "ct": 15.3667,
       "what": "hurt",
       "who": "kore",
-      "pct": 21.2,
+      "pct": 26,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -208,8 +208,8 @@
       "t": 24.500000000000377,
       "ct": 18.0333,
       "what": "hurt",
-      "who": "kore",
-      "pct": 21.2,
+      "who": "io",
+      "pct": 36.8,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -218,7 +218,7 @@
       "ct": 20.7,
       "what": "hurt",
       "who": "io",
-      "pct": 17.9,
+      "pct": 21.7,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -227,7 +227,7 @@
       "ct": 20.7,
       "what": "hurt",
       "who": "kore",
-      "pct": 12.3,
+      "pct": 15.8,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -235,8 +235,8 @@
       "t": 29.833333333333975,
       "ct": 23.3667,
       "what": "hurt",
-      "who": "kore",
-      "pct": 21.2,
+      "who": "io",
+      "pct": 36.8,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -245,7 +245,7 @@
       "ct": 26.0333,
       "what": "hurt",
       "who": "kore",
-      "pct": 21.2,
+      "pct": 26,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -254,7 +254,7 @@
       "ct": 28.7,
       "what": "hurt",
       "who": "io",
-      "pct": 17.9,
+      "pct": 21.7,
       "by": "Blight Wraith",
       "foe": 0
      },
@@ -263,7 +263,7 @@
       "ct": 28.7,
       "what": "hurt",
       "who": "kore",
-      "pct": 12.3,
+      "pct": 15.8,
       "by": "Blight Wraith",
       "foe": 0
      }
@@ -299,12 +299,12 @@
    ]
   },
   {
-   "name": "won by 19 taps in 86 s of play; Io used ['blade', 'brambleCradle', 'lunarMend', 'starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1, 0]",
+   "name": "won by 24 taps in 110 s of play; Io used ['blade', 'brambleCradle', 'lunarMend', 'starbolt'], Kore used ['blade', 'jestSparks']; threads snapped down to [3, 3, 2, 1, 0]",
    "pass": true,
    "got": {
-    "taps": 19,
+    "taps": 24,
     "result": "won",
-    "seconds": 85.9,
+    "seconds": 110.3,
     "used": {
      "io": [
       "blade",
@@ -437,7 +437,7 @@
     "sweep": false,
     "foe": 0,
     "targets": [
-     "kore"
+     "io"
     ]
    },
    {
@@ -458,7 +458,7 @@
     "sweep": false,
     "foe": 0,
     "targets": [
-     "kore"
+     "io"
     ]
    },
    {
@@ -489,7 +489,7 @@
     "ct": 15.3667,
     "what": "hurt",
     "who": "kore",
-    "pct": 21.2,
+    "pct": 26,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -497,8 +497,8 @@
     "t": 24.500000000000377,
     "ct": 18.0333,
     "what": "hurt",
-    "who": "kore",
-    "pct": 21.2,
+    "who": "io",
+    "pct": 36.8,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -507,7 +507,7 @@
     "ct": 20.7,
     "what": "hurt",
     "who": "io",
-    "pct": 17.9,
+    "pct": 21.7,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -516,7 +516,7 @@
     "ct": 20.7,
     "what": "hurt",
     "who": "kore",
-    "pct": 12.3,
+    "pct": 15.8,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -524,8 +524,8 @@
     "t": 29.833333333333975,
     "ct": 23.3667,
     "what": "hurt",
-    "who": "kore",
-    "pct": 21.2,
+    "who": "io",
+    "pct": 36.8,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -534,7 +534,7 @@
     "ct": 26.0333,
     "what": "hurt",
     "who": "kore",
-    "pct": 21.2,
+    "pct": 26,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -543,7 +543,7 @@
     "ct": 28.7,
     "what": "hurt",
     "who": "io",
-    "pct": 17.9,
+    "pct": 21.7,
     "by": "Blight Wraith",
     "foe": 0
    },
@@ -552,7 +552,7 @@
     "ct": 28.7,
     "what": "hurt",
     "who": "kore",
-    "pct": 12.3,
+    "pct": 15.8,
     "by": "Blight Wraith",
     "foe": 0
    }
@@ -567,9 +567,9 @@
   "light": 100
  },
  "won": {
-  "taps": 19,
+  "taps": 24,
   "result": "won",
-  "seconds": 85.9,
+  "seconds": 110.3,
   "used": {
    "io": [
     "blade",

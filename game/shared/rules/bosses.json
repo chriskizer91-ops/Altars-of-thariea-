@@ -1,0 +1,93 @@
+{
+ "_about": "Gate bosses and how hard they are (Dec 11). Christopher (Dec 11, 18:34): 'If we can make it so the level gate bosses have four settings and you can pick at each level but if you only have done easy to a point it stays easy and if you chose medium or hard you can continue at that difficulty or lower and crazy is the hardest and virtually impossible to beat the final boss'. Read as: four settings for each land's gate boss (on Home Isle the Blight Wraith, the fight the great altar asks for); she picks when she meets the boss; the pick may be the same as, or lower than, the lowest setting she beat an earlier gate boss at, never higher; at the first gate boss all four are open. Snarls and the animals are not affected. XP is the same on every setting. Everything here is a PROPOSAL.",
+ "settings": [
+  "easy",
+  "medium",
+  "hard",
+  "crazy"
+ ],
+ "default": "medium",
+ "names": {
+  "easy": "Easy",
+  "medium": "Medium",
+  "hard": "Hard",
+  "crazy": "Crazy"
+ },
+ "lines": {
+  "easy": "A fight you will win if you keep your light up.",
+  "medium": "A real fight: heal when you are low.",
+  "hard": "Heal and guard before its sweep, or fall.",
+  "crazy": "Almost no one wins. Only the best kit and no mistakes."
+ },
+ "_lines": "one short plain line on the picker card for each setting: what it means for the player, not numbers",
+ "gateBosses": {
+  "wraith": {
+   "land": "home",
+   "_about": "The Blight Wraith (Home Isle). Each setting sets these, over fights.json's wraith: hit (its blow on one witch), sweep (its blow on both), sweepEvery (every how many of its turns it sweeps), gauge (seconds for its bar to fill), retort (when a thread snaps it strikes back at once: its bar is full), mend (a frayed thread left uncut mends this much of its curse each time the wraith acts, and is whole again; tried for Crazy and set to 0: it made fights stall for 90 turns instead of making them harder).",
+   "easy": {
+    "hit": 22,
+    "sweep": 14,
+    "sweepEvery": 3,
+    "gauge": 3.8,
+    "retort": false,
+    "mend": 0
+   },
+   "medium": {
+    "hit": 42,
+    "sweep": 25,
+    "sweepEvery": 3,
+    "gauge": 3.6,
+    "retort": false,
+    "mend": 0
+   },
+   "hard": {
+    "hit": 48,
+    "sweep": 32,
+    "sweepEvery": 2,
+    "gauge": 3.4,
+    "retort": true,
+    "mend": 0
+   },
+   "crazy": {
+    "hit": 60,
+    "sweep": 42,
+    "sweepEvery": 2,
+    "gauge": 3.0,
+    "retort": true,
+    "mend": 0
+   }
+  }
+ },
+ "crazyGrowth": {
+  "_about": "PROPOSAL, not built (the later lands do not exist yet): how Crazy is meant to grow from land to land so that it is 'virtually impossible' at the last. Measured with the virtual play testers (tests/home-isle/playtest.mjs): the careful player's wins on Crazy, with that land's best kit, should fall land by land roughly as below, ending under 1 in 100 at the final boss. Each land's Crazy is tuned to its line here; the other settings keep their own targets.",
+  "carefulWinsWithBestKit": {
+   "1 Home Isle, the Blight Wraith (measured)": 0.33,
+   "2": 0.26,
+   "3": 0.2,
+   "4": 0.15,
+   "5": 0.11,
+   "6": 0.08,
+   "7": 0.055,
+   "8": 0.035,
+   "9": 0.022,
+   "10": 0.013,
+   "11 the Heartisle, the Gnaw's Cold Heart (the final boss)": 0.007
+  },
+  "_how": "Each land's Crazy keeps Home Isle's shape (a sweep every second turn, the wraith striking back when a thread snaps) and grows by what the testers show a player cannot out-learn: the bar a little faster and the blows a little bigger, land by land, each land's Crazy tuned until the careful player with that land's best kit wins its line here (about a quarter fewer wins each land), under 1 in 100 at the final boss, the Gnaw's Cold Heart. The card-follower, the masher and the random tapper are at 0 from the first land on. Not built: the later lands do not exist yet.",
+  "finalBoss": {
+   "_about": "PROPOSAL, not built in this step. Christopher (Dec 11, 19:32): 'Well I know the final boss doesn't exist yet but it's already been 3D modeled correct? It should be that thing.' The final boss is the Gnaw's Cold Heart, already modelled in Eleven Altars (game/src/creatures2/heartisle/gnaw.js, catalog key 'coldheart'; its room under Hearthstone Keep is not built). Its slip (docs/slips/heartisle.md) has it fought in three parts, like the False Moon: its coils (cut with blades), its spokes (unwoven with spells) and the heart (a great ritual); 'Through the door' is its end. 'Virtually impossible' on Crazy is aimed here: the careful player with the best kit the game gives wins under 1 in 100.",
+   "name": "the Gnaw's Cold Heart",
+   "parts": {
+    "coils": "cut with Blade: like the wraith's threads, each coil must first be worn down",
+    "spokes": "unwoven with spells",
+    "heart": "a great ritual, once the coils and spokes are gone"
+   },
+   "settings": {
+    "easy": "the three parts one after another, each with time to heal between; its Constrict (holding a witch) lets go by itself after one turn",
+    "medium": "the three parts in order; Constrict holds until the other witch strikes the coil; it Gnaws the root (a sweep on both) every third turn",
+    "hard": "two parts at once (coils and spokes together), then the heart; Gnaw every second turn; when a coil is cut it lashes back at once",
+    "crazy": "all three at once; Gnaw every second turn; a coil left frayed knots again; the heart only opens for a great ritual cast in the turn after the last coil falls. Tuned land by land until the careful player with the best kit wins under 1 in 100"
+   }
+  }
+ }
+}

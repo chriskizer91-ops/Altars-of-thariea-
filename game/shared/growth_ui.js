@@ -113,7 +113,8 @@ export function makeGrowthUI(host) {
   }
   function levelBox() {
     const s = st(), b = A.barOf(s);
-    return `<div class="gr-lv"><b>Level ${s.level}</b><span>${s.xp} XP · ${esc(barLine())}</span><i><b style="width:${Math.round(b.k * 100)}%"></b></i></div>`;
+    const bl = host.bossLine ? host.bossLine() : '';
+    return `<div class="gr-lv"><b>Level ${s.level}</b><span>${s.xp} XP · ${esc(barLine())}</span><i><b style="width:${Math.round(b.k * 100)}%"></b></i>${bl ? `<span class="gr-boss" style="display:block;font-size:13px;color:#b9a9cf;margin-top:3px">${esc(bl)}</span>` : ''}</div>`;
   }
   // the one line under "Your altar": set, or not set yet
   function altarLine() {

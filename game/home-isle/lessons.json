@@ -153,6 +153,8 @@
         { "say": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.", "point": "#ffFoes", "done": "ev:fightMenu|ok|ev:fightEnd" },
         { "say": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.", "point": "#ffParty", "done": "ev:fightAct|ok|ev:fightEnd" },
         { "say": "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances.", "point": "#ffFoes", "done": "ev:wraithThread|ok|ev:fightEnd" } ] },
+    { "id": "bossPick", "title": "How hard?", "trigger": "ev:bossPicker",
+      "steps": [ { "say": "A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder.", "done": "ok|ev:bossPick" } ] },
     { "id": "wraithLost", "title": "Overwhelmed by the wraith", "trigger": "ev:wraithLost",
       "steps": [ { "say": "They wake at a camp altar. The wraith waits where it stood: it rises again once you have walked away and come back.", "done": "ok" } ] },
     { "id": "wayOut", "title": "The way out", "trigger": "ev:nearWayOut", "oldSave": "st:leftOnce",

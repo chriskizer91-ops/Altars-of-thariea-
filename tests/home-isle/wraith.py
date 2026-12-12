@@ -20,7 +20,7 @@ SUM = "() => __M().fight().summary()"
 res = {'checks': []}
 def check(name, ok, got=None):
     res['checks'].append({'name': name, 'pass': bool(ok), 'got': got}); print(('ok  ' if ok else 'FAIL') + ' ' + name, '' if ok else json.dumps(got)[:600], flush=True)
-with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&level=3&fresh') as m:
+with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&level=3&fresh&boss=medium') as m:
     T = lambda c, a=None: m.js(c, a)
     def shot(name): m.step(2); time.sleep(0.2); m.pg.screenshot(path=os.path.join(SH, 'wraith-%s.jpg' % name), type='jpeg', quality=86)
     T(RUN, 10)
@@ -148,7 +148,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&fresh') a
         if not T("() => __M().fight().open"): break
     time.sleep(1); T(RUN, 30)
     saved = T("() => (JSON.parse(localStorage.getItem('altars-of-thariea.home-isle.3b') || '{}')).wraith")
-    m.pg.goto('file://' + PAGE + '?test&preset=phone&fights', timeout=600000); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000)
+    m.pg.goto('file://' + PAGE + '?test&preset=phone&fights&boss=medium', timeout=600000); m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000)
     T("() => { const M = __M(), w = M.fight().wraith; M.park(w.x + 10, w.z, -Math.PI / 2); }"); T(RUN, 90)
     r = T("() => { const M = __M(), F = M.fight(); return { beaten: F.wraith.beaten, shown: F.wraith.m.root.visible, open: F.open, line: M.growth.greatLine() }; }")
     res['reload'] = {'saved': saved, **r}

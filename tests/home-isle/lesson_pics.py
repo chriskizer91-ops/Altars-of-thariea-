@@ -37,6 +37,7 @@ SET = {
 }
 NEAR = "() => { const M = __M(), B = M.beasts(), c = B.C.list.find(c => c.cursed && c.sp === 'hound'), x = c.x + %s, z = c.z; M.park(x, z, Math.atan2(c.x - x, c.z - z)); c.state = 'chase'; c.tgt = M.player.target; }"
 SET.update({'fight': "() => { const M = __M(), F = M.fight(); F.fast = true; M.park(-60, 20, 0); F.start('snarls', { pack: 2 }); }", 'wraith': "() => { const M = __M(), F = M.fight(), w = F.wraith; F.fast = true; M.park(w.x + 15, w.z, -Math.PI / 2); F.start('wraith'); }", 'beast': NEAR % 14, 'thanks': NEAR % 14, 'blade': NEAR % 2.5, 'hurt': NEAR % 10})
+SET['bossPick'] = "() => { const M = __M(), F = M.fight(), w = F.wraith; M.park(w.x + 15, w.z, -Math.PI / 2); F.pickBoss('wraith'); }"      # (Dec 11: the gate boss's picker, with its lesson beside it)
 FILL = {'learned': {'spell': 'Lunar Mend'}, 'thanks': {'beast': 'Thornhound'}, 'greatLit': {'places': 6, 'candles': 4}}
 with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&have=all&creatures&fights') as m:
     T = lambda c, a=None: m.js(c, a)
@@ -48,6 +49,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&lessons&level=2&
     for l in LESSONS:
         lid = l['id']
         T("() => { const M = __M(), G = M.growth; if (G.ui.viewing) G.ui.viewClose(); if (G.ui.setting) G.ui.setClose(); const x = document.querySelector('#gearView .gr-x'); if (G.ui.gear.isOpen() && x) x.click(); const s = document.getElementById('spellList'); if (s) s.remove(); M.S.freeCam = null; }")
+        T("() => { const M = __M(), F = M.fight(), bp = document.getElementById('bossPick'); if (bp && !bp.classList.contains('gone')) { bp.classList.add('gone'); F.picking = false; M.S.hold = false; F.hud(true); } }")      # (a picker left open by the last lesson)
         if T("() => { const F = __M().fight(); return !!(F && F.open); }"): T("() => { const F = __M().fight(); F.over = { result: 'fled', t: 0 }; }"); time.sleep(0.4); T(RUN, 20); time.sleep(0.4); T("() => { const M = __M(); M.park(0, 175, Math.PI); M.fight().wraith.state = 'dormant'; M.fight().wraith.m.root.visible = false; }"); T(RUN, 5)      # (away from the wraith, so it does not rise again)
         T(RUN, 3)
         if lid in SET: T(SET[lid]); T(RUN, 6)

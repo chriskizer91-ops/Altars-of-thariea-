@@ -25,8 +25,10 @@ export class FightCore {
   constructor(o) {
     const { R, A, F } = o; this.R = R; this.A = A; this.F = F; this.D = R.D; this.st = o.st; this.kind = o.kind;
     this.seed = (o.seed ?? Math.floor(Math.random() * 4294967296)) >>> 0; this.rng = seeded(this.seed);
+    this.boss = o.boss || null;      // (a gate boss's setting: bossSetting() in boss_rules.js; its numbers replace fights.json's)
     this.t = 0; this.now = o.now || (() => this.t); this.on = o.on || null; this.events = o.events || [];
     this.act = null; this.menuFor = null; this.thorns = null; this.over = null; this.result = null; this.log = [];
+    this.seen = { io: { hit: 0, sweep: 0 }, kore: { hit: 0, sweep: 0 } };      // (the biggest blows she has seen land on each witch, in % of her light: the numbers pop up over her)
     const H = o.heroes || [{ kind: 'io', light: 100 }, { kind: 'kore', light: 100 }];
     this.heroes = H.map(h => Object.assign(h, { side: 'hero', gauge: 0.5 + this.rng() * 0.3, down: h.light <= 0, dodge: 0 }));
     const fs = this.D.foes;
@@ -52,8 +54,8 @@ export class FightCore {
       return;
     }
     if (this.menuFor) return;                     // wait mode: the bars stop while she chooses
-    const G = this.F.gauge, W = this.F.wraith;
-    for (const u of [...this.heroes, ...this.foes]) if (!this.downU(u)) u.gauge = Math.min(1, u.gauge + dt / ((G[u.side === 'hero' ? u.kind : u.key] || 3.5) * (u.key === 'wraith' ? 1 - W.rage * (1 - u.hp / u.max) : 1)));      // (the wraith: faster as its curse wears down)
+    const G = this.F.gauge, W = this.F.wraith, Bo = this.boss;
+    for (const u of [...this.heroes, ...this.foes]) if (!this.downU(u)) u.gauge = Math.min(1, u.gauge + dt / (((u.key === 'wraith' && Bo ? Bo.gauge : G[u.side === 'hero' ? u.kind : u.key]) || 3.5) * (u.key === 'wraith' ? 1 - W.rage * (1 - u.hp / u.max) : 1)));      // (the wraith: faster as its curse wears down)
     const h = this.heroes.find(u => !u.down && u.gauge >= 1);
     if (h) return this.openMenu(h);
     const f = this.foes.find(u => u.hp > 0 && u.gauge >= 1);
@@ -110,7 +112,8 @@ export class FightCore {
   other(h, id) {
     const T = this.F.timing, D = this.D, a = D.abilities[id], st = this.st, form = this.A.formOf(st, h.kind, id), k = form === 'first' ? (D.levels.firstForm ?? 0.6) : 1;
     let amt = 0;
-    if (a.kind === 'heal') { if (id === 'lunarMend' && a.forms) amt = a.forms.full.heal * k; else { try { amt = this.R.heal(st, h.kind, id, { rng: this.rng }).amount; } catch (_) { amt = 60; } } }
+    if (a.kind === 'heal') { if (id === 'lunarMend' && a.forms) amt = a.forms.full.heal * k; else { try { const r = this.R.heal(st, h.kind, id, { rng: this.rng }); amt = r.ok ? r.amount : 0; } catch (_) { amt = 60; } } }
+    if (!Number.isFinite(amt)) amt = 0;      // (Dec 11: a heal the rules refused gave no number, and the light became NaN)
     this.act = { t: 0, len: T.other, what: 'other', who: h, id, fx: [{ at: T.otherAt, fn: () => {
       if (a.kind === 'heal') {
         const got = [];
@@ -146,6 +149,7 @@ export class FightCore {
       u.frayed = false; u.threadsLeft = left - 1; const was = u.hp; u.hp = floor;
       this.ev('thread', { foe: fi, left: u.threadsLeft, dmg: +(was - u.hp).toFixed(1), id, by: by && by.kind });
       if (u.hp <= 0) this.cut(u);
+      else if (this.boss && this.boss.retort) { u.gauge = 1; this.ev('retort', { foe: fi }); }      // (Hard, Crazy: it strikes back at once)
       return;
     }
     const amt = how === 'blade' ? dmg * this.F.wraith.bladeWhole : dmg, was = u.hp, hold = Math.max(floor, left === 1 ? 1 : 0);      // (the last thread holds on to 1 curse till a Blade cuts it)
@@ -159,21 +163,25 @@ export class FightCore {
     const live = this.heroes.filter(h => !h.down); if (!live.length) return;
     const T = this.F.timing; u.turns = (u.turns || 0) + 1;
     if (u.key === 'wraith') {
-      const W = this.F.wraith, sweep = u.turns % W.sweepEvery === 0, targets = sweep ? live : [live[Math.floor(this.rng() * live.length)]];
+      const W = { ...this.F.wraith, ...(this.boss || {}) }, sweep = u.turns % W.sweepEvery === 0, targets = sweep ? live : [live[Math.floor(this.rng() * live.length)]];
+      if (u.frayed && W.mend > 0) {      // (Crazy: a frayed thread left uncut mends a little, and is whole again)
+        const each = u.max / u.threads, left = u.threadsLeft ?? u.threads, top = left * each, was = u.hp;
+        u.hp = Math.min(top, u.hp + W.mend); u.frayed = false; this.ev('mend', { foe: this.foes.indexOf(u), dmg: +(u.hp - was).toFixed(1) });
+      }
       this.ev('wraithAct', { sweep, foe: this.foes.indexOf(u), targets: targets.map(h => h.kind) });
-      this.act = { t: 0, len: T.wraith, what: 'wraith', foe: u, sweep, targets, fx: [{ at: T.wraithHit, fn: () => { for (const h of targets) this.hurtWitch(h, sweep ? W.sweep : W.hit, u); } }] };
+      this.act = { t: 0, len: T.wraith, what: 'wraith', foe: u, sweep, targets, fx: [{ at: T.wraithHit, fn: () => { for (const h of targets) this.hurtWitch(h, sweep ? W.sweep : W.hit, u, sweep); } }] };
       return;
     }
     const h = live[Math.floor(this.rng() * live.length)];
     this.ev('lunge', { foe: this.foes.indexOf(u), target: h.kind });
     this.act = { t: 0, len: this.F.snarl.lunge + 0.5, what: 'lunge', foe: u, target: h, fx: [{ at: this.F.snarl.lunge * 0.5, fn: () => this.hurtWitch(h, this.F.snarl.hit, u) }] };
   }
-  hurtWitch(h, dmg, from) {
+  hurtWitch(h, dmg, from, sweep = false) {
     const st = this.st;
     if (h.down) return;
     if (h.dodge > 0) { h.dodge--; this.ev('dodged', { who: h.kind }); return; }
     let pct = dmg; try { const mx = this.R.stats(st, h.kind).light; st.witches[h.kind].light = Math.max(1, h.light) / 100 * mx; st.witches[h.kind].fainted = false; pct = this.R.hurt(st, h.kind, dmg).taken / mx * 100; } catch (_) { }
-    h.light = Math.max(0, h.light - pct);
+    h.light = Math.max(0, h.light - pct); const sn = this.seen[h.kind]; if (sn) sn[sweep ? 'sweep' : 'hit'] = Math.max(sn[sweep ? 'sweep' : 'hit'], pct);
     this.ev('hurt', { who: h.kind, pct: +pct.toFixed(1), by: from.name, foe: this.foes.indexOf(from) });
     if (this.thorns && this.thorns.turns > 0 && from.hp > 0) { this.thorns.turns--; const th = dmg * this.thorns.k; this.ev('thorns', { k: this.thorns.k, dmg: +th.toFixed(1), foe: this.foes.indexOf(from) }); this.hurtFoe(from, th, null, 'thorns', 'brambleCradle'); }
     if (h.light <= 0) { h.down = true; this.ev('down', { who: h.kind }); }
@@ -189,7 +197,8 @@ export function playerView(core, spellIds) {
     who: h ? h.kind : null, kind: core.kind,
     menu: h ? core.choices(spellIds) : [],
     heroes: core.heroes.map(u => ({ kind: u.kind, light: Math.round(u.light), down: u.down })),
-    foes: core.foes.map((u, i) => ({ i, name: u.name, bar: u.hp / u.max, down: u.hp <= 0, threads: u.key === 'wraith' ? (u.threadsLeft ?? u.threads) : null, frayed: !!u.frayed, acted: u.turns || 0 })),
+    foes: core.foes.map((u, i) => ({ i, name: u.name, bar: u.hp / u.max, down: u.hp <= 0, threads: u.key === 'wraith' ? (u.threadsLeft ?? u.threads) : null, frayed: !!u.frayed, acted: u.turns || 0, sweepEvery: u.key === 'wraith' ? ((core.boss && core.boss.sweepEvery) || core.F.wraith.sweepEvery) : null })),      // (sweepEvery: she has watched its sweeps)
     thorns: !!(core.thorns && core.thorns.turns > 0),
+    seen: JSON.parse(JSON.stringify(core.seen)), dodge: core.heroes.map(u => u.dodge || 0),
   };
 }
