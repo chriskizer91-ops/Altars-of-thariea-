@@ -109,6 +109,19 @@ node tools/home-isle/build.mjs              # writes build/home-isle.html (under
 Setup needs the clones at `/home/claude/chriskizer91-ops/` (Eleven Altars, Coven) and the Cast of Five repo (for Coven's
 make-io and Io's brim). Other places can be given with `ALTARS_EA`, `ALTARS_COVEN`, `ALTARS_VB`, `ALTARS_WORK`.
 
+**On a fresh machine** (done this way on Dec 11, night; all four are read-only copies, never written to):
+
+| Copy | Where | Branch and commit |
+|---|---|---|
+| Eleven Altars (`Io-and-kore-lighting-the-alters-`) | `/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-` | `main`, `a04b5ed` |
+| Coven of the Moon Faire | `/home/claude/chriskizer91-ops/coven-of-the-moon-faire` | `main`, `0c74ab6` |
+| The Cast of Five, for setup (Io's brim, make-io) | `/home/claude/the-cast-of-five-on-thariea-` | **`experiment/veil-and-brim`**, `f43624e` (the folder `experiments/` is not on `main`) |
+| The Cast of Five, for the item and candle tools (`lib/three/`) | `/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-` | `main`, `7ae3b28` |
+
+Then `sh tools/home-isle/setup.sh` and `node tools/home-isle/build.mjs`. The page that comes out should be the saved one
+byte for byte (`git status` shows `build/home-isle.html` unchanged). On Dec 11 it differed by one character until
+`three-mesh-bvh` was held at exactly 0.10.0 (a newer 0.10.1 had come out; the setup script now asks for 0.10.0).
+
 ## How the land is made (Home Isle)
 
 1. **The cutter** (`cut_home_isle.py`) reads Coven's map pictures round atlas spot 420, 2732 (one picture pixel = 40 m on

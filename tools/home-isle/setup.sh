@@ -14,6 +14,6 @@ cp "$VB/io-brim/source/io_brim.js" "$WORK/coven/"
 WORK_IO="$WORK/coven" && WORK="$WORK_IO" node "$VB/io-brim/source/make-io.mjs"      # Coven's own make-io: io_plus.js
 WORK=${ALTARS_WORK:-/home/claude/work/home-isle/work}
 cd "$WORK"
-[ -f package.json ] || echo '{ "name": "altars-home-isle-work", "private": true, "type": "module", "dependencies": { "esbuild": "^0.28.2", "three": "0.187.0", "three-mesh-bvh": "^0.10.0" } }' > package.json
+[ -f package.json ] || echo '{ "name": "altars-home-isle-work", "private": true, "type": "module", "dependencies": { "esbuild": "^0.28.2", "three": "0.187.0", "three-mesh-bvh": "0.10.0" } }' > package.json
 npm install --silent
 python3 -I "$REPO/game/shared/make_tex.py" "$WORK/gen/meadow_tex.js"
