@@ -5,6 +5,20 @@ proposal, not a decision, and does not belong here.
 
 ## December 11, 2026
 
+- **Mirrormere is next: begin (21:13).** Asked whether to start Mirrormere step 1 (the crater, lake and island to walk,
+  at one third) with an Opus 5.5 helper at high effort and the Fable 5.2 coordinator: "Yes let's begin" (The plan is
+  `docs/plans/mirrormere.md`.)
+- **How Io and Kore get from Home Isle to Mirrormere (21:13).** Asked how, and told that in Eleven Altars Noi's airship
+  lands on the lodge jetty: "Yes noi's ship"
+- **Gate 1's two sub-bosses (21:13).** Told the nearest fit from what is modeled is the heron's mirrorling and the
+  otter's mirrorling, and that the coordinator would make the False Moon the gate boss with his four settings: "gate
+  ones two sub bosses should make sense what you suggested sounds good."
+- **Ruins, and who lives where (21:13).** Asked whether Mirrormere's village and lodge are ruins or lived in: "There are
+  mostly ruins with the lived in places being tents nomadic people." (As the coordinator reads it: the old buildings
+  stay ruins; where people live, they are nomadic people in tents. Who they are, their names and where their tents
+  stand are still his to say.)
+- **Set up and continue (20:36).** Asked whether to add read-only copies of Eleven Altars, Coven and The Cast of Five to
+  the fresh session and run the setup and tests: "Yes set up everything you need to begin and continue"
 - **The final boss is the one already modeled (19:32).** Told the final boss does not exist yet in this game: "Well I
   know the final boss doesn't exist yet but it's already been 3D modeled correct? It should be that thing. Maybe I'm
   mistaken" (He is right: the Gnaw's Cold Heart is modeled in Eleven Altars, `game/src/creatures2/heartisle/`, with its
