@@ -5,6 +5,15 @@ proposal, not a decision, and does not belong here.
 
 ## December 12, 2026
 
+- **The old growth, the corrupted old growth and the Colossus belong somewhere in this game (09:31).** "The ruin kit is
+  being built in another session and I want to use the old growth forest and the corrupted old growth and the Colossus
+  old growth models somewhere in my game I have actually already added them to a version of the thariea map but I would
+  be interested in you looking at it understanding that what exists is still being worked on and I am not sure about the
+  tents but I am also building towers that will be placed in different areas" (Where they go is not decided. The
+  coordinator looked, read only, at his `3d-model-construction-fantasy-resource-` repo: "The Colossus Wood" stands at
+  spot B on the Aethermoor map, atlas 1092, 942, in the western forest between Northwood and Dawnroost, 2.4 x 1.8 km at
+  true size. Tents: not decided, so none are built. Towers: six are being built on that repo's `claude/epic-towers`
+  branch; where they stand is his to say.)
 - **The laptop comes first (08:07).** "our main focus is that it runs smoothly and looks great on the laptop." (So from
   here the coordinator checks every step on the Laptop setting first and the Phone setting second, and pictures for him
   are mostly the laptop's.)
