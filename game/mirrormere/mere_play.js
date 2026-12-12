@@ -454,7 +454,11 @@ function frame(dt) {
   let want2 = tgt.clone().add(off), look = tgt.clone().add(V3(0, 0.2, 0));
   if (S.talkCam && S.talk > 0.001) {      // Talk: side-on to the two of them, 2.9 m out, 1.32 m up (under Io's brim)
     const T = S.talkCam, gy = (player.pos.y + ally.pos.y) / 2;
-    const tc = V3(T.mx + T.sx * 2.9, gy + 1.32, T.mz + T.sz * 2.9), tl = V3(T.mx, gy + 1.36, T.mz);
+    // Altars (Dec 12): on an upright screen the camera stands further back, just far enough that both witches are on it
+    // (they stand 0.85 m either side of the middle; 1.25 m keeps Io's brim and Kore's cloak in). On a wide screen
+    // (any laptop, a phone on its side) this is still 2.9 m, as before.
+    const td = Math.max(2.9, 1.25 / (camera.aspect * Math.tan(20 * Math.PI / 180)));
+    const tc = V3(T.mx + T.sx * td, gy + 1.32, T.mz + T.sz * td), tl = V3(T.mx, gy + 1.36, T.mz);
     want2.lerp(tc, S.talk); look.lerp(tl, S.talk);
   }
   want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, world.wlAt(want2.x, want2.z) + 0.4);

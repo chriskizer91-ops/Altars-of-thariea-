@@ -3,6 +3,26 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 12, 2026
+
+- **The laptop comes first (08:07).** "our main focus is that it runs smoothly and looks great on the laptop." (So from
+  here the coordinator checks every step on the Laptop setting first and the Phone setting second, and pictures for him
+  are mostly the laptop's.)
+- **Camp altars on Mirrormere (08:07).** Told that Eleven Altars' own rule finds room for only 1 camp altar of its 7 on
+  the one-third land, and asked fewer or closer together: "ok there should have already been rules for the camp altars
+  i think fewer if there isnt enough room for more" (The rule there already is: Home Isle's eight camp altars are Eleven
+  Altars' eight spots moved onto the one-third land, so they stand a third as far apart. The coordinator's call: do the
+  same on Mirrormere, Eleven Altars' own spreading with its distances at a third, on flat, dry, clear ground only, up to
+  its seven, and fewer wherever a good spot is not there.)
+- **The Talk camera on an upright phone (08:07).** Asked whether to fix it, in both pages: "Yes, fix the talk camera
+  for upright phones." (Done the same morning: on an upright screen the camera stands back until both witches are on
+  it; on the laptop it is as it was.)
+- **Where Noi's ship lands on Mirrormere (08:07).** Asked whether the landing on the point of land from the east is
+  where he pictures it: "I think logistics, you decide if the landing works good for the story." (The coordinator's
+  call: keep it. It is Eleven Altars' own landing, the one flat beach on the lake, beside the lodge and its jetties,
+  and the nearest shore to the drowned island, 185 m across the water. Step 2 turns the start so the first thing seen
+  is the lake and, if the ground allows, the great altar's arch.)
+
 ## December 11, 2026
 
 - **Mirrormere is next: begin (21:13).** Asked whether to start Mirrormere step 1 (the crater, lake and island to walk,

@@ -1,0 +1,124 @@
+{
+ "page": "home-isle.html",
+ "screens": {
+  "upright phone": {
+   "witches": {
+    "io": {
+     "head": [
+      -0.68,
+      0.09
+     ],
+     "middle": [
+      -0.68,
+      -0.17
+     ],
+     "feet": [
+      -0.68,
+      -0.47
+     ]
+    },
+    "kore": {
+     "head": [
+      0.68,
+      0.09
+     ],
+     "middle": [
+      0.68,
+      -0.17
+     ],
+     "feet": [
+      0.68,
+      -0.47
+     ]
+    }
+   },
+   "talking": true,
+   "camera_m_from_middle": 7.62,
+   "camera_m_above_feet": 1.32,
+   "fov": 40,
+   "errors": [],
+   "furthest_across": 0.68,
+   "both_on_screen": true
+  },
+  "laptop": {
+   "witches": {
+    "io": {
+     "head": [
+      -0.45,
+      0.23
+     ],
+     "middle": [
+      -0.45,
+      -0.44
+     ],
+     "feet": [
+      -0.45,
+      -1.25
+     ]
+    },
+    "kore": {
+     "head": [
+      0.45,
+      0.23
+     ],
+     "middle": [
+      0.45,
+      -0.44
+     ],
+     "feet": [
+      0.46,
+      -1.25
+     ]
+    }
+   },
+   "talking": true,
+   "camera_m_from_middle": 2.9,
+   "camera_m_above_feet": 1.32,
+   "fov": 40,
+   "errors": [],
+   "furthest_across": 0.46,
+   "both_on_screen": true
+  },
+  "phone on its side": {
+   "witches": {
+    "io": {
+     "head": [
+      -0.36,
+      0.23
+     ],
+     "middle": [
+      -0.36,
+      -0.44
+     ],
+     "feet": [
+      -0.36,
+      -1.25
+     ]
+    },
+    "kore": {
+     "head": [
+      0.36,
+      0.23
+     ],
+     "middle": [
+      0.36,
+      -0.44
+     ],
+     "feet": [
+      0.36,
+      -1.25
+     ]
+    }
+   },
+   "talking": true,
+   "camera_m_from_middle": 2.9,
+   "camera_m_above_feet": 1.32,
+   "fov": 40,
+   "errors": [],
+   "furthest_across": 0.36,
+   "both_on_screen": true
+  }
+ },
+ "pass": true,
+ "when": "2026-12-12 08:23"
+}
