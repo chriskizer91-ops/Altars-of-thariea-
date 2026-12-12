@@ -1,7 +1,7 @@
 {
  "checks": [
   {
-   "name": "fresh start, following only the cards: calmed ['hound 4']; lessons done: ['beast', 'thanks']",
+   "name": "fresh start, following only the cards: calmed ['stag 18']; lessons done: ['beast', 'thanks', 'blade']",
    "pass": true,
    "got": {
     "done": {
@@ -13,6 +13,7 @@
      "learning": "s",
      "chooser": 1,
      "beast": 1,
+     "blade": 1,
      "thanks": 1
     },
     "log": [
@@ -30,50 +31,74 @@
       "words": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
      },
      {
-      "t": 6.7,
+      "t": 6.5,
       "id": "beast",
       "what": "step",
       "step": 1
      },
      {
-      "t": 6.7,
+      "t": 6.5,
       "id": "beast",
       "what": "show",
       "step": 1,
       "words": "Keep casting until its curse is gone; Kore helps."
      },
      {
-      "t": 7.2,
+      "t": 7.5,
       "id": "beast",
       "what": "step",
       "step": 2
      },
      {
-      "t": 7.2,
+      "t": 7.5,
       "id": "beast",
       "what": "done"
      },
      {
-      "t": 7.2,
+      "t": 7.5,
+      "id": "blade",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 7.5,
+      "id": "blade",
+      "what": "show",
+      "step": 0,
+      "words": "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little."
+     },
+     {
+      "t": 7.6,
+      "id": "blade",
+      "what": "step",
+      "step": 1
+     },
+     {
+      "t": 7.6,
+      "id": "blade",
+      "what": "done"
+     },
+     {
+      "t": 7.6,
       "id": "thanks",
       "what": "start",
       "step": 0
      },
      {
-      "t": 7.2,
+      "t": 7.6,
       "id": "thanks",
       "what": "show",
       "step": 0,
       "words": "Calmed: it comes to make its thank-you, then goes back to its wild life."
      },
      {
-      "t": 7.3,
+      "t": 7.7,
       "id": "thanks",
       "what": "step",
       "step": 1
      },
      {
-      "t": 7.3,
+      "t": 7.7,
       "id": "thanks",
       "what": "done"
      }
@@ -81,7 +106,7 @@
    }
   },
   {
-   "name": "the cards shown: ['A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it.', 'Keep casting until its curse is gone; Kore helps.', 'Calmed: it comes to make its thank-you, then goes back to its wild life.']",
+   "name": "the cards shown: ['A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it.', 'Keep casting until its curse is gone; Kore helps.', 'Up close, Blade is a gentle strike: it pushes the animal back and calms it a little.']",
    "pass": true,
    "got": [
     [
@@ -96,8 +121,8 @@
     ],
     [
      "calm-step-3.jpg",
-     "thanks",
-     "Calmed: it comes to make its thank-you, then goes back to its wild life."
+     "blade",
+     "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little."
     ]
    ]
   },
@@ -141,90 +166,90 @@
      "done": 1,
      "log": [
       {
-       "t": 7.6,
+       "t": 9.3,
        "id": "fight",
        "what": "start",
        "step": 0
       },
       {
-       "t": 7.6,
+       "t": 9.3,
        "id": "fight",
        "what": "show",
        "step": 0,
        "words": "A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up."
       },
       {
-       "t": 8.7,
+       "t": 10,
        "id": "fight",
        "what": "step",
        "step": 1
       },
       {
-       "t": 8.7,
+       "t": 10,
        "id": "fight",
        "what": "show",
        "step": 1,
        "words": "Pick one of her spells: every spell she has works here."
       },
       {
-       "t": 8.9,
+       "t": 10.1,
        "id": "fight",
        "what": "step",
        "step": 2
       },
       {
-       "t": 8.9,
+       "t": 10.1,
        "id": "fight",
        "what": "show",
        "step": 2,
        "words": "Pick which snarl it goes at."
       },
       {
-       "t": 9,
+       "t": 10.2,
        "id": "fight",
        "what": "step",
        "step": 3
       },
       {
-       "t": 9,
+       "t": 10.2,
        "id": "fight",
        "what": "show",
        "step": 3,
        "words": "Then Kore's bar fills: both witches cast. Cut every snarl loose."
       },
       {
-       "t": 9.1,
+       "t": 10.3,
        "id": "fight",
        "what": "step",
        "step": 4
       },
       {
-       "t": 9.1,
+       "t": 10.3,
        "id": "fight",
        "what": "done"
       }
      ]
     },
-    "untaught": 8,
+    "untaught": 9,
     "result": "won"
    }
   },
   {
-   "name": "the save holds the calmed animals: [4] (calmed: [4])",
+   "name": "the save holds the calmed animals: [18] (calmed: [18])",
    "pass": true,
    "got": [
-    4
+    18
    ]
   },
   {
-   "name": "opened again: the calmed animals are still calmed ([4]; before [4])",
+   "name": "opened again: the calmed animals are still calmed ([18]; before [18])",
    "pass": true,
    "got": [
     [
-     4
+     18
     ],
     [
-     4
+     18
     ]
    ]
   },
@@ -242,6 +267,7 @@
      "learning": "s",
      "chooser": 1,
      "beast": 1,
+     "blade": 1,
      "thanks": 1,
      "fight": 1
     }
@@ -259,7 +285,7 @@
   }
  ],
  "stuck": [],
- "actions": 49,
+ "actions": 47,
  "shots": [
   [
    "calm-step-1.jpg",
@@ -273,8 +299,8 @@
   ],
   [
    "calm-step-3.jpg",
-   "thanks",
-   "Calmed: it comes to make its thank-you, then goes back to its wild life."
+   "blade",
+   "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little."
   ]
  ],
  "travel": [
@@ -303,30 +329,6 @@
    }
   },
   "lessons": [
-   {
-    "t": 5,
-    "id": "dash",
-    "what": "start",
-    "step": 0
-   },
-   {
-    "t": 5,
-    "id": "dash",
-    "what": "show",
-    "step": 0,
-    "words": "Tap Dash for a quick rush forward."
-   },
-   {
-    "t": 5.3,
-    "id": "dash",
-    "what": "step",
-    "step": 1
-   },
-   {
-    "t": 5.3,
-    "id": "dash",
-    "what": "done"
-   },
    {
     "t": 5.4,
     "id": "swap",
@@ -441,50 +443,74 @@
     "words": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
    },
    {
-    "t": 6.7,
+    "t": 6.5,
     "id": "beast",
     "what": "step",
     "step": 1
    },
    {
-    "t": 6.7,
+    "t": 6.5,
     "id": "beast",
     "what": "show",
     "step": 1,
     "words": "Keep casting until its curse is gone; Kore helps."
    },
    {
-    "t": 7.2,
+    "t": 7.5,
     "id": "beast",
     "what": "step",
     "step": 2
    },
    {
-    "t": 7.2,
+    "t": 7.5,
     "id": "beast",
     "what": "done"
    },
    {
-    "t": 7.2,
+    "t": 7.5,
+    "id": "blade",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 7.5,
+    "id": "blade",
+    "what": "show",
+    "step": 0,
+    "words": "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little."
+   },
+   {
+    "t": 7.6,
+    "id": "blade",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 7.6,
+    "id": "blade",
+    "what": "done"
+   },
+   {
+    "t": 7.6,
     "id": "thanks",
     "what": "start",
     "step": 0
    },
    {
-    "t": 7.2,
+    "t": 7.6,
     "id": "thanks",
     "what": "show",
     "step": 0,
     "words": "Calmed: it comes to make its thank-you, then goes back to its wild life."
    },
    {
-    "t": 7.3,
+    "t": 7.7,
     "id": "thanks",
     "what": "step",
     "step": 1
    },
    {
-    "t": 7.3,
+    "t": 7.7,
     "id": "thanks",
     "what": "done"
    }
@@ -493,26 +519,26 @@
   "cur": null,
   "bev": [
    {
-    "t": 7.199999999999984,
+    "t": 7.533333333333316,
     "what": "calmed",
-    "sp": "hound",
-    "n": 4,
-    "by": "kore"
+    "sp": "stag",
+    "n": 18,
+    "by": "io"
    }
   ],
   "calmed": [
    {
-    "n": 4,
-    "sp": "hound",
+    "n": 18,
+    "sp": "stag",
     "phase": "come",
     "t": 0.2,
     "active": true,
-    "d": 17,
-    "to": "kore",
+    "d": 10,
+    "to": "io",
     "state": "peace"
    }
   ],
-  "t": 7.36666666666665
+  "t": 7.699999999999982
  },
  "lessons": {
   "done": {
@@ -524,6 +550,7 @@
    "learning": "s",
    "chooser": 1,
    "beast": 1,
+   "blade": 1,
    "thanks": 1
   },
   "log": [
@@ -541,50 +568,74 @@
     "words": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
    },
    {
-    "t": 6.7,
+    "t": 6.5,
     "id": "beast",
     "what": "step",
     "step": 1
    },
    {
-    "t": 6.7,
+    "t": 6.5,
     "id": "beast",
     "what": "show",
     "step": 1,
     "words": "Keep casting until its curse is gone; Kore helps."
    },
    {
-    "t": 7.2,
+    "t": 7.5,
     "id": "beast",
     "what": "step",
     "step": 2
    },
    {
-    "t": 7.2,
+    "t": 7.5,
     "id": "beast",
     "what": "done"
    },
    {
-    "t": 7.2,
+    "t": 7.5,
+    "id": "blade",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 7.5,
+    "id": "blade",
+    "what": "show",
+    "step": 0,
+    "words": "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little."
+   },
+   {
+    "t": 7.6,
+    "id": "blade",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 7.6,
+    "id": "blade",
+    "what": "done"
+   },
+   {
+    "t": 7.6,
     "id": "thanks",
     "what": "start",
     "step": 0
    },
    {
-    "t": 7.2,
+    "t": 7.6,
     "id": "thanks",
     "what": "show",
     "step": 0,
     "words": "Calmed: it comes to make its thank-you, then goes back to its wild life."
    },
    {
-    "t": 7.3,
+    "t": 7.7,
     "id": "thanks",
     "what": "step",
     "step": 1
    },
    {
-    "t": 7.3,
+    "t": 7.7,
     "id": "thanks",
     "what": "done"
    }
@@ -600,17 +651,17 @@
    "result": "won",
    "E": {
     "calm": 200,
-    "walked": 0,
+    "walked": 10,
     "n": 1,
     "log": [
      {
       "kind": "snarls",
       "at": [
        -60,
-       20
+       30
       ],
-      "walked": 0,
-      "t": 7.3999999999999835,
+      "walked": 10,
+      "t": 9.199999999999978,
       "result": "won"
      }
     ]
@@ -624,8 +675,8 @@
   },
   "ev": [
    {
-    "t": 29.433333333333955,
-    "ct": 21.8667,
+    "t": 30.833333333334025,
+    "ct": 21.5333,
     "what": "hit",
     "foe": 1,
     "dmg": 31,
@@ -634,14 +685,24 @@
     "by": "kore"
    },
    {
-    "t": 31.0000000000007,
-    "ct": 23.4333,
+    "t": 30.900000000000695,
+    "ct": 21.6,
+    "what": "hit",
+    "foe": 1,
+    "dmg": 31,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 32.30000000000073,
+    "ct": 23,
     "what": "menu",
     "who": "io"
    },
    {
-    "t": 31.13333333333404,
-    "ct": 23.5667,
+    "t": 32.40000000000072,
+    "ct": 23.1,
     "what": "act",
     "who": "io",
     "id": "starbolt",
@@ -649,8 +710,8 @@
     "foe": 1
    },
    {
-    "t": 31.13333333333404,
-    "ct": 23.5667,
+    "t": 32.40000000000072,
+    "ct": 23.1,
     "what": "spell",
     "who": "io",
     "id": "starbolt",
@@ -660,8 +721,8 @@
     "n": 1
    },
    {
-    "t": 31.966666666667415,
-    "ct": 24.4,
+    "t": 33.23333333333401,
+    "ct": 23.9333,
     "what": "hit",
     "foe": 1,
     "dmg": 36,
@@ -670,30 +731,14 @@
     "by": "io"
    },
    {
-    "t": 35.53333333333388,
-    "ct": 27.9667,
-    "what": "lunge",
-    "foe": 1,
-    "target": "kore"
-   },
-   {
-    "t": 35.900000000000524,
-    "ct": 28.3333,
-    "what": "hurt",
-    "who": "kore",
-    "pct": 10.7,
-    "by": "Snarl 2",
-    "foe": 1
-   },
-   {
-    "t": 37.23333333333378,
-    "ct": 29.6667,
+    "t": 37.4666666666671,
+    "ct": 28.1667,
     "what": "menu",
     "who": "kore"
    },
    {
-    "t": 37.40000000000044,
-    "ct": 29.8333,
+    "t": 37.66666666666709,
+    "ct": 28.3667,
     "what": "act",
     "who": "kore",
     "id": "jestSparks",
@@ -701,8 +746,8 @@
     "foe": 1
    },
    {
-    "t": 37.40000000000044,
-    "ct": 29.8333,
+    "t": 37.66666666666709,
+    "ct": 28.3667,
     "what": "spell",
     "who": "kore",
     "id": "jestSparks",
@@ -712,18 +757,28 @@
     "n": 3
    },
    {
-    "t": 38.233333333333725,
-    "ct": 30.6667,
+    "t": 38.50000000000038,
+    "ct": 29.2,
     "what": "hit",
     "foe": 1,
-    "dmg": 15,
+    "dmg": 31,
     "how": "spell",
     "id": "jestSparks",
     "by": "kore"
    },
    {
-    "t": 38.233333333333725,
-    "ct": 30.6667,
+    "t": 38.56666666666704,
+    "ct": 29.2667,
+    "what": "hit",
+    "foe": 1,
+    "dmg": 20,
+    "how": "spell",
+    "id": "jestSparks",
+    "by": "kore"
+   },
+   {
+    "t": 38.56666666666704,
+    "ct": 29.2667,
     "what": "cut",
     "who": "Snarl 2",
     "foe": 1,
@@ -731,49 +786,23 @@
     "xp": 8
    },
    {
-    "t": 39.600000000000314,
-    "ct": 32.0333,
+    "t": 39.866666666666966,
+    "ct": 30.5667,
     "what": "won"
    },
    {
-    "t": 41.6000000000002,
-    "ct": 34.0333,
+    "t": 41.86666666666685,
+    "ct": 32.5667,
     "what": "over",
     "result": "won"
    },
    {
-    "t": 41.6000000000002,
+    "t": 41.86666666666685,
     "what": "end",
     "result": "won"
    }
   ],
   "lessons": [
-   {
-    "t": 6.1,
-    "id": "chooser",
-    "what": "show",
-    "step": 1,
-    "words": "Pick a spell: under each it says where it comes from."
-   },
-   {
-    "t": 6.2,
-    "id": "chooser",
-    "what": "step",
-    "step": 2
-   },
-   {
-    "t": 6.2,
-    "id": "chooser",
-    "what": "show",
-    "step": 2,
-    "words": "Tap Cast."
-   },
-   {
-    "t": 6.2,
-    "id": "chooser",
-    "what": "step",
-    "step": 3
-   },
    {
     "t": 6.2,
     "id": "chooser",
@@ -793,113 +822,137 @@
     "words": "A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it."
    },
    {
-    "t": 6.7,
+    "t": 6.5,
     "id": "beast",
     "what": "step",
     "step": 1
    },
    {
-    "t": 6.7,
+    "t": 6.5,
     "id": "beast",
     "what": "show",
     "step": 1,
     "words": "Keep casting until its curse is gone; Kore helps."
    },
    {
-    "t": 7.2,
+    "t": 7.5,
     "id": "beast",
     "what": "step",
     "step": 2
    },
    {
-    "t": 7.2,
+    "t": 7.5,
     "id": "beast",
     "what": "done"
    },
    {
-    "t": 7.2,
+    "t": 7.5,
+    "id": "blade",
+    "what": "start",
+    "step": 0
+   },
+   {
+    "t": 7.5,
+    "id": "blade",
+    "what": "show",
+    "step": 0,
+    "words": "Up close, Blade is a gentle strike: it pushes the animal back and calms it a little."
+   },
+   {
+    "t": 7.6,
+    "id": "blade",
+    "what": "step",
+    "step": 1
+   },
+   {
+    "t": 7.6,
+    "id": "blade",
+    "what": "done"
+   },
+   {
+    "t": 7.6,
     "id": "thanks",
     "what": "start",
     "step": 0
    },
    {
-    "t": 7.2,
+    "t": 7.6,
     "id": "thanks",
     "what": "show",
     "step": 0,
     "words": "Calmed: it comes to make its thank-you, then goes back to its wild life."
    },
    {
-    "t": 7.3,
+    "t": 7.7,
     "id": "thanks",
     "what": "step",
     "step": 1
    },
    {
-    "t": 7.3,
+    "t": 7.7,
     "id": "thanks",
     "what": "done"
    },
    {
-    "t": 7.6,
+    "t": 9.3,
     "id": "fight",
     "what": "start",
     "step": 0
    },
    {
-    "t": 7.6,
+    "t": 9.3,
     "id": "fight",
     "what": "show",
     "step": 0,
     "words": "A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up."
    },
    {
-    "t": 8.7,
+    "t": 10,
     "id": "fight",
     "what": "step",
     "step": 1
    },
    {
-    "t": 8.7,
+    "t": 10,
     "id": "fight",
     "what": "show",
     "step": 1,
     "words": "Pick one of her spells: every spell she has works here."
    },
    {
-    "t": 8.9,
+    "t": 10.1,
     "id": "fight",
     "what": "step",
     "step": 2
    },
    {
-    "t": 8.9,
+    "t": 10.1,
     "id": "fight",
     "what": "show",
     "step": 2,
     "words": "Pick which snarl it goes at."
    },
    {
-    "t": 9,
+    "t": 10.2,
     "id": "fight",
     "what": "step",
     "step": 3
    },
    {
-    "t": 9,
+    "t": 10.2,
     "id": "fight",
     "what": "show",
     "step": 3,
     "words": "Then Kore's bar fills: both witches cast. Cut every snarl loose."
    },
    {
-    "t": 9.1,
+    "t": 10.3,
     "id": "fight",
     "what": "step",
     "step": 4
    },
    {
-    "t": 9.1,
+    "t": 10.3,
     "id": "fight",
     "what": "done"
    }
@@ -933,71 +986,71 @@
    "done": 1,
    "log": [
     {
-     "t": 7.6,
+     "t": 9.3,
      "id": "fight",
      "what": "start",
      "step": 0
     },
     {
-     "t": 7.6,
+     "t": 9.3,
      "id": "fight",
      "what": "show",
      "step": 0,
      "words": "A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up."
     },
     {
-     "t": 8.7,
+     "t": 10,
      "id": "fight",
      "what": "step",
      "step": 1
     },
     {
-     "t": 8.7,
+     "t": 10,
      "id": "fight",
      "what": "show",
      "step": 1,
      "words": "Pick one of her spells: every spell she has works here."
     },
     {
-     "t": 8.9,
+     "t": 10.1,
      "id": "fight",
      "what": "step",
      "step": 2
     },
     {
-     "t": 8.9,
+     "t": 10.1,
      "id": "fight",
      "what": "show",
      "step": 2,
      "words": "Pick which snarl it goes at."
     },
     {
-     "t": 9,
+     "t": 10.2,
      "id": "fight",
      "what": "step",
      "step": 3
     },
     {
-     "t": 9,
+     "t": 10.2,
      "id": "fight",
      "what": "show",
      "step": 3,
      "words": "Then Kore's bar fills: both witches cast. Cut every snarl loose."
     },
     {
-     "t": 9.1,
+     "t": 10.3,
      "id": "fight",
      "what": "step",
      "step": 4
     },
     {
-     "t": 9.1,
+     "t": 10.3,
      "id": "fight",
      "what": "done"
     }
    ]
   },
-  "untaught": 8,
+  "untaught": 9,
   "result": "won"
  },
  "summary": "9 of 9 checks pass"

@@ -172,7 +172,10 @@ export class IsleLessons {
   }
   step(l = this.cur) { return l && l.steps[this.si[l.id] || 0]; }
   // a step is ready to show when its place is reached (a step with 'where' waits quietly until then)
-  ready(l) { const s = this.step(l); return !s.where || this.st(s.where); }
+  // (Dec 11: while the gate boss's picker or a staged fight is open, only their own lessons ('staged' in lessons.json)
+  // may show; a lesson from the world steps aside, card and ring, and comes back after)
+  staged() { const F = this.g.fight; return !!(F && (F.open || F.picking)); }
+  ready(l) { if (!l.staged && this.staged()) return false; const s = this.step(l); return !s.where || this.st(s.where); }
   finish(id, how) {
     this.done[id] = how === 'skip' ? 's' : 1; if (!this.met.includes(id)) this.met.push(id); if (how === 'skip') this.skipped.push(id);
     this.log.push({ t: +this.p.S.t.toFixed(1), id, what: how || 'done' });
@@ -199,6 +202,7 @@ export class IsleLessons {
     if (w.ground && w.speed > 2 && S.t - this.moveT > 0.5) { this.moveT = S.t; this.emit('moved'); }
     if (this.lastYaw != null && !S.freeCam) { this.yawSum += Math.abs(S.camYaw - this.lastYaw); if (this.yawSum > 0.4) { this.yawSum = 0; this.emit('looked'); } } this.lastYaw = S.camYaw;
     this.triggers();
+    if (this.cur && this.cur.staged && !this.staged()) this.finish(this.cur.id);      // (a fight's own lesson ends with the fight)
     // the current lesson: steps already done move on at once; a lesson whose step waits for a place steps aside
     for (let guard = 0; guard < 12; guard++) {
       if (!this.cur) {

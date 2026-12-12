@@ -207,3 +207,14 @@ Order: animals in world (+lesson, saving) -> staged fights -> wraith -> pace. Ru
 - 20:01 after rebuild: rules + balance as above; running boss_pick.
 - 20:02 boss_pick on final build: 13 of 13
 - 20:02 sheet 4c built (1080x2153). Handing back the boss settings.
+- 20:06 START 2 small mends: world lessons hidden during picker/fight; 'Easy only' wording.
+- 20:07 mends coded (lessons.json 'staged' on fight/wraith/bossPick; ready() steps world lessons aside while picker/fight open; 'Easy only'); rules 77/77; built. Running boss_lessons.py.
+- 20:07 boss_lessons 5/5 but no staged lesson showed: every lesson waits for 'move' to be done. Staged lessons (fight, wraith, bossPick) no longer wait for it. Rebuilt; rerun.
+- 20:08 boss_lessons 4/5: the wraith lesson stayed after the fight; staged lessons now end with the fight. Rebuilt; rerun.
+- 20:09 small mends suite: rules: 77 of 77 checks pass 
+- 20:09 small mends suite: balance: 
+- 20:11 small mends suite: boss_pick: 13 of 13 checks pass 
+- 20:12 small mends suite: lesson_pics: 46 of 46 checks pass 
+- 20:13 small mends suite: wraith_walk: 6 of 6 checks pass 
+- 20:14 small mends suite: beasts_walk: 9 of 9 checks pass 
+- 20:14 small mends done: rules 77/77, balance 122/122, boss_pick 13/13, boss_lessons 5/5, lesson_pics 46/46, wraith_walk 6/6, beasts_walk 9/9. lessons.md + rules-as-built updated. Handing back.

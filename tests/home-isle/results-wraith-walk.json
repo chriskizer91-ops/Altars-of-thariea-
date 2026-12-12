@@ -18,15 +18,15 @@
    "pass": true,
    "got": {
     "result": "won",
-    "untaught": 21,
+    "untaught": 19,
     "picks": [
      [
-      "io",
-      "starbolt"
-     ],
-     [
       "kore",
       "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
      ],
      [
       "kore",
@@ -66,7 +66,7 @@
      ],
      [
       "io",
-      "starbolt"
+      "lunarMend"
      ],
      [
       "kore",
@@ -74,13 +74,13 @@
      ],
      [
       "io",
-      "lunarMend"
-     ],
-     [
-      "kore",
       "blade"
      ],
      [
+      "kore",
+      "jestSparks"
+     ],
+     [
       "io",
       "lunarMend"
      ],
@@ -91,14 +91,6 @@
      [
       "io",
       "starbolt"
-     ],
-     [
-      "kore",
-      "jestSparks"
-     ],
-     [
-      "io",
-      "lunarMend"
      ],
      [
       "kore",
@@ -135,19 +127,19 @@
    }
   },
   {
-   "name": "won, following the cards (turns with no card up: 21, as the cards say); threads snapped down to [3, 2, 1, 0]",
+   "name": "won, following the cards (turns with no card up: 19, as the cards say); threads snapped down to [3, 2, 1, 0]",
    "pass": true,
    "got": {
     "result": "won",
-    "untaught": 21,
+    "untaught": 19,
     "picks": [
      [
-      "io",
-      "starbolt"
-     ],
-     [
       "kore",
       "jestSparks"
+     ],
+     [
+      "io",
+      "starbolt"
      ],
      [
       "kore",
@@ -187,7 +179,7 @@
      ],
      [
       "io",
-      "starbolt"
+      "lunarMend"
      ],
      [
       "kore",
@@ -195,13 +187,13 @@
      ],
      [
       "io",
-      "lunarMend"
-     ],
-     [
-      "kore",
       "blade"
      ],
      [
+      "kore",
+      "jestSparks"
+     ],
+     [
       "io",
       "lunarMend"
      ],
@@ -212,14 +204,6 @@
      [
       "io",
       "starbolt"
-     ],
-     [
-      "kore",
-      "jestSparks"
-     ],
-     [
-      "io",
-      "lunarMend"
      ],
      [
       "kore",
@@ -270,7 +254,7 @@
   }
  ],
  "stuck": [],
- "actions": 113,
+ "actions": 110,
  "shots": [
   [
    "wraith-walk-1.jpg",
@@ -304,15 +288,15 @@
  "puzzles": [],
  "fight": {
   "result": "won",
-  "untaught": 21,
+  "untaught": 19,
   "picks": [
    [
-    "io",
-    "starbolt"
-   ],
-   [
     "kore",
     "jestSparks"
+   ],
+   [
+    "io",
+    "starbolt"
    ],
    [
     "kore",
@@ -352,7 +336,7 @@
    ],
    [
     "io",
-    "starbolt"
+    "lunarMend"
    ],
    [
     "kore",
@@ -360,13 +344,13 @@
    ],
    [
     "io",
-    "lunarMend"
-   ],
-   [
-    "kore",
     "blade"
    ],
    [
+    "kore",
+    "jestSparks"
+   ],
+   [
     "io",
     "lunarMend"
    ],
@@ -377,14 +361,6 @@
    [
     "io",
     "starbolt"
-   ],
-   [
-    "kore",
-    "jestSparks"
-   ],
-   [
-    "io",
-    "lunarMend"
    ],
    [
     "kore",

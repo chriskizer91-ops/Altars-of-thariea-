@@ -225,6 +225,8 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
   ok('beaten on Crazy, then Crazy: all four', open(['crazy', 'crazy']) === 'easy,medium,hard,crazy', open(['crazy', 'crazy']), 'all four');
   const why = BR.bossChoices(['medium']).find(c => c.id === 'hard');
   ok('a setting she cannot pick says why: "' + why.why + '"', !why.ok && /Medium or easier/.test(why.why), why, 'why');
+  const why2 = BR.bossChoices(['easy']).find(c => c.id === 'medium');
+  ok('beaten on Easy, the why says "' + why2.why + '"', !why2.ok && /Easy only\./.test(why2.why), why2, 'Easy only');
   ok('every setting has its one plain line, and the Blight Wraith has numbers for each', BR.BOSSES.settings.every(s => BR.BOSSES.lines[s] && BR.bossSetting('wraith', s) && BR.bossSetting('wraith', s).hit > 0), BR.BOSSES.settings.map(s => BR.bossSetting('wraith', s)), 'all set');
 }
 const failed = checks.filter(c => !c.pass).length;

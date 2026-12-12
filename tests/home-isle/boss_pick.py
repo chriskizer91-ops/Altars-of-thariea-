@@ -85,7 +85,7 @@ with Isle('phone', (412, 915), touch=True, mobile=True, extra='&fights&level=3&b
     c = T(CARD); m.pg.screenshot(path=os.path.join(SH, 'boss-picker-dimmed.jpg'), type='jpeg', quality=86)
     res['dimmed'] = c
     why = [b['text'] for b in (c or {}).get('buttons', []) if b['dim']]
-    check('an earlier gate boss beaten on Easy: only Easy open; the others dimmed, each saying why ("%s")' % (why[0] if why else ''), c and [b['id'] for b in c['buttons'] if not b['dim']] == ['easy'] and len(why) == 3 and all('Easy or easier' in w for w in why), c)
+    check('an earlier gate boss beaten on Easy: only Easy open; the others dimmed, each saying why ("%s")' % (why[0] if why else ''), c and [b['id'] for b in c['buttons'] if not b['dim']] == ['easy'] and len(why) == 3 and all('from then on, Easy only.' in w for w in why), c)
     tap(m, T, '#bossPick button[data-b="hard"]'); T(RUN, 10); time.sleep(0.3)
     check('tapping dimmed Hard does nothing (the card stays, no fight)', T(CARD) and not T("() => __M().fight().open"))
     tap(m, T, '#bossPick button[data-b="easy"]'); time.sleep(0.4); T(RUN, 10); time.sleep(0.4); T(RUN, 10)

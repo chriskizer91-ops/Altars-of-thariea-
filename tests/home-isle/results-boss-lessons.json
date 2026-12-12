@@ -1,0 +1,631 @@
+{
+ "checks": [
+  {
+   "name": "the first world lesson is up: move, \"Drag on the left side of the screen to walk.\"",
+   "pass": true,
+   "got": {
+    "cur": "move",
+    "staged": false,
+    "card": true,
+    "ring": false,
+    "words": "Drag on the left side of the screen to walk.",
+    "picker": false,
+    "open": false
+   }
+  },
+  {
+   "name": "as the wraith rose the picker opened (True), with the world lesson put away: no world card or ring over the picker or the fight in 63 looks",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "the only lessons shown while it was open: ['bossPick', 'wraith'] (the picker's and the fight's own); at the picker: bossPick",
+   "pass": true,
+   "got": [
+    "bossPick",
+    "wraith"
+   ]
+  },
+  {
+   "name": "when the fight ended, the world lesson came back: move, \"Drag on the right side to look around.\"",
+   "pass": true,
+   "got": {
+    "cur": "move",
+    "staged": false,
+    "card": true,
+    "ring": false,
+    "words": "Drag on the right side to look around.",
+    "picker": false,
+    "open": false
+   }
+  },
+  {
+   "name": "no page errors, 0 internet requests",
+   "pass": true,
+   "got": [
+    [],
+    0
+   ]
+  }
+ ],
+ "seen": [
+  {
+   "cur": null,
+   "staged": false,
+   "card": false,
+   "ring": false,
+   "words": null,
+   "picker": true,
+   "open": false
+  },
+  {
+   "cur": "bossPick",
+   "staged": true,
+   "card": true,
+   "ring": false,
+   "words": "A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder.",
+   "picker": true,
+   "open": false
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  },
+  {
+   "cur": "wraith",
+   "staged": true,
+   "card": true,
+   "ring": true,
+   "words": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.",
+   "picker": false,
+   "open": true
+  }
+ ],
+ "atPicker": {
+  "cur": "bossPick",
+  "staged": true,
+  "card": true,
+  "ring": false,
+  "words": "A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder.",
+  "picker": true,
+  "open": false
+ },
+ "errors": [],
+ "requests": 0
+}

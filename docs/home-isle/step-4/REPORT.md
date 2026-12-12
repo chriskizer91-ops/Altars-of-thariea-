@@ -780,3 +780,26 @@ checked: a real Pixel 7a.
 - **Found 2, wording:** "Easy or easier" reads oddly when Easy is the lowest there is.
 - **Not re-run by the coordinator:** winning on each setting, the save and Gear's line, the laptop keys, the
   page-against-runner agreement, and the earlier page tests. Those are the helper's results.
+
+---
+
+# Home Isle, step 4: two small mends after the boss settings (Dec 11, 2026, night)
+
+The helper's report, saved by the coordinator with a short check.
+
+1. **World lessons no longer sit over the picker or the fight.** While the "How hard?" card or a staged fight is open,
+   a world lesson's card and gold ring are put away, and it comes back where it was when the fight ends. The fight's own
+   lessons are marked `staged` in `lessons.json` (the snarl fight, the wraith, How hard?). New test
+   `boss_lessons.py`, 5 of 5, for the coordinator's exact case. Two further holes it found, both fixed: the fight
+   lessons never showed while the first lesson (walking) was still up, because every lesson waited for it; and the
+   wraith's lesson could stay up out in the world after the fight.
+2. **"Easy only".** After Easy the dimmed lines read "You beat a gate boss on Easy: from then on, Easy only."; Medium
+   and Hard still say "... or easier." A new rules check covers it.
+
+Tests: rules 77 of 77; balance 122 of 122 targets; boss_pick 13 of 13; boss_lessons 5 of 5; lesson_pics 46 of 46;
+wraith_walk 6 of 6; beasts_walk 9 of 9. Page 19,597,008 bytes. `rules-as-built.md` and `lessons.md` updated.
+
+**The coordinator's check:** ran the rules test (77 of 77) and the play testers' check (122 of 122) myself; looked at
+the helper's three pictures (the picker with only its own lesson card above it; the wraith fight with only the wraith's
+card; the walking lesson back afterwards); nothing left running; the four other repos have no changed files. Not re-run
+by the coordinator: the page tests.

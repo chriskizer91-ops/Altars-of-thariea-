@@ -1,5 +1,5 @@
 {
- "when": "2026-12-12T02:03:36.203Z",
+ "when": "2026-12-12T02:14:25.645Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -1078,6 +1078,18 @@
    "want": "why"
   },
   {
+   "name": "beaten on Easy, the why says \"You beat a gate boss on Easy: from then on, Easy only.\"",
+   "pass": true,
+   "got": {
+    "id": "medium",
+    "name": "Medium",
+    "line": "A real fight: heal when you are low.",
+    "ok": false,
+    "why": "You beat a gate boss on Easy: from then on, Easy only."
+   },
+   "want": "Easy only"
+  },
+  {
    "name": "every setting has its one plain line, and the Blight Wraith has numbers for each",
    "pass": true,
    "got": [
@@ -1379,5 +1391,5 @@
   }
  },
  "saveSize": 821,
- "summary": "76 of 76 checks pass"
+ "summary": "77 of 77 checks pass"
 }

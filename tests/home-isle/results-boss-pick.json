@@ -176,7 +176,7 @@
    ]
   },
   {
-   "name": "an earlier gate boss beaten on Easy: only Easy open; the others dimmed, each saying why (\"Medium You beat a gate boss on Easy: from then on, Easy or easier.\")",
+   "name": "an earlier gate boss beaten on Easy: only Easy open; the others dimmed, each saying why (\"Medium You beat a gate boss on Easy: from then on, Easy only.\")",
    "pass": true,
    "got": {
     "rect": [
@@ -195,21 +195,21 @@
       "id": "medium",
       "dim": true,
       "def": false,
-      "text": "Medium You beat a gate boss on Easy: from then on, Easy or easier.",
+      "text": "Medium You beat a gate boss on Easy: from then on, Easy only.",
       "small": 13
      },
      {
       "id": "hard",
       "dim": true,
       "def": false,
-      "text": "Hard You beat a gate boss on Easy: from then on, Easy or easier.",
+      "text": "Hard You beat a gate boss on Easy: from then on, Easy only.",
       "small": 13
      },
      {
       "id": "crazy",
       "dim": true,
       "def": false,
-      "text": "Crazy You beat a gate boss on Easy: from then on, Easy or easier.",
+      "text": "Crazy You beat a gate boss on Easy: from then on, Easy only.",
       "small": 13
      }
     ],
@@ -308,21 +308,21 @@
     "id": "medium",
     "dim": true,
     "def": false,
-    "text": "Medium You beat a gate boss on Easy: from then on, Easy or easier.",
+    "text": "Medium You beat a gate boss on Easy: from then on, Easy only.",
     "small": 13
    },
    {
     "id": "hard",
     "dim": true,
     "def": false,
-    "text": "Hard You beat a gate boss on Easy: from then on, Easy or easier.",
+    "text": "Hard You beat a gate boss on Easy: from then on, Easy only.",
     "small": 13
    },
    {
     "id": "crazy",
     "dim": true,
     "def": false,
-    "text": "Crazy You beat a gate boss on Easy: from then on, Easy or easier.",
+    "text": "Crazy You beat a gate boss on Easy: from then on, Easy only.",
     "small": 13
    }
   ],

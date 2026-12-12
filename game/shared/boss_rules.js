@@ -7,7 +7,7 @@ const rank = s => B.settings.indexOf(s);
 // boss (none beaten) all four are open. Returns, for each setting, whether she may pick it and, if not, why.
 export function bossChoices(beaten = []) {
   const done = beaten.filter(s => rank(s) >= 0), cap = done.length ? Math.min(...done.map(rank)) : B.settings.length - 1, low = done.length ? B.settings[cap] : null;
-  return B.settings.map((s, i) => ({ id: s, name: B.names[s], line: B.lines[s], ok: i <= cap, why: i <= cap ? null : `You beat a gate boss on ${B.names[low]}: from then on, ${B.names[low]} or easier.` }));
+  return B.settings.map((s, i) => ({ id: s, name: B.names[s], line: B.lines[s], ok: i <= cap, why: i <= cap ? null : `You beat a gate boss on ${B.names[low]}: from then on, ${B.names[low]}${cap === 0 ? ' only' : ' or easier'}.` }));      // (the easiest has nothing easier: 'Easy only')
 }
 export const canPick = (s, beaten = []) => !!(bossChoices(beaten).find(c => c.id === s) || {}).ok;
 // what a setting changes for a boss (null if the boss has no settings)

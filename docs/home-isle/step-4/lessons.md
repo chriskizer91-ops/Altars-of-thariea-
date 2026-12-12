@@ -534,7 +534,7 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
 
 ## 36. A staged fight
 
-- Starts: the first time this happens: fightStart, once the "move" lesson is done.
+- Starts: the first time this happens: fightStart.
 
 1. "A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up."
    - Points at: #ffParty
@@ -551,7 +551,7 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
 
 ## 37. The Blight Wraith
 
-- Starts: the first time this happens: wraithStart, once the "move" lesson is done.
+- Starts: the first time this happens: wraithStart.
 
 1. "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays."
    - Points at: #ffFoes
@@ -565,7 +565,7 @@ How a lesson behaves: it starts by itself the first time its trigger happens; on
 
 ## 38. How hard?
 
-- Starts: the first time this happens: bossPicker, once the "move" lesson is done.
+- Starts: the first time this happens: bossPicker.
 
 1. "A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder."
    - Points at: (nothing: a step that only tells)
