@@ -1,0 +1,59 @@
+{
+ "speed": 0.06,
+ "before": {
+  "io": [
+   208,
+   3.49,
+   -92.34
+  ],
+  "kore": [
+   209.91,
+   3.49,
+   -91.72
+  ],
+  "sw": "{\"witches\":\"full\",\"other\":\"shown\",\"lamps\":\"on\",\"pose\":\"on\",\"cloth\":\"on\",\"veil\":\"on\",\"chains\":\"on\",\"trees\":\"new\",\"grass\":\"on\",\"small\":\"on\",\"stones\":\"on\",\"water\":\"on\",\"marks\":\"on\",\"cap\":\"30\",\"haze\":\"on\",\"sky\":\"full\",\"bloom\":\"off\",\"fireflies\":\"on\",\"sparks\":\"on\",\"copy\":\"on\",\"sharp\":\"1\",\"view\":\"normal\"}",
+  "cap": "30",
+  "hold": false,
+  "busy": false,
+  "glide": false,
+  "level": "full",
+  "pr": 0.75,
+  "sky": true
+ },
+ "cap_switch": [
+  "Smooth 30 (on)",
+  "Up to 60",
+  "No cap"
+ ],
+ "seconds": 59.8,
+ "cap_during_test": [
+  "30",
+  "off"
+ ],
+ "after": {
+  "io": [
+   208,
+   3.49,
+   -92.34
+  ],
+  "kore": [
+   210.19,
+   3.49,
+   -91.82
+  ],
+  "sw": "{\"witches\":\"full\",\"other\":\"shown\",\"lamps\":\"on\",\"pose\":\"on\",\"cloth\":\"on\",\"veil\":\"on\",\"chains\":\"on\",\"trees\":\"new\",\"grass\":\"on\",\"small\":\"on\",\"stones\":\"on\",\"water\":\"on\",\"marks\":\"on\",\"cap\":\"30\",\"haze\":\"on\",\"sky\":\"full\",\"bloom\":\"off\",\"fireflies\":\"on\",\"sparks\":\"on\",\"copy\":\"on\",\"sharp\":\"1\",\"view\":\"normal\"}",
+  "cap": "30",
+  "hold": false,
+  "busy": false,
+  "glide": false,
+  "level": "full",
+  "pr": 0.75,
+  "sky": true
+ },
+ "text": "Mirrormere test \u00b7 Phone setting \u00b7 Dec 11 21:57 \u00b7 208, -92 \u00b7 Mirrormere \u00b7 screen 360x640 at 1x \u00b7 60 s\nAll switches as normal before the test.\n\nSTANDING (gain = frames a second more than \"as it is\"; ms are a frame's average)\nSwitched off                     fps   gain  think   draw   rest   chip    tris calls\nAs it is (nothing off)           3.0           6.4    3.2    319    309   1.56M   128\nBoth witches hidden              7.5   +4.5    0.3    1.4    131    128    235K    32\nWitches at the light level       6.2   +3.1    4.9    3.7    153    147    382K   121\nThe other witch hidden           4.7   +1.7    1.9    2.4    208    200    834K    76\nSharpness half                   4.6   +1.6    7.7    5.3    203    202   1.56M   128\nSharpness 3/4                    4.1   +1.0    7.5    3.6    235    232   1.56M   128\nSparks off                       3.4   +0.3    7.1    3.4    286    283   1.56M   127\nHaze off                         3.3   +0.3    7.1    6.6    286    283   1.56M   128\nAll their motion frozen          3.3   +0.3    0.3    3.4    300    296   1.56M   128\nTrees off                        3.3   +0.2    7.4    3.2    293    289   1.55M   120\nRocks and crystals off           3.3   +0.2    7.3    3.9    293    290   1.56M   127\nFireflies off                    3.3   +0.2    6.9    3.7    297    293   1.56M   127\nWater off                        3.2   +0.2    7.4    3.9    297    293   1.56M   127\nPlain sky                        3.2   +0.2    7.0    8.5    295    288   1.56M   128\nKore's cloth frozen              3.2   +0.2    3.2    2.8    305    302   1.56M   128\nKore's face veil off             3.2   +0.2    6.3    3.3    304    299   1.53M   122\nGrass off                        3.2   +0.1    7.4    4.3    304    298   1.51M   126\nFlowers and small plants off     3.2   +0.1    6.9    3.5    306    302   1.56M   124\nView distance short              3.2   +0.1    6.6    4.2    306    303   1.55M   119\nIo's hair and skirt frozen       3.1   +0.1    5.2    2.8    310    307   1.56M   128\nTheir lamps off                  3.0   -0.0    5.9   10.6    313    306   1.56M   128\nKore's cloth the OLD way         2.8   -0.3   39.2   11.8    311    303   1.56M   128\nLast copy skipped                0.4   -2.7    7.6    7.1   2587   2283   1.56M   127\nAs it is, again                  3.2           7.8    4.0    298    295   1.56M   128\n\nThinking 6.4 ms a frame: witches posing 6.3 (Kore's cloth 2.6, veil 2.0, springs 0.1; Io's hair and skirt 0.9), witches moving 0.0, ground and grass 0.1, placing trees and plants 0.0, landmarks 0.0, altars and growing 0.0, sparks 0.0, camera and light 0.1.\n\nGLIDING in a slow circle\nSwitched off                     fps   gain  think   draw   rest   chip    tris calls\nAs it is (nothing off)           3.5           7.0    3.6    277    271   1.48M   120\nBoth witches hidden              7.0   +3.5    1.6    1.6    139    137    200K    28\nWitches at the light level       6.0   +2.5    6.0    5.1    155    151    330K   117\nSharpness half                   5.1   +1.7    8.3    5.6    180    179   1.46M   120\nThe other witch hidden           4.6   +1.1    2.6    2.7    211    209    784K    72\nTrees off                        3.9   +0.5    6.8    3.1    244    238   1.48M   114\nAll their motion frozen          3.9   +0.4    1.5    3.9    250    246   1.50M   124\nKore's cloth frozen              3.6   +0.1    5.1   13.5    258    255   1.50M   124\nView distance short              3.6   +0.1    7.1    5.4    269    269   1.46M   115\nKore's face veil off             3.4   -0.0    5.4    3.4    282    279   1.46M   117\nIo's hair and skirt frozen       3.4   -0.1   28.6    5.5    263    276   1.49M   123\nGrass off                        3.4   -0.1    7.8    7.6    282    274   1.50M   122\nKore's cloth the OLD way         3.0   -0.5   40.2   12.2    282    280   1.50M   124\nLast copy skipped                1.6   -1.9   13.5    6.7    609    602   1.50M   120\nAs it is, again                  3.7           7.8    3.9    261    258   1.45M   119\n\nThinking 7.0 ms a frame: witches posing 5.7 (Kore's cloth 2.7, veil 1.9, springs 0.0; Io's hair and skirt 0.6), witches moving 0.1, ground and grass 0.0, placing trees and plants 1.2, landmarks 0.0, altars and growing 0.0, sparks 0.0, camera and light 0.1.\n\nThe graphics chip's own time was readable on this device: \"chip\", ms a frame.\nThe frame cap (30) was switched off for the test and put back after it.",
+ "put_back": true,
+ "title": "Test panel",
+ "requests": [],
+ "errors": [],
+ "when": "2026-12-11 21:57"
+}

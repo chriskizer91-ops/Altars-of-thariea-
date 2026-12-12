@@ -1,0 +1,2844 @@
+{
+ "phone": {
+  "rows": [
+   {
+    "tris": 1757753,
+    "calls": 162,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1696906,
+    "calls": 140,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1709027,
+    "calls": 130,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1778709,
+    "calls": 148,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1632072,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1650560,
+    "calls": 138,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1649519,
+    "calls": 127,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1699630,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1565015,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1566113,
+    "calls": 138,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1549196,
+    "calls": 123,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1630288,
+    "calls": 143,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1570936,
+    "calls": 127,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1592817,
+    "calls": 130,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1508668,
+    "calls": 121,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1620129,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1717469,
+    "calls": 153,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1581633,
+    "calls": 127,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1579089,
+    "calls": 128,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1801298,
+    "calls": 162,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1613159,
+    "calls": 151,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1478487,
+    "calls": 120,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1514614,
+    "calls": 123,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1658119,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1717148,
+    "calls": 149,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1798540,
+    "calls": 160,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1750351,
+    "calls": 140,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1688929,
+    "calls": 138,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1789217,
+    "calls": 149,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1874000,
+    "calls": 167,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1747695,
+    "calls": 136,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1678011,
+    "calls": 129,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1729414,
+    "calls": 150,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1653998,
+    "calls": 130,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1666828,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1729633,
+    "calls": 153,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1763739,
+    "calls": 146,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1770333,
+    "calls": 157,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1699039,
+    "calls": 139,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1674223,
+    "calls": 132,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1711015,
+    "calls": 145,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1882476,
+    "calls": 172,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1684836,
+    "calls": 137,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1605825,
+    "calls": 123,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1628312,
+    "calls": 137,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1664769,
+    "calls": 154,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1605908,
+    "calls": 134,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1620803,
+    "calls": 134,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1723613,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1625678,
+    "calls": 128,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1721708,
+    "calls": 143,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1858499,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1624925,
+    "calls": 146,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1648761,
+    "calls": 143,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1645117,
+    "calls": 138,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1572690,
+    "calls": 128,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1707250,
+    "calls": 143,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1838309,
+    "calls": 167,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1784183,
+    "calls": 143,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1669834,
+    "calls": 128,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1684695,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1659125,
+    "calls": 131,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1773010,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1796372,
+    "calls": 156,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1639927,
+    "calls": 144,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1590075,
+    "calls": 141,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1570569,
+    "calls": 130,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1515457,
+    "calls": 124,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1750890,
+    "calls": 143,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1828527,
+    "calls": 164,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1721639,
+    "calls": 142,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1710609,
+    "calls": 131,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1659634,
+    "calls": 140,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1685587,
+    "calls": 150,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1662599,
+    "calls": 141,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1669693,
+    "calls": 139,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1693285,
+    "calls": 142,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1672683,
+    "calls": 137,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1771227,
+    "calls": 148,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1814622,
+    "calls": 154,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1734009,
+    "calls": 144,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1764390,
+    "calls": 159,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1694739,
+    "calls": 145,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1707387,
+    "calls": 137,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1723422,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1747301,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1729011,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1770440,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1726970,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1733210,
+    "calls": 134,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1720246,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1743201,
+    "calls": 155,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1698751,
+    "calls": 138,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1689512,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1743430,
+    "calls": 151,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1794265,
+    "calls": 147,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1725676,
+    "calls": 140,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1694949,
+    "calls": 135,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1746129,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1759805,
+    "calls": 154,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1678401,
+    "calls": 133,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1726200,
+    "calls": 147,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1805353,
+    "calls": 154,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1739961,
+    "calls": 143,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1742107,
+    "calls": 137,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1695665,
+    "calls": 136,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1788820,
+    "calls": 154,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1850625,
+    "calls": 155,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1683359,
+    "calls": 133,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1752493,
+    "calls": 147,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1816957,
+    "calls": 158,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1769613,
+    "calls": 143,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1678744,
+    "calls": 134,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1680746,
+    "calls": 131,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1830934,
+    "calls": 153,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1845192,
+    "calls": 155,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1693515,
+    "calls": 133,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1681437,
+    "calls": 143,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1763741,
+    "calls": 157,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1759285,
+    "calls": 148,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   }
+  ],
+  "load_s": 5.1,
+  "spots": [
+   [
+    200,
+    -360,
+    "The crater rim"
+   ],
+   [
+    160,
+    -320,
+    "The crater rim"
+   ],
+   [
+    80,
+    -280,
+    "Mirrormere"
+   ],
+   [
+    360,
+    -280,
+    "The crater rim"
+   ],
+   [
+    480,
+    -240,
+    "The crater rim"
+   ],
+   [
+    0,
+    -200,
+    "Mirrormere"
+   ],
+   [
+    -200,
+    -160,
+    "Mirrormere"
+   ],
+   [
+    -360,
+    -120,
+    "The crater rim"
+   ],
+   [
+    400,
+    -120,
+    "Mirrormere"
+   ],
+   [
+    -240,
+    -80,
+    "Mirrormere"
+   ],
+   [
+    -480,
+    -40,
+    "The crater rim"
+   ],
+   [
+    -200,
+    -40,
+    "Mirrormere"
+   ],
+   [
+    480,
+    -40,
+    "The crater rim"
+   ],
+   [
+    -240,
+    0,
+    "Mirrormere"
+   ],
+   [
+    -400,
+    40,
+    "Mirrormere"
+   ],
+   [
+    400,
+    40,
+    "The crater rim"
+   ],
+   [
+    120,
+    80,
+    "Mirrormere"
+   ],
+   [
+    -360,
+    120,
+    "The crater rim"
+   ],
+   [
+    -80,
+    120,
+    "Mirrormere"
+   ],
+   [
+    280,
+    120,
+    "Mirrormere"
+   ],
+   [
+    -200,
+    160,
+    "Mirrormere"
+   ],
+   [
+    80,
+    160,
+    "Mirrormere"
+   ],
+   [
+    360,
+    160,
+    "Mirrormere"
+   ],
+   [
+    40,
+    200,
+    "Mirrormere"
+   ],
+   [
+    320,
+    200,
+    "Mirrormere"
+   ],
+   [
+    0,
+    240,
+    "Mirrormere"
+   ],
+   [
+    280,
+    240,
+    "Mirrormere"
+   ],
+   [
+    40,
+    280,
+    "Mirrormere"
+   ],
+   [
+    320,
+    280,
+    "The crater rim"
+   ],
+   [
+    200,
+    320,
+    "The crater rim"
+   ]
+  ],
+  "start": {
+   "tris": 1642733,
+   "calls": 132,
+   "witches": 1029120
+  },
+  "start_no_witches": {
+   "tris": 318613,
+   "calls": 36,
+   "witches": 0
+  },
+  "air": {
+   "tris": 1604785,
+   "calls": 136,
+   "witches": 1029120
+  },
+  "secs_part0": 63,
+  "errors_part0": [],
+  "views": 120,
+  "mean": 1701475,
+  "calls_mean": 143,
+  "heaviest": [
+   {
+    "tris": 1882476,
+    "calls": 172,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1874000,
+    "calls": 167,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1858499,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   }
+  ],
+  "lightest": {
+   "tris": 1478487,
+   "calls": 120,
+   "witches": 1029120,
+   "x": 0,
+   "z": -200,
+   "yaw": 1.5708,
+   "where": "Mirrormere",
+   "part": 0
+  },
+  "secs_part1": 73,
+  "errors_part1": []
+ },
+ "laptop": {
+  "rows": [
+   {
+    "tris": 2250301,
+    "calls": 173,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2408461,
+    "calls": 152,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2267878,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2399154,
+    "calls": 163,
+    "witches": 1029120,
+    "x": 200,
+    "z": -360,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1775278,
+    "calls": 153,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2100174,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2182635,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2111012,
+    "calls": 160,
+    "witches": 1029120,
+    "x": 160,
+    "z": -320,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1616352,
+    "calls": 156,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1643156,
+    "calls": 156,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1588392,
+    "calls": 135,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1795072,
+    "calls": 160,
+    "witches": 1029120,
+    "x": 80,
+    "z": -280,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1824416,
+    "calls": 141,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2069827,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1569494,
+    "calls": 130,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1735694,
+    "calls": 164,
+    "witches": 1029120,
+    "x": 360,
+    "z": -280,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2396291,
+    "calls": 169,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2106552,
+    "calls": 137,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2009556,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2437447,
+    "calls": 176,
+    "witches": 1029120,
+    "x": 480,
+    "z": -240,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1858314,
+    "calls": 168,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1540230,
+    "calls": 134,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1534796,
+    "calls": 135,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1868316,
+    "calls": 157,
+    "witches": 1029120,
+    "x": 0,
+    "z": -200,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2388875,
+    "calls": 164,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2439367,
+    "calls": 173,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2440493,
+    "calls": 150,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2384709,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -200,
+    "z": -160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2617925,
+    "calls": 163,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2687060,
+    "calls": 180,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2348455,
+    "calls": 149,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2346272,
+    "calls": 143,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2368438,
+    "calls": 167,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2334861,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2137300,
+    "calls": 151,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1978048,
+    "calls": 169,
+    "witches": 1029120,
+    "x": 400,
+    "z": -120,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2329695,
+    "calls": 164,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2323946,
+    "calls": 173,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2368019,
+    "calls": 151,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2359595,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -240,
+    "z": -80,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2414908,
+    "calls": 158,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2705119,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2297142,
+    "calls": 149,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2193935,
+    "calls": 135,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 1808702,
+    "calls": 156,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1885160,
+    "calls": 170,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1898582,
+    "calls": 146,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1949068,
+    "calls": 146,
+    "witches": 1029120,
+    "x": -200,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2332496,
+    "calls": 162,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2146147,
+    "calls": 138,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2551053,
+    "calls": 154,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2606352,
+    "calls": 178,
+    "witches": 1029120,
+    "x": 480,
+    "z": -40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2052503,
+    "calls": 162,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1771159,
+    "calls": 157,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1936677,
+    "calls": 155,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 1916375,
+    "calls": 144,
+    "witches": 1029120,
+    "x": -240,
+    "z": 0,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2438900,
+    "calls": 157,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2611843,
+    "calls": 181,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2561757,
+    "calls": 156,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2346622,
+    "calls": 138,
+    "witches": 1029120,
+    "x": -400,
+    "z": 40,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 0
+   },
+   {
+    "tris": 2383882,
+    "calls": 158,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2266503,
+    "calls": 147,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2505178,
+    "calls": 157,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2522647,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 400,
+    "z": 40,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2076577,
+    "calls": 155,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1778970,
+    "calls": 157,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1623312,
+    "calls": 144,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1615632,
+    "calls": 139,
+    "witches": 1029120,
+    "x": 120,
+    "z": 80,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2361093,
+    "calls": 153,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2544637,
+    "calls": 179,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2422983,
+    "calls": 159,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2348610,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -360,
+    "z": 120,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 1953849,
+    "calls": 151,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2095781,
+    "calls": 168,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 1805268,
+    "calls": 158,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2033844,
+    "calls": 153,
+    "witches": 1029120,
+    "x": -80,
+    "z": 120,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2422393,
+    "calls": 152,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2377955,
+    "calls": 147,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2403639,
+    "calls": 163,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2504731,
+    "calls": 168,
+    "witches": 1029120,
+    "x": 280,
+    "z": 120,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2314898,
+    "calls": 154,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2354880,
+    "calls": 174,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2232535,
+    "calls": 160,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2418470,
+    "calls": 147,
+    "witches": 1029120,
+    "x": -200,
+    "z": 160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2367150,
+    "calls": 152,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2412544,
+    "calls": 159,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2190995,
+    "calls": 163,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2346069,
+    "calls": 162,
+    "witches": 1029120,
+    "x": 80,
+    "z": 160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2476041,
+    "calls": 155,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2470292,
+    "calls": 148,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2451091,
+    "calls": 164,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2441778,
+    "calls": 170,
+    "witches": 1029120,
+    "x": 360,
+    "z": 160,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2390525,
+    "calls": 154,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2393180,
+    "calls": 160,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2316333,
+    "calls": 166,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2457226,
+    "calls": 160,
+    "witches": 1029120,
+    "x": 40,
+    "z": 200,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2526732,
+    "calls": 153,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2453580,
+    "calls": 149,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2456629,
+    "calls": 164,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2539681,
+    "calls": 169,
+    "witches": 1029120,
+    "x": 320,
+    "z": 200,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2463034,
+    "calls": 150,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2469857,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2493609,
+    "calls": 170,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2439658,
+    "calls": 158,
+    "witches": 1029120,
+    "x": 0,
+    "z": 240,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2558583,
+    "calls": 151,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2485999,
+    "calls": 150,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2599260,
+    "calls": 168,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2686288,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2411714,
+    "calls": 148,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 0,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2445990,
+    "calls": 162,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 1.5708,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2553511,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 3.14159,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2499245,
+    "calls": 159,
+    "witches": 1029120,
+    "x": 40,
+    "z": 280,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   },
+   {
+    "tris": 2318577,
+    "calls": 147,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2434672,
+    "calls": 145,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2668652,
+    "calls": 170,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2662231,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 320,
+    "z": 280,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2323409,
+    "calls": 146,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 0,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2400689,
+    "calls": 153,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2505821,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 3.14159,
+    "where": "The crater rim",
+    "part": 1
+   },
+   {
+    "tris": 2494044,
+    "calls": 165,
+    "witches": 1029120,
+    "x": 200,
+    "z": 320,
+    "yaw": 4.71239,
+    "where": "The crater rim",
+    "part": 1
+   }
+  ],
+  "load_s": 4.8,
+  "spots": [
+   [
+    200,
+    -360,
+    "The crater rim"
+   ],
+   [
+    160,
+    -320,
+    "The crater rim"
+   ],
+   [
+    80,
+    -280,
+    "Mirrormere"
+   ],
+   [
+    360,
+    -280,
+    "The crater rim"
+   ],
+   [
+    480,
+    -240,
+    "The crater rim"
+   ],
+   [
+    0,
+    -200,
+    "Mirrormere"
+   ],
+   [
+    -200,
+    -160,
+    "Mirrormere"
+   ],
+   [
+    -360,
+    -120,
+    "The crater rim"
+   ],
+   [
+    400,
+    -120,
+    "Mirrormere"
+   ],
+   [
+    -240,
+    -80,
+    "Mirrormere"
+   ],
+   [
+    -480,
+    -40,
+    "The crater rim"
+   ],
+   [
+    -200,
+    -40,
+    "Mirrormere"
+   ],
+   [
+    480,
+    -40,
+    "The crater rim"
+   ],
+   [
+    -240,
+    0,
+    "Mirrormere"
+   ],
+   [
+    -400,
+    40,
+    "Mirrormere"
+   ],
+   [
+    400,
+    40,
+    "The crater rim"
+   ],
+   [
+    120,
+    80,
+    "Mirrormere"
+   ],
+   [
+    -360,
+    120,
+    "The crater rim"
+   ],
+   [
+    -80,
+    120,
+    "Mirrormere"
+   ],
+   [
+    280,
+    120,
+    "Mirrormere"
+   ],
+   [
+    -200,
+    160,
+    "Mirrormere"
+   ],
+   [
+    80,
+    160,
+    "Mirrormere"
+   ],
+   [
+    360,
+    160,
+    "Mirrormere"
+   ],
+   [
+    40,
+    200,
+    "Mirrormere"
+   ],
+   [
+    320,
+    200,
+    "Mirrormere"
+   ],
+   [
+    0,
+    240,
+    "Mirrormere"
+   ],
+   [
+    280,
+    240,
+    "Mirrormere"
+   ],
+   [
+    40,
+    280,
+    "Mirrormere"
+   ],
+   [
+    320,
+    280,
+    "The crater rim"
+   ],
+   [
+    200,
+    320,
+    "The crater rim"
+   ]
+  ],
+  "start": {
+   "tris": 1823352,
+   "calls": 153,
+   "witches": 1029120
+  },
+  "start_no_witches": {
+   "tris": 499232,
+   "calls": 57,
+   "witches": 0
+  },
+  "air": {
+   "tris": 1635852,
+   "calls": 150,
+   "witches": 1029120
+  },
+  "secs_part0": 92,
+  "errors_part0": [],
+  "views": 120,
+  "mean": 2261161,
+  "calls_mean": 157,
+  "heaviest": [
+   {
+    "tris": 2705119,
+    "calls": 186,
+    "witches": 1029120,
+    "x": -480,
+    "z": -40,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2687060,
+    "calls": 180,
+    "witches": 1029120,
+    "x": -360,
+    "z": -120,
+    "yaw": 1.5708,
+    "where": "The crater rim",
+    "part": 0
+   },
+   {
+    "tris": 2686288,
+    "calls": 171,
+    "witches": 1029120,
+    "x": 280,
+    "z": 240,
+    "yaw": 4.71239,
+    "where": "Mirrormere",
+    "part": 1
+   }
+  ],
+  "lightest": {
+   "tris": 1534796,
+   "calls": 135,
+   "witches": 1029120,
+   "x": 0,
+   "z": -200,
+   "yaw": 3.14159,
+   "where": "Mirrormere",
+   "part": 0
+  },
+  "secs_part1": 107,
+  "errors_part1": []
+ }
+}

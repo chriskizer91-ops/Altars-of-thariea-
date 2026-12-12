@@ -1,5 +1,11 @@
 # Altars of Thariea: handoff for a fresh session (written Dec 11, 2026, night)
 
+> **Since this was written (Dec 11, night, the fresh session):** the workspace is set up as `docs/how-it-is-built.md`
+> says ("On a fresh machine"). Christopher chose Mirrormere as the next land (`docs/plans/mirrormere.md`; his words in
+> `docs/decisions.md`). **Mirrormere step 1, the land to walk, is built:** `build/mirrormere.html`, `game/mirrormere/`,
+> `tools/mirrormere/`, `tests/mirrormere/`, report and sheet in `docs/mirrormere/step-1/`. Home Isle's page is unchanged.
+> Next: his look at it on the Pixel, the three questions at the end of that report, then step 2 (the places, full size).
+
 For the next session that works on this game with Christopher. He asked for it on Dec 9: "I'm going to start a fresh
 session for more building of the land. So you will write a handoff document after we have figured out the rules
 situation and have it all locked in and decided." Read this, then `docs/decisions.md` (his words, newest first; where

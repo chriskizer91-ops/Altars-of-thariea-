@@ -1,0 +1,54 @@
+{
+"01-start": [
+208,
+-92
+],
+"02-lake-from-shore": [
+184,
+-60
+],
+"03-island": [
+49,
+3
+],
+"04-rim-from-below": [
+150,
+-190
+],
+"05-from-the-rim": [
+-164,
+-200
+],
+"06-swimming": [
+125,
+-45
+],
+"07-gliding": [
+147,
+-38
+],
+"08-pines": [
+164,
+186
+],
+"09-wind-at-border": [
+48,
+-320
+],
+"11-laptop-start": [
+208,
+-92
+],
+"12-laptop-lake-from-rim": [
+-164,
+-200
+],
+"13-laptop-far-land": [
+47,
+-320
+],
+"10-laptop-talk": [
+208,
+-93
+]
+}
