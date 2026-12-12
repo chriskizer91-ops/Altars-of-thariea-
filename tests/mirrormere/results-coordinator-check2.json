@@ -1,0 +1,98 @@
+{
+ "laptop_load_s": 7.7,
+ "start": {
+  "x": 199.8,
+  "z": -78,
+  "y": 12.83,
+  "water": 3,
+  "ground": true,
+  "swimming": false,
+  "where": "Mirrormere"
+ },
+ "straight_to_the_lodge": {
+  "reached": true,
+  "left_m": 2.9,
+  "at": [
+   282.4,
+   -53,
+   5.14
+  ],
+  "seconds": 13.4,
+  "jumps": 0,
+  "stuckSeconds": 0,
+  "swimSeconds": 0,
+  "standing": true,
+  "swimming": false,
+  "on_solid_floor": true,
+  "ground_under_m": 4.83,
+  "kore_gap_m": 4.4
+ },
+ "missing_plank": {
+  "stood_at": {
+   "x": 300,
+   "z": -71.9,
+   "y": 2.1,
+   "water": 3,
+   "ground": true,
+   "swimming": true,
+   "where": "The Mirror"
+  },
+  "back_to_shore": {
+   "reached": true,
+   "left_m": 2.9,
+   "at": [
+    278.2,
+    -61.1,
+    3.55
+   ],
+   "seconds": 5,
+   "jumps": 1,
+   "stuckSeconds": 0,
+   "swimSeconds": 0.4,
+   "standing": true,
+   "swimming": false,
+   "on_solid_floor": true,
+   "ground_under_m": 2.82
+  }
+ },
+ "jetty_walked_slowly": {
+  "seconds": 60,
+  "fell_in": null,
+  "left_m": 25.4
+ },
+ "moonleap_from_start_toward_island": {
+  "air_s": 15.7,
+  "glided_m": 229,
+  "left_to_island_m": 56,
+  "landed_swimming": true,
+  "landed_in": "The Mirror"
+ },
+ "to_the_dais": {
+  "reached": true,
+  "left_m": 1.3,
+  "at": [
+   44.4,
+   -0.2,
+   2.87
+  ],
+  "seconds": 12.9,
+  "jumps": 0,
+  "stuckSeconds": 0,
+  "swimSeconds": 11.2,
+  "standing": true,
+  "swimming": false,
+  "on_solid_floor": true,
+  "ground_under_m": 2.81,
+  "kore_gap_after_15s_m": 4.2,
+  "kore": {
+   "ground": true,
+   "swimming": false,
+   "y": 2.16
+  }
+ },
+ "laptop_errors": [],
+ "laptop_requests": [],
+ "phone_load_s": 5.8,
+ "phone_errors": [],
+ "phone_requests": []
+}

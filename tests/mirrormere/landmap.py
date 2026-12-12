@@ -5,7 +5,7 @@ import json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Mere
-SCR = '/home/claude/work/mirrormere-1/scratch'
+SCR = os.environ.get('ALTARS_SCRATCH', '/home/claude/work/mirrormere-1/scratch')      # (step 2: ALTARS_SCRATCH=/home/claude/work/mirrormere-2/scratch)
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 307        # samples a side over the 1.23 km frame (4 m apart)
 with Mere('phone', (480, 300)) as m:
     d = m.js('''(G) => { const W = __M().world, H = W.HALF, out = { h: [], w: [], f: [], r: [], s: [], i: [], sd: [], d: [] }, reg = W.edgeRegion;

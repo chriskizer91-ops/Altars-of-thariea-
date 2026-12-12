@@ -37,6 +37,7 @@ import { addUniforms, Mood } from '../shared/look.js';
 import { MereWorld } from './mere_world.js';      // Altars (Mirrormere): the land (Eleven Altars' Mirrormere at one third)
 import { merePlace } from './mere_place.js';
 import DATA from './mere_data.js';
+import { MereMarks } from './mere_marks.js';      // Altars (Mirrormere, step 2): the places, full size
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -110,8 +111,10 @@ async function start(preset) {
   world.curse = (x, z) => 0;
   await world.build(prog);
   await world.chapterLand(prog, preset);
-  // the solid shapes the witches stand on (Solids, as main.js): none yet (step 2's lodge and jetties go here)
+  // the solid shapes the witches stand on (Solids, as main.js). Altars (Mirrormere, step 2): the places hand theirs in
+  // as they are built (mere_marks.js: the lodge's floor, the jetties' decks, the dais, the pillars, the stones, ...)
   solids = new Solids();
+  marks = new MereMarks(scene, world, solids, Q, preset); await marks.build(prog);
   solids.build();
   await prog('Waking the witches', 0.95);
   parts = new Particles(scene, Q.bloom ? 6000 : 3000);
@@ -144,7 +147,7 @@ async function start(preset) {
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Mirrormere test',
     player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
-    getCap: () => S.cap, setCap, sea,      // Altars (Mirrormere): no landmarks yet (the panel says so)
+    getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop });      // Altars (Mirrormere): no growing switches yet
   { const ph = panelHash(); if (ph) PANEL.restore(ph); }
   toast('Mirrormere.', 3600);      // Altars (Mirrormere)

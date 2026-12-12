@@ -6,7 +6,7 @@ Copied from Home Isle's step-1 tests/home-isle/panel_run.py. Writes tests/mirror
 docs/mirrormere/step-1/screenshots/ (15-panel-frame-cap.jpg, 16-panel-results.jpg)."""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import Mere, OUT
+from drive import Mere, OUT, TAG
 HERE = os.path.dirname(os.path.abspath(__file__)); SH = os.path.join(OUT, 'screenshots')
 SPEED = float(sys.argv[1]) if len(sys.argv) > 1 else 0.06
 STATE = '''() => { const M = __M(); return { io: M.player.pos.toArray().map(v => Math.round(v * 100) / 100), kore: M.ally.pos.toArray().map(v => Math.round(v * 100) / 100),
@@ -20,7 +20,7 @@ with Mere('phone', (360, 640), touch=True, mobile=True) as m:
     res['cap_switch'] = m.js('''() => [...document.querySelectorAll('#tp .seg button[data-k="cap"]')].map(b => b.textContent + (b.classList.contains('on') ? ' (on)' : ''))''')
     print('cap switch', res['cap_switch'], flush=True)
     m.js('() => { document.querySelector(\'#tp .seg button[data-k="cap"]\').scrollIntoView(); }'); time.sleep(1.5)
-    m.pg.screenshot(path=os.path.join(SH, '15-panel-frame-cap.jpg'), type='jpeg', quality=88)
+    m.pg.screenshot(path=os.path.join(SH, ('x1' if TAG else '15') + '-panel-frame-cap.jpg'), type='jpeg', quality=88)
     m.js('() => { document.querySelector("#tpBody").scrollTop = 0; }')
     m.js(f'() => {{ __PANEL.speed = {SPEED}; }}')
     m.pg.tap('#tpGo'); t0 = time.time(); caps = set()
@@ -33,7 +33,7 @@ with Mere('phone', (360, 640), touch=True, mobile=True) as m:
     time.sleep(2.5)
     res['after'] = m.js(STATE); print('after', res['after'], flush=True)
     res['text'] = m.js('() => __PANEL.results && __PANEL.results.text'); print(res['text'])
-    m.pg.screenshot(path=os.path.join(SH, '16-panel-results.jpg'), type='jpeg', quality=88)
+    m.pg.screenshot(path=os.path.join(SH, ('x2' if TAG else '16') + '-panel-results.jpg'), type='jpeg', quality=88)
     res['put_back'] = res['after']['sw'] == res['before']['sw'] and res['after']['cap'] == res['before']['cap'] and not res['after']['hold'] and not res['after']['busy']
     res['title'] = m.js('() => (document.querySelector("#tp") || {}).innerText.split("\\n")[0]'); res['requests'] = m.requests[:5]; res['errors'] = m.errors[:10]; print('put back:', res['put_back'], 'cap during the test:', res['cap_during_test'], 'errors', m.errors[:5])
-res['when'] = time.strftime('%Y-%m-%d %H:%M'); json.dump(res, open(os.path.join(HERE, 'results-panel.json'), 'w'), indent=1)
+res['when'] = time.strftime('%Y-%m-%d %H:%M'); json.dump(res, open(os.path.join(HERE, 'results-panel' + TAG + '.json'), 'w'), indent=1)      # (step 2: ALTARS_STEP=step-2 writes results-panel-step2.json)

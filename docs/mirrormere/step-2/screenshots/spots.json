@@ -1,0 +1,106 @@
+{
+ "01-start": [
+  199.8,
+  -78
+ ],
+ "02-arch-across-water": [
+  109.2,
+  -32.7
+ ],
+ "03-lodge-first": [
+  284.6,
+  -64.3
+ ],
+ "04-lodge-close": [
+  282.9,
+  -55.8
+ ],
+ "05-lodge-from-lake": [
+  308.3,
+  -60.5
+ ],
+ "06-jetty-from-end": [
+  331.1,
+  -56.2
+ ],
+ "07-jetty-walking-out": [
+  290.8,
+  -67.4
+ ],
+ "08-altar-first": [
+  80.6,
+  -18.4
+ ],
+ "09-altar-close": [
+  43.7,
+  0.1
+ ],
+ "10-stones-first": [
+  -205.7,
+  117.3
+ ],
+ "11-stones-close": [
+  -191.5,
+  108.1
+ ],
+ "12-nest-first": [
+  -244.7,
+  49.9
+ ],
+ "13-nest-close": [
+  -246.6,
+  34
+ ],
+ "14-spring-first": [
+  137.7,
+  203.6
+ ],
+ "15-spring-close": [
+  135.7,
+  209.1
+ ],
+ "16-cairn-first": [
+  -456.7,
+  -9.6
+ ],
+ "17-cairn-close": [
+  -472.4,
+  -13.3
+ ],
+ "18-cairn-looking-out": [
+  114.2,
+  368.2
+ ],
+ "19-village-from-shore": [
+  396.7,
+  -102.5
+ ],
+ "20-village-swimming-over": [
+  323.7,
+  -144.2
+ ],
+ "21-village-from-air": [
+  345.7,
+  -138.3
+ ],
+ "22-altar-from-air": [
+  77.1,
+  -16.6
+ ],
+ "p1-start": [
+  199.8,
+  -78
+ ],
+ "p2-lodge-close": [
+  282.9,
+  -55.8
+ ],
+ "p3-altar-close": [
+  43.7,
+  0.1
+ ],
+ "p4-jetty-from-end": [
+  331.1,
+  -56.2
+ ]
+}

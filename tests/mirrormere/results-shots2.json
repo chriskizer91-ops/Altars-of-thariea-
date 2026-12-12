@@ -1,0 +1,423 @@
+{
+ "01-start": {
+  "tris": 1903314,
+  "calls": 177,
+  "at": [
+   199.8,
+   12.83,
+   -78
+  ],
+  "cam": [
+   205.4,
+   15.8,
+   -80.9
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "02-arch-across-water": {
+  "tris": 1662464,
+  "calls": 167,
+  "at": [
+   109.2,
+   2.1,
+   -32.7
+  ],
+  "cam": [
+   115,
+   4.2,
+   -35.6
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "03-lodge-first": {
+  "tris": 1936830,
+  "calls": 177,
+  "at": [
+   284.6,
+   3.55,
+   -64.3
+  ],
+  "cam": [
+   284.4,
+   5.7,
+   -70.7
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "04-lodge-close": {
+  "tris": 1775178,
+  "calls": 172,
+  "at": [
+   282.9,
+   5.23,
+   -55.8
+  ],
+  "cam": [
+   281,
+   8.1,
+   -61.9
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "05-lodge-from-lake": {
+  "tris": 1877838,
+  "calls": 192,
+  "at": [
+   308.3,
+   2.1,
+   -60.5
+  ],
+  "cam": [
+   314,
+   4.3,
+   -63.4
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "06-jetty-from-end": {
+  "tris": 1829530,
+  "calls": 199,
+  "at": [
+   331.1,
+   3.55,
+   -56.2
+  ],
+  "cam": [
+   336.8,
+   5.9,
+   -59.1
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "07-jetty-walking-out": {
+  "tris": 1673764,
+  "calls": 173,
+  "at": [
+   290.8,
+   3.55,
+   -67.4
+  ],
+  "cam": [
+   285.2,
+   6.7,
+   -64.6
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "08-altar-first": {
+  "tris": 1651800,
+  "calls": 167,
+  "at": [
+   80.6,
+   2.1,
+   -18.4
+  ],
+  "cam": [
+   86.4,
+   4.4,
+   -21.2
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "09-altar-close": {
+  "tris": 1650728,
+  "calls": 191,
+  "at": [
+   43.7,
+   2.87,
+   0.1
+  ],
+  "cam": [
+   37.9,
+   5.6,
+   2.9
+  ],
+  "where": "The drowned island",
+  "setting": "laptop"
+ },
+ "10-stones-first": {
+  "tris": 2061880,
+  "calls": 188,
+  "at": [
+   -205.7,
+   36.11,
+   117.3
+  ],
+  "cam": [
+   -211.6,
+   39.9,
+   120.1
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "11-stones-close": {
+  "tris": 2073313,
+  "calls": 156,
+  "at": [
+   -191.5,
+   28,
+   108.1
+  ],
+  "cam": [
+   -191.7,
+   31.1,
+   102.8
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "12-nest-first": {
+  "tris": 2216808,
+  "calls": 152,
+  "at": [
+   -244.7,
+   25.23,
+   49.9
+  ],
+  "cam": [
+   -243,
+   26.9,
+   56.2
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "13-nest-close": {
+  "tris": 1937427,
+  "calls": 148,
+  "at": [
+   -246.6,
+   27.72,
+   34
+  ],
+  "cam": [
+   -243.4,
+   31.3,
+   38.6
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "14-spring-first": {
+  "tris": 2424076,
+  "calls": 158,
+  "at": [
+   137.7,
+   50.79,
+   203.6
+  ],
+  "cam": [
+   139.4,
+   54.4,
+   197.6
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "15-spring-close": {
+  "tris": 2438066,
+  "calls": 159,
+  "at": [
+   135.7,
+   50.78,
+   209.1
+  ],
+  "cam": [
+   136.7,
+   54.2,
+   204
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "16-cairn-first": {
+  "tris": 2257306,
+  "calls": 136,
+  "at": [
+   -456.7,
+   128.19,
+   -9.6
+  ],
+  "cam": [
+   -450.3,
+   130.5,
+   -8.5
+  ],
+  "where": "The crater rim",
+  "setting": "laptop"
+ },
+ "17-cairn-close": {
+  "tris": 2226522,
+  "calls": 136,
+  "at": [
+   -472.4,
+   133.91,
+   -13.3
+  ],
+  "cam": [
+   -467,
+   136.3,
+   -13.3
+  ],
+  "where": "The crater rim",
+  "setting": "laptop"
+ },
+ "18-cairn-looking-out": {
+  "tris": 2592786,
+  "calls": 205,
+  "at": [
+   114.2,
+   66.94,
+   368.2
+  ],
+  "cam": [
+   115.4,
+   69.4,
+   374.6
+  ],
+  "where": "The crater rim",
+  "setting": "laptop"
+ },
+ "19-village-from-shore": {
+  "tris": 1999278,
+  "calls": 181,
+  "at": [
+   396.7,
+   41.62,
+   -102.5
+  ],
+  "cam": [
+   401.5,
+   46.3,
+   -99.1
+  ],
+  "where": "Mirrormere",
+  "setting": "laptop"
+ },
+ "20-village-swimming-over": {
+  "tris": 1478704,
+  "calls": 124,
+  "at": [
+   323.7,
+   2.1,
+   -144.2
+  ],
+  "cam": [
+   320.4,
+   8.3,
+   -142.5
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "21-village-from-air": {
+  "tris": 1517306,
+  "calls": 127,
+  "at": [
+   323.7,
+   2.1,
+   -144.2
+  ],
+  "cam": [
+   345.7,
+   33,
+   -138.3
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "22-altar-from-air": {
+  "tris": 244314,
+  "calls": 51,
+  "at": [
+   323.7,
+   2.1,
+   -144.2
+  ],
+  "cam": [
+   77.1,
+   29,
+   -16.6
+  ],
+  "where": "The Mirror",
+  "setting": "laptop"
+ },
+ "errors_laptop": [],
+ "requests_laptop": [],
+ "when": "2026-12-12 09:38",
+ "p1-start": {
+  "tris": 1577751,
+  "calls": 141,
+  "at": [
+   199.8,
+   12.83,
+   -78
+  ],
+  "cam": [
+   205.4,
+   15.8,
+   -80.9
+  ],
+  "where": "Mirrormere",
+  "setting": "phone"
+ },
+ "p2-lodge-close": {
+  "tris": 1579029,
+  "calls": 140,
+  "at": [
+   282.9,
+   5.23,
+   -55.8
+  ],
+  "cam": [
+   281,
+   8.1,
+   -61.9
+  ],
+  "where": "Mirrormere",
+  "setting": "phone"
+ },
+ "p3-altar-close": {
+  "tris": 1545513,
+  "calls": 159,
+  "at": [
+   43.7,
+   2.87,
+   0.1
+  ],
+  "cam": [
+   37.9,
+   5.6,
+   2.9
+  ],
+  "where": "The drowned island",
+  "setting": "phone"
+ },
+ "p4-jetty-from-end": {
+  "tris": 1589723,
+  "calls": 154,
+  "at": [
+   331.1,
+   3.55,
+   -56.2
+  ],
+  "cam": [
+   336.8,
+   5.9,
+   -59.1
+  ],
+  "where": "The Mirror",
+  "setting": "phone"
+ },
+ "errors_phone": [],
+ "requests_phone": []
+}

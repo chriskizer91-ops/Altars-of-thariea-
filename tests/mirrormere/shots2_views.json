@@ -1,0 +1,110 @@
+{
+ "laptop": [
+  {
+   "name": "01-start",
+   "start": true
+  },
+  {
+   "name": "02-arch-across-water",
+   "code": "I=D['P']['island']; x,z=along(I,D['start'],70); m.js(PUT,[x,z,I['x'],I['z'],0.08,6.5,None,1])"
+  },
+  {
+   "name": "03-lodge-first",
+   "code": "J=D['P']['jetties'][0]; L=D['P']['lodge']; x=J['x']+math.sin(J['yaw'])*7; z=J['z']+math.cos(J['yaw'])*7; m.js(PUT,[x,z,L['x'],L['z'],0.1,6.5,None,1])"
+  },
+  {
+   "name": "04-lodge-close",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],7.2,1.2); m.js(PUT,[x,z,L['x'],L['z']+0,0.2,6.5,None,-1])"
+  },
+  {
+   "name": "05-lodge-from-lake",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],0,26); m.js(PUT,[x,z,L['x'],L['z'],0.1,6.5,None,1])"
+  },
+  {
+   "name": "06-jetty-from-end",
+   "code": "J=D['P']['jetties'][1]; x=J['x']+math.sin(J['yaw'])*(J['len']-2.5); z=J['z']+math.cos(J['yaw'])*(J['len']-2.5); m.js(PUT,[x,z,0,0,0.12,6.5,J['yaw']+math.pi,1])"
+  },
+  {
+   "name": "07-jetty-walking-out",
+   "code": "J=D['P']['jetties'][0]; x=J['x']+math.sin(J['yaw'])*14; z=J['z']+math.cos(J['yaw'])*14; m.js(PUT,[x,z,0,0,0.25,6.5,J['yaw'],1])"
+  },
+  {
+   "name": "08-altar-first",
+   "code": "I=D['P']['island']; x,z=along(I,D['start'],38); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "09-altar-close",
+   "code": "I=D['P']['island']; x=I['x']+math.sin(I['face'])*3.3; z=I['z']+math.cos(I['face'])*3.3; m.js(PUT,[x,z,I['x'],I['z'],0.18,6.5,None,1])"
+  },
+  {
+   "name": "10-stones-first",
+   "code": "S=D['P']['stones']; I=D['P']['island']; x,z=side(S,S['yaw'],2,-15); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "11-stones-close",
+   "code": "S=D['P']['stones']; x,z=side(S,S['yaw'],4.2,1.8); m.js(PUT,[x,z,S['x'],S['z'],0.28,5.5,None,1])"
+  },
+  {
+   "name": "12-nest-first",
+   "code": "N=D['P']['nest']; y=m.js('([x,z]) => __M().world.h(x,z)',[N['x'],N['z']])+0.8; x,z=find(m,N,y,16,28,D['P']['stones'],True); m.js(PUT,[x,z,N['x'],N['z'],0.02,6.5,None,1])"
+  },
+  {
+   "name": "13-nest-close",
+   "code": "N=D['P']['nest']; y=m.js('([x,z]) => __M().world.h(x,z)',[N['x'],N['z']])+0.8; x,z=find(m,N,y,5,7,D['P']['stones'],True); m.js(PUT,[x,z,N['x'],N['z'],0.35,6.0,None,1])"
+  },
+  {
+   "name": "14-spring-first",
+   "code": "N=D['P']['spring']; y=m.js('([x,z]) => __M().world.h(x,z)',[N['x'],N['z']])+0.3; x,z=find(m,N,y,10,16,D['start'],True); m.js(PUT,[x,z,N['x'],N['z'],0.32,6.5,None,1])"
+  },
+  {
+   "name": "15-spring-close",
+   "code": "N=D['P']['spring']; y=m.js('([x,z]) => __M().world.h(x,z)',[N['x'],N['z']])+0.5; x,z=find(m,N,y,4.2,6,D['start'],True); m.js(PUT,[x,z,N['x'],N['z'],0.35,5.5,None,1])"
+  },
+  {
+   "name": "16-cairn-first",
+   "code": "C=D['P']['cairns'][0]; y=m.js('([x,z]) => __M().world.h(x,z)',[C['x'],C['z']])+1.5; x,z=find(m,C,y,15,26,D['P']['island'],True); m.js(PUT,[x,z,C['x'],C['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "17-cairn-close",
+   "code": "C=D['P']['cairns'][0]; y=m.js('([x,z]) => __M().world.h(x,z)',[C['x'],C['z']])+1.5; x,z=find(m,C,y,3.4,5,D['P']['island'],True); m.js(PUT,[x,z,C['x'],C['z'],0.15,5.5,None,1])"
+  },
+  {
+   "name": "18-cairn-looking-out",
+   "code": "C=D['P']['cairns'][2]; I=D['P']['island']; x,z=along(C,I,2.5); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "19-village-from-shore",
+   "code": "V=D['P']['village']; x,z=find(m,V,-1,30,90,D['start'],True); m.js(PUT,[x,z,V['x'],V['z'],0.4,6.5,None,1])"
+  },
+  {
+   "name": "20-village-swimming-over",
+   "code": "V=D['P']['village']; x,z=along(V,D['P']['island'],9); m.js(PUT,[x,z,V['x'],V['z'],0.9,6.0,None,1])"
+  },
+  {
+   "name": "21-village-from-air",
+   "code": "V=D['P']['village']; m.js(FREE,[[V['x']+14,3+30,V['z']+10],[V['x'],-1,V['z']]])"
+  },
+  {
+   "name": "22-altar-from-air",
+   "code": "I=D['P']['island']; x,z=along(I,D['start'],34); m.js(FREE,[[x,3+26,z],[I['x'],3,I['z']]])"
+  }
+ ],
+ "phone": [
+  {
+   "name": "p1-start",
+   "start": true
+  },
+  {
+   "name": "p2-lodge-close",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],7.2,1.2); m.js(PUT,[x,z,L['x'],L['z'],0.2,6.5,None,-1])"
+  },
+  {
+   "name": "p3-altar-close",
+   "code": "I=D['P']['island']; x=I['x']+math.sin(I['face'])*3.3; z=I['z']+math.cos(I['face'])*3.3; m.js(PUT,[x,z,I['x'],I['z'],0.18,6.5,None,1])"
+  },
+  {
+   "name": "p4-jetty-from-end",
+   "code": "J=D['P']['jetties'][1]; x=J['x']+math.sin(J['yaw'])*(J['len']-2.5); z=J['z']+math.cos(J['yaw'])*(J['len']-2.5); m.js(PUT,[x,z,0,0,0.12,6.5,J['yaw']+math.pi,1])"
+  }
+ ]
+}

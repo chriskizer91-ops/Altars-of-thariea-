@@ -6,7 +6,7 @@ land.npz and land.json), north up, with the border (the wind's line), the start,
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-SCR = '/home/claude/work/mirrormere-1/scratch/'
+SCR = os.environ.get('ALTARS_SCRATCH', '/home/claude/work/mirrormere-1/scratch').rstrip('/') + '/'      # (step 2: ALTARS_SCRATCH=/home/claude/work/mirrormere-2/scratch)
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 FONTB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 

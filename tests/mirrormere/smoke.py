@@ -6,7 +6,7 @@ Each: page errors, requests to the internet, what the screen shows. Writes tests
     python3 -I tests/mirrormere/smoke.py"""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import Mere, OUT
+from drive import Mere, OUT, TAG
 HERE = os.path.dirname(os.path.abspath(__file__)); R = {}
 SCREEN = '''() => ({ hud: !document.querySelector('#hud').classList.contains('gone'), touch: !document.querySelector('#touch').classList.contains('gone'),
   buttons: [...document.querySelectorAll('#hud button, #touch button')].filter(b => b.offsetParent).map(b => b.textContent), frames: __M().S.frame, cap: __M().S.cap,
@@ -23,4 +23,4 @@ with Mere('ultra', (960, 540)) as m:
     m.step(6); r = m.js('() => { const M = __M(); return { tris: M.renderer.info.render.triangles, calls: M.renderer.info.render.calls }; }')
     R['ultra'] = {'load_s': round(m.load, 1), 'start_view': r, 'errors': m.errors[:10], 'requests': m.requests[:10]}; print('ultra', R['ultra'], flush=True)
 R['when'] = time.strftime('%Y-%m-%d %H:%M')
-json.dump(R, open(os.path.join(HERE, 'results-smoke.json'), 'w'), indent=1)
+json.dump(R, open(os.path.join(HERE, 'results-smoke' + TAG + '.json'), 'w'), indent=1)      # (step 2: ALTARS_STEP=step-2 writes results-smoke-step2.json)
