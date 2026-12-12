@@ -5,6 +5,16 @@ proposal, not a decision, and does not belong here.
 
 ## December 12, 2026
 
+- **Reedbreath comes across (12:54).** Asked whether Reedbreath (breathing under water) comes across, since without
+  it the drowned village cannot really be seen or reached: "Yes, I think Reed breath for breathing underwater should
+  come across before or as you get to the drown village"
+- **Passes to make it look better: do them, from here to the end of the game (12:54).** Asked whether to start a look
+  pass on Mirrormere's land (cliff faces, steep banks and the haze) with an Opus 5.5 helper at high effort before step
+  3: "any extra work you think this needs as a pass? Go ahead and do you think it takes another pass to fix something
+  to make it look better? Always do that going forward as we finish this game" (As the coordinator reads it: the look
+  pass is approved, with whatever else the coordinator thinks it needs; and from now on, whenever the coordinator
+  thinks another pass would make something look better, it does the pass without asking first, and shows him before
+  and after.)
 - **The old growth, the corrupted old growth and the Colossus belong somewhere in this game (09:31).** "The ruin kit is
   being built in another session and I want to use the old growth forest and the corrupted old growth and the Colossus
   old growth models somewhere in my game I have actually already added them to a version of the thariea map but I would
