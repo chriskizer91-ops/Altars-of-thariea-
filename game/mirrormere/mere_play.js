@@ -116,6 +116,7 @@ async function start(preset) {
   solids = new Solids();
   marks = new MereMarks(scene, world, solids, Q, preset); await marks.build(prog);
   world.clearStartView(marks.start, marks.P.island);      // Altars (Mirrormere, look pass): the lake and the arch first
+  world.mirrorArch(marks.great);      // Altars (Mirrormere, look pass 2): the great altar's arch, for its reflection in the Mirror
   solids.build();
   await prog('Waking the witches', 0.95);
   parts = new Particles(scene, Q.bloom ? 6000 : 3000);
@@ -172,33 +173,42 @@ function thinGrass() {
 const HAZE = 0.5;
 function lookHaze() { U.uFogDensity.value *= HAZE; if (scene.fog) scene.fog.density = U.uFogDensity.value * 0.9; }
 
-// Altars (Mirrormere, look pass, Dec 12): the follow camera keeps out of trees. At the crater's edge the wind holds the
-// witches against the wall of pines, and the camera behind them stood inside a fir, so its branches filled the screen.
-// Each tree near the line from her head to the camera is taken as its crown's shape, measured from the tree models
-// (TREE_CROWN: how far the branches reach at a low height and at a high one, times the tree's size, and 0.7 m more so
-// the tips do not brush the lens); where the line first enters a crown the camera is drawn in to just before it (never nearer than a fifth
-// of the way). About 20 to 60 trees are looked at a frame, on the computer's side only: no drawing cost.
+// Altars (Mirrormere, look pass 2, Dec 12): a tree the camera stands inside is not drawn. Pass 1 drew the camera in to her
+// whenever the line from her head to the camera crossed any crown; in this pine forest that was nearly always (the camera
+// 1.5 m behind her in 107 of 160 forest views; switched off by the coordinator). This rule never moves the camera: only
+// when the camera itself is inside a crown is that one tree left out of the picture, and it comes back once the camera is
+// 1.5 m clear of it. Each crown's shape is measured from the tree models (TREE_CROWN: how far the branches reach at a
+// low height and at a high one, times the tree's size, and half a metre more for the needles' tips). The tree stays
+// solid to walk into (only the drawing leaves it out: the trees' lists are swapped back at once). Computer side only.
 const TREE_CROWN = { c_fir0: [4.8, 0, 0.3, 14.7], c_fir1: [4.4, 0, 0.3, 13.4], c_birch0: [4.5, 1.5, 7.0, 12], c_birch1: [4.5, 1.5, 7.0, 12], c_oak0: [5, 2.5, 5, 12], c_oak1: [5, 2.5, 5, 12], willow: [6.2, 0, 5.6, 7.5], cap: [3, 4, 3, 9], pine: [3.6, 1, 0.3, 14] };      // (pine: Eleven Altars' own, with the panel's old trees)
-function treeClear(a, b) {
-  const W = world, K = W.kinds, CELL = W.CELL, CN = W.CN, H0 = W.HALF, L = a.distanceTo(b); if (!K || L < 0.5) return 1;
-  let best = 1; const x0 = Math.min(a.x, b.x) - 8, x1 = Math.max(a.x, b.x) + 8, z0 = Math.min(a.z, b.z) - 8, z1 = Math.max(a.z, b.z) + 8;
-  const i0 = Math.max(0, Math.floor((x0 + H0) / CELL)), i1 = Math.min(CN - 1, Math.floor((x1 + H0) / CELL)), j0 = Math.max(0, Math.floor((z0 + H0) / CELL)), j1 = Math.min(CN - 1, Math.floor((z1 + H0) / CELL));
+const CAMTREE = { hidden: new Map(), sig: '', n: 0 };
+function camTrees(c) {
+  const W = world, K = W.kinds; if (!K) return;
+  if (S.noCamTrees) { if (CAMTREE.hidden.size) { CAMTREE.hidden = new Map(); CAMTREE.sig = ''; W.dirtyKinds = true; } return; }      // (a test switch: the rule off, for before-and-after pictures)
+  const CELL = W.CELL, CN = W.CN, H0 = W.HALF, ci = Math.floor((c.x + H0) / CELL), cj = Math.floor((c.z + H0) / CELL), want = new Map();
   for (const [name, [r0, y0, r1, y1]] of Object.entries(TREE_CROWN)) {
     const k = K[name]; if (!k || !k.cells) continue;
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) for (const idx of k.cells[j * CN + i]) {
-      const tx = k.pos[idx * 4], ty = k.pos[idx * 4 + 1], tz = k.pos[idx * 4 + 2], sc = k.pos[idx * 4 + 3];
-      if (tx < x0 || tx > x1 || tz < z0 || tz > z1) continue;
-      const yb = ty + y0 * sc, yt = ty + y1 * sc;
-      for (let t = 0.12; t <= 1.0001; t += 0.4 / L) {       // along the line, every 0.4 m, to the first point inside the crown
-        if (t >= best) break;
-        const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t, pz = a.z + (b.z - a.z) * t;
-        if (py > yt) continue;
-        const rr = (py < yb ? 0.5 : r0 + (r1 - r0) * (py - yb) / (yt - yb)) * sc + 0.7;
-        if ((px - tx) * (px - tx) + (pz - tz) * (pz - tz) < rr * rr) { best = Math.max(0, t - 0.5 / L); break; }
+    for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+      if (i < 0 || j < 0 || i >= CN || j >= CN) continue; const cell = j * CN + i;
+      for (const idx of k.cells[cell]) {
+        const P = k.pos, sc = P[idx * 4 + 3], dx = c.x - P[idx * 4], dz = c.z - P[idx * 4 + 2], d2 = dx * dx + dz * dz; if (d2 > 49 * sc * sc) continue;
+        const ty = P[idx * 4 + 1], yb = ty + y0 * sc, yt = ty + y1 * sc, key = name + ':' + idx, more = CAMTREE.hidden.has(key) ? 1.5 : 0;
+        if (c.y > yt + 0.3 + more || c.y < ty - 1) continue;
+        const rr = (c.y < yb ? 0.5 : r0 + (r1 - r0) * Math.min(1, Math.max(0, (c.y - yb) / (yt - yb)))) * sc + 0.5 + more;
+        if (d2 < rr * rr) want.set(key, { name, idx, cell });
       }
     }
   }
-  return best;
+  const sig = [...want.keys()].sort().join(',');
+  if (sig !== CAMTREE.sig) { CAMTREE.sig = sig; CAMTREE.hidden = want; CAMTREE.n++; W.dirtyKinds = true; }
+}
+// draw the trees as they are, without the ones the camera is inside (their lists are put back at once)
+function kindsWithout(fn) {
+  if (!CAMTREE.hidden.size) return fn();
+  const K = world.kinds, by = new Map(), keep = [];
+  for (const h of CAMTREE.hidden.values()) { const key = h.name + ':' + h.cell; if (!by.has(key)) by.set(key, { k: K[h.name], cell: h.cell, out: new Set() }); by.get(key).out.add(h.idx); }
+  for (const b of by.values()) { const a = b.k.cells[b.cell]; keep.push([b.k, b.cell, a]); b.k.cells[b.cell] = a.filter(i => !b.out.has(i)); }
+  try { return fn(); } finally { for (const [k, cell, a] of keep) k.cells[cell] = a; }
 }
 
 // ---------------------------------------------------------------- input
@@ -507,15 +517,14 @@ function frame(dt) {
   if (S.talk < 0.5) {
     for (let i = 1; i <= 12; i++) { const t = i / 12, px = tgt.x + (want2.x - tgt.x) * t, py = tgt.y + (want2.y - tgt.y) * t, pz = tgt.z + (want2.z - tgt.z) * t; if (py < world.h(px, pz) + 0.25) { want2.lerpVectors(tgt, want2, Math.max(0.15, (i - 1) / 12)); break; } }
     const cf = solids.clear(tgt, want2); if (cf < 1) want2.lerpVectors(tgt, want2, Math.max(0.12, cf));
-    // Altars (Mirrormere, look pass; the coordinator, Dec 12): the tree rule below is SWITCHED OFF. In a crater that is mostly
-    // pine forest almost every line from her head to the camera passes through some fir's crown, so it drew the camera in to
-    // 1.5 m behind her in 107 of 160 forest views (4 of 160 without it; tests/mirrormere/coordinator_check_look1.py). The
-    // border's branches are dealt with by the thinned strip of firs alone. treeClear is kept for a better rule later.
-    // { const tc = treeClear(tgt, want2); if (tc < 1) want2.lerpVectors(tgt, want2, Math.max(0.22, tc)); }
+    // Altars (Mirrormere, look pass; the coordinator, Dec 12): pass 1's tree rule (drawing the camera in) was switched off: in
+    // this pine forest it drew the camera to 1.5 m behind her in 107 of 160 forest views. Look pass 2 replaces it with a rule
+    // that never moves the camera (camTrees, below: a tree the camera stands inside is not drawn)
   }
   if (S.frame < 3 || S.snap) camera.position.copy(want2); else camera.position.lerp(want2, Math.min(1, dt * (S.talking ? 4 : 12)));
   camera.lookAt(look);
   if (S.freeCam) { camera.position.set(...S.freeCam.pos); camera.lookAt(...S.freeCam.look); }   // a fixed view, for pictures
+  camTrees(camera.position);      // Altars (Mirrormere, look pass 2): a tree the camera stands inside is not drawn
   world.sky.position.copy(camera.position);
   U.uCam.value.copy(camera.position); U.uPlayer.value.copy(player.pos); U.uAlly.value.copy(ally.pos);
   camera.updateMatrixWorld();
@@ -524,7 +533,7 @@ function frame(dt) {
   // Altars: a witch is drawn only when the camera can see her (MEASURE-SCENE.md: both were always drawn, 1.3 million)
   for (const w of [player, ally]) { wsph.center.set(w.pos.x, w.pos.y + 1, w.pos.z); wsph.radius = 2.4; showWitch(w.m, !S.hideWitches && w.faint <= 0 && !(PANEL && PANEL.hidden(w)) && (S.allWitches || frustum.intersectsSphere(wsph))); }
   { const t = PANEL ? NOW() : 0; world.updateTiles(camera, frustum); if (PANEL) { const t2 = NOW(); PANEL.mark('ground', t2 - t); t1 = t2; } }
-  if (camera.position.distanceTo(lastCam) > 1.2 || Math.abs(S.camYaw - lastYaw) > 0.03 || S.frame % 20 === 0 || S.snap || world.dirtyKinds) { world.dirtyKinds = false; world.updateKinds(camera, frustum); lastCam.copy(camera.position); lastYaw = S.camYaw; }
+  if (camera.position.distanceTo(lastCam) > 1.2 || Math.abs(S.camYaw - lastYaw) > 0.03 || S.frame % 20 === 0 || S.snap || world.dirtyKinds) { world.dirtyKinds = false; kindsWithout(() => world.updateKinds(camera, frustum)); lastCam.copy(camera.position); lastYaw = S.camYaw; }
   if (PANEL) { const t = NOW(); PANEL.mark('plants', t - t1); t1 = t; }
   if (marks) marks.update(dt, camera.position);       // Altars (step 2): which copy of each landmark, and its moving parts
   if (PANEL) { const t = NOW(); PANEL.mark('marks', t - t1); t1 = t; }
@@ -592,6 +601,6 @@ const ISLE = window.ISLE = {
   setCap: (v) => setCap(String(v)), get cap() { return S.cap; },
 };
 if (QS.has('test')) window.THREE_FOR_TESTS = THREE;      // (step 4: fight_view.py measures what the camera sees)
-window.__M = () => ({ S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, lessons, beasts: () => beasts, fight: () => fight, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
+window.__M = () => ({ camTrees: CAMTREE, S, world, player, ally, camera, renderer, scene, input, U, mood, solids, sea, marks, growth, cast, lessons, beasts: () => beasts, fight: () => fight, frame, setTalk, swap, Q, DATA, composer, thinGrass, PANEL, setWitchLevel,
   hud, moveName, PACE, setCap, loop: () => requestAnimationFrame(loop), dash, sendGust,
   park(x, z, yaw, pitch = 0.22, who = player) { who.pos.set(x, world.h(x, z), z); who.vy = 0; who.ground = true; who.soar = false; who.yaw = yaw; S.camYaw = yaw; S.camPitch = pitch; } });

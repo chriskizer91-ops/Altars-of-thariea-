@@ -55,46 +55,78 @@ export function merePlace(data, Q) {
         uTCliff: { value: tex(MTEX.cliff) }, uRockK: { value: LOOK.rockK }, uFarPine: { value: new THREE.Vector4(...LOOK.farPine) } },
       decl: 'uniform sampler2D uTGrass; uniform sampler2D uTForest; uniform sampler2D uTRock; uniform sampler2D uTDirt; uniform float uTGain; uniform sampler2D uTCliff; uniform float uRockK; uniform vec4 uFarPine; float mFace; float mFar; float mHol; vec3 mN;',
       glsl: `{ float vv=vivAt(vW.xz); vec2 q=vW.xz; float dc=distance(vW,uCam);
-        vec3 tg=mix(texture2D(uTGrass,q/4.).rgb,texture2D(uTGrass,q/17.+0.37).rgb,0.4)*vec3(0.9,1.0,0.72);
-        vec3 tf=texture2D(uTForest,q/3.4).rgb, td=texture2D(uTDirt,q/4.).rgb;
+        vec2 an=abs(n.xz); an=an*an; an=an*an; an/=an.x+an.y+1e-5;      // which way the ground faces, sharply (for pictures laid from the side)
+        // (pass 2) steep banks of grass and forest floor: their pictures are laid from the side too, not from above (from above
+        // they stretched into a smear down every bank). Only near: far off a bank is too small on the screen to smear
+        float st=smoothstep(0.9,0.74,n.y)*(1.-smoothstep(70.,110.,dc));
+        vec3 tg=vec3(0.), tf=vec3(0.);
+        if(st<0.999){ tg=mix(texture2D(uTGrass,q/4.).rgb,texture2D(uTGrass,q/17.+0.37).rgb,0.4); tf=texture2D(uTForest,q/3.4).rgb; }
+        if(st>0.001){ vec2 ux=vec2(vW.z,vW.y), uz=vec2(vW.x,vW.y);
+          tg=mix(tg,texture2D(uTGrass,ux/4.).rgb*an.x+texture2D(uTGrass,uz/4.).rgb*an.y,st);
+          tf=mix(tf,texture2D(uTForest,ux/3.4).rgb*an.x+texture2D(uTForest,uz/3.4).rgb*an.y,st); }
+        tg*=vec3(0.9,1.0,0.72);
+        vec3 td=b2.a>0.003?texture2D(uTDirt,q/4.).rgb:vec3(0.);
         vec3 cc=mix(tg,tf,smoothstep(0.25,0.85,b.g));
         // the slope over 12 m (the land's own heights): far off the rock follows it, not each small step of the ground
-        mN=n; mHol=0.; mFar=smoothstep(25.,90.,dc);
+        // (pass 2: from 18 m to 60 m, not 25 to 90: between them the ledges still showed as stripes)
+        mN=n; mHol=0.; mFar=smoothstep(18.,60.,dc);
         if(n.y<0.92){ vec2 e=vec2(6.,0.); vec4 hq=vec4(texture2D(uH,hmUV(q+e.xy)).r,texture2D(uH,hmUV(q-e.xy)).r,texture2D(uH,hmUV(q+e.yx)).r,texture2D(uH,hmUV(q-e.yx)).r);
           mN=normalize(vec3(hq.y-hq.x,12.,hq.w-hq.z)); mHol=dot(hq,vec4(0.25))-vW.y; }
-        float face=mix(smoothstep(0.80,0.50,n.y),smoothstep(0.78,0.5,mN.y),mFar); mFace=face;     // 0 on ledges and slopes, 1 on a face
+        float face=mix(smoothstep(0.84,0.58,n.y),smoothstep(0.78,0.5,mN.y),mFar); mFace=face;     // 0 on ledges and slopes, 1 on a face (pass 2: near, steep banks of earth turn to rock sooner: their grass smeared)
         float rk=max(b.a,face);
         if(rk>0.003){
-          vec3 tr=texture2D(uTRock,q/5.).rgb*vec3(0.8,0.8,0.68);           // mossy rock seen from above
+          vec3 tr=texture2D(uTRock,q/5.).rgb*vec3(0.78,0.8,0.74);           // mossy rock seen from above (pass 2: less warm: lit by the moon it read tan)
           float sy=vW.y+(vnoise(q*0.021)-0.5)*7.;                          // the layers' height, bent a little
-          vec2 an=abs(n.xz); an=an*an; an=an*an; an/=an.x+an.y+1e-5;      // which way the face turns, sharply
-          float hz=vW.x*an.y+vW.z*an.x;                                    // along the face
-          if(face>0.003){
+          // along the face: (pass 2) each pattern below is worked out along x and along z and blended by which way the face
+          // turns. Pass 1 used one blended number (x and z weighted), which jumped wherever the face turned a little: thin
+          // dark lines along the land's triangles
+          float hs=vW.x+vW.z;
+          float side=max(smoothstep(0.,0.5,face),st);
+          if(side>0.003){
             float wp=(vnoise(q*0.045+vW.y*0.02)-0.5)*4.;                   // bends the picture so a 60 m face does not repeat
-            vec3 fx=texture2D(uTCliff,vec2(vW.z+wp,vW.y)/7.).rgb, fz=texture2D(uTCliff,vec2(vW.x+wp,vW.y)/7.).rgb;
-            tr=mix(tr,fx*an.x+fz*an.y,smoothstep(0.,0.5,face)); }   // from the side as soon as the ground turns steep (from above it smeared)
+            vec3 cf=texture2D(uTCliff,vec2(vW.z+wp,vW.y)/7.).rgb*an.x+texture2D(uTCliff,vec2(vW.x+wp,vW.y)/7.).rgb*an.y;
+            // (pass 2) the same picture at a second, larger size, shifted, mixed in: the two sizes do not repeat together, so a
+            // 50 m face no longer shows the same rows over and over; and a much larger, soft pattern (made of
+            // soft noise, no picture read) gives the face its big shapes, lighter and darker over 10 to 40 m
+            vec2 o2=vec2(0.37,0.61)+wp*0.01;
+            cf=mix(cf,texture2D(uTCliff,vec2(vW.z,vW.y)/19.+o2).rgb*an.x+texture2D(uTCliff,vec2(vW.x,vW.y)/19.+o2).rgb*an.y,0.32);
+            cf*=min(0.62+1.3*(vnoise(vec2(vW.z*0.045,vW.y*0.06)+3.7)*an.x+vnoise(vec2(vW.x*0.045,vW.y*0.06)+3.7)*an.y)*(vnoise(vec2(vW.z*0.017,vW.y*0.025)+8.1)*an.x+vnoise(vec2(vW.x*0.017,vW.y*0.025)+8.1)*an.y),1.5);
+            // (pass 2) its brightest dabs (small white dashes on the ledges) taken down to a pale grey
+            float lc=dot(cf,vec3(0.3,0.5,0.2)); if(lc>0.075){ float l2=0.075+(lc-0.075)*0.4; cf=mix(cf*l2/lc,vec3(l2),smoothstep(0.075,0.15,lc)*0.5); }
+            tr=mix(tr,cf,side); }   // from the side as soon as the ground turns steep (from above it smeared)
           tr=mix(vec3(dot(tr,vec3(0.3,0.5,0.2))),tr,0.3);                       // Coven's rock pictures are painted violet-blue: greyer here, as stone
-          float layer=vnoise(vec2(sy*0.45,1.7))*0.65+vnoise(vec2(sy*1.9,5.3))*0.35;
-          float warm=smoothstep(0.25,0.8,vnoise(vec2(sy*0.06+hz*0.012,hz*0.004)+9.));
-          tr*=mix(vec3(0.88,0.9,1.0),vec3(1.12,0.98,0.82),warm)*(0.68+0.6*layer);     // layers, and a slow change of colour across a face
-          tr*=1.-0.42*smoothstep(0.58,0.86,vnoise(vec2(hz*0.11,sy*0.015)))*face;      // dark stains running down the faces
-          float damp=1.-smoothstep(wl+0.3,wl+2.+1.6*vnoise(vec2(hz*0.21,3.)),vW.y);
+          // (pass 2) the layers, the colour across a face and the stains stronger, and big bands across a wide face
+          float layer=vnoise(vec2(sy*0.45,1.7))*0.65+vnoise(vec2(sy*1.9,5.3))*0.35, band=vnoise(vec2(sy*0.09+hs*0.003,7.1));
+          float warm=smoothstep(0.2,0.8,vnoise(vec2(sy*0.06+hs*0.008,hs*0.003)+9.));
+          tr*=mix(vec3(0.85,0.89,1.0),vec3(1.12,0.99,0.84),warm)*(0.52+0.95*layer)*(0.7+0.6*band);     // layers, and a slow change of colour across a face
+          tr*=1.-0.55*smoothstep(0.55,0.85,vnoise(vec2(vW.z*0.08,sy*0.012))*an.x+vnoise(vec2(vW.x*0.08,sy*0.012)+4.4)*an.y)*face;      // dark stains running down the faces
+          float damp=1.-smoothstep(wl+0.3,wl+2.+1.6*(vnoise(vec2(vW.z*0.21,3.))*an.x+vnoise(vec2(vW.x*0.21,3.))*an.y),vW.y);
           tr=mix(tr,tr*vec3(0.36,0.42,0.36),damp);                                  // damp rock at the water line
           float ledge=smoothstep(0.42,0.82,n.y)*smoothstep(0.3,0.62,vnoise(q*0.35+vW.y*0.25))*(1.-damp)*(1.-mFar);
           vec3 moss=mix(tf,tg,0.45);
-          if(face>0.003&&ledge>0.003) moss=mix(moss,texture2D(uTForest,vec2(hz,vW.y)/3.4).rgb,smoothstep(0.,0.5,face));   // the moss picture from the side too
-          tr=mix(tr,moss*vec3(0.95,1.08,0.82)/uRockK,ledge*0.9);      // moss and grass on the ledges
+          tr=mix(tr,moss*vec3(0.95,1.08,0.82)/uRockK,ledge*0.9);      // moss and grass on the ledges (pass 2: their pictures are already from the side when steep)
           cc=mix(cc,tr*uRockK,rk); }
-        cc=mix(cc,mix(td*0.5,vec3(0.075,0.072,0.07),0.5),b2.a*0.85);             // sand and gravel: darker than Home Isle's (it shone pink at dusk)
+        // sand and gravel: darker than Home Isle's (it shone pink at dusk). (pass 2) and only where the ground is near flat: the
+        // region kit's sand reached up the banks of the south shore, which read pinkish lilac across the lake
+        float sa=b2.a*smoothstep(0.72,0.9,mN.y);
+        cc=mix(cc,mix(vec3(dot(td,vec3(0.3,0.5,0.2)))*0.5,vec3(0.075,0.072,0.07),0.5),sa*0.85);
         cc=mix(cc,cc*0.4,b2.r*0.55);
         cc=mix(cc,vec3(0.02,0.018,0.016),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
         cc*=uTGain*(0.85+0.3*n2);
-        cc=mix(cc,uFarPine.rgb,smoothstep(60.,240.,dc)*uFarPine.a*max(smoothstep(0.2,0.7,b.g),0.85)*(1.-0.6*smoothstep(0.6,0.42,mN.y))*(1.-0.5*b2.a));
-        cc*=1.-0.25*smoothstep(120.,420.,dc)*rk;      // far rock a little darker (across the lake it read as pale walls)   // far: the forest en masse
+        cc=mix(cc,uFarPine.rgb,smoothstep(60.,240.,dc)*uFarPine.a*max(smoothstep(0.2,0.7,b.g),0.85)*(1.-0.6*smoothstep(0.6,0.42,mN.y))*(1.-0.5*sa));
+        cc*=1.-0.35*smoothstep(110.,400.,dc)*rk;      // far rock darker (across the lake it read as pale walls)   // far: the forest en masse
         c=mix(cc,c,vv); }`,
       lit: `{ float flt=smoothstep(0.82,0.95,n.y);
         col-=pow(max(dot(reflect(-uMoonDir,n),v),0.),24.)*vec3(0.5,0.5,0.7)*wet*0.6*(1.-0.5*flt);     // the wet sheen: none on slopes and faces, half on near-flat wet ground (see above)
         if(mFar>0.001){ vec3 nl=normalize(mix(n,mN,mFar*0.85)); col=mix(col,c*(hemi(nl)*2.2+MOON*max(dot(nl,uMoonDir),0.)*1.6),mFar); }   // far: lit by the slope over 12 m
+        // (pass 2) far faces turned to the moon: the low moon lit them straight on and they stood pale against the dark slopes
+        // above them; at a distance they are taken down (their light and shade kept, so their shape still shows)
+        col*=1.-0.55*mFace*smoothstep(40.,220.,distance(vW,uCam))*smoothstep(0.05,0.55,dot(normalize(mix(n,mN,0.7)),uMoonDir));
+        // (pass 2) sharp ridges near by (where the ground 6 m round is more than about a metre lower: the crease beside the
+        // lodge, where its cut bank meets the bluff): the light follows the slope over 12 m a little, so the ridge reads as a
+        // rounded bank instead of a hard seam. Only the light: the ground itself is not moved
+        float rdg=smoothstep(0.6,2.5,-mHol)*(1.-mFar);
+        if(rdg>0.001){ vec3 nl=normalize(mix(n,mN,0.75)); col=mix(col,c*(hemi(nl)*2.2+MOON*max(dot(nl,uMoonDir),0.)*1.6),rdg); }
         col*=mix(1.,clamp(1.-mHol*0.08,0.5,1.12),mFace); }`,
     },
     // Eleven Altars' own start search (region.js spawnSpot), at one third: its search reaches 260 m round the cut's start

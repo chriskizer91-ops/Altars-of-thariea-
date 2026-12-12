@@ -1,0 +1,59 @@
+{
+ "speed": 0.06,
+ "setting": "laptop",
+ "before": {
+  "io": [
+   199.75,
+   12.83,
+   -78.05
+  ],
+  "kore": [
+   199.04,
+   12.83,
+   -78.1
+  ],
+  "sw": "{\"witches\":\"full\",\"other\":\"shown\",\"lamps\":\"on\",\"pose\":\"on\",\"cloth\":\"on\",\"veil\":\"on\",\"chains\":\"on\",\"trees\":\"new\",\"grass\":\"on\",\"small\":\"on\",\"stones\":\"on\",\"water\":\"on\",\"marks\":\"on\",\"cap\":\"off\",\"haze\":\"on\",\"sky\":\"full\",\"bloom\":\"on\",\"fireflies\":\"on\",\"sparks\":\"on\",\"copy\":\"on\",\"sharp\":\"1\",\"view\":\"normal\"}",
+  "cap": "off",
+  "hold": false,
+  "busy": false,
+  "glide": false,
+  "level": "full",
+  "pr": 1,
+  "sky": true
+ },
+ "cap_switch": [
+  "Smooth 30",
+  "Up to 60",
+  "No cap (on)"
+ ],
+ "seconds": 207.7,
+ "cap_during_test": [
+  "off"
+ ],
+ "after": {
+  "io": [
+   199.75,
+   12.83,
+   -78.05
+  ],
+  "kore": [
+   200.33,
+   12.83,
+   -80.16
+  ],
+  "sw": "{\"witches\":\"full\",\"other\":\"shown\",\"lamps\":\"on\",\"pose\":\"on\",\"cloth\":\"on\",\"veil\":\"on\",\"chains\":\"on\",\"trees\":\"new\",\"grass\":\"on\",\"small\":\"on\",\"stones\":\"on\",\"water\":\"on\",\"marks\":\"on\",\"cap\":\"off\",\"haze\":\"on\",\"sky\":\"full\",\"bloom\":\"on\",\"fireflies\":\"on\",\"sparks\":\"on\",\"copy\":\"on\",\"sharp\":\"1\",\"view\":\"normal\"}",
+  "cap": "off",
+  "hold": false,
+  "busy": false,
+  "glide": false,
+  "level": "full",
+  "pr": 1,
+  "sky": true
+ },
+ "text": "Mirrormere test \u00b7 Laptop setting \u00b7 Dec 12 17:14 \u00b7 200, -78 \u00b7 Mirrormere \u00b7 screen 1280x720 at 1x \u00b7 213 s\nAll switches as normal before the test.\n\nSTANDING (gain = frames a second more than \"as it is\"; ms are a frame's average)\nSwitched off                     fps   gain  think   draw   rest   chip    tris calls\nAs it is (nothing off)           0.8           8.3   10.3   1241   1225   1.91M   178\nSharpness half                   1.6   +0.8   42.4    8.6    585    604   1.91M   178\nSharpness 3/4                    1.2   +0.4   11.3    4.6    838    830   1.91M   178\nTrees off                        1.1   +0.3    9.9    4.0    921    913   1.87M   165\nBoth witches hidden              1.0   +0.2    0.3    1.9    956    944    585K    82\nWitches at the light level       1.0   +0.2   11.9    7.0   1030   1013    732K   171\nLast copy skipped                0.9   +0.1   10.9    4.9   1156   1128   1.91M   164\nAll their motion frozen          0.8   +0.1    0.3    3.2   1174   1164   1.91M   178\nPlain sky                        0.8   +0.1   11.4    4.7   1164   1157   1.91M   178\nFireflies off                    0.8   +0.1   10.7    4.6   1165   1157   1.91M   177\nGrass off                        0.8   +0.0   10.8    4.9   1170   1163   1.66M   176\nView distance short              0.8   +0.0   11.4    8.0   1169   1156   1.87M   173\nWater off                        0.8   +0.0   10.4    4.7   1174   1168   1.91M   177\nSparks off                       0.8   +0.0   10.5    4.5   1176   1169   1.91M   177\nHaze off                         0.8   +0.0   10.9    5.0   1179   1171   1.91M   178\nRocks and crystals off           0.8   +0.0   10.3    4.8   1184   1178   1.90M   175\nKore's face veil off             0.8   +0.0    5.4    3.6   1204   1187   1.88M   172\nFlowers and small plants off     0.8   +0.0   10.4    4.4   1204   1197   1.88M   172\nKore's cloth frozen              0.8   +0.0    4.2    3.1   1223   1191   1.91M   178\nGlow off                         0.8   +0.0   11.5    5.0   1221   1213   1.91M   165\nTheir lamps off                  0.8   +0.0   14.5    4.4   1222   1200   1.91M   178\nIo's hair and skirt frozen       0.8   +0.0    8.0    4.0   1237   1203   1.91M   178\nLandmarks off                    0.8   -0.0   10.5   13.0   1251   1243   1.91M   164\nKore's cloth the OLD way         0.8   -0.0   60.0   12.6   1242   1216   1.91M   178\nThe other witch hidden           0.7   -0.1    1.4    2.5   1392   1087   1.18M   126\nAs it is, again                  0.8          12.3    4.8   1213   1206   1.91M   178\n\nThinking 8.3 ms a frame: witches posing 8.1 (Kore's cloth 3.7, veil 2.6, springs 0.0; Io's hair and skirt 0.7), witches moving 0.0, ground and grass 0.1, placing trees and plants 0.0, landmarks 0.0, altars and growing 0.0, sparks 0.0, camera and light 0.1.\n\nGLIDING in a slow circle\nSwitched off                     fps   gain  think   draw   rest   chip    tris calls\nAs it is (nothing off)           0.7          15.0   60.2   1354   1342   2.14M   181\nSharpness half                   1.5   +0.8   11.8    9.3    627    622   1.61M   155\nTrees off                        1.0   +0.3    9.9    7.1   1011   1003   1.67M   172\nBoth witches hidden              0.9   +0.2    4.0    3.5   1067   1047    744K    93\nWitches at the light level       0.9   +0.2   12.8   10.1   1152   1144    860K   188\nLast copy skipped                0.8   +0.1   13.7    4.9   1173   1163   1.63M   147\nGrass off                        0.8   +0.1   11.1    4.7   1188   1178   1.53M   175\nIo's hair and skirt frozen       0.8   +0.1   10.8    5.3   1200   1191   1.76M   185\nKore's face veil off             0.8   +0.1    8.6    5.0   1217   1209   1.80M   180\nLandmarks off                    0.8   +0.1   12.0    6.1   1218   1212   1.63M   142\nThe other witch hidden           0.8   +0.1    5.7   14.3   1234   1219   1.30M   139\nView distance short              0.8   +0.1   10.8   12.8   1245   1240   1.57M   151\nKore's cloth frozen              0.8   +0.1    9.5   13.3   1287   1280   1.96M   189\nKore's cloth the OLD way         0.8   +0.1   61.2   14.4   1243   1236   1.88M   189\nAll their motion frozen          0.8   +0.1    3.3    5.6   1323   1316   1.96M   190\nAs it is, again                  0.8          11.6    5.1   1199   1191   1.58M   148\n\nThinking 15.0 ms a frame: witches posing 11.1 (Kore's cloth 4.1, veil 2.7, springs 0.1; Io's hair and skirt 3.3), witches moving 0.1, ground and grass 0.1, placing trees and plants 3.4, landmarks 0.1, altars and growing 0.0, sparks 0.0, camera and light 0.1.\n\nThe graphics chip's own time was readable on this device: \"chip\", ms a frame.\n",
+ "put_back": true,
+ "title": "Test panel",
+ "requests": [],
+ "errors": [],
+ "when": "2026-12-12 17:15"
+}
