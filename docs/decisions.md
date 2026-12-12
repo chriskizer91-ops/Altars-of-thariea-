@@ -5,6 +5,12 @@ proposal, not a decision, and does not belong here.
 
 ## December 11, 2026
 
+- **Four settings for the level gate bosses (18:34).** Asked whether to make the wraith a quarter stronger: "If we can
+  make it so the level gate bosses have four settings and you can pick at each level but if you only have done easy to
+  a point it stays easy and if you chose medium or hard you can continue at that difficulty or lower and crazy is the
+  hardest and virtually impossible to beat the final boss" (As the coordinator reads it, to be confirmed by him when he
+  plays: easy, medium, hard and crazy; the player picks at each land's gate boss; the pick can stay the same or go
+  lower than what the earlier bosses were beaten at, never higher. Everything else about it is a proposal.)
 - **Fight balance, and virtual play testers (14:01).** Told the Blight Wraith was won with four taps: "Yes fight
   balancing is extremely important I want the game to be playable there should be scripts for virtual play testers"
 
