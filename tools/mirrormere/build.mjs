@@ -22,13 +22,16 @@ const REPO = path.resolve(HERE, '..', '..');
 const SHARED = path.join(REPO, 'game', 'shared'), LAND = path.join(REPO, 'game', 'mirrormere');
 const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
-const OUT = path.join(REPO, 'build', 'mirrormere.html');
+const OUT = process.env.MERE_OUT || path.join(REPO, 'build', 'mirrormere.html');      // Altars (Mirrormere, look pass): MERE_OUT builds a test copy elsewhere
 const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
 const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
 const { patchCloth } = await import(path.join(SHARED, 'cloth_patches.mjs'));
 const { patchPanel } = await import(path.join(SHARED, 'panel_patches.mjs'));
 if (!fs.existsSync(path.join(WORK, 'gen', 'meadow_tex.js'))) execFileSync('python3', ['-I', path.join(SHARED, 'make_tex.py'), path.join(WORK, 'gen', 'meadow_tex.js')], { stdio: 'inherit' });
+// Altars (Mirrormere, look pass): Coven's cliff picture for the rock faces (tools/mirrormere/make_tex.py), made once into the work folder
+const MTEX = path.join('/home/claude/work/mirrormere-1', 'gen', 'mere_tex.js');
+if (!fs.existsSync(MTEX)) execFileSync('python3', ['-I', path.join(HERE, 'make_tex.py'), MTEX], { stdio: 'inherit' });
 if (!fs.existsSync(path.join(LAND, 'mere_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_mirrormere.py')], { stdio: 'inherit' });
 
 // Altars (Mirrormere): the far land's reach (edges/farland.js makeMesh), from the options it is given
@@ -40,6 +43,7 @@ const plugin = {
     b.onResolve({ filter: /^ea\// }, (a) => ({ path: path.join(EA, a.path.slice(3)) }));
     b.onResolve({ filter: /^coven\// }, (a) => ({ path: path.join(WORK, 'coven', a.path.slice(6)) }));
     b.onResolve({ filter: /^\.\/meadow_tex\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'meadow_tex.js') }));
+    b.onResolve({ filter: /^\.\/mere_tex\.js$/ }, () => ({ path: MTEX }));
     const once = (s, from, to, f) => { const n = s.split(from).length - 1; if (n !== 1) throw new Error(f + ': expected once, found ' + n + ': ' + from.slice(0, 60)); return s.replace(from, () => to); };
     const byFile = {}; for (const [f, a, c] of PATCHES) (byFile[f] = byFile[f] || []).push([a, c]);
     b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks|creatures|entity)\.js$/ }, (a) => {

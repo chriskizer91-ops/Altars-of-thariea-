@@ -1,0 +1,91 @@
+{
+ "about": "Mirrormere look pass 1 (Dec 12, 2026): the fixed views taken before and after (tests/mirrormere/look_shots.py). Laptop: 1280 x 720. Phone: 412 x 915, touch. Each 'code' puts Io (and Kore beside her) at a spot and turns the game's own follow camera; nothing here depends on what the pass changes.",
+ "laptop": [
+  {
+   "name": "L01-start",
+   "start": true
+  },
+  {
+   "name": "L02-lodge-and-bank-from-north-jetty",
+   "code": "J=D['P']['jetties'][0]; L=D['P']['lodge']; x=J['x']+math.sin(J['yaw'])*7; z=J['z']+math.cos(J['yaw'])*7; m.js(PUT,[x,z,L['x'],L['z'],0.1,6.5,None,1])"
+  },
+  {
+   "name": "L03-lodge-from-lake",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],0,26); m.js(PUT,[x,z,L['x'],L['z'],0.1,6.5,None,1])"
+  },
+  {
+   "name": "L04-inside-lodge-at-bank",
+   "code": "L=D['P']['lodge']; m.js(PUT,[282.4,-53.0,0,0,0.2,6.5,L['yaw']+math.pi,1])"
+  },
+  {
+   "name": "L05-north-arm-cliffs-from-start",
+   "code": "s=D['start']; m.js(PUT,[s['x'],s['z'],0,0,0.12,6.5,D['openView'],1])"
+  },
+  {
+   "name": "L06-cliff-face-from-10m",
+   "code": "m.js(PUT,[148,-254,0,0,0.05,6.5,9*math.pi/8,1])"
+  },
+  {
+   "name": "L07-cliff-from-water-at-its-foot",
+   "code": "m.js(PUT,[16-0.38*5,-266-0.92*5,0,0,-0.25,6.5,9*math.pi/8,1])"
+  },
+  {
+   "name": "L08-far-shore-from-island-north",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,math.pi,1])"
+  },
+  {
+   "name": "L09-far-shore-from-island-east",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,math.pi/2,1])"
+  },
+  {
+   "name": "L10-far-shore-from-island-south",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,0,1])"
+  },
+  {
+   "name": "L11-far-shore-from-island-west",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,-math.pi/2,1])"
+  },
+  {
+   "name": "L12-standing-stones-to-island",
+   "code": "S=D['P']['stones']; I=D['P']['island']; x,z=side(S,S['yaw'],2,-15); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "L13-cairn-1-across-crater",
+   "code": "C=D['P']['cairns'][0]; I=D['P']['island']; x,z=along(C,I,2.5); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "L14-landing-beach",
+   "code": "Ld=D['landing']; x=Ld['x']-Ld['out']['x']*14; z=Ld['z']-Ld['out']['z']*14; m.js(PUT,[x,z,Ld['x']+Ld['out']['x']*10,Ld['z']+Ld['out']['z']*10,0.18,6.5,None,1])"
+  },
+  {
+   "name": "L15-west-border",
+   "code": "b=D['westBorder']; m.js(PUT,[b[0],b[1],0,0,0.22,6.5,-math.pi/2,1])"
+  },
+  {
+   "name": "L16-glare-island-toward-moon",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x']+3,I['z']-10,0,0,0.12,6.5,0.293,1])"
+  },
+  {
+   "name": "L17-jetty-end-looking-back",
+   "code": "J=D['P']['jetties'][1]; x=J['x']+math.sin(J['yaw'])*(J['len']-2.5); z=J['z']+math.cos(J['yaw'])*(J['len']-2.5); m.js(PUT,[x,z,0,0,0.12,6.5,J['yaw']+math.pi,1])"
+  }
+ ],
+ "phone": [
+  {
+   "name": "P1-start",
+   "start": true
+  },
+  {
+   "name": "P2-lodge-close",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],7.2,1.2); m.js(PUT,[x,z,L['x'],L['z'],0.2,6.5,None,-1])"
+  },
+  {
+   "name": "P3-far-shore-from-island-north",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,math.pi,1])"
+  },
+  {
+   "name": "P4-west-border",
+   "code": "b=D['westBorder']; m.js(PUT,[b[0],b[1],0,0,0.22,6.5,-math.pi/2,1])"
+  }
+ ]
+}

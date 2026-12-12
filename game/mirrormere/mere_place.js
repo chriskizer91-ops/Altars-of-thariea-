@@ -14,31 +14,88 @@
 // Altars: everything here is new for Mirrormere unless it says it is Home Isle's or Eleven Altars'.
 import * as THREE from 'three';
 import TEX from './meadow_tex.js';
+import MTEX from './mere_tex.js';      // Altars (Mirrormere, look pass): Coven's cliff picture (tools/mirrormere/make_tex.py)
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
 import { noise, smooth } from 'ea/noise.js';
 import { WALL } from 'ea/regions/region.js';
+import { rockLODs } from 'ea/geo.js';      // Altars (Mirrormere, look pass): Eleven Altars' own rock, as rubble
+
+// Altars (Mirrormere, look pass): the look's numbers, in one place. rockK: how bright rock is painted against Home Isle's
+// ground (1 = as Home Isle). farPine: the colour the forest floor takes far off, and how much (a).
+export const LOOK = { rockK: 0.5, farPine: [0.022, 0.032, 0.036, 0.8] };
 
 export function merePlace(data, Q) {
   const tex = (uri) => { const t = new THREE.TextureLoader().load(uri); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const k = data.scale.k, WL0 = data.scale.eaWL;
   const full = { len: (m) => m / k, h: (h) => (h - WL0) / k + WL0, x: (x) => x / k, z: (z) => -z / k };      // back to Eleven Altars' own metres (its z is north)
   return {
-    // Home Isle's: Coven's own painted ground (isle_place.js terrain, without its cave's shade)
+    // Home Isle's: Coven's own painted ground (isle_place.js terrain, without its cave's shade).
+    // Altars (Mirrormere, look pass, Dec 12): this crater is mostly steep rock, which Home Isle's ground was not made for.
+    // What changed here, and why (each piece is costed in docs/mirrormere/look-1/REPORT.md):
+    //   - rock faces wear Coven's own cliff picture ("Grey rock cliff face", the one Coven lays on its cliffs), laid from
+    //     the side only and blended sharply by which way the face turns, so it is never smeared down a slope; the mossy
+    //     rock picture stays for rock seen from above (outcrops, ledge tops). Flat ground reads one rock picture, not three
+    //   - the stone is layered: bands that follow the height (bent a little, so they are not ruled lines), a slow change
+    //     of colour across a face, dark stains running down, damp dark rock at the water line, moss and grass on every
+    //     ledge where the face turns flatter
+    //   - rock is painted darker than Home Isle's ground (uRockK): Home Isle's brightness (uTGain) was set for grass on
+    //     flat ground; on a face turned toward the low moon the same brightness went past white (the pale streaks)
+    //   - far off, the forest floor under the pines darkens toward the pines' own colour (seen from across the lake the
+    //     slope reads as forest, not as pale ground with trees hanging on it)
+    //   - the slope over 12 m is read from the land's own heights (four reads, only where the ground is not near flat);
+    //     from 25 m out to 90 m, the rock and the light follow it instead of each small step, so a ledged slope seen
+    //     across the lake no longer reads as stripes of rock and moss; close up each ledge still shows
+    //   - sand and gravel at the beaches darker (painted at Home Isle's brightness they shone pink at dusk)
+    //   - lit (after the light): the region kit's wet sheen (a shine of the moon off wet banks and stream beds) is kept to
+    //     near-flat ground, at half its strength (on the wet beach it shone white). On the faces the stream beds run down the gullies, and the sheen threw the moon down at anyone
+    //     below: long pale streaks down every face turned toward the moon, brightest seen from the water. That was their
+    //     cause. And hollows between the rock's ribs are darker, ribs a little lighter (from the same four height reads)
     terrain: {
-      uniforms: { uTGrass: { value: tex(TEX.grass) }, uTForest: { value: tex(TEX.forest) }, uTRock: { value: tex(TEX.rock) }, uTDirt: { value: tex(TEX.dirt) }, uTGain: { value: 4.2 } },
-      decl: 'uniform sampler2D uTGrass; uniform sampler2D uTForest; uniform sampler2D uTRock; uniform sampler2D uTDirt; uniform float uTGain;',
-      glsl: `{ float vv=vivAt(vW.xz); vec2 q=vW.xz;
+      uniforms: { uTGrass: { value: tex(TEX.grass) }, uTForest: { value: tex(TEX.forest) }, uTRock: { value: tex(TEX.rock) }, uTDirt: { value: tex(TEX.dirt) }, uTGain: { value: 4.2 },
+        uTCliff: { value: tex(MTEX.cliff) }, uRockK: { value: LOOK.rockK }, uFarPine: { value: new THREE.Vector4(...LOOK.farPine) } },
+      decl: 'uniform sampler2D uTGrass; uniform sampler2D uTForest; uniform sampler2D uTRock; uniform sampler2D uTDirt; uniform float uTGain; uniform sampler2D uTCliff; uniform float uRockK; uniform vec4 uFarPine; float mFace; float mFar; float mHol; vec3 mN;',
+      glsl: `{ float vv=vivAt(vW.xz); vec2 q=vW.xz; float dc=distance(vW,uCam);
         vec3 tg=mix(texture2D(uTGrass,q/4.).rgb,texture2D(uTGrass,q/17.+0.37).rgb,0.4)*vec3(0.9,1.0,0.72);
-        vec3 tf=texture2D(uTForest,q/3.4).rgb, tr=texture2D(uTRock,q/5.).rgb, td=texture2D(uTDirt,q/4.).rgb;
+        vec3 tf=texture2D(uTForest,q/3.4).rgb, td=texture2D(uTDirt,q/4.).rgb;
         vec3 cc=mix(tg,tf,smoothstep(0.25,0.85,b.g));
-        { vec3 an=abs(n); an/=an.x+an.y+an.z;                   // Altars (Mirrormere): the rock picture wrapped onto steep faces from the side, as well as from above
-          tr=tr*an.y+texture2D(uTRock,vW.zy/5.).rgb*an.x+texture2D(uTRock,vW.xy/5.).rgb*an.z; }
-        cc=mix(cc,tr*vec3(0.8,0.8,0.68),max(b.a,smoothstep(0.6,0.4,n.y)));
-        cc=mix(cc,mix(td,vec3(0.16,0.14,0.11),0.5),b2.a*0.85);
+        // the slope over 12 m (the land's own heights): far off the rock follows it, not each small step of the ground
+        mN=n; mHol=0.; mFar=smoothstep(25.,90.,dc);
+        if(n.y<0.92){ vec2 e=vec2(6.,0.); vec4 hq=vec4(texture2D(uH,hmUV(q+e.xy)).r,texture2D(uH,hmUV(q-e.xy)).r,texture2D(uH,hmUV(q+e.yx)).r,texture2D(uH,hmUV(q-e.yx)).r);
+          mN=normalize(vec3(hq.y-hq.x,12.,hq.w-hq.z)); mHol=dot(hq,vec4(0.25))-vW.y; }
+        float face=mix(smoothstep(0.80,0.50,n.y),smoothstep(0.78,0.5,mN.y),mFar); mFace=face;     // 0 on ledges and slopes, 1 on a face
+        float rk=max(b.a,face);
+        if(rk>0.003){
+          vec3 tr=texture2D(uTRock,q/5.).rgb*vec3(0.8,0.8,0.68);           // mossy rock seen from above
+          float sy=vW.y+(vnoise(q*0.021)-0.5)*7.;                          // the layers' height, bent a little
+          vec2 an=abs(n.xz); an=an*an; an=an*an; an/=an.x+an.y+1e-5;      // which way the face turns, sharply
+          float hz=vW.x*an.y+vW.z*an.x;                                    // along the face
+          if(face>0.003){
+            float wp=(vnoise(q*0.045+vW.y*0.02)-0.5)*4.;                   // bends the picture so a 60 m face does not repeat
+            vec3 fx=texture2D(uTCliff,vec2(vW.z+wp,vW.y)/7.).rgb, fz=texture2D(uTCliff,vec2(vW.x+wp,vW.y)/7.).rgb;
+            tr=mix(tr,fx*an.x+fz*an.y,smoothstep(0.,0.5,face)); }   // from the side as soon as the ground turns steep (from above it smeared)
+          tr=mix(vec3(dot(tr,vec3(0.3,0.5,0.2))),tr,0.3);                       // Coven's rock pictures are painted violet-blue: greyer here, as stone
+          float layer=vnoise(vec2(sy*0.45,1.7))*0.65+vnoise(vec2(sy*1.9,5.3))*0.35;
+          float warm=smoothstep(0.25,0.8,vnoise(vec2(sy*0.06+hz*0.012,hz*0.004)+9.));
+          tr*=mix(vec3(0.88,0.9,1.0),vec3(1.12,0.98,0.82),warm)*(0.68+0.6*layer);     // layers, and a slow change of colour across a face
+          tr*=1.-0.42*smoothstep(0.58,0.86,vnoise(vec2(hz*0.11,sy*0.015)))*face;      // dark stains running down the faces
+          float damp=1.-smoothstep(wl+0.3,wl+2.+1.6*vnoise(vec2(hz*0.21,3.)),vW.y);
+          tr=mix(tr,tr*vec3(0.36,0.42,0.36),damp);                                  // damp rock at the water line
+          float ledge=smoothstep(0.42,0.82,n.y)*smoothstep(0.3,0.62,vnoise(q*0.35+vW.y*0.25))*(1.-damp)*(1.-mFar);
+          vec3 moss=mix(tf,tg,0.45);
+          if(face>0.003&&ledge>0.003) moss=mix(moss,texture2D(uTForest,vec2(hz,vW.y)/3.4).rgb,smoothstep(0.,0.5,face));   // the moss picture from the side too
+          tr=mix(tr,moss*vec3(0.95,1.08,0.82)/uRockK,ledge*0.9);      // moss and grass on the ledges
+          cc=mix(cc,tr*uRockK,rk); }
+        cc=mix(cc,mix(td*0.5,vec3(0.075,0.072,0.07),0.5),b2.a*0.85);             // sand and gravel: darker than Home Isle's (it shone pink at dusk)
         cc=mix(cc,cc*0.4,b2.r*0.55);
         cc=mix(cc,vec3(0.02,0.018,0.016),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
         cc*=uTGain*(0.85+0.3*n2);
+        cc=mix(cc,uFarPine.rgb,smoothstep(60.,240.,dc)*uFarPine.a*max(smoothstep(0.2,0.7,b.g),0.85)*(1.-0.6*smoothstep(0.6,0.42,mN.y))*(1.-0.5*b2.a));
+        cc*=1.-0.25*smoothstep(120.,420.,dc)*rk;      // far rock a little darker (across the lake it read as pale walls)   // far: the forest en masse
         c=mix(cc,c,vv); }`,
+      lit: `{ float flt=smoothstep(0.82,0.95,n.y);
+        col-=pow(max(dot(reflect(-uMoonDir,n),v),0.),24.)*vec3(0.5,0.5,0.7)*wet*0.6*(1.-0.5*flt);     // the wet sheen: none on slopes and faces, half on near-flat wet ground (see above)
+        if(mFar>0.001){ vec3 nl=normalize(mix(n,mN,mFar*0.85)); col=mix(col,c*(hemi(nl)*2.2+MOON*max(dot(nl,uMoonDir),0.)*1.6),mFar); }   // far: lit by the slope over 12 m
+        col*=mix(1.,clamp(1.-mHol*0.08,0.5,1.12),mFace); }`,
     },
     // Eleven Altars' own start search (region.js spawnSpot), at one third: its search reaches 260 m round the cut's start
     // and weighs distance against that; here 260 / 3. The ground she stands on is full size, so "6 to 30 m from the
@@ -66,7 +123,10 @@ export function merePlace(data, Q) {
       if (noise(X * 0.006 + 200, Z * 0.006 - 50) > 0.7 && R() < 0.35) return 'cap';
       return (noise(X * 0.01 - 70, Z * 0.01) > 0.55 ? 'c_birch' : 'c_oak') + s();
     },
-    kinds: (Q2) => covenTreeKinds(Q2),
+    // Altars (Mirrormere, look pass): one more kind, 'scree': Eleven Altars' own rock model as small fallen stones at the
+    // feet of the rock faces. It is not solid (the witches walk and swim through it, as through ferns), so no way round
+    // the lake is blocked by it; it is drawn only near (the ferns' distances, a little further).
+    kinds: (Q2) => [...covenTreeKinds(Q2), { name: 'scree', lods: rockLODs(77), dist: [Q2.smallD * 0.6, Q2.smallD * 1.3], h: 2, sink: 0.25 }],
     scatter(W, K, R, { add }) {
       // the region kit's own wall on foot (region.js makeKinds, "the wall on foot"), unchanged but for Look A firs
       const WS = 3.4, H0 = W.HALF, fir = OLD_TREES ? 'pine' : null;
@@ -83,6 +143,49 @@ export function merePlace(data, Q) {
       // ground under its footprint dropping away by more than its own size: on the lake's steep banks they floated)
       const hangs = (t) => { const r = 1.3 * t[4], y = W.h(t[0], t[2]); for (let a = 0; a < 6.28; a += 0.785) if (y - W.h(t[0] + Math.cos(a) * r, t[2] + Math.sin(a) * r) > 0.9 * t[4]) return true; return false; };
       for (const n of ['rock', 'bush', 'crystal']) K[n].items = K[n].items.filter(t => W.slopeAt(t[0], t[2]) < 1.3 && !hangs(t));
+      // Altars (Mirrormere, look pass, Dec 12): the lake's own plants where the ground allows. At one third most of the shore
+      // is a low cliff and the region kit's rule (made for full-size gentle banks) left the few gentle shores nearly bare.
+      // Only what this land already grows (Eleven Altars' reeds, lilies, violet willows, ferns, glowcap clusters) and its
+      // own rock, placed by the ground itself:
+      //   - reed beds thicker along gentle shores (under 1 in 2.5), from the shallows onto the bank
+      //   - lilies in the still shallows off those shores (2 to 14 m out)
+      //   - violet willows on low gentle banks (2 to 12 m from the water, under 3.5 m above it), a few to each bank
+      //   - ferns on the cliffs' ledges and along their tops and feet, and small glowcap clusters along the gentle shores
+      //   - fallen stones ('scree') at the feet of the faces, on the bank and just under the water's edge
+      const T0 = performance.now();
+      const steepNear = (x, z) => { let m = 0; for (let a = 0; a < 6.28; a += 1.047) m = Math.max(m, W.slopeAt(x + Math.cos(a) * 4, z + Math.sin(a) * 4)); return m; };
+      const grow = { reed: 0, lily: 0, willow: 0, fern: 0, shroom: 0, scree: 0 };
+      for (let z = -H0; z < H0; z += 2.2) for (let x = -H0; x < H0; x += 2.2) {
+        const px = x + R() * 2.2, pz = z + R() * 2.2, sd = W.shoreAt(px, pz);
+        if (sd < -15 || sd > 40 || W.wallDist(px, pz) < 50) continue;
+        const L = W.wlAt(px, pz), h = W.h(px, pz), sl = W.slopeAt(px, pz), r = R();
+        const patch = smooth(0.35, 0.6, noise(px * 0.05 + 31, pz * 0.05 - 7));
+        if (sd < 0) {
+          if (sd > -3 && sl < 0.4 && r < 0.45 * patch) { K.reed.items.push([px, Math.max(h, L - 0.6), pz, R() * 6.28, 0.7 + R() * 0.6]); grow.reed++; }
+          else if (sd < -2 && sd > -14 && steepNear(px, pz) < 0.6 && r < 0.05 * patch + 0.008) { K.lily.items.push([px, L, pz, R() * 6.28, 0.8 + R() * 0.5]); grow.lily++; }
+          else if (sd > -2.5 && r < 0.10 && steepNear(px, pz) > 1.3) { add('scree', px, pz, 0.35 + R() * 0.5); grow.scree++; }
+          continue;
+        }
+        if (h < L + 0.3) continue;
+        if (sd < 2.5 && sl < 0.4) { if (r < 0.5 * patch) { K.reed.items.push([px, h, pz, R() * 6.28, 0.7 + R() * 0.6]); grow.reed++; } continue; }
+        if (sl < 0.6 && sd < 25 && r < 0.03) { add('shroom', px, pz, 0.8 + R() * 0.9); grow.shroom++; continue; }
+        if (sl > 0.45 && sl < 1.25 && r < 0.22 * (0.4 + patch)) { add('fern', px, pz, 0.6 + R() * 0.7); grow.fern++; continue; }
+        if (sl < 0.7 && r < 0.12 && steepNear(px, pz) > 1.4) { add('scree', px, pz, 0.4 + R() * 0.8); grow.scree++; }
+      }
+      for (let z = -H0; z < H0; z += 9) for (let x = -H0; x < H0; x += 9) {
+        const px = x + R() * 9, pz = z + R() * 9, sd = W.shoreAt(px, pz), h = W.h(px, pz), L = W.wlAt(px, pz);
+        if (sd < 2 || sd > 14 || h > L + 4 || h < L + 0.4 || W.slopeAt(px, pz) > 0.5 || steepNear(px, pz) > 1.1) continue;
+        if (R() < 0.4) { add('willow', px, pz, 0.75 + R() * 0.5); grow.willow++; }
+      }
+      W.lookGrown = grow; grow.ms = Math.round(performance.now() - T0);
+      // Altars (Mirrormere, look pass): where the wind holds her at the crater's edge (about 40 m inside the ridge line, on
+      // foot or gliding), its firs are let go from 34 to 50 m inside it, so she stands at the foot of the wall of pines and
+      // the camera behind her is in the open (it stood inside a fir there, branches filling the screen). The wall itself
+      // (38 m inside the line and out) keeps all its pines, rocks and brush between 34 m and the ridge.
+      let thin = 0;
+      for (const n of Object.keys(K)) { if (!/^c_fir|^pine$/.test(n)) continue;
+        K[n].items = K[n].items.filter(t => { const wd = W.wallDist(t[0], t[2]); if (wd > 34 && wd < 50) { thin++; return false; } return true; }); }
+      W.lookThinned = thin;
     },
     scatterLabel: 'the crater',
     // the place's name for the panel's line (Eleven Altars' own names: Mirrormere; the lake "so still it was called the

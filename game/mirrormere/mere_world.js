@@ -55,7 +55,43 @@ export class MereWorld extends RegionWorld {
     if (this.sea) { this.scene.remove(this.sea); this.sea = null; }
     await progress('Raising the far land', 0.88);
     await this.farLand(quality);
+    this.lookWater();
     return S;
+  }
+
+  // Altars (Mirrormere, look pass, Dec 12): the first view. From the start the great altar's arch stands 155 m across
+  // the water; a fir on the knoll's edge stood just left of it (on the Phone it filled the left third of the screen). The
+  // trees (and Eleven Altars' pale crystal shards, one of which stood behind that fir) whose crowns reach into the middle of the start's view (about 17 degrees either side of the line to the arch,
+  // within 60 m) are let go. Returns what went, for the report.
+  clearStartView(s, I) {
+    const yaw = Math.atan2(I.x - s.x, I.z - s.z), fx = Math.sin(yaw), fz = Math.cos(yaw), gone = [];
+    for (const [name, k] of Object.entries(this.kinds || {})) {
+      if (!/^c_|^willow$|^cap$|^crystal$|^pine$|^oak$|^birch$/.test(name)) continue;
+      k.cells = k.cells.map(a => { const keep = []; for (const idx of a) {
+        const dx = k.pos[idx * 4] - s.x, dz = k.pos[idx * 4 + 2] - s.z, al = dx * fx + dz * fz, sd = Math.abs(dx * fz - dz * fx);
+        if (al > -2 && al < 60 && sd < 3 + al * 0.3 + 4.8 * k.pos[idx * 4 + 3]) gone.push([name, +(dx + s.x).toFixed(1), +(dz + s.z).toFixed(1), +Math.hypot(dx, dz).toFixed(1)]); else keep.push(idx); }
+        return keep.length === a.length ? a : Int32Array.from(keep); });
+    }
+    this.dirtyKinds = true; this.startCleared = gone; return gone;
+  }
+
+  // Altars (Mirrormere, look pass, Dec 12): the moon's glint on the lake. The region kit's water (region.js) gives the
+  // moon one sharp, very bright reflection off ripples a metre or two across; near the camera one ripple filled a big
+  // part of the screen and went white (with the laptop's glow over it). Here the glint is made of many small sparkles
+  // on a finer ripple, never brighter than the moon's own light, and it fades in over the nearest 2 to 20 m, so it
+  // reads as a soft glitter path toward the moon. Cost: three more small noise sums on each water pixel (no texture reads).
+  lookWater() {
+    const from = 'float sp=pow(max(dot(reflect(-v,n),uMoonDir),0.),180.); col+=sp*vec3(1.,0.95,1.2)*6.;';
+    const to = `float dcw=distance(vW,uCam); vec2 gq=p*3.1+vec2(uTime*0.5,-uTime*0.37);
+          vec3 ng=normalize(n+vec3(vnoise(gq)-0.5,0.,vnoise(gq.yx+5.3)-0.5)*0.3);
+          float sp=pow(max(dot(reflect(-v,ng),uMoonDir),0.),110.);
+          float tw=smoothstep(0.62,0.92,vnoise(p*6.3+vec2(uTime*1.3,-uTime*0.9)));
+          col+=min(sp*(0.1+2.0*tw),0.7)*vec3(0.80,0.80,1.0)*smoothstep(2.,20.,dcw);   /* Altars (Mirrormere, look pass): a soft glitter path */`;
+    for (const w of [this.water]) {
+      if (!w) continue; const m = w.material;
+      if (m.fragmentShader.split(from).length !== 2) throw new Error('Mirrormere look: the water glint line was not found once');
+      m.fragmentShader = m.fragmentShader.replace(from, to); m.needsUpdate = true;
+    }
   }
 
   // Altars (Mirrormere): which way from a spot shows the most water before the land rises above eye height (72 directions)

@@ -115,6 +115,7 @@ async function start(preset) {
   // as they are built (mere_marks.js: the lodge's floor, the jetties' decks, the dais, the pillars, the stones, ...)
   solids = new Solids();
   marks = new MereMarks(scene, world, solids, Q, preset); await marks.build(prog);
+  world.clearStartView(marks.start, marks.P.island);      // Altars (Mirrormere, look pass): the lake and the arch first
   solids.build();
   await prog('Waking the witches', 0.95);
   parts = new Particles(scene, Q.bloom ? 6000 : 3000);
@@ -161,6 +162,43 @@ async function start(preset) {
 const GRASS_OLD = QS.get('grass') === 'old', GRASS_HALF = GRASS_OLD ? 1 : 0.5;
 function thinGrass() {
   for (const [g, k] of [[world.gNear, Q.keepNear], [world.gFar, Q.keepFar]]) g.mesh.geometry.setDrawRange(0, Math.floor(g.blades * k * GRASS_HALF) * 15);
+}
+
+// Altars (Mirrormere, look pass, Dec 12): the haze. Coven's dusk haze (its colour unchanged) is as thick as Home Isle's,
+// which was set for a valley over 2 km across that ends in open sea. Mirrormere's crater is about 1 km across, so at that
+// thickness the far shore (300 to 900 m off) sank halfway into it and read pale grey-lilac. Here it is thinner, so the
+// far slopes keep their dark pines and the rim stands against the sky. Each frame, after the dusk's own numbers are set
+// (look.js Mood, shared, not changed); the test panel's Haze switch still turns it off after this.
+const HAZE = 0.5;
+function lookHaze() { U.uFogDensity.value *= HAZE; if (scene.fog) scene.fog.density = U.uFogDensity.value * 0.9; }
+
+// Altars (Mirrormere, look pass, Dec 12): the follow camera keeps out of trees. At the crater's edge the wind holds the
+// witches against the wall of pines, and the camera behind them stood inside a fir, so its branches filled the screen.
+// Each tree near the line from her head to the camera is taken as its crown's shape, measured from the tree models
+// (TREE_CROWN: how far the branches reach at a low height and at a high one, times the tree's size, and 0.7 m more so
+// the tips do not brush the lens); where the line first enters a crown the camera is drawn in to just before it (never nearer than a fifth
+// of the way). About 20 to 60 trees are looked at a frame, on the computer's side only: no drawing cost.
+const TREE_CROWN = { c_fir0: [4.8, 0, 0.3, 14.7], c_fir1: [4.4, 0, 0.3, 13.4], c_birch0: [4.5, 1.5, 7.0, 12], c_birch1: [4.5, 1.5, 7.0, 12], c_oak0: [5, 2.5, 5, 12], c_oak1: [5, 2.5, 5, 12], willow: [6.2, 0, 5.6, 7.5], cap: [3, 4, 3, 9], pine: [3.6, 1, 0.3, 14] };      // (pine: Eleven Altars' own, with the panel's old trees)
+function treeClear(a, b) {
+  const W = world, K = W.kinds, CELL = W.CELL, CN = W.CN, H0 = W.HALF, L = a.distanceTo(b); if (!K || L < 0.5) return 1;
+  let best = 1; const x0 = Math.min(a.x, b.x) - 8, x1 = Math.max(a.x, b.x) + 8, z0 = Math.min(a.z, b.z) - 8, z1 = Math.max(a.z, b.z) + 8;
+  const i0 = Math.max(0, Math.floor((x0 + H0) / CELL)), i1 = Math.min(CN - 1, Math.floor((x1 + H0) / CELL)), j0 = Math.max(0, Math.floor((z0 + H0) / CELL)), j1 = Math.min(CN - 1, Math.floor((z1 + H0) / CELL));
+  for (const [name, [r0, y0, r1, y1]] of Object.entries(TREE_CROWN)) {
+    const k = K[name]; if (!k || !k.cells) continue;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) for (const idx of k.cells[j * CN + i]) {
+      const tx = k.pos[idx * 4], ty = k.pos[idx * 4 + 1], tz = k.pos[idx * 4 + 2], sc = k.pos[idx * 4 + 3];
+      if (tx < x0 || tx > x1 || tz < z0 || tz > z1) continue;
+      const yb = ty + y0 * sc, yt = ty + y1 * sc;
+      for (let t = 0.12; t <= 1.0001; t += 0.4 / L) {       // along the line, every 0.4 m, to the first point inside the crown
+        if (t >= best) break;
+        const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t, pz = a.z + (b.z - a.z) * t;
+        if (py > yt) continue;
+        const rr = (py < yb ? 0.5 : r0 + (r1 - r0) * (py - yb) / (yt - yb)) * sc + 0.7;
+        if ((px - tx) * (px - tx) + (pz - tz) * (pz - tz) < rr * rr) { best = Math.max(0, t - 0.5 / L); break; }
+      }
+    }
+  }
+  return best;
 }
 
 // ---------------------------------------------------------------- input
@@ -447,6 +485,7 @@ function frame(dt) {
   if (!(PANEL && PANEL.off('sparks'))) parts.update(dt);
   if (PANEL) { const t = NOW(); PANEL.mark('sparks', t - t1); t1 = t; }
   mood.update(player.pos.x, player.pos.z, dt);
+  lookHaze();      // Altars (Mirrormere, look pass): this crater's thinner haze
   if (PANEL) PANEL.afterMood();       // Altars (panel): haze off, plain sky, the veil switch
   // the camera: the game's follow camera (play.js), pulled in rather than passing through the tower (main.js)
   const tgt = player.pos.clone().add(V3(0, 1.55, 0));
@@ -468,6 +507,11 @@ function frame(dt) {
   if (S.talk < 0.5) {
     for (let i = 1; i <= 12; i++) { const t = i / 12, px = tgt.x + (want2.x - tgt.x) * t, py = tgt.y + (want2.y - tgt.y) * t, pz = tgt.z + (want2.z - tgt.z) * t; if (py < world.h(px, pz) + 0.25) { want2.lerpVectors(tgt, want2, Math.max(0.15, (i - 1) / 12)); break; } }
     const cf = solids.clear(tgt, want2); if (cf < 1) want2.lerpVectors(tgt, want2, Math.max(0.12, cf));
+    // Altars (Mirrormere, look pass; the coordinator, Dec 12): the tree rule below is SWITCHED OFF. In a crater that is mostly
+    // pine forest almost every line from her head to the camera passes through some fir's crown, so it drew the camera in to
+    // 1.5 m behind her in 107 of 160 forest views (4 of 160 without it; tests/mirrormere/coordinator_check_look1.py). The
+    // border's branches are dealt with by the thinned strip of firs alone. treeClear is kept for a better rule later.
+    // { const tc = treeClear(tgt, want2); if (tc < 1) want2.lerpVectors(tgt, want2, Math.max(0.22, tc)); }
   }
   if (S.frame < 3 || S.snap) camera.position.copy(want2); else camera.position.lerp(want2, Math.min(1, dt * (S.talking ? 4 : 12)));
   camera.lookAt(look);

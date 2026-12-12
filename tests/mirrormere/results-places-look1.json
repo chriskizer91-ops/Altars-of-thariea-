@@ -1,0 +1,1301 @@
+{
+ "how": "places.py: Mirrormere step 2's places checked in the page, on the Laptop setting (Christopher, Dec 12: \"our main focus is\nthat it runs smoothly and looks great on the laptop\"), with the game's clock stepped by hand (1/30 s a step) and walking done\nwith nothing drawn (S.noDraw), as step 1's checks.py does.",
+ "page": {
+  "setting": "Laptop",
+  "load_s": 14.8,
+  "errors_at_load": [],
+  "requests_at_load": []
+ },
+ "places": [
+  {
+   "name": "The moon-watchers' lodge",
+   "kind": "lodge",
+   "x": 285,
+   "z": -48.84,
+   "w": 12.61,
+   "d": 13.68,
+   "h": 6.69,
+   "bottom": 2.35,
+   "top": 9.05,
+   "box": [
+    278.66,
+    -55.76,
+    291.27,
+    -42.08
+   ],
+   "tris": 11028,
+   "from_landing_m": 88.4,
+   "from_start_m": 90.1
+  },
+  {
+   "name": "The long jetties (north)",
+   "kind": "jetty",
+   "x": 278.3,
+   "z": -61.14,
+   "w": 32.16,
+   "d": 17.62,
+   "h": 7.7,
+   "bottom": -2.3,
+   "top": 5.4,
+   "box": [
+    277.59,
+    -77.55,
+    309.75,
+    -59.94
+   ],
+   "tris": 27788,
+   "from_landing_m": 76.9,
+   "from_start_m": 80.3
+  },
+  {
+   "name": "The long jetties (south)",
+   "kind": "jetty",
+   "x": 293.95,
+   "z": -37.66,
+   "w": 41.11,
+   "d": 22.09,
+   "h": 7.7,
+   "bottom": -2.3,
+   "top": 5.4,
+   "box": [
+    293.23,
+    -58.55,
+    334.34,
+    -36.46
+   ],
+   "tris": 35180,
+   "from_landing_m": 101.9,
+   "from_start_m": 102.5
+  },
+  {
+   "name": "The drowned village",
+   "kind": "village",
+   "x": 331.67,
+   "z": -148.33,
+   "w": 32.86,
+   "d": 37.11,
+   "h": 5.62,
+   "bottom": -2.82,
+   "top": 2.8,
+   "box": [
+    315.42,
+    -165.54,
+    348.28,
+    -128.42
+   ],
+   "tris": 18882,
+   "from_landing_m": 135.8,
+   "from_start_m": 149.5
+  },
+  {
+   "name": "The Pearl Spring",
+   "kind": "spring",
+   "x": 134.67,
+   "z": 214.67,
+   "w": 6.32,
+   "d": 6.55,
+   "h": 1.46,
+   "bottom": 50.08,
+   "top": 51.54,
+   "box": [
+    131.4,
+    211.24,
+    137.72,
+    217.79
+   ],
+   "tris": 4856,
+   "from_landing_m": 315.6,
+   "from_start_m": 299.9
+  },
+  {
+   "name": "The Heron Queen's nest",
+   "kind": "nest",
+   "x": -250.33,
+   "z": 28.67,
+   "w": 12.56,
+   "d": 12.54,
+   "h": 1.97,
+   "bottom": 30.05,
+   "top": 32.02,
+   "box": [
+    -256.25,
+    22.2,
+    -243.69,
+    34.74
+   ],
+   "tris": 6528,
+   "from_landing_m": 474.0,
+   "from_start_m": 462.6
+  },
+  {
+   "name": "Lookout cairn 1",
+   "kind": "cairn",
+   "x": -477.33,
+   "z": -13.33,
+   "w": 4,
+   "d": 3.96,
+   "h": 2.81,
+   "bottom": 135.55,
+   "top": 138.35,
+   "box": [
+    -479.36,
+    -15.42,
+    -475.35,
+    -11.46
+   ],
+   "tris": 2834,
+   "from_landing_m": 689.9,
+   "from_start_m": 680.2
+  },
+  {
+   "name": "Lookout cairn 2",
+   "kind": "cairn",
+   "x": 482.67,
+   "z": -221.33,
+   "w": 4.26,
+   "d": 4.24,
+   "h": 2.81,
+   "bottom": 77.01,
+   "top": 79.82,
+   "box": [
+    480.45,
+    -223.38,
+    484.71,
+    -219.14
+   ],
+   "tris": 2834,
+   "from_landing_m": 303.4,
+   "from_start_m": 317.1
+  },
+  {
+   "name": "Lookout cairn 3",
+   "kind": "cairn",
+   "x": 114.67,
+   "z": 370.67,
+   "w": 3.32,
+   "d": 3.4,
+   "h": 2.81,
+   "bottom": 67.58,
+   "top": 70.39,
+   "box": [
+    113.11,
+    369,
+    116.43,
+    372.4
+   ],
+   "tris": 2834,
+   "from_landing_m": 472.3,
+   "from_start_m": 456.7
+  },
+  {
+   "name": "The broken pillars",
+   "kind": "pillars",
+   "x": 46.67,
+   "z": -1.33,
+   "w": 35.12,
+   "d": 34.91,
+   "h": 4.15,
+   "bottom": 1.75,
+   "top": 5.91,
+   "box": [
+    30.05,
+    -18.25,
+    65.17,
+    16.67
+   ],
+   "tris": 836,
+   "from_landing_m": 185.2,
+   "from_start_m": 171.2
+  },
+  {
+   "name": "The great altar",
+   "kind": "altar",
+   "x": 46.67,
+   "z": -1.33,
+   "w": 13.15,
+   "d": 13.51,
+   "h": 7.92,
+   "bottom": 1.85,
+   "top": 9.77,
+   "box": [
+    40.6,
+    -8.26,
+    53.75,
+    5.26
+   ],
+   "tris": 70018,
+   "from_landing_m": 185.2,
+   "from_start_m": 171.2
+  },
+  {
+   "name": "The standing stones",
+   "kind": "stones",
+   "x": -191.33,
+   "z": 112.67,
+   "w": 4.76,
+   "d": 7.26,
+   "h": 3.17,
+   "bottom": 27.95,
+   "top": 31.12,
+   "box": [
+    -193.74,
+    108.99,
+    -188.98,
+    116.25
+   ],
+   "tris": 6896,
+   "from_landing_m": 448.9,
+   "from_start_m": 435.1
+  }
+ ],
+ "nudges": [
+  {
+   "what": "lodge",
+   "east_m": 13,
+   "south_m": -8.5,
+   "metres": 15.5,
+   "why": "on a bluff 21 m above the water and its jetties; brought down to the shore between them",
+   "from": {
+    "x": 272.00333333333333,
+    "z": -40.336666666666645
+   },
+   "to": {
+    "x": 285.00333333333333,
+    "z": -48.836666666666645
+   }
+  },
+  {
+   "what": "jetty1",
+   "east_m": -0.45,
+   "south_m": 0.22,
+   "metres": 0.5,
+   "why": "its root walked 0.50 m back up the shore, so the step up onto its deck is under 0.45 m"
+  }
+ ],
+ "start": {
+  "x": 199.75333333333327,
+  "z": -78.04724750422345,
+  "moved": 16.5,
+  "yaw": -1.1062576941649354,
+  "seesArch": true,
+  "from": {
+   "x": 208.00333333333333,
+   "z": -92.33666666666664
+  },
+  "up": 9.33733804050839
+ },
+ "lights_left_out": 7,
+ "things_cleared": 152,
+ "lodge_spot": {
+  "x": 285.00333333333333,
+  "z": -48.836666666666645,
+  "yaw": 2.0344439641988457
+ },
+ "jetty_spots": [
+  {
+   "name": "The long jetties (north)",
+   "x": 278.2951290515215,
+   "z": -61.13504035238141,
+   "yaw": 2.0344439641988457,
+   "len": 34
+  },
+  {
+   "name": "The long jetties (south)",
+   "x": 293.94760556088926,
+   "z": -37.656327033213124,
+   "yaw": 2.0344439641988457,
+   "len": 44
+  }
+ ],
+ "great_altar_triangles": {
+  "full": 70018,
+  "simpler_copies": [
+   14946,
+   364,
+   124
+  ]
+ },
+ "every_place_there": {
+  "wanted": 12,
+  "found": 12,
+  "missing": []
+ },
+ "on_its_ground": {
+  "tolerance": "floating: the underside more than 0.2 m over the ground across the middle of a piece; buried: less than half of the part meant to stand above its foot shows above the ground",
+  "places": [
+   {
+    "place": "The moon-watchers' lodge",
+    "under_water": false,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": -1.2,
+    "rows": [
+     {
+      "piece": "lodge:body",
+      "height_m": 6.69,
+      "meant_above_its_foot_m": 4.09,
+      "samples": 795,
+      "underside_over_ground_m_middle": -2.48,
+      "edge_gap_max_m": -1.2,
+      "shows_above_ground_m": 4.55,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "The drowned village",
+    "under_water": true,
+    "pieces": 7,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 1.7,
+    "rows": [
+     {
+      "piece": "village:houseA",
+      "height_m": 3.6,
+      "meant_above_its_foot_m": 2.9,
+      "samples": 240,
+      "underside_over_ground_m_middle": 0.07,
+      "edge_gap_max_m": 1.09,
+      "shows_above_ground_m": 3.13,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "village:houseB",
+      "height_m": 3.81,
+      "meant_above_its_foot_m": 3.1,
+      "samples": 176,
+      "underside_over_ground_m_middle": -0.65,
+      "edge_gap_max_m": 1.7,
+      "shows_above_ground_m": 3.09,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "village:houseA",
+      "height_m": 3.6,
+      "meant_above_its_foot_m": 2.9,
+      "samples": 264,
+      "underside_over_ground_m_middle": -0.14,
+      "edge_gap_max_m": 1.1,
+      "shows_above_ground_m": 2.83,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "village:houseB",
+      "height_m": 3.81,
+      "meant_above_its_foot_m": 3.1,
+      "samples": 176,
+      "underside_over_ground_m_middle": -0.6,
+      "edge_gap_max_m": 0.19,
+      "shows_above_ground_m": 2.9,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "village:houseA",
+      "height_m": 3.6,
+      "meant_above_its_foot_m": 2.9,
+      "samples": 261,
+      "underside_over_ground_m_middle": -0.07,
+      "edge_gap_max_m": 1.45,
+      "shows_above_ground_m": 2.9,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "village:houseB",
+      "height_m": 3.81,
+      "meant_above_its_foot_m": 3.1,
+      "samples": 176,
+      "underside_over_ground_m_middle": -0.63,
+      "edge_gap_max_m": 0.34,
+      "shows_above_ground_m": 2.99,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "village:chest",
+      "height_m": 0.65,
+      "meant_above_its_foot_m": 0.64,
+      "samples": 15,
+      "underside_over_ground_m_middle": 0.0,
+      "edge_gap_max_m": 0.57,
+      "shows_above_ground_m": 0.65,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "The Pearl Spring",
+    "under_water": false,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 0.51,
+    "rows": [
+     {
+      "piece": "spring:body",
+      "height_m": 1.46,
+      "meant_above_its_foot_m": 0.66,
+      "samples": 689,
+      "underside_over_ground_m_middle": -0.05,
+      "edge_gap_max_m": 0.51,
+      "shows_above_ground_m": 1.15,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "The Heron Queen's nest",
+    "under_water": false,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 1.31,
+    "rows": [
+     {
+      "piece": "nest:body",
+      "height_m": 1.97,
+      "meant_above_its_foot_m": 1.74,
+      "samples": 376,
+      "underside_over_ground_m_middle": -0.1,
+      "edge_gap_max_m": 1.31,
+      "shows_above_ground_m": 1.44,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "Lookout cairn 1",
+    "under_water": false,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 0.56,
+    "rows": [
+     {
+      "piece": "cairn:body",
+      "height_m": 2.81,
+      "meant_above_its_foot_m": 2.65,
+      "samples": 111,
+      "underside_over_ground_m_middle": -0.06,
+      "edge_gap_max_m": 0.56,
+      "shows_above_ground_m": 2.43,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "Lookout cairn 2",
+    "under_water": false,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 1.06,
+    "rows": [
+     {
+      "piece": "cairn:body",
+      "height_m": 2.81,
+      "meant_above_its_foot_m": 2.65,
+      "samples": 110,
+      "underside_over_ground_m_middle": -0.04,
+      "edge_gap_max_m": 1.06,
+      "shows_above_ground_m": 2.63,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "Lookout cairn 3",
+    "under_water": false,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 0.58,
+    "rows": [
+     {
+      "piece": "cairn:body",
+      "height_m": 2.81,
+      "meant_above_its_foot_m": 2.65,
+      "samples": 113,
+      "underside_over_ground_m_middle": -0.11,
+      "edge_gap_max_m": 0.58,
+      "shows_above_ground_m": 2.36,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "The broken pillars",
+    "under_water": true,
+    "pieces": 8,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 0.03,
+    "rows": [
+     {
+      "piece": "pillar",
+      "height_m": 1.6,
+      "meant_above_its_foot_m": 1.6,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.19,
+      "edge_gap_max_m": -0.17,
+      "shows_above_ground_m": 1.28,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 2.54,
+      "meant_above_its_foot_m": 2.54,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.07,
+      "edge_gap_max_m": -0.05,
+      "shows_above_ground_m": 2.35,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 3.49,
+      "meant_above_its_foot_m": 3.49,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.36,
+      "edge_gap_max_m": -0.29,
+      "shows_above_ground_m": 2.96,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 1.83,
+      "meant_above_its_foot_m": 1.83,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.17,
+      "edge_gap_max_m": -0.06,
+      "shows_above_ground_m": 1.56,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 3.71,
+      "meant_above_its_foot_m": 3.71,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.04,
+      "edge_gap_max_m": -0.03,
+      "shows_above_ground_m": 3.54,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 2.06,
+      "meant_above_its_foot_m": 2.06,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.03,
+      "edge_gap_max_m": 0.0,
+      "shows_above_ground_m": 1.86,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 3.02,
+      "meant_above_its_foot_m": 3.02,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.02,
+      "edge_gap_max_m": 0.03,
+      "shows_above_ground_m": 2.86,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "pillar",
+      "height_m": 3.96,
+      "meant_above_its_foot_m": 3.96,
+      "samples": 17,
+      "underside_over_ground_m_middle": -0.08,
+      "edge_gap_max_m": -0.06,
+      "shows_above_ground_m": 3.7,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "The great altar",
+    "under_water": true,
+    "pieces": 1,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 0.31,
+    "rows": [
+     {
+      "piece": "dais and arch (stone)",
+      "height_m": 7.92,
+      "meant_above_its_foot_m": 7.62,
+      "samples": 680,
+      "underside_over_ground_m_middle": 0.06,
+      "edge_gap_max_m": 0.31,
+      "shows_above_ground_m": 6.94,
+      "floating": false,
+      "buried": false
+     }
+    ]
+   },
+   {
+    "place": "The standing stones",
+    "under_water": false,
+    "pieces": 2,
+    "floating": 0,
+    "buried": 0,
+    "worst_edge_gap_m": 0,
+    "rows": [
+     {
+      "piece": "plinths",
+      "height_m": 0.7,
+      "meant_above_its_foot_m": 0.34,
+      "samples": 182,
+      "underside_over_ground_m_middle": -0.26,
+      "edge_gap_max_m": -0.03,
+      "shows_above_ground_m": 0.34,
+      "floating": false,
+      "buried": false
+     },
+     {
+      "piece": "each stone on its plinth",
+      "stones": [
+       {
+        "stone_bottom": 28.42,
+        "plinth_top_under_it": 28.64
+       },
+       {
+        "stone_bottom": 28.42,
+        "plinth_top_under_it": 28.64
+       },
+       {
+        "stone_bottom": 28.42,
+        "plinth_top_under_it": 28.64
+       }
+      ],
+      "floating": false,
+      "buried": false,
+      "edge_gap_max_m": 0
+     }
+    ]
+   }
+  ],
+  "floating_pieces": 0,
+  "buried_pieces": 0
+ },
+ "overlaps": {
+  "pairs_overlapping": [],
+  "count": 0,
+  "landing_clearing_m": 20,
+  "in_the_landing_clearing": [],
+  "on_the_start": [],
+  "distances": [
+   {
+    "place": "The moon-watchers' lodge",
+    "nearest_to_landing_m": 81.9,
+    "nearest_to_start_m": 83.6
+   },
+   {
+    "place": "The long jetties (north)",
+    "nearest_to_landing_m": 76.3,
+    "nearest_to_start_m": 79.9
+   },
+   {
+    "place": "The long jetties (south)",
+    "nearest_to_landing_m": 101.0,
+    "nearest_to_start_m": 101.7
+   },
+   {
+    "place": "The drowned village",
+    "nearest_to_landing_m": 115.7,
+    "nearest_to_start_m": 128.6
+   },
+   {
+    "place": "The Pearl Spring",
+    "nearest_to_landing_m": 312.5,
+    "nearest_to_start_m": 296.7
+   },
+   {
+    "place": "The Heron Queen's nest",
+    "nearest_to_landing_m": 470.1,
+    "nearest_to_start_m": 458.7
+   },
+   {
+    "place": "Lookout cairn 1",
+    "nearest_to_landing_m": 688.5,
+    "nearest_to_start_m": 678.8
+   },
+   {
+    "place": "Lookout cairn 2",
+    "nearest_to_landing_m": 302.2,
+    "nearest_to_start_m": 315.9
+   },
+   {
+    "place": "Lookout cairn 3",
+    "nearest_to_landing_m": 471.2,
+    "nearest_to_start_m": 455.6
+   },
+   {
+    "place": "The broken pillars",
+    "nearest_to_landing_m": 170.1,
+    "nearest_to_start_m": 156.6
+   },
+   {
+    "place": "The great altar",
+    "nearest_to_landing_m": 180.8,
+    "nearest_to_start_m": 166.8
+   },
+   {
+    "place": "The standing stones",
+    "nearest_to_landing_m": 448.1,
+    "nearest_to_start_m": 434.3
+   }
+  ],
+  "footprint_cells": {
+   "The moon-watchers' lodge": 365,
+   "The long jetties (north)": 304,
+   "The long jetties (south)": 398,
+   "The drowned village": 209,
+   "The Pearl Spring": 111,
+   "The Heron Queen's nest": 145,
+   "Lookout cairn 1": 19,
+   "Lookout cairn 2": 18,
+   "Lookout cairn 3": 19,
+   "The broken pillars": 35,
+   "The great altar": 259,
+   "The standing stones": 28
+  }
+ },
+ "walked_to": {
+  "how": "from the start, W held toward it (through a waypoint where said), Jump tapped where she stops at deep water",
+  "walks": [
+   {
+    "place": "The moon-watchers' lodge (its floor, in through the fallen end)",
+    "reached": true,
+    "left_m": 2,
+    "at": [
+     283.8,
+     -50.4,
+     4.95
+    ],
+    "seconds": 1.4,
+    "jumps": 0,
+    "stuckSeconds": 0,
+    "swimSeconds": 0,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": true,
+    "ground_under_m": 4.83,
+    "seconds_total": 13.0,
+    "swimSeconds_total": 0,
+    "waypoints": 2
+   },
+   {
+    "place": "The long jetties (north): its root",
+    "reached": true,
+    "left_m": 3,
+    "at": [
+     273.6,
+     -60.9,
+     3.93
+    ],
+    "seconds": 11.1,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 0,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 3.93,
+    "seconds_total": 11.1,
+    "swimSeconds_total": 0,
+    "waypoints": 1
+   },
+   {
+    "place": "The long jetties (south): its root",
+    "reached": true,
+    "left_m": 2.8,
+    "at": [
+     292,
+     -39.5,
+     4.49
+    ],
+    "seconds": 2.2,
+    "jumps": 0,
+    "stuckSeconds": 0,
+    "swimSeconds": 0,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 4.49,
+    "seconds_total": 15.8,
+    "swimSeconds_total": 0,
+    "waypoints": 3
+   },
+   {
+    "place": "The great altar (the dais)",
+    "reached": true,
+    "left_m": 2.4,
+    "at": [
+     48.8,
+     -2.4,
+     2.87
+    ],
+    "seconds": 35.6,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 27.9,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": true,
+    "ground_under_m": 2.79,
+    "seconds_total": 35.6,
+    "swimSeconds_total": 27.9,
+    "waypoints": 1
+   },
+   {
+    "place": "The standing stones (in front of them)",
+    "reached": true,
+    "left_m": 2.8,
+    "at": [
+     -185.1,
+     109.7,
+     23.73
+    ],
+    "seconds": 93.3,
+    "jumps": 2,
+    "stuckSeconds": 0,
+    "swimSeconds": 78.8,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 23.73,
+    "seconds_total": 93.3,
+    "swimSeconds_total": 78.8,
+    "waypoints": 1
+   },
+   {
+    "place": "The Heron Queen's nest (beside it)",
+    "reached": true,
+    "left_m": 4.9,
+    "at": [
+     -245.6,
+     27.5,
+     29.81
+    ],
+    "seconds": 103.7,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 95.1,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 29.81,
+    "seconds_total": 103.7,
+    "swimSeconds_total": 95.1,
+    "waypoints": 1
+   },
+   {
+    "place": "The Pearl Spring (beside it)",
+    "reached": true,
+    "left_m": 4.5,
+    "at": [
+     135.6,
+     210.3,
+     50.79
+    ],
+    "seconds": 51.1,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 20.9,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 50.79,
+    "seconds_total": 51.1,
+    "swimSeconds_total": 20.9,
+    "waypoints": 1
+   },
+   {
+    "place": "The drowned village (the water over it)",
+    "reached": true,
+    "left_m": 6,
+    "at": [
+     326.4,
+     -145.5,
+     2.1
+    ],
+    "seconds": 31.1,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 25.8,
+    "standing": true,
+    "swimming": true,
+    "on_solid_floor": false,
+    "ground_under_m": -1.89,
+    "seconds_total": 31.1,
+    "swimSeconds_total": 25.8,
+    "waypoints": 1
+   },
+   {
+    "place": "Lookout cairn 1 (beside it)",
+    "reached": true,
+    "left_m": 4.5,
+    "at": [
+     -472.9,
+     -13.8,
+     134.13
+    ],
+    "seconds": 126.9,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 75.2,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 134.13,
+    "seconds_total": 126.9,
+    "swimSeconds_total": 75.2,
+    "waypoints": 1
+   },
+   {
+    "place": "Lookout cairn 2 (beside it)",
+    "reached": true,
+    "left_m": 4.8,
+    "at": [
+     478.4,
+     -219.2,
+     73.57
+    ],
+    "seconds": 60.4,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 38.4,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 73.57,
+    "seconds_total": 60.4,
+    "swimSeconds_total": 38.4,
+    "waypoints": 1
+   },
+   {
+    "place": "Lookout cairn 3 (beside it)",
+    "reached": true,
+    "left_m": 4.9,
+    "at": [
+     115.1,
+     365.8,
+     66.35
+    ],
+    "seconds": 73.1,
+    "jumps": 1,
+    "stuckSeconds": 0,
+    "swimSeconds": 18.7,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": false,
+    "ground_under_m": 66.35,
+    "seconds_total": 73.1,
+    "swimSeconds_total": 18.7,
+    "waypoints": 1
+   }
+  ],
+  "reached": 11,
+  "of": 11
+ },
+ "jetties": [
+  {
+   "jetty": "north",
+   "length_m": 34,
+   "walked_to_end": true,
+   "walk": {
+    "reached": true,
+    "left_m": 1.4,
+    "at": [
+     306.1,
+     -75,
+     3.55
+    ],
+    "seconds": 6.7,
+    "jumps": 0,
+    "stuckSeconds": 0,
+    "swimSeconds": 0,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": true,
+    "ground_under_m": 0.08
+   },
+   "deck_height_over_water_m": 0.55,
+   "holes_in_deck_m": [
+    24.5,
+    30.5
+   ],
+   "ground_under_deck_max_m_over_water": -0.45,
+   "deck_over_water_whole_way": true,
+   "root_ground_m_over_water": 1.27,
+   "water_depth_at_end_m": 3.21
+  },
+  {
+   "jetty": "south",
+   "length_m": 44,
+   "walked_to_end": true,
+   "walk": {
+    "reached": true,
+    "left_m": 1.5,
+    "at": [
+     330.6,
+     -56,
+     3.55
+    ],
+    "seconds": 8.7,
+    "jumps": 0,
+    "stuckSeconds": 0,
+    "swimSeconds": 0,
+    "standing": true,
+    "swimming": false,
+    "on_solid_floor": true,
+    "ground_under_m": 2.09
+   },
+   "deck_height_over_water_m": 0.55,
+   "holes_in_deck_m": [
+    30.5,
+    36.5,
+    42.5
+   ],
+   "ground_under_deck_max_m_over_water": -0.44,
+   "deck_over_water_whole_way": true,
+   "root_ground_m_over_water": 0.95,
+   "water_depth_at_end_m": 0.94
+  }
+ ],
+ "on_the_dais": {
+  "walk": {
+   "reached": true,
+   "left_m": 1.3,
+   "at": [
+    45.5,
+    -0.8,
+    2.87
+   ],
+   "seconds": 1.5,
+   "jumps": 0,
+   "stuckSeconds": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "swimming": false,
+   "on_solid_floor": true,
+   "ground_under_m": 2.81
+  },
+  "feet_m": 2.87,
+  "over_dais_foot_m": 0.72,
+  "under_water_surface_m": 0.13,
+  "from_middle_m": 1.27,
+  "stands_on_dais": true,
+  "note": "the dais' top step is 0.72 m over its foot (Eleven Altars' island.js STEPS); the centre stone in its middle stands 1.66 m"
+ },
+ "walls_stop_her": [
+  {
+   "what": "The moon-watchers' lodge, lake wall (the round window)",
+   "stopped_m_from_middle": 4.64,
+   "rose_m": 1.27,
+   "note": "the wall is about 3.6 m out from the middle"
+  },
+  {
+   "what": "The moon-watchers' lodge, round end",
+   "stopped_m_from_middle": 5.2,
+   "rose_m": 0,
+   "note": "the round end is about 4.8 m out"
+  },
+  {
+   "what": "The moon-watchers' lodge, bank wall",
+   "stopped_m_from_middle": 3.95,
+   "rose_m": 0,
+   "note": "the back wall is about 3.6 m out"
+  },
+  {
+   "what": "The moon-watchers' lodge, fallen end (the way in)",
+   "stopped_m_from_middle": 1.75,
+   "rose_m": 0.7,
+   "note": "open: she should walk in"
+  },
+  {
+   "what": "A broken pillar of the ring (from outside)",
+   "stopped_m_from_middle": 0.79,
+   "rose_m": 2.1,
+   "note": "the pillar is about 0.5 m round"
+  },
+  {
+   "what": "The great altar's centre stone (from the dais' edge)",
+   "stopped_m_from_middle": 1.1,
+   "rose_m": 0.72,
+   "note": "the centre stone is 0.79 m round"
+  },
+  {
+   "what": "The middle standing stone (from in front)",
+   "stopped_m_from_middle": 0.99,
+   "rose_m": 22.63,
+   "note": "its solid post is 0.62 to 0.7 m round"
+  },
+  {
+   "what": "Lookout cairn 3 (from the east)",
+   "stopped_m_from_middle": 1.79,
+   "rose_m": 1.38,
+   "note": "Eleven Altars gives its cairns no solid shape (what held her here, at 48 m from the ridge line, was not looked into)"
+  }
+ ],
+ "camp_spots": {
+  "rule": {
+   "scan": 4,
+   "shore": 5.333333333333333,
+   "inside": 60,
+   "slope": 0.16,
+   "keep": 16.666666666666664,
+   "first": {
+    "landing": 15,
+    "lodge": 13.333333333333332
+   },
+   "gap": 100,
+   "n": 7,
+   "dry": 0.5,
+   "foot": 3
+  },
+  "how_many": 7,
+  "of": 7,
+  "ground_scanned_spots": 1692,
+  "left_after_keeping_off_places": 1639,
+  "spots": [
+   {
+    "id": "mirrormere-camp-1",
+    "x": 344.7,
+    "z": 52.7,
+    "y": 97,
+    "slope_over_4m": 0.159,
+    "lowest_ground_within_3m_over_water_m": 93.6,
+    "from_water_m": 100.7,
+    "from_ridge_line_m": 98,
+    "nearest_place_m": 103.6,
+    "trees_or_rocks_within_8m": 2,
+    "nearest_tree_or_rock_m": 1.7,
+    "from_landing_m": 199.3,
+    "nearest_other_camp_m": 244.2
+   },
+   {
+    "id": "mirrormere-camp-2",
+    "x": -335.3,
+    "z": 104.7,
+    "y": 65.2,
+    "slope_over_4m": 0.153,
+    "lowest_ground_within_3m_over_water_m": 61.7,
+    "from_water_m": 120.2,
+    "from_ridge_line_m": 69,
+    "nearest_place_m": 114,
+    "trees_or_rocks_within_8m": 2,
+    "nearest_tree_or_rock_m": 2.3,
+    "from_landing_m": 577.9,
+    "nearest_other_camp_m": 288.1
+   },
+   {
+    "id": "mirrormere-camp-3",
+    "x": 80.7,
+    "z": 352.7,
+    "y": 66.7,
+    "slope_over_4m": 0.158,
+    "lowest_ground_within_3m_over_water_m": 63.2,
+    "from_water_m": 239.2,
+    "from_ridge_line_m": 71,
+    "nearest_place_m": 38.5,
+    "trees_or_rocks_within_8m": 3,
+    "nearest_tree_or_rock_m": 5,
+    "from_landing_m": 462.9,
+    "nearest_other_camp_m": 199.3
+   },
+   {
+    "id": "mirrormere-camp-4",
+    "x": 472.7,
+    "z": -155.3,
+    "y": 60.6,
+    "slope_over_4m": 0.132,
+    "lowest_ground_within_3m_over_water_m": 57.1,
+    "from_water_m": 91.9,
+    "from_ridge_line_m": 60,
+    "nearest_place_m": 66.8,
+    "trees_or_rocks_within_8m": 4,
+    "nearest_tree_or_rock_m": 2.7,
+    "from_landing_m": 272.1,
+    "nearest_other_camp_m": 244.2
+   },
+   {
+    "id": "mirrormere-camp-5",
+    "x": 92.7,
+    "z": 132.7,
+    "y": 24.6,
+    "slope_over_4m": 0.119,
+    "lowest_ground_within_3m_over_water_m": 21.4,
+    "from_water_m": 35.5,
+    "from_ridge_line_m": 247,
+    "nearest_place_m": 92.1,
+    "trees_or_rocks_within_8m": 3,
+    "nearest_tree_or_rock_m": 1.8,
+    "from_landing_m": 252.8,
+    "nearest_other_camp_m": 193.5
+   },
+   {
+    "id": "mirrormere-camp-6",
+    "x": 292.7,
+    "z": 292.7,
+    "y": 68,
+    "slope_over_4m": 0.159,
+    "lowest_ground_within_3m_over_water_m": 64.6,
+    "from_water_m": 249.1,
+    "from_ridge_line_m": 67,
+    "nearest_place_m": 176.2,
+    "trees_or_rocks_within_8m": 0,
+    "nearest_tree_or_rock_m": 10.6,
+    "from_landing_m": 394.2,
+    "nearest_other_camp_m": 220.3
+   },
+   {
+    "id": "mirrormere-camp-7",
+    "x": -75.3,
+    "z": 228.7,
+    "y": 99.1,
+    "slope_over_4m": 0.141,
+    "lowest_ground_within_3m_over_water_m": 95.6,
+    "from_water_m": 121,
+    "from_ridge_line_m": 85,
+    "nearest_place_m": 164,
+    "trees_or_rocks_within_8m": 3,
+    "nearest_tree_or_rock_m": 1.7,
+    "from_landing_m": 428.2,
+    "nearest_other_camp_m": 193.5
+   }
+  ],
+  "all_flat": true,
+  "all_dry": true,
+  "all_clear_of_places": true,
+  "all_apart": true,
+  "closest_pair_m": 193.5
+ },
+ "errors": [],
+ "requests": [],
+ "when": "2026-12-12 14:08",
+ "run_s": 192
+}

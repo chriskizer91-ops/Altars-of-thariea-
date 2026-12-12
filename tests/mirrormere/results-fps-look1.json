@@ -1,0 +1,23 @@
+{
+ "laptop": {
+  "before": [
+   0.65,
+   0.75
+  ],
+  "after": [
+   0.7,
+   0.8
+  ]
+ },
+ "phone": {
+  "before": [
+   1.95,
+   2.05
+  ],
+  "after": [
+   2.25,
+   2.3
+  ]
+ },
+ "about": "frames drawn a second by the page itself at the start view, 20 s each, this machine (software drawing), before and after alternated"
+}
