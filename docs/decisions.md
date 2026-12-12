@@ -5,6 +5,11 @@ proposal, not a decision, and does not belong here.
 
 ## December 11, 2026
 
+- **The final boss is the one already modeled (19:32).** Told the final boss does not exist yet in this game: "Well I
+  know the final boss doesn't exist yet but it's already been 3D modeled correct? It should be that thing. Maybe I'm
+  mistaken" (He is right: the Gnaw's Cold Heart is modeled in Eleven Altars, `game/src/creatures2/heartisle/`, with its
+  moves; its room under the keep is not built, and it is not yet a fight in this game. So "crazy is ... virtually
+  impossible to beat the final boss" means the Cold Heart.)
 - **Four settings for the level gate bosses (18:34).** Asked whether to make the wraith a quarter stronger: "If we can
   make it so the level gate bosses have four settings and you can pick at each level but if you only have done easy to
   a point it stays easy and if you chose medium or hard you can continue at that difficulty or lower and crazy is the
