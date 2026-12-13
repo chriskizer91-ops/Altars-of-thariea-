@@ -1,14 +1,19 @@
 # Altars of Thariea: handoff for a fresh session (written Dec 11, 2026, night)
 
-> **Since this was written (the fresh session, Dec 11 night and Dec 12):** the workspace is set up as
+> **Since this was written (the fresh session, Dec 11 night to Dec 13):** the workspace is set up as
 > `docs/how-it-is-built.md` says ("On a fresh machine"). Christopher chose Mirrormere as the next land
-> (`docs/plans/mirrormere.md`; his words in `docs/decisions.md`). **Mirrormere steps 1 and 2 are built:** the land to
-> walk, and every place of Eleven Altars' Mirrormere at full size (`build/mirrormere.html`, `game/mirrormere/`,
-> `tools/mirrormere/`, `tests/mirrormere/`; reports, sheets and the coordinator's checks in `docs/mirrormere/step-1/`
-> and `step-2/`). Home Isle's page changed once, for the Talk camera on an upright phone (both pages).
-> **Dec 12, his words: "our main focus is that it runs smoothly and looks great on the laptop."** So every check,
-> measure and picture is Laptop first, Phone second. Next: his look at it on the MSI; the questions at the end of the
-> step 2 report; a pass on the land's look (the coordinator's proposal); then step 3 (growing).
+> (`docs/plans/mirrormere.md`; his words in `docs/decisions.md`). **Built on Mirrormere:** step 1 (the land), step 2
+> (every place of Eleven Altars' Mirrormere at full size), and three look passes on the land (rock faces, haze, the
+> lake as a mirror, a tree rule for the camera, the lodge's bank): `build/mirrormere.html`, `game/mirrormere/`,
+> `tools/mirrormere/`, `tests/mirrormere/`; reports, sheets and the coordinator's checks in `docs/mirrormere/step-1/`,
+> `step-2/`, `look-1/`, `look-2/`, `look-3/`. Home Isle's page changed once, for the Talk camera on an upright phone.
+> **His standing words, Dec 12:** "our main focus is that it runs smoothly and looks great on the laptop" (Laptop
+> first in every check, measure and picture), and, on passes that make something look better, "Always do that going
+> forward as we finish this game" (do them without asking; show before and after). Reedbreath comes across.
+> **Watch for:** the server behind a session restarts without warning and stops a running helper (three times so far);
+> its files survive and it can be resumed by a message to its id, so helpers must keep NOTES.md after every step.
+> **Next:** his look at Mirrormere on the MSI (smoothness with the Mirror is not settled by this machine's numbers);
+> then step 3 (growing: camp altars, the rite, Reedbreath, the finds), step 4 (creatures and fights), step 5 (one game).
 
 For the next session that works on this game with Christopher. He asked for it on Dec 9: "I'm going to start a fresh
 session for more building of the land. So you will write a handoff document after we have figured out the rules

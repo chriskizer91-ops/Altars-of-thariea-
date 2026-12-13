@@ -1,0 +1,331 @@
+{
+ "about": "Drawing times on this machine (2 cores, no graphics chip: Chrome draws in software, so every dot's work shows). before = the page before the Mirror (look pass 1), pass2 = look pass 2, now = look pass 3. Each page measured twice, in turns.",
+ "cost": {
+  "laptop": {
+   "before": {
+    "glide_ms": [
+     1266,
+     1229
+    ],
+    "glide_no_water_ms": [
+     1237,
+     1206
+    ],
+    "glide_water_ms": [
+     29,
+     23
+    ],
+    "views_ms": [
+     1207,
+     1064
+    ],
+    "views_water_ms": [
+     -6,
+     18
+    ]
+   },
+   "pass2": {
+    "glide_ms": [
+     1410,
+     1245
+    ],
+    "glide_no_water_ms": [
+     1303,
+     1147
+    ],
+    "glide_water_ms": [
+     107,
+     98
+    ],
+    "views_ms": [
+     1280,
+     1125
+    ],
+    "views_water_ms": [
+     76,
+     78
+    ],
+    "adds_pct": 6.1,
+    "frame_vs_before_pct": 6.4
+   },
+   "now": {
+    "glide_ms": [
+     1273,
+     1224
+    ],
+    "glide_no_water_ms": [
+     1196,
+     1146
+    ],
+    "glide_water_ms": [
+     77,
+     78
+    ],
+    "views_ms": [
+     1185,
+     1146
+    ],
+    "views_water_ms": [
+     88,
+     68
+    ],
+    "adds_pct": 4.3,
+    "frame_vs_before_pct": 0.1
+   }
+  },
+  "phone": {
+   "before": {
+    "glide_ms": [
+     413
+    ],
+    "glide_no_water_ms": [
+     402
+    ],
+    "glide_water_ms": [
+     11
+    ],
+    "views_ms": [
+     null
+    ],
+    "views_water_ms": [
+     null
+    ]
+   },
+   "pass2": {
+    "glide_ms": [
+     427
+    ],
+    "glide_no_water_ms": [
+     405
+    ],
+    "glide_water_ms": [
+     22
+    ],
+    "views_ms": [
+     null
+    ],
+    "views_water_ms": [
+     null
+    ],
+    "adds_pct": 2.6,
+    "frame_vs_before_pct": 3.4
+   },
+   "now": {
+    "glide_ms": [
+     433
+    ],
+    "glide_no_water_ms": [
+     415
+    ],
+    "glide_water_ms": [
+     18
+    ],
+    "views_ms": [
+     null
+    ],
+    "views_water_ms": [
+     null
+    ],
+    "adds_pct": 1.6,
+    "frame_vs_before_pct": 4.8
+   }
+  }
+ },
+ "panel": {
+  "laptop": {
+   "before": {
+    "glide_chip": [
+     1314,
+     1264
+    ],
+    "glide_chip_again": [
+     1159,
+     1162
+    ],
+    "glide_fps": [
+     0.7,
+     0.8
+    ],
+    "stand_chip": [
+     1255,
+     1228
+    ],
+    "stand_fps": [
+     0.8,
+     0.8
+    ],
+    "put_back": [
+     true,
+     true
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "requests": [
+     0,
+     0
+    ],
+    "glide_chip_mean_of_both_rows": 1225
+   },
+   "pass2": {
+    "glide_chip": [
+     1437,
+     1320
+    ],
+    "glide_chip_again": [
+     1257,
+     917
+    ],
+    "glide_fps": [
+     0.6,
+     0.7
+    ],
+    "stand_chip": [
+     1246,
+     927
+    ],
+    "stand_fps": [
+     0.8,
+     1.0
+    ],
+    "put_back": [
+     true,
+     true
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "requests": [
+     0,
+     0
+    ],
+    "glide_chip_mean_of_both_rows": 1233,
+    "glide_vs_before_pct": 0.7
+   },
+   "now": {
+    "glide_chip": [
+     1452,
+     1113
+    ],
+    "glide_chip_again": [
+     1232,
+     922
+    ],
+    "glide_fps": [
+     0.7,
+     0.8
+    ],
+    "stand_chip": [
+     1196,
+     896
+    ],
+    "stand_fps": [
+     0.8,
+     1.1
+    ],
+    "put_back": [
+     true,
+     true
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "requests": [
+     0,
+     0
+    ],
+    "glide_chip_mean_of_both_rows": 1180,
+    "glide_vs_before_pct": -3.7
+   }
+  },
+  "phone": {
+   "before": {
+    "glide_chip": [
+     255
+    ],
+    "glide_chip_again": [
+     257
+    ],
+    "glide_fps": [
+     3.6
+    ],
+    "stand_chip": [
+     356
+    ],
+    "stand_fps": [
+     2.6
+    ],
+    "put_back": [
+     true
+    ],
+    "errors": [
+     0
+    ],
+    "requests": [
+     0
+    ],
+    "glide_chip_mean_of_both_rows": 256
+   },
+   "pass2": {
+    "glide_chip": [
+     280
+    ],
+    "glide_chip_again": [
+     273
+    ],
+    "glide_fps": [
+     3.3
+    ],
+    "stand_chip": [
+     327
+    ],
+    "stand_fps": [
+     2.8
+    ],
+    "put_back": [
+     true
+    ],
+    "errors": [
+     0
+    ],
+    "requests": [
+     0
+    ],
+    "glide_chip_mean_of_both_rows": 276,
+    "glide_vs_before_pct": 7.8
+   },
+   "now": {
+    "glide_chip": [
+     256
+    ],
+    "glide_chip_again": [
+     278
+    ],
+    "glide_fps": [
+     3.6
+    ],
+    "stand_chip": [
+     335
+    ],
+    "stand_fps": [
+     2.8
+    ],
+    "put_back": [
+     true
+    ],
+    "errors": [
+     0
+    ],
+    "requests": [
+     0
+    ],
+    "glide_chip_mean_of_both_rows": 267,
+    "glide_vs_before_pct": 4.3
+   }
+  }
+ },
+ "when": "2026-12-13 07:53"
+}

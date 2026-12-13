@@ -42,6 +42,7 @@ import { kitMaterials, pieceInstance } from 'ea/altars.js';
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
 import { U, WL } from 'ea/world.js';
+import { fbm } from 'ea/noise.js';      // Altars (Mirrormere, look pass 3): the lodge's bank roughened
 import { placeSpots, clearings, campSpots, NUDGES } from './mere_layout.js';
 
 const { atan2, cos, sin, hypot, PI } = Math;
@@ -149,6 +150,7 @@ export class MereMarks {
     // Eleven Altars' own places (its Landmarks class, unchanged), at the spots here
     const LM = this.lm = new Landmarks({ scene, solids, world: W, WL, S: { lodge: P.lodge, jetties: P.jetties, village: P.village, spring: P.spring, nest: P.nest, cairns: P.cairns }, U, preset: this.preset });
     this.dropLights(LM.grp);
+    this.lodgeBankShape(P.lodge);      // Altars (Mirrormere, look pass 3): the lodge's bank shaped as a natural bank, once the lodge is built
     LM.parts.forEach((p, i) => { this.grade(p.grp); this.list.push({ name: NAMES[i], kind: ['lodge', 'jetty', 'jetty', 'village', 'spring', 'nest', 'cairn', 'cairn', 'cairn'][i], x: p.x, z: p.z, grp: p.grp, part: p }); });
     await progress('The drowned island', 0.92);
     // the drowned island: the dais and centre stone (solid), the broken pillars (solid), the great altar on the dais
@@ -179,13 +181,41 @@ export class MereMarks {
   lodgeBank(L) {
     const W = this.world, TERRACE = { a: 5.4, b: 4.3, down: 2.6 }, y = W.h(L.x, L.z), cy = cos(L.yaw), sy = sin(L.yaw);
     const local = (x, z) => { const dx = x - L.x, dz = z - L.z; return [dx * cy - dz * sy, dx * sy + dz * cy]; };
+    const orig = this.bankOrig = new Map();      // (look pass 3) the ground as it was, for lodgeBankShape
     this.bankCells = shapeGround(W, U, L.x, L.z, 40, (x, z, h) => {
+      orig.set(Math.round(x * 8) + ',' + Math.round(z * 8), h);
       const [a, b] = local(x, z), d = Math.max(Math.abs(a) - TERRACE.a, Math.abs(b) - TERRACE.b);
       if (d <= 0.15) return h;
       const lo = y - TERRACE.down + 0.3 - 40 * smooth(0.4, 2.2, d), hi = y + 0.3 + 1.1 * d;
       // (the cut met the bluff in a sharp crease that caught the moon as a pale streak: rounded over 3 m)
       const k = 3, q = Math.max(k - Math.abs(h - hi), 0) / k, cut = Math.min(h, hi) - q * q * k / 4;
       return Math.max(cut, lo);
+    });
+  }
+  // Altars (Mirrormere, look pass 3, Dec 12; the coordinator allowed the ground to be shaped here): the lodge's bank as a
+  // natural rocky bank, not a made one. Eleven Altars' lodge (landmarks.js) cuts the bank to the same rule as lodgeBank
+  // within 16 m, after it: its faces are flat planes rising 1.1 m for each metre from the terrace's rectangle, measured
+  // square-wise, so they met in straight creases running up from the terrace's corners, and the long straight-edged ridge
+  // seen from inside the lodge and from the north jetty. So once the lodge is built, the bank is shaped again from the
+  // ground as it first was: the distance is measured round the terrace's corners (no corner creases); the bank steepens as
+  // it rises (1.1 m a metre at the terrace, about 1.6 three metres out, 2.2 six metres out: steep enough to read as rock,
+  // like the bluff it is cut from, not as a pale band of steep grass, and it meets the bluff at nearly the bluff's own slope); it is roughened by soft bumps 3 to 12 m across
+  // (3 to 12 m across) that grow from nothing at the terrace's edge to a metre or two either way, so the line where it
+  // meets the bluff wanders; and where it meets the bluff it is rounded over 4 m near the terrace and over 10 m further up. The terrace and the first metre round it are not touched (so the
+  // way in through the fallen end is as it was), and no ground is raised above where it first was
+  lodgeBankShape(L) {
+    const W = this.world, TERRACE = { a: 5.4, b: 4.3, down: 2.6 }, y = W.h(L.x, L.z), cy = cos(L.yaw), sy = sin(L.yaw), orig = this.bankOrig;
+    if (!orig) return 0;
+    const local = (x, z) => { const dx = x - L.x, dz = z - L.z; return [dx * cy - dz * sy, dx * sy + dz * cy]; };
+    return this.bankShaped = shapeGround(W, U, L.x, L.z, 40, (x, z, h) => {
+      const [a, b] = local(x, z), ea = Math.abs(a) - TERRACE.a, eb = Math.abs(b) - TERRACE.b, d = Math.max(ea, eb);
+      if (d <= 1.0) return h;
+      const h0 = orig.get(Math.round(x * 8) + ',' + Math.round(z * 8)); if (h0 === undefined) return h;
+      const dd = Math.hypot(Math.max(ea, 0), Math.max(eb, 0)), w = smooth(1.0, 2.0, d);      // (from 1 to 2 m out it eases in from the old cut)
+      const rough = smooth(1.0, 4, dd) * (fbm(x * 0.08 + 17.3, z * 0.08 - 4.1, 3) * 2.6 + fbm(x * 0.23 - 3.7, z * 0.23 + 8.2, 2) * 0.8);
+      const lo = y - TERRACE.down + 0.3 - 40 * smooth(0.4, 2.2, d), hi = y + 0.3 + 1.1 * dd + 0.09 * dd * dd + rough;
+      const k = 4 + 6 * smooth(2, 10, dd), q = Math.max(k - Math.abs(h0 - hi), 0) / k, cut = Math.max(Math.min(h0, hi) - q * q * k / 4, lo);
+      return h + (Math.min(cut, h0) - h) * w;
     });
   }
   // Altars (Mirrormere): the start. Step 1 started at the landing (Eleven Altars' sites.js "landing", where Noi's airship

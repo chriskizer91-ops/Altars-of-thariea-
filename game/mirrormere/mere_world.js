@@ -21,26 +21,53 @@ import { MOODS } from '../shared/ea_patches.mjs';      // Altars (Mirrormere, lo
 
 const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-// Altars (Mirrormere, look pass 2): the Mirror's numbers (see lookWater). t0: the first step (m); grow: each step this much
-// longer; n: at most this many steps (3 m * 1.42^16 reaches about 800 m, across the crater; the Phone's 1.75^10 about the
-// same in fewer, coarser steps); calm: how much of the ripples' tilt the mirror keeps near and far (1 = all of it)
-const MIRROR = { laptop: { t0: 3, grow: 1.42, n: 16, refine: 2, calm: [0.07, 0.025] }, ultra: { t0: 3, grow: 1.42, n: 16, refine: 2, calm: [0.07, 0.025] }, phone: { t0: 3, grow: 1.75, n: 10, refine: 2, calm: [0.07, 0.025] } };
-const MIRROR_CANOPY = 9;      // how far the pines stand above the ground, for the line of the far shore in the water
+// Altars (Mirrormere, look pass 3): the Mirror's numbers (see lookWater). n: at most this many steps along the mirrored line;
+// near: each small step's length is near + far * (how far along the line); refine: how many times the meeting point is
+// halved once the line has gone under the land; calm: how much of the ripples' tilt the mirror keeps close by and far off
+// (1 = all of it; pass 3: a little more close by, so the reflection breaks up there). Pass 2's numbers (16 and 10 steps,
+// each 1.42 or 1.75 times the last, 2 halvings) made big blocky steps in the water at a cliff's foot.
+const MIRROR = { laptop: { n: 32, grow: 0.4, near: 0.7, far: 0.12, over: 0.5, refine: 3, calm: [0.14, 0.025, 0.32] }, ultra: { n: 32, grow: 0.4, near: 0.7, far: 0.12, over: 0.5, refine: 3, calm: [0.14, 0.025, 0.32] },
+  phone: { n: 18, grow: 0.5, near: 1.0, far: 0.15, over: 0.7, refine: 3, calm: [0.14, 0.025, 0.32] } };
+const MIRROR_CANOPY = 9;
+const MIRROR_LEVELS = [0, 10, 35];      // (pass 3) the heights over each square's highest point at which the land round it is measured (mirrorCone)      // how far the pines stand above the ground, for the line of the far shore in the water
+// Altars (Mirrormere, look pass 3): the evening mist on the far water (lookWater): how much at most, from how far to how far (m)
+const MIST = { k: 0.4, from: 80, to: 300 };
+// Altars (Mirrormere, look pass 3): the lily pads at dusk (lookLilies): their colour is multiplied by pad; the moon's sheen on them
+const LILY = { pad: [0.44, 0.46, 0.46], sheen: [0.12, 0.12, 0.16] };
 const SKYTOP = MOODS.coven.skyTop.map(v => v.toFixed(4)).join(',');
 const f = (v) => Number(v).toFixed(4);
 function mirrorGLSL(deep, M) {
-  return `/* Altars (Mirrormere, look pass 2): the Mirror (mere_world.js lookWater) */
-        float mrK=mix(${f(M.calm[0])},${f(M.calm[1])},smoothstep(15.,180.,distance(vW,uCam)));
+  // (pass 3) the line is followed with the help of a small map of the land in 12.5 m squares (mirrorCone): for each square, the
+  // highest the land (and its pines) reaches in it, and how steeply the land round it rises above that. While the line is
+  // above a square's highest point it jumps to the square's edge or further, as far as the land round it allows, and if it
+  // climbs faster than the land round it can rise it is sky at once (most of what is seen while gliding). Only where it is
+  // lower than the square's highest point does it take small steps on the land's own heights; once under the land the
+  // meeting point is halved 3 or 4 times, so it is found to a few centimetres close by (no steps, no terraces)
+  const can = `${f(MIRROR_CANOPY)}*smoothstep(vW.y+2.,vW.y+9.,`;
+  return `/* Altars (Mirrormere, look passes 2 and 3): the Mirror (mere_world.js lookWater) */
+        float mrDC=distance(vW,uCam);
+        float mrK=mix(${f(M.calm[0])},${f(M.calm[1])},smoothstep(6.,170.,mrDC))+${f(M.calm[2])}*(1.-smoothstep(3.,25.,mrDC));      /* (pass 3: close by the ripples break the reflection up more) */
         vec3 mrN=normalize(vec3(n.x*mrK,1.,n.z*mrK)); vec3 mrD=reflect(-v,mrN); mrD.y=max(mrD.y,0.002);
         vec3 mrC=mix(uFogColor*1.05,mix(vec3(${SKYTOP}),vec3(0.012,0.008,0.035),uMood),smoothstep(-0.05,mix(0.85,0.55,uMood),mrD.y));
         mrC+=pow(max(dot(mrD,uMoonDir),0.),8.)*vec3(0.05,0.04,0.1);
-        float mrT0=0., mrD0=max(d,0.), mrD1=0., mrT=${f(M.t0)}, mrTH=-1.;
-        for(int i=0;i<${M.n};i++){ vec3 q=vW+mrD*mrT; if(q.y>uMirTop) break;
-          float g=texture2D(uH,hmUV(q.xz)).r; g+=${f(MIRROR_CANOPY)}*smoothstep(vW.y+2.,vW.y+9.,g);
-          float dd=q.y-g; if(dd<0.){ mrTH=mrT; mrD1=dd; break; }
-          mrT0=mrT; mrD0=dd; mrT*=${f(M.grow)}; }
+        float mrA2=max(length(mrD.xz),1e-4); vec2 mrS=step(0.,mrD.xz);
+        vec2 mrInv=1./vec2(mrD.x>=0.?max(mrD.x,1e-5):min(mrD.x,-1e-5),mrD.z>=0.?max(mrD.z,1e-5):min(mrD.z,-1e-5));
+        float mrT=0.02, mrT0=0., mrD0=0., mrTH=-1., mrD1=0., mrGap=1e3, mrTG=0., mrLow=0.; vec2 mrCi=vec2(-1.); vec4 mrCm=vec4(0.);
+        for(int i=0;i<${M.n};i++){ vec3 q=vW+mrD*mrT; if(q.y>uMirTop||mrT>1600.){ mrLow=0.; break; }
+          vec2 ci=floor((q.xz+uMirGrid.x)/uMirGrid.y); if(ci.x<0.||ci.y<0.||ci.x>=uMirGrid.z||ci.y>=uMirGrid.z){ mrLow=0.; break; }
+          if(ci!=mrCi){ mrCm=texture2D(uMirCone,(ci+0.5)/uMirGrid.z); mrCi=ci; }      /* (the square's numbers: read once for each square met) */
+          vec4 cm=mrCm; float dd=q.y-cm.x;
+          if(dd>=0.){ vec2 te=((ci+mrS)*uMirGrid.y-uMirGrid.x-q.xz)*mrInv; float s=min(te.x,te.y)+0.05;      /* above the square: to its edge, or as far as the land round it allows */
+            float lv=dd>=${f(MIRROR_LEVELS[2])}?${f(MIRROR_LEVELS[2])}:(dd>=${f(MIRROR_LEVELS[1])}?${f(MIRROR_LEVELS[1])}:0.), rs=dd>=${f(MIRROR_LEVELS[2])}?cm.w:(dd>=${f(MIRROR_LEVELS[1])}?cm.z:cm.y);
+            float den=rs*mrA2-mrD.y; if(den<=0.){ mrLow=0.; break; } s=max(s,(dd-lv)/den); s=max(s,${f(M.grow)}*mrT);
+            mrT0=mrT; mrD0=dd; mrT+=s; mrLow=0.; continue; }
+          float g=texture2D(uH,hmUV(q.xz)).r; g+=${can}g); float dg=q.y-g;
+          if(dg<0.){ mrTH=mrT; mrD1=dg; break; }
+          if(dg<mrGap*mrT){ mrGap=dg/mrT; mrTG=mrT; }
+          mrT0=mrT; mrD0=dg; mrT+=max(${f(M.near)}+${f(M.far)}*mrT,${f(M.over)}*dg); mrLow=1.; }
+        if(mrTH<0.&&mrLow>0.5){ mrTH=mrT0; }      /* (the steps ran out low among the land: the land it was nearest) */
         if(mrTH>0.){ for(int k=0;k<${M.refine};k++){ float tm=0.5*(mrT0+mrTH); vec3 q=vW+mrD*tm;      /* the meeting point, closer: halved, then the last bit in a line */
-            float g=texture2D(uH,hmUV(q.xz)).r; g+=${f(MIRROR_CANOPY)}*smoothstep(vW.y+2.,vW.y+9.,g); float dm=q.y-g;
+            float g=texture2D(uH,hmUV(q.xz)).r; g+=${can}g); float dm=q.y-g;
             if(dm<0.){ mrTH=tm; mrD1=dm; } else { mrT0=tm; mrD0=dm; } }
           mrTH=mrT0+(mrTH-mrT0)*mrD0/(mrD0-mrD1); }
         /* the arch: a flat shape standing on the dais (its pillars and the round of the arch), seen in the water */
@@ -54,14 +81,19 @@ function mirrorGLSL(deep, M) {
         if(mrTH>0.&&(mrA<0.||mrTH<mrA)){ vec2 hq=(vW+mrD*mrTH).xz; float h0=texture2D(uH,hmUV(hq)).r;
           vec3 ln=normalize(vec3(h0-texture2D(uH,hmUV(hq+vec2(3.,0.))).r,3.,h0-texture2D(uH,hmUV(hq+vec2(0.,3.))).r));
           float rk=smoothstep(0.8,0.55,ln.y)*(1.-0.6*smoothstep(vW.y+14.,vW.y+40.,h0));
-          float mrNear=1.-smoothstep(45.,220.,mrTH+distance(vW,uCam));      /* near banks keep the ground's own lightness; far off, the forest en masse (as the land itself) */
-          vec3 lc=mix(mix(vec3(0.020,0.029,0.033),vec3(0.075,0.085,0.09),mrNear)*(0.7+0.6*vnoise(hq*0.3)),mix(vec3(0.075,0.072,0.082),vec3(0.13,0.125,0.14),mrNear)*(0.75+0.5*vnoise(hq*0.07)),rk);
+          float mrNear=1.-smoothstep(45.,220.,mrTH+mrDC);      /* near banks keep the ground's own lightness; far off, the forest en masse (as the land itself) */
+          vec3 lc=mix(mix(vec3(0.020,0.029,0.033),vec3(0.075,0.085,0.09),mrNear)*(0.7+0.6*vnoise(hq*0.3)),mix(vec3(0.075,0.072,0.082),vec3(0.088,0.085,0.096),mrNear)*(0.75+0.5*vnoise(hq*0.07)),rk);      /* (pass 3: near rock darker: its reflection stood brighter than the cliff itself) */
           lc*=hemi(ln)*2.2+MOON*max(dot(ln,uMoonDir),0.)*1.0;
-          lc*=0.75+0.25*smoothstep(vW.y+0.2,vW.y+3.,h0);
+          float mrHy=vW.y+mrD.y*mrTH; lc*=mix(0.45,1.,smoothstep(vW.y+0.3,vW.y+2.5,mrHy));      /* (pass 3) the damp dark band at the water line, as on the land */
+          lc*=mix(1.,0.55+0.9*vnoise(vec2(mrHy*0.45+(hq.x+hq.y)*0.03,1.7)),rk*mrNear);      /* (pass 3) and the rock's layers close by, so the ripples show in it */
           mrC=mix(lc,uFogColor,clamp(1.-exp(-pow(mrTH*uFogDensity,1.6)),0.,1.)); }
         else if(mrA>0.){ mrC=mix(vec3(0.045,0.06,0.052)*(hemi(vec3(0.,1.,0.))*2.2+MOON*0.5),uFogColor,clamp(1.-exp(-pow(mrA*uFogDensity,1.6)),0.,1.)); }
+        else if(mrGap<0.02){      /* (pass 3) a line that only just cleared the land: the reflected skyline is softened, not cut */
+          vec3 ec=mix(vec3(0.020,0.029,0.033)*(hemi(vec3(0.,1.,0.))*2.2),uFogColor,clamp(1.-exp(-pow(mrTG*uFogDensity,1.6)),0.,1.));
+          mrC=mix(mrC,ec,0.8*(1.-smoothstep(0.,0.012+2./max(mrTG,1.),mrGap))); }
         float mrF=pow(1.-max(dot(mrN,v),0.),3.);
-        vec3 col=mix(${deep}*0.8,mrC,0.42+0.55*mrF);`;
+        vec3 col=mix(${deep}*0.8,mrC,mix(0.28,0.42,smoothstep(8.,40.,mrDC))+0.55*mrF);      /* (pass 3: close by, looking down, less of the mirror and more of the dark water) */
+        col=mix(col,uFogColor*1.08,${f(MIST.k)}*smoothstep(${f(MIST.from)},${f(MIST.to)},mrDC));      /* (pass 3) the evening mist on the far water */`;
 }
 export const SEAM = 1.08;          // Eleven Altars' chapter's own seam for Mirrormere (index.js: RegionEdges seam 1.08)
 
@@ -152,14 +184,74 @@ export class MereWorld extends RegionWorld {
         const mix = /vec3 col=mix\((uDeep|deep),sky,[^;]*\);/g, found = m.fragmentShader.match(mix);
         if (!found || found.length !== 1) throw new Error('Mirrormere look: the water colour line was not found once');
         const deep = /uDeep/.test(found[0]) ? 'uDeep' : 'deep';
-        m.fragmentShader = m.fragmentShader.replace(found[0], () => mirrorGLSL(deep, M)).replace('varying vec3 vW;', 'varying vec3 vW; uniform float uMirTop; uniform vec4 uMirPost[4]; uniform vec4 uMirArch; uniform vec4 uMirArchS;');
+        m.fragmentShader = m.fragmentShader.replace(found[0], () => mirrorGLSL(deep, M)).replace('varying vec3 vW;', 'varying vec3 vW; uniform float uMirTop; uniform vec4 uMirPost[4]; uniform vec4 uMirArch; uniform vec4 uMirArchS; uniform sampler2D uMirCone; uniform vec4 uMirGrid;');
         m.uniforms.uMirTop = { value: this.mirrorTop() };
         m.uniforms.uMirPost = { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, -1e3)) };
         m.uniforms.uMirArch = { value: new THREE.Vector4(0, 0, 0, 0) }; m.uniforms.uMirArchS = { value: new THREE.Vector4(0, 0, 0, 0) };
+        m.uniforms.uMirCone = { value: null }; m.uniforms.uMirGrid = { value: new THREE.Vector4(0, 1, 0, 0) };
         this.mirror = m.uniforms;
+        { const t = new THREE.DataTexture(new Float32Array([1e9, 0, 0, 0]), 1, 1, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; m.uniforms.uMirCone.value = t; m.uniforms.uMirGrid.value.set(this.HALF, this.SIZE, 1, 0); }      // (pass 3: a stand-in until mirrorCone, after the places)
       }
       m.needsUpdate = true;
     }
+    this.lookLilies();
+  }
+  // Altars (Mirrormere, look pass 3): the lily pads at dusk. Eleven Altars' pads are painted a bright leaf green and lit like
+  // every plant (mostly by the sky above, as they face straight up); on the Mirror's dark water they stood out flat and
+  // bright. Here they get their own copy of the plants' material with the pads darker and greyer (LILY.pad) and a soft sheen
+  // of the moon off their waxy tops, seen when looking toward the moon. The flowers (the glowing part) are not changed.
+  lookLilies() {
+    const K = this.kinds && this.kinds.lily; if (!K || !K.meshes || !K.meshes.length) return;
+    const pm = K.meshes[0].material, from = 'vec3 col=c*(hemi(n)*2.2+MOON*lit*1.5);';
+    if (!pm.fragmentShader || pm.fragmentShader.split(from).length !== 2) throw new Error('Mirrormere look: the plants\' light line was not found once');
+    const v3 = (a) => `vec3(${a.map(f).join(',')})`;
+    const to = `if(vG<0.01) c*=${v3(LILY.pad)}; vec3 col=c*(hemi(n)*2.2+MOON*lit*1.5);
+        if(vG<0.01) col+=pow(max(dot(reflect(-normalize(uCam-vW),n),uMoonDir),0.),12.)*${v3(LILY.sheen)};      /* Altars (Mirrormere, look pass 3): the pads at dusk */`;
+    const m = new THREE.ShaderMaterial({ uniforms: pm.uniforms, vertexShader: pm.vertexShader, fragmentShader: pm.fragmentShader.replace(from, to), side: pm.side, vertexColors: true });
+    for (const mesh of K.meshes) mesh.material = m;
+    this.lilyMat = m;
+  }
+  // Altars (Mirrormere, look pass 3): the small map the Mirror's line is followed with (mirrorGLSL), made from the land's own
+  // heights; made again once the places have shaped the ground (mirrorArch). The land in squares of 8 x 8 height points
+  // (12.5 m): in each, the highest the ground reaches (with the pines' 9 m, as the Mirror counts them, and the points just
+  // round the square, as the drawing blends between them), and the "cone": how many metres out the land round the square
+  // keeps for each metre it rises above that highest point (the gentlest such rise to any higher square, at most 12)
+  mirrorCone() {
+    if (!this.mirror) return null;
+    const T0 = performance.now(), N = this.N, HM = this.HM, B = 8, CELL = B * this.STEP, NC = Math.ceil((N - 1) / B), H0 = this.HALF, RMAX = 48;
+    let wlMin = 1e9; for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) { const x = -H0 + (i + 0.5) / 128 * this.SIZE, z = -H0 + (j + 0.5) / 128 * this.SIZE, wl = this.wlAt(x, z); if (this.h(x, z) < wl) wlMin = Math.min(wlMin, wl); }
+    if (wlMin > 1e8) wlMin = WL;
+    const top = new Float32Array(NC * NC); let all = -1e9;
+    for (let cj = 0; cj < NC; cj++) for (let ci = 0; ci < NC; ci++) {
+      let hi = -1e9; const i0 = Math.max(0, ci * B - 1), i1 = Math.min(N - 1, ci * B + B + 1), j0 = Math.max(0, cj * B - 1), j1 = Math.min(N - 1, cj * B + B + 1);
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const h = HM[j * N + i]; if (h > hi) hi = h; }
+      hi += MIRROR_CANOPY * sm(wlMin + 2, wlMin + 9, hi) + 0.25;
+      hi = Math.max(hi, wlMin - 0.05);      // (ground under the lowest water is never met: the line starts on the water and rises)
+      top[cj * NC + ci] = hi; if (hi > all) all = hi;
+    }
+    const data = new Float32Array(NC * NC * 4), G = new Float32Array((RMAX + 1) * (RMAX + 1)), LV = MIRROR_LEVELS;
+    for (let a = 0; a <= RMAX; a++) for (let b = 0; b <= RMAX; b++) G[a * (RMAX + 1) + b] = CELL * Math.hypot(Math.max(a - 1, 0), Math.max(b - 1, 0));
+    for (let cj = 0; cj < NC; cj++) for (let ci = 0; ci < NC; ci++) {
+      const tc = top[cj * NC + ci], o = (cj * NC + ci) * 4, y0 = tc + LV[0], y1 = tc + LV[1], y2 = tc + LV[2];
+      let s0 = 0, s1 = 0, s2 = 0, r = 1;      // for each height, the steepest rise from it to any higher square (0: nothing higher round it)
+      for (; r <= RMAX; r++) {
+        const g = (r - 1) * CELL; if (r > 1 && g * s0 >= all - y0 && g * s1 >= all - y1 && g * s2 >= all - y2) break;
+        for (let k = 0; k < 8 * r; k++) {      // the ring of squares r out
+          const side = (k / (2 * r)) | 0, oo = k % (2 * r) - r;
+          const di = side === 0 ? oo : side === 1 ? r : side === 2 ? -oo : -r, dj = side === 0 ? -r : side === 1 ? oo : side === 2 ? r : -oo;
+          const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= NC || j >= NC) continue;
+          const td = top[j * NC + i]; if (td <= y0) continue;
+          const gap = G[(di < 0 ? -di : di) * (RMAX + 1) + (dj < 0 ? -dj : dj)], ig = gap > 0 ? 1 / gap : 1e4;
+          s0 = Math.max(s0, (td - y0) * ig); if (td > y1) { s1 = Math.max(s1, (td - y1) * ig); if (td > y2) s2 = Math.max(s2, (td - y2) * ig); }
+        }
+      }
+      if (r > RMAX) { const g = RMAX * CELL; s0 = Math.max(s0, (all - y0) / g); s1 = Math.max(s1, (all - y1) / g); s2 = Math.max(s2, (all - y2) / g); }      // (beyond: as if the highest land stood just there)
+      data[o] = tc; data[o + 1] = s0; data[o + 2] = s1; data[o + 3] = s2;
+    }
+    const t = new THREE.DataTexture(data, NC, NC, THREE.RGBAFormat, THREE.FloatType); t.magFilter = t.minFilter = THREE.NearestFilter; t.needsUpdate = true;
+    if (this.mirror.uMirCone.value) this.mirror.uMirCone.value.dispose();
+    this.mirror.uMirCone.value = t; this.mirror.uMirGrid.value.set(H0, CELL, NC, 0); this.mirror.uMirTop.value = all;
+    return this.mirrorConeInfo = { squares: NC, square_m: +CELL.toFixed(2), top: +all.toFixed(1), lowestWater: +wlMin.toFixed(2), ms: Math.round(performance.now() - T0) };
   }
   // the highest the mirrored line can meet: the land's highest ground, and the pines on it
   mirrorTop() { let hi = -1e9; for (let i = 0; i < this.HM.length; i++) if (this.HM[i] > hi) hi = this.HM[i]; return hi + MIRROR_CANOPY; }
@@ -167,6 +259,7 @@ export class MereWorld extends RegionWorld {
   // it faces, how wide it is outside and inside its opening, where the opening's round begins and the arch's top. Its two
   // pillars stand in the same flat shape. (Up to 4 more posts, x, z, radius, top, may be given; none are used now.)
   mirrorArch(great) {
+    this.mirrorCone();      // Altars (Mirrormere, look pass 3): the line's map again, now the places have shaped the ground
     if (!this.mirror || !great) return null;
     // (the stone model holds the dais as well: only stone more than 1.2 m above the dais' foot is the arch)
     const g = great.model.stone.geometry, P = g.attributes.position, grp = great.model.grp; let y0 = 1e9, y1 = -1e9, x1 = 0, zt = 0;

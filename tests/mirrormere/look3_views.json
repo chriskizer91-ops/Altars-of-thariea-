@@ -1,0 +1,175 @@
+{
+ "about": "Mirrormere look pass 3 (Dec 12, 2026): the fixed views taken before and after (tests/mirrormere/look3_shots.py). Laptop: 1280 x 720. Phone: 412 x 915, touch. The 34 views of pass 2 (look2_views.json), unchanged; their 'before' is pass 2's 'after'. Added by pass 3, taken 'before' on pass 2's page: N01 and Q4, the start zoomed on the great arch (a telephoto of 12 degrees from the start's own camera, aimed at the arch); N03 to N05, the water at the foot of three more cliffs (spots found once by look3_common.py INFO3 and written in here); N06, lily pads close; Q5, L06 on the Phone.",
+ "laptop": [
+  {
+   "name": "L01-start",
+   "start": true
+  },
+  {
+   "name": "L02-lodge-and-bank-from-north-jetty",
+   "code": "J=D['P']['jetties'][0]; L=D['P']['lodge']; x=J['x']+math.sin(J['yaw'])*7; z=J['z']+math.cos(J['yaw'])*7; m.js(PUT,[x,z,L['x'],L['z'],0.1,6.5,None,1])"
+  },
+  {
+   "name": "L03-lodge-from-lake",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],0,26); m.js(PUT,[x,z,L['x'],L['z'],0.1,6.5,None,1])"
+  },
+  {
+   "name": "L04-inside-lodge-at-bank",
+   "code": "L=D['P']['lodge']; m.js(PUT,[282.4,-53.0,0,0,0.2,6.5,L['yaw']+math.pi,1])"
+  },
+  {
+   "name": "L05-north-arm-cliffs-from-start",
+   "code": "s=D['start']; m.js(PUT,[s['x'],s['z'],0,0,0.12,6.5,D['openView'],1])"
+  },
+  {
+   "name": "L06-cliff-face-from-10m",
+   "code": "m.js(PUT,[148,-254,0,0,0.05,6.5,9*math.pi/8,1])"
+  },
+  {
+   "name": "L07-cliff-from-water-at-its-foot",
+   "code": "m.js(PUT,[16-0.38*5,-266-0.92*5,0,0,-0.25,6.5,9*math.pi/8,1])"
+  },
+  {
+   "name": "L08-far-shore-from-island-north",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,math.pi,1])"
+  },
+  {
+   "name": "L09-far-shore-from-island-east",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,math.pi/2,1])"
+  },
+  {
+   "name": "L10-far-shore-from-island-south",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,0,1])"
+  },
+  {
+   "name": "L11-far-shore-from-island-west",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,-math.pi/2,1])"
+  },
+  {
+   "name": "L12-standing-stones-to-island",
+   "code": "S=D['P']['stones']; I=D['P']['island']; x,z=side(S,S['yaw'],2,-15); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "L13-cairn-1-across-crater",
+   "code": "C=D['P']['cairns'][0]; I=D['P']['island']; x,z=along(C,I,2.5); m.js(PUT,[x,z,I['x'],I['z'],0.12,6.5,None,1])"
+  },
+  {
+   "name": "L14-landing-beach",
+   "code": "Ld=D['landing']; x=Ld['x']-Ld['out']['x']*14; z=Ld['z']-Ld['out']['z']*14; m.js(PUT,[x,z,Ld['x']+Ld['out']['x']*10,Ld['z']+Ld['out']['z']*10,0.18,6.5,None,1])"
+  },
+  {
+   "name": "L15-west-border",
+   "code": "b=D['westBorder']; m.js(PUT,[b[0],b[1],0,0,0.22,6.5,-math.pi/2,1])"
+  },
+  {
+   "name": "L16-glare-island-toward-moon",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x']+3,I['z']-10,0,0,0.12,6.5,0.293,1])"
+  },
+  {
+   "name": "L17-jetty-end-looking-back",
+   "code": "J=D['P']['jetties'][1]; x=J['x']+math.sin(J['yaw'])*(J['len']-2.5); z=J['z']+math.cos(J['yaw'])*(J['len']-2.5); m.js(PUT,[x,z,0,0,0.12,6.5,J['yaw']+math.pi,1])"
+  },
+  {
+   "name": "M01-lake-from-start-low",
+   "code": "s=D['start']; I=D['P']['island']; m.js(PUT,[s['x'],s['z'],I['x'],I['z'],0.03,6.5,None,1])"
+  },
+  {
+   "name": "M02-lodge-floor-round-window",
+   "code": "L=D['P']['lodge']; y=D['lodgeFloor']; x,z=side(L,L['yaw'],-0.6,1.2); m.js(PUT,[x,z,0,0,0.1,6.5,L['yaw'],1]); m.step(2); c=side(L,L['yaw'],1.4,1.5); t=side(L,L['yaw'],1.4,14.0); m.js(FREE,[[c[0],y+2.5,c[1]],[t[0],y-0.4,t[1]]])"
+  },
+  {
+   "name": "M03-jetty-end-across",
+   "code": "J=D['P']['jetties'][0]; x=J['x']+math.sin(J['yaw'])*(J['len']-2.5); z=J['z']+math.cos(J['yaw'])*(J['len']-2.5); m.js(PUT,[x,z,0,0,0.06,6.5,J['yaw'],1])"
+  },
+  {
+   "name": "M04-stones-rite-view",
+   "code": "S=D['P']['stones']; I=D['P']['island']; x,z=along(S,I,5.0); m.js(PUT,[x,z,I['x'],I['z'],0.06,6.5,None,1]); m.step(2); cx,cz=along(S,I,-1.0); dx,dz=(I['x']-S['x']),(I['z']-S['z']); l=math.hypot(dx,dz); cx,cz=cx-dz/l*1.5,cz+dx/l*1.5; h=m.js('([x,z]) => __M().world.h(x,z)',[cx,cz]); w=m.js('([x,z]) => __M().world.wlAt(x,z)',[I['x'],I['z']]); m.js(FREE,[[cx,h+2.0,cz],[I['x'],w+1.5,I['z']]])"
+  },
+  {
+   "name": "M05-rim-down-on-lake",
+   "code": "R=D['rim']; I=D['P']['island']; m.js(PUT,[R['x'],R['z'],I['x'],I['z'],0.42,8,None,1])"
+  },
+  {
+   "name": "M06-arch-from-dais-edge",
+   "code": "I=D['P']['island']; S=D['P']['stones']; x,z=along(I,S,6.0); m.js(PUT,[x,z,I['x'],I['z'],-0.02,6.5,None,1])"
+  },
+  {
+   "name": "M07-steep-bank-8m",
+   "code": "B=D['bank']; m.js(PUT,[B['fx'],B['fz'],B['x'],B['z'],0.12,2.5,None,1])"
+  },
+  {
+   "name": "M08-forest-1",
+   "code": "F=D['forest'][0]; m.js(PUT,[F[0],F[1],0,0,0.22,6.5,0.6,1])"
+  },
+  {
+   "name": "M09-forest-2",
+   "code": "F=D['forest'][1]; m.js(PUT,[F[0],F[1],0,0,0.22,6.5,2.2,1])"
+  },
+  {
+   "name": "M10-forest-3",
+   "code": "F=D['forest'][2]; m.js(PUT,[F[0],F[1],0,0,0.22,6.5,4.1,1])"
+  },
+  {
+   "name": "N01-start-arch-zoom",
+   "code": "m.js('() => { const M = __M(), s = M.world.SPAWN, p = M.player, a = M.ally; M.park(s.x, s.z, s.yaw); a.pos.set(s.x - 2, 0, s.z + 2); a.pos.y = M.world.h(a.pos.x, a.pos.z); a.yaw = s.yaw; M.S.freeCam = null; M.S.hold = false; M.S.camPitch = 0.22; M.S.camDist = 6.5; M.S.snap = true; }'); m.step(40)",
+   "zoom": 12,
+   "aim": "[D['P']['island']['x'], D['P']['island']['base'] + 3.2, D['P']['island']['z']]"
+  },
+  {
+   "name": "N03-cliff-foot-west",
+   "code": "m.js(PUT,[-79.3,-151.3,0,0,0.08,6.5,3.011+0.45,1])"
+  },
+  {
+   "name": "N04-cliff-foot-east",
+   "code": "m.js(PUT,[244.7,16.7,0,0,0.08,6.5,1.178+0.45,1])"
+  },
+  {
+   "name": "N05-cliff-foot-north",
+   "code": "m.js(PUT,[280.7,-247.3,0,0,0.08,6.5,3.796+0.45,1])"
+  },
+  {
+   "name": "N06-lily-pads-close",
+   "code": "L=[9.6,-124.1]; I=D['P']['island']; dx,dz=L[0]-I['x'],L[1]-I['z']; l=math.hypot(dx,dz); x,z=L[0]-dx/l*6,L[1]-dz/l*6; m.js(PUT,[x,z,L[0],L[1],0.38,4.5,None,1])"
+  }
+ ],
+ "phone": [
+  {
+   "name": "P1-start",
+   "start": true
+  },
+  {
+   "name": "P2-lodge-close",
+   "code": "L=D['P']['lodge']; x,z=side(L,L['yaw'],7.2,1.2); m.js(PUT,[x,z,L['x'],L['z'],0.2,6.5,None,-1])"
+  },
+  {
+   "name": "P3-far-shore-from-island-north",
+   "code": "I=D['P']['island']; m.js(PUT,[I['x'],I['z'],0,0,0.1,6.5,math.pi,1])"
+  },
+  {
+   "name": "P4-west-border",
+   "code": "b=D['westBorder']; m.js(PUT,[b[0],b[1],0,0,0.22,6.5,-math.pi/2,1])"
+  },
+  {
+   "name": "Q1-lake-from-start-low",
+   "code": "s=D['start']; I=D['P']['island']; m.js(PUT,[s['x'],s['z'],I['x'],I['z'],0.03,6.5,None,1])"
+  },
+  {
+   "name": "Q2-stones-rite-view",
+   "code": "S=D['P']['stones']; I=D['P']['island']; x,z=along(S,I,5.0); m.js(PUT,[x,z,I['x'],I['z'],0.06,6.5,None,1]); m.step(2); cx,cz=along(S,I,-1.0); dx,dz=(I['x']-S['x']),(I['z']-S['z']); l=math.hypot(dx,dz); cx,cz=cx-dz/l*1.5,cz+dx/l*1.5; h=m.js('([x,z]) => __M().world.h(x,z)',[cx,cz]); w=m.js('([x,z]) => __M().world.wlAt(x,z)',[I['x'],I['z']]); m.js(FREE,[[cx,h+2.0,cz],[I['x'],w+1.5,I['z']]])"
+  },
+  {
+   "name": "Q3-forest-1",
+   "code": "F=D['forest'][0]; m.js(PUT,[F[0],F[1],0,0,0.22,6.5,0.6,1])"
+  },
+  {
+   "name": "Q4-start-arch-zoom",
+   "code": "m.js('() => { const M = __M(), s = M.world.SPAWN, p = M.player, a = M.ally; M.park(s.x, s.z, s.yaw); a.pos.set(s.x - 2, 0, s.z + 2); a.pos.y = M.world.h(a.pos.x, a.pos.z); a.yaw = s.yaw; M.S.freeCam = null; M.S.hold = false; M.S.camPitch = 0.22; M.S.camDist = 6.5; M.S.snap = true; }'); m.step(40)",
+   "zoom": 12,
+   "aim": "[D['P']['island']['x'], D['P']['island']['base'] + 3.2, D['P']['island']['z']]"
+  },
+  {
+   "name": "Q5-cliff-face-from-10m",
+   "code": "m.js(PUT,[148,-254,0,0,0.05,6.5,9*math.pi/8,1])"
+  }
+ ]
+}
