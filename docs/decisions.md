@@ -3,6 +3,18 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 13, 2026
+
+- **Mirrormere after three look passes: it looks good; continue (16:32).** Asked to open `mirrormere.html` on the MSI
+  and say how it runs and looks, and whether to start Mirrormere step 3 (the camp altars, the Rite of the Still Mere,
+  Reedbreath and the things to find) with an Opus 5.5 helper at high effort: "It looks good on the laptop and the phone
+  lets continue" (He gave no frame rates. The coordinator reads "lets continue" as the go-ahead for step 3, and builds
+  it in stages as Home Isle's step 3 was: A the growing, B casting, the rite and Reedbreath, C the lessons.)
+- **From another conversation in this project the same day** (`claude/colossus-wood-kit.md` in the project's docs): he
+  is having Astra (GPT 6.3) try the look of his Old Growth page on a land, with Mirrormere as the first test, and
+  Claude there wrote that moving the game to that look "means dressing them again; their rules, creatures and fights
+  stay." So from step 3 on, the growing is built to stand apart from how the land is drawn.
+
 ## December 12, 2026
 
 - **Reedbreath comes across (12:54).** Asked whether Reedbreath (breathing under water) comes across, since without
