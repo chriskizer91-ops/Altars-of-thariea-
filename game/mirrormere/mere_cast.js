@@ -138,7 +138,7 @@ export class MereCast {
       if (A.wait != null && this.field.cd[A.field] > A.wait) this.field.cd[A.field] = A.wait;
       if (A.lifts) w.lifted = true;
       if (id === 'moonstep') { this.dive.onLake = false; this.ev('moonstepCast'); }
-      if (id === 'reedbreath') { this.dive.sank = false; this.dive.bed = false; this.ev('reedbreathCast'); }
+      if (id === 'reedbreath') { this.dive.sank = false; this.dive.bed = false; this.ev('reedbreathCast'); if (!(P.world.h(w.pos.x, w.pos.z) < P.world.wlAt(w.pos.x, w.pos.z) - 0.9)) this.ev('reedbreathOnLand'); }      // (stage C: cast where she is not swimming: the lesson on casting it over deep water)
     }
     else if (id === 'jestSparks') {      // (isle_cast.js) Kore's own three sparks
       w.cd.cast = 0.42; const tgt = this.lastTgt = this.target(w, fwd);

@@ -40,6 +40,7 @@ import DATA from './mere_data.js';
 import { MereMarks } from './mere_marks.js';      // Altars (Mirrormere, step 2): the places, full size
 import { MereGrowth } from './mere_growth.js';      // Altars (Mirrormere, step 3 stage A): the growing
 import { MereCast } from './mere_cast.js';          // Altars (Mirrormere, step 3 stage B): casting, Moonstep, the rite, Reedbreath, the view under the water
+import { MereLessons } from './mere_lessons.js';    // Altars (Mirrormere, step 3 stage C): the lessons (Home Isle's runner, with Mirrormere's list)
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -144,6 +145,11 @@ async function start(preset) {
   // starts its IsleCast
   cast = growth.cast = new MereCast(growth.p, growth);
   if (growth.savedCast) { cast.load(growth.savedCast); cast.told = { ...cast.told, ...growth.savedCastTold }; }
+  // Altars (Mirrormere, step 3 stage C): the lessons, as Home Isle's isle_play.js starts its IsleLessons (on for players; in the
+  // tests only with &lessons, so the earlier tests run as they were written)
+  lessons = growth.lessons = new MereLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
+  lessons.load(growth.savedLessons, !!growth.loaded);
+  if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);

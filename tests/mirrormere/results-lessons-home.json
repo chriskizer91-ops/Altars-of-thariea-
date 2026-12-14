@@ -1,0 +1,386 @@
+{
+ "checks": [
+  {
+   "name": "1. a Home Isle save with its lessons done is found on arriving fresh (38 Home Isle lessons counted done)",
+   "pass": true,
+   "got": {
+    "cur": "mere:arrive",
+    "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+    "done": {
+     "move": 1,
+     "jump": 1,
+     "dash": 1,
+     "swap": 1,
+     "altar": 1,
+     "learning": 1,
+     "take": 1,
+     "shrine": 1,
+     "chooser": 1,
+     "castShrine": 1,
+     "rite": 1,
+     "learned": 1,
+     "level": 1,
+     "barStop": 1,
+     "rest": 1,
+     "wear": 1,
+     "passive": 1,
+     "updraft": 1,
+     "basket": 1,
+     "climb": 1,
+     "island": 1,
+     "rite:lanternSight": 1,
+     "rite:windcall": 1,
+     "rite:moonstep": 1,
+     "rite:starfold": 1,
+     "rite:vinecall": 1,
+     "great": 1,
+     "greatLit": 1,
+     "wind": 1,
+     "beast": 1,
+     "thanks": 1,
+     "blade": 1,
+     "hurt": 1,
+     "fight": 1,
+     "wraith": 1,
+     "bossPick": 1,
+     "wraithLost": 1,
+     "wayOut": 1
+    },
+    "met": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "altar",
+     "learning",
+     "take",
+     "shrine",
+     "chooser",
+     "castShrine",
+     "rite",
+     "learned",
+     "level",
+     "barStop",
+     "rest",
+     "wear",
+     "passive",
+     "updraft",
+     "basket",
+     "climb",
+     "island",
+     "rite:lanternSight",
+     "rite:windcall",
+     "rite:moonstep",
+     "rite:starfold",
+     "rite:vinecall",
+     "great",
+     "greatLit",
+     "wind",
+     "beast",
+     "thanks",
+     "blade",
+     "hurt",
+     "fight",
+     "wraith",
+     "bossPick",
+     "wraithLost",
+     "wayOut",
+     "mere:arrive"
+    ],
+    "log": [
+     {
+      "t": 0,
+      "what": "from Home Isle",
+      "done": [
+       "move",
+       "jump",
+       "dash",
+       "swap",
+       "altar",
+       "learning",
+       "take",
+       "shrine",
+       "chooser",
+       "castShrine",
+       "rite",
+       "learned",
+       "level",
+       "barStop",
+       "rest",
+       "wear",
+       "passive",
+       "updraft",
+       "basket",
+       "climb",
+       "island",
+       "rite:lanternSight",
+       "rite:windcall",
+       "rite:moonstep",
+       "rite:starfold",
+       "rite:vinecall",
+       "great",
+       "greatLit",
+       "wind",
+       "beast",
+       "thanks",
+       "blade",
+       "hurt",
+       "fight",
+       "wraith",
+       "bossPick",
+       "wraithLost",
+       "wayOut"
+      ]
+     },
+     {
+      "t": 0,
+      "id": "mere:arrive",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 0,
+      "id": "mere:arrive",
+      "what": "show",
+      "step": 0,
+      "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D."
+     }
+    ],
+    "fromHome": true
+   }
+  },
+  {
+   "name": "   the first card is Mirrormere's own: \"Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.\"",
+   "pass": true,
+   "got": "mere:arrive"
+  },
+  {
+   "name": "   two Home Isle lessons not done there (['fell', 'weave']) are still to teach here",
+   "pass": true,
+   "got": {
+    "fell": null,
+    "weave": null
+   }
+  },
+  {
+   "name": "   following the cards from there: the Pearls set (mirrormere-camp-1); shown: ['mere:arrive', 'mere:fullForm']",
+   "pass": true,
+   "got": [
+    "mere:arrive",
+    "mere:fullForm"
+   ]
+  },
+  {
+   "name": "   \"Your altar came with you\" showed only its Mirrormere step (walk to the camp altar near the landing); raising and setting are Home Isle's, known: [('mere:arrive', 0)]",
+   "pass": true,
+   "got": [
+    [
+     "mere:arrive",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "   at the water: \"Moonstep on the lake\" shown (Mirrormere's own), and Home Isle's Moonstep lesson not shown again: ['mere:arrive', 'mere:fullForm', 'mere:glint', 'mere:moonstep', 'mere:swim']",
+   "pass": true,
+   "got": [
+    "mere:arrive",
+    "mere:fullForm",
+    "mere:glint",
+    "mere:moonstep",
+    "mere:swim"
+   ]
+  },
+  {
+   "name": "   in deep water: \"Swimming\" shown (Mirrormere's own): True",
+   "pass": true,
+   "got": [
+    "mere:arrive",
+    "mere:fullForm",
+    "mere:glint",
+    "mere:moonstep",
+    "mere:swim"
+   ]
+  },
+  {
+   "name": "2. the same browser with ?lessons=new: taught as a brand-new player (first card: move, \"Walk with W, A, S and D.\")",
+   "pass": true,
+   "got": {
+    "cur": "move",
+    "words": "Walk with W, A, S and D.",
+    "done": {},
+    "met": [
+     "move"
+    ],
+    "log": [
+     {
+      "t": 0,
+      "what": "new player (?lessons=new)"
+     },
+     {
+      "t": 1.5,
+      "id": "move",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 1.5,
+      "id": "move",
+      "what": "show",
+      "step": 0,
+      "words": "Walk with W, A, S and D."
+     }
+    ],
+    "fromHome": false
+   }
+  },
+  {
+   "name": "3. a Home Isle save from before its lessons: walking, Jump, Dash and the two witches counted known (['dash', 'jump', 'move', 'swap']); first card: mere:arrive",
+   "pass": true,
+   "got": {
+    "cur": "mere:arrive",
+    "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+    "done": {
+     "move": 1,
+     "jump": 1,
+     "dash": 1,
+     "swap": 1
+    },
+    "met": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "mere:arrive"
+    ],
+    "log": [
+     {
+      "t": 0,
+      "what": "from Home Isle",
+      "done": [
+       "move",
+       "jump",
+       "dash",
+       "swap"
+      ]
+     },
+     {
+      "t": 0,
+      "id": "mere:arrive",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 0,
+      "id": "mere:arrive",
+      "what": "show",
+      "step": 0,
+      "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D."
+     }
+    ],
+    "fromHome": true
+   }
+  },
+  {
+   "name": "4. a Mirrormere save from before the lessons (camp altar 1 raised, the Pearls set, Moonstep cast, out on the lake): counted done: ['chooser', 'dash', 'jump', 'learned', 'learning', 'mere:arrive', 'mere:fullForm', 'mere:moonstep', 'mere:swim', 'move', 'rite:moonstep', 'swap']",
+   "pass": true,
+   "got": [
+    [
+     {
+      "t": 0,
+      "what": "old save",
+      "done": [
+       "move",
+       "jump",
+       "dash",
+       "swap",
+       "mere:arrive",
+       "learning",
+       "chooser",
+       "mere:fullForm",
+       "learned",
+       "mere:swim",
+       "rite:moonstep",
+       "mere:moonstep"
+      ]
+     }
+    ],
+    {
+     "move": 1,
+     "jump": 1,
+     "dash": 1,
+     "swap": 1,
+     "mere:arrive": 1,
+     "learning": 1,
+     "chooser": 1,
+     "mere:fullForm": 1,
+     "learned": 1,
+     "mere:swim": 1,
+     "rite:moonstep": 1,
+     "mere:moonstep": 1
+    }
+   ]
+  },
+  {
+   "name": "   and nothing is shown at once that the save says was done (now: None)",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests from the page to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "fromHome": {
+  "done": [
+   "altar",
+   "barStop",
+   "basket",
+   "beast",
+   "blade",
+   "bossPick",
+   "castShrine",
+   "chooser",
+   "climb",
+   "dash",
+   "fight",
+   "great",
+   "greatLit",
+   "hurt",
+   "island",
+   "jump",
+   "learned",
+   "learning",
+   "level",
+   "move",
+   "passive",
+   "rest",
+   "rite",
+   "rite:lanternSight",
+   "rite:moonstep",
+   "rite:starfold",
+   "rite:vinecall",
+   "rite:windcall",
+   "shrine",
+   "swap",
+   "take",
+   "thanks",
+   "updraft",
+   "wayOut",
+   "wear",
+   "wind",
+   "wraith",
+   "wraithLost"
+  ]
+ },
+ "errors": [],
+ "requests": [],
+ "passed": 13,
+ "of": 13
+}

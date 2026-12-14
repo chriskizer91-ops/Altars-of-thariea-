@@ -1,0 +1,2833 @@
+{
+ "setting": "laptop",
+ "checks": [
+  {
+   "name": "move: \"Walk with W, A, S and D.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "move",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "jump: \"Tap Jump. (key: Space)\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "jump",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "dash: \"Tap Dash for a quick rush forward. (key: Shift)\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "dash",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "swap: \"This button shows who you are playing: tap it to play as Kore. (key: Q)\" (smallest text 13 px; ring on #bSwap)",
+   "pass": true,
+   "got": {
+    "cur": "swap",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1140.5487060546875,
+     "y": -0.6392154693603516,
+     "w": 74.902587890625,
+     "h": 57.27842712402344
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:arrive: \"Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.\" (smallest text 13 px; ring on a marker)",
+   "pass": true,
+   "got": {
+    "cur": "mere:arrive",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 115.328125
+    },
+    "ring": null,
+    "mark": {
+     "x": 10.510356903076172,
+     "y": 247.51036071777344,
+     "w": 58.97928237915039,
+     "h": 58.97929382324219
+    },
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "learning: \"Tap Gear to see your level and what each witch is learning. (key: G)\" (smallest text 13 px; ring on #bGear)",
+   "pass": true,
+   "got": {
+    "cur": "learning",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1073.7989501953125,
+     "y": -0.7420177459716797,
+     "w": 77.9178466796875,
+     "h": 57.484039306640625
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "chooser: \"The small button beside Cast shows the spell in her hand: tap it. (key: V)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "chooser",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1091.904541015625,
+     "y": 668.4151611328125,
+     "w": 186.64404296875,
+     "h": 45.169677734375
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:fullForm: \"With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:fullForm",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329238831,
+      "y": 327.7889424880715,
+      "w": 93.71413415223333,
+      "h": 183.8691467518256
+     },
+     {
+      "x": 760.5673230307664,
+      "y": 350.4778307943443,
+      "w": 128.83492798645227,
+      "h": 228.78044288349304
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "take: \"Something waits here: tap Take. (key: E)\" (smallest text 13 px; ring on #gAct)",
+   "pass": true,
+   "got": {
+    "cur": "take",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 504.875,
+     "y": 554,
+     "w": 270.234375,
+     "h": 64
+    },
+    "mark": null,
+    "witches": [],
+    "stones": null,
+    "gAct": {
+     "x": 510.8828125,
+     "y": 560,
+     "w": 258.234375,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "wear: \"Tap Gear to wear what you found. (key: G)\" (smallest text 13 px; ring on #bGear)",
+   "pass": true,
+   "got": {
+    "cur": "wear",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 1074.2666015625,
+     "y": -0.3969440460205078,
+     "w": 76.9822998046875,
+     "h": 56.79388427734375
+    },
+    "mark": null,
+    "witches": [],
+    "stones": null,
+    "gAct": {
+     "x": 510.8828125,
+     "y": 560,
+     "w": 258.234375,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "rest: \"Tap Rest: her light comes back and the game is saved. (key: E)\" (smallest text 13 px; ring on #gAct)",
+   "pass": true,
+   "got": {
+    "cur": "rest",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 583.2225952148438,
+     "y": 553.8872680664062,
+     "w": 113.5548095703125,
+     "h": 64.22540283203125
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 592.7805011554974,
+      "y": 327.51944967800836,
+      "w": 94.43899768900485,
+      "h": 185.49262357912954
+     },
+     {
+      "x": 343.77859402776863,
+      "y": 612.7926647921079,
+      "w": 17.594317987942873,
+      "h": 28.02262792431418
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 589.421875,
+     "y": 560,
+     "w": 101.15625,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "passive: \"A passive burns flames from your altar's candles: tap its switch to light it, and if the flames run short it says so.\" (smallest text 13 px; ring on #gearView .gr-sw)",
+   "pass": true,
+   "got": {
+    "cur": "passive",
+    "card": {
+     "x": 50,
+     "y": 340,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": {
+     "x": 419,
+     "y": 383.75,
+     "w": 442,
+     "h": 71.515625
+    },
+    "mark": null,
+    "witches": [],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "weave: \"At a camp altar you can weave two pieces into one, or lay a piece on the altar for a gift kept for good.\" (smallest text 13 px; ring on #gearView [data-act=toWeave])",
+   "pass": true,
+   "got": {
+    "cur": "weave",
+    "card": {
+     "x": 50,
+     "y": 354,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": {
+     "x": 419,
+     "y": 400.375,
+     "w": 442,
+     "h": 66
+    },
+    "mark": null,
+    "witches": [],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "learned: \"Crescent Blades is hers for good now: keep its piece for its strength, or make room for another.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "learned",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1426505805352,
+      "y": 327.7887325684498,
+      "w": 93.71469883892985,
+      "h": 183.87040954866734
+     },
+     {
+      "x": 360.77358888180413,
+      "y": 613.2507939361411,
+      "w": 17.129743662795818,
+      "h": 27.399791019683562
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 589.421875,
+     "y": 560,
+     "w": 101.15625,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "level: \"A new level brings one more candle and one more place: set your altar at a camp altar to use them.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "level",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429281816211,
+      "y": 327.7889389622434,
+      "w": 93.71414363675831,
+      "h": 183.86916796184357
+     },
+     {
+      "x": 359.3400112872399,
+      "y": 614.2318637544258,
+      "w": 17.28651276014972,
+      "h": 27.618882374694522
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 589.421875,
+     "y": 560,
+     "w": 101.15625,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:barStop: \"On Mirrormere the bar stops at level 5: light the great altar to grow, and it asks for the Rite of the Still Mere.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:barStop",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429328442308,
+      "y": 327.78894242884934,
+      "w": 93.71413431153815,
+      "h": 183.86914710807247
+     },
+     {
+      "x": 705.7451926991153,
+      "y": 363.47820585186366,
+      "w": 130.11609319610443,
+      "h": 237.3070243237712
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 589.421875,
+     "y": 560,
+     "w": 101.15625,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:wind: \"A strong wind off the ridge holds the witches in the crater until the great altar is lit.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:wind",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 589.8469179756557,
+      "y": 325.5666719839621,
+      "w": 100.30616404868795,
+      "h": 195.5548614336011
+     },
+     {
+      "x": 861.4439848957588,
+      "y": 388.7924797152523,
+      "w": 176.77158669998607,
+      "h": 283.4706243936197
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "fell: \"She is falling: hold Jump to glide down gently. (key: Space)\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "fell",
+    "card": {
+     "x": 12,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 598.5998783213679,
+      "y": 341.1154703030083,
+      "w": 82.80024335726262,
+      "h": 130.72935443779568
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:swim: \"In deep water she swims, and Kore swims along with her.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:swim",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 590.5848110216947,
+      "y": 326.3441352604884,
+      "w": 98.83037795661107,
+      "h": 189.47205972218222
+     },
+     {
+      "x": 896.3870779311316,
+      "y": 386.7526952615339,
+      "w": 185.7613073130343,
+      "h": 276.5672360447116
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "rite:moonstep: \"Moonstep is yours: pick it beside Cast. (key: V)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "rite:moonstep",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1089.30029296875,
+     "y": 667.784912109375,
+     "w": 191.8524169921875,
+     "h": 46.43011474609375
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 592.8841338668373,
+      "y": 327.61732833147397,
+      "w": 94.23173226632764,
+      "h": 184.75272013405043
+     },
+     {
+      "x": 675.8625757921293,
+      "y": 267.41008151879385,
+      "w": 21.911405979636243,
+      "h": 44.80689612795743
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:moonstep: \"Moonstep lasts 22 seconds, then she swims; it bears only her, so Kore swims after.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:moonstep",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.3969503673009,
+      "y": 327.95639772034525,
+      "w": 93.20609926539896,
+      "h": 183.0142890499189
+     },
+     {
+      "x": 992.9559800687643,
+      "y": 683.166375173657,
+      "w": 296.1928769278254,
+      "h": 384.1784444497715
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "great: \"The great altar: tap the button to stand your candles in its holders. (key: E)\" (smallest text 13 px; ring on #gAct)",
+   "pass": true,
+   "got": {
+    "cur": "great",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 523.9375,
+     "y": 554,
+     "w": 232.125,
+     "h": 64
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 591.8599098301083,
+      "y": 326.94085634275825,
+      "w": 96.28018033978333,
+      "h": 188.20774880083627
+     },
+     {
+      "x": 875.2078395850856,
+      "y": 422.430593678614,
+      "w": 176.98334061564628,
+      "h": 278.9944152292182
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 529.9375,
+     "y": 560,
+     "w": 220.125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:stillToDo: \"Its words name what is still to do here: level 5 and the Rite of the Still Mere. Then come back and light it.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:stillToDo",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.14258052745,
+      "y": 327.7887091842372,
+      "w": 93.7148389450997,
+      "h": 183.8703453654274
+     },
+     {
+      "x": 866.9593300243478,
+      "y": 418.1120768890162,
+      "w": 168.40569325449383,
+      "h": 270.1980435317532
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 529.9375,
+     "y": 560,
+     "w": 220.125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "rite:lanternSight: \"Lantern Sight is yours: pick it beside Cast. (key: V)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "rite:lanternSight",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1088.2093505859375,
+     "y": 667.5209350585938,
+     "w": 194.034423828125,
+     "h": 46.95819091796875
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429328244685,
+      "y": 327.78894242225334,
+      "w": 93.71413435106297,
+      "h": 183.86914708996608
+     },
+     {
+      "x": 866.9570774917776,
+      "y": 418.11091982442747,
+      "w": 168.40338665964475,
+      "h": 270.1956268687277
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 529.9375,
+     "y": 560,
+     "w": 220.125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "rite:starfold: \"Starfold is yours: pick it beside Cast. (key: V)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "rite:starfold",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 1088.114013671875,
+     "y": 667.4978637695312,
+     "w": 194.2249755859375,
+     "h": 47.00433349609375
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429329222133,
+      "y": 327.78894248696497,
+      "w": 93.71413415557379,
+      "h": 183.86914675750518
+     },
+     {
+      "x": 866.9570768668165,
+      "y": 418.11091950340347,
+      "w": 168.40338601968585,
+      "h": 270.1956261982267
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 529.9375,
+     "y": 560,
+     "w": 220.125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:bridge: \"On flat ground, tap Cast: a bridge spins out ahead of her. (key: F)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "mere:bridge",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1061.3131103515625,
+     "y": 668.8052368164062,
+     "w": 216.514404296875,
+     "h": 44.38946533203125
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 595.9098567538302,
+      "y": 331.68187604438793,
+      "w": 88.18028649233952,
+      "h": 154.41168606794923
+     },
+     {
+      "x": 886.7263276831999,
+      "y": 21.595773116289493,
+      "w": 226.04199708470003,
+      "h": 326.81381308379355
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:stones: \"In this rite each Turn button turns one stone: turn them until their reflections read the star carved on the dais.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:stones",
+    "card": {
+     "x": 12,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 597.1418232233366,
+      "y": 330.45482940149526,
+      "w": 85.71635355332683,
+      "h": 169.94794626459202
+     }
+    ],
+    "stones": {
+     "x": 446.72515094369936,
+     "y": 85.31969629748478,
+     "w": 390.7565899060102,
+     "h": 205.84592651555994
+    },
+    "gAct": {
+     "x": 552.484375,
+     "y": 560,
+     "w": 175.03125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:reedbreath: \"Reedbreath is yours: pick it beside Cast. (key: V)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "mere:reedbreath",
+    "card": {
+     "x": 12,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1088.740234375,
+     "y": 667.6493530273438,
+     "w": 192.97265625,
+     "h": 46.70123291015625
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1441638578679,
+      "y": 327.7897595866706,
+      "w": 93.71167228426555,
+      "h": 183.8649315347833
+     }
+    ],
+    "stones": {
+     "x": 439.7774114911243,
+     "y": 63.85913555037769,
+     "w": 416.13182726347145,
+     "h": 219.68573337018955
+    },
+    "gAct": {
+     "x": 552.484375,
+     "y": 560,
+     "w": 175.03125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:reedLand: \"Reedbreath's breath runs from the moment it is cast: cast it out over deep water, not on the shore.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:reedLand",
+    "card": {
+     "x": 12,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1429332711513,
+      "y": 327.78894271858724,
+      "w": 93.71413345769736,
+      "h": 183.8691455626447
+     },
+     {
+      "x": 696.057443315986,
+      "y": 448.97830736427767,
+      "w": 124.56241838935227,
+      "h": 222.93280613299902
+     }
+    ],
+    "stones": {
+     "x": 439.77545292512417,
+     "y": 63.85258359981296,
+     "w": 416.1395291924534,
+     "h": 219.6899166749728
+    },
+    "gAct": {
+     "x": 552.484375,
+     "y": 560,
+     "w": 175.03125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:village: \"The drowned village lies below: it counts as found once a witch walks down in it.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:village",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 597.4732358079718,
+      "y": 330.6952311079192,
+      "w": 85.05352838405383,
+      "h": 168.5293685137142
+     },
+     {
+      "x": 831.5557955628435,
+      "y": 372.49923212014204,
+      "w": 146.2393893484574,
+      "h": 249.28366801879991
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:glint: \"Something lies down on the lake bed: the witches must breathe under the water to reach it.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:glint",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 158.328125
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.8053805906137,
+      "y": 328.22821778184766,
+      "w": 92.38923881877463,
+      "h": 181.60461859322515
+     },
+     {
+      "x": 853.2273597887219,
+      "y": 378.5062333380578,
+      "w": 170.02240537142382,
+      "h": 279.03444881226875
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:glintReed: \"Reedbreath lets her reach it: pick it beside Cast. (key: V)\" (smallest text 13 px; ring on #castKeys)",
+   "pass": true,
+   "got": {
+    "cur": "mere:glintReed",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": {
+     "x": 1092.43017578125,
+     "y": 668.5424194335938,
+     "w": 185.5926513671875,
+     "h": 44.91522216796875
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1431032985746,
+      "y": 327.78905537738353,
+      "w": 93.71379340285148,
+      "h": 183.86856603089274
+     },
+     {
+      "x": 869.7836360976512,
+      "y": 376.1836985297355,
+      "w": 170.98789733938975,
+      "h": 277.3138525422433
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:greatLit: \"Your altar has grown to 8 places and 6 candles.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:greatLit",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 592.749368204064,
+      "y": 327.5278277364691,
+      "w": 94.50126359187288,
+      "h": 185.2143471221679
+     },
+     {
+      "x": 714.7136278548865,
+      "y": 263.3808165528825,
+      "w": 16.256571417327905,
+      "h": 32.587353088744976
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 529.9375,
+     "y": 560,
+     "w": 220.125,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:wayOut: \"The wind has eased here: walk on over the rim to leave Mirrormere.\" (smallest text 13 px; ring on a marker)",
+   "pass": true,
+   "got": {
+    "cur": "mere:wayOut",
+    "card": {
+     "x": 12,
+     "y": 258,
+     "w": 340,
+     "h": 137.21875
+    },
+    "ring": null,
+    "mark": {
+     "x": 610.379150390625,
+     "y": 178.37913513183594,
+     "w": 59.24169921875,
+     "h": 59.24171447753906
+    },
+    "witches": [
+     {
+      "x": 596.8633902472934,
+      "y": 330.21175021009344,
+      "w": 86.27321950541136,
+      "h": 171.70413155418595
+     },
+     {
+      "x": 845.4629840146806,
+      "y": 393.21971015372003,
+      "w": 145.26583272152425,
+      "h": 248.2197019364802
+     }
+    ],
+    "stones": null,
+    "gAct": null,
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:dive: \"She has 40 seconds of breath: walk the lake bed.\" (smallest text 13 px; ring on nothing)",
+   "pass": true,
+   "got": {
+    "cur": "mere:dive",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 94.21875
+    },
+    "ring": null,
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.1446520504489,
+      "y": 327.79174161049355,
+      "w": 93.71069589909825,
+      "h": 183.84146235702093
+     },
+     {
+      "x": 869.9178724677496,
+      "y": 373.667551470553,
+      "w": 171.16039062119364,
+      "h": 277.67910855707964
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 522.6328125,
+     "y": 560,
+     "w": 234.734375,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "mere:takeUnder: \"Down here too, tap Take. (key: E)\" (smallest text 13 px; ring on #gAct)",
+   "pass": true,
+   "got": {
+    "cur": "mere:takeUnder",
+    "card": {
+     "x": 470,
+     "y": 66,
+     "w": 340,
+     "h": 73.109375
+    },
+    "ring": {
+     "x": 501.8209228515625,
+     "y": 550.1599731445312,
+     "w": 276.342529296875,
+     "h": 71.67999267578125
+    },
+    "mark": null,
+    "witches": [
+     {
+      "x": 593.0437257621112,
+      "y": 327.72263077751427,
+      "w": 93.91254847577773,
+      "h": 184.2148421745644
+     },
+     {
+      "x": 338.3580015564357,
+      "y": 319.62423309401623,
+      "w": 96.27552871521499,
+      "h": 167.6264607353507
+     }
+    ],
+    "stones": null,
+    "gAct": {
+     "x": 522.6328125,
+     "y": 560,
+     "w": 234.734375,
+     "h": 52
+    },
+    "minFont": 13
+   }
+  },
+  {
+   "name": "every lesson on the page pictured (36)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "under the water (['mere:dive', 'mere:takeUnder']): no \"Got it\" on those cards",
+   "pass": true,
+   "got": {
+    "mere:dive": false,
+    "mere:takeUnder": false
+   }
+  },
+  {
+   "name": "the lessons' own share of a frame with a card up: 0.00 ms median (0.00 ms at the 95th)",
+   "pass": true,
+   "got": {
+    "median": 0,
+    "p95": 0
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests from the page to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "lessons": {
+  "move": {
+   "cur": "move",
+   "si": 0,
+   "words": "Walk with W, A, S and D.",
+   "title": "Walking and looking \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-move.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "jump": {
+   "cur": "jump",
+   "si": 0,
+   "words": "Tap Jump. (key: Space)",
+   "title": "Jump, Moonleap and gliding \u00b7 1 of 3",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-jump.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "dash": {
+   "cur": "dash",
+   "si": 0,
+   "words": "Tap Dash for a quick rush forward. (key: Shift)",
+   "title": "Dash",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-dash.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "swap": {
+   "cur": "swap",
+   "si": 0,
+   "words": "This button shows who you are playing: tap it to play as Kore. (key: Q)",
+   "title": "Io and Kore \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1140.5487060546875,
+    "y": -0.6392154693603516,
+    "w": 74.902587890625,
+    "h": 57.27842712402344
+   },
+   "mark": null,
+   "target": "#bSwap",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-swap.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:arrive": {
+   "cur": "mere:arrive",
+   "si": 0,
+   "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+   "title": "Your altar came with you \u00b7 1 of 8",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 115.328125
+   },
+   "ring": null,
+   "mark": {
+    "x": 10.510356903076172,
+    "y": 247.51036071777344,
+    "w": 58.97928237915039,
+    "h": 58.97929382324219
+   },
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-mere-arrive.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "learning": {
+   "cur": "learning",
+   "si": 0,
+   "words": "Tap Gear to see your level and what each witch is learning. (key: G)",
+   "title": "Gear: your level and learning \u00b7 1 of 5",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1073.7989501953125,
+    "y": -0.7420177459716797,
+    "w": 77.9178466796875,
+    "h": 57.484039306640625
+   },
+   "mark": null,
+   "target": "#bGear",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-learning.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "chooser": {
+   "cur": "chooser",
+   "si": 0,
+   "words": "The small button beside Cast shows the spell in her hand: tap it. (key: V)",
+   "title": "Choosing a spell, and Cast \u00b7 1 of 3",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1091.904541015625,
+    "y": 668.4151611328125,
+    "w": 186.64404296875,
+    "h": 45.169677734375
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-chooser.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:fullForm": {
+   "cur": "mere:fullForm",
+   "si": 0,
+   "words": "With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3.",
+   "title": "First form and full form \u00b7 1 of 4",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329238831,
+     "y": 327.7889424880715,
+     "w": 93.71413415223333,
+     "h": 183.8691467518256
+    },
+    {
+     "x": 760.5673230307664,
+     "y": 350.4778307943443,
+     "w": 128.83492798645227,
+     "h": 228.78044288349304
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-fullForm.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "take": {
+   "cur": "take",
+   "si": 0,
+   "words": "Something waits here: tap Take. (key: E)",
+   "title": "Things to find",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 504.875,
+    "y": 554,
+    "w": 270.234375,
+    "h": 64
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [],
+   "stones": null,
+   "gAct": {
+    "x": 510.8828125,
+    "y": 560,
+    "w": 258.234375,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-take.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "wear": {
+   "cur": "wear",
+   "si": 0,
+   "words": "Tap Gear to wear what you found. (key: G)",
+   "title": "Wearing things \u00b7 1 of 3",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 1074.2666015625,
+    "y": -0.3969440460205078,
+    "w": 76.9822998046875,
+    "h": 56.79388427734375
+   },
+   "mark": null,
+   "target": "#bGear",
+   "minFont": 13,
+   "witches": [],
+   "stones": null,
+   "gAct": {
+    "x": 510.8828125,
+    "y": 560,
+    "w": 258.234375,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-wear.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "rest": {
+   "cur": "rest",
+   "si": 0,
+   "words": "Tap Rest: her light comes back and the game is saved. (key: E)",
+   "title": "Resting",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 583.2225952148438,
+    "y": 553.8872680664062,
+    "w": 113.5548095703125,
+    "h": 64.22540283203125
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 592.7805011554974,
+     "y": 327.51944967800836,
+     "w": 94.43899768900485,
+     "h": 185.49262357912954
+    },
+    {
+     "x": 343.77859402776863,
+     "y": 612.7926647921079,
+     "w": 17.594317987942873,
+     "h": 28.02262792431418
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 589.421875,
+    "y": 560,
+    "w": 101.15625,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-rest.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "passive": {
+   "cur": "passive",
+   "si": 0,
+   "words": "A passive burns flames from your altar's candles: tap its switch to light it, and if the flames run short it says so.",
+   "title": "Flames and passives",
+   "card": {
+    "x": 50,
+    "y": 340,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": {
+    "x": 419,
+    "y": 383.75,
+    "w": 442,
+    "h": 71.515625
+   },
+   "mark": null,
+   "target": "#gearView .gr-sw",
+   "minFont": 13,
+   "witches": [],
+   "stones": null,
+   "gAct": null,
+   "screen": true,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-passive.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "weave": {
+   "cur": "weave",
+   "si": 0,
+   "words": "At a camp altar you can weave two pieces into one, or lay a piece on the altar for a gift kept for good.",
+   "title": "Weaving",
+   "card": {
+    "x": 50,
+    "y": 354,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": {
+    "x": 419,
+    "y": 400.375,
+    "w": 442,
+    "h": 66
+   },
+   "mark": null,
+   "target": "#gearView [data-act=toWeave]",
+   "minFont": 13,
+   "witches": [],
+   "stones": null,
+   "gAct": null,
+   "screen": true,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-weave.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "learned": {
+   "cur": "learned",
+   "si": 0,
+   "words": "Crescent Blades is hers for good now: keep its piece for its strength, or make room for another.",
+   "title": "Learned for good",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1426505805352,
+     "y": 327.7887325684498,
+     "w": 93.71469883892985,
+     "h": 183.87040954866734
+    },
+    {
+     "x": 360.77358888180413,
+     "y": 613.2507939361411,
+     "w": 17.129743662795818,
+     "h": 27.399791019683562
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 589.421875,
+    "y": 560,
+    "w": 101.15625,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-learned.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "level": {
+   "cur": "level",
+   "si": 0,
+   "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them.",
+   "title": "A new level",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429281816211,
+     "y": 327.7889389622434,
+     "w": 93.71414363675831,
+     "h": 183.86916796184357
+    },
+    {
+     "x": 359.3400112872399,
+     "y": 614.2318637544258,
+     "w": 17.28651276014972,
+     "h": 27.618882374694522
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 589.421875,
+    "y": 560,
+    "w": 101.15625,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-level.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:barStop": {
+   "cur": "mere:barStop",
+   "si": 0,
+   "words": "On Mirrormere the bar stops at level 5: light the great altar to grow, and it asks for the Rite of the Still Mere.",
+   "title": "The bar stops",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429328442308,
+     "y": 327.78894242884934,
+     "w": 93.71413431153815,
+     "h": 183.86914710807247
+    },
+    {
+     "x": 705.7451926991153,
+     "y": 363.47820585186366,
+     "w": 130.11609319610443,
+     "h": 237.3070243237712
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 589.421875,
+    "y": 560,
+    "w": 101.15625,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-barStop.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:wind": {
+   "cur": "mere:wind",
+   "si": 0,
+   "words": "A strong wind off the ridge holds the witches in the crater until the great altar is lit.",
+   "title": "The wind at the edge",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 589.8469179756557,
+     "y": 325.5666719839621,
+     "w": 100.30616404868795,
+     "h": 195.5548614336011
+    },
+    {
+     "x": 861.4439848957588,
+     "y": 388.7924797152523,
+     "w": 176.77158669998607,
+     "h": 283.4706243936197
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-wind.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "fell": {
+   "cur": "fell",
+   "si": 0,
+   "words": "She is falling: hold Jump to glide down gently. (key: Space)",
+   "title": "Falling",
+   "card": {
+    "x": 12,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 598.5998783213679,
+     "y": 341.1154703030083,
+     "w": 82.80024335726262,
+     "h": 130.72935443779568
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-fell.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:swim": {
+   "cur": "mere:swim",
+   "si": 0,
+   "words": "In deep water she swims, and Kore swims along with her.",
+   "title": "Swimming",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 590.5848110216947,
+     "y": 326.3441352604884,
+     "w": 98.83037795661107,
+     "h": 189.47205972218222
+    },
+    {
+     "x": 896.3870779311316,
+     "y": 386.7526952615339,
+     "w": 185.7613073130343,
+     "h": 276.5672360447116
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-swim.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "rite:moonstep": {
+   "cur": "rite:moonstep",
+   "si": 0,
+   "words": "Moonstep is yours: pick it beside Cast. (key: V)",
+   "title": "Moonstep \u00b7 1 of 3",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1089.30029296875,
+    "y": 667.784912109375,
+    "w": 191.8524169921875,
+    "h": 46.43011474609375
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 592.8841338668373,
+     "y": 327.61732833147397,
+     "w": 94.23173226632764,
+     "h": 184.75272013405043
+    },
+    {
+     "x": 675.8625757921293,
+     "y": 267.41008151879385,
+     "w": 21.911405979636243,
+     "h": 44.80689612795743
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-rite-moonstep.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:moonstep": {
+   "cur": "mere:moonstep",
+   "si": 0,
+   "words": "Moonstep lasts 22 seconds, then she swims; it bears only her, so Kore swims after.",
+   "title": "Moonstep on the lake",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.3969503673009,
+     "y": 327.95639772034525,
+     "w": 93.20609926539896,
+     "h": 183.0142890499189
+    },
+    {
+     "x": 992.9559800687643,
+     "y": 683.166375173657,
+     "w": 296.1928769278254,
+     "h": 384.1784444497715
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-moonstep.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "great": {
+   "cur": "great",
+   "si": 0,
+   "words": "The great altar: tap the button to stand your candles in its holders. (key: E)",
+   "title": "The great altar",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 523.9375,
+    "y": 554,
+    "w": 232.125,
+    "h": 64
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 591.8599098301083,
+     "y": 326.94085634275825,
+     "w": 96.28018033978333,
+     "h": 188.20774880083627
+    },
+    {
+     "x": 875.2078395850856,
+     "y": 422.430593678614,
+     "w": 176.98334061564628,
+     "h": 278.9944152292182
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 529.9375,
+    "y": 560,
+    "w": 220.125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-great.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:stillToDo": {
+   "cur": "mere:stillToDo",
+   "si": 0,
+   "words": "Its words name what is still to do here: level 5 and the Rite of the Still Mere. Then come back and light it.",
+   "title": "What the great altar asks \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.14258052745,
+     "y": 327.7887091842372,
+     "w": 93.7148389450997,
+     "h": 183.8703453654274
+    },
+    {
+     "x": 866.9593300243478,
+     "y": 418.1120768890162,
+     "w": 168.40569325449383,
+     "h": 270.1980435317532
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 529.9375,
+    "y": 560,
+    "w": 220.125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-stillToDo.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "rite:lanternSight": {
+   "cur": "rite:lanternSight",
+   "si": 0,
+   "words": "Lantern Sight is yours: pick it beside Cast. (key: V)",
+   "title": "Lantern Sight \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1088.2093505859375,
+    "y": 667.5209350585938,
+    "w": 194.034423828125,
+    "h": 46.95819091796875
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429328244685,
+     "y": 327.78894242225334,
+     "w": 93.71413435106297,
+     "h": 183.86914708996608
+    },
+    {
+     "x": 866.9570774917776,
+     "y": 418.11091982442747,
+     "w": 168.40338665964475,
+     "h": 270.1956268687277
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 529.9375,
+    "y": 560,
+    "w": 220.125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-rite-lanternSight.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "rite:starfold": {
+   "cur": "rite:starfold",
+   "si": 0,
+   "words": "Starfold is yours: pick it beside Cast. (key: V)",
+   "title": "Starfold \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 1088.114013671875,
+    "y": 667.4978637695312,
+    "w": 194.2249755859375,
+    "h": 47.00433349609375
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429329222133,
+     "y": 327.78894248696497,
+     "w": 93.71413415557379,
+     "h": 183.86914675750518
+    },
+    {
+     "x": 866.9570768668165,
+     "y": 418.11091950340347,
+     "w": 168.40338601968585,
+     "h": 270.1956261982267
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 529.9375,
+    "y": 560,
+    "w": 220.125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-rite-starfold.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:bridge": {
+   "cur": "mere:bridge",
+   "si": 0,
+   "words": "On flat ground, tap Cast: a bridge spins out ahead of her. (key: F)",
+   "title": "Kore's bridge of thread \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1061.3131103515625,
+    "y": 668.8052368164062,
+    "w": 216.514404296875,
+    "h": 44.38946533203125
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 595.9098567538302,
+     "y": 331.68187604438793,
+     "w": 88.18028649233952,
+     "h": 154.41168606794923
+    },
+    {
+     "x": 886.7263276831999,
+     "y": 21.595773116289493,
+     "w": 226.04199708470003,
+     "h": 326.81381308379355
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-mere-bridge.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:stones": {
+   "cur": "mere:stones",
+   "si": 0,
+   "words": "In this rite each Turn button turns one stone: turn them until their reflections read the star carved on the dais.",
+   "title": "The standing stones \u00b7 1 of 2",
+   "card": {
+    "x": 12,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 597.1418232233366,
+     "y": 330.45482940149526,
+     "w": 85.71635355332683,
+     "h": 169.94794626459202
+    }
+   ],
+   "stones": {
+    "x": 446.72515094369936,
+    "y": 85.31969629748478,
+    "w": 390.7565899060102,
+    "h": 205.84592651555994
+   },
+   "gAct": {
+    "x": 552.484375,
+    "y": 560,
+    "w": 175.03125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-stones.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:reedbreath": {
+   "cur": "mere:reedbreath",
+   "si": 0,
+   "words": "Reedbreath is yours: pick it beside Cast. (key: V)",
+   "title": "Reedbreath \u00b7 1 of 3",
+   "card": {
+    "x": 12,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1088.740234375,
+    "y": 667.6493530273438,
+    "w": 192.97265625,
+    "h": 46.70123291015625
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1441638578679,
+     "y": 327.7897595866706,
+     "w": 93.71167228426555,
+     "h": 183.8649315347833
+    }
+   ],
+   "stones": {
+    "x": 439.7774114911243,
+    "y": 63.85913555037769,
+    "w": 416.13182726347145,
+    "h": 219.68573337018955
+   },
+   "gAct": {
+    "x": 552.484375,
+    "y": 560,
+    "w": 175.03125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-mere-reedbreath.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:reedLand": {
+   "cur": "mere:reedLand",
+   "si": 0,
+   "words": "Reedbreath's breath runs from the moment it is cast: cast it out over deep water, not on the shore.",
+   "title": "Reedbreath on the shore",
+   "card": {
+    "x": 12,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1429332711513,
+     "y": 327.78894271858724,
+     "w": 93.71413345769736,
+     "h": 183.8691455626447
+    },
+    {
+     "x": 696.057443315986,
+     "y": 448.97830736427767,
+     "w": 124.56241838935227,
+     "h": 222.93280613299902
+    }
+   ],
+   "stones": {
+    "x": 439.77545292512417,
+    "y": 63.85258359981296,
+    "w": 416.1395291924534,
+    "h": 219.6899166749728
+   },
+   "gAct": {
+    "x": 552.484375,
+    "y": 560,
+    "w": 175.03125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-reedLand.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:village": {
+   "cur": "mere:village",
+   "si": 0,
+   "words": "The drowned village lies below: it counts as found once a witch walks down in it.",
+   "title": "The drowned village",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 597.4732358079718,
+     "y": 330.6952311079192,
+     "w": 85.05352838405383,
+     "h": 168.5293685137142
+    },
+    {
+     "x": 831.5557955628435,
+     "y": 372.49923212014204,
+     "w": 146.2393893484574,
+     "h": 249.28366801879991
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-village.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:glint": {
+   "cur": "mere:glint",
+   "si": 0,
+   "words": "Something lies down on the lake bed: the witches must breathe under the water to reach it.",
+   "title": "Something under the water \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 158.328125
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.8053805906137,
+     "y": 328.22821778184766,
+     "w": 92.38923881877463,
+     "h": 181.60461859322515
+    },
+    {
+     "x": 853.2273597887219,
+     "y": 378.5062333380578,
+     "w": 170.02240537142382,
+     "h": 279.03444881226875
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-glint.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:glintReed": {
+   "cur": "mere:glintReed",
+   "si": 0,
+   "words": "Reedbreath lets her reach it: pick it beside Cast. (key: V)",
+   "title": "Something under the water \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": {
+    "x": 1092.43017578125,
+    "y": 668.5424194335938,
+    "w": 185.5926513671875,
+    "h": 44.91522216796875
+   },
+   "mark": null,
+   "target": "#castKeys",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1431032985746,
+     "y": 327.78905537738353,
+     "w": 93.71379340285148,
+     "h": 183.86856603089274
+    },
+    {
+     "x": 869.7836360976512,
+     "y": 376.1836985297355,
+     "w": 170.98789733938975,
+     "h": 277.3138525422433
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": false,
+   "diving": false,
+   "picture": "pic-laptop-mere-glintReed.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:greatLit": {
+   "cur": "mere:greatLit",
+   "si": 0,
+   "words": "Your altar has grown to 8 places and 6 candles.",
+   "title": "The great altar lit \u00b7 1 of 2",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 592.749368204064,
+     "y": 327.5278277364691,
+     "w": 94.50126359187288,
+     "h": 185.2143471221679
+    },
+    {
+     "x": 714.7136278548865,
+     "y": 263.3808165528825,
+     "w": 16.256571417327905,
+     "h": 32.587353088744976
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 529.9375,
+    "y": 560,
+    "w": 220.125,
+    "h": 52
+   },
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-greatLit.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:wayOut": {
+   "cur": "mere:wayOut",
+   "si": 0,
+   "words": "The wind has eased here: walk on over the rim to leave Mirrormere.",
+   "title": "The way on",
+   "card": {
+    "x": 12,
+    "y": 258,
+    "w": 340,
+    "h": 137.21875
+   },
+   "ring": null,
+   "mark": {
+    "x": 610.379150390625,
+    "y": 178.37913513183594,
+    "w": 59.24169921875,
+    "h": 59.24171447753906
+   },
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 596.8633902472934,
+     "y": 330.21175021009344,
+     "w": 86.27321950541136,
+     "h": 171.70413155418595
+    },
+    {
+     "x": 845.4629840146806,
+     "y": 393.21971015372003,
+     "w": 145.26583272152425,
+     "h": 248.2197019364802
+    }
+   ],
+   "stones": null,
+   "gAct": null,
+   "screen": false,
+   "lok": true,
+   "diving": false,
+   "picture": "pic-laptop-mere-wayOut.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:dive": {
+   "cur": "mere:dive",
+   "si": 0,
+   "words": "She has 40 seconds of breath: walk the lake bed.",
+   "title": "Under the water \u00b7 1 of 3",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 94.21875
+   },
+   "ring": null,
+   "mark": null,
+   "target": null,
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.1446520504489,
+     "y": 327.79174161049355,
+     "w": 93.71069589909825,
+     "h": 183.84146235702093
+    },
+    {
+     "x": 869.9178724677496,
+     "y": 373.667551470553,
+     "w": 171.16039062119364,
+     "h": 277.67910855707964
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 522.6328125,
+    "y": 560,
+    "w": 234.734375,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": true,
+   "picture": "pic-laptop-mere-dive.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  },
+  "mere:takeUnder": {
+   "cur": "mere:takeUnder",
+   "si": 0,
+   "words": "Down here too, tap Take. (key: E)",
+   "title": "Taking a find under the water",
+   "card": {
+    "x": 470,
+    "y": 66,
+    "w": 340,
+    "h": 73.109375
+   },
+   "ring": {
+    "x": 501.8209228515625,
+    "y": 550.1599731445312,
+    "w": 276.342529296875,
+    "h": 71.67999267578125
+   },
+   "mark": null,
+   "target": "#gAct",
+   "minFont": 13,
+   "witches": [
+    {
+     "x": 593.0437257621112,
+     "y": 327.72263077751427,
+     "w": 93.91254847577773,
+     "h": 184.2148421745644
+    },
+    {
+     "x": 338.3580015564357,
+     "y": 319.62423309401623,
+     "w": 96.27552871521499,
+     "h": 167.6264607353507
+    }
+   ],
+   "stones": null,
+   "gAct": {
+    "x": 522.6328125,
+    "y": 560,
+    "w": 234.734375,
+    "h": 52
+   },
+   "screen": false,
+   "lok": false,
+   "diving": true,
+   "picture": "pic-laptop-mere-takeUnder.jpg",
+   "covers": [],
+   "low": false,
+   "stonesFirst": false
+  }
+ },
+ "count": 36,
+ "lessonsMs": {
+  "median": 0,
+  "p95": 0
+ },
+ "errors": [],
+ "requests": [],
+ "passed": 41,
+ "of": 41
+}
