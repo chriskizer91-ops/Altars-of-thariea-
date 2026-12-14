@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from drive import Mere
 SET = sys.argv[1] if len(sys.argv) > 1 else 'laptop'; N = 5
-OUT = os.path.join(HERE, 'results-measure-under-3b.json')
+OUT = os.environ.get('ALTARS_RES') or os.path.join(HERE, 'results-measure-under%s.json' % os.environ.get('ALTARS_RES_TAG', '-3b'))      # (look pass 4: ALTARS_RES_TAG=-look4, or ALTARS_RES for a whole path)
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 size, kw = ((1280, 720), {}) if SET == 'laptop' else ((412, 915), {'touch': True, 'mobile': True})
 TIME = '''([n]) => { const M = __M(), gl = M.renderer.getContext(), px = new Uint8Array(4), t = [];

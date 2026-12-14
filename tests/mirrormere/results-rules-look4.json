@@ -1,0 +1,1315 @@
+{
+ "when": "2026-12-14T03:30:43.827Z",
+ "checks": [
+  {
+   "name": "Mirrormere's tables (shared + its own) point only at things that exist",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "the shared levels table is unchanged under Mirrormere's: Home Isle's bars 140 and 280, its great altar, its candles for level 4",
+   "pass": true,
+   "got": [
+    {
+     "2": 140,
+     "3": 280,
+     "4": 0,
+     "5": 200,
+     "_about": "XP for each level's bar (to reach that level from the one before). Turn these to change the pace.",
+     "_from": {
+      "2": 60,
+      "3": 120,
+      "_about": "Eleven Altars' own bars, where these came from (the game used them until Dec 11)"
+     },
+     "_dec11": "Step 4, part 5 (Dec 11, the coordinator's decision, a proposal Christopher can overrule; the coordinator had told him on Dec 9 that the bars would need to grow when creatures add XP): 60 -> 140 and 120 -> 280. With the animals (22 cursed, 10 XP each), the snarl fights (8 each) and the Blight Wraith (40) in, level 3 came after a fifth of the island's places (tests/home-isle/pace4.py: 6.4 minutes in); at 140 and 280 it comes after about two thirds of them on the shortest way.",
+     "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280)."
+    },
+    [
+     "_about",
+     "home",
+     "mirrormere"
+    ]
+   ],
+   "want": "kept"
+  },
+  {
+   "name": "the shared files themselves have no Mirrormere entries (laid over only in the bundle)",
+   "pass": true,
+   "got": "shared files",
+   "want": "no Mirrormere entries"
+  },
+  {
+   "name": "every Mirrormere entry is in the bundle: 4 altar pieces, 4 gear, 5 abilities, the tide recipe",
+   "pass": true,
+   "got": [
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull"
+   ],
+   "want": "all"
+  },
+  {
+   "name": "mereTable() merges one level deep: levels.bars has Home Isle's 2 and 3 and Mirrormere's 4 and 5",
+   "pass": true,
+   "got": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "_about",
+    "_from",
+    "_dec11",
+    "_dec13"
+   ],
+   "want": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "name": "the arriving state is Home Isle's shortest way, replayed with no page: the same XP, level and altar at every one of its 31 recorded stops",
+   "pass": true,
+   "got": [
+    true,
+    true
+   ],
+   "want": true
+  },
+  {
+   "name": "and mere_arrive.json holds exactly what that replay ends with",
+   "pass": true,
+   "got": "save",
+   "want": "equal"
+  },
+  {
+   "name": "arrives at level 4 with 436 XP, Home Isle's great altar lit",
+   "pass": true,
+   "got": [
+    4,
+    436,
+    {
+     "home": true
+    }
+   ],
+   "want": [
+    4,
+    436
+   ]
+  },
+  {
+   "name": "the three central rites done (and the Weaver's, met on the way): Moonstep, Starfold, Lantern Sight hers for good, both witches",
+   "pass": true,
+   "got": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin"
+   ],
+   "want": "basin, orrery, votive"
+  },
+  {
+   "name": "the altar set: level 4, 6 pieces, a cluster of 3 and a single (as Home Isle's great altar left it)",
+   "pass": true,
+   "got": [
+    {
+     "pieces": [
+      "brassCrescents",
+      "galaxyPot",
+      "potionBottle",
+      "briarCrowns",
+      "splinteredShards",
+      "lilacBlossom"
+     ],
+     "candles": [
+      {
+       "spot": 0,
+       "item": "dripCandles"
+      },
+      {
+       "spot": 7,
+       "item": "candle"
+      }
+     ]
+    },
+    [
+     "candle@7",
+     "dripCandles@0"
+    ]
+   ],
+   "want": "level 4"
+  },
+  {
+   "name": "flames 12 each at level 4 (4, plus 2 for each of 4 candles)",
+   "pass": true,
+   "got": [
+    12,
+    12
+   ],
+   "want": 12
+  },
+  {
+   "name": "what they wear: Io the Crescent Herb Knife, Leather Bracers, Silver Thimble; Kore the Briar Sickle",
+   "pass": true,
+   "got": [
+    {
+     "blade": "crescentKnife",
+     "bangle": "leatherBracers",
+     "ring": null,
+     "charm": "silverThimble",
+     "necklace": null
+    },
+    {
+     "blade": "briarSickle",
+     "bangle": null,
+     "ring": null,
+     "charm": null,
+     "necklace": null
+    }
+   ],
+   "want": "as the summary"
+  },
+  {
+   "name": "summary in the file matches the save (8 pieces carried, 4 gear in the bag)",
+   "pass": true,
+   "got": [
+    {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1
+    },
+    [
+     "Lilac blossom",
+     "Basket of yarn",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents",
+     "Galaxy pot",
+     "Splintered shards"
+    ]
+   ],
+   "want": "same"
+  },
+  {
+   "name": "Io knows Crescent Blades and Silverleaf Salve in first form on arriving (the leveling plan's Choice 2: Coven's animated spells)",
+   "pass": true,
+   "got": [
+    [
+     "crescentBlades",
+     "silverleafSalve"
+    ],
+    {
+     "first": "moon blades: 3",
+     "full": "moon blades: 5",
+     "key": "blades",
+     "k": 0.6
+    }
+   ],
+   "want": "first forms"
+  },
+  {
+   "name": "XP to reach level 4 is 420 (Home Isle's stop; level 4 itself is given by its great altar, bar 0), level 5 620 (the bar 200), level 6 none (Mirrormere's great altar gives it)",
+   "pass": true,
+   "got": [
+    420,
+    620,
+    null
+   ],
+   "want": [
+    420,
+    620,
+    null
+   ]
+  },
+  {
+   "name": "on arriving the bar runs from 420 to 620: 184 XP to go",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "from": 420,
+    "to": 620,
+    "have": 436,
+    "k": 0.08,
+    "stopped": false,
+    "toGo": 184,
+    "last": null
+   },
+   "want": [
+    420,
+    620
+   ]
+  },
+  {
+   "name": "one XP short of the bar: still level 4",
+   "pass": true,
+   "got": 4,
+   "want": 4
+  },
+  {
+   "name": "at 620 XP: level 5, on the deed that fills the bar",
+   "pass": true,
+   "got": [
+    5,
+    [
+     5
+    ]
+   ],
+   "want": 5
+  },
+  {
+   "name": "a level reached adds one candle to the plan (5 candles needed now)",
+   "pass": true,
+   "got": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "candle"
+    },
+    {
+     "spot": 1,
+     "item": "candle"
+    }
+   ],
+   "want": 5
+  },
+  {
+   "name": "the bar stops at level 5 on Mirrormere: XP past 620 is not kept",
+   "pass": true,
+   "got": [
+    620,
+    true
+   ],
+   "want": 620
+  },
+  {
+   "name": "and it stops FOR THE GREAT ALTAR ('great', Mirrormere's barOf change): Home Isle's lit altar does not count here",
+   "pass": true,
+   "got": "great",
+   "want": "great"
+  },
+  {
+   "name": "XP past the stop still teaches (Eleven Altars' award runs on)",
+   "pass": true,
+   "got": "see the Pearls checks",
+   "want": ""
+  },
+  {
+   "name": "the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6 candles",
+   "pass": true,
+   "got": [
+    {
+     "pieces": 6,
+     "candles": 4,
+     "fine": true
+    },
+    {
+     "pieces": 7,
+     "candles": 5,
+     "fine": true
+    },
+    {
+     "pieces": 8,
+     "candles": 6,
+     "fine": true
+    }
+   ],
+   "want": "L + 2, L"
+  },
+  {
+   "name": "level 5: a cluster of 3 and a cluster of 2 is allowed",
+   "pass": true,
+   "got": [],
+   "want": "ok"
+  },
+  {
+   "name": "level 5: a cluster of 3 and two singles is allowed",
+   "pass": true,
+   "got": null,
+   "want": "ok"
+  },
+  {
+   "name": "level 5: two clusters of 3 is refused (6 candles, not 5)",
+   "pass": true,
+   "got": [
+    "Level 5 takes 5 candles; 6 are on it."
+   ],
+   "want": "refused"
+  },
+  {
+   "name": "level 5: four candles is refused (one short)",
+   "pass": true,
+   "got": null,
+   "want": "refused"
+  },
+  {
+   "name": "level 6: two clusters of 3 is allowed",
+   "pass": true,
+   "got": null,
+   "want": "ok"
+  },
+  {
+   "name": "level 5: where the game stands them (mere_levels.json candleAuto): a cluster of 3 at the front, a cluster of 2 behind",
+   "pass": true,
+   "got": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "candlePair"
+    }
+   ],
+   "want": "drip@0, pair@7"
+  },
+  {
+   "name": "level 4: 6 places; a learned Home Isle piece makes room for the Pearls",
+   "pass": true,
+   "got": [],
+   "want": "ok"
+  },
+  {
+   "name": "a seventh piece is refused at level 4",
+   "pass": true,
+   "got": [
+    "At level 4 the altar holds 6 pieces; 7 are on it."
+   ],
+   "want": "refused"
+  },
+  {
+   "name": "set at a camp altar: the Pearls stand on the altar, nothing used up (still carried)",
+   "pass": true,
+   "got": [
+    true,
+    1
+   ],
+   "want": "set"
+  },
+  {
+   "name": "the Pearls teach at once: Crescent Blades (Io) and Undertow (Io and Kore), from the altar",
+   "pass": true,
+   "got": [
+    [
+     "moonTithe",
+     "hearthheart",
+     "evergreen",
+     "longReach",
+     "crescentBlades",
+     "undertow"
+    ],
+    [
+     "moonTithe",
+     "hearthheart",
+     "evergreen",
+     "longReach",
+     "lastLaugh",
+     "undertow"
+    ]
+   ],
+   "want": "crescentBlades, undertow"
+  },
+  {
+   "name": "Crescent Blades in its full form at once while the Pearls stand set (\"use its spell right away\")",
+   "pass": true,
+   "got": "full",
+   "want": "full"
+  },
+  {
+   "name": "Crescent Blades not hers for good at 69 XP earned with the Pearls set",
+   "pass": true,
+   "got": 69,
+   "want": "< 70"
+  },
+  {
+   "name": "hers for good at 70 XP (the catalog's suggestion); Undertow Kore at 60, Io at 70",
+   "pass": true,
+   "got": [
+    [
+     "hearthheart",
+     "crescentBlades",
+     "undertow"
+    ],
+    [
+     "lastLaugh",
+     "undertow"
+    ]
+   ],
+   "want": "learned"
+  },
+  {
+   "name": "the Pearls are then \"learned: keep it for its strength, or make room\"",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "taken off again: Crescent Blades stays hers for good (full form)",
+   "pass": true,
+   "got": "full",
+   "want": "full"
+  },
+  {
+   "name": "the catalog's teachers (11-what-teaches-what.csv): Pearls: Crescent Blades, Undertow; Water lilies: Silverleaf Salve; Lily-pad jar: Lamp-Keeper; Heron skull: Tide Ward",
+   "pass": true,
+   "got": [
+    "crescentBlades,undertow",
+    "silverleafSalve",
+    "lampKeeper",
+    "tideWard"
+   ],
+   "want": "as the catalog"
+  },
+  {
+   "name": "XP to learn: Crescent Blades 70, Silverleaf Salve 80, Stillwater 70, Lamp-Keeper 80, Tide Ward 80 (the catalog), Undertow Io 70 / Kore 60, Crescent Cut 60",
+   "pass": true,
+   "got": "learn",
+   "want": "catalog"
+  },
+  {
+   "name": "passives and their flames: Stillwater 3, Lamp-Keeper 2, Tide Ward 4",
+   "pass": true,
+   "got": [
+    3,
+    2,
+    4
+   ],
+   "want": [
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "name": "what each piece gives by its kind: Pearls a crystal (magic +1), Water lilies a herb bundle (healing +4), Lily-pad jar a jar (light +6), Heron skull a skull (resolve +2)",
+   "pass": true,
+   "got": {
+    "magic": 1,
+    "healing": 4,
+    "light": 6,
+    "resolve": 2
+   },
+   "want": "by kind"
+  },
+  {
+   "name": "the Heron skull is a finer piece: refused below level 4, allowed from 4",
+   "pass": true,
+   "got": [
+    "Level 3 takes 3 candles; 4 are on it.",
+    "Drip candles in lilac wax is a cluster of 3 candles; clusters can be set from level 4.",
+    "Heron skull is a finer piece; finer pieces come at level 4."
+   ],
+   "want": "refused at 3"
+  },
+  {
+   "name": "gear: the Heron-Bill Knife teaches Crescent Cut (Io's knife); the Reed Necklace Stillwater (Io's); the Pearl-Shell Bangle and the Tide Crescent nothing (strength only)",
+   "pass": true,
+   "got": [
+    "crescentCut",
+    "stillwater",
+    "",
+    ""
+   ],
+   "want": "as 12-gear-by-level.csv"
+  },
+  {
+   "name": "Kore cannot wear the Reed Necklace or the Heron-Bill Knife, Io can (the Gear screen's rule: gear/logic.js canWear; \"for\": io, and Io's knives)",
+   "pass": true,
+   "got": [
+    [
+     true,
+     false
+    ],
+    [
+     true,
+     false
+    ],
+    [
+     true,
+     true
+    ]
+   ],
+   "want": "Io only; the bangle both"
+  },
+  {
+   "name": "Io wears the Reed Necklace: Stillwater is hers to use at once, from what she wears",
+   "pass": true,
+   "got": [
+    "brambleCradle:worn",
+    "eagerHands:worn",
+    "stillwater:worn",
+    "moonTithe:altar",
+    "hearthheart:altar",
+    "evergreen:altar",
+    "longReach:altar",
+    "lunarMend:altar"
+   ],
+   "want": "stillwater:worn"
+  },
+  {
+   "name": "weaving: the Heron-Bill Knife and the Pearl-Shell Bangle make the Tide Crescent (Eleven Altars' recipe)",
+   "pass": true,
+   "got": {
+    "a": "heronBillKnife",
+    "b": "pearlShellBangle",
+    "makes": "tideCrescent"
+   },
+   "want": "tide"
+  },
+  {
+   "name": "Mirrormere's great altar: 5 dark holders, asks level 5 (his rule: each level requires a candle), gives level 6",
+   "pass": true,
+   "got": {
+    "asks": {
+     "level": 5,
+     "rites": [
+      "stillmere"
+     ],
+     "_rites": "Stage B (Dec 13; the coordinator's call from the level plan, Christopher can overrule): the great altar also asks for the Rite of the Still Mere (Eleven Altars' id 'stillmere'), as Home Isle's asks for its three central rites.",
+     "shrines": [],
+     "falseMoon": false
+    },
+    "holders": 5,
+    "gives": {
+     "level": 6
+    }
+   },
+   "want": "5, 5, 6"
+  },
+  {
+   "name": "its gate boss is one switch, off in stage A (asks.falseMoon false: step 4 turns it on, and mere_growth.js asks \"The False Moon must be cut loose first.\")",
+   "pass": true,
+   "got": {
+    "level": 5,
+    "rites": [
+     "stillmere"
+    ],
+    "_rites": "Stage B (Dec 13; the coordinator's call from the level plan, Christopher can overrule): the great altar also asks for the Rite of the Still Mere (Eleven Altars' id 'stillmere'), as Home Isle's asks for its three central rites.",
+    "shrines": [],
+    "falseMoon": false
+   },
+   "want": "falseMoon false"
+  },
+  {
+   "name": "at level 4 it cannot be lit: \"It asks for level 5. 1 holder stands empty.\"",
+   "pass": true,
+   "got": {
+    "holders": 5,
+    "standing": 4,
+    "missing": [
+     {
+      "what": "level",
+      "line": "It asks for level 5. 1 holder stands empty."
+     },
+     {
+      "what": "rite",
+      "id": "stillmere",
+      "line": "Still to do: stillmere."
+     }
+    ],
+    "canLight": false,
+    "lit": false,
+    "gives": {
+     "level": 6
+    }
+   },
+   "want": "not yet"
+  },
+  {
+   "name": "stage B: the great altar asks for the Rite of the Still Mere (mere_levels.json asks.rites = [\"stillmere\"]): at level 5 without it, it cannot be lit and its line says \"Still to do: the Rite of the Still Mere.\"",
+   "pass": true,
+   "got": [
+    [
+     "stillmere"
+    ],
+    false,
+    "Still to do: the Rite of the Still Mere."
+   ],
+   "want": "not yet"
+  },
+  {
+   "name": "at level 4 the line names both: \"It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere.\"",
+   "pass": true,
+   "got": "It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere.",
+   "want": "both"
+  },
+  {
+   "name": "at level 5 with the rite done it can be lit (stage A's check, now with the rite)",
+   "pass": true,
+   "got": {
+    "holders": 5,
+    "standing": 5,
+    "missing": [],
+    "canLight": true,
+    "lit": false,
+    "gives": {
+     "level": 6
+    }
+   },
+   "want": "can light"
+  },
+  {
+   "name": "lit: level 6 (the first level of the next land)",
+   "pass": true,
+   "got": [
+    true,
+    6,
+    {
+     "home": true,
+     "mirrormere": true
+    }
+   ],
+   "want": 6
+  },
+  {
+   "name": "the altar grows there and then: set with 6 candles, two clusters of 3",
+   "pass": true,
+   "got": [
+    "dripCandles@0",
+    "dripCandles@7"
+   ],
+   "want": "drip@0, drip@7"
+  },
+  {
+   "name": "flames 16 each at level 6",
+   "pass": true,
+   "got": 16,
+   "want": 16
+  },
+  {
+   "name": "after it the bar has nowhere to go here: \"as far as the build goes\" (end)",
+   "pass": true,
+   "got": {
+    "level": 6,
+    "from": null,
+    "to": null,
+    "have": 620,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "end"
+   },
+   "want": "end"
+  },
+  {
+   "name": "saved and loaded (the shape Home Isle saves): level, XP, both great altars, the altar, the rites all come back",
+   "pass": true,
+   "got": [
+    6,
+    {
+     "home": true,
+     "mirrormere": true
+    }
+   ],
+   "want": "same"
+  },
+  {
+   "name": "arriving, Io can cast: Starbolt, Moonwell, Bramble Cradle, Crescent Blades (first form), Lunar Mend, Silverleaf Salve (first form), Lantern Sight, Moonstep, Starfold",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "lanternSight",
+    "moonstep",
+    "starfold"
+   ],
+   "want": "the nine"
+  },
+  {
+   "name": "arriving, Kore can cast: Jest Sparks, Mirage, Gale Knot, Lantern Sight, Moonstep, Starfold, Threadbridge",
+   "pass": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "galeKnot",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "threadbridge"
+   ],
+   "want": "the seven"
+  },
+  {
+   "name": "everything the arriving witches can cast has a look in the world (mere_spells.js LOOK), Home Isle's own where Home Isle has one",
+   "pass": true,
+   "got": [],
+   "want": "all"
+  },
+  {
+   "name": "Crescent Blades: 3 moon blades in first form, 5 in full (the rules' forms: Coven's five, six-tenths)",
+   "pass": true,
+   "got": {
+    "first": "moon blades: 3",
+    "full": "moon blades: 5",
+    "key": "blades",
+    "k": 0.6
+   },
+   "want": "3 and 5"
+  },
+  {
+   "name": "Silverleaf Salve: heals 336 in first form, 560 in full",
+   "pass": true,
+   "got": {
+    "first": "heals 336",
+    "full": "heals 560",
+    "key": "heal",
+    "k": 0.6
+   },
+   "want": "336 and 560"
+  },
+  {
+   "name": "the Pearls set: Io casts Crescent Blades in full form (from the altar) and Undertow; Kore Undertow",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "starfold",
+     "threadbridge"
+    ]
+   ],
+   "want": "undertow both"
+  },
+  {
+   "name": "the Reed Necklace worn: Stillwater is a passive, not in the chooser (passives need no look)",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "starfold"
+   ],
+   "want": "no stillwater"
+  },
+  {
+   "name": "the Heron-Bill Knife worn: Io casts Crescent Cut (from what she wears; Eleven Altars' moon cut); Kore never",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "crescentCut",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "starfold",
+     "threadbridge"
+    ]
+   ],
+   "want": "crescentCut io"
+  },
+  {
+   "name": "the Water lilies set: Silverleaf Salve in full form, from the altar",
+   "pass": true,
+   "got": [
+    "full",
+    "from the altar"
+   ],
+   "want": "full"
+  },
+  {
+   "name": "the Lily-pad jar and the Heron skull set: Lamp-Keeper and Tide Ward are passives, not in the chooser",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "crescentCut",
+    "lunarMend",
+    "silverleafSalve",
+    "lanternSight",
+    "moonstep",
+    "starfold"
+   ],
+   "want": "passives"
+  },
+  {
+   "name": "the rite's XP is the shared table's solveRite (30)",
+   "pass": true,
+   "got": [
+    30,
+    30
+   ],
+   "want": 30
+  },
+  {
+   "name": "the rite solved: both witches cast Reedbreath (\"hers for good\"), a field rite of Eleven Altars' own (fieldspells.js reedbreath)",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "crescentCut",
+     "lunarMend",
+     "silverleafSalve",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   ],
+   "want": "reedbreath both"
+  },
+  {
+   "name": "Reedbreath has Eleven Altars' own words",
+   "pass": true,
+   "got": "For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.",
+   "want": "its words"
+  },
+  {
+   "name": "saved and loaded: the rite done and Reedbreath learned come back (the same save shape: rules.rites, witches' learned)",
+   "pass": true,
+   "got": [
+    [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ],
+    [
+     "hearthheart",
+     "reedbreath"
+    ]
+   ],
+   "want": "back"
+  },
+  {
+   "name": "every spell either witch can cast at any of these points has a look (none falls out of the chooser for want of one)",
+   "pass": true,
+   "got": 21,
+   "want": "all"
+  },
+  {
+   "name": "every find is a real piece of gear or altar piece; every spot is named",
+   "pass": true,
+   "got": [
+    "heronBillKnife",
+    "reedNecklace",
+    "pearlShellBangle",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull"
+   ],
+   "want": "all known"
+  },
+  {
+   "name": "Mirrormere's four altar pieces and three of its gear are placed (the fourth gear, the Tide Crescent, is woven)",
+   "pass": true,
+   "got": [
+    "heronBillKnife",
+    "reedNecklace",
+    "pearlShellBangle",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull"
+   ],
+   "want": "7"
+  },
+  {
+   "name": "two lie under the water (wait for stage B): the Lily-pad jar and the Heron skull",
+   "pass": true,
+   "got": [
+    "lilyPadJar",
+    "heronSkull"
+   ],
+   "want": "lilyPadJar, heronSkull"
+  },
+  {
+   "name": "each altar piece without Christopher's model has a named stand-in (Eleven Altars' altar-kit look)",
+   "pass": true,
+   "got": [
+    "look_pearls",
+    "look_waterlilies",
+    "look_lilypadjar",
+    "look_heronskull"
+   ],
+   "want": "look_*"
+  },
+  {
+   "name": "the land holds 245 XP in stage A (7 places x 20, 7 camp altars x 15): level 5 (200) can be reached without creatures, 45 to spare",
+   "pass": true,
+   "got": {
+    "placesAboveWater": 7,
+    "placesUnder": 1,
+    "camps": 7,
+    "findPlace": 20,
+    "raiseCamp": 15,
+    "stageA": 245,
+    "rite": 30,
+    "stageB": 295,
+    "bar": 200,
+    "spare": 45,
+    "spareB": 95,
+    "barShareB": 0.678
+   },
+   "want": ">= bar"
+  },
+  {
+   "name": "stage B: with the drowned village (20) and the rite (30) the land holds 295 XP; the bar (200) is 68% of it (stage A's report counted 65 XP more, a shrine's 15 with the rite: the stones are no shrine)",
+   "pass": true,
+   "got": {
+    "placesAboveWater": 7,
+    "placesUnder": 1,
+    "camps": 7,
+    "findPlace": 20,
+    "raiseCamp": 15,
+    "stageA": 245,
+    "rite": 30,
+    "stageB": 295,
+    "bar": 200,
+    "spare": 45,
+    "spareB": 95,
+    "barShareB": 0.678
+   },
+   "want": 295
+  },
+  {
+   "name": "the XP table is the shared one, unchanged (findPlace 20, lightAltar 15)",
+   "pass": true,
+   "got": {
+    "calmBeast": 10,
+    "cutThread": 4,
+    "cutEntity": 40,
+    "solveRite": 30,
+    "lightAltar": 15,
+    "findPlace": 20,
+    "cutSnarl": 8
+   },
+   "want": "20, 15"
+  },
+  {
+   "name": "the way on: toward Bogmire Fen, 76 degrees (Eleven Altars' map: its middle 512 px east, 128 px north)",
+   "pass": true,
+   "got": 76,
+   "want": 76
+  }
+ ],
+ "arrive": {
+  "level": 4,
+  "xp": 436,
+  "great": {
+   "home": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin"
+  ],
+  "set": {
+   "level": 4,
+   "at": "home",
+   "pieces": [
+    {
+     "kind": "moonCharm",
+     "item": "brassCrescents"
+    },
+    {
+     "kind": "crystal",
+     "item": "galaxyPot"
+    },
+    {
+     "kind": "jar",
+     "item": "potionBottle"
+    },
+    {
+     "kind": "blade",
+     "item": "briarCrowns"
+    },
+    {
+     "kind": "blade",
+     "item": "splinteredShards"
+    },
+    {
+     "kind": "herb",
+     "item": "lilacBlossom"
+    },
+    {
+     "kind": "candle",
+     "item": "dripCandles",
+     "spot": 0
+    },
+    {
+     "kind": "candle",
+     "item": "candle",
+     "spot": 7
+    }
+   ]
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1
+  },
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1
+  }
+ },
+ "castable": [
+  {
+   "name": "arriving (level 4, the altar as Home Isle's great altar left it)",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:first (first form)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:first (first form)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  },
+  {
+   "name": "the Pearls set at camp altar 1",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:full (from the altar)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:first (first form)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  },
+  {
+   "name": "the Reed Necklace worn by Io",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:full (from the altar)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:first (first form)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  },
+  {
+   "name": "the Heron-Bill Knife worn by Io",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:full (from the altar)",
+    "crescentCut (from what she wears)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:first (first form)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  },
+  {
+   "name": "level 5, the Water lilies set too",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:full (from the altar)",
+    "crescentCut (from what she wears)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:full (from the altar)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "undertow (from the altar)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  },
+  {
+   "name": "the Lily-pad jar and the Heron skull set",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:first (first form)",
+    "crescentCut (from what she wears)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:first (first form)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  },
+  {
+   "name": "the Rite of the Still Mere solved",
+   "io": [
+    "starbolt (hers for good)",
+    "moonwell (hers for good)",
+    "brambleCradle:full (hers for good)",
+    "crescentBlades:first (first form)",
+    "crescentCut (from what she wears)",
+    "lunarMend:full (hers for good)",
+    "silverleafSalve:first (first form)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "reedbreath (hers for good)",
+    "starfold (hers for good)"
+   ],
+   "kore": [
+    "jestSparks (hers for good)",
+    "mirage (hers for good)",
+    "galeKnot (hers for good)",
+    "lanternSight (hers for good)",
+    "moonstep (hers for good)",
+    "reedbreath (hers for good)",
+    "starfold (hers for good)",
+    "threadbridge (hers for good)"
+   ]
+  }
+ ],
+ "xp": {
+  "placesAboveWater": 7,
+  "placesUnder": 1,
+  "camps": 7,
+  "findPlace": 20,
+  "raiseCamp": 15,
+  "stageA": 245,
+  "rite": 30,
+  "stageB": 295,
+  "bar": 200,
+  "spare": 45,
+  "spareB": 95,
+  "barShareB": 0.678
+ },
+ "passed": 81,
+ "of": 81
+}

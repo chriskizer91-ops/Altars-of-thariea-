@@ -1,0 +1,201 @@
+{
+ "phone": {
+  "at_the_start_no_one_under": {
+   "weed": 0,
+   "stones": 0,
+   "tris": 0
+  },
+  "dive_by_the_village": {
+   "drawn": {
+    "weed": 48,
+    "stones": 28,
+    "tris": 8632
+   },
+   "triangles": 1476673,
+   "draw_calls": 128
+  },
+  "errors": [],
+  "requests": []
+ },
+ "laptop": {
+  "load_s": 8.3,
+  "at_the_start_no_one_under": {
+   "drawn": {
+    "weed": 0,
+    "stones": 0,
+    "tris": 0
+   },
+   "bed_on": false,
+   "tris": 1934022,
+   "calls": 201,
+   "at": [
+    199.8,
+    -78
+   ],
+   "water_deep_m": -9.8,
+   "feet_over_bed_m": 0,
+   "feet_over_water_m": 9.83,
+   "camera_over_water_m": 12.8,
+   "sink": 0,
+   "breath": 0,
+   "kore_m": 1.9
+  },
+  "swimming_over_the_village_no_one_under": {
+   "drawn": {
+    "weed": 0,
+    "stones": 0,
+    "tris": 0
+   },
+   "bed_on": false,
+   "water_deep_m": 4.9
+  },
+  "dives": {
+   "off the north jetty": {
+    "water_deep_m": 3,
+    "drawn": {
+     "weed": 169,
+     "stones": 12,
+     "tris": 9352
+    },
+    "triangles": 1702170,
+    "draw_calls": 176,
+    "kore_m": 3.3
+   },
+   "out from the standing stones": {
+    "water_deep_m": 4,
+    "drawn": {
+     "weed": 116,
+     "stones": 26,
+     "tris": 7494
+    },
+    "triangles": 1712670,
+    "draw_calls": 160,
+    "kore_m": 3.3
+   },
+   "out from the lodge": {
+    "water_deep_m": 2.4,
+    "drawn": {
+     "weed": 98,
+     "stones": 20,
+     "tris": 7482
+    },
+    "triangles": 1798073,
+    "draw_calls": 227,
+    "kore_m": 3.3
+   }
+  },
+  "walk_through_the_village_weed_12s": {
+   "went_m": 50.5,
+   "drawn_at_the_end": {
+    "weed": 218,
+    "stones": 50,
+    "tris": 20706
+   },
+   "feet_over_bed_m": 0.19
+  },
+  "walking_out_of_the_water": [
+   {
+    "feet_over_water_m": -2.08,
+    "camera_over_water_m": 0.89,
+    "drawn": {
+     "weed": 159,
+     "stones": 18,
+     "tris": 9900
+    },
+    "water_deep_m": 2.3
+   },
+   {
+    "feet_over_water_m": -1.8,
+    "camera_over_water_m": 1.17,
+    "drawn": {
+     "weed": 149,
+     "stones": 16,
+     "tris": 9360
+    },
+    "water_deep_m": 2
+   },
+   {
+    "feet_over_water_m": -1.58,
+    "camera_over_water_m": 1.39,
+    "drawn": {
+     "weed": 149,
+     "stones": 16,
+     "tris": 9736
+    },
+    "water_deep_m": 1.8
+   },
+   {
+    "feet_over_water_m": -1.11,
+    "camera_over_water_m": 1.86,
+    "drawn": {
+     "weed": 129,
+     "stones": 13,
+     "tris": 9310
+    },
+    "water_deep_m": 1.6
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "drawn": {
+     "weed": 0,
+     "stones": 0,
+     "tris": 0
+    },
+    "water_deep_m": 1.3
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "drawn": {
+     "weed": 0,
+     "stones": 0,
+     "tris": 0
+    },
+    "water_deep_m": 1.1
+   },
+   {
+    "feet_over_water_m": -0.8,
+    "camera_over_water_m": 2.17,
+    "drawn": {
+     "weed": 0,
+     "stones": 0,
+     "tris": 0
+    },
+    "water_deep_m": 0.8
+   },
+   {
+    "feet_over_water_m": -0.44,
+    "camera_over_water_m": 2.53,
+    "drawn": {
+     "weed": 0,
+     "stones": 0,
+     "tris": 0
+    },
+    "water_deep_m": 0.4
+   },
+   {
+    "feet_over_water_m": 2.67,
+    "camera_over_water_m": 5.64,
+    "drawn": {
+     "weed": 0,
+     "stones": 0,
+     "tris": 0
+    },
+    "water_deep_m": -2.7
+   },
+   {
+    "feet_over_water_m": 6.23,
+    "camera_over_water_m": 9.19,
+    "drawn": {
+     "weed": 0,
+     "stones": 0,
+     "tris": 0
+    },
+    "water_deep_m": -6.2
+   }
+  ],
+  "errors": [],
+  "requests": []
+ }
+}

@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from drive import Mere
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-SHOTS = os.path.join(REPO, 'docs', 'mirrormere', 'step-3b', 'screenshots'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.environ.get('ALTARS_SHOTS') or os.path.join(REPO, 'docs', 'mirrormere', 'step-3b', 'screenshots'); os.makedirs(SHOTS, exist_ok=True)      # (look pass 4: ALTARS_SHOTS and ALTARS_RES_TAG keep stage B's record as it is)
 LV = json.load(open(os.path.join(REPO, 'game', 'mirrormere', 'mere_levels.json')))
 L5 = 420 + LV['bars']['5']
 WALK = re.search(r"WALK = r'''(.*?)'''", open(os.path.join(HERE, 'kore_swim.py')).read(), re.S).group(1)
@@ -97,7 +97,7 @@ with Mere('laptop', (1280, 720), extra='&fresh') as m:
     J('() => { for (let i = 0; i < 9; i++) __M().frame(1 / 30); __C.side(4.0, 1.5, 0.9); }'); shot('crescent-blades-first-form-3', 2)
     J('() => __C.free()')
     t = [x for x in toasts() if x.startswith('Io casts Crescent Blades')]
-    check('its first time, one line says what it is and its form: ' + (t[0] if t else '?'), t and 'first form: moon blades: 3; full form: moon blades: 5' in t[0], toasts()[-3:])
+    check('its first time, one line says what it is and its form: ' + (t[0] if t else '?'), t and ('first form: moon blades: 3; full form: moon blades: 5' in t[0] or 'first form: 3 moon blades (5 in full form)' in t[0]), toasts()[-3:])
     J('() => __G.run(30)')
 
     # ---------------------------------------------------------------- 2. the Pearls set: Crescent Blades in full form, Undertow, Silverleaf Salve
@@ -286,5 +286,5 @@ with Mere('laptop', (1280, 720), extra='&fresh') as m:
     res['errors'] = m.errors[:10]; res['requests'] = m.requests[:5]
     check('0 page errors', not m.errors, m.errors[:3]); check('0 requests to the internet', not m.requests, m.requests[:3])
 res['passed'] = sum(c['pass'] for c in res['checks']); res['of'] = len(res['checks'])
-json.dump(res, open(os.path.join(HERE, 'results-cast-3b.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(HERE, 'results-cast%s.json' % os.environ.get('ALTARS_RES_TAG', '-3b')), 'w'), indent=1)
 print('passed', res['passed'], 'of', res['of'])

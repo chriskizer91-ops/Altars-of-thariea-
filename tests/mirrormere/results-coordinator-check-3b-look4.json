@@ -1,0 +1,439 @@
+{
+ "keys": {
+  "load_s": 7.7,
+  "arrives": {
+   "level": 4,
+   "xp": 436,
+   "chosen": "starbolt",
+   "io_can_cast": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "lanternSight",
+    "moonstep",
+    "starfold"
+   ],
+   "kore_can_cast": [
+    "jestSparks",
+    "mirage",
+    "galeKnot",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "threadbridge"
+   ]
+  },
+  "reedbreath_offered_before_the_rite": false,
+  "F_at_once": {
+   "cast": [
+    "starbolt"
+   ],
+   "says": [
+    "Io casts Starbolt (hers for good). A homing bolt of moonlight."
+   ]
+  },
+  "V_next": {
+   "from": "starbolt",
+   "to": "moonwell"
+  },
+  "key_3": {
+   "third_in_list": "brambleCradle",
+   "chosen": "brambleCradle"
+  },
+  "chooser_by_mouse": [
+   "Starbolt \u00b7 hers for good",
+   "Moonwell \u00b7 hers for good",
+   "Bramble Cradle \u00b7 hers for good",
+   "Crescent Blades \u00b7 first form",
+   "Lunar Mend \u00b7 hers for good",
+   "Silverleaf Salve \u00b7 first form",
+   "Lantern Sight \u00b7 hers for good",
+   "Moonstep \u00b7 hers for good",
+   "Starfold \u00b7 hers for good"
+  ],
+  "chooser_box": {
+   "left": 1018,
+   "top": 206,
+   "right": 1268,
+   "bottom": 664,
+   "scrolls": false
+  },
+  "picked_by_mouse": "moonstep",
+  "places": {
+   "stones": {
+    "x": -191.3,
+    "z": 112.7,
+    "yaw": 2.0174964059892977
+   },
+   "island": {
+    "x": 46.7,
+    "z": -1.3,
+    "yaw": null
+   }
+  },
+  "moonstep_from_the_stones_shore": {
+   "water_edge_to_island_m": 232,
+   "moonstep_s_at_cast": 21.7,
+   "walk": {
+    "reached": true,
+    "seconds": 42.5,
+    "on_the_water_s": 19.7,
+    "swimming_s": 18.8,
+    "moonstep_faded": {
+     "after_s": 21.7,
+     "left_to_go_m": 96,
+     "over_water_deep_m": 2.5
+    }
+   },
+   "then": {
+    "feet_over_water_m": -0.13,
+    "kore_m": 5
+   },
+   "said": [
+    "Io casts Moonstep (hers for good). For a while, water bears you like stone.",
+    "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing.",
+    "Moonstep fades. The lake lets you down: swim.",
+    "Under a hand of water: the drowned island, and the great altar's arch standing out of the lake.",
+    "The great altar stands dark. It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere."
+   ]
+  },
+  "errors": [],
+  "requests": []
+ },
+ "rite": {
+  "14_m_off": {
+   "prompt": ""
+  },
+  "walked_up": {
+   "m_from_the_stones": 5.37,
+   "prompt": "Begin the rite",
+   "said": [
+    "Three standing stones on the shore, carved on every side, looking at the island."
+   ]
+  },
+  "E_opens": true,
+  "while_open": {
+   "W_moved_her_m": 0.0,
+   "F_cast_something": false,
+   "buttons_hidden": true
+  },
+  "turn_buttons": 3,
+  "panel_box": {
+   "left": 360,
+   "top": 273,
+   "right": 920,
+   "bottom": 706
+  },
+  "one_turn": {
+   "faces_before": [
+    0,
+    0,
+    0
+   ],
+   "faces_after": [
+    1,
+    0,
+    0
+   ],
+   "panel_says": "The water shows no part of the star yet."
+  },
+  "leave": {
+   "open": false,
+   "faces_kept": [
+    1,
+    0,
+    0
+   ],
+   "prompt": "Begin the rite",
+   "xp_change": 0,
+   "buttons_back": true
+  },
+  "opened_again_faces": [
+   1,
+   0,
+   0
+  ],
+  "panel_lines_on_the_way": [
+   "1 of the reflections answer the dais.",
+   "1 of the reflections answer the dais.",
+   "2 of the reflections answer the dais.",
+   "2 of the reflections answer the dais."
+  ],
+  "answer": {
+   "clicks": 5,
+   "faces": [
+    2,
+    2,
+    2
+   ],
+   "answered": true,
+   "solved": true,
+   "panel_says": "The rite is answered. You have learned Reedbreath.",
+   "xp_change": 30
+  },
+  "closes_by_itself": true,
+  "after": {
+   "io_has_reedbreath": true,
+   "kore_has_reedbreath": true,
+   "chosen": "reedbreath",
+   "prompt": "",
+   "said": [
+    "Lilac blossom: learned. Keep it on your altar for its strength, or make room.",
+    "Reedbreath: the lake will let you breathe for a while. The drowned village lies under the east shore.",
+    "You learned Reedbreath, both of you, for good. Choose it beside the Cast button.",
+    "The great altar stands dark. It asks for level 5. 1 holder stands empty."
+   ]
+  },
+  "E_after_it_is_answered_opens_it": false,
+  "page_opened_again": {
+   "rite_done": true,
+   "io": true,
+   "kore": true,
+   "faces": [
+    2,
+    2,
+    2
+   ],
+   "xp": 466
+  },
+  "errors_2": [],
+  "errors": [],
+  "requests": []
+ },
+ "dive": {
+  "with_level_6_switch": {
+   "io_has_reedbreath": true,
+   "rite_solved": true
+  },
+  "on_dry_land": {
+   "breath_s": 38,
+   "sink": 0,
+   "feet_over_bed_m": 0,
+   "said": [
+    "Io casts Reedbreath (hers for good). For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise."
+   ]
+  },
+  "where": {
+   "skull": {
+    "x": 331.66666666666674,
+    "z": -148.33333333333326
+   },
+   "village": {
+    "x": 331.66666666666674,
+    "z": -148.33333333333326
+   }
+  },
+  "swim_out": {
+   "reached": true,
+   "seconds": 31.6
+  },
+  "over_the_village": {
+   "water_deep_m": 4.9,
+   "feet_over_water_m": -0.9,
+   "prompt": "",
+   "toast": "Something glints far down under the water. You would need to breathe down there."
+  },
+  "sinks": {
+   "seconds_to_the_bed": 2.0,
+   "breath_left_s": 37.93,
+   "kore_m": 4.2,
+   "kore_height_from_her_m": 0.09,
+   "camera_under": true,
+   "said": [
+    "Reedbreath: for 40 seconds the water lets you breathe. Swim out over deep water and you will sink; jump to rise."
+   ],
+   "prompt": ""
+  },
+  "space_held_3s": {
+   "rose_m": 3.78,
+   "feet_over_water_m": -0.9,
+   "after_letting_go_4s_feet_over_bed_m": 0.2
+  },
+  "swap_under_water": {
+   "from": "io",
+   "to": "kore",
+   "feet_over_bed_m": 0.2,
+   "kore_m": 2.1,
+   "her_list_has_reedbreath": true
+  },
+  "talk_under_water": {
+   "talking": true
+  },
+  "breath_runs_out": {
+   "back_at_swimming_depth_after_s": 3.0,
+   "feet_over_water_m": -0.9,
+   "kore_m": 2.5,
+   "said": [
+    "Reedbreath fades. Up you come."
+   ],
+   "reedbreath_gathers_s": 14
+  },
+  "F_while_it_gathers": [
+   "Reedbreath is gathering again (14 s)."
+  ],
+  "errors": [],
+  "requests": []
+ },
+ "look": {
+  "30_m_from_the_village": {
+   "water_deep_m": 5.6,
+   "camera_under": true
+  },
+  "camera_pitch_values": {
+   "pitch": 0.1,
+   "dist": 6.5
+  },
+  "rising": [
+   {
+    "feet_over_water_m": -3.36,
+    "camera_over_water_m": -0.39,
+    "under": true
+   },
+   {
+    "feet_over_water_m": -1.76,
+    "camera_over_water_m": 1.21,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   },
+   {
+    "feet_over_water_m": -0.9,
+    "camera_over_water_m": 2.07,
+    "under": false
+   }
+  ],
+  "island_foot": {
+   "water_deep_m": 5
+  },
+  "errors": []
+ },
+ "phone": {
+  "load_s": 7.6,
+  "buttons": [
+   {
+    "text": "Gear",
+    "w": 58,
+    "h": 40,
+    "x": 216,
+    "y": 8
+   },
+   {
+    "text": "Io",
+    "w": 56,
+    "h": 40,
+    "x": 282,
+    "y": 8
+   },
+   {
+    "text": "Talk",
+    "w": 56,
+    "h": 40,
+    "x": 346,
+    "y": 8
+   },
+   {
+    "text": "Dash",
+    "w": 60,
+    "h": 60,
+    "x": 236,
+    "y": 829
+   },
+   {
+    "text": "Jump",
+    "w": 84,
+    "h": 84,
+    "x": 312,
+    "y": 813
+   },
+   {
+    "text": "Cast",
+    "w": 76,
+    "h": 76,
+    "x": 316,
+    "y": 725
+   },
+   {
+    "text": "Starbolt",
+    "w": 68,
+    "h": 44,
+    "x": 237,
+    "y": 761
+   }
+  ],
+  "chooser_by_tap": {
+   "spells": 9,
+   "top": 280,
+   "bottom": 701,
+   "left": 150,
+   "right": 400,
+   "scrolls": true,
+   "row_h": 46
+  },
+  "picked_by_tap": "crescentBlades",
+  "cast_by_tap": [
+   "crescentBlades"
+  ],
+  "6_m_down_the_bank_on_the_lake_side": {
+   "prompt": "",
+   "her_feet_below_the_stones_m": 4
+  },
+  "prompt_at_the_stones": "Begin the rite",
+  "tap_on_the_prompt_opens_it": true,
+  "panel_box": {
+   "left": 12,
+   "top": 448,
+   "right": 400,
+   "bottom": 901
+  },
+  "turn_button_px": [
+   62,
+   45
+  ],
+  "answered_by_taps": {
+   "taps": 6,
+   "solved": true
+  },
+  "after": {
+   "chosen": "reedbreath",
+   "chooser_button_says": "Reedbreath"
+  },
+  "errors": [],
+  "requests": []
+ }
+}

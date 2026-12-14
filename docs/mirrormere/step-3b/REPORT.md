@@ -293,7 +293,7 @@ Written by the coordinator (Fable 5.2, high effort). Everything above this line 
 **The short of it:** stage B does what it says. I played each new thing with the page's own keys, mouse and taps, on the Laptop setting first, and found nothing broken. The view under the water is good in the drowned village and plain everywhere else on the lake bed, so a look pass on the bed follows this step (his standing word, Dec 12: "Always do that going forward").
 
 ## What I ran
-`tests/mirrormere/coordinator_check_3b.py` (new, mine), five parts, one Chrome at a time. Results in `tests/mirrormere/results-coordinator-check-3b.json`, pictures in `coordinator/`. Every part: 0 page errors, 0 requests from the page to the internet. I also reran `node tests/mirrormere/rules_test.mjs` myself: 81 of 81, and its results file came out byte for byte the helper's.
+`tests/mirrormere/coordinator_check_3b.py` (new, mine), five parts, one Chrome at a time. Results in `tests/mirrormere/results-coordinator-check-3b.json`, pictures in `coordinator/`. Every part: 0 page errors, 0 requests from the page to the internet. I also reran `node tests/mirrormere/rules_test.mjs` myself: 81 of 81. (Corrected the same night: I first wrote here that its results file came out byte for byte the helper's. I had not compared them. The file carries the time of the run, so it differs by that one line each time; the saved file is from my run.)
 
 ### 1. A fresh player's keys and mouse (Laptop, 1280 x 720)
 | What I did | What happened |

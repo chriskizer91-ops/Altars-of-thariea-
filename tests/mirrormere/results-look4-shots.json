@@ -1,0 +1,867 @@
+{
+ "after-laptop": {
+  "look-01-village-from-30m": {
+   "tris": 1638034,
+   "calls": 157,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 193,
+    "stones": 82,
+    "tris": 15180
+   },
+   "cam": [
+    299.4,
+    0.62,
+    -131.7
+   ],
+   "her": [
+    305,
+    -2.35,
+    -134.6
+   ],
+   "t": 4.13
+  },
+  "look-02-village-from-15m": {
+   "tris": 1686934,
+   "calls": 154,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 206,
+    "stones": 118,
+    "tris": 21614
+   },
+   "cam": [
+    313.7,
+    1.21,
+    -139.1
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.3
+  },
+  "look-03-looking-up": {
+   "tris": 1801762,
+   "calls": 160,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 211,
+    "stones": 119,
+    "tris": 21858
+   },
+   "cam": [
+    314.2,
+    -1.6,
+    -139.3
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.43
+  },
+  "look-04-looking-down-on-her": {
+   "tris": 1466820,
+   "calls": 128,
+   "camera_under": false,
+   "bed_drawn": {
+    "weed": 142,
+    "stones": 83,
+    "tris": 19974
+   },
+   "cam": [
+    315.7,
+    4.88,
+    -140.1
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.57
+  },
+  "look-05-looking-back-to-the-island": {
+   "tris": 1792728,
+   "calls": 253,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 172,
+    "stones": 63,
+    "tris": 18460
+   },
+   "cam": [
+    325,
+    1.21,
+    -144.9
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.7
+  },
+  "look-06-sideways": {
+   "tris": 1617160,
+   "calls": 150,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 158,
+    "stones": 82,
+    "tris": 19856
+   },
+   "cam": [
+    322.3,
+    0.44,
+    -136.2
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.83
+  },
+  "look-07-crossing": {
+   "tris": 1701274,
+   "calls": 155,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 206,
+    "stones": 118,
+    "tris": 21614
+   },
+   "cam": [
+    313.7,
+    2.71,
+    -139.1
+   ],
+   "her": [
+    319.3,
+    -0.26,
+    -142
+   ],
+   "t": 9.37
+  },
+  "look-08-island-foot": {
+   "tris": 1748060,
+   "calls": 219,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 230,
+    "stones": 66,
+    "tris": 16872
+   },
+   "cam": [
+    75.5,
+    0.13,
+    -16.2
+   ],
+   "her": [
+    69.8,
+    -1.74,
+    -13.3
+   ],
+   "t": 16
+  },
+  "look-09-island-foot-looking-up": {
+   "tris": 1752560,
+   "calls": 220,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 224,
+    "stones": 67,
+    "tris": 17108
+   },
+   "cam": [
+    75,
+    -3.02,
+    -15.9
+   ],
+   "her": [
+    69.8,
+    -1.74,
+    -13.3
+   ],
+   "t": 16.13
+  },
+  "look-10-seen-from-above": {
+   "tris": 1544348,
+   "calls": 135,
+   "camera_under": false,
+   "bed_drawn": {
+    "weed": 179,
+    "stones": 46,
+    "tris": 13680
+   },
+   "cam": [
+    60.8,
+    8,
+    -22.3
+   ],
+   "her": [
+    69.8,
+    -1.74,
+    -13.3
+   ],
+   "t": 16.27
+  },
+  "spots": {
+   "open": {
+    "x": 115.55566666666668,
+    "z": -35.85459471023384,
+    "yaw": -1.1062576941649354
+   },
+   "shallows": {
+    "x": 151.0287878158702,
+    "z": -53.630682141407405,
+    "yaw": 0.4645386326299612
+   },
+   "foot": {
+    "x": 66.65934194289545,
+    "z": 18.97781964475426,
+    "yaw": 3.9190890595790906
+   },
+   "deep": {
+    "x": -9.333333333333258,
+    "z": -25.333333333333258,
+    "yaw": 1.1659045405098132,
+    "depth": 11.8
+   }
+  },
+  "O1-open-bed-facing-the-island": {
+   "tris": 1704184,
+   "calls": 216,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 67,
+    "stones": 23,
+    "tris": 5210
+   },
+   "cam": [
+    121.3,
+    -2.04,
+    -38.7
+   ],
+   "her": [
+    115.6,
+    -4.56,
+    -35.9
+   ],
+   "t": 18.43
+  },
+  "O2-open-bed-facing-back-to-the-start": {
+   "tris": 1721890,
+   "calls": 198,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 77,
+    "stones": 19,
+    "tris": 4748
+   },
+   "cam": [
+    109.8,
+    -2.04,
+    -33
+   ],
+   "her": [
+    115.6,
+    -4.56,
+    -35.9
+   ],
+   "t": 18.6
+  },
+  "O3-the-shallows-along-the-shore": {
+   "tris": 938124,
+   "calls": 112,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 164,
+    "stones": 21,
+    "tris": 10586
+   },
+   "cam": [
+    148.1,
+    2.69,
+    -59.4
+   ],
+   "her": [
+    151,
+    0.36,
+    -53.6
+   ],
+   "t": 20.77
+  },
+  "O4-island-foot-far-side": {
+   "tris": 1726002,
+   "calls": 208,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 229,
+    "stones": 65,
+    "tris": 16978
+   },
+   "cam": [
+    71.2,
+    0.83,
+    23.6
+   ],
+   "her": [
+    66.7,
+    -1.37,
+    19
+   ],
+   "t": 22.93
+  },
+  "O5-the-deepest-bed": {
+   "tris": 1732692,
+   "calls": 267,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 87,
+    "stones": 41,
+    "tris": 7264
+   },
+   "cam": [
+    -15.2,
+    -6.08,
+    -27.9
+   ],
+   "her": [
+    -9.3,
+    -8.6,
+    -25.3
+   ],
+   "t": 26.6
+  },
+  "errors": [],
+  "requests": [],
+  "page": "/home/claude/altars-of-thariea-/build/mirrormere.html"
+ },
+ "when": "2026-12-13 21:47",
+ "before-laptop": {
+  "look-01-village-from-30m": {
+   "tris": 1622854,
+   "calls": 153,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    299.4,
+    0.62,
+    -131.7
+   ],
+   "her": [
+    305,
+    -2.35,
+    -134.6
+   ],
+   "t": 4.13
+  },
+  "look-02-village-from-15m": {
+   "tris": 1665320,
+   "calls": 150,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    313.7,
+    1.21,
+    -139.1
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.3
+  },
+  "look-03-looking-up": {
+   "tris": 1779904,
+   "calls": 156,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    314.2,
+    -1.6,
+    -139.3
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.43
+  },
+  "look-04-looking-down-on-her": {
+   "tris": 1446846,
+   "calls": 124,
+   "camera_under": false,
+   "bed_drawn": null,
+   "cam": [
+    315.7,
+    4.88,
+    -140.1
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.57
+  },
+  "look-05-looking-back-to-the-island": {
+   "tris": 1774268,
+   "calls": 249,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    325,
+    1.21,
+    -144.9
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.7
+  },
+  "look-06-sideways": {
+   "tris": 1597304,
+   "calls": 146,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    322.3,
+    0.44,
+    -136.2
+   ],
+   "her": [
+    319.3,
+    -1.76,
+    -142
+   ],
+   "t": 8.83
+  },
+  "look-07-crossing": {
+   "tris": 1679660,
+   "calls": 151,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    313.7,
+    2.71,
+    -139.1
+   ],
+   "her": [
+    319.3,
+    -0.26,
+    -142
+   ],
+   "t": 9.37
+  },
+  "look-08-island-foot": {
+   "tris": 1731188,
+   "calls": 215,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    75.5,
+    0.13,
+    -16.2
+   ],
+   "her": [
+    69.8,
+    -1.74,
+    -13.3
+   ],
+   "t": 16
+  },
+  "look-09-island-foot-looking-up": {
+   "tris": 1735452,
+   "calls": 216,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    75,
+    -3.02,
+    -15.9
+   ],
+   "her": [
+    69.8,
+    -1.74,
+    -13.3
+   ],
+   "t": 16.13
+  },
+  "look-10-seen-from-above": {
+   "tris": 1530668,
+   "calls": 131,
+   "camera_under": false,
+   "bed_drawn": null,
+   "cam": [
+    60.8,
+    8,
+    -22.3
+   ],
+   "her": [
+    69.8,
+    -1.74,
+    -13.3
+   ],
+   "t": 16.27
+  },
+  "spots": {
+   "open": {
+    "x": 115.55566666666668,
+    "z": -35.85459471023384,
+    "yaw": -1.1062576941649354
+   },
+   "shallows": {
+    "x": 151.0287878158702,
+    "z": -53.630682141407405,
+    "yaw": 0.4645386326299612
+   },
+   "foot": {
+    "x": 66.65934194289545,
+    "z": 18.97781964475426,
+    "yaw": 3.9190890595790906
+   },
+   "deep": {
+    "x": -9.333333333333258,
+    "z": -25.333333333333258,
+    "yaw": 1.1659045405098132,
+    "depth": 11.8
+   }
+  },
+  "O1-open-bed-facing-the-island": {
+   "tris": 1698974,
+   "calls": 212,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    121.3,
+    -2.04,
+    -38.7
+   ],
+   "her": [
+    115.6,
+    -4.56,
+    -35.9
+   ],
+   "t": 18.43
+  },
+  "O2-open-bed-facing-back-to-the-start": {
+   "tris": 1717142,
+   "calls": 194,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    109.8,
+    -2.04,
+    -33
+   ],
+   "her": [
+    115.6,
+    -4.56,
+    -35.9
+   ],
+   "t": 18.6
+  },
+  "O3-the-shallows-along-the-shore": {
+   "tris": 927538,
+   "calls": 108,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    148.1,
+    2.69,
+    -59.4
+   ],
+   "her": [
+    151,
+    0.36,
+    -53.6
+   ],
+   "t": 20.77
+  },
+  "O4-island-foot-far-side": {
+   "tris": 1709024,
+   "calls": 204,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    71.2,
+    0.83,
+    23.6
+   ],
+   "her": [
+    66.7,
+    -1.37,
+    19
+   ],
+   "t": 22.93
+  },
+  "O5-the-deepest-bed": {
+   "tris": 1725428,
+   "calls": 263,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    -15.2,
+    -6.08,
+    -27.9
+   ],
+   "her": [
+    -9.3,
+    -8.6,
+    -25.3
+   ],
+   "t": 26.6
+  },
+  "errors": [],
+  "requests": [],
+  "page": "/home/claude/work/mirrormere-look4/pages/before.html"
+ },
+ "after-above": {
+  "L01-the-start": {
+   "tris": 1914282,
+   "calls": 186,
+   "camera_under": false,
+   "bed_drawn": {
+    "weed": 0,
+    "stones": 0,
+    "tris": 0
+   },
+   "cam": [
+    205.4,
+    15.8,
+    -80.9
+   ],
+   "her": [
+    199.8,
+    12.83,
+    -78
+   ],
+   "t": 1.57
+  },
+  "L03-the-lodge-from-the-lake": {
+   "tris": 1893464,
+   "calls": 206,
+   "camera_under": false,
+   "bed_drawn": {
+    "weed": 0,
+    "stones": 0,
+    "tris": 0
+   },
+   "cam": [
+    314,
+    4.3,
+    -63.4
+   ],
+   "her": [
+    308.3,
+    2.1,
+    -60.5
+   ],
+   "t": 1.8
+  },
+  "chooser_box": {
+   "top": 206,
+   "bottom": 664,
+   "spells": 9,
+   "scrolls": false,
+   "shown_whole": 9
+  },
+  "K02-the-chooser-by-the-mouse": {
+   "tris": 1893464,
+   "calls": 206,
+   "camera_under": false,
+   "bed_drawn": {
+    "weed": 0,
+    "stones": 0,
+    "tris": 0
+   },
+   "cam": [
+    314,
+    4.3,
+    -63.4
+   ],
+   "her": [
+    308.3,
+    2.1,
+    -60.5
+   ],
+   "t": 2.07
+  },
+  "errors": [],
+  "requests": [],
+  "page": "/home/claude/altars-of-thariea-/build/mirrormere.html"
+ },
+ "before-above": {
+  "L01-the-start": {
+   "tris": 1914282,
+   "calls": 186,
+   "camera_under": false,
+   "bed_drawn": null,
+   "cam": [
+    205.4,
+    15.8,
+    -80.9
+   ],
+   "her": [
+    199.8,
+    12.83,
+    -78
+   ],
+   "t": 1.57
+  },
+  "L03-the-lodge-from-the-lake": {
+   "tris": 1893464,
+   "calls": 206,
+   "camera_under": false,
+   "bed_drawn": null,
+   "cam": [
+    314,
+    4.3,
+    -63.4
+   ],
+   "her": [
+    308.3,
+    2.1,
+    -60.5
+   ],
+   "t": 1.8
+  },
+  "chooser_box": {
+   "top": 175,
+   "bottom": 506,
+   "spells": 9,
+   "scrolls": true,
+   "shown_whole": 6
+  },
+  "K02-the-chooser-by-the-mouse": {
+   "tris": 1893464,
+   "calls": 206,
+   "camera_under": false,
+   "bed_drawn": null,
+   "cam": [
+    314,
+    4.3,
+    -63.4
+   ],
+   "her": [
+    308.3,
+    2.1,
+    -60.5
+   ],
+   "t": 2.07
+  },
+  "errors": [],
+  "requests": [],
+  "page": "/home/claude/work/mirrormere-look4/pages/before.html"
+ },
+ "after-phone": {
+  "P1-phone-village-from-30m": {
+   "tris": 1448977,
+   "calls": 128,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 45,
+    "stones": 24,
+    "tris": 5712
+   },
+   "cam": [
+    299.4,
+    0.62,
+    -131.7
+   ],
+   "her": [
+    305,
+    -2.35,
+    -134.6
+   ],
+   "t": 4.17
+  },
+  "P2-phone-island-foot-far-side": {
+   "tris": 1587293,
+   "calls": 177,
+   "camera_under": true,
+   "bed_drawn": {
+    "weed": 73,
+    "stones": 11,
+    "tris": 5256
+   },
+   "cam": [
+    71.2,
+    0.83,
+    23.6
+   ],
+   "her": [
+    66.7,
+    -1.37,
+    19
+   ],
+   "t": 6.33
+  },
+  "chooser_box": {
+   "top": 280,
+   "bottom": 701,
+   "spells": 11,
+   "scrolls": true,
+   "mouse_class": false
+  },
+  "errors": [],
+  "requests": [],
+  "page": "/home/claude/altars-of-thariea-/build/mirrormere.html"
+ },
+ "before-phone": {
+  "P1-phone-village-from-30m": {
+   "tris": 1443265,
+   "calls": 124,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    299.4,
+    0.62,
+    -131.7
+   ],
+   "her": [
+    305,
+    -2.35,
+    -134.6
+   ],
+   "t": 4.17
+  },
+  "P2-phone-island-foot-far-side": {
+   "tris": 1582037,
+   "calls": 173,
+   "camera_under": true,
+   "bed_drawn": null,
+   "cam": [
+    71.2,
+    0.83,
+    23.6
+   ],
+   "her": [
+    66.7,
+    -1.37,
+    19
+   ],
+   "t": 6.33
+  },
+  "chooser_box": {
+   "top": 280,
+   "bottom": 701,
+   "spells": 11,
+   "scrolls": true,
+   "mouse_class": false
+  },
+  "errors": [],
+  "requests": [],
+  "page": "/home/claude/work/mirrormere-look4/pages/before.html"
+ }
+}

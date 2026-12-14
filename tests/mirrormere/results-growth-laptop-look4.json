@@ -1,0 +1,1799 @@
+{
+ "setting": "laptop",
+ "checks": [
+  {
+   "name": "arrives at level 4 with 436 XP (Home Isle's shortest way, mere_arrive.json)",
+   "pass": true,
+   "got": [
+    4,
+    436
+   ]
+  },
+  {
+   "name": "Home Isle's great altar is lit in the save; Mirrormere's is not",
+   "pass": true,
+   "got": {
+    "home": true
+   }
+  },
+  {
+   "name": "the altar stands set (level 4: 6 pieces and 4 candles, a cluster of 3 and a single)",
+   "pass": true,
+   "got": {
+    "at": "home",
+    "level": 4,
+    "pieces": [
+     "brassCrescents",
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   }
+  },
+  {
+   "name": "flames 12 each (4, plus 2 for each of 4 candles)",
+   "pass": true,
+   "got": [
+    12,
+    12
+   ]
+  },
+  {
+   "name": "the three central rites are done (Glasswater, the Star Orrery, Borrowed Flame): Moonstep, Starfold, Lantern Sight hers for good",
+   "pass": true,
+   "got": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin"
+   ]
+  },
+  {
+   "name": "the bar: level 4 to level 5 at 620 XP (184 to go)",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "from": 420,
+    "to": 620,
+    "have": 436,
+    "k": 0.08,
+    "stopped": false,
+    "toGo": 184,
+    "last": null
+   }
+  },
+  {
+   "name": "Io knows Crescent Blades and Silverleaf Salve in their first form (Coven's, six-tenths)",
+   "pass": true,
+   "got": {
+    "io": [
+     "crescentBlades",
+     "silverleafSalve"
+    ],
+    "kore": []
+   }
+  },
+  {
+   "name": "the opening line, once: Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing.",
+   "pass": true,
+   "got": [
+    "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing."
+   ]
+  },
+  {
+   "name": "walked from the start to the first camp altar by the game's own moving: 10.8 s",
+   "pass": true,
+   "got": {
+    "reached": true,
+    "seconds": 10.8,
+    "jumps": 0,
+    "swimSeconds": 0,
+    "koreGapEnd": 4.2,
+    "koreGapWorst": 6.1,
+    "koreGapWorstAfter6sSwimming": 0,
+    "koreHops": 0,
+    "what": "mirrormere-camp-1",
+    "last_m": 0.49
+   }
+  },
+  {
+   "name": "it sleeps in the ground: prompt \"Raise the camp altar\"",
+   "pass": true,
+   "got": "Raise the camp altar"
+  },
+  {
+   "name": "raised: the Pearls waiting on it are given",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1,
+    "basketOfYarn": 1,
+    "potionBottle": 1,
+    "moonstones": 1,
+    "briarCrowns": 1,
+    "brassCrescents": 1,
+    "galaxyPot": 1,
+    "splinteredShards": 1,
+    "pearls": 1
+   }
+  },
+  {
+   "name": "raising it gives 15 XP (lightAltar)",
+   "pass": true,
+   "got": [
+    436,
+    451
+   ]
+  },
+  {
+   "name": "saved when raised",
+   "pass": true,
+   "got": 1
+  },
+  {
+   "name": "then the prompt says \"Rest\" (the arriving altar is set and the plan is unchanged)",
+   "pass": true,
+   "got": "Rest"
+  },
+  {
+   "name": "the Gear screen's level box: Level 4 451 XP \u00b7 169 XP more to level 5.",
+   "pass": true,
+   "got": "Level 4\n451 XP \u00b7 169 XP more to level 5."
+  },
+  {
+   "name": "in the altar view a learned piece (brassCrescents) comes off and the Pearls go on: 6 of 6 places",
+   "pass": true,
+   "got": {
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls"
+    ],
+    "candles": [
+     {
+      "spot": 0,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 7,
+      "item": "candle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the view says: Changed here, not set yet. Set it at a camp altar.",
+   "pass": true,
+   "got": "Changed here, not set yet. Set it at a camp altar."
+  },
+  {
+   "name": "back at the camp altar the prompt says \"Set my altar\"",
+   "pass": true,
+   "got": "Set my altar"
+  },
+  {
+   "name": "set: the altar stands with the Pearls, at the first camp altar",
+   "pass": true,
+   "got": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   }
+  },
+  {
+   "name": "the Pearls teach at once: Crescent Blades (Io) and Undertow (both), \"from the altar\"",
+   "pass": true,
+   "got": {
+    "io": [
+     "Hearthheart",
+     "Evergreen",
+     "Long Reach",
+     "Lunar Mend",
+     "Crescent Blades",
+     "Undertow"
+    ],
+    "kore": [
+     "Hearthheart",
+     "Evergreen",
+     "Long Reach",
+     "Last Laugh",
+     "Undertow"
+    ]
+   }
+  },
+  {
+   "name": "Crescent Blades is in its full form at once (a set piece's spell can be used at once)",
+   "pass": true,
+   "got": {
+    "io": [
+     "silverleafSalve"
+    ],
+    "kore": []
+   }
+  },
+  {
+   "name": "walked into the lodge to the Reed Necklace: 1.0 s",
+   "pass": true,
+   "got": {
+    "reached": true,
+    "seconds": 1,
+    "jumps": 0,
+    "swimSeconds": 0,
+    "koreGapEnd": 4.3,
+    "koreGapWorst": 5.5,
+    "koreGapWorstAfter6sSwimming": 0,
+    "koreHops": 0,
+    "what": "reedNecklace",
+    "last_m": 0.75
+   }
+  },
+  {
+   "name": "the prompt: \"Take the Reed Necklace\"",
+   "pass": true,
+   "got": [
+    "Take the Reed Necklace",
+    [
+     0.7477213619361557,
+     0.0011813440482582038,
+     "Take the Reed Necklace",
+     false,
+     false,
+     false,
+     false,
+     false,
+     1926
+    ],
+    {
+     "reached": true,
+     "seconds": 1,
+     "jumps": 0,
+     "swimSeconds": 0,
+     "koreGapEnd": 4.3,
+     "koreGapWorst": 5.5,
+     "koreGapWorstAfter6sSwimming": 0,
+     "koreHops": 0,
+     "what": "reedNecklace",
+     "last_m": 0.75
+    }
+   ]
+  },
+  {
+   "name": "taken: the Reed Necklace is in the bag",
+   "pass": true,
+   "got": {
+    "moonLocket": 1,
+    "rabbitTooth": 1,
+    "sickle": 1,
+    "moonsilverKnife": 1,
+    "reedNecklace": 1
+   }
+  },
+  {
+   "name": "the lodge and the long jetties were found on the way (+20 XP each)",
+   "pass": true,
+   "got": [
+    "The long jetties",
+    "The moon-watchers' lodge"
+   ]
+  },
+  {
+   "name": "worn by Io from the Gear screen (Wear it): Stillwater begins, from what she wears",
+   "pass": true,
+   "got": [
+    {
+     "blade": "crescentKnife",
+     "bangle": "leatherBracers",
+     "ring": null,
+     "charm": "silverThimble",
+     "necklace": "reedNecklace"
+    },
+    [
+     "Bramble Cradle",
+     "Eager Hands",
+     "Stillwater",
+     "Hearthheart",
+     "Evergreen",
+     "Long Reach",
+     "Lunar Mend",
+     "Crescent Blades",
+     "Undertow"
+    ]
+   ]
+  },
+  {
+   "name": "walked out along the long jetty to its last post: 8.6 s",
+   "pass": true,
+   "got": {
+    "reached": true,
+    "seconds": 8.6,
+    "jumps": 0,
+    "swimSeconds": 6.7,
+    "koreGapEnd": 4.1,
+    "koreGapWorst": 6.1,
+    "koreGapWorstAfter6sSwimming": 6,
+    "koreHops": 1,
+    "what": "waterLilies",
+    "last_m": 0.81
+   }
+  },
+  {
+   "name": "the prompt: \"Take the Water lilies\"",
+   "pass": true,
+   "got": "Take the Water lilies"
+  },
+  {
+   "name": "taken: the Water lilies are carried",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1,
+    "basketOfYarn": 1,
+    "potionBottle": 1,
+    "moonstones": 1,
+    "briarCrowns": 1,
+    "brassCrescents": 1,
+    "galaxyPot": 1,
+    "splinteredShards": 1,
+    "pearls": 1,
+    "waterLilies": 1
+   }
+  },
+  {
+   "name": "swam to the drowned island (0.0 s, 0.0 s swimming), Kore 3.8 m behind at the end",
+   "pass": true,
+   "got": {
+    "reached": true,
+    "seconds": 0,
+    "jumps": 0,
+    "swimSeconds": 0,
+    "koreGapEnd": 3.8,
+    "koreGapWorst": 4,
+    "koreGapWorstAfter6sSwimming": 0,
+    "koreHops": 3,
+    "what": "the great altar (level 4)"
+   }
+  },
+  {
+   "name": "at the great altar at level 4 the prompt says \"Stand your candles\"",
+   "pass": true,
+   "got": "Stand your candles"
+  },
+  {
+   "name": "four of its five holders take a candle; the line: The great altar stands dark. It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere.",
+   "pass": true,
+   "got": [
+    {
+     "holders": 5,
+     "standing": 4,
+     "missing": [
+      {
+       "what": "level",
+       "line": "It asks for level 5. 1 holder stands empty."
+      },
+      {
+       "what": "rite",
+       "id": "stillmere",
+       "line": "Still to do: the Rite of the Still Mere."
+      }
+     ],
+     "canLight": false,
+     "lit": false,
+     "gives": {
+      "level": 6
+     },
+     "stood": 4
+    },
+    [
+     "The great altar stands dark. It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere."
+    ]
+   ]
+  },
+  {
+   "name": "mirrormere-camp-5: walked (27 s) and raised (\"Raise the camp altar\")",
+   "pass": true,
+   "got": [
+    true,
+    "Raise the camp altar"
+   ]
+  },
+  {
+   "name": "The Pearl Spring: walked (13 s) and found",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "The long jetties",
+     "The moon-watchers' lodge",
+     "The Pearl Spring"
+    ]
+   ]
+  },
+  {
+   "name": "Pearl-Shell Bangle: walked (0 s) and taken",
+   "pass": true,
+   "got": [
+    true,
+    "Take the Pearl-Shell Bangle"
+   ]
+  },
+  {
+   "name": "mirrormere-camp-3: walked (21 s) and raised (\"Raise the camp altar\")",
+   "pass": true,
+   "got": [
+    true,
+    "Raise the camp altar"
+   ]
+  },
+  {
+   "name": "The south lookout: walked (5 s) and found",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "The long jetties",
+     "The moon-watchers' lodge",
+     "The Pearl Spring",
+     "The south lookout"
+    ]
+   ]
+  },
+  {
+   "name": "mirrormere-camp-6: walked (28 s) and raised (\"Raise the camp altar\")",
+   "pass": true,
+   "got": [
+    true,
+    "Raise the camp altar"
+   ]
+  },
+  {
+   "name": "mirrormere-camp-7: walked (52 s) and raised (\"Raise the camp altar\")",
+   "pass": true,
+   "got": [
+    true,
+    "Raise the camp altar"
+   ]
+  },
+  {
+   "name": "The Heron Queen's nest: walked (38 s) and found",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "The long jetties",
+     "The moon-watchers' lodge",
+     "The Pearl Spring",
+     "The south lookout",
+     "The Heron Queen's nest"
+    ]
+   ]
+  },
+  {
+   "name": "Heron-Bill Knife: walked (0 s) and taken",
+   "pass": true,
+   "got": [
+    true,
+    "Take the Heron-Bill Knife"
+   ]
+  },
+  {
+   "name": "level 5 by the bar at 620 XP, after mirrormere-camp-2; the line says the bar stops on Mirrormere",
+   "pass": true,
+   "got": [
+    620,
+    [
+     "Level 5. One more candle and one more place are yours: set your altar at a camp altar. The bar stops here on Mirrormere: the great altar must be lit to grow."
+    ]
+   ]
+  },
+  {
+   "name": "mirrormere-camp-2: walked (15 s) and raised (\"Raise the camp altar\")",
+   "pass": true,
+   "got": [
+    true,
+    "Raise the camp altar"
+   ]
+  },
+  {
+   "name": "level 5 set at mirrormere-camp-2: 7 pieces (the Water lilies added) and 5 candles as a cluster of 3 and a cluster of 2 (dripCandles@0, candlePair@7)",
+   "pass": true,
+   "got": {
+    "at": "mirrormere-camp-2",
+    "level": 5,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "waterLilies",
+     "dripCandles@0",
+     "candlePair@7"
+    ]
+   }
+  },
+  {
+   "name": "flames 14 each at level 5",
+   "pass": true,
+   "got": 14
+  },
+  {
+   "name": "The west lookout: walked (26 s) and found",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "The long jetties",
+     "The moon-watchers' lodge",
+     "The Pearl Spring",
+     "The south lookout",
+     "The Heron Queen's nest",
+     "The west lookout"
+    ]
+   ]
+  },
+  {
+   "name": "mirrormere-camp-4: walked (178 s) and raised (\"Raise the camp altar\")",
+   "pass": true,
+   "got": [
+    true,
+    "Raise the camp altar"
+   ]
+  },
+  {
+   "name": "The east lookout: walked (9 s) and found",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "The long jetties",
+     "The moon-watchers' lodge",
+     "The Pearl Spring",
+     "The south lookout",
+     "The Heron Queen's nest",
+     "The west lookout",
+     "The east lookout"
+    ]
+   ]
+  },
+  {
+   "name": "all 7 camp altars raised",
+   "pass": true,
+   "got": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-2",
+    "mirrormere-camp-3",
+    "mirrormere-camp-4",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  },
+  {
+   "name": "7 of the 8 places found (the drowned village waits for a witch under the water)",
+   "pass": true,
+   "got": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout",
+    "The Heron Queen's nest",
+    "The west lookout",
+    "The east lookout"
+   ]
+  },
+  {
+   "name": "every piece and piece of gear that lies above the water was taken (Pearls, Water lilies, Reed Necklace, Heron-Bill Knife, Pearl-Shell Bangle)",
+   "pass": true,
+   "got": [
+    "heronBillKnife",
+    "pearlShellBangle",
+    "pearls",
+    "reedNecklace",
+    "waterLilies"
+   ]
+  },
+  {
+   "name": "the bar stops at level 5 (620 XP kept at most)",
+   "pass": true,
+   "got": [
+    5,
+    620,
+    {
+     "level": 5,
+     "from": 620,
+     "to": Infinity,
+     "have": 620,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   ]
+  },
+  {
+   "name": "Gear says: Level 5 620 XP \u00b7 The bar stops at level 5 on Mirrormere: the great altar must be lit to grow. XP still teaches.",
+   "pass": true,
+   "got": "Level 5\n620 XP \u00b7 The bar stops at level 5 on Mirrormere: the great altar must be lit to grow. XP still teaches."
+  },
+  {
+   "name": "heronSkull: swam over it (27 s); no prompt to take it, and the line \"Something glints far down under the water...\"",
+   "pass": true,
+   "got": [
+    "",
+    [
+     "Something glints far down under the water. You would need to breathe down there."
+    ]
+   ]
+  },
+  {
+   "name": "lilyPadJar: swam over it (63 s); no prompt to take it, and the line \"Something glints far down under the water...\"",
+   "pass": true,
+   "got": [
+    "",
+    [
+     "Something glints far down under the water. You would need to breathe down there."
+    ]
+   ]
+  },
+  {
+   "name": "stage B: back at the great altar at level 5 (0 s) without the rite: \"Stand your candles\", and the line names the rite: The great altar stands dark. Still to do: the Rite of the Still Mere.",
+   "pass": true,
+   "got": [
+    "Stand your candles",
+    [
+     "The great altar stands dark. Still to do: the Rite of the Still Mere."
+    ],
+    "The great altar"
+   ]
+  },
+  {
+   "name": "stage B: with the rite done (both witches learn Reedbreath) the prompt says \"Light the great altar\"",
+   "pass": true,
+   "got": [
+    "Light the great altar",
+    [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ]
+   ]
+  },
+  {
+   "name": "lit: level 6, the first level of the next land; 8 places and 6 candles (two clusters of 3)",
+   "pass": true,
+   "got": {
+    "at": "mirrormere",
+    "level": 6,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "waterLilies",
+     "dripCandles@0",
+     "dripCandles@7"
+    ]
+   }
+  },
+  {
+   "name": "flames 16 each at level 6",
+   "pass": true,
+   "got": 16
+  },
+  {
+   "name": "the wind has eased toward Bogmire Fen",
+   "pass": true,
+   "got": true
+  },
+  {
+   "name": "walking out over the crater's east rim where the wind eased (260 s) ends the build with one card",
+   "pass": true,
+   "got": "Mirrormere\nThis is as far as the build goes.\nLevel\t6\nPieces found\t2 of 4\nPlaces found\t7 of 8\nCamp altars raised\t7 of 7\nTime played\t14 min 31 s\nBack to the lake"
+  },
+  {
+   "name": "left: saved",
+   "pass": true,
+   "got": [
+    true,
+    15
+   ]
+  },
+  {
+   "name": "the save has Home Isle's shape (v 1, rules, found, taken, raised, greatStood, eased, left, played, told, last, cast, lessons, beasts, wraith, bosses)",
+   "pass": true,
+   "got": [
+    "beasts",
+    "bosses",
+    "cast",
+    "castTold",
+    "eased",
+    "falseMoon",
+    "found",
+    "greatStood",
+    "kindled",
+    "land",
+    "last",
+    "left",
+    "lessons",
+    "played",
+    "raised",
+    "rules",
+    "taken",
+    "told",
+    "v",
+    "when",
+    "wraith"
+   ]
+  },
+  {
+   "name": "reopened: the saved game is loaded (level 6, the same XP, places, pieces, camp altars, altar)",
+   "pass": true,
+   "got": [
+    {
+     "when": 1797221677994,
+     "level": 6,
+     "at": "mirrormere"
+    },
+    6,
+    620
+   ]
+  },
+  {
+   "name": "it says \"Welcome back. Level 6.\"",
+   "pass": true,
+   "got": [
+    "Welcome back. Level 6."
+   ]
+  },
+  {
+   "name": "the great altar stays lit and the wind stays eased",
+   "pass": true,
+   "got": [
+    {
+     "home": true,
+     "mirrormere": true
+    },
+    true
+   ]
+  },
+  {
+   "name": "?fresh forgets it: arriving again at level 4 with 436 XP",
+   "pass": true,
+   "got": [
+    null,
+    4,
+    436
+   ]
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "trail": [
+  {
+   "did": "Raise the camp altar",
+   "xp": 451,
+   "level": 4,
+   "played_s": 21.0,
+   "set": {
+    "at": "home",
+    "level": 4,
+    "pieces": [
+     "brassCrescents",
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [],
+   "taken": [
+    "pearls"
+   ],
+   "raised": [
+    "mirrormere-camp-1"
+   ]
+  },
+  {
+   "did": "set: the Pearls",
+   "xp": 451,
+   "level": 4,
+   "played_s": 24.3,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [],
+   "taken": [
+    "pearls"
+   ],
+   "raised": [
+    "mirrormere-camp-1"
+   ]
+  },
+  {
+   "did": "Take the Reed Necklace",
+   "xp": 491,
+   "level": 4,
+   "played_s": 64.4,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace"
+   ],
+   "raised": [
+    "mirrormere-camp-1"
+   ]
+  },
+  {
+   "did": "Take the Water lilies",
+   "xp": 491,
+   "level": 4,
+   "played_s": 100.9,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies"
+   ],
+   "raised": [
+    "mirrormere-camp-1"
+   ]
+  },
+  {
+   "did": "Stand your candles",
+   "xp": 491,
+   "level": 4,
+   "played_s": 180.3,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies"
+   ],
+   "raised": [
+    "mirrormere-camp-1"
+   ]
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 506,
+   "level": 4,
+   "played_s": 212.1,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-5"
+   ]
+  },
+  {
+   "did": "Take the Pearl-Shell Bangle",
+   "xp": 526,
+   "level": 4,
+   "played_s": 235.1,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-5"
+   ]
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 541,
+   "level": 4,
+   "played_s": 260.3,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-3",
+    "mirrormere-camp-5"
+   ]
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 576,
+   "level": 4,
+   "played_s": 303.0,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-3",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6"
+   ]
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 591,
+   "level": 4,
+   "played_s": 362.1,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-3",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  },
+  {
+   "did": "Take the Heron-Bill Knife",
+   "xp": 611,
+   "level": 4,
+   "played_s": 409.6,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout",
+    "The Heron Queen's nest"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle",
+    "heronBillKnife"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-3",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 620,
+   "level": 5,
+   "played_s": 429.6,
+   "set": {
+    "at": "mirrormere-camp-1",
+    "level": 4,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "dripCandles@0",
+     "candle@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout",
+    "The Heron Queen's nest"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle",
+    "heronBillKnife"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-2",
+    "mirrormere-camp-3",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  },
+  {
+   "did": "Set my altar",
+   "xp": 620,
+   "level": 5,
+   "played_s": 431.9,
+   "set": {
+    "at": "mirrormere-camp-2",
+    "level": 5,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "waterLilies",
+     "dripCandles@0",
+     "candlePair@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout",
+    "The Heron Queen's nest"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle",
+    "heronBillKnife"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-2",
+    "mirrormere-camp-3",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  },
+  {
+   "did": "Raise the camp altar",
+   "xp": 620,
+   "level": 5,
+   "played_s": 644.1,
+   "set": {
+    "at": "mirrormere-camp-2",
+    "level": 5,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "waterLilies",
+     "dripCandles@0",
+     "candlePair@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout",
+    "The Heron Queen's nest",
+    "The west lookout"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle",
+    "heronBillKnife"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-2",
+    "mirrormere-camp-3",
+    "mirrormere-camp-4",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  },
+  {
+   "did": "Stand your candles",
+   "xp": 620,
+   "level": 5,
+   "played_s": 778.6,
+   "set": {
+    "at": "mirrormere-camp-2",
+    "level": 5,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "waterLilies",
+     "dripCandles@0",
+     "candlePair@7"
+    ]
+   },
+   "found": [
+    "The long jetties",
+    "The moon-watchers' lodge",
+    "The Pearl Spring",
+    "The south lookout",
+    "The Heron Queen's nest",
+    "The west lookout",
+    "The east lookout"
+   ],
+   "taken": [
+    "pearls",
+    "reedNecklace",
+    "waterLilies",
+    "pearlShellBangle",
+    "heronBillKnife"
+   ],
+   "raised": [
+    "mirrormere-camp-1",
+    "mirrormere-camp-2",
+    "mirrormere-camp-3",
+    "mirrormere-camp-4",
+    "mirrormere-camp-5",
+    "mirrormere-camp-6",
+    "mirrormere-camp-7"
+   ]
+  }
+ ],
+ "shots": [
+  "laptop-01-arriving.jpg",
+  "laptop-02-first-camp-asleep.jpg",
+  "laptop-03-first-camp-raised.jpg",
+  "laptop-04-gear-level-4.jpg",
+  "laptop-05-altar-view-level-4.jpg",
+  "laptop-06-altar-view-pearls.jpg",
+  "laptop-07-set-card-pearls.jpg",
+  "laptop-08-first-camp-set.jpg",
+  "laptop-09-candles-cluster.jpg",
+  "laptop-10-find-reed-necklace.jpg",
+  "laptop-11-great-altar-dark-holders.jpg",
+  "laptop-12-great-altar-four-candles.jpg",
+  "laptop-13-altar-view-level-5.jpg",
+  "laptop-14-set-card-level-5.jpg",
+  "laptop-15-level-5-altar-clusters.jpg",
+  "laptop-16-great-altar-lit-card.jpg",
+  "laptop-17-great-altar-lit.jpg",
+  "laptop-18-end-card.jpg"
+ ],
+ "walks": [
+  {
+   "reached": true,
+   "seconds": 10.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.1,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "mirrormere-camp-1",
+   "last_m": 0.49
+  },
+  {
+   "reached": true,
+   "seconds": 10.9,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.8,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to reedNecklace: back down past the start"
+  },
+  {
+   "reached": true,
+   "seconds": 10.9,
+   "jumps": 1,
+   "swimSeconds": 0.8,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.5,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to reedNecklace: the north jetty's root"
+  },
+  {
+   "reached": true,
+   "seconds": 1,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to reedNecklace: the lodge's fallen end, its way in (north of its middle)"
+  },
+  {
+   "reached": true,
+   "seconds": 1,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.3,
+   "koreGapWorst": 5.5,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "reedNecklace",
+   "last_m": 0.75
+  },
+  {
+   "reached": true,
+   "seconds": 0.7,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 1.1,
+   "koreGapWorst": 5.5,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to waterLilies: out by the lodge's fallen end"
+  },
+  {
+   "reached": true,
+   "seconds": 1,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.9,
+   "koreGapWorst": 4.9,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to waterLilies: the north jetty's root"
+  },
+  {
+   "reached": true,
+   "seconds": 4.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.1,
+   "koreGapWorst": 5.8,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to waterLilies: up over the bluff by camp altar 1 (the lodge and its bank stand between the jetties)"
+  },
+  {
+   "reached": true,
+   "seconds": 3.6,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 1,
+   "koreGapWorst": 5.8,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "on the way to waterLilies: the south jetty's root"
+  },
+  {
+   "reached": true,
+   "seconds": 8.6,
+   "jumps": 0,
+   "swimSeconds": 6.7,
+   "koreGapEnd": 4.1,
+   "koreGapWorst": 6.1,
+   "koreGapWorstAfter6sSwimming": 6,
+   "koreHops": 1,
+   "what": "waterLilies",
+   "last_m": 0.81
+  },
+  {
+   "reached": true,
+   "seconds": 65.3,
+   "jumps": 6,
+   "swimSeconds": 41.1,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7.2,
+   "koreGapWorstAfter6sSwimming": 7.2,
+   "koreHops": 3,
+   "what": "the great altar (level 4): beside the island"
+  },
+  {
+   "reached": true,
+   "seconds": 2.5,
+   "jumps": 1,
+   "swimSeconds": 0.4,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.7,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 3,
+   "what": "the great altar (level 4): in front of it, through the gap in the pillars"
+  },
+  {
+   "reached": true,
+   "seconds": 0,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.8,
+   "koreGapWorst": 4,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 3,
+   "what": "the great altar (level 4)"
+  },
+  {
+   "reached": true,
+   "seconds": 26.9,
+   "jumps": 2,
+   "swimSeconds": 18.9,
+   "koreGapEnd": 4.1,
+   "koreGapWorst": 7.5,
+   "koreGapWorstAfter6sSwimming": 7.5,
+   "koreHops": 5,
+   "what": "mirrormere-camp-5",
+   "last_m": 0.45
+  },
+  {
+   "reached": true,
+   "seconds": 13,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "The Pearl Spring"
+  },
+  {
+   "reached": true,
+   "seconds": 0,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 0,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "pearlShellBangle",
+   "last_m": 0.69
+  },
+  {
+   "reached": true,
+   "seconds": 20.7,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.7,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "mirrormere-camp-3",
+   "last_m": 0.32
+  },
+  {
+   "reached": true,
+   "seconds": 5.3,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.2,
+   "koreGapWorst": 6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "The south lookout"
+  },
+  {
+   "reached": true,
+   "seconds": 27.5,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "mirrormere-camp-6",
+   "last_m": 0.45
+  },
+  {
+   "reached": true,
+   "seconds": 52.5,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7.1,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "mirrormere-camp-7",
+   "last_m": 0.35
+  },
+  {
+   "reached": true,
+   "seconds": 37.6,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 2.2,
+   "koreGapWorst": 20.6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "The Heron Queen's nest"
+  },
+  {
+   "reached": true,
+   "seconds": 0,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 2.2,
+   "koreGapWorst": 0,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "heronBillKnife",
+   "last_m": 0.82
+  },
+  {
+   "reached": true,
+   "seconds": 15.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "mirrormere-camp-2",
+   "last_m": 0.41
+  },
+  {
+   "reached": true,
+   "seconds": 26.3,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 0.2,
+   "koreGapWorst": 8.8,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 5,
+   "what": "The west lookout"
+  },
+  {
+   "reached": true,
+   "seconds": 177.6,
+   "jumps": 2,
+   "swimSeconds": 104.1,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7.4,
+   "koreGapWorstAfter6sSwimming": 7.4,
+   "koreHops": 7,
+   "what": "mirrormere-camp-4",
+   "last_m": 0.47
+  },
+  {
+   "reached": true,
+   "seconds": 9.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.3,
+   "koreGapWorst": 5.9,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 7,
+   "what": "The east lookout"
+  },
+  {
+   "reached": true,
+   "seconds": 26.8,
+   "jumps": 1,
+   "swimSeconds": 10,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.9,
+   "koreGapWorstAfter6sSwimming": 5.9,
+   "koreHops": 8,
+   "what": "heronSkull",
+   "last_m": 0.81
+  },
+  {
+   "reached": true,
+   "seconds": 63.1,
+   "jumps": 1,
+   "swimSeconds": 53.9,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7.3,
+   "koreGapWorstAfter6sSwimming": 7.3,
+   "koreHops": 9,
+   "what": "lilyPadJar",
+   "last_m": 0.78
+  },
+  {
+   "reached": true,
+   "seconds": 5,
+   "jumps": 0,
+   "swimSeconds": 3,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 8.3,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 9,
+   "what": "the great altar (level 5): beside the island"
+  },
+  {
+   "reached": true,
+   "seconds": 2,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.7,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 9,
+   "what": "the great altar (level 5): in front of it, through the gap in the pillars"
+  },
+  {
+   "reached": true,
+   "seconds": 0,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 0,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 9,
+   "what": "the great altar (level 5)"
+  },
+  {
+   "reached": false,
+   "seconds": 260,
+   "jumps": 1682,
+   "swimSeconds": 47.1,
+   "koreGapEnd": 5.8,
+   "koreGapWorst": 7.3,
+   "koreGapWorstAfter6sSwimming": 7.3,
+   "koreHops": 11,
+   "what": "out over the eased rim"
+  }
+ ],
+ "load": 7.7,
+ "firstCamp": {
+  "x": 263.8807122761086,
+  "z": -28.56311600805902,
+  "rot": -1.4460876573340855,
+  "y": 26.82425880432129,
+  "raised": false,
+  "fromStart": 81.00000000000001,
+  "walk_s": 10.8
+ },
+ "level5_at": {
+  "after": "mirrormere-camp-2",
+  "xp": 620,
+  "played_s": 429.6
+ },
+ "final": {
+  "level": 6,
+  "xp": 620,
+  "found": [
+   "The long jetties",
+   "The moon-watchers' lodge",
+   "The Pearl Spring",
+   "The south lookout",
+   "The Heron Queen's nest",
+   "The west lookout",
+   "The east lookout"
+  ],
+  "taken": [
+   "pearls",
+   "reedNecklace",
+   "waterLilies",
+   "pearlShellBangle",
+   "heronBillKnife"
+  ],
+  "raised": [
+   "mirrormere-camp-1",
+   "mirrormere-camp-2",
+   "mirrormere-camp-3",
+   "mirrormere-camp-4",
+   "mirrormere-camp-5",
+   "mirrormere-camp-6",
+   "mirrormere-camp-7"
+  ],
+  "set": {
+   "at": "mirrormere",
+   "level": 6,
+   "pieces": [
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls",
+    "waterLilies",
+    "dripCandles@0",
+    "dripCandles@7"
+   ]
+  },
+  "played": 871.5666666665313,
+  "saves": 15
+ },
+ "errors": [],
+ "requests": [],
+ "passed": 69,
+ "of": 69
+}

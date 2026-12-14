@@ -333,5 +333,5 @@ with Mere(SET, (412, 915) if PHONE else (1280, 720), touch=PHONE, mobile=PHONE, 
     res['errors'] = [x for x in m.errors][:10]; res['requests'] = m.requests[:5]
     check('0 page errors', not m.errors, m.errors[:3]); check('0 requests to the internet', not m.requests, m.requests[:3])
 res['passed'] = sum(c['pass'] for c in res['checks']); res['of'] = len(res['checks'])
-json.dump(res, open(os.path.join(HERE, 'results-growth-%s-3b.json' % SET), 'w'), indent=1)
+json.dump(res, open(os.path.join(HERE, 'results-growth-%s%s.json' % (SET, os.environ.get('ALTARS_RES_TAG', '-3b'))), 'w'), indent=1)      # (look pass 4: ALTARS_RES_TAG=-look4 keeps stage B's file as it is)
 print('passed', res['passed'], 'of', res['of'])

@@ -21,5 +21,5 @@ for extra, test in (('&level=4', lambda s: s['level'] == 4 and s['xp'] == 436),
         errs += m.errors + m.requests
 check('0 page errors and 0 requests to the internet', not errs, errs[:3])
 R['passed'] = sum(c['pass'] for c in R['checks']); R['of'] = len(R['checks'])
-json.dump(R, open(os.path.join(HERE, 'results-switches-3b.json'), 'w'), indent=1)      # (stage B: stage A's -3a file is left as it was)
+json.dump(R, open(os.path.join(HERE, 'results-switches%s.json' % os.environ.get('ALTARS_RES_TAG', '-3b')), 'w'), indent=1)      # (stage B: stage A's -3a file is left as it was)
 print('passed', R['passed'], 'of', R['of'])

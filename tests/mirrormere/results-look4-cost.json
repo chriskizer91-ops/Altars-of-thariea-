@@ -1,0 +1,398 @@
+{
+ "laptop": {
+  "setting": "laptop",
+  "size": [
+   1280,
+   720
+  ],
+  "N": 5,
+  "rounds": 2,
+  "spots": [
+   {
+    "name": "the drowned village",
+    "bed_drawn": {
+     "weed": 206,
+     "stones": 125,
+     "tris": 21444
+    },
+    "ways": {
+     "all": {
+      "ms": [
+       638.8,
+       659.4
+      ],
+      "tris": 1637932,
+      "calls": 154,
+      "ms_mean": 649.1
+     },
+     "no-bed": {
+      "ms": [
+       656.2,
+       645.6
+      ],
+      "tris": 1616488,
+      "calls": 150,
+      "ms_mean": 650.9
+     },
+     "no-light": {
+      "ms": [
+       672.2,
+       648.4
+      ],
+      "tris": 1637932,
+      "calls": 154,
+      "ms_mean": 660.3
+     },
+     "neither": {
+      "ms": [
+       636.5,
+       624.6
+      ],
+      "tris": 1616488,
+      "calls": 150,
+      "ms_mean": 630.5
+     }
+    },
+    "bed_ms": -1.8,
+    "light_ms": -11.2,
+    "both_ms": 18.6,
+    "bed_tris": 21444,
+    "bed_calls": 4
+   },
+   {
+    "name": "the open lake bed",
+    "bed_drawn": {
+     "weed": 69,
+     "stones": 23,
+     "tris": 5238
+    },
+    "ways": {
+     "all": {
+      "ms": [
+       716.6,
+       733.6
+      ],
+      "tris": 1636422,
+      "calls": 178,
+      "ms_mean": 725.1
+     },
+     "no-bed": {
+      "ms": [
+       709,
+       756.7
+      ],
+      "tris": 1631184,
+      "calls": 174,
+      "ms_mean": 732.9
+     },
+     "no-light": {
+      "ms": [
+       752.7,
+       753.6
+      ],
+      "tris": 1636422,
+      "calls": 178,
+      "ms_mean": 753.2
+     },
+     "neither": {
+      "ms": [
+       746.3,
+       703.6
+      ],
+      "tris": 1631184,
+      "calls": 174,
+      "ms_mean": 725.0
+     }
+    },
+    "bed_ms": -7.8,
+    "light_ms": -28.1,
+    "both_ms": 0.1,
+    "bed_tris": 5238,
+    "bed_calls": 4
+   },
+   {
+    "name": "the island's foot",
+    "bed_drawn": {
+     "weed": 230,
+     "stones": 66,
+     "tris": 17166
+    },
+    "ways": {
+     "all": {
+      "ms": [
+       745.5,
+       736.6
+      ],
+      "tris": 1658490,
+      "calls": 170,
+      "ms_mean": 741.0
+     },
+     "no-bed": {
+      "ms": [
+       730.3,
+       697.4
+      ],
+      "tris": 1641324,
+      "calls": 166,
+      "ms_mean": 713.8
+     },
+     "no-light": {
+      "ms": [
+       721.1,
+       736.1
+      ],
+      "tris": 1658490,
+      "calls": 170,
+      "ms_mean": 728.6
+     },
+     "neither": {
+      "ms": [
+       724.7,
+       675.2
+      ],
+      "tris": 1641324,
+      "calls": 166,
+      "ms_mean": 700.0
+     }
+    },
+    "bed_ms": 27.2,
+    "light_ms": 12.4,
+    "both_ms": 41.0,
+    "bed_tris": 17166,
+    "bed_calls": 4
+   }
+  ],
+  "bed_ms_mean": 5.9,
+  "light_ms_mean": -9.0,
+  "both_ms_mean": 19.9,
+  "bed_tris_mean": 14616.0,
+  "bed_calls_mean": 4.0,
+  "all_ms_mean": 705.1,
+  "no-bed_ms_mean": 699.2,
+  "no-light_ms_mean": 714.0,
+  "neither_ms_mean": 685.2,
+  "above_at_the_start": {
+   "bed_meshes_shown": 0,
+   "bed_instances": 0,
+   "light": 0,
+   "camera_under": false,
+   "tris": 1914282,
+   "calls": 186,
+   "placed": {
+    "ms": 30,
+    "lit": 2,
+    "weed": 5721,
+    "stones": 1169,
+    "weedTris": [
+     108,
+     14
+    ],
+    "stoneTris": [
+     320,
+     80
+    ],
+    "reach": 46
+   }
+  },
+  "errors": [],
+  "requests": []
+ },
+ "phone": {
+  "setting": "phone",
+  "size": [
+   412,
+   915
+  ],
+  "N": 5,
+  "rounds": 2,
+  "spots": [
+   {
+    "name": "the drowned village",
+    "bed_drawn": {
+     "weed": 43,
+     "stones": 27,
+     "tris": 7572
+    },
+    "ways": {
+     "all": {
+      "ms": [
+       328.8,
+       321.6
+      ],
+      "tris": 1476167,
+      "calls": 124,
+      "ms_mean": 325.2
+     },
+     "no-bed": {
+      "ms": [
+       326.9,
+       345
+      ],
+      "tris": 1468595,
+      "calls": 120,
+      "ms_mean": 335.9
+     },
+     "no-light": {
+      "ms": [
+       334.3,
+       321.8
+      ],
+      "tris": 1476167,
+      "calls": 124,
+      "ms_mean": 328.1
+     },
+     "neither": {
+      "ms": [
+       313,
+       344.9
+      ],
+      "tris": 1468595,
+      "calls": 120,
+      "ms_mean": 328.9
+     }
+    },
+    "bed_ms": -10.7,
+    "light_ms": -2.9,
+    "both_ms": -3.7,
+    "bed_tris": 7572,
+    "bed_calls": 4
+   },
+   {
+    "name": "the open lake bed",
+    "bed_drawn": {
+     "weed": 7,
+     "stones": 2,
+     "tris": 730
+    },
+    "ways": {
+     "all": {
+      "ms": [
+       322.1,
+       344.2
+      ],
+      "tris": 1474585,
+      "calls": 147,
+      "ms_mean": 333.1
+     },
+     "no-bed": {
+      "ms": [
+       334.6,
+       330.3
+      ],
+      "tris": 1473855,
+      "calls": 143,
+      "ms_mean": 332.5
+     },
+     "no-light": {
+      "ms": [
+       345.3,
+       322.2
+      ],
+      "tris": 1474585,
+      "calls": 147,
+      "ms_mean": 333.8
+     },
+     "neither": {
+      "ms": [
+       349.6,
+       342.6
+      ],
+      "tris": 1473855,
+      "calls": 143,
+      "ms_mean": 346.1
+     }
+    },
+    "bed_ms": 0.6,
+    "light_ms": -0.7,
+    "both_ms": -13.0,
+    "bed_tris": 730,
+    "bed_calls": 4
+   },
+   {
+    "name": "the island's foot",
+    "bed_drawn": {
+     "weed": 73,
+     "stones": 11,
+     "tris": 5612
+    },
+    "ways": {
+     "all": {
+      "ms": [
+       342.4,
+       343.6
+      ],
+      "tris": 1520393,
+      "calls": 140,
+      "ms_mean": 343.0
+     },
+     "no-bed": {
+      "ms": [
+       356.7,
+       354.2
+      ],
+      "tris": 1514781,
+      "calls": 136,
+      "ms_mean": 355.4
+     },
+     "no-light": {
+      "ms": [
+       334.1,
+       355.4
+      ],
+      "tris": 1520393,
+      "calls": 140,
+      "ms_mean": 344.8
+     },
+     "neither": {
+      "ms": [
+       332.5,
+       353.3
+      ],
+      "tris": 1514781,
+      "calls": 136,
+      "ms_mean": 342.9
+     }
+    },
+    "bed_ms": -12.4,
+    "light_ms": -1.8,
+    "both_ms": 0.1,
+    "bed_tris": 5612,
+    "bed_calls": 4
+   }
+  ],
+  "bed_ms_mean": -7.5,
+  "light_ms_mean": -1.8,
+  "both_ms_mean": -5.5,
+  "bed_tris_mean": 4638.0,
+  "bed_calls_mean": 4.0,
+  "all_ms_mean": 333.8,
+  "no-bed_ms_mean": 341.3,
+  "no-light_ms_mean": 335.6,
+  "neither_ms_mean": 339.3,
+  "above_at_the_start": {
+   "bed_meshes_shown": 0,
+   "bed_instances": 0,
+   "light": 0,
+   "camera_under": false,
+   "tris": 1578097,
+   "calls": 145,
+   "placed": {
+    "ms": 38,
+    "lit": 2,
+    "weed": 3199,
+    "stones": 729,
+    "weedTris": [
+     72,
+     14
+    ],
+    "stoneTris": [
+     320,
+     80
+    ],
+    "reach": 32
+   }
+  },
+  "errors": [],
+  "requests": []
+ }
+}

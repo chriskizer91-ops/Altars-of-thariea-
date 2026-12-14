@@ -1,0 +1,540 @@
+{
+ "laptop": {
+  "setting": "laptop",
+  "size": [
+   1280,
+   720
+  ],
+  "spots": [
+   {
+    "name": "the drowned village (its bed, 16 m west of its middle, facing it)",
+    "x": 315.7,
+    "z": -146.3,
+    "dive": {
+     "sink": 4.5148390842114905,
+     "y": -2.4148390842114904,
+     "bed": -2.6148390842114906,
+     "wl": 3
+    },
+    "faces": [
+     {
+      "tris": 1637932,
+      "calls": 154,
+      "under": true,
+      "cam": [
+       309.46,
+       1.06,
+       -146.33
+      ],
+      "yaw": 1.571
+     },
+     {
+      "tris": 1601040,
+      "calls": 142,
+      "under": true,
+      "cam": [
+       315.67,
+       1.06,
+       -140.12
+      ],
+      "yaw": 3.142
+     },
+     {
+      "tris": 1696408,
+      "calls": 182,
+      "under": true,
+      "cam": [
+       321.88,
+       1.06,
+       -146.33
+      ],
+      "yaw": 4.712
+     },
+     {
+      "tris": 1711420,
+      "calls": 204,
+      "under": true,
+      "cam": [
+       315.67,
+       1.06,
+       -152.54
+      ],
+      "yaw": 6.283
+     }
+    ],
+    "under_ms": 638.4,
+    "under_info": {
+     "tris": 9827592,
+     "calls": 924,
+     "under": true,
+     "cam": [
+      309.46,
+      1.06,
+      -146.33
+     ]
+    },
+    "under_no_water_ms": 634.1,
+    "above_ms": 648.9,
+    "above_info": {
+     "tris": 10030284,
+     "calls": 930,
+     "under": false,
+     "cam": [
+      309.46,
+      4.5,
+      -146.33
+     ]
+    },
+    "above_no_water_ms": 569.8,
+    "water_ms_under": 4.3,
+    "water_ms_above": 79.1
+   },
+   {
+    "name": "the open lake bed (between the start and the island)",
+    "x": 115.6,
+    "z": -35.9,
+    "dive": {
+     "sink": 6.664066756567347,
+     "y": -4.564066756567346,
+     "bed": -4.764066756567347,
+     "wl": 3
+    },
+    "faces": [
+     {
+      "tris": 1636422,
+      "calls": 178,
+      "under": true,
+      "cam": [
+       121.11,
+       -1.09,
+       -38.64
+      ],
+      "yaw": -1.106
+     },
+     {
+      "tris": 1643436,
+      "calls": 160,
+      "under": true,
+      "cam": [
+       112.77,
+       -1.09,
+       -41.41
+      ],
+      "yaw": 0.465
+     },
+     {
+      "tris": 1711048,
+      "calls": 187,
+      "under": true,
+      "cam": [
+       110,
+       -1.09,
+       -33.07
+      ],
+      "yaw": 2.035
+     },
+     {
+      "tris": 1592442,
+      "calls": 145,
+      "under": true,
+      "cam": [
+       118.34,
+       -1.09,
+       -30.3
+      ],
+      "yaw": 3.606
+     }
+    ],
+    "under_ms": 745.8,
+    "under_info": {
+     "tris": 9818532,
+     "calls": 1068,
+     "under": true,
+     "cam": [
+      121.11,
+      -1.09,
+      -38.64
+     ]
+    },
+    "under_no_water_ms": 733,
+    "above_ms": 695.2,
+    "above_info": {
+     "tris": 9818736,
+     "calls": 1062,
+     "under": false,
+     "cam": [
+      121.11,
+      4.5,
+      -38.64
+     ]
+    },
+    "above_no_water_ms": 627.7,
+    "water_ms_under": 12.8,
+    "water_ms_above": 67.5
+   },
+   {
+    "name": "the island's foot (facing the island)",
+    "x": 66.7,
+    "z": 19.0,
+    "dive": {
+     "sink": 3.472146496952554,
+     "y": -1.372146496952554,
+     "bed": -1.5721464969525543,
+     "wl": 3
+    },
+    "faces": [
+     {
+      "tris": 1658490,
+      "calls": 170,
+      "under": true,
+      "cam": [
+       71.02,
+       2.1,
+       23.4
+      ],
+      "yaw": 3.919
+     },
+     {
+      "tris": 1616748,
+      "calls": 163,
+      "under": true,
+      "cam": [
+       71.08,
+       2.1,
+       14.62
+      ],
+      "yaw": 5.49
+     },
+     {
+      "tris": 1676826,
+      "calls": 159,
+      "under": true,
+      "cam": [
+       62.3,
+       2.1,
+       14.55
+      ],
+      "yaw": 7.061
+     },
+     {
+      "tris": 1615090,
+      "calls": 189,
+      "under": true,
+      "cam": [
+       62.23,
+       2.1,
+       23.33
+      ],
+      "yaw": 8.631
+     }
+    ],
+    "under_ms": 696.8,
+    "under_info": {
+     "tris": 9950940,
+     "calls": 1020,
+     "under": true,
+     "cam": [
+      71.02,
+      2.1,
+      23.4
+     ]
+    },
+    "under_no_water_ms": 737.3,
+    "above_ms": 792.5,
+    "above_info": {
+     "tris": 9950772,
+     "calls": 1014,
+     "under": false,
+     "cam": [
+      71.02,
+      4.5,
+      23.4
+     ]
+    },
+    "above_no_water_ms": 709.4,
+    "water_ms_under": -40.5,
+    "water_ms_above": 83.1
+   }
+  ],
+  "tris_mean": 1649775,
+  "tris_max": 1711420,
+  "all_under": true,
+  "calls_mean": 169,
+  "ms_under_mean": 693.7,
+  "ms_above_mean": 712.2,
+  "water_ms_under_mean": -7.8,
+  "water_ms_above_mean": 76.6,
+  "ns_per_dot_under_vs_above": -20.1,
+  "errors": [],
+  "requests": []
+ },
+ "phone": {
+  "setting": "phone",
+  "size": [
+   412,
+   915
+  ],
+  "spots": [
+   {
+    "name": "the drowned village (its bed, 16 m west of its middle, facing it)",
+    "x": 315.7,
+    "z": -146.3,
+    "dive": {
+     "sink": 4.5148390842114905,
+     "y": -2.4148390842114904,
+     "bed": -2.6148390842114906,
+     "wl": 3
+    },
+    "faces": [
+     {
+      "tris": 1476167,
+      "calls": 124,
+      "under": true,
+      "cam": [
+       309.46,
+       1.06,
+       -146.33
+      ],
+      "yaw": 1.571
+     },
+     {
+      "tris": 1445411,
+      "calls": 116,
+      "under": true,
+      "cam": [
+       315.67,
+       1.06,
+       -140.12
+      ],
+      "yaw": 3.142
+     },
+     {
+      "tris": 1495177,
+      "calls": 126,
+      "under": true,
+      "cam": [
+       321.88,
+       1.06,
+       -146.33
+      ],
+      "yaw": 4.712
+     },
+     {
+      "tris": 1491237,
+      "calls": 153,
+      "under": true,
+      "cam": [
+       315.67,
+       1.06,
+       -152.54
+      ],
+      "yaw": 6.283
+     }
+    ],
+    "under_ms": 330.5,
+    "under_info": {
+     "tris": 8857002,
+     "calls": 744,
+     "under": true,
+     "cam": [
+      309.46,
+      1.06,
+      -146.33
+     ]
+    },
+    "under_no_water_ms": 301,
+    "above_ms": 240.5,
+    "above_info": {
+     "tris": 8858418,
+     "calls": 750,
+     "under": false,
+     "cam": [
+      309.46,
+      4.5,
+      -146.33
+     ]
+    },
+    "above_no_water_ms": 225.5,
+    "water_ms_under": 29.5,
+    "water_ms_above": 15.0
+   },
+   {
+    "name": "the open lake bed (between the start and the island)",
+    "x": 115.6,
+    "z": -35.9,
+    "dive": {
+     "sink": 6.664066756567347,
+     "y": -4.564066756567346,
+     "bed": -4.764066756567347,
+     "wl": 3
+    },
+    "faces": [
+     {
+      "tris": 1474585,
+      "calls": 147,
+      "under": true,
+      "cam": [
+       121.11,
+       -1.09,
+       -38.64
+      ],
+      "yaw": -1.106
+     },
+     {
+      "tris": 1499087,
+      "calls": 128,
+      "under": true,
+      "cam": [
+       112.77,
+       -1.09,
+       -41.41
+      ],
+      "yaw": 0.465
+     },
+     {
+      "tris": 1502775,
+      "calls": 148,
+      "under": true,
+      "cam": [
+       110,
+       -1.09,
+       -33.07
+      ],
+      "yaw": 2.035
+     },
+     {
+      "tris": 1501497,
+      "calls": 125,
+      "under": true,
+      "cam": [
+       118.34,
+       -1.09,
+       -30.3
+      ],
+      "yaw": 3.606
+     }
+    ],
+    "under_ms": 321.5,
+    "under_info": {
+     "tris": 8847510,
+     "calls": 882,
+     "under": true,
+     "cam": [
+      121.11,
+      -1.09,
+      -38.64
+     ]
+    },
+    "under_no_water_ms": 316.8,
+    "above_ms": 225.4,
+    "above_info": {
+     "tris": 8847942,
+     "calls": 876,
+     "under": false,
+     "cam": [
+      121.11,
+      4.5,
+      -38.64
+     ]
+    },
+    "above_no_water_ms": 205.7,
+    "water_ms_under": 4.7,
+    "water_ms_above": 19.7
+   },
+   {
+    "name": "the island's foot (facing the island)",
+    "x": 66.7,
+    "z": 19.0,
+    "dive": {
+     "sink": 3.472146496952554,
+     "y": -1.372146496952554,
+     "bed": -1.5721464969525543,
+     "wl": 3
+    },
+    "faces": [
+     {
+      "tris": 1520393,
+      "calls": 140,
+      "under": true,
+      "cam": [
+       71.02,
+       2.1,
+       23.4
+      ],
+      "yaw": 3.919
+     },
+     {
+      "tris": 1514347,
+      "calls": 128,
+      "under": true,
+      "cam": [
+       71.08,
+       2.1,
+       14.62
+      ],
+      "yaw": 5.49
+     },
+     {
+      "tris": 1513199,
+      "calls": 132,
+      "under": true,
+      "cam": [
+       62.3,
+       2.1,
+       14.55
+      ],
+      "yaw": 7.061
+     },
+     {
+      "tris": 1479979,
+      "calls": 134,
+      "under": true,
+      "cam": [
+       62.23,
+       2.1,
+       23.33
+      ],
+      "yaw": 8.631
+     }
+    ],
+    "under_ms": 322.9,
+    "under_info": {
+     "tris": 9122358,
+     "calls": 840,
+     "under": true,
+     "cam": [
+      71.02,
+      2.1,
+      23.4
+     ]
+    },
+    "under_no_water_ms": 321.7,
+    "above_ms": 300.2,
+    "above_info": {
+     "tris": 9122190,
+     "calls": 834,
+     "under": false,
+     "cam": [
+      71.02,
+      4.5,
+      23.4
+     ]
+    },
+    "above_no_water_ms": 283.7,
+    "water_ms_under": 1.2,
+    "water_ms_above": 16.5
+   }
+  ],
+  "tris_mean": 1492821,
+  "tris_max": 1520393,
+  "all_under": true,
+  "calls_mean": 133,
+  "ms_under_mean": 325.0,
+  "ms_above_mean": 255.4,
+  "water_ms_under_mean": 11.8,
+  "water_ms_above_mean": 17.1,
+  "ns_per_dot_under_vs_above": 184.6,
+  "errors": [],
+  "requests": []
+ }
+}

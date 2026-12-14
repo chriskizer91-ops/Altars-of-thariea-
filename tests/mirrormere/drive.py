@@ -7,7 +7,7 @@ Run with: python3 -I tests/mirrormere/<test>.py  (one Chrome at a time; each run
 """
 import json, os, sys, time
 from playwright.sync_api import sync_playwright
-PAGE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'build', 'mirrormere.html'))
+PAGE = os.environ.get('ALTARS_PAGE') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'build', 'mirrormere.html'))      # (look pass 4: ALTARS_PAGE opens another copy, e.g. the saved 'before' page)
 # where pictures go, and a tag for the results files: step 1's by default; step 2's runs set ALTARS_STEP=step-2
 STEP = os.environ.get('ALTARS_STEP', 'step-1')
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'mirrormere', STEP))

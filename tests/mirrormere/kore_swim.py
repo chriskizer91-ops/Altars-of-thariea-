@@ -12,7 +12,7 @@ sys.dont_write_bytecode = True
 T = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, T)
 from drive import Mere
-OUT = os.path.join(T, 'results-kore-swim-3b.json')      # (stage B: stage A's -3a file is left as it was)
+OUT = os.path.join(T, 'results-kore-swim%s.json' % os.environ.get('ALTARS_RES_TAG', '-3b'))      # (look pass 4: ALTARS_RES_TAG)      # (stage B: stage A's -3a file is left as it was)
 # checks.py's walker, with Kore's distance measured every step
 WALK = r'''([tx, tz, maxS]) => { const M = __M(), p = M.player, a = M.ally, W = M.world; M.S.noDraw = true; let t = 0, hopT = 0, hops = 0, swam = 0, swimFrom = null, worst = 0, worstAfter6 = 0, samples = [];
   const recent = [], deep = (x, z) => W.h(x, z) < W.wlAt(x, z) - 0.9;

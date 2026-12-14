@@ -55,6 +55,7 @@ const CSS = `
 #spellList button{display:block;width:100%;min-height:46px;margin:3px 0;padding:4px 12px;text-align:left;border-radius:12px;border:1px solid rgba(240,201,122,.25);background:rgba(42,18,54,.8);color:#f6ead4;font:600 15px var(--serif)}
 #spellList button.on{background:rgba(240,201,122,.35)}
 #spellList small{display:block;font:500 11.5px system-ui,sans-serif;color:#cdbbe0}
+#spellList.mouse{bottom:56px;max-height:calc(100vh - 136px)}
 @media(pointer:fine){#castKeys{position:fixed;right:14px;bottom:14px;z-index:5;font:600 13px var(--serif);color:#f6ead4;background:rgba(24,16,40,.55);border:1px solid rgba(240,201,122,.45);border-radius:14px;padding:6px 12px;pointer-events:auto;cursor:pointer}}
 @media(pointer:coarse){#castKeys{display:none}}
 `;
@@ -94,7 +95,7 @@ export class MereCast {
     this.watchUndertow = [];
     // the Rite of the Still Mere at the three standing stones (mere_rite.js), and the view under the water (mere_under.js)
     this.rite = new MereRite(page, growth, this);
-    this.under = new MereUnder(page);
+    this.under = new MereUnder(page, (growth.finds || []).filter(f => page.world.h(f.x, f.z) < page.world.wlAt(f.x, f.z)).map(f => ({ x: f.x, z: f.z, r: 2 })));      // (look pass 4: no weed or stone on a find under the water)
     // Eleven Altars' field rites, given this land: no wells; Lantern Sight leads to the standing stones while their rite is
     // unanswered (Eleven Altars' Mirrormere hands its field rites the stones' site as its one "altar") and to the places
     // not yet found
@@ -168,9 +169,21 @@ export class MereCast {
     if (!this.told.first) { this.told.first = 1; this.ev('firstCast', { spell: A.name }); }
     // the first time: what it is and what it does, in one clear line (isle_cast.js), and its form where it has two
     const key = w.kind + ':' + id + (form ? ':' + form : '');
-    if (!this.told[key]) { this.told[key] = 1; const fw = form && this.g.A.formWords(id); this.g.say(`${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}${fw ? (form === 'first' ? `: ${fw.first}; full form: ${fw.full}` : `, full form: ${fw.full}`) : ''}). ${A.text || ''}`, 5200); }
+    if (!this.told[key]) { this.told[key] = 1; this.g.say(this.firstLine(w, id, A, form), 5200); }
     else if (say) this.g.say(say, 3200);
     return id;
+  }
+  // the first time a spell is cast: Home Isle's line (who casts it, where it comes from, the catalog's own text). Look pass 4:
+  // a spell with two forms gets one short line instead, the form it was cast in and its number, with the other form's in
+  // brackets ("Io casts Crescent Blades, first form: 3 moon blades (5 in full form)."); the catalog's text is not shown
+  // there (its "Five moon blades" argued with 3). The catalog is not changed: only what this line shows
+  firstLine(w, id, A, form) {
+    const fw = form && A.forms && this.g.A.formWords(id);
+    if (!fw) return `${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}). ${A.text || ''}`;
+    const v = Object.values(A.forms.full)[0], num = (x) => (A.forms.pct ? `${Math.round(x * 100)}%` : `${Math.round(x)}`);
+    const says = String(A.forms.says || '').trim(), noun = /:$/.test(says);      // "moon blades:" reads "3 moon blades"; "heals" reads "heals 336"
+    const show = (x) => (noun ? `${num(x)} ${says.slice(0, -1)}` : `${says} ${num(x)}`), first = v * fw.k;
+    return form === 'first' ? `${NAME[w.kind]} casts ${A.name}, first form: ${show(first)} (${num(v)} in full form).` : `${NAME[w.kind]} casts ${A.name}, full form: ${show(v)}.`;
   }
   // Crescent Blades (Coven's battle-fx.js blades and launchBlade): n moon blades circle her chest, then fly one by one
   moonBlades(w, fwd, n) {
@@ -309,6 +322,7 @@ export class MereCast {
     this.ev('spellList');
     const w = this.p.player(), L = this.list(w.kind), cur = this.current(), R = this.R;
     const d = document.createElement('div'); d.id = 'spellList';
+    if (!document.querySelector('#touch:not(.gone)')) d.className = 'mouse';      // (look pass 4) no touch buttons on screen (a mouse): the list sits lower, just over the 'F cast' line, and grows so all of it shows where the screen allows
     d.innerHTML = L.map(id => `<button data-sp="${id}" class="${id === cur ? 'on' : ''}">${R.D.abilities[id].name}<small>${this.from(w.kind, id)}${this.cdLeft(id) ? ' · gathering' : ''}</small></button>`).join('') || '<p style="margin:8px;color:#cdbbe0">Nothing to cast yet.</p>';
     for (const ev of ['touchstart', 'mousedown']) d.addEventListener(ev, e => e.stopPropagation());
     d.addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b) { this.pick(b.dataset.sp); d.remove(); this.ev('pick'); this.ev('pick:' + b.dataset.sp); } });
