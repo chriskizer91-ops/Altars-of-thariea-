@@ -1,19 +1,30 @@
 # Altars of Thariea: handoff for a fresh session (written Dec 11, 2026, night)
 
-> **Since this was written (the fresh session, Dec 11 night to Dec 13):** the workspace is set up as
+> **Since this was written (the fresh session, Dec 11 night to Dec 13 night):** the workspace is set up as
 > `docs/how-it-is-built.md` says ("On a fresh machine"). Christopher chose Mirrormere as the next land
 > (`docs/plans/mirrormere.md`; his words in `docs/decisions.md`). **Built on Mirrormere:** step 1 (the land), step 2
-> (every place of Eleven Altars' Mirrormere at full size), and three look passes on the land (rock faces, haze, the
-> lake as a mirror, a tree rule for the camera, the lodge's bank): `build/mirrormere.html`, `game/mirrormere/`,
+> (every place of Eleven Altars' Mirrormere at full size), three look passes on the land (rock faces, haze, the lake
+> as a mirror, a tree rule for the camera, the lodge's bank), and step 3 in stages: **stage A** (the growing: arriving
+> at level 4, seven camp altars, the finds, level 5, the great altar gives level 6, saving, Kore swims with Io) and
+> **stage B** (casting in the world, Moonstep on the lake, the Rite of the Still Mere at the standing stones, Reedbreath
+> and the dive to the drowned village, a view under the water). `build/mirrormere.html` (20.4 MB), `game/mirrormere/`,
 > `tools/mirrormere/`, `tests/mirrormere/`; reports, sheets and the coordinator's checks in `docs/mirrormere/step-1/`,
-> `step-2/`, `look-1/`, `look-2/`, `look-3/`. Home Isle's page changed once, for the Talk camera on an upright phone.
+> `step-2/`, `look-1/`, `look-2/`, `look-3/`, `step-3a/`, `step-3b/`. Home Isle's page changed once, for the Talk camera
+> on an upright phone (its fingerprint now starts 131a4096444d08f4).
 > **His standing words, Dec 12:** "our main focus is that it runs smoothly and looks great on the laptop" (Laptop
 > first in every check, measure and picture), and, on passes that make something look better, "Always do that going
-> forward as we finish this game" (do them without asking; show before and after). Reedbreath comes across.
-> **Watch for:** the server behind a session restarts without warning and stops a running helper (three times so far);
+> forward as we finish this game" (do them without asking; show before and after). Reedbreath comes across. Dec 13:
+> "It looks good on the laptop and the phone lets continue".
+> **Watch for:** the server behind a session restarts without warning and stops a running helper (four times so far);
 > its files survive and it can be resumed by a message to its id, so helpers must keep NOTES.md after every step.
-> **Next:** his look at Mirrormere on the MSI (smoothness with the Mirror is not settled by this machine's numbers);
-> then step 3 (growing: camp altars, the rite, Reedbreath, the finds), step 4 (creatures and fights), step 5 (one game).
+> **In hand (Dec 13 night):** look pass 4, the lake bed under the water (light on the bed, weed and stones, the Laptop
+> chooser's height, a shorter first-cast line); its helper's notes are in `/home/claude/work/mirrormere-look4/NOTES.md`
+> and its report will be `docs/mirrormere/look-4/REPORT.md`. **Then:** step 3 stage C (the lessons; the events to hang
+> them on are listed in `docs/mirrormere/step-3b/REPORT.md`), step 4 (creatures and fights; revisit the 200 XP bar),
+> step 5 (one game across two lands). **Waiting on him:** the three questions at the end of stage B's report (should
+> Moonstep bear Kore too; Crescent Cut in the chooser or only in fights; should the great altar's dais show from under
+> the water), whether he wants fish in the drowned village (new models), four pictures for the Pearls, Water lilies,
+> Lily-pad jar and Heron skull, who the nomadic people are, and where the old growth, the Colossus and his towers go.
 
 For the next session that works on this game with Christopher. He asked for it on Dec 9: "I'm going to start a fresh
 session for more building of the land. So you will write a handoff document after we have figured out the rules
