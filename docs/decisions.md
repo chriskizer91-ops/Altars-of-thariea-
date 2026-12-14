@@ -3,6 +3,15 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 14, 2026
+
+- **A pause in building, to work out the story (06:39).** After stage B and the lake bed pass were sent: "I think we
+  come to a pause point I think working out every single story beat the way that I want it because I think the next
+  AI model is about to come out and it can build all of this looking better fast so how much decision-wise do we have
+  left to decide" (The coordinator reads this as: stop building for now; list what is left to decide. Stage C, the
+  lessons, was nearly built when the server stopped its helper the night before; it is parked unfinished and unchecked
+  on the branch `wip/mirrormere-3c-lessons`, and `main` stays at the last checked page.)
+
 ## December 13, 2026
 
 - **Mirrormere after three look passes: it looks good; continue (16:32).** Asked to open `mirrormere.html` on the MSI

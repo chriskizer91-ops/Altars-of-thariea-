@@ -20,8 +20,14 @@
 > **Look pass 4 (Dec 13 night), built and checked:** the lake bed under the water has moving light, lake weed and
 > stones; the Laptop chooser shows every spell; a shorter first-cast line (`docs/mirrormere/look-4/`). Known and left:
 > she walks through the bed's stones, and the weed vanishes in one frame when a shallow dive ends.
-> **In hand:** step 3 stage C, the lessons (an Opus 5.5 helper; its notes are in
-> `/home/claude/work/mirrormere-3c/NOTES.md`; its report will be `docs/mirrormere/step-3c/REPORT.md`). **Then:** step 4 (creatures and fights; revisit the 200 XP bar),
+> **PAUSED, Dec 14 morning, by Christopher:** "I think we come to a pause point I think working out every single story
+> beat the way that I want it because I think the next AI model is about to come out and it can build all of this
+> looking better fast". **Do not start building again until he says so.** The work now is deciding the story with him.
+> **Parked:** step 3 stage C, the lessons. Its helper was stopped by a server restart when nearly done; its work is on
+> the branch `wip/mirrormere-3c-lessons`, NOT checked by the coordinator (the helper's notes say: lesson walk Laptop
+> 34 of 34, Phone 26 of 26, card pictures 41 of 41 on both, coming from Home Isle 13 of 13; not done: the older checks,
+> the measures, the Home Isle check, the sheet, `lessons.md`, the report). `main` is the last checked game (look pass
+> 4). **When building starts again:** finish and check stage C, then step 4 (creatures and fights; revisit the 200 XP bar),
 > step 5 (one game across two lands). **Waiting on him:** the three questions at the end of stage B's report (should
 > Moonstep bear Kore too; Crescent Cut in the chooser or only in fights; should the great altar's dais show from under
 > the water), whether he wants fish in the drowned village (new models), four pictures for the Pearls, Water lilies,
