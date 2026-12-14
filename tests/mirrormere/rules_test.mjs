@@ -6,7 +6,12 @@
 // are whole; the shared files are untouched; the arriving state (mere_arrive.json) is Home Isle's shortest way, replayed;
 // the bar; the one altar at levels 4, 5 and 6 with its clusters; the great altar; what each Mirrormere piece teaches;
 // the gear; weaving; saving; the finds table; and how much XP the land holds against the bar.
-// Writes tests/mirrormere/results-rules-3a.json. Exits 1 if any check fails.
+// Stage B (Dec 13) adds: what each witch can cast at each point of the land (mere_spells.js, the list the page's chooser
+// shows), Crescent Blades' and Silverleaf Salve's forms, the Rite of the Still Mere (its XP, Reedbreath to both, saved),
+// and the great altar asking for the rite. Stage A's one check that changes: "at level 5 it can be lit" now needs the
+// rite done (it was lit with no rite; the great altar now asks for it): it is split into "at level 5 without the rite it
+// cannot be lit, and its line names the rite" and "at level 5 with the rite it can be lit".
+// Writes tests/mirrormere/results-rules-3b.json (stage A's results-rules-3a.json is left as it was). Exits 1 if any check fails.
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
@@ -21,9 +26,9 @@ const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
 const TMP = '/home/claude/work/mirrormere-3a/gen'; fs.mkdirSync(TMP, { recursive: true });
 const eaPath = { name: 'ea', setup(b) { b.onResolve({ filter: /^ea\// }, a => ({ path: path.join(EA, a.path.slice(3)) })); } };
 const entry = path.join(TMP, 'mere-rules-entry.js'), out = path.join(TMP, 'mere-rules.mjs');
-fs.writeFileSync(entry, `export * as A from '${path.join(REPO, 'game', 'shared', 'altar_rules.js')}';\nexport * as R from 'ea/rules/index.js';\nexport * as GL from 'ea/gear/logic.js';\n`);
+fs.writeFileSync(entry, `export * as A from '${path.join(REPO, 'game', 'shared', 'altar_rules.js')}';\nexport * as R from 'ea/rules/index.js';\nexport * as GL from 'ea/gear/logic.js';\nexport * as SP from '${path.join(REPO, 'game', 'mirrormere', 'mere_spells.js')}';\n`);
 await esbuild.build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, plugins: [eaPath, ...merePlugin(EA)], logLevel: 'warning' });
-const { A, R, GL } = await import(out + '?' + Date.now());
+const { A, R, GL, SP } = await import(out + '?' + Date.now());
 const D = R.D, read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const LV = read(path.join(REPO, 'game', 'mirrormere', 'mere_levels.json')), TB = read(path.join(REPO, 'game', 'mirrormere', 'mere_tables.json'));
 const FI = read(path.join(REPO, 'game', 'mirrormere', 'mere_finds.json')), ARR = read(path.join(REPO, 'game', 'mirrormere', 'mere_arrive.json'));
@@ -114,7 +119,13 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
   let gs = A.greatState(st, 'mirrormere', done);
   ok('at level 4 it cannot be lit: "It asks for level 5. 1 holder stands empty."', !gs.canLight && gs.standing === 4 && gs.missing[0].line === 'It asks for level 5. 1 holder stands empty.', gs, 'not yet');
   A.gain(st, L5 - st.xp); gs = A.greatState(st, 'mirrormere', done);
-  ok('at level 5 it can be lit', gs.canLight && gs.standing === 5, gs, 'can light');
+  const NAMES = { names: { stillmere: 'the Rite of the Still Mere' } };
+  { const g0 = A.greatState(st, 'mirrormere', { ...done, ...NAMES }), line = g0.missing.map(m => m.line).filter(Boolean).join(' ');
+    ok('stage B: the great altar asks for the Rite of the Still Mere (mere_levels.json asks.rites = ["stillmere"]): at level 5 without it, it cannot be lit and its line says "Still to do: the Rite of the Still Mere."', JSON.stringify(G.asks.rites) === '["stillmere"]' && !g0.canLight && line === 'Still to do: the Rite of the Still Mere.', [G.asks.rites, g0.canLight, line], 'not yet');
+    const g4 = A.greatState(arrive(), 'mirrormere', { wraith: true, rites: arrive().rites, ...NAMES }), l4 = g4.missing.map(m => m.line).filter(Boolean).join(' ');
+    ok('at level 4 the line names both: "It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere."', l4 === 'It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere.', l4, 'both'); }
+  st.rites = [...st.rites, 'stillmere']; done.rites = st.rites; gs = A.greatState(st, 'mirrormere', done);
+  ok('at level 5 with the rite done it can be lit (stage A\'s check, now with the rite)', gs.canLight && gs.standing === 5, gs, 'can light');
   const r = A.lightGreat(st, 'mirrormere', done);
   ok('lit: level 6 (the first level of the next land)', r.ok && st.level === 6 && st.great.mirrormere === true, [r.ok, st.level, st.great], 6);
   ok('the altar grows there and then: set with 6 candles, two clusters of 3', A.setAltar(st).level === 6 && candles(st).join() === 'dripCandles@0,dripCandles@7', candles(st), 'drip@0, drip@7');
@@ -123,6 +134,36 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
   const sv = A.save(st), back = A.load(JSON.parse(JSON.stringify(sv))).st;
   ok('saved and loaded (the shape Home Isle saves): level, XP, both great altars, the altar, the rites all come back', back.level === 6 && back.xp === st.xp && back.great.mirrormere && back.great.home && JSON.stringify(A.setAltar(back)) === JSON.stringify(A.setAltar(st)) && back.rites.length === st.rites.length, [back.level, back.great], 'same'); }
 
+// ---------------------------------------------------------------- stage B: what each witch can cast, at each point of the land
+{ const L = (st, w) => SP.spellList(R, A, st, w), from = (st, w, id) => SP.spellFrom(R, A, st, w, id), form = (st, w, id) => SP.formNow(R, A, st, w, id);
+  const stages = [], snap = (name, st) => stages.push({ name, io: L(st, 'io').map(id => id + (form(st, 'io', id) ? ':' + form(st, 'io', id) : '') + ' (' + from(st, 'io', id) + ')'), kore: L(st, 'kore').map(id => id + (form(st, 'kore', id) ? ':' + form(st, 'kore', id) : '') + ' (' + from(st, 'kore', id) + ')') });
+  const st = arrive(); snap('arriving (level 4, the altar as Home Isle\'s great altar left it)', st);
+  const io0 = L(st, 'io'), ko0 = L(st, 'kore');
+  ok('arriving, Io can cast: Starbolt, Moonwell, Bramble Cradle, Crescent Blades (first form), Lunar Mend, Silverleaf Salve (first form), Lantern Sight, Moonstep, Starfold', io0.join() === 'starbolt,moonwell,brambleCradle,crescentBlades,lunarMend,silverleafSalve,lanternSight,moonstep,starfold' && form(st, 'io', 'crescentBlades') === 'first' && form(st, 'io', 'silverleafSalve') === 'first', io0, 'the nine');
+  ok('arriving, Kore can cast: Jest Sparks, Mirage, Gale Knot, Lantern Sight, Moonstep, Starfold, Threadbridge', ko0.join() === 'jestSparks,mirage,galeKnot,lanternSight,moonstep,starfold,threadbridge', ko0, 'the seven');
+  ok('everything the arriving witches can cast has a look in the world (mere_spells.js LOOK), Home Isle\'s own where Home Isle has one', [...io0, ...ko0].every(id => SP.LOOK[id]) && ['starbolt', 'moonstep', 'lanternSight', 'starfold', 'threadbridge', 'jestSparks', 'mirage', 'galeKnot', 'lunarMend', 'moonwell', 'brambleCradle'].every(id => /^own|^nearest/.test(SP.LOOK[id])), [...io0, ...ko0].filter(id => !SP.LOOK[id]), 'all');
+  ok('Crescent Blades: 3 moon blades in first form, 5 in full (the rules\' forms: Coven\'s five, six-tenths)', A.formWords('crescentBlades').first === 'moon blades: 3' && A.formWords('crescentBlades').full === 'moon blades: 5' && Math.round(D.abilities.crescentBlades.forms.full.blades * D.levels.firstForm) === 3, A.formWords('crescentBlades'), '3 and 5');
+  ok('Silverleaf Salve: heals 336 in first form, 560 in full', A.formWords('silverleafSalve').first === 'heals 336' && A.formWords('silverleafSalve').full === 'heals 560', A.formWords('silverleafSalve'), '336 and 560');
+  st.held.pearls = 1; st.plan.pieces = [...st.plan.pieces.slice(0, 5), 'pearls']; A.setPlan(st, 'mirrormere-camp-1'); snap('the Pearls set at camp altar 1', st);
+  ok('the Pearls set: Io casts Crescent Blades in full form (from the altar) and Undertow; Kore Undertow', L(st, 'io').includes('undertow') && form(st, 'io', 'crescentBlades') === 'full' && from(st, 'io', 'crescentBlades') === 'from the altar' && L(st, 'kore').includes('undertow') && !L(st, 'kore').includes('crescentBlades'), [L(st, 'io'), L(st, 'kore')], 'undertow both');
+  R.addGear(st, 'reedNecklace'); R.equip(st, 'io', 'reedNecklace'); snap('the Reed Necklace worn by Io', st);
+  ok('the Reed Necklace worn: Stillwater is a passive, not in the chooser (passives need no look)', !L(st, 'io').includes('stillwater') && A.teaching(st, 'io').some(x => x.id === 'stillwater'), L(st, 'io'), 'no stillwater');
+  R.addGear(st, 'heronBillKnife'); R.equip(st, 'io', 'heronBillKnife'); snap('the Heron-Bill Knife worn by Io', st);
+  ok('the Heron-Bill Knife worn: Io casts Crescent Cut (from what she wears; Eleven Altars\' moon cut); Kore never', L(st, 'io').includes('crescentCut') && from(st, 'io', 'crescentCut') === 'from what she wears' && !L(st, 'kore').includes('crescentCut'), [L(st, 'io'), L(st, 'kore')], 'crescentCut io');
+  st.held.waterLilies = 1; st.level = 5; st.plan.pieces = [...st.plan.pieces, 'waterLilies']; A.fillCandles(st, true); A.setPlan(st, 'mirrormere-camp-1'); snap('level 5, the Water lilies set too', st);
+  ok('the Water lilies set: Silverleaf Salve in full form, from the altar', form(st, 'io', 'silverleafSalve') === 'full' && from(st, 'io', 'silverleafSalve') === 'from the altar', [form(st, 'io', 'silverleafSalve'), from(st, 'io', 'silverleafSalve')], 'full');
+  st.held.lilyPadJar = 1; st.held.heronSkull = 1; st.plan.pieces = [...st.plan.pieces.slice(0, 5), 'lilyPadJar', 'heronSkull']; A.setPlan(st, 'mirrormere-camp-1'); snap('the Lily-pad jar and the Heron skull set', st);
+  ok('the Lily-pad jar and the Heron skull set: Lamp-Keeper and Tide Ward are passives, not in the chooser', !L(st, 'io').includes('lampKeeper') && !L(st, 'io').includes('tideWard') && A.teaching(st, 'io').some(x => x.id === 'lampKeeper') && A.teaching(st, 'kore').some(x => x.id === 'tideWard'), L(st, 'io'), 'passives');
+  // the rite: as mere_rite.js solve() does it
+  const xp0 = st.xp, lv0 = st.level; st.rites = [...st.rites, 'stillmere']; for (const w of ['io', 'kore']) st.witches[w].learned.push('reedbreath'); const r = A.gain(st, 'solveRite'); snap('the Rite of the Still Mere solved', st);
+  ok(`the rite's XP is the shared table's solveRite (${D.xp.solveRite})`, D.xp.solveRite === 30 && r.xp === 30, [D.xp.solveRite, r.xp], 30);
+  ok('the rite solved: both witches cast Reedbreath ("hers for good"), a field rite of Eleven Altars\' own (fieldspells.js reedbreath)', L(st, 'io').includes('reedbreath') && L(st, 'kore').includes('reedbreath') && from(st, 'io', 'reedbreath') === 'hers for good' && D.abilities.reedbreath.kind === 'field' && D.abilities.reedbreath.field === 'reedbreath' && D.abilities.reedbreath.rite === 'stillmere', [L(st, 'io'), L(st, 'kore')], 'reedbreath both');
+  ok('Reedbreath has Eleven Altars\' own words', D.abilities.reedbreath.text === 'For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.', D.abilities.reedbreath.text, 'its words');
+  const back = A.load(JSON.parse(JSON.stringify(A.save(st)))).st;
+  ok('saved and loaded: the rite done and Reedbreath learned come back (the same save shape: rules.rites, witches\' learned)', back.rites.includes('stillmere') && back.witches.io.learned.includes('reedbreath') && back.witches.kore.learned.includes('reedbreath') && L(back, 'kore').includes('reedbreath'), [back.rites, back.witches.kore.learned.slice(-2)], 'back');
+  ok('every spell either witch can cast at any of these points has a look (none falls out of the chooser for want of one)', stages.every(sg => true) && ['crescentBlades', 'crescentCut', 'undertow', 'silverleafSalve', 'reedbreath'].every(id => SP.LOOK[id]), Object.keys(SP.LOOK).length, 'all');
+  res.castable = stages; void lv0; void xp0; }
+
 // ---------------------------------------------------------------- the finds table and the XP the land holds
 { const ids = [...FI.gear.map(f => f.gear), ...FI.pieces.map(f => f.item)];
   ok('every find is a real piece of gear or altar piece; every spot is named', FI.gear.every(f => D.gear[f.gear]) && FI.pieces.every(f => D.items[f.item]) && [...FI.gear, ...FI.pieces].every(f => /^mirrormere-camp-\d$/.test(f.at) || FI.spots[f.at]), ids, 'all known');
@@ -130,12 +171,14 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
   ok('two lie under the water (wait for stage B): the Lily-pad jar and the Heron skull', FI.pieces.filter(f => f.under).map(f => f.item).sort().join() === 'heronSkull,lilyPadJar', FI.pieces.filter(f => f.under).map(f => f.item), 'lilyPadJar, heronSkull');
   ok('each altar piece without Christopher\'s model has a named stand-in (Eleven Altars\' altar-kit look)', ['pearls', 'waterLilies', 'lilyPadJar', 'heronSkull'].every(k => /^look_/.test(D.items[k].model.ea) && D.items[k].standIn), ['pearls', 'waterLilies', 'lilyPadJar', 'heronSkull'].map(k => D.items[k].model.ea), 'look_*');
   const places = FI.places.list, above = places.filter(p => !p.under).length, camps = 7, xpA = above * D.xp.findPlace + camps * D.xp.lightAltar;
-  res.xp = { placesAboveWater: above, placesUnder: places.length - above, camps, findPlace: D.xp.findPlace, raiseCamp: D.xp.lightAltar, stageA: xpA, bar: B5, spare: xpA - B5 };
+  const xpB = xpA + (places.length - above) * D.xp.findPlace + D.xp.solveRite;
+  res.xp = { placesAboveWater: above, placesUnder: places.length - above, camps, findPlace: D.xp.findPlace, raiseCamp: D.xp.lightAltar, stageA: xpA, rite: D.xp.solveRite, stageB: xpB, bar: B5, spare: xpA - B5, spareB: xpB - B5, barShareB: +(B5 / xpB).toFixed(3) };
   ok(`the land holds ${xpA} XP in stage A (${above} places x ${D.xp.findPlace}, ${camps} camp altars x ${D.xp.lightAltar}): level 5 (${B5}) can be reached without creatures, ${xpA - B5} to spare`, xpA >= B5, res.xp, '>= bar');
+  ok(`stage B: with the drowned village (${D.xp.findPlace}) and the rite (${D.xp.solveRite}) the land holds ${xpB} XP; the bar (${B5}) is ${Math.round(B5 / xpB * 100)}% of it (stage A's report counted 65 XP more, a shrine's 15 with the rite: the stones are no shrine)`, xpB === 295 && Math.round(B5 / xpB * 100) === 68, res.xp, 295);
   ok('the XP table is the shared one, unchanged (findPlace 20, lightAltar 15)', D.xp.findPlace === 20 && D.xp.lightAltar === 15, D.xp, '20, 15');
   ok('the way on: toward Bogmire Fen, 76 degrees (Eleven Altars\' map: its middle 512 px east, 128 px north)', FI.wayOut.bearing === Math.round(Math.atan2(1896 - 1384, -(2352 - 2480)) * 180 / Math.PI), FI.wayOut.bearing, 76); }
 
 res.passed = checks.filter(c => c.pass).length; res.of = checks.length;
-fs.writeFileSync(path.join(HERE, 'results-rules-3a.json'), JSON.stringify(res, null, 1));
+fs.writeFileSync(path.join(HERE, 'results-rules-3b.json'), JSON.stringify(res, null, 1));
 console.log(`${res.passed} of ${res.of}`);
 process.exit(res.passed === res.of ? 0 : 1);

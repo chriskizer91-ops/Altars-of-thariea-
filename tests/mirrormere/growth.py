@@ -7,14 +7,19 @@ light the great altar; walk out where the wind has eased; then load the saved ga
 The game's clock is stepped by hand (1/30 s a step); the walks are not drawn (S.noDraw), the pictures are.
   python3 -I tests/mirrormere/growth.py laptop     (1280 x 720, mouse: the main run, with pictures)
   python3 -I tests/mirrormere/growth.py phone      (412 x 915, touch: the same walk, fewer pictures)
-Writes tests/mirrormere/results-growth-<setting>-3a.json and pictures in docs/mirrormere/step-3a/screenshots/."""
+Stage B (Dec 13): the great altar now also asks for the Rite of the Still Mere (the coordinator's call). Only step 8
+changed: back at the great altar at level 5, its prompt is "Stand your candles", its line names the rite and it cannot be
+lit; the rite is then done with the test switch (growth.quickRites(), as solving it does: Reedbreath to both, the rite's
+XP; the rite itself is played through by cast_3b.py), and the prompt says "Light the great altar". Pictures go to the work
+folder (/home/claude/work/mirrormere-3b/growth-shots/), so stage A's pictures are left as they were.
+Writes tests/mirrormere/results-growth-<setting>-3b.json (stage A's -3a files are left as they were)."""
 import json, math, os, re, sys, time
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from drive import Mere
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-SHOTS = os.path.join(REPO, 'docs', 'mirrormere', 'step-3a', 'screenshots'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.environ.get('MERE_GROWTH_SHOTS', '/home/claude/work/mirrormere-3b/growth-shots'); os.makedirs(SHOTS, exist_ok=True)      # (stage B: not stage A's folder)
 SET = sys.argv[1] if len(sys.argv) > 1 else 'laptop'
 PHONE = SET == 'phone'
 LV = json.load(open(os.path.join(REPO, 'game', 'mirrormere', 'mere_levels.json')))
@@ -277,7 +282,12 @@ with Mere(SET, (412, 915) if PHONE else (1280, 720), touch=PHONE, mobile=PHONE, 
 
     # ---------------------------------------------------------------- 8. the great altar at level 5: lit, level 6
     r = to_great('the great altar (level 5)'); J('(g) => { __G.face(g.x, g.z); __G.run(10); }', gi)
-    check('back at the great altar (%.0f s): the prompt says "Light the great altar"' % r['seconds'], prompt() == 'Light the great altar', prompt())
+    # (stage B) the great altar asks for the Rite of the Still Mere: not lit until it is done
+    ok, p = act('Stand your candles'); J('() => __G.run(6)')
+    gl = [t for t in toasts() if 'great altar stands dark' in t]
+    check('stage B: back at the great altar at level 5 (%.0f s) without the rite: "Stand your candles", and the line names the rite: %s' % (r['seconds'], gl[-1] if gl else '?'), ok and gl and gl[-1] == 'The great altar stands dark. Still to do: the Rite of the Still Mere.' and prompt() == 'The great altar', [p, gl[-1:], prompt()])
+    J('() => { __M().growth.quickRites(); __G.run(10); }')      # (the rite done as solving it does: cast_3b.py plays the rite itself)
+    s = S(); check('stage B: with the rite done (both witches learn Reedbreath) the prompt says "Light the great altar"', prompt() == 'Light the great altar' and 'stillmere' in s['rites'] and 'reedbreath' in s['learned']['io'] and 'reedbreath' in s['learned']['kore'], [prompt(), s['rites']])
     tap('#gAct'); time.sleep(0.4)
     m.pg.wait_for_function('() => !__M().growth.lighting', timeout=60000, polling=300)
     done_card(); J('() => { const g = __M().growth.great; g.lit.value = 1; __M().S.t = 1000; }'); m.step(4)
@@ -323,5 +333,5 @@ with Mere(SET, (412, 915) if PHONE else (1280, 720), touch=PHONE, mobile=PHONE, 
     res['errors'] = [x for x in m.errors][:10]; res['requests'] = m.requests[:5]
     check('0 page errors', not m.errors, m.errors[:3]); check('0 requests to the internet', not m.requests, m.requests[:3])
 res['passed'] = sum(c['pass'] for c in res['checks']); res['of'] = len(res['checks'])
-json.dump(res, open(os.path.join(HERE, 'results-growth-%s-3a.json' % SET), 'w'), indent=1)
+json.dump(res, open(os.path.join(HERE, 'results-growth-%s-3b.json' % SET), 'w'), indent=1)
 print('passed', res['passed'], 'of', res['of'])

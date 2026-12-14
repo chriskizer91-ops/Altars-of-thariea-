@@ -1,0 +1,872 @@
+{
+ "setting": "laptop",
+ "checks": [
+  {
+   "name": "arrives at level 4 with 436 XP; Io's chooser: starbolt, moonwell, brambleCradle, crescentBlades, lunarMend, silverleafSalve, lanternSight, moonstep, starfold",
+   "pass": true,
+   "got": [
+    4,
+    436,
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "lanternSight",
+     "moonstep",
+     "starfold"
+    ]
+   ]
+  },
+  {
+   "name": "Kore's chooser: jestSparks, mirage, galeKnot, lanternSight, moonstep, starfold, threadbridge",
+   "pass": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "galeKnot",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "threadbridge"
+   ]
+  },
+  {
+   "name": "the Cast button and the chooser are on the page (the keys line on a laptop: \"F cast \u00b7 ... \u00b7 V next\")",
+   "pass": true,
+   "got": "F cast \u00b7 Starbolt \u00b7 V next"
+  },
+  {
+   "name": "the chooser opens (a short list, each with where it comes from): Starbolt \u00b7 hers for good | Moonwell \u00b7 hers for good | Bramble Cradle \u00b7 hers for good | Crescent Blades \u00b7 first form | Lunar Mend \u00b7 hers for good | Silverleaf Salve \u00b7 first form | Lantern Sight \u00b7 hers for good | Moonstep \u00b7 hers for good | Starfold \u00b7 hers for good",
+   "pass": true,
+   "got": [
+    "Starbolt \u00b7 hers for good",
+    "Moonwell \u00b7 hers for good",
+    "Bramble Cradle \u00b7 hers for good",
+    "Crescent Blades \u00b7 first form",
+    "Lunar Mend \u00b7 hers for good",
+    "Silverleaf Salve \u00b7 first form",
+    "Lantern Sight \u00b7 hers for good",
+    "Moonstep \u00b7 hers for good",
+    "Starfold \u00b7 hers for good"
+   ]
+  },
+  {
+   "name": "Crescent Blades picked in the chooser",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "F casts it: Crescent Blades in first form: 3 moon blades",
+   "pass": true,
+   "got": [
+    [
+     {
+      "t": 0.9333333333333332,
+      "id": "crescentBlades",
+      "who": "io",
+      "form": "first"
+     }
+    ],
+    3
+   ]
+  },
+  {
+   "name": "its first time, one line says what it is and its form: Io casts Crescent Blades (first form: moon blades: 3; full form: moon blades: 5). Five moon blades at one foe. (Coven of the Moon Faire)",
+   "pass": true,
+   "got": [
+    "Io casts Crescent Blades (first form: moon blades: 3; full form: moon blades: 5). Five moon blades at one foe. (Coven of the Moon Faire)"
+   ]
+  },
+  {
+   "name": "camp altar 1 raised by its prompt (the Pearls given)",
+   "pass": true,
+   "got": "Raise the camp altar"
+  },
+  {
+   "name": "the Pearls set at camp altar 1 (Gear, Your altar, Set my altar): Io's chooser adds Undertow; Kore's too",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "starfold",
+     "threadbridge"
+    ]
+   ]
+  },
+  {
+   "name": "Crescent Blades now in full form (the Pearls set: \"use its spell right away\"): 5 moon blades",
+   "pass": true,
+   "got": [
+    [
+     {
+      "t": 20.300000000000168,
+      "id": "crescentBlades",
+      "who": "io",
+      "form": "full"
+     }
+    ],
+    5
+   ]
+  },
+  {
+   "name": "Undertow cast (a bolt in Tide)",
+   "pass": true,
+   "got": [
+    {
+     "t": 22.900000000000297,
+     "id": "undertow",
+     "who": "io",
+     "form": null
+    }
+   ]
+  },
+  {
+   "name": "Silverleaf Salve cast (first form: one ring)",
+   "pass": true,
+   "got": [
+    {
+     "t": 24.100000000000357,
+     "id": "silverleafSalve",
+     "who": "io",
+     "form": "first"
+    }
+   ]
+  },
+  {
+   "name": "Moonstep cast at the water's edge: the water will bear her for 22 seconds (Eleven Altars' own)",
+   "pass": true,
+   "got": 21.93
+  },
+  {
+   "name": "walking on the lake: her feet on the water (0.02 m over it), over deep water (the bed 2.1 m down)",
+   "pass": true,
+   "got": [
+    3.02,
+    3,
+    0.89,
+    [
+     "moonstepCast",
+     "castAny",
+     "cast:moonstep",
+     "moonstepOnLake"
+    ]
+   ]
+  },
+  {
+   "name": "Moonstep: she walks to the drowned island on foot over the water (15.1 s, 15.1 s of it over deep water, never lower than 0.02 m over the surface, never swimming); 4.0 s of Moonstep left",
+   "pass": true,
+   "got": {
+    "reached": true,
+    "seconds": 15.1,
+    "overDeepSeconds": 15.1,
+    "lowestOverDeep": 0.02,
+    "swamSeconds": 0,
+    "moonLeft": 4,
+    "at": [
+     62.7,
+     -9.4
+    ]
+   }
+  },
+  {
+   "name": "Kore swims after her (Moonstep bears only the witch who cast it, as on Home Isle): 20.4 m behind",
+   "pass": true,
+   "got": 20.37
+  },
+  {
+   "name": "at the great altar (level 4) the line names the rite: The great altar stands dark. It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere.",
+   "pass": true,
+   "got": [
+    "Stand your candles",
+    [
+     "The great altar stands dark. It asks for level 5. 1 holder stands empty. Still to do: the Rite of the Still Mere."
+    ]
+   ]
+  },
+  {
+   "name": "Moonstep ends over deep water: she drops into the lake and swims (0.90 m under the surface: swimming depth), the line: Moonstep fades. The lake lets you down: swim.",
+   "pass": true,
+   "got": [
+    2.1,
+    3,
+    [
+     "cast:moonstep",
+     "moonstepOnLake",
+     "moonstepEnd"
+    ],
+    {
+     "reached": true,
+     "seconds": 2.6,
+     "overDeepSeconds": 1.2,
+     "lowestOverDeep": 0.02,
+     "swamSeconds": 0,
+     "moonLeft": 19.1,
+     "at": [
+      24.8,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "walked up to the stones (53 s, swimming 50 s): the prompt says \"Begin the rite\"",
+   "pass": true,
+   "got": [
+    "Begin the rite",
+    true
+   ]
+  },
+  {
+   "name": "and the stones' own line, once: Three standing stones on the shore, carved on every side, looking at the island.",
+   "pass": true,
+   "got": [
+    "Moonstep: the water will bear you for 22 seconds.",
+    "Moonstep fades. The lake lets you down: swim.",
+    "Three standing stones on the shore, carved on every side, looking at the island."
+   ]
+  },
+  {
+   "name": "the rite's own panel opens: \"The Rite of the Still Mere\" / \"Turn the stones until their reflections in the lake spell the star carved on the drowned dais.\" / \"The stones show the star. The water shows something else.\"",
+   "pass": true,
+   "got": {
+    "h": "The Rite of the Still Mere",
+    "intro": "Turn the stones until their reflections in the lake spell the star carved on the drowned dais.",
+    "status": "The stones show the star. The water shows something else.",
+    "turns": 3
+   }
+  },
+  {
+   "name": "solved with its Turn buttons (each stone twice): the panel says \"The rite is answered. You have learned Reedbreath.\"",
+   "pass": true,
+   "got": [
+    [
+     "The water shows no part of the star yet.",
+     "1 of the reflections answer the dais.",
+     "1 of the reflections answer the dais.",
+     "2 of the reflections answer the dais.",
+     "2 of the reflections answer the dais.",
+     "The rite is answered. You have learned Reedbreath."
+    ],
+    {
+     "faces": [
+      2,
+      2,
+      2
+     ],
+     "solvedFaces": [
+      2,
+      2,
+      2
+     ],
+     "answered": true,
+     "solved": true,
+     "open": true,
+     "turns": 6,
+     "at": {
+      "x": -191.33333333333326,
+      "z": 112.66666666666674
+     }
+    }
+   ]
+  },
+  {
+   "name": "the rite gives its XP (solveRite, 30): 451 to 481",
+   "pass": true,
+   "got": [
+    451,
+    481
+   ]
+  },
+  {
+   "name": "Reedbreath is both witches' for good, and in both choosers",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   ]
+  },
+  {
+   "name": "the rite is marked done (the save's rites: stillmere)",
+   "pass": true,
+   "got": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin",
+    "stillmere"
+   ]
+  },
+  {
+   "name": "the panel closes by itself; the witches move again; the great altar's line no longer names the rite",
+   "pass": true,
+   "got": [
+    false,
+    "The great altar stands dark. It asks for level 5. 1 holder stands empty."
+   ]
+  },
+  {
+   "name": "over the village, swimming (0.90 m under the surface; the bed 5.9 m down)",
+   "pass": true,
+   "got": [
+    2.1,
+    3,
+    -2.92
+   ]
+  },
+  {
+   "name": "Reedbreath cast from the chooser (40 s of breath, Eleven Altars' own); its first time, the line: Io casts Reedbreath (hers for good). For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.",
+   "pass": true,
+   "got": [
+    39.73,
+    [
+     "Io casts Reedbreath (hers for good). For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise."
+    ]
+   ]
+  },
+  {
+   "name": "she sinks (1.69 m below swimming depth), and Kore with her (0.00 m apart in height)",
+   "pass": true,
+   "got": [
+    1.69,
+    0.49,
+    0.49
+   ]
+  },
+  {
+   "name": "on the lake bed (her feet 0.20 m over the bed, 5.7 m under the surface); the camera followed her down (under the water: True)",
+   "pass": true,
+   "got": [
+    -2.72,
+    -2.92,
+    true,
+    [
+     "cast:reedbreath",
+     "learned",
+     "villageFound",
+     "sink",
+     "under",
+     "bed"
+    ]
+   ]
+  },
+  {
+   "name": "Kore came down with Io: on the bed too (0.00 m from Io's height, 4.2 m away)",
+   "pass": true,
+   "got": [
+    -2.72,
+    -2.72,
+    4.2
+   ]
+  },
+  {
+   "name": "walked the bed into the drowned village: found (+20 XP): The drowned village. Doorways under the water, and fish where the hearths were. +20 XP",
+   "pass": true,
+   "got": [
+    [
+     "The drowned village"
+    ],
+    1.19
+   ]
+  },
+  {
+   "name": "the prompt there: \"Take the Heron skull\" (it can be taken now: she breathes down there)",
+   "pass": true,
+   "got": [
+    "Take the Heron skull",
+    1.19
+   ]
+  },
+  {
+   "name": "taken under the water: the Heron skull is carried (an altar piece; it teaches Tide Ward)",
+   "pass": true,
+   "got": [
+    "Take the Heron skull",
+    [
+     "pearls",
+     "heronSkull"
+    ]
+   ]
+  },
+  {
+   "name": "when Reedbreath ends she floats up to swimming depth: \"Reedbreath fades. Up you come.\"",
+   "pass": true,
+   "got": [
+    2.1,
+    3,
+    [
+     "take",
+     "takeUnder",
+     "breathEnd",
+     "surfaced"
+    ]
+   ]
+  },
+  {
+   "name": "the camera is above the water again (no under-water view)",
+   "pass": true,
+   "got": false
+  },
+  {
+   "name": "swimming over the jar: no prompt to take it yet, and Reedbreath is ready again",
+   "pass": true,
+   "got": [
+    "",
+    {
+     "moonstep": 0,
+     "reedbreath": 0
+    }
+   ]
+  },
+  {
+   "name": "dived (her feet 5.4 m under the surface): \"Take the Lily-pad jar\"",
+   "pass": true,
+   "got": [
+    "Take the Lily-pad jar",
+    0.97,
+    -2.4
+   ]
+  },
+  {
+   "name": "taken under the water: the Lily-pad jar (it teaches Lamp-Keeper)",
+   "pass": true,
+   "got": [
+    "pearls",
+    "heronSkull",
+    "lilyPadJar"
+   ]
+  },
+  {
+   "name": "level 5 reached round the lake (620 XP)",
+   "pass": true,
+   "got": [
+    5,
+    620
+   ]
+  },
+  {
+   "name": "the level 5 altar set at mirrormere-camp-1 with the Heron skull (7 pieces, 5 candles)",
+   "pass": true,
+   "got": {
+    "at": "mirrormere-camp-1",
+    "level": 5,
+    "pieces": [
+     "galaxyPot",
+     "potionBottle",
+     "briarCrowns",
+     "splinteredShards",
+     "lilacBlossom",
+     "pearls",
+     "heronSkull",
+     "dripCandles@0",
+     "candlePair@7"
+    ]
+   }
+  },
+  {
+   "name": "at the great altar at level 5 with the rite done: \"Light the great altar\"",
+   "pass": true,
+   "got": "Light the great altar"
+  },
+  {
+   "name": "lit: level 6",
+   "pass": true,
+   "got": 6
+  },
+  {
+   "name": "reopened: the saved game has the rite done, Reedbreath both witches' and in the chooser, the Heron skull and the jar carried, the village found",
+   "pass": true,
+   "got": [
+    [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ],
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    [
+     "pearls",
+     "heronSkull",
+     "lilyPadJar"
+    ],
+    6,
+    620
+   ]
+  },
+  {
+   "name": "the stones stay answered (their faces: [2, 2, 2]) and give no prompt",
+   "pass": true,
+   "got": {
+    "faces": [
+     2,
+     2,
+     2
+    ],
+    "solvedFaces": [
+     2,
+     2,
+     2
+    ],
+    "answered": true,
+    "solved": true,
+    "open": false,
+    "turns": 0,
+    "at": {
+     "x": -191.33333333333326,
+     "z": 112.66666666666674
+    }
+   }
+  },
+  {
+   "name": "the save keeps Home Isle's shape (v 1; the rite in rules.rites, Reedbreath in the witches' learned; the stones' faces in its cast part)",
+   "pass": true,
+   "got": {
+    "v": 1,
+    "cast": {
+     "chosen": {
+      "io": "reedbreath",
+      "kore": null
+     },
+     "stones": [
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "0 page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "walks": [
+  {
+   "reached": true,
+   "seconds": 10.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.1,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "camp altar 1"
+  },
+  {
+   "reached": true,
+   "seconds": 3.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.8,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 0,
+   "what": "to the water's edge on the line to the island (32 m from the start)"
+  },
+  {
+   "reached": true,
+   "seconds": 2.6,
+   "jumps": 0,
+   "swimSeconds": 0.1,
+   "koreGapEnd": 6.5,
+   "koreGapWorst": 20.5,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 1,
+   "what": "round the island to the great altar's front: beside it"
+  },
+  {
+   "reached": true,
+   "seconds": 1.9,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 17.9,
+   "koreGapWorst": 17.9,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 1,
+   "what": "in front of it, through the gap in the pillars"
+  },
+  {
+   "reached": true,
+   "seconds": 0,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 17.9,
+   "koreGapWorst": 0,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 1,
+   "what": "the great altar"
+  },
+  {
+   "reached": true,
+   "seconds": 53.3,
+   "jumps": 0,
+   "swimSeconds": 50,
+   "koreGapEnd": 2.2,
+   "koreGapWorst": 8.4,
+   "koreGapWorstAfter6sSwimming": 8.4,
+   "koreHops": 2,
+   "what": "swim to the standing stones"
+  },
+  {
+   "reached": true,
+   "seconds": 121.9,
+   "jumps": 3,
+   "swimSeconds": 105.1,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7.2,
+   "koreGapWorstAfter6sSwimming": 7.2,
+   "koreHops": 5,
+   "what": "swim out over the drowned village (18 m west of its middle)"
+  },
+  {
+   "reached": true,
+   "seconds": 63.5,
+   "jumps": 1,
+   "swimSeconds": 54.6,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 7.4,
+   "koreGapWorstAfter6sSwimming": 7.4,
+   "koreHops": 6,
+   "what": "swim to the Lily-pad jar's water (by the island)"
+  },
+  {
+   "reached": true,
+   "seconds": 29.5,
+   "jumps": 0,
+   "swimSeconds": 22.9,
+   "koreGapEnd": 4,
+   "koreGapWorst": 7.3,
+   "koreGapWorstAfter6sSwimming": 7.3,
+   "koreHops": 6,
+   "what": "mirrormere-camp-5"
+  },
+  {
+   "reached": true,
+   "seconds": 13,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "The Pearl Spring"
+  },
+  {
+   "reached": true,
+   "seconds": 20.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.7,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "mirrormere-camp-3"
+  },
+  {
+   "reached": true,
+   "seconds": 5.3,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.2,
+   "koreGapWorst": 6.1,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "The south lookout"
+  },
+  {
+   "reached": true,
+   "seconds": 27.5,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "mirrormere-camp-6"
+  },
+  {
+   "reached": true,
+   "seconds": 53.4,
+   "jumps": 5,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.5,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "The moon-watchers' lodge"
+  },
+  {
+   "reached": true,
+   "seconds": 1.6,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.6,
+   "koreGapWorst": 6.6,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "The long jetties"
+  },
+  {
+   "reached": true,
+   "seconds": 4.3,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.8,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 6,
+   "what": "back to mirrormere-camp-1"
+  },
+  {
+   "reached": true,
+   "seconds": 46.1,
+   "jumps": 1,
+   "swimSeconds": 39.7,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 6.8,
+   "koreGapWorstAfter6sSwimming": 6.8,
+   "koreHops": 7,
+   "what": "the great altar: beside the island"
+  },
+  {
+   "reached": true,
+   "seconds": 2.5,
+   "jumps": 1,
+   "swimSeconds": 0.4,
+   "koreGapEnd": 4.2,
+   "koreGapWorst": 5.7,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 7,
+   "what": "the great altar: in front"
+  },
+  {
+   "reached": true,
+   "seconds": 0,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "koreGapEnd": 3.9,
+   "koreGapWorst": 4,
+   "koreGapWorstAfter6sSwimming": 0,
+   "koreHops": 7,
+   "what": "the great altar"
+  }
+ ],
+ "shots": [
+  "laptop-01-chooser-open.jpg",
+  "laptop-02-crescent-blades-first-form-3.jpg",
+  "laptop-03-crescent-blades-full-form-5.jpg",
+  "laptop-04-crescent-blades-flying.jpg",
+  "laptop-05-undertow.jpg",
+  "laptop-06-silverleaf-salve-first-form.jpg",
+  "laptop-07-moonstep-on-the-lake.jpg",
+  "laptop-08-great-altar-line-names-the-rite.jpg",
+  "laptop-09-stones-prompt.jpg",
+  "laptop-10-rite-panel-unsolved.jpg",
+  "laptop-11-rite-panel-solved.jpg",
+  "laptop-12-stones-answered-glowing.jpg",
+  "laptop-13-reedbreath-cast.jpg",
+  "laptop-14-under-1-from-the-surface-looking-down.jpg",
+  "laptop-15-under-2-sinking.jpg",
+  "laptop-16-under-3-on-the-bed.jpg",
+  "laptop-17-under-4-in-the-village.jpg",
+  "laptop-18-take-the-heron-skull-prompt.jpg",
+  "laptop-19-heron-skull-taken.jpg",
+  "laptop-20-under-5-looking-up-at-the-island.jpg"
+ ],
+ "load": 7.7,
+ "moonwalk": {
+  "reached": true,
+  "seconds": 15.1,
+  "overDeepSeconds": 15.1,
+  "lowestOverDeep": 0.02,
+  "swamSeconds": 0,
+  "moonLeft": 4,
+  "at": [
+   62.7,
+   -9.4
+  ]
+ },
+ "riteSaid": [
+  "The water shows no part of the star yet.",
+  "1 of the reflections answer the dais.",
+  "1 of the reflections answer the dais.",
+  "2 of the reflections answer the dais.",
+  "2 of the reflections answer the dais.",
+  "The rite is answered. You have learned Reedbreath."
+ ],
+ "level5": {
+  "xp": 620,
+  "found": [
+   "The drowned village",
+   "The Pearl Spring",
+   "The south lookout",
+   "The moon-watchers' lodge",
+   "The long jetties"
+  ]
+ },
+ "events": 0,
+ "errors": [],
+ "requests": [],
+ "passed": 48,
+ "of": 48
+}

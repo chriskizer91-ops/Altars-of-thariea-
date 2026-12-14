@@ -1,0 +1,50 @@
+{
+ "phone": {
+  "tapped": "[data-q=\"phone\"]",
+  "load_s": 10.1,
+  "hud": true,
+  "touch": true,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk",
+   "Dash",
+   "Jump",
+   "Cast",
+   "Starbolt"
+  ],
+  "frames": 69,
+  "cap": "30",
+  "witches_on_ground": true,
+  "where": "Mirrormere",
+  "errors": [],
+  "requests": []
+ },
+ "laptop": {
+  "tapped": "[data-q=\"laptop\"]",
+  "load_s": 11.7,
+  "hud": true,
+  "touch": false,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk"
+  ],
+  "frames": 34,
+  "cap": "off",
+  "witches_on_ground": true,
+  "where": "Mirrormere",
+  "errors": [],
+  "requests": []
+ },
+ "ultra": {
+  "load_s": 8.2,
+  "start_view": {
+   "tris": 2183367,
+   "calls": 189
+  },
+  "errors": [],
+  "requests": []
+ },
+ "when": "2026-12-13 20:41"
+}

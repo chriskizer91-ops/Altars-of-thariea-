@@ -1,0 +1,97 @@
+{
+ "load_s": 7.9,
+ "card_views": [
+  {
+   "site": "mirrormere-camp-1",
+   "near_black_share": 0.0,
+   "above_ground_m": 1.63,
+   "above_water_m": 25.45
+  },
+  {
+   "site": "mirrormere-camp-2",
+   "near_black_share": 0.01,
+   "above_ground_m": 1.67,
+   "above_water_m": 63.85
+  },
+  {
+   "site": "mirrormere-camp-3",
+   "near_black_share": 0.02,
+   "above_ground_m": 1.66,
+   "above_water_m": 65.33
+  },
+  {
+   "site": "mirrormere-camp-4",
+   "near_black_share": 0.0,
+   "above_ground_m": 1.93,
+   "above_water_m": 59.18
+  },
+  {
+   "site": "mirrormere-camp-5",
+   "near_black_share": 0.01,
+   "above_ground_m": 1.35,
+   "above_water_m": 23.23
+  },
+  {
+   "site": "mirrormere-camp-6",
+   "near_black_share": 0.02,
+   "above_ground_m": 1.99,
+   "above_water_m": 66.66
+  },
+  {
+   "site": "mirrormere-camp-7",
+   "near_black_share": 0.01,
+   "above_ground_m": 1.88,
+   "above_water_m": 97.71
+  },
+  {
+   "site": "mirrormere",
+   "near_black_share": 0.0,
+   "above_ground_m": 4.02,
+   "above_water_m": 3.21
+  }
+ ],
+ "off_the_jetty": {
+  "after_10s": {
+   "kore_behind_m": 4.3,
+   "kore_in_water": true
+  },
+  "to_the_island": {
+   "reached": true,
+   "seconds": 51.6
+  },
+  "at_the_end": {
+   "kore_behind_m": 4.2,
+   "kore_on_ground": true
+  }
+ },
+ "errors_1": [],
+ "fresh_player": {
+  "arrives": {
+   "level": 4,
+   "xp": 436
+  },
+  "camp_1_raised_before": false,
+  "walk_to_camp_1": {
+   "reached": true,
+   "seconds": 10.8
+  },
+  "prompt_there": "Raise the camp altar",
+  "after_pressing_E": {
+   "level": 4,
+   "xp": 451,
+   "camp_altars_raised": 1,
+   "prompt": "Rest"
+  },
+  "gear_says": "Level 4 | 451 XP \u00b7 169 XP more to level 5."
+ },
+ "saved_keys": [
+  "altars-of-thariea.mirrormere.3a"
+ ],
+ "opened_again": {
+  "level": 4,
+  "xp": 451,
+  "camp_altars_raised": 1
+ },
+ "errors_3": [],
+ "errors_2": []
+}

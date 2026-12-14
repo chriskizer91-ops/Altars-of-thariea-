@@ -39,6 +39,7 @@ import { merePlace } from './mere_place.js';
 import DATA from './mere_data.js';
 import { MereMarks } from './mere_marks.js';      // Altars (Mirrormere, step 2): the places, full size
 import { MereGrowth } from './mere_growth.js';      // Altars (Mirrormere, step 3 stage A): the growing
+import { MereCast } from './mere_cast.js';          // Altars (Mirrormere, step 3 stage B): casting, Moonstep, the rite, Reedbreath, the view under the water
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -138,6 +139,11 @@ async function start(preset) {
   growth = new MereGrowth({ scene, world, solids, marks, parts, camera, renderer, U, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
     pause: () => ISLE.pause(), resume: () => ISLE.resume() });
   growth.build();
+  // Altars (Mirrormere, step 3 stage B): casting in the world (mere_cast.js: the Cast button and chooser, Moonstep on the
+  // lake, the Rite of the Still Mere at the stones, Reedbreath and the view under the water), as Home Isle's isle_play.js
+  // starts its IsleCast
+  cast = growth.cast = new MereCast(growth.p, growth);
+  if (growth.savedCast) { cast.load(growth.savedCast); cast.told = { ...cast.told, ...growth.savedCastTold }; }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -347,7 +353,7 @@ function stepWitch(w, dt, want, jumpHeld) {
   world.collide(w.pos, 0.35);
   if (solids.push(w.pos, 0.35, 1.6) && w.vy > 0) w.vy = 0;           // Altars (main.js): the tower's walls
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);
-  const g = Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9, sf ?? -1e9, cast ? cast.waterFloor(w) : -1e9);
+  const g = Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9 - (cast ? cast.sink() : 0), sf ?? -1e9, cast ? cast.waterFloor(w) : -1e9);      // Altars (Mirrormere, stage B): Reedbreath takes both witches under (Eleven Altars' swimFloor: the swimming depth less the sink)
   // Altars (main.js): updraft wells: the wind lifts her, and she can Moonleap again from the top
   const up = marks ? marks.updraft(w.pos) : null;         // Altars (step 2): the four wells (isle_marks.js). Altars (Mirrormere): none
   if (w === player && !up) w.inUp = false;
@@ -535,7 +541,7 @@ function frame(dt) {
     const tc = V3(T.mx + T.sx * td, gy + 1.32, T.mz + T.sz * td), tl = V3(T.mx, gy + 1.36, T.mz);
     want2.lerp(tc, S.talk); look.lerp(tl, S.talk);
   }
-  want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, world.wlAt(want2.x, want2.z) + 0.4);
+  want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, cast ? cast.camFloor(world.wlAt(want2.x, want2.z) + 0.4) : world.wlAt(want2.x, want2.z) + 0.4);      // Altars (Mirrormere, stage B): with Reedbreath the camera follows her down (Eleven Altars' camFloor)
   if (S.talk < 0.5) {
     for (let i = 1; i <= 12; i++) { const t = i / 12, px = tgt.x + (want2.x - tgt.x) * t, py = tgt.y + (want2.y - tgt.y) * t, pz = tgt.z + (want2.z - tgt.z) * t; if (py < world.h(px, pz) + 0.25) { want2.lerpVectors(tgt, want2, Math.max(0.15, (i - 1) / 12)); break; } }
     const cf = solids.clear(tgt, want2); if (cf < 1) want2.lerpVectors(tgt, want2, Math.max(0.12, cf));
@@ -550,6 +556,10 @@ function frame(dt) {
   world.sky.position.copy(camera.position);
   U.uCam.value.copy(camera.position); U.uPlayer.value.copy(player.pos); U.uAlly.value.copy(ally.pos);
   camera.updateMatrixWorld();
+  if (cast) cast.look();          // Altars (Mirrormere, stage B): the view under the water, when the camera is under (mere_under.js)
+  // Altars (Mirrormere, stage B): Kore's cloth is kept above this floor (build.mjs CLOTH_FLOOR): Coven's floor (0.012) on land,
+  // just under the lower witch's feet once either is below it (under the lake)
+  window.__clothFloor = Math.min(0.012, Math.min(player.pos.y, ally.pos.y) - 0.02);
   if (PANEL) { const t = NOW(); PANEL.mark('camera', t - t1); t1 = t; }
   pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
   // Altars: a witch is drawn only when the camera can see her (MEASURE-SCENE.md: both were always drawn, 1.3 million)

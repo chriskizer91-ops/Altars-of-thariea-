@@ -1,0 +1,72 @@
+{
+ "laptop": {
+  "shots": [
+   "shots-laptop-crescent-blades-first-form-3.jpg",
+   "shots-laptop-crescent-blades-full-form-5.jpg",
+   "shots-laptop-crescent-cut.jpg",
+   "shots-laptop-silverleaf-salve-full-form.jpg",
+   "shots-laptop-under-looking-up-at-the-island.jpg",
+   "shots-laptop-under-pillar-foot-close.jpg"
+  ],
+  "notes": [
+   {
+    "crescentBlades": [
+     "crescentBlades",
+     3,
+     "first"
+    ]
+   },
+   {
+    "crescentBlades": [
+     "crescentBlades",
+     5,
+     "full"
+    ]
+   },
+   {
+    "crescentCut": [
+     "crescentCut",
+     null,
+     null
+    ]
+   },
+   {
+    "silverleafSalve": [
+     "silverleafSalve",
+     null,
+     "full"
+    ]
+   }
+  ],
+  "errors": [],
+  "islandFoot": {
+   "x": 65.60709587572552,
+   "z": 17.90881159327597,
+   "yaw": 3.9190890595790906,
+   "px": 58.241373405535995,
+   "pz": 10.425755232927937,
+   "base": 2.15,
+   "r": 27,
+   "pr": 16.5,
+   "under": true,
+   "y": -0.8042012574278101
+  }
+ },
+ "phone": {
+  "shots": [
+   "shots-phone-chooser-open.jpg",
+   "shots-phone-crescent-blades.jpg",
+   "shots-phone-rite-panel.jpg",
+   "shots-phone-under-water-in-the-village.jpg"
+  ],
+  "notes": [],
+  "under": {
+   "under": true,
+   "tris": 1429685,
+   "found": [
+    "The drowned village"
+   ]
+  },
+  "errors": []
+ }
+}

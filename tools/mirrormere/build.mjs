@@ -44,6 +44,17 @@ if (!fs.existsSync(path.join(LAND, 'mere_data.js'))) execFileSync('python3', ['-
 
 // Altars (Mirrormere): the far land's reach (edges/farland.js makeMesh), from the options it is given
 const FARLAND_PATCHES = [['const [A, NR] = q, RMAX = 22000;', 'const [A, NR] = q, RMAX = o.rmax || 22000;      // Altars (Mirrormere): the reach may be given (one third: 22 km / 3)']];
+// Altars (Mirrormere, step 3 stage B): Kore's cloth (Coven's jester_kit.js, its old cloth and Home Isle's new one,
+// cloth_patches.mjs) is kept above the ground at height 0, where Coven's scenes have their floor. Under the lake (Reedbreath)
+// the witches walk the bed below 0, and her cape stood straight up to height 0 like a column. In Mirrormere's copy only, the
+// floor is the one the page hands in (window.__clothFloor: just under the lower witch's feet; mere_play.js), else 0.012 as
+// before. Found exactly twice (the old cloth's line and the new cloth's) after the cloth patches, or the build stops.
+const CLOTH_FLOOR = ['if (y < 0.012) { y = 0.012; hit = true; }', "{ const FLOOR_ = typeof window !== 'undefined' && window.__clothFloor != null ? window.__clothFloor : 0.012; if (y < FLOOR_) { y = FLOOR_; hit = true; } }      /* Altars (Mirrormere): the floor under the water */"];
+function mereCloth(file, text) {
+  if (file !== 'jester_kit.js') return text;
+  const n = text.split(CLOTH_FLOOR[0]).length - 1; if (n !== 2) throw new Error('jester_kit.js (Mirrormere cloth floor): expected twice, found ' + n);
+  return text.split(CLOTH_FLOOR[0]).join(CLOTH_FLOOR[1]);
+}
 
 const plugin = {
   name: 'altars',
@@ -66,7 +77,7 @@ const plugin = {
       for (const [from, to] of FARLAND_PATCHES) s = once(s, from, to, 'farland.js');
       return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
     });
-    b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8')))), loader: 'text' } : undefined));
+    b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), mereCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
     b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));

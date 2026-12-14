@@ -1,7 +1,8 @@
 // Mirrormere, step 3 stage A: the growing (Altars of Thariea, Dec 13, 2026). Christopher: "It looks good on the laptop and
 // the phone lets continue". The same growing as Home Isle's (game/home-isle/isle_growth.js, read its header), on
 // Mirrormere, for levels 4 and 5. Stage B (casting in the world, Moonstep on the lake, the Rite of the Still Mere,
-// Reedbreath and the dive) and stage C (the lessons) come after; their hooks are kept (this.cast, this.lessons, canDive()).
+// Reedbreath and the dive) is mere_cast.js, mere_rite.js and mere_under.js, hung on this.cast (marked "stage B" here);
+// stage C (the lessons) comes after: its hook is this.lessons, and every new thing a player meets is sent through ev().
 //
 //   - ARRIVING: with nothing saved, Io and Kore arrive as a player who left Home Isle by the shortest way would: level 4,
 //     436 XP, their altar as it stood set when Home Isle's great altar was lit, what they carry, wear and know
@@ -296,7 +297,7 @@ export class MereGrowth {
     });
   }
   // what the great altar asks beyond its level: the gate boss (step 4: the False Moon), one condition
-  greatDone() { return { wraith: true, rites: this.st.rites || [], names: {} }; }
+  greatDone() { return { wraith: true, rites: this.st.rites || [], names: { stillmere: 'the Rite of the Still Mere' } }; }      // (stage B: the rite's name in the great altar's line)
   greatState() {
     const gs = A.greatState(this.st, LAND, this.greatDone()), ask = ((R.D.levels.greatAltars[LAND] || {}).asks || {});
     if (ask.falseMoon && !this.falseMoonCut && !gs.lit) { gs.missing.push({ what: 'falseMoon', line: 'The False Moon must be cut loose first.' }); gs.canLight = false; }
@@ -363,7 +364,7 @@ export class MereGrowth {
     return r;
   }
   say(msg, ms = 2600) { this.toastQ.push([msg, ms]); }
-  ev(n, d) { if (this.lessons) this.lessons.emit(n, d); }      // (stage C: the lessons)
+  ev(n, d) { (this.evLog || (this.evLog = [])).push({ t: +this.p.S.t.toFixed(2), n, d: d || null }); if (this.evLog.length > 400) this.evLog.shift(); if (this.lessons) this.lessons.emit(n, d); }      // (stage C: the lessons; evLog for the tests)
   // stage B: Reedbreath lets a witch reach what lies under the water (the drowned village, under the great altar's water)
   canDive() { return !!(this.cast && this.cast.diving && this.cast.diving()); }
   // ---------------------------------------------------------------- what she is standing at, and the prompt (isle_growth.js, no shrines here)
@@ -372,11 +373,13 @@ export class MereGrowth {
     const take = (d, o) => { if (d < bd) { bd = d; best = o; } };
     for (const f of this.finds) if (!f.site && !this.taken.has(f) && (!f.under || this.canDive())) { const d = hypot(x - f.x, z - f.z); if (d < 2.6 && Math.abs(y - f.y) < 2.5) take(d, { what: 'take', f }); }
     for (const s of this.sites) { const d = hypot(x - s.x, z - s.z); if (d < s.reach && Math.abs(y - s.y) < (s.kind === 'great' ? 5 : 3)) take(d, { what: 'site', s }); }
+    if (this.cast && this.cast.rite.near(w)) { const R_ = this.cast.rite; take(hypot(x - R_.at.x, z - R_.at.z), { what: 'rite' }); }      // (stage B: the standing stones)
     return best;
   }
   label(n) {
     if (!n) return '';
     if (n.what === 'take') return `Take the ${n.f.name}`;
+    if (n.what === 'rite') return 'Begin the rite';      // (stage B: Home Isle's word for a place that holds a rite)
     const s = n.s;
     if (s.kind === 'great' && !this.st.great[LAND]) {
       if (this.greatState().canLight) return 'Light the great altar';
@@ -388,8 +391,9 @@ export class MereGrowth {
   act(n) {
     const P = this.p;
     if (!n) return;
+    if (n.what === 'rite') { if (this.cast) this.cast.rite.begin(); this.lastNear = null; return; }      // (stage B: the Rite of the Still Mere)
     if (n.what === 'take') {
-      const f = n.f; this.taken.add(f); this.give(f); this.ev('take'); if (f.kind === 'gear') this.ev('takeGear');
+      const f = n.f; this.taken.add(f); this.give(f); this.ev('take'); if (f.kind === 'gear') this.ev('takeGear'); if (f.under) this.ev('takeUnder', { id: f.id });      // (stage B: taken under the water)
       if (f.obj) { f.obj.visible = false; P.parts.burst(new THREE.Vector3(f.x, f.y + 0.4, f.z), [1.0, 0.85, 0.5], 40, 3, 0.4, 0.9); }
       this.say(f.kind === 'gear' ? `The ${f.name}. Wear it from the Gear screen.` : `The ${f.name}: an altar piece. Try it on your altar (Gear, then Your altar).`, 3800);
       this.save('take');
@@ -449,7 +453,7 @@ export class MereGrowth {
     if (!this.ui.building && !this.lighting) this.played += dt;
     tickCandles(S.t);
     this.toastT -= dt;
-    if (this.ui.building || this.lighting || (this.fight && this.fight.open)) { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }
+    if (this.ui.building || this.lighting || (this.fight && this.fight.open) || (this.cast && this.cast.rite.open)) { const t = document.getElementById('toast'); if (t) t.classList.remove('on'); }
     else if (this.toastT <= 0 && this.toastQ.length) { const [m, ms] = this.toastQ.shift(), k = this.toastQ.length > 1 ? 0.55 : 1; P.toast(m, ms * k); this.toastT = Math.min(ms, 2800) * k / 1000; }
     for (const o of this.sites) {
       if (o.rising != null) { o.rising = min(1, o.rising + dt / 1.5); o.model.raise(ease(o.rising)); if (o.rising >= 1) o.rising = null; }
@@ -472,9 +476,10 @@ export class MereGrowth {
       if (d < 45 && Math.random() < dt * 9) P.parts.emit(f.x + (Math.random() - 0.5) * 0.5, f.y + 0.2 + Math.random() * 0.3, f.z + (Math.random() - 0.5) * 0.5, 0, 0.5, 0, [1.0, 0.8, 0.35], 0.22, 1.4, 0.5); }
     if (S.frame % 6 === 0) {
       for (const l of this.places) if (!this.found.has(l.name) && hypot(w.pos.x - l.x, w.pos.z - l.z) < l.r && (!l.under || w.pos.y < WL - 1.4)) {
-        this.found.add(l.name); this.say(`${l.say} +${R.D.xp.findPlace} XP`, 3800); this.deed('findPlace', l.name); break; }
+        this.found.add(l.name); this.say(`${l.say} +${R.D.xp.findPlace} XP`, 3800); this.deed('findPlace', l.name); if (l.under) this.ev('villageFound', { name: l.name }); break; }
       for (const f of this.finds) if (f.under && !this.taken.has(f) && !this.canDive() && hypot(w.pos.x - f.x, w.pos.z - f.z) < 6 && (!f.hintT || S.t - f.hintT > 12)) { f.hintT = S.t; this.say(FINDS.lines.under, 3600); this.events.push({ t: S.t, what: 'under', id: f.id }); }
-      const n = S.talking || (this.fight && this.fight.open) || this.ui.gear.isOpen() ? null : this.nearest(); this.lastNear = n;
+      const n = S.talking || (this.fight && this.fight.open) || this.ui.gear.isOpen() || (this.cast && this.cast.rite.open) ? null : this.nearest(); this.lastNear = n;
+      if (n && n.what === 'rite' && !this.ritePrompted) { this.ritePrompted = true; this.ev('stonesPrompt'); this.cast.rite.greet(); } else if (!n || n.what !== 'rite') this.ritePrompted = false;      // (stage B: once each time she walks up)
       this.ui.prompt(this.label(n), () => this.act(this.lastNear));
       const g = this.great, dg = hypot(w.pos.x - g.x, w.pos.z - g.z);
       if (!this.told.island && dg < 80) { this.told.island = 1; this.say(FINDS.lines.islandNear, 3800); }
@@ -543,6 +548,7 @@ export class MereGrowth {
   quickLevel() {
     const s = this.st, plan = FINDS.testPlan[String(s.level + 1)];
     if (s.level + 1 > A.topLevel(s)) {
+      this.quickRites();      // (stage B: the great altar asks for the Rite of the Still Mere)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }
@@ -555,15 +561,23 @@ export class MereGrowth {
     const r = A.setPlan(s, site.id); if (!r.ok) { console.warn(r.problems); return false; }
     this.shownAt = null; this.showSet(site); return true;
   }
+  // for testing: the great altar's rites done at once, as solving them would (the spell to both for good, the rite's XP)
+  quickRites() {
+    const want = ((R.D.levels.greatAltars[LAND] || {}).asks || {}).rites || [];
+    for (const k of want) { if ((this.st.rites || []).includes(k)) continue;
+      this.st.rites = [...(this.st.rites || []), k]; const id = Object.keys(R.D.abilities).find(i => R.D.abilities[i].rite === k);
+      for (const w of ['io', 'kore']) if (id && !this.st.witches[w].learned.includes(id)) this.st.witches[w].learned.push(id);
+      this.deed('solveRite', k); this.events.push({ t: this.p.S.t, what: 'rite', kind: k, spell: id, quick: true }); }
+  }
   panelBox() {
     const d = document.createElement('div');
-    d.innerHTML = `<h4 style="margin:12px 0 4px;color:#f0c97a">Growing (Mirrormere, stage A)</h4><div class="note" id="tpGrow"></div>
+    d.innerHTML = `<h4 style="margin:12px 0 4px;color:#f0c97a">Growing (Mirrormere, stages A and B)</h4><div class="note" id="tpGrow"></div>
       <div class="row" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button data-g="xp20" style="flex:1 1 26%">+20 XP</button><button data-g="xp60" style="flex:1 1 26%">+60 XP</button><button data-g="xp200" style="flex:1 1 26%">+200 XP</button>
-      <button data-g="have" style="flex:1 1 45%;white-space:normal">Carry everything</button><button data-g="level" style="flex:1 1 45%;white-space:normal">Next level now</button>
+      <button data-g="have" style="flex:1 1 45%;white-space:normal">Carry everything</button><button data-g="rite" style="flex:1 1 45%;white-space:normal">The rite done (Reedbreath)</button><button data-g="level" style="flex:1 1 45%;white-space:normal">Next level now</button>
       <button data-g="over" style="flex:1 1 100%;white-space:normal">Start over (forget what was saved)</button></div>`;
     const paint = () => { const s = this.st, b = A.barOf(s); d.querySelector('#tpGrow').textContent = `Level ${s.level} · ${s.xp} XP · ${b.stopped ? 'bar stopped' : `next level at ${b.to} XP`} · places found ${this.found.size} of ${this.places.length} · camp altars raised ${this.sites.filter(o => o.kind === 'lesser' && o.raised).length} of 7 · ${this.noSave ? 'not saving' : `saved ${this.saves} times`}`; };
     d.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g;
-      if (g.startsWith('xp')) this.deed(+g.slice(2), 'test panel'); else if (g === 'have') this.haveAll(); else if (g === 'level') this.quickLevel(); else if (g === 'over') this.startOver(); paint(); });
+      if (g.startsWith('xp')) this.deed(+g.slice(2), 'test panel'); else if (g === 'have') this.haveAll(); else if (g === 'rite') this.quickRites(); else if (g === 'level') this.quickLevel(); else if (g === 'over') this.startOver(); paint(); });
     setInterval(paint, 1000); paint();
     return d;
   }

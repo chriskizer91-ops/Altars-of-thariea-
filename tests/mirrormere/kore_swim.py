@@ -6,13 +6,13 @@ Kore following by the page's own follower; and the start-to-island swim, with wh
 On the Phone setting (412 x 915, touch), as the coordinator's check was. Pass: Kore within 16 m of Io at the end of every
 crossing (the coordinator's 13 good crossings ended 3 to 16 m behind), never more than 30 m behind once Io has been
 swimming 6 s, and in the water (not on the shore) 14 s after Io swam off.
-  python3 -I tests/mirrormere/kore_swim.py      writes tests/mirrormere/results-kore-swim-3a.json"""
+  python3 -I tests/mirrormere/kore_swim.py      writes tests/mirrormere/results-kore-swim-3b.json (stage A's run: -3a)"""
 import json, math, os, re, sys
 sys.dont_write_bytecode = True
 T = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, T)
 from drive import Mere
-OUT = os.path.join(T, 'results-kore-swim-3a.json')
+OUT = os.path.join(T, 'results-kore-swim-3b.json')      # (stage B: stage A's -3a file is left as it was)
 # checks.py's walker, with Kore's distance measured every step
 WALK = r'''([tx, tz, maxS]) => { const M = __M(), p = M.player, a = M.ally, W = M.world; M.S.noDraw = true; let t = 0, hopT = 0, hops = 0, swam = 0, swimFrom = null, worst = 0, worstAfter6 = 0, samples = [];
   const recent = [], deep = (x, z) => W.h(x, z) < W.wlAt(x, z) - 0.9;
