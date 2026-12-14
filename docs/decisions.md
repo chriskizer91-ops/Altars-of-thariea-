@@ -5,6 +5,10 @@ proposal, not a decision, and does not belong here.
 
 ## December 14, 2026
 
+- **Building starts again: finish the whole game (12:40 his time, 18:40 UTC).** "Ok altars of thariea I want to see if
+  you can finish it completely" (The thread session reads this as the end of the morning's pause and as his test of how
+  far Claude can carry the game: every land, the Heartisle's final fight, and one game from start to end. The plan and
+  the brief for builders are `docs/plans/finish-the-game.md`. Work goes on the branch `claude/finish-altars`, not `main`.)
 - **A pause in building, to work out the story (06:39).** After stage B and the lake bed pass were sent: "I think we
   come to a pause point I think working out every single story beat the way that I want it because I think the next
   AI model is about to come out and it can build all of this looking better fast so how much decision-wise do we have
