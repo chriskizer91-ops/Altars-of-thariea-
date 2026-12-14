@@ -1,4 +1,4 @@
-// Builds the Red Mesas (Chapter IX, "The Third Sun"), steps 1 to 3: one self-contained page, build/mesas.html (opens offline,
+// Builds the Red Mesas (Chapter IX, "The Third Sun"), steps 1 to 4: one self-contained page, build/mesas.html (opens offline,
 // nothing fetched).
 //   sh tools/home-isle/setup.sh                  (once: gets the work folder ready; the same work folder as Home Isle's)
 //   python3 -I tools/mesas/cut_mesas.py           (only if the cut changes: writes game/mesas/mesas_data.js)
@@ -18,6 +18,10 @@ import { fileURLToPath } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..');
+// step 4 (Dec 14): the creatures session's Red Mesas models, their pictures packed smaller once (tools/mesas/slim_creatures.py)
+const CGEN = '/home/claude/work/mesas/gen/creatures';
+if (!fs.existsSync(path.join(CGEN, 'mesas', 'sundisc.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
 const SHARED = path.join(REPO, 'game', 'shared'), LAND = path.join(REPO, 'game', 'mesas');
 const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
@@ -71,7 +75,8 @@ export const plugin = {      // (exported for tests/mesas/play_test.mjs, which b
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), landCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: the Red Mesas' own animals and Gnaw props, slim; every other land's left out)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4: the M7 creatures, Christopher's home-valley models and other lands' reuses of them, are not on the mesas: the Forge-Spark is baked in its own data file)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; the mesas' own comes with the place, regions/places/mesas.js)
   },
 };

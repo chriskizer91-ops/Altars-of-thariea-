@@ -1,0 +1,618 @@
+{
+ "when": "2026-12-14T21:12:26.542Z",
+ "pass": 47,
+ "of": 47,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on dry ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 16
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the dead-lamp-and-lamp-hook model (one shows the lamp, one the hook)",
+   "ok": true,
+   "got": [
+    [
+     "snarlFen",
+     "dead lamp"
+    ],
+    [
+     "snarlFen",
+     "lamp-hook"
+    ]
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 1,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 732.44055
+    },
+    {
+     "closed": false,
+     "at": 759.347715
+    },
+    {
+     "closed": true,
+     "at": 869.553003
+    },
+    {
+     "closed": false,
+     "at": 874.537541
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player at level 7)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its deed (cutSnarl each)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "xp0": 820,
+    "xp": 820
+   }
+  },
+  {
+   "what": "snarls: the lines say what each dropped (its dead lamp, its lamp-hook)",
+   "ok": true,
+   "got": [
+    "2 snarls!",
+    "Its dead lamp drops, ordinary again. +8 XP",
+    "Its lamp-hook drops, ordinary again. +8 XP",
+    "The snarls are cut loose."
+   ]
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the foes are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 1,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm), and the game is saved",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 997,
+    "taps": 7
+   }
+  },
+  {
+   "what": "walker: one pole-walker, the polewalker model, standing idle",
+   "ok": true,
+   "got": [
+    [
+     "poleWalker",
+     "polewalker",
+     [
+      "idle",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "attack",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "attack",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "flinch",
+      "attack",
+      "flinch",
+      "flinch",
+      "flinch",
+      "cutloose"
+     ]
+    ]
+   ]
+  },
+  {
+   "what": "walker: it has three stilts (the threads rule)",
+   "ok": true,
+   "got": {
+    "threads": 3
+   }
+  },
+  {
+   "what": "walker: her menu has Run (not a gate) and no great ritual (only at the Lantern Choir)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "walker: the careful player wears a stilt down, it frays, Blade snaps it; it topples when all three are cut",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "threads": 3
+   }
+  },
+  {
+   "what": "walker: worth two cutSnarl deeds (bog_fights.json xpTimes 2)",
+   "ok": true,
+   "got": [
+    "cutSnarl",
+    "cutSnarl"
+   ]
+  },
+  {
+   "what": "walker: the stilt lines are said (frays: Blade; snaps: how many left; the last: it topples)",
+   "ok": true,
+   "got": [
+    "A pole-walker!",
+    "A stilt frays: cut it with Blade!",
+    "A stilt snaps: 2 of 3 left",
+    "A stilt frays: cut it with Blade!",
+    "A stilt snaps: 1 of 3 left",
+    "A stilt frays: cut it with Blade!",
+    "The last stilt snaps. It topples.",
+    "The pole topples, only a pole again. +16 XP",
+    "The pole-walker is cut loose."
+   ]
+  },
+  {
+   "what": "walker with a snarl: two foes, the pole-walker and one snarl",
+   "ok": true,
+   "got": [
+    "poleWalker",
+    "snarlFen"
+   ]
+  },
+  {
+   "what": "walker: the runner ends it (fled, won or lost) and the page closes",
+   "ok": true,
+   "got": "fled"
+  },
+  {
+   "what": "encounter: walking on open ground far from the water, a fight comes, and it is snarls",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFen",
+       "snarlFen"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: pole-walkers only near the black water (about 35% of fights there, none far from it)",
+   "ok": true,
+   "got": {
+    "far": 0,
+    "near": 153
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFen",
+       "snarlFen"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none in the dark heart (the Choir is its fight)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFen",
+       "snarlFen"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFen",
+       "snarlFen"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "choir: it hangs asleep over the black water behind the altar, 46 m from the middle",
+   "ok": true,
+   "got": {
+    "state": "hang",
+    "x": -46,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "choir: asleep, it is not met (no picker) even close by on the island",
+   "ok": true,
+   "got": {
+    "state": "hang",
+    "x": -46,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "choir: the page hooked Old Gulp's calming to it",
+   "ok": true,
+   "got": "function"
+  },
+  {
+   "what": "choir: Old Gulp calmed: it wakes, with Eleven Altars' line (\"every stolen lamp turns to look\")",
+   "ok": true,
+   "got": {
+    "state": "waking",
+    "said": [
+     "Over the black water, every stolen lamp turns to look. The Lantern Choir wakes.",
+     "The Lantern Choir comes apart. Its lamps drop into the water still burning, and the web over the dark heart falls."
+    ]
+   }
+  },
+  {
+   "what": "choir: after its hum it is awake, waiting over the water (the page never runs its real-time fight)",
+   "ok": true,
+   "got": "awake"
+  },
+  {
+   "what": "gate: below level 7 it is not met; a line says to come back at level 7, once",
+   "ok": true,
+   "got": [
+    "Over the black water, every stolen lamp turns to look. The Lantern Choir wakes.",
+    "The Lantern Choir hums over the black water, too strong for you yet. Come back at level 7."
+   ]
+  },
+  {
+   "what": "gate: at level 7, on the island within 40 m of it, the \"How hard?\" card shows",
+   "ok": true,
+   "got": {
+    "state": "awake",
+    "x": -46,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: the card names the Lantern Choir and offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap)",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Lantern Choir · in three parts</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b"
+  },
+  {
+   "what": "gate: Not yet: it hangs back over the water and waits until they have been away",
+   "ok": true,
+   "got": {
+    "state": "awake",
+    "x": -46,
+    "z": 0,
+    "spent": true
+   }
+  },
+  {
+   "what": "gate: it is not met again while they stay",
+   "ok": true,
+   "got": {
+    "state": "awake",
+    "x": -46,
+    "z": 0,
+    "spent": true
+   }
+  },
+  {
+   "what": "gate: after going away and coming back, the card shows again",
+   "ok": true,
+   "got": {
+    "state": "awake",
+    "x": -46,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: Medium chosen: one fight, the Lantern Choir, no Run, a great ritual on her menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "choir",
+      "name": "The Lantern Choir",
+      "hp": 3720,
+      "max": 3720,
+      "part": "rim"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.78,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.61,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -20,
+        0
+       ],
+       "walked": 0,
+       "t": 10.099999999999975,
+       "result": "won"
+      }
+     ]
+    },
+    "choir": {
+     "state": "staged",
+     "x": -44,
+     "z": 0,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 20,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand on dry ground on the peat island, the Choir over the black water in front of them",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": -20,
+     "y": 0.6,
+     "z": 0
+    },
+    "foe": {
+     "x": -44,
+     "y": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the first line is Eleven Altars' (\"Cut the strings with your blades\")",
+   "ok": true,
+   "got": "Its lamps hang on strings of thread. Cut the strings with your blades."
+  },
+  {
+   "what": "gate: the bar over it names the great beastie and the setting",
+   "ok": true,
+   "got": "The great beastie · Medium"
+  },
+  {
+   "what": "gate won: the Choir is cut loose, Medium kept for the journey, saved, Eleven Altars' line",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "choir": "medium"
+    },
+    "choir": "cut"
+   }
+  },
+  {
+   "what": "gate won: the web over the dark heart falls",
+   "ok": true,
+   "got": 1
+  },
+  {
+   "what": "gate won: its three parts were cut in order (lamp-strings, spokes, heart) and it gave 3 times cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "spokes",
+     "heart"
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "gate won: it is gone, and never met again",
+   "ok": true,
+   "got": "gone"
+  },
+  {
+   "what": "gate: result with the careful player at L7best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won"
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the card shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Lantern Choir · in three parts</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: heal w"
+  },
+  {
+   "what": "saved: with the Choir cut loose it is gone and never met",
+   "ok": true,
+   "got": "gone"
+  },
+  {
+   "what": "saved: with Old Gulp calmed in the save, the Choir is awake at once (no second wake line)",
+   "ok": true,
+   "got": {
+    "state": "awake",
+    "said": []
+   }
+  }
+ ]
+}

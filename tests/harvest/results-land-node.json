@@ -1,6 +1,6 @@
 {
- "when": "2026-12-14T19:43:43.373Z",
- "buildSeconds": 1.794,
+ "when": "2026-12-14T21:27:32.571Z",
+ "buildSeconds": 2.366,
  "frame": 1013.33,
  "deep": 251.19,
  "middle": {
@@ -301,12 +301,8 @@
   "reed": 3214,
   "c_oak0": 320,
   "c_oak1": 348,
-  "c_fir0": 0,
-  "c_fir1": 0,
   "c_birch0": 109,
   "c_birch1": 102,
-  "c_thorn0": 0,
-  "c_thorn1": 0,
   "wheat": 1088,
   "corn": 1161,
   "hedgerow": 218,

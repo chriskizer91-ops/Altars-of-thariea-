@@ -1,0 +1,451 @@
+{
+ "_about": "The Heartwood's fight targets (Dec 14, PROPOSALS for Christopher to change), Bogmire's kinds of target (docs/balance/bogmire-targets.json, which are Mirrormere's) for the wood's fights: the random ones (snarls everywhere, Rotwardens in the walled town) and the gate (the Knell, alone: the level plan names no sub-bosses for the Heartwood). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A8 (arriving), L9 (the quick way at level 9), L9best (everything, at level 9). Easy nearly always won; Medium won by most careful players; Hard a real test; Crazy rarely won (about 1 in 5 careful typical-kit players, more with the best kit). Checked by: node tests/heartwood/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls (levels 8 and 9): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A8",
+    "L9"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 10 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A8",
+    "L9"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 20 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A8",
+    "L9"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "warden-safe",
+   "words": "A Rotwarden in the town: the card-follower and the careful player always win, at worst 5 to 35% down.",
+   "fights": [
+    "warden"
+   ],
+   "kits": [
+    "A8",
+    "L9"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    5,
+    35
+   ]
+  },
+  {
+   "id": "warden-safe-2",
+   "words": "A Rotwarden with a snarl (the hardest random fight): always won, at worst 15 to 55% down.",
+   "fights": [
+    "wardenSnarl"
+   ],
+   "kits": [
+    "A8",
+    "L9"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    15,
+    55
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the wood gives: the card-follower and the careful player always win (no band: by then they are meant to be easy, the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "warden",
+    "wardenSnarl"
+   ],
+   "kits": [
+    "L9best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too (as on Mirrormere).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A8"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "warden-spells",
+   "words": "A Rotwarden: the one-spell player pays for it (spells only scratch it): it wins less than the card-follower, or is further down when it wins.",
+   "fights": [
+    "warden"
+   ],
+   "kits": [
+    "A8"
+   ],
+   "testers": [
+    "oneSpell"
+   ],
+   "paysMoreThan": "cards"
+  },
+  {
+   "id": "snarls-random",
+   "words": "The random tapper sometimes loses to three snarls on arrival (it runs from most fights, so it loses few).",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A8"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.005
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "warden",
+    "wardenSnarl"
+   ],
+   "kits": [
+    "A8"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "The Knell on Easy: the careful player always wins, at worst about 25 to 55% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    55
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "On Easy: the card-follower always wins, at worst about 25 to 65% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    65
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "On Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "On Medium: the card-follower and the careful player win at least 19 in 20, at worst about 45 to 72% down (Mirrormere's band is 45 to 70 for three fights with a breath between; the Knell is one long fight with none).",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    45,
+    72
+   ]
+  },
+  {
+   "id": "medium-careless",
+   "words": "On Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L9"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "On Medium: the random tapper wins less than about 1 in 4 with the typical kit.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L9"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "On Hard: the careful player wins at least about 2 in 3 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L9"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.65
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least 4 in 5)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L9best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "hard-cards",
+   "words": "On Hard: the card-follower wins only about a third to three quarters of the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L9"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.3,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "On Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-typical",
+   "words": "On Crazy, typical kit: the careful player wins only about 1 in 5 (10 to 30 in 100).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L9"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.1,
+   "winAtMost": 0.3
+  },
+  {
+   "id": "crazy-best",
+   "words": "On Crazy, best kit: more wins than with the typical kit, at least 5 in 100 more (exploring matters; Mirrormere's and Bogmire's target is 10 in 100, but the wood's extra finds add little in a fight: the Bell Bangle's Bellringer and about 6 more light, so the best kit is close to the typical one here: a call he can overrule).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L9best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanKit": "L9",
+   "by": 0.05
+  },
+  {
+   "id": "crazy-cards",
+   "words": "On Crazy: the card-follower wins rarely (under about 1 in 3).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.3
+  },
+  {
+   "id": "gate-blade",
+   "words": "Every setting: the Blade masher never wins (the wrap round the bell and its heart barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Every setting: the one-spell player never wins (its roots and its heart barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "Every setting: nobody cuts the Knell loose in fewer than about 16 turns.",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L9",
+    "L9best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 16
+  }
+ ]
+}

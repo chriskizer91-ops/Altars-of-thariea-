@@ -1,0 +1,554 @@
+{
+ "when": "2026-12-14T22:18:13.049Z",
+ "pass": 37,
+ "of": 37,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on good ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 21
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the icicles-and-bell model (one shows the icicles, one the bell)",
+   "ok": true,
+   "got": [
+    [
+     true,
+     false
+    ],
+    [
+     false,
+     true
+    ]
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 10,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the whiteout is held thin while it lasts (15%), the world held (S.hold), the iris closed and opened",
+   "ok": true,
+   "got": {
+    "cap": 0.15,
+    "iris": [
+     {
+      "closed": true,
+      "at": 347.295861
+     },
+     {
+      "closed": false,
+      "at": 374.331008
+     },
+     {
+      "closed": true,
+      "at": 498.423326
+     },
+     {
+      "closed": false,
+      "at": 503.288363
+     }
+    ]
+   }
+  },
+  {
+   "what": "snarls: it ends, won (the cards player, arriving at level 15)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its XP (cutSnarl each)",
+   "ok": true,
+   "got": [
+    "cutSnarl",
+    "cutSnarl"
+   ]
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the whiteout as it was, the world runs again, the foes gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 10,
+     "z": 300
+    },
+    "cap": null,
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm), and the game is saved",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 997,
+    "taps": 7
+   }
+  },
+  {
+   "what": "wraith: near a crevasse bridge a fight may be a rime wraith (half of them); away from the bridges only snarls",
+   "ok": true,
+   "got": {
+    "kind": "wraith",
+    "far": "snarls"
+   }
+  },
+  {
+   "what": "wraith: one rime wraith (the bridges' own row), its model rises, standing further off than a snarl",
+   "ok": true,
+   "got": {
+    "key": "rimeWraithBridge",
+    "moves": [
+     "rise",
+     "attack",
+     "attack",
+     "attack",
+     "cutloose"
+    ],
+    "d": 9.178235124467015
+   }
+  },
+  {
+   "what": "wraith: Ember-in-Hand is on her menu and may be cast at a rime wraith; Toll is not (not in fights); Run is; no great ritual",
+   "ok": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "galeKnot",
+    "rimebite",
+    "undertow",
+    "emberInHand",
+    "lanternSight(no)",
+    "moonstep(no)",
+    "reedbreath(no)",
+    "starfold(no)",
+    "threadbridge(no)",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "wraith: it ends (the careful player, everything found), won",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "wraith: Ember-in-Hand tapped held the cold off (its warmth halved the blows that came while it held), the wraith's threads cut, it gave cutEntity",
+   "ok": true,
+   "got": {
+    "ember": 3,
+    "threads": 4,
+    "deeds": [
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "encounter: walking on the open snow far from everything, a fight comes (snarls, away from the bridges)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFrost",
+       "snarlFrost"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFrost",
+       "snarlFrost"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none on the gate's own ground (within 70 m of the ice town's middle) while the Orrery turns",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFrost",
+       "snarlFrost"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFrost",
+       "snarlFrost"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "gate: the Rime Orrery turns 40 m over the ice town",
+   "ok": true,
+   "got": {
+    "state": "up",
+    "x": 0,
+    "y": 50,
+    "z": 0,
+    "spent": false,
+    "notReady": "ember"
+   }
+  },
+  {
+   "what": "gate: arriving (level 15, no Ember-in-Hand yet) it does not come down; it says why, once (the rite first)",
+   "ok": true,
+   "got": {
+    "said": [
+     "Over the ice town the Rime Orrery turns in its wheel of whiteout, its threads hanging to the snow.",
+     "Both witches must know Ember-in-Hand to face the Rime Orrery: its rings are thawed with it."
+    ],
+    "why": "ember"
+   }
+  },
+  {
+   "what": "gate: with the rite done, within 60 m of the town it comes down (\"The Rime Orrery comes down out of the whiteout.\"), then the picker shows",
+   "ok": true,
+   "got": {
+    "picking": true,
+    "said": [
+     "Over the ice town the Rime Orrery turns in its wheel of whiteout, its threads hanging to the snow.",
+     "The Rime Orrery comes down out of the whiteout.",
+     "The Rime Orrery comes down out of the whiteout.",
+     "The Rime Orrery falls into the snow. The rime melts: it is only an orrery."
+    ]
+   }
+  },
+  {
+   "what": "gate: the picker names the Rime Orrery and its two rime wraiths, offers Easy, Medium, Hard, Crazy and Not yet, Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Rime Orrery · two rime wraiths first</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  cla"
+  },
+  {
+   "what": "gate: Not yet: it rises back over the town and waits until they have been away",
+   "ok": true,
+   "got": {
+    "state": "up",
+    "x": 0,
+    "y": 50,
+    "z": 0,
+    "spent": true,
+    "notReady": null
+   }
+  },
+  {
+   "what": "gate: it does not come down again while they stay",
+   "ok": true,
+   "got": {
+    "state": "up",
+    "x": 0,
+    "y": 51,
+    "z": 0,
+    "spent": true,
+    "notReady": null
+   }
+  },
+  {
+   "what": "gate: after going away and coming back, it comes down again",
+   "ok": true,
+   "got": {
+    "state": "up",
+    "x": 0,
+    "y": 51,
+    "z": 0,
+    "spent": false,
+    "notReady": null
+   }
+  },
+  {
+   "what": "gate: Easy chosen: the gate opens in the town, a rime wraith first, no Run on the menu, the whiteout held thin",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "easy",
+    "gate": {
+     "i": 0,
+     "setting": "easy"
+    },
+    "foes": [
+     {
+      "key": "rimeWraith",
+      "name": "Rime wraith",
+      "hp": 1200,
+      "max": 1200,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.66,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.76,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -50,
+        0
+       ],
+       "walked": 0,
+       "t": 2.1000000000000023,
+       "result": "won"
+      }
+     ]
+    },
+    "ember": null,
+    "orrery": {
+     "state": "up",
+     "x": 0,
+     "y": 51,
+     "z": 0,
+     "spent": false,
+     "notReady": null
+    },
+    "cut": false,
+    "stage": {
+     "moved": 8,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand 8 m out from the town's middle, facing it; the wraith in front of them; the Orrery waits out of sight",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": -50,
+     "y": 10,
+     "z": 0
+    },
+    "foe": {
+     "x": 1,
+     "y": 10,
+     "z": 0
+    },
+    "orrery": false
+   }
+  },
+  {
+   "what": "gate: its stages come in order (a rime wraith, the rime wraith of the crown, the Rime Orrery) as far as the witches got",
+   "ok": true,
+   "got": [
+    "rimeWraith",
+    "rimeWraithCrown",
+    "rimeOrrery"
+   ]
+  },
+  {
+   "what": "gate won: the Rime Orrery is cut loose, falls into the snow, Easy kept for the journey, saved, its line said",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "rimeOrrery": "easy"
+    },
+    "state": "fallen"
+   }
+  },
+  {
+   "what": "gate won: the Orrery's three parts in order (frozen rings, binding threads, brass sun), 3 times cutEntity for it",
+   "ok": true,
+   "got": {
+    "parts": [
+     "threads",
+     "heart"
+    ],
+    "cuts": [
+     1,
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "what": "gate won: Ember-in-Hand was cast in the gate (the rings thaw with it)",
+   "ok": true,
+   "got": 6
+  },
+  {
+   "what": "gate won: when the Orrery Freezes, its own Freeze move plays (every 6th of its turns on Easy)",
+   "ok": true,
+   "got": {
+    "freezes": 0,
+    "moves": [
+     "idle",
+     "rise",
+     "flinch",
+     "attack",
+     "cutloose"
+    ]
+   }
+  },
+  {
+   "what": "gate won: it lies in the snow, never comes down again; the whiteout back as it was",
+   "ok": true,
+   "got": {
+    "state": "fallen",
+    "cap": null
+   }
+  },
+  {
+   "what": "gate: result with the careful player at F15 on Easy",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "stages": [
+     "rimeWraith",
+     "rimeWraithCrown",
+     "rimeOrrery"
+    ]
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Rime Orrery · two rime wraiths first</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: "
+  },
+  {
+   "what": "saved: with the Rime Orrery cut loose it lies in the snow in the town and never comes down",
+   "ok": true,
+   "got": {
+    "state": "fallen",
+    "x": -38,
+    "y": 10,
+    "z": 0,
+    "spent": false,
+    "notReady": null
+   }
+  }
+ ]
+}

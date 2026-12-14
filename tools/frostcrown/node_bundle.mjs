@@ -36,7 +36,8 @@ export async function bundleForNode(contents, name, extraPlugins = []) {
         return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
       });
       const stub = (c) => ({ contents: c, loader: 'js' });
-      b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+      b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const m = a.path.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/), q = m && path.join(GEN, 'creatures', m[1]); return q && fs.existsSync(q) ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: the peaks' own animals and Gnaw, slim, as the page has them)
+      b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4: the M7 creatures, the home valley's models, are not on the peaks: none of its animals is one; Mirrormere's)
       b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));
     },
   };

@@ -38,8 +38,14 @@ with Fen('laptop', (960, 540)) as m:
     C('at the surface the drowned thickets keep her out of the dark heart (held 50 m or more from its middle)', d > 49, {'walk': w, 'from_middle': d})
     hut = next((p for p in L if p['kind'] == 'huts'), None)
     if hut:
-        m.park(hut['x'] + 12, hut['z'], -1.5708); m.run(5); m.js(WALK, [hut['x'], hut['z'], 6, 0.2])
-        d = m.js('([x, z]) => Math.hypot(__M().player.pos.x - x, __M().player.pos.z - z)', [hut['x'], hut['z']])
+        # (wave 2: the place's middle is the open ground between Eleven Altars' two huts (landmarks.js huts: one at (-3, 0), one at
+        # (3.6, 1.2) in the place's own turn), so she is walked at the first hut's middle from behind its solid back wall)
+        Hu = m.js('() => { const h = __M().marks.P.huts; return [h.x, h.z, h.yaw || 0]; }')
+        import math
+        rot = lambda lx, lz: (Hu[0] + lx * math.cos(Hu[2]) + lz * math.sin(Hu[2]), Hu[1] - lx * math.sin(Hu[2]) + lz * math.cos(Hu[2]))
+        hc, back = rot(-3, 0), rot(-3, -12)
+        m.park(back[0], back[1], math.atan2(hc[0] - back[0], hc[1] - back[1])); m.run(5); m.js(WALK, [hc[0], hc[1], 6, 0.2])
+        d = m.js('([x, z]) => Math.hypot(__M().player.pos.x - x, __M().player.pos.z - z)', list(hc))
         C('walking straight at a stilt hut for 6 s she ends outside it (or up on its deck)', d > 1.0 or m.js('() => __M().player.pos.y') > hut['ground'] + 1, d)
     C('no page errors', not m.errors, m.errors[:5])
 results('places', {**C.out(), **R}); print('passed', C.out()['passed'], 'of', C.out()['of'])

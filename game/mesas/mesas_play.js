@@ -1,12 +1,13 @@
-// The Red Mesas, Chapter IX "The Third Sun", steps 1 to 3 (Altars of Thariea, Dec 14, 2026): the land to walk, the places at
+// The Red Mesas, Chapter IX "The Third Sun", steps 1 to 4 (Altars of Thariea, Dec 14, 2026): the land to walk, the places at
 // full size, and growing (levels 16 and 17, the Rite of Echoes, Stonesong, the great altar giving level 18).
 // Christopher: "Ok altars of thariea I want to see if you can finish it completely".
 //
 // Made from Mirrormere's page as it is today (game/mirrormere/mere_play.js, itself made from Home Isle's): both full-size
 // witches, swap, follow, walk, run, jump, glide, Moonleap, dash, Talk, the one wind with its gusts, the hidden test panel,
 // the frame cap, the growing, casting and the lessons, all as there. What is the Red Mesas' own is marked "Altars (mesas):".
-// Left out (step 4): the animals and the fights; their slots stay empty (beasts, fight), and the Third Sun's spot is only
-// marked (mesas_layout.js THIRD_SUN). There is no water to swim in here; Mirrormere's swimming code is kept and never holds
+// Step 4 (Dec 14): the animals cursed and calmed (mesas_beasts.js, Old Shellback on the plain), staged fights (snarls and
+// mirror husks at random) and the Third Sun over its spot on the temple mesa (mesas_fight.js).
+// There is no water to swim in here; Mirrormere's swimming code is kept and never holds
 // (the lowest canyon floor stands about 16 m over the water level).
 //   ?preset=phone|laptop|ultra   start at once on that setting (also #auto-phone etc., as play.js)
 //   ?grass=old                   the meadow's step 1 grass (twice the blades)
@@ -40,6 +41,8 @@ import { MesasMarks } from './mesas_marks.js';      // Altars (mesas, step 2): t
 import { MesasGrowth } from './mesas_growth.js';      // Altars (mesas, step 3): the growing
 import { MesasCast } from './mesas_cast.js';          // Altars (mesas, step 3): casting, Stonesong, Brass Flare, the Rite of Echoes
 import { MesasLessons } from './mesas_lessons.js';      // Altars (mesas, step 3): the lessons
+import { MesasBeasts } from './mesas_beasts.js';      // Altars (mesas, step 4): the animals, cursed and calmed
+import { MesasFight } from './mesas_fight.js';      // Altars (mesas, step 4): staged fights and the Third Sun
 import { Journey } from '../shared/journey.js';      // Altars (the journey, Dec 14): the chapter's title card    // Altars (Mirrormere, step 3 stage C): the lessons (Home Isle's runner, with Mirrormere's list)
 
 const $ = s => document.querySelector(s);
@@ -146,6 +149,21 @@ async function start(preset) {
   // tests only with &lessons, so the earlier tests run as they were written)
   lessons = growth.lessons = new MesasLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
+  // Altars (mesas, step 4): the animals (on for players; in the tests only with &creatures), as Mirrormere's mere_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    beasts = growth.beasts = cast.beasts = new MesasBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (mesas, step 4): staged fights (snarls and mirror husks at random) and the gate (the Third Sun); in the tests only
+  // with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    fight = growth.fight = new MesasFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -163,7 +181,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Red Mesas test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (Mirrormere, step 3 stage A): the growing switches

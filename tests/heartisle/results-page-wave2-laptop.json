@@ -1,0 +1,267 @@
+{
+ "setting": "laptop",
+ "checks": [
+  {
+   "name": "1. opens: no page errors, no requests to the internet",
+   "pass": true,
+   "got": {
+    "errors": [],
+    "requests": [],
+    "load_s": 14.0
+   }
+  },
+  {
+   "name": "1. both witches on the ground at the start",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "2. arriving at level 20",
+   "pass": true,
+   "got": {
+    "level": 20,
+    "xp": 620,
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "lit": 0,
+    "inRoom": false,
+    "y": 14.81
+   }
+  },
+  {
+   "name": "2. the chapter card was shown (Chapter XI)",
+   "pass": false,
+   "got": null
+  },
+  {
+   "name": "9. a lesson card shows",
+   "pass": false,
+   "got": null
+  },
+  {
+   "name": "3. at the greatest altar: it stands dark and names the rite",
+   "pass": true,
+   "got": "The greatest altar stands dark. Still to do: the Rite of Ten Roots. The Cold Heart still gnaws at the root under the keep."
+  },
+  {
+   "name": "4. tower 0: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 1
+   }
+  },
+  {
+   "name": "4. tower 1: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 2
+   }
+  },
+  {
+   "name": "4. tower 2: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 3
+   }
+  },
+  {
+   "name": "4. tower 3: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 4
+   }
+  },
+  {
+   "name": "4. tower 4: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 5
+   }
+  },
+  {
+   "name": "4. tower 5: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 6
+   }
+  },
+  {
+   "name": "4. tower 6: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 7
+   }
+  },
+  {
+   "name": "4. tower 7: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 8
+   }
+  },
+  {
+   "name": "4. tower 8: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 9
+   }
+  },
+  {
+   "name": "4. tower 9: \"Light the tower\", lit",
+   "pass": true,
+   "got": {
+    "prompt": "Light the tower",
+    "lit": 10
+   }
+  },
+  {
+   "name": "4. the Rite of Ten Roots done (+30 XP to learning)",
+   "pass": true,
+   "got": {
+    "level": 20,
+    "xp": 620,
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "tenroots"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "lit": 10,
+    "inRoom": false,
+    "y": 43.58
+   }
+  },
+  {
+   "name": "5. step 4: before the Cold Heart is cut loose the greatest altar waits for it",
+   "pass": true,
+   "got": [
+    {
+     "what": "coldHeart",
+     "line": "The Cold Heart still gnaws at the root under the keep."
+    }
+   ]
+  },
+  {
+   "name": "5. the greatest altar can be lit",
+   "pass": true,
+   "got": "Light the great altar"
+  },
+  {
+   "name": "5. lit: the ending card",
+   "pass": false,
+   "got": null
+  },
+  {
+   "name": "5. the ending's cards end with Stay on the Heartisle, and the game goes on",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "6. the stair down to the room under the keep",
+   "pass": false,
+   "got": {
+    "prompt": "",
+    "level": 20,
+    "xp": 620,
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "tenroots"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "lit": 10,
+    "inRoom": false,
+    "y": 43.64
+   }
+  },
+  {
+   "name": "6. on the room's floor",
+   "pass": false,
+   "got": {
+    "level": 20,
+    "xp": 620,
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "tenroots"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "lit": 10,
+    "inRoom": false,
+    "y": 43.64
+   }
+  },
+  {
+   "name": "7. the Hollow Scythe can be taken in the room",
+   "pass": false,
+   "got": null
+  },
+  {
+   "name": "6. back up the stair",
+   "pass": false,
+   "got": ""
+  },
+  {
+   "name": "7. the First Crescent can be taken in the hall of hats and veils",
+   "pass": false,
+   "got": null
+  },
+  {
+   "name": "8. the current holds a witch far out",
+   "pass": false,
+   "got": 560
+  },
+  {
+   "name": "the whole run: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "shots": [
+  "laptop-01-start.jpg",
+  "laptop-02-gate.jpg",
+  "laptop-03-hall.jpg",
+  "laptop-04-tower-0.jpg",
+  "laptop-04-tower-9.jpg",
+  "laptop-05-lit.jpg",
+  "laptop-06-room.jpg"
+ ],
+ "load_s": 14.0,
+ "when": "2026-12-14 21:49"
+}

@@ -1,5 +1,5 @@
 {
- "_about": "Northwood, step 3 (Dec 14, 2026; made from Mirrormere's mere_lessons.json, the same shape: read its _about there, game/mirrormere/mere_lessons.json): the lessons in Northwood. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/northwood/north_lessons.js with Home Isle's own runner (not changed). Two kinds: 'from' (a Home Isle lesson brought across, its words exactly as Home Isle has them) and Northwood's own (ids starting 'north:'): every sentence in those is NEW, a PROPOSAL, except where '_words' says where it comes from. A lesson done on Home Isle or on Mirrormere in this browser is not taught again (same ids). The new things a player meets here, each with its lesson: the camp altar on the ridge (north:arrive), the dark (north:dark), the bar stopped from the start (north:barStop), the Antler Scythe's weaving (north:antler), the wind on the ridges (north:wind), what the great altar asks (north:stillToDo), the owl perch and its rite (north:perch), Owl's Eye (north:owlsEye), the great altar lit and the way on (north:greatLit, north:wayOut).",
+ "_about": "Northwood, step 3 (Dec 14, 2026; made from Mirrormere's mere_lessons.json, the same shape: read its _about there, game/mirrormere/mere_lessons.json): the lessons in Northwood. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/northwood/north_lessons.js with Home Isle's own runner (not changed). Two kinds: 'from' (a Home Isle lesson brought across, its words exactly as Home Isle has them) and Northwood's own (ids starting 'north:'): every sentence in those is NEW, a PROPOSAL, except where '_words' says where it comes from. A lesson done on Home Isle or on Mirrormere in this browser is not taught again (same ids). The new things a player meets here, each with its lesson: the camp altar on the ridge (north:arrive), the dark (north:dark), the bar stopped from the start (north:barStop), the Antler Scythe's weaving (north:antler), the wind on the ridges (north:wind), what the great altar asks (north:stillToDo), the owl perch and its rite (north:perch), Owl's Eye (north:owlsEye), and from step 4 (Dec 14): Home Isle's six on animals and staged fights (beast, thanks, blade, hurt, fight, bossPick), Nightwing (north:nightwing), Gate 2 (north:gate) and the Bare Crown's parts and fading (north:crown); the great altar lit and the way on (north:greatLit, north:wayOut).",
  "lessons": [
   {
    "from": "move"
@@ -240,6 +240,72 @@
     {
      "say": "Follow a thread: each one stands over a find or a place you have not reached yet.",
      "done": "ok|ev:owlsEyeEnd"
+    }
+   ]
+  },
+  {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "north:nightwing",
+   "title": "Nightwing",
+   "trigger": "ev:nightwingNear",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4): the creatures catalog's own words for her ('the great beast: she sweeps silently out of the dark and is never hurt. Dodge the swoop, hold her, calm her'), as a lesson",
+   "steps": [
+    {
+     "say": "Nightwing is the wood's great beast: she cannot be hurt. Dodge her swoop, then calm her with your spells, as any cursed animal; it takes a while.",
+     "done": "ok|ev:nightwingCalmed"
+    }
+   ]
+  },
+  {
+   "id": "north:gate",
+   "title": "Gate 2",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "Mirrormere's mere:gate with Gate 2's three fights (the catalog's level plan: 'two sub-bosses, then a boss'); the last sentence is new",
+   "steps": [
+    {
+     "say": "Gate 2: the pine wolf pack, the lynx, then the Bare Crown, one after another. There is no running; between them each witch gets a little light back. The wolves and the lynx are cursed animals: you calm them.",
+     "point": "#ffGate",
+     "done": "ok|ev:fightMenu"
+    }
+   ]
+  },
+  {
+   "id": "north:crown",
+   "title": "The Bare Crown",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:crownStage",
+   "_words": "Mirrormere's mere:moonParts with the Bare Crown's three parts (the creatures catalog: 'cut its legs of thread, unweave the knot where its heart would be, banish it'); the second step is new (its 'Fade into the dark'; Eleven Altars' lore: 'fights by lantern and spark until Owl's Eye')",
+   "steps": [
+    {
+     "say": "The Bare Crown is cut loose in three parts: its legs of thread with Blade, the knot where its heart would be with spells, its crown only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:crownPart|ev:fightEnd"
+    },
+    {
+     "say": "Every fourth turn it fades into the dark: then a spell or a blade barely reaches it, so heal or guard. Owl's Eye, once it is hers, sees it still.",
+     "point": "#ffFoes",
+     "done": "ok|ev:crownFade|ev:fightEnd"
     }
    ]
   },

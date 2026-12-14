@@ -199,7 +199,7 @@ export class StormMarks {
   updraft() { return null; }
   update(dt, cam) {
     for (const p of this.pairs) { const d = hypot(cam.x - p.x, cam.z - p.z), far = this.force != null ? this.force > 0 : d > this.farD + p.r; p.g.visible = !this.off; p.near.visible = !far; p.far.visible = far; }
-    if (this.lens) { this.lens.root.visible = !this.off && hypot(cam.x - this.roof.x, cam.z - this.roof.z) < this.cullD; this.lens.update(dt); }
+    if (this.lens) { this.lens.root.visible = !this.off && !this.lensHidden && hypot(cam.x - this.roof.x, cam.z - this.roof.z) < this.cullD; this.lens.update(dt); }
     const g = this.great; if (!g) return; const d = hypot(cam.x - g.x, cam.z - g.z);
     g.model.grp.visible = !this.off && d < this.cullD;
     if (g.model.grp.visible) {

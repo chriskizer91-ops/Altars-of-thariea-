@@ -1,0 +1,75 @@
+{
+ "_about": "The Red Mesas, step 4 (Dec 14, 2026): the land's animals, calmed in real time, never killed (mesas_beasts.js). Eleven Altars' own beast code does the rest unchanged (game/src/chapter/beasts.js: how each kind moves, sees, chases and lunges, its curse), with the Red Mesas' own kinds (mesas_kinds.js: Eleven Altars has no chapter for the mesas) and where they live found from the land (mesas_layout.js beastSites). The numbers here are Mirrormere's (mere_beasts.json, itself Home Isle's) unless they say otherwise.",
+ "keys": [
+  "jackrabbit",
+  "bighorn",
+  "vulture",
+  "rattlesnake",
+  "lizard",
+  "forgespark",
+  "shellback"
+ ],
+ "_keys": "the catalog's Red Mesas beasts (creatures2/catalog.js, '9. The Red Mesas'); Old Shellback's spirit (shellback_spirit) is not here: freed, it is Io's spirit in Eleven Altars' plan, which this game has not built",
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)",
+ "great": {
+  "xpTimes": 3,
+  "near": 60,
+  "_great": "A PROPOSAL, as Mirrormere's Stillwater: Old Shellback is calmed in the world, never fought in a staged fight (the brief: 'calmed-not-fought creatures where lore says'; its catalog row: 'Dodge the stamp, hold it with Root, calm it'). Calming it is worth three calmBeast deeds. Its line is said once when she comes within 60 m."
+ },
+ "flare": {
+  "reach": 8,
+  "_flare": "Brass Flare in the world: every cursed animal within 8 m all round her (a PROPOSAL: Crescent Cut's 9 m reach, all round instead of in front)"
+ }
+}

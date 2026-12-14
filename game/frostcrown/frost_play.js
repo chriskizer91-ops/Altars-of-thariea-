@@ -46,6 +46,8 @@ import { FrostGrowth } from './frost_growth.js';      // Altars (Frostcrown, ste
 import { FrostCast } from './frost_cast.js';          // Altars (Frostcrown, step 3): casting, the Rite of the Frozen Rings, Ember-in-Hand
 import { FrostLessons } from './frost_lessons.js';    // Altars (Frostcrown, step 3): the lessons (Home Isle's runner, with Frostcrown's list)
 import { Journey } from '../shared/journey.js';      // Altars (the journey, Dec 14): the chapter's title card
+import { FrostBeasts } from './frost_beasts.js';      // Altars (Frostcrown, step 4): the animals, cursed and calmed
+import { FrostFight } from './frost_fight.js';        // Altars (Frostcrown, step 4): staged fights (snarls, rime wraiths) and Gate 3 (the Rime Orrery)
 
 // Altars (the Stormwall): the coast's movement rules, carried here as the witches carry Thistledown and Ivyhold. PROPOSALS (the report's calls): sheer rock is ground rising more than
 // 1.5 m in 1 m ahead of her (56 degrees; the cliff road is no steeper than 1 in 3); Ivyhold climbs it at 3 m a second.
@@ -162,6 +164,21 @@ async function start(preset) {
   lessons = growth.lessons = new FrostLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Frostcrown, step 4): the animals (on for players; in the tests only with &creatures), as Mirrormere's mere_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    beasts = growth.beasts = cast.beasts = new FrostBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Frostcrown, step 4): staged fights (snarls and rime wraiths at random) and Gate 3 (the Rime Orrery); in the tests
+  // only with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    fight = growth.fight = new FrostFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -178,7 +195,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Frostcrown test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (Mirrormere, step 3 stage A): the growing switches

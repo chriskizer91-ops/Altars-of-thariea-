@@ -179,6 +179,22 @@ export function heartSites(W) {
   S.landPool = land.length;
   // Altars: where the Knell stands (step 4: until then nothing stands there; the great altar lights without it)
   S.knellSpot = { x: S.knell.x, z: S.knell.z, yaw: S.knell.yaw, note: 'the Knell, the great beastie, in the fallen belfry\'s clearing (step 4)' };
+  // Altars (step 4, Dec 14): where the beasts live, Eleven Altars' own search (chapter/heartwood/sites.js, its last lines)
+  // with the "where on the land" distances at a third (IN, K) and the ruins and the ring full size: red deer herds on the
+  // open ground by the lakes, owls, badgers and boar under the trees, Sapwights among the oldest trunks, the old grey
+  // badger digging under the walled town, four calm ones near the start. Searched after every other spot, so none of
+  // those moves. (Eleven Altars' martens are left out of this land: their model is the largest of all; snarls and
+  // Rotwardens are met as staged fights, hw_fight.js, not placed.)
+  { const avoidStart = [S.landing, S.spawn], ringFar = (x, z, k = 14) => hypot(x - S.ring.x, z - S.ring.z) > RING_R + k;
+    const ground = (x, z, minIn = R.forestIn) => inside(x, z) > minIn && dry(x, z, 0.8) && ringFar(x, z) && slope(x, z, 4) < 0.45;
+    S.herds = spread(scan(6, (x, z) => { const s = sd(x, z); if (s < 22 * K || s > 170 * K || !ground(x, z, R.herdIn) || W.b(x, z, 1) > 0.65 || slope(x, z, 6) > 0.25) return null; return 1; }), 4, R.herdGap, avoidStart);
+    const forest = scan(5, (x, z) => (ground(x, z) && sd(x, z) > 20 * K && W.b(x, z, 1) > 0.3 ? 1 : null));
+    S.owls = spread(forest, 8, 200 * K, [...avoidStart, ...S.herds]);
+    S.badgers = spread(forest, 6, 230 * K, [...avoidStart, ...S.owls]);
+    S.boars = spread(forest, 5, 260 * K, [...avoidStart, ...S.herds, ...S.badgers]);
+    S.sapwights = spread(forest.filter(p => sitesAll.every(t => hypot(p.x - t.x, p.z - t.z) > t.r + 30 * K)), 4, 300 * K, [...avoidStart, S.hollow]);
+    S.oldBadger = (() => { const T = S.town; const c = best(around(T, 70, 4, (x, z) => { const d = hypot(x - T.x, z - T.z); if (d < 20 || d > 44 || !clearOfHouses(x, z, 3) || !dry(x, z)) return null; return -abs(d - 30); })); return c || { x: T.x + 30, z: T.z }; })();
+    S.calm = around(S.spawn, 60, 4, (x, z) => { const d = hypot(x - S.spawn.x, z - S.spawn.z); return d > 24 && d < 60 && sd(x, z) > 6 * K && ground(x, z, IN(120)) ? 1 : null; }).filter((_, i) => i % 9 === 0).slice(0, 4); }
   return S;
 }
 

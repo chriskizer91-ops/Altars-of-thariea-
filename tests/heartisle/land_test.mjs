@@ -47,7 +47,7 @@ ok('the hall of hats and veils is between the gate and the hall', P.statueHall &
 { const c = marks.camps.spots; const nearKeep = c.filter(p => Math.hypot(p.x - S.x, p.z - S.z) < M.CAMP.ring).length, wetC = c.filter(p => wet(p.x, p.z)).length;
   ok('the camp altars: 7 on dry ground, none in the keep', c.length === 7 && !nearKeep && !wetC, { n: c.length, firstFromStart: c[0] && +c[0].fromStart.toFixed(0), nearestGap: Math.round(Math.min(...c.map(p => p.nearest))) }); }
 // what step 4 keeps open
-ok('step 4\'s slots are marked and not built', M.FIGHTS.wraiths.length === 10 && M.FIGHTS.wraiths.every(f => f.built === false) && M.FIGHTS.lastGate.built === false && M.FIGHTS.coldHeart.built === false && M.ENDING.built === false, { wraiths: M.FIGHTS.wraiths.length, lastGate: M.FIGHTS.lastGate.where, coldHeart: M.FIGHTS.coldHeart.where, ending: M.ENDING.at });
+ok('step 4\'s places are marked and built', M.FIGHTS.wraiths.length === 10 && M.FIGHTS.wraiths.every(f => f.built === true) && M.FIGHTS.lastGate.built === true && M.FIGHTS.coldHeart.built === true && M.ENDING.built === true, { wraiths: M.FIGHTS.wraiths.length, lastGate: M.FIGHTS.lastGate.where, coldHeart: M.FIGHTS.coldHeart.where, ending: M.ENDING.at });
 ok('the keep\'s size in triangles', marks.tris > 0, { marksTris: marks.tris, keepExtra: M.KEEP.extraTris });
 
 fs.writeFileSync(path.join(HGEN, 'land-test.json'), JSON.stringify(res, null, 1));

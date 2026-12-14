@@ -170,5 +170,81 @@
   }
  },
  "recipes": {},
- "foes": {}
+ "foes": {
+  "_about": "Frostcrown, step 4 (Dec 14): the foes of the staged fights and the animals as the rules see them, laid over game/shared/rules/foes.json and the earlier lands' rows in Frostcrown's bundle only (tools/frostcrown/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades. PROPOSALS; the curse and blows of the staged foes are in frost_fights.json.",
+  "snarlFrost": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 420,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "rimeWraith": {
+   "name": "Rime wraith",
+   "kind": "entity",
+   "curse": 1800,
+   "threads": 4,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "rimeOrrery": {
+   "name": "The Rime Orrery",
+   "kind": "entity",
+   "curse": 3300,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "snowhare": {
+   "name": "snow hare",
+   "kind": "beast",
+   "curse": 70,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "snowlynx": {
+   "name": "snow lynx",
+   "kind": "beast",
+   "curse": 150,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "snowgoat": {
+   "name": "mountain goat",
+   "kind": "beast",
+   "curse": 170,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "ptarmigan": {
+   "name": "ptarmigan",
+   "kind": "beast",
+   "curse": 50,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "snowstoat": {
+   "name": "Snow Wickstoat",
+   "kind": "beast",
+   "curse": 110,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "hoarmantle": {
+   "name": "The Hoarmantle",
+   "kind": "beast",
+   "curse": 1400,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "_beasts": "the animals' curse: frost_kinds.js (Bogmire's chapter III numbers grown for levels 15 to 16, a PROPOSAL); guard 2 and ward 3 as every earlier land's beasts"
+ }
 }

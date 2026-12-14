@@ -1,0 +1,101 @@
+{
+ "_about": "Frostcrown Peaks, step 4 (Dec 14, 2026): the peaks' animals, calmed in real time, never killed (frost_beasts.js). Eleven Altars' own chapter code moves them unchanged (game/src/chapter/beasts.js: how each kind moves, sees, chases and lunges); how each Frostcrown kind does it is frost_kinds.js (Eleven Altars has no Frostcrown chapter: PROPOSALS). Where they live is this page's own (frost_beasts.js populate, a call). The numbers here are Mirrormere's (mere_beasts.json) unless they say otherwise.",
+ "keys": [
+  "snowhare",
+  "snowlynx",
+  "snowgoat",
+  "snowstoat",
+  "hoarmantle"
+ ],
+ "_keys": "the creatures session's Frostcrown animals (creatures2/catalog.js); the ptarmigan is left out (a call: the page's size)",
+ "where": {
+  "hares": 12,
+  "haresPhone": 8,
+  "lynx": 4,
+  "goatHerds": 2,
+  "goatsEach": 3,
+  "goatsPhone": 2,
+  "stoats": 5,
+  "calm": 4,
+  "seed": 1508,
+  "_where": "A PROPOSAL (Eleven Altars has no Frostcrown chapter to place them): hares on the open snow, scattered; snow lynx near Frostmere's frozen shore and the hermit's cave (the whiteout's edge, where the lore has it stalk); two herds of mountain goats on the highest ground near the summit cairn; Wickstoats in and round the ice town and at the camp altars (where the small lights are); four calm animals near the landing; the Hoarmantle in the road, halfway along the way from the landing up to the ice town (Eleven Altars' 5-encounters.md: 'Hoarmantle in the road'). Every spot is on open ground the kind may stand on (beasts.js ok), away from the places' middles."
+ },
+ "cursedEvery": {
+  "snowhare": 4,
+  "_cursedEvery": "every fourth hare is already calm (as Mirrormere's herons); the rest are cursed"
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "great": {
+  "xpTimes": 3,
+  "ember": 0.5,
+  "_great": "A PROPOSAL, as Mirrormere's Stillwater: the Hoarmantle is calmed in the world, never fought in a staged fight (the lore: 'never hurt'). Calming it is worth three calmBeast deeds (30 XP). While Ember-in-Hand holds (frost_cast.js), its blows take half as much light ('hold off the cold with Ember-in-Hand')."
+ },
+ "toll": {
+  "r": 18,
+  "great": 0.25,
+  "_toll": "Toll (the Hoarfrost Bell's note: 'every snarl near by is pulled out of its beast'): every cursed animal within 18 m is calmed at once; the Hoarmantle loses a quarter of its curse (a PROPOSAL)"
+ },
+ "frost": {
+  "r": 3.2,
+  "hold": 2.2,
+  "_frost": "Rimebite in the world ('Frost locks a foe's feet for a moment'): cursed animals within 3.2 m of where it lands stand frozen for 2.2 s (a PROPOSAL)"
+ },
+ "sparks": {
+  "near": 7,
+  "every": 9,
+  "max": 3,
+  "_sparks": "Wickstoats steal small lights (the catalog: 'it skitters to a lamp, and each spark it takes lights one of its spines'): a cursed Wickstoat within 7 m of a camp altar's lit candles or of the town's well takes a spark every 9 s (it plays its Glint), up to 3; calmed, its stolen sparks drift home. Nothing is lost by it: what is stolen is a glimmer, not a candle (a PROPOSAL)"
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

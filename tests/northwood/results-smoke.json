@@ -1,0 +1,61 @@
+{
+ "phone": {
+  "tapped": "[data-q=\"phone\"]",
+  "load_s": 18.2,
+  "hud": true,
+  "touch": true,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk",
+   "Dash",
+   "Jump",
+   "Cast",
+   "Starbolt"
+  ],
+  "frames": 29,
+  "cap": "30",
+  "witches_on_ground": true,
+  "where": "The ridge where the trees stop",
+  "card": null,
+  "dark": 1,
+  "exposure": 0.952,
+  "level": 10,
+  "title": "Northwood \u00b7 Altars of Thariea",
+  "errors": [],
+  "requests": []
+ },
+ "laptop": {
+  "tapped": "[data-q=\"laptop\"]",
+  "load_s": 22.8,
+  "hud": true,
+  "touch": false,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk"
+  ],
+  "frames": 25,
+  "cap": "off",
+  "witches_on_ground": true,
+  "where": "The ridge where the trees stop",
+  "card": null,
+  "dark": 1,
+  "exposure": 0.952,
+  "level": 10,
+  "title": "Northwood \u00b7 Altars of Thariea",
+  "errors": [],
+  "requests": []
+ },
+ "ultra": {
+  "load_s": 14.8,
+  "start_view": {
+   "tris": 4221502,
+   "calls": 167
+  },
+  "errors": [],
+  "requests": []
+ },
+ "pass": true,
+ "when": "2026-12-14 21:14"
+}

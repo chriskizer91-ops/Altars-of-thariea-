@@ -40,6 +40,30 @@ function floorCloth(file, text) {
   return text.split(CLOTH_FLOOR[0]).join(CLOTH_FLOOR[1]);
 }
 
+// step 4 (wave 2): where the slim creature files are, and the runtime's unpacking of their packed mesh
+export const CGEN = path.join(SGEN, 'creatures');
+export function makeCreatures() {
+  if (!fs.existsSync(path.join(CGEN, 'stormwall', 'gull_flock.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+}
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(stormwall\/.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
+const UNPACK = `import { unzlibSync as unz_ } from 'three/examples/jsm/libs/fflate.module.js';
+// Altars (the Stormwall): a slim file's mesh comes packed without loss in one field, zmesh (tools/stormwall/slim_creatures.py)
+function unpackMesh_(data) {
+  const [n, ni] = data.zcount, raw = unz_(b64(data.zmesh)); let o = 0; const take = k => { const s = raw.subarray(o, o + k); o += k; return s; };
+  const p16 = (w) => { const a = new Uint16Array(n * w); for (let k = 0; k < w; k++) { const lo = take(n), hi = take(n); for (let i = 0; i < n; i++) a[i * w + k] = lo[i] | (hi[i] << 8); } return a; };
+  const p8 = (w, T) => { const a = new T(n * w); for (let k = 0; k < w; k++) { const s = take(n); for (let i = 0; i < n; i++) a[i * w + k] = s[i]; } return a; };
+  const P = p16(3), N = p8(3, Int8Array), UV = p16(2), JI = p8(4, Uint8Array), JW = p8(4, Uint8Array);
+  const b0 = take(ni), b1 = take(ni), b2 = take(ni), b3 = take(ni), I = data.meta.index === 16 ? new Uint16Array(ni) : new Uint32Array(ni); let acc = 0;
+  for (let i = 0; i < ni; i++) { const v = (b0[i] | (b1[i] << 8) | (b2[i] << 16) | (b3[i] << 24)) >>> 0; acc += (v >>> 1) ^ -(v & 1); I[i] = acc; }
+  return { P, N, UV, JI, JW, IB: new Uint8Array(I.buffer) };
+}
+`;
+export const RUNTIME_PATCH = [
+  ["const CACHE = new Map();", UNPACK + "const CACHE = new Map();"],
+  ["const P = new Uint16Array(b64(data.pos).buffer), N = new Int8Array(b64(data.nrm).buffer), UV = new Uint16Array(b64(data.uv).buffer), JI = b64(data.ji), JW = b64(data.jw), IB = b64(data.idx);",
+   "const { P, N, UV, JI, JW, IB } = data.zmesh ? unpackMesh_(data) : { P: new Uint16Array(b64(data.pos).buffer), N: new Int8Array(b64(data.nrm).buffer), UV: new Uint16Array(b64(data.uv).buffer), JI: b64(data.ji), JW: b64(data.jw), IB: b64(data.idx) };      // Altars (the Stormwall): or unpacked"],
+];
+
 export const stormPlugin = {
   name: 'altars-stormwall',
   setup(b) {
@@ -64,7 +88,16 @@ export const stormPlugin = {
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), floorCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));      // step 4 (creatures): not in this wave
+    // step 4 (Dec 14, wave 2): the Stormwall's own creature files, slim (tools/stormwall/slim_creatures.py); every other
+    // land's stays out (empty), and so do the M7 creatures (Christopher's home-valley models): none of the Stormwall's is one
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
+    // the slim files' mesh is packed without loss ('zmesh'); a copy of creatures2/common/runtime.js unpacks it (RUNTIME_PATCH)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]creatures2[\\/]common[\\/]runtime\.js$/ }, (a) => {
+      let s = fs.readFileSync(a.path, 'utf8');
+      for (const [from, to] of RUNTIME_PATCH) s = once(s, from, to, 'creatures2/common/runtime.js');
+      return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
+    });
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // the home valley's far land (the Stormwall's is farland_stormwall.js)
   },
 };

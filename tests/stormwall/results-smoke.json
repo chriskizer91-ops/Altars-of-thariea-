@@ -1,0 +1,53 @@
+{
+ "laptop": {
+  "clicked": "[data-q=\"laptop\"]",
+  "load_s": 33.6,
+  "hud": true,
+  "touch": false,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk"
+  ],
+  "frames": 53,
+  "title": "The Stormwall \u00b7 Altars of Thariea",
+  "level": 13,
+  "start": [
+   -15.124956518593235,
+   510.0215500808402
+  ],
+  "witches_on_ground": true,
+  "lesson": "Walking and looking \u00b7 1 of 2SkipWalk with W, A, S and D.Got it (Enter)",
+  "errors": [],
+  "requests": [],
+  "pass": true
+ },
+ "phone": {
+  "clicked": "[data-q=\"phone\"]",
+  "load_s": 34.0,
+  "hud": true,
+  "touch": true,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk",
+   "Dash",
+   "Jump",
+   "Cast",
+   "Starbolt"
+  ],
+  "frames": 58,
+  "title": "The Stormwall \u00b7 Altars of Thariea",
+  "level": 13,
+  "start": [
+   -15.124956518593235,
+   510.0215500808402
+  ],
+  "witches_on_ground": true,
+  "lesson": "Walking and looking \u00b7 1 of 2SkipDrag on the left side of the screen to walk.Got it",
+  "errors": [],
+  "requests": [],
+  "pass": true
+ },
+ "when": "2026-12-14 20:28"
+}

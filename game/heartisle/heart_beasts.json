@@ -1,0 +1,148 @@
+{
+ "_about": "The Heartisle, step 4 (Dec 14, 2026): the Heartisle's animals, calmed in real time, never killed (heart_beasts.js). Eleven Altars' own chapter code does the rest unchanged (game/src/chapter/beasts.js: how each kind moves, sees, chases and lunges, its curse). Eleven Altars never wrote the Heartisle's chapter, so how each kind moves and fights (kinds below, the shape of beasts.js KINDS) and where they live are this game's: PROPOSALS, from the creatures session's catalog lines (game/src/creatures2/catalog.js, slip heartisle) and the lore (docs/lore/3-places.md 11: wild ponies, swans, hares; the Hearth Swan). The other numbers are Mirrormere's (mere_beasts.json) unless they say otherwise.",
+ "keys": [
+  "pony",
+  "swan",
+  "hearthswan"
+ ],
+ "_keys": "the brown hare (catalog 'hare_isle', a reuse of Harvest Downs' hare) is left out: its model would put the page over its size (about 1 MB more). A call Christopher can overrule.",
+ "kinds": {
+  "pony": {
+   "name": "wild pony",
+   "R": 0.5,
+   "L": 1.0,
+   "top": 1.45,
+   "walk": 1.8,
+   "run": 8.6,
+   "sight": 34,
+   "fov": 2.2,
+   "reach": 3.0,
+   "windup": 0.55,
+   "dash": 13,
+   "dashT": 0.45,
+   "dmg": 30,
+   "curse": 300,
+   "ground": "land"
+  },
+  "swan": {
+   "name": "swan",
+   "R": 0.3,
+   "L": 0.75,
+   "top": 0.9,
+   "walk": 1.4,
+   "run": 6.0,
+   "sight": 28,
+   "fov": 2.6,
+   "reach": 2.8,
+   "windup": 0.5,
+   "dash": 10,
+   "dashT": 0.35,
+   "dmg": 24,
+   "curse": 200,
+   "ground": "water"
+  },
+  "hearthswan": {
+   "name": "the Hearth Swan",
+   "great": true,
+   "R": 3.2,
+   "L": 6.5,
+   "top": 6.0,
+   "walk": 1.5,
+   "run": 4.2,
+   "sight": 52,
+   "fov": 3.0,
+   "reach": 9.0,
+   "windup": 0.95,
+   "dash": 6.5,
+   "dashT": 0.5,
+   "dmg": 40,
+   "curse": 2600,
+   "ground": "water",
+   "leash": 40,
+   "freedLine": "The Hearth Swan bows its long neck to the water, then lifts its wings, and every ember burns gold."
+  }
+ },
+ "_kinds": "PROPOSALS: Eleven Altars' kinds' shape (chapter/beasts.js KINDS), grown for level 20 (the curse about three and a half times Mirrormere's, as her bolts are; the blows about twice). The pony: Harvest Downs' catalog line ('the herd runs at the witches together: dodge the kicks'), the lake elk cow's size; the swan: 'it comes at the witches across the water with its wings arched up like sails, then lunges and hisses'; the Hearth Swan: the great beast, 'on the dark water by the drowned causeway', 'never hurt: dodge the embers, hold it with Tide, calm it' (its embers are its lunge here: the flare move is not built). Its freed line is the catalog's thank-you ('bows its long neck to the water, then lifts its wings and every ember burns gold').",
+ "herds": {
+  "n": 2,
+  "each": 3,
+  "eachPhone": 2,
+  "r": 62,
+  "bearings": [
+   115,
+   250
+  ],
+  "fence": [
+   34,
+   90
+  ],
+  "_herds": "two herds of wild ponies on the open grass inside the ring wall ('grazing the open grass inside the ring wall'), 62 m out from the great hall's middle at bearings 115 and 250 (east-south-east and west-south-west, away from the gate's road), three each (two on a phone); they stay between 34 and 90 m from the hall's middle (the hall, the keep tower and the ring wall are solid; the beasts' own code does not know them)"
+ },
+ "swans": {
+  "n": 6,
+  "nPhone": 4,
+  "calmEvery": 4,
+  "near": 45,
+  "depth": 0.9,
+  "_swans": "swans 'dabbling off the shingle': on the water within 45 m of where the old road meets the north shore (at least 0.9 m deep), six (four on a phone); every fourth one is already calm"
+ },
+ "queen": {
+  "side": 30,
+  "depth": 3,
+  "xpTimes": 3,
+  "_queen": "A PROPOSAL: the Hearth Swan, the Heartisle's great beast, is calmed in the world and never fought in a staged fight (as Stillwater on Mirrormere): 'on the dark water by the drowned causeway', here on water at least 3 m deep about 30 m off the causeway's side where it runs out from the shore. Calming it is worth three calmBeast deeds (30 XP). Not built: its spirit (Io's last spirit, which carries both witches and heals them as it flies)."
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

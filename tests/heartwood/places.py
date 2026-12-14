@@ -4,11 +4,11 @@ the game's clock stepped by hand (1/30 s a step), the walks not drawn (S.noDraw)
   2. each model's underside against the ground under its middle (floating more than 0.5 m, or buried)
   3. the start, the camp altars, the great altar and the cut trunk stand on dry ground, inside the wall
   4. each camp altar and each place outside the ring is walked to from the start by the game's own moving (W held toward
-     it, Jump tapped where she is held, swimming where the way crosses water)
+     it, Jump tapped where she is held, swimming where the way crosses water; into the walled town by its gate)
   5. the ring of the oldest trees: walking at the fallen belfry from outside she is held outside the ring (no way in but
      the arch, closed at the start)
-NOT RUN YET (no browser where it was written).   python3 -I tests/heartwood/places.py   -> tests/heartwood/results-places.json"""
-import os, sys, time
+Run Dec 14 (wave 2) under the browser lock; the walled town is walked into by its gate.   python3 -I tests/heartwood/places.py   -> tests/heartwood/results-places.json"""
+import math, os, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Wood, Checks, results, WALK
@@ -31,12 +31,29 @@ with Wood('laptop', (960, 540)) as m:
     start = m.js('() => [__M().player.pos.x, __M().player.pos.z]')
     places = m.js('() => __M().growth.places.filter(p => !/belfry/i.test(p.name)).map(p => ({ name: p.name, x: p.x, z: p.z }))')
     targets = [(s['n'], s['x'], s['z']) for s in S if s['n'].startswith('heartwood-camp')] + [(p['name'], p['x'], p['z']) for p in places]
+    TOWN = m.js('() => { const S = __M().marks.S, T = S.town, g = S.gate; return { x: T.x, z: T.z, r: Math.hypot(g.x - T.x, g.z - T.z) + 2, gx: g.x, gz: g.z, ox: g.out.x, oz: g.out.z }; }')
+    R['town'] = TOWN
+    def crosses(ax, az, bx, bz, cx, cz, r):      # does the straight way a -> b pass within r of c?
+        dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz or 1; t = max(0, min(1, ((cx - ax) * dx + (cz - az) * dz) / L2))
+        return math.hypot(ax + dx * t - cx, az + dz * t - cz) < r
     for name, x, z in targets:
         m.park(start[0], start[1], 0); m.run(5)
-        w = m.js(WALK, [x, z, 240, 6]); w['to'] = name; R['walks'].append(w); print(' ', name, w, flush=True)
+        inTown = math.hypot(x - TOWN['x'], z - TOWN['z']) < TOWN['r'] - 4 and 'gate' not in name.lower()
+        legs = []
+        if inTown:      # (the walled town: in by its gate, as a player goes; a walk held straight at it meets the wall)
+            legs = [(TOWN['gx'] + TOWN['ox'] * 8, TOWN['gz'] + TOWN['oz'] * 8, 150), (TOWN['gx'] - TOWN['ox'] * 8, TOWN['gz'] - TOWN['oz'] * 8, 30)]
+        elif crosses(start[0], start[1], x, z, TOWN['x'], TOWN['z'], TOWN['r'] + 6):      # (round the town's wall, not into it)
+            dx, dz = x - start[0], z - start[1]; L = math.hypot(dx, dz) or 1; nx, nz = -dz / L, dx / L
+            side = 1 if (TOWN['x'] - start[0]) * nx + (TOWN['z'] - start[1]) * nz < 0 else -1
+            legs = [(TOWN['x'] + nx * side * (TOWN['r'] + 22), TOWN['z'] + nz * side * (TOWN['r'] + 22), 150)]
+        sec = jumps = 0
+        for lx, lz, mx in legs:
+            w0 = m.js(WALK, [lx, lz, mx, 4]); sec += w0['seconds']; jumps += w0['jumps']
+        w = m.js(WALK, [x, z, 240, 6]); w['to'] = name
+        if legs: w['by'] = 'the gate' if inTown else 'round the town'; w['seconds'] = round(w['seconds'] + sec, 1); w['jumps'] += jumps
+        R['walks'].append(w); print(' ', name, w, flush=True)
     C('every camp altar and every place outside the ring is reached from the start by walking (and swimming)', all(w['reached'] for w in R['walks']), [w for w in R['walks'] if not w['reached']])
     Rg = m.js('() => { const S = __M().marks.S; return { x: S.ring.x, z: S.ring.z, r: S.ring.r, a: S.arch.a }; }')
-    import math
     a = Rg['a'] + 0.7
     m.park(Rg['x'] + math.cos(a) * (Rg['r'] + 8), Rg['z'] + math.sin(a) * (Rg['r'] + 8), 0); m.run(5)
     w = m.js(WALK, [Rg['x'], Rg['z'], 20, 2])

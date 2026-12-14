@@ -77,7 +77,7 @@ class Wood:
     def shot(self, name, settle=3):
         os.makedirs(OUT, exist_ok=True)
         r = self.step(settle)
-        self.pg.screenshot(path=os.path.join(OUT, name), type='jpeg', quality=88)
+        self.pg.screenshot(path=os.path.join(OUT, name), type='jpeg', quality=88, timeout=180000)
         return r
 
 

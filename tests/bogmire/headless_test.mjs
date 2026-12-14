@@ -179,7 +179,11 @@ check('every find is taken where it lies (the toad skull under the water in the 
 // the great altar
 const ga = growth.sites.find(s => s.kind === 'great');
 put(ga.x + 3, ga.z + 3); go(ga, 6, 1.5); run(0.3);
-check('the great altar can be lit now (level 7 and the rite)', growth.greatState().canLight, growth.greatState().missing);
+// (step 4, wave 2: the great altar asks for the Lantern Choir cut loose first, bog_levels.json asks.choir; the fight itself is
+// tests/bogmire/fight_page_test.mjs: here it is cut loose as the won gate would, at Medium)
+check('the great altar asks for the Lantern Choir first (step 4)', !growth.greatState().canLight && growth.greatState().missing.some(m => m.what === 'choir'), growth.greatState().missing);
+growth.choirCut = true; growth.bosses = { ...(growth.bosses || {}), choir: 'medium' };
+check('the great altar can be lit now (level 7, the rite, the Choir cut loose)', growth.greatState().canLight, growth.greatState().missing);
 growth.fast = true; act(); await runAsync(6, () => st().great.bogmire && !growth.lighting); await runAsync(3); closeUi(); run(2);
 check('lighting it gives level 8 and sets the altar there', st().level === 8 && st().great.bogmire && growth.A.setAltar(st()).at === 'bogmire', { level: st().level, at: growth.A.setAltar(st()).at });
 check('the web over the dark heart falls and the lamps warm (Eleven Altars\' lit line)', marks.heart.web === false || marks.heart.webK < 1, { web: marks.heart.web, lit: SAID.some(m => /every lamp stands up straight/.test(m)) });

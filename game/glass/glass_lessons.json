@@ -1,67 +1,383 @@
 {
-  "_about": "The Glass Desert, step 3 (Dec 14, 2026): the lessons in the desert, the first time a player meets each new thing (Christopher, Dec 10, for Home Isle; it rules every land: 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.'). Run by game/glass/glass_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), as Mirrormere's (game/mirrormere/mere_lessons.json, whose rules this follows: 'from' brings Home Isle's lesson across word for word; 'words' changes a step's words, listed; 'stepsOver' changes only where a step points; 'only' keeps some steps; 'trigger', 'needs', 'doneIf', 'oldSave', 'known', 'cut' as there). The desert's own lessons ('glass:') are new and say where their words come from in '_words'. Water lessons (swimming, Moonstep on the lake, Reedbreath, the dive) are left out: the desert has no water.",
-  "lessons": [
-    { "from": "move" },
-    { "from": "jump" },
-    { "from": "dash" },
-    { "from": "swap" },
-    { "id": "glass:arrive", "title": "Your altar came with you", "trigger": "after:swap", "doneIf": "st:sunGlassSet", "oldSave": "st:anyGlassSet",
-      "_words": "Mirrormere's mere:arrive with the Sun-glass in place of the Pearls and sand in place of ground; steps 1, 6, 7 are Home Isle's (the altar lesson); steps 2, 3, 5 are Home Isle's (the basket lesson)",
-      "steps": [
-        { "say": "Your altar came with you: a camp altar sleeps in the sand near the landing, walk to the marker.", "keys": "Your altar came with you: a camp altar sleeps in the sand near the landing, walk to the marker with W, A, S and D.", "point": "w:camp1", "travel": true, "done": "st:atCamp|st:anyRaised" },
-        { "say": "Tap Raise the camp altar.", "point": "#gAct", "where": "atCamp", "done": "st:campRaised|st:sunGlassHeld", "skipIf": "done:altar" },
-        { "say": "Tap Gear.", "point": "#bGear", "done": "st:gearOpen|st:altarViewOpen|st:sunGlassPlanned", "skipIf": "done:basket" },
-        { "say": "Tap Your altar.", "point": "#gearView .gr-alt", "done": "st:altarViewOpen|st:sunGlassPlanned", "skipIf": "done:basket" },
-        { "say": "Tap the Sun-glass to put it on your altar (if the altar is full, take a piece off first).", "point": "#gv [data-id=sunGlass]", "done": "st:sunGlassPlanned", "skipIf": "done:basket" },
-        { "say": "Tap Back, then close Gear with the cross.", "point": "#gv [data-v=back]|#gearView .gr-x", "done": "st:playScreen", "skipIf": "done:basket" },
-        { "say": "Tap Set my altar.", "point": "#gAct", "where": "atCamp", "done": "st:setting|st:sunGlassSet", "skipIf": "done:altar" },
-        { "say": "Tap Done.", "point": "#gb [data-a=done]", "done": "st:notSetting", "skipIf": "done:altar" } ] },
-    { "from": "learning", "trigger": "after:glass:arrive", "needs": "glass:arrive", "oldSave": "st:anyGlassSet",
-      "words": { "1": { "say": "Finding places, raising camp altars and solving rites fill this bar with XP." } } },
-    { "from": "chooser", "oldSave": "cast:any" },
-    { "from": "take", "trigger": "st:nearFindLand", "oldSave": "st:anyFindTaken" },
-    { "from": "wear", "stepsOver": { "1": { "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]" }, "2": { "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]" } } },
-    { "from": "rest", "needs": "learning" },
-    { "from": "passive", "stepsOver": { "0": { "where": "passiveListed" } } },
-    { "from": "weave", "stepsOver": { "0": { "where": "weaveShown" } } },
-    { "from": "learned" },
-    { "from": "level", "oldSave": "level19" },
-    { "id": "glass:barStop", "title": "The bar stops", "trigger": "ev:barStop", "oldSave": "level20",
-      "_words": "Mirrormere's mere:barStop with the desert's level and rite",
-      "steps": [ { "say": "In the Glass Desert the bar stops at level 19: light the great altar to grow, and it asks for the Rite of the Glass.", "done": "ok" } ] },
-    { "id": "glass:wind", "title": "The sandstorm at the edge", "trigger": "ev:windEdge", "oldSave": "st:greatLit",
-      "_words": "Mirrormere's mere:wind with the sandstorm (the wall here is Eleven Altars' sandstorm)",
-      "steps": [ { "say": "A sandstorm at the desert's edge holds the witches in until the great altar is lit.", "done": "ok" } ] },
-    { "from": "fell", "stepsOver": { "0": { "where": "fallingFar" } } },
-    { "from": "great", "only": [0], "oldSave": "told:great" },
-    { "id": "glass:stillToDo", "title": "What the great altar asks", "trigger": "ev:greatStand", "doneIf": "st:greatCanLight", "oldSave": "told:great",
-      "_words": "step 0 is Mirrormere's; step 1 is Mirrormere's with the rite's table in place of its stones",
-      "steps": [
-        { "say": "Its words name what is still to do here: {todo}. Then come back and light it.", "done": "ok" },
-        { "say": "The Rite of the Glass waits at the table of the two hourglasses, beside the great altar.", "point": "w:table", "done": "ok", "skipIf": "st:riteDone" } ] },
-    { "from": "rite:lanternSight", "trigger": "after:glass:stillToDo|ev:pick:lanternSight", "needs": "chooser", "oldSave": "cast:lanternSight" },
-    { "from": "rite:starfold", "trigger": "ev:pick:starfold", "oldSave": "cast:starfold" },
-    { "id": "glass:bridge", "title": "Kore's bridge of thread", "trigger": "ev:pick:threadbridge", "known": "basket", "oldSave": "cast:threadbridge",
-      "_words": "Home Isle's: the basket lesson's last two steps, word for word (as Mirrormere's mere:bridge)",
-      "steps": [
-        { "say": "On flat ground, tap Cast: a bridge spins out ahead of her.", "point": "#bCast", "done": "ev:cast:threadbridge" },
-        { "say": "Walk onto the bridge.", "point": "w:bridge", "done": "st:onBridge", "back": { "if": "st:noBridge", "to": 0 } } ] },
-    { "id": "glass:table", "title": "The two hourglasses", "trigger": "ev:tablePrompt", "doneIf": "st:riteDone", "oldSave": "rite:glass",
-      "_words": "step 0 is new (Eleven Altars' rite in the panel's own button words); step 1 is Home Isle's (the end of its rite lesson's sentence)",
-      "steps": [
-        { "say": "In this rite you turn the glasses and wait for the sand: when exactly nine minutes have passed since the first turn, tap Nine minutes now.", "done": "ok|ev:riteBegin" },
-        { "say": "Tap Begin the rite.", "point": "#gAct", "where": "nearTable", "done": "ev:riteBegin" } ] },
-    { "id": "glass:sandglass", "title": "Sandglass", "trigger": "ev:rite:glass", "oldSave": "cast:sandglass",
-      "_words": "step 0 follows Home Isle's rite spell lessons ('Moonstep is yours: pick it beside Cast.'); step 1 is new",
-      "steps": [
-        { "say": "Sandglass is yours: pick it beside Cast.", "point": "#spellList [data-sp=sandglass]|#bSpell", "done": "st:inHand:sandglass|ev:cast:sandglass" },
-        { "say": "Tap Cast: for a few seconds the wind and the sand run slow.", "point": "#bCast", "done": "ev:cast:sandglass" } ] },
-    { "id": "glass:greatLit", "title": "The great altar lit", "trigger": "ev:greatLit", "oldSave": "st:greatLit",
-      "_words": "step 0 is Mirrormere's (Home Isle's first sentence); step 1 is new, from the page's own line 'The sandstorm eases to the north-west, toward the Heartisle.'",
-      "steps": [
-        { "say": "Your altar has grown to {places} places and {candles} candles.", "done": "ok" },
-        { "say": "The sandstorm has eased to the north-west, toward the Heartisle: that is the way on.", "point": "w:wayOut", "done": "ok" } ] },
-    { "id": "glass:wayOut", "title": "The way on", "trigger": "ev:eased", "oldSave": "st:leftOnce",
-      "steps": [ { "say": "The sandstorm has eased here: walk on through it to leave the Glass Desert.", "point": "w:wayOut", "done": "ok|st:leftOnce" } ] }
-  ]
+ "_about": "The Glass Desert, step 3 (Dec 14, 2026): the lessons in the desert, the first time a player meets each new thing (Christopher, Dec 10, for Home Isle; it rules every land: 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.'). Run by game/glass/glass_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), as Mirrormere's (game/mirrormere/mere_lessons.json, whose rules this follows: 'from' brings Home Isle's lesson across word for word; 'words' changes a step's words, listed; 'stepsOver' changes only where a step points; 'only' keeps some steps; 'trigger', 'needs', 'doneIf', 'oldSave', 'known', 'cut' as there). The desert's own lessons ('glass:') are new and say where their words come from in '_words'. Water lessons (swimming, Moonstep on the lake, Reedbreath, the dive) are left out: the desert has no water.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "glass:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:sunGlassSet",
+   "oldSave": "st:anyGlassSet",
+   "_words": "Mirrormere's mere:arrive with the Sun-glass in place of the Pearls and sand in place of ground; steps 1, 6, 7 are Home Isle's (the altar lesson); steps 2, 3, 5 are Home Isle's (the basket lesson)",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the sand near the landing, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the sand near the landing, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:sunGlassHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:sunGlassPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:sunGlassPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap the Sun-glass to put it on your altar (if the altar is full, take a piece off first).",
+     "point": "#gv [data-id=sunGlass]",
+     "done": "st:sunGlassPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:sunGlassSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:glass:arrive",
+   "needs": "glass:arrive",
+   "oldSave": "st:anyGlassSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level",
+   "oldSave": "level19"
+  },
+  {
+   "id": "glass:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "oldSave": "level20",
+   "_words": "Mirrormere's mere:barStop with the desert's level and rite",
+   "steps": [
+    {
+     "say": "In the Glass Desert the bar stops at level 19: light the great altar to grow, and it asks for the Rite of the Glass.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "glass:wind",
+   "title": "The sandstorm at the edge",
+   "trigger": "ev:windEdge",
+   "oldSave": "st:greatLit",
+   "_words": "Mirrormere's mere:wind with the sandstorm (the wall here is Eleven Altars' sandstorm)",
+   "steps": [
+    {
+     "say": "A sandstorm at the desert's edge holds the witches in until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "glass:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "_words": "step 0 is Mirrormere's; step 1 is Mirrormere's with the rite's table in place of its stones",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of the Glass waits at the table of the two hourglasses, beside the great altar.",
+     "point": "w:table",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:glass:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "from": "rite:starfold",
+   "trigger": "ev:pick:starfold",
+   "oldSave": "cast:starfold"
+  },
+  {
+   "id": "glass:bridge",
+   "title": "Kore's bridge of thread",
+   "trigger": "ev:pick:threadbridge",
+   "known": "basket",
+   "oldSave": "cast:threadbridge",
+   "_words": "Home Isle's: the basket lesson's last two steps, word for word (as Mirrormere's mere:bridge)",
+   "steps": [
+    {
+     "say": "On flat ground, tap Cast: a bridge spins out ahead of her.",
+     "point": "#bCast",
+     "done": "ev:cast:threadbridge"
+    },
+    {
+     "say": "Walk onto the bridge.",
+     "point": "w:bridge",
+     "done": "st:onBridge",
+     "back": {
+      "if": "st:noBridge",
+      "to": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "glass:table",
+   "title": "The two hourglasses",
+   "trigger": "ev:tablePrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:glass",
+   "_words": "step 0 is new (Eleven Altars' rite in the panel's own button words); step 1 is Home Isle's (the end of its rite lesson's sentence)",
+   "steps": [
+    {
+     "say": "In this rite you turn the glasses and wait for the sand: when exactly nine minutes have passed since the first turn, tap Nine minutes now.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearTable",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "glass:sandglass",
+   "title": "Sandglass",
+   "trigger": "ev:rite:glass",
+   "oldSave": "cast:sandglass",
+   "_words": "step 0 follows Home Isle's rite spell lessons ('Moonstep is yours: pick it beside Cast.'); step 1 is new",
+   "steps": [
+    {
+     "say": "Sandglass is yours: pick it beside Cast.",
+     "point": "#spellList [data-sp=sandglass]|#bSpell",
+     "done": "st:inHand:sandglass|ev:cast:sandglass"
+    },
+    {
+     "say": "Tap Cast: for a few seconds the wind and the sand run slow.",
+     "point": "#bCast",
+     "done": "ev:cast:sandglass"
+    }
+   ]
+  },
+  {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "id": "glass:sounding",
+   "title": "Old Sounding",
+   "trigger": "ev:soundingNear",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4): the creatures session's own words for Old Sounding (creatures2/catalog.js 'sounding' calm), without its buttons' names",
+   "steps": [
+    {
+     "say": "Old Sounding, the sand whale, swims under the dunes and breaches under the witches. It is never hurt: dodge the breach, slow it with Sandglass, calm it while it lies on the sand.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "id": "glass:husk",
+   "title": "An hourglass husk",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:huskMet",
+   "_words": "new (step 4): the catalog's own words for the hourglass husk (creatures2/catalog.js 'hourglasshusk' calm)",
+   "steps": [
+    {
+     "say": "An hourglass husk: it turns itself over, and for a while everything near it runs slow. Cut its five legs with Blade first, then its knot with spells.",
+     "point": "#ffFoes",
+     "done": "ok|ev:glassPart|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "glass:turn",
+   "title": "The Turn",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:fightSlowed",
+   "_words": "new (step 4): the Turn and Sandglass in a fight (the catalog's Hourglass: 'when it Turns over, everything slows and the witches must use Sandglass to keep pace')",
+   "steps": [
+    {
+     "say": "It Turned over: the witches' bars fill slowly a while. Sandglass, from the Rite of the Glass, keeps pace: cast it in the fight and the Gnaw's bars run slow instead; while it holds, a Turn does not slow you. Its bar says when it Turns over next.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightSandglass|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "glass:gate",
+   "title": "The Hourglass",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "new (step 4): the desert's gate (a PROPOSAL) in the catalog's words for the Hourglass ('Cut its roots and the wrap, banish it')",
+   "steps": [
+    {
+     "say": "The Hourglass: one long fight, and there is no running. Cut its roots with Blade, unweave its wrap with spells; only a great ritual reaches its cracked bulb. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:fightMenu"
+    },
+    {
+     "say": "When it Turns over, everything slows. Its bar says when it Turns over next: cast Sandglass then to keep pace.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightSandglass|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "glass:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "oldSave": "st:greatLit",
+   "_words": "step 0 is Mirrormere's (Home Isle's first sentence); step 1 is new, from the page's own line 'The sandstorm eases to the north-west, toward the Heartisle.'",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The sandstorm has eased to the north-west, toward the Heartisle: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "glass:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "The sandstorm has eased here: walk on through it to leave the Glass Desert.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
 }

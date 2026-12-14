@@ -265,6 +265,129 @@
    ]
   },
   {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "id": "harvest:poppyCalm",
+   "title": "Poppy Sleep on an animal",
+   "trigger": "ev:poppyCalm",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4): Poppy Sleep's own text ('Small beasts fall asleep and wake calm'), A PROPOSAL",
+   "steps": [
+    {
+     "say": "Poppy Sleep: a small animal, a crow or a swarm of mice, falls asleep and wakes calm at once. On the Chalk Mare it is only a bolt.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "harvest:mare",
+   "title": "The Chalk Mare",
+   "trigger": "ev:mareNear",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4): the creatures catalog's own words for her ('She rears and strikes and is never hurt: dodge, hold her, calm her')",
+   "steps": [
+    {
+     "say": "The Chalk Mare is the great beast of the downs, and cursed. She rears and strikes and is never hurt: dodge her, then calm her with your spells; {other} helps.",
+     "done": "ok|ev:mareCalmed"
+    }
+   ]
+  },
+  {
+   "id": "harvest:scarecrows",
+   "title": "The scarecrows",
+   "trigger": "ev:scarecrowNear",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4): the creatures catalog's own words ('It moves only when not watched; look at it and it stands still on its pole')",
+   "steps": [
+    {
+     "say": "A scarecrow moves only when nobody watches it. Keep it in view and it stands still on its pole; turn your back and it creeps closer. One that reaches you is a fight.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "id": "harvest:scarecrowFight",
+   "title": "A scarecrow",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:scarecrowStart",
+   "_words": "Home Isle's wraith lesson (lessons.json wraith) with the scarecrow's three legs of thread for the wraith's four threads",
+   "steps": [
+    {
+     "say": "Three legs of thread hold the scarecrow up. Spells wear the leg in front down until it frays.",
+     "point": "#ffFoes",
+     "done": "ok|ev:fightMenu|ev:fightEnd"
+    },
+    {
+     "say": "When a leg frays (its bar says so), a Blade cut snaps it. On a whole leg, Blade only glances.",
+     "point": "#ffFoes",
+     "done": "ok|ev:scarecrowThread|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "harvest:gleanerWaits",
+   "title": "The Gleaner",
+   "trigger": "ev:gleanerNear|ev:gleanerWaits",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4)",
+   "steps": [
+    {
+     "say": "The Gleaner, the great Gnaw of the downs, stands in the uncut field. At level 12 it turns to face you, and the great altar waits until it is beaten.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "harvest:gleaner",
+   "title": "The Gleaner",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "Mirrormere's moonParts lesson with the creatures catalog's words for the Gleaner ('Cut the threads that hold the scarecrows, the arm, the tether; unweave the heart; banish it'; 'It reaps: a full turn of its blade')",
+   "steps": [
+    {
+     "say": "The Gleaner is cut loose in three parts: its threads with Blade, its heart with spells, its husk only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:gleanerPart|ev:fightEnd"
+    },
+    {
+     "say": "Every third turn it reaps, a full turn of its blade round both witches. Keep your light up; there is no running from it.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightAct|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "harvest:gleanerLost",
+   "title": "Overwhelmed by the Gleaner",
+   "trigger": "ev:gateLost",
+   "oldSave": "st:greatLit",
+   "_words": "Home Isle's wraithLost sentence with the Gleaner",
+   "steps": [
+    {
+     "say": "They wake at a camp altar. The Gleaner waits in the uncut field: it turns to you again once you have walked away and come back.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
    "from": "great",
    "only": [
     0

@@ -15,8 +15,8 @@
 //   - THE ROOM UNDER THE KEEP: a stair at the foot of the great hall's south wall goes down and up (heart_play.js goRoom).
 //   - THE GREATEST ALTAR in the great hall (heart_keep.js, heart_marks.js great): twenty dark candle holders in a full
 //     ring on the star floor, lit at level 20 once the Rite of Ten Roots is done. Lighting it is where the ending begins
-//     (heart_layout.js ENDING): ending() shows the lighting and one card that says the Cold Heart and the ending come next
-//     (step 4). The final fight is one condition: heart_levels.json asks.coldHeart, and this.coldHeartCut.
+//     (heart_layout.js ENDING): ending() shows a few plain cards (Eleven Altars' own words) and offers to play again.
+//     The final fight comes first (step 4, heart_fight.js): heart_levels.json asks.coldHeart, and this.coldHeartCut.
 //   - SAVING into the browser in the same shape every land saves, under the Heartisle's own key.
 // No way out: the Heartisle is the last land (no wind edge, no Noi's ship onward).
 // Every position comes from the places' data (heart_layout.js via marks.P, marks.camps, marks.room) and the land's
@@ -386,14 +386,14 @@ export class HeartGrowth {
     for (const f of this.finds) if (!f.site && !this.taken.has(f) && (!f.under || this.canDive())) { const d = hypot(x - f.x, z - f.z); if (d < 2.6 && Math.abs(y - f.y) < 2.5) take(d, { what: 'take', f }); }
     for (const s of this.sites) { const d = hypot(x - s.x, z - s.z); if (d < s.reach && Math.abs(y - s.y) < (s.kind === 'great' ? 5 : 3)) take(d, { what: 'site', s }); }
     if (this.cast && this.cast.rite.near(w)) { const R_ = this.cast.rite; take(hypot(x - R_.at.x, z - R_.at.z), { what: 'rite' }); }      // (the towers' feet: the Rite of Ten Roots)
-    { const st_ = this.stairAt(w); if (st_) take(st_.d, { what: 'stair', down: st_.down }); }      // (the stair to the room under the keep)
+    { const st_ = this.stairAt(w), busy = this.fight && (this.fight.picking || this.fight.open); if (st_ && !busy) take(st_.d, { what: 'stair', down: st_.down }); }      // (the stair to the room under the keep; none while How hard? is up or a fight is on)
     return best;
   }
   label(n) {
     if (!n) return '';
     if (n.what === 'take') return /^the /i.test(n.f.name) ? 'Take ' + n.f.name[0].toLowerCase() + n.f.name.slice(1) : `Take the ${n.f.name}`;
     if (n.what === 'rite') return this.cast.rite.label();      // ('Light the tower')
-    if (n.what === 'stair') return n.down ? 'Go down the stair' : 'Go up the stair';
+    if (n.what === 'stair') return n.down ? (this.fight && this.fight.gateReady() ? 'Go down to the Cold Heart' : 'Go down the stair') : 'Go up the stair';
     const s = n.s;
     if (s.kind === 'great' && !this.st.great[LAND]) {
       if (this.greatState().canLight) return 'Light the great altar';
@@ -406,7 +406,8 @@ export class HeartGrowth {
     const P = this.p;
     if (!n) return;
     if (n.what === 'rite') { if (this.cast) this.cast.rite.begin(); this.lastNear = null; return; }      // (the Rite of Ten Roots: one tower lit)
-    if (n.what === 'stair') { if (P.goRoom) P.goRoom(n.down); this.ev(n.down ? 'roomDown' : 'roomUp'); this.lastNear = null; return; }
+    if (n.what === 'stair') { this.lastNear = null; if (n.down && this.fight && this.fight.gateReady()) { this.ev('gateStair'); this.fight.meetGate(); return; }      // (step 4: the ten towers lit, the last gate: How hard?, then down to the Cold Heart)
+      if (P.goRoom) P.goRoom(n.down); this.ev(n.down ? 'roomDown' : 'roomUp'); return; }
     if (n.what === 'take') {
       const f = n.f; this.taken.add(f); this.give(f); this.ev('take'); if (f.kind === 'gear') this.ev('takeGear'); if (f.under) this.ev('takeUnder', { id: f.id });      // (stage B: taken under the water)
       if (f.obj) { f.obj.visible = false; P.parts.burst(new THREE.Vector3(f.x, f.y + 0.4, f.z), [1.0, 0.85, 0.5], 40, 3, 0.4, 0.9); }
@@ -448,23 +449,51 @@ export class HeartGrowth {
   }
   give(f) { if (f.kind === 'gear') R.addGear(this.st, f.id); else this.st.held[f.id] = (this.st.held[f.id] || 0) + 1; this.events.push({ t: this.p.S.t, what: 'took', id: f.id }); }
   openGear() { const P = this.p; if (this.ui.building || this.lighting) return; this.ui.prompt(''); this.ui.gear.open(P.player().kind); P.pause(); this.gearOpen = true; }
-  // ---------------------------------------------------------------- where the ending begins (heart_layout.js ENDING)
-  // The eleventh altar lit. Eleven Altars' lore: 'the eleventh altar lit (cut-away from Noi's deck); the flight home',
-  // and Hearthcall taught after the end. All of that is step 4. Here: one plain card that says what was done and that the
-  // build goes as far as this. Nothing sails on.
+  // ---------------------------------------------------------------- the ending (heart_layout.js ENDING; step 4)
+  // The eleventh altar lit, the Cold Heart cut loose before it (heart_fight.js). Eleven Altars' own words, in a few plain
+  // cards, nothing new: 2-chapters.md XI ("The last altar is lit, and the star shows on the map"; its clip: "from the
+  // airship's deck, ten great altars lit across the dark land, each sending a thread of light inward ... Noi lowers his
+  // spyglass and says nothing"), 5-encounters.md ("the eleventh altar lit (cut-away from Noi's deck); the flight home")
+  // and 2-chapters.md "After the end" ("Back on the Home Isle, the island's new watch. A little table, a candle, two
+  // figures from behind, looking up. No title card: just the star on the altar cloth, lit."). No faces: the last card is
+  // only the star. Then: play again (every land's save and the journey cleared, back to the Home Isle), or stay.
   ending() {
     if (document.getElementById('gEnd')) return;
-    const s = this.st, mins = Math.floor(this.played / 60), secs = Math.floor(this.played % 60), P = this.p;
+    const s = this.st, mins = Math.floor(this.played / 60), secs = Math.floor(this.played % 60), P = this.p, J = this.journey || {};
     const pieces = this.finds.filter(f => f.kind === 'piece'), raised = this.sites.filter(o => o.kind === 'lesser' && o.raised).length;
+    const total = Math.round(((J.t || 0) + this.played / 60));
     const d = document.createElement('div'); d.id = 'gEnd';
-    d.style.cssText = 'position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(14,8,22,.82);font-family:var(--serif,Georgia,serif);color:#efe6f7;padding:16px';
+    d.style.cssText = 'position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(8,5,14,.9);font-family:var(--serif,Georgia,serif);color:#efe6f7;padding:16px;transition:background 1.2s';
     const row = (a, b) => `<tr><td style="text-align:left;padding:7px 4px;border-top:1px solid rgba(226,184,110,.18)">${a}</td><td style="text-align:right;padding:7px 4px;border-top:1px solid rgba(226,184,110,.18);color:#ffe0a0;font-weight:700">${b}</td></tr>`;
-    d.innerHTML = `<div style="width:min(420px,100%);border-radius:18px;padding:18px 18px 14px;background:rgba(26,12,38,.97);border:1px solid rgba(240,201,122,.5);text-align:center">
-      <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">The eleventh altar</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">The greatest altar is lit. This is as far as the build goes: the Cold Heart and the ending come next.</div>
-      <table style="width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums">${row('Level', s.level)}${row('Towers lit', `${this.cast ? this.cast.rite.litCount() : 0} of 10`)}${row('Pieces found', `${pieces.filter(f => this.taken.has(f)).length} of ${pieces.length}`)}${row('Places found', `${this.found.size} of ${this.places.length}`)}${row('Camp altars raised', `${raised} of ${this.sites.filter(o => o.kind === 'lesser').length}`)}${row('Time played', `${mins} min ${secs} s`)}</table>
-      <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:14px;min-height:50px">Back to the keep</button></div>`;
+    const box = inner => `<div style="width:min(420px,100%);border-radius:18px;padding:18px 18px 14px;background:rgba(26,12,38,.97);border:1px solid rgba(240,201,122,.5);text-align:center">${inner}</div>`;
+    const btn = (id, t, extra = '') => `<button class="gr-btn" id="${id}" style="width:100%;margin-top:12px;min-height:50px${extra}">${t}</button>`;
+    const bosses = Object.entries(this.bosses || {}).filter(([k]) => k === 'coldHeart').map(([, v]) => BOSSES.names[v] || v)[0];
+    const star = `<svg viewBox="-50 -50 100 100" width="180" height="180" aria-label="the star on the altar cloth, lit" style="display:block;margin:6px auto 0;filter:drop-shadow(0 0 18px rgba(255,214,140,.85))"><polygon points="${Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 17 : 42, a = -Math.PI / 2 + i * Math.PI / 5; return `${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#ffe3a6" stroke="#fff6dc" stroke-width="1.5"/></svg>`;
+    const cards = [
+      box(`<h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">The eleventh altar</h2><div style="color:#cdbbe0;font-size:16px;margin-bottom:10px">The last altar is lit, and the star shows on the map.</div>
+        <table style="width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums">${row('Level', s.level)}${row('Towers lit', `${this.cast ? this.cast.rite.litCount() : 0} of 10`)}${bosses ? row('The Cold Heart', `beaten on ${bosses}`) : ''}${row('Pieces found here', `${pieces.filter(f => this.taken.has(f)).length} of ${pieces.length}`)}${row('Camp altars raised', `${raised} of ${this.sites.filter(o => o.kind === 'lesser').length}`)}${row('Time on the Heartisle', `${mins} min ${secs} s`)}${J.t ? row('The whole journey', `about ${total} min`) : ''}</table>${btn('gEndNext', 'Go on')}`),
+      box(`<div style="font-size:18px;line-height:1.5;padding:8px 4px">From the airship's deck: ten great altars lit across the dark land, each sending a thread of light inward. The threads meet over the island.</div><div style="font-size:18px;line-height:1.5;padding:4px 4px 6px;color:#e6cf9c">Noi lowers his spyglass and says nothing.</div>${btn('gEndNext', 'Go on')}`),
+      box(`<h2 style="margin:0 0 6px;font:700 24px var(--serif);color:#f6dfbc">The flight home</h2><div style="font-size:18px;line-height:1.5;padding:6px 4px">Back on the Home Isle, the island's new watch.</div><div style="font-size:18px;line-height:1.5;padding:4px 4px 6px;color:#cdbbe0">A little table, a candle, two figures from behind, looking up.</div>${btn('gEndNext', 'Go on')}`),
+      `<div style="text-align:center;width:min(420px,100%)">${star}${btn('gEndAgain', 'Play again', ';margin-top:34px')}${btn('gEndStay', 'Stay on the Heartisle', ';background:transparent')}</div>`,
+    ];
+    let i = 0;
+    const show = () => {
+      d.innerHTML = cards[i]; this.events.push({ t: P.S.t, what: 'endingCard', i }); this.ev('endingCard', { i });
+      const nx = d.querySelector('#gEndNext'); if (nx) nx.onclick = () => { i++; show(); };
+      const ag = d.querySelector('#gEndAgain'); if (ag) ag.onclick = () => this.playAgain();
+      const sy = d.querySelector('#gEndStay'); if (sy) sy.onclick = () => { d.remove(); this.leftAt = P.S.t; P.resume(); this.ev('endingStay'); };
+      if (i === cards.length - 1) d.style.background = 'rgba(4,2,8,.97)';
+    };
     document.body.appendChild(d); P.pause(); this.left = true; this.events.push({ t: P.S.t, what: 'ending', at: ENDING.at }); this.ev('ending'); this.save('ending');
-    d.querySelector('#gEndBack').onclick = () => { d.remove(); this.leftAt = P.S.t; P.resume(); };
+    show();
+  }
+  // play again: every land's save and the journey cleared, then the Home Isle's page, which sits beside this one in build/
+  // (a call he can overrule). In the tests it only clears and says so.
+  playAgain() {
+    const keys = []; try { for (let k = 0; k < localStorage.length; k++) { const n = localStorage.key(k); if (/^altars-of-thariea\./.test(n)) keys.push(n); } keys.forEach(n => localStorage.removeItem(n)); } catch (_) { }
+    Journey.clear(); this.noSave = 'cleared'; this.events.push({ t: this.p.S.t, what: 'playAgain', cleared: keys.length }); this.ev('playAgain', { cleared: keys.length });
+    if (!TESTING && !QS.has('test')) location.href = new URL('home-isle.html', location.href).toString();
+    return keys;
   }
   endCard() { this.ending(); }
   // ---------------------------------------------------------------- every frame (isle_growth.js update, no shrines)
@@ -521,7 +550,7 @@ export class HeartGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), land: LAND, rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: [],
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, bosses: this.bosses || {}, coldHeart: !!this.coldHeartCut, trip: this.trip || null, journey: this.journey || null };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, wraiths: this.fight ? this.fight.wraithsCut() : (this.savedWraiths || []), bosses: this.bosses || {}, coldHeart: !!this.coldHeartCut, trip: this.trip || null, journey: this.journey || null };
   }
   save(why) {
     if (this.noSave) return false;
@@ -542,7 +571,7 @@ export class HeartGrowth {
     if (this.st.great[LAND]) { this.great.lit.value = 1; this.standGreat(this.great.holders.length); }
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
-    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null; this.wraithBeaten = !!o.wraith; this.bosses = o.bosses || {}; this.coldHeartCut = !!o.coldHeart;
+    this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null; this.wraithBeaten = !!o.wraith; this.savedWraiths = o.wraiths || []; this.bosses = o.bosses || {}; this.coldHeartCut = !!o.coldHeart;
     this.trip = o.trip || null; this.journey = o.journey || { beaten: {}, lands: ['home-isle', 'mirrormere'], t: 0, told: {} };      // (the journey: a save from before has none)
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};
     const at = this.sites.find(x => x.id === o.last);

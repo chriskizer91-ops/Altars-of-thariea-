@@ -82,7 +82,7 @@ for (const L of [15, 16]) { const st = arrive(); st.level = L; st.plan.candles =
 
 // ---------------------------------------------------------------- the rite and the great altar
 { const st = arrive(), G = D.levels.greatAltars.frostcrown;
-  ok('the great altar: 15 holders, asks level 15 and the Rite of the Frozen Rings, gives level 16 (the Red Mesas\' first); its gate boss switch (rimeOrrery) off until step 4', G.holders === 15 && G.asks.level === 15 && JSON.stringify(G.asks.rites) === '["frozenRings"]' && G.asks.rimeOrrery === false && G.gives.level === 16, G, 'as listed');
+  ok('the great altar: 15 holders, asks level 15 and the Rite of the Frozen Rings, gives level 16 (the Red Mesas\' first); its gate boss switch (rimeOrrery) on (step 4)', G.holders === 15 && G.asks.level === 15 && JSON.stringify(G.asks.rites) === '["frozenRings"]' && G.asks.rimeOrrery === true && G.gives.level === 16, G, 'as listed');
   let gs = A.greatState(st, 'frostcrown', done(st)), line = gs.missing.map(m => m.line).filter(Boolean).join(' ');
   ok('on arriving (level 15) it cannot be lit and its line names the rite: "Still to do: the Rite of the Frozen Rings."', !gs.canLight && line === 'Still to do: the Rite of the Frozen Rings.', line, 'the rite');
   // the rite: as frost_rite.js solve() does it (the rite's puzzle itself: tests/frostcrown/rite_test.mjs)

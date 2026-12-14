@@ -270,6 +270,103 @@
    }
   },
   {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "id": "storm:horncliff",
+   "title": "Horncliff",
+   "trigger": "ev:horncliffNear",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4): the creatures catalog's own words for him ('he rears and butts, and the cliff shakes. Never hurt: dodge, hold him, calm him'), as Harvest Downs' Chalk Mare lesson",
+   "steps": [
+    {
+     "say": "Horncliff is the great ram of the coast, and cursed. He rears and butts and is never hurt: dodge him, then calm him with your spells; {other} helps.",
+     "done": "ok|ev:horncliffCalmed"
+    }
+   ]
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "id": "storm:huskFight",
+   "title": "An anchor husk",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:huskStart",
+   "_words": "Harvest Downs' scarecrow lesson (Home Isle's wraith lesson) with the anchor husk's four legs of thread (the creatures catalog: 'Cut the four legs of thread, unweave the knot round the shank')",
+   "steps": [
+    {
+     "say": "Four legs of thread carry the anchor husk. Spells wear the leg in front down until it frays.",
+     "point": "#ffFoes",
+     "done": "ok|ev:fightMenu|ev:fightEnd"
+    },
+    {
+     "say": "When a leg frays (its bar says so), a Blade cut snaps it. On a whole leg, Blade only glances.",
+     "point": "#ffFoes",
+     "done": "ok|ev:huskThread|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "storm:wrecklightWaits",
+   "title": "The Wrecklight",
+   "trigger": "ev:wrecklightWaits",
+   "oldSave": "st:greatLit",
+   "_words": "new (step 4), as Harvest Downs' Gleaner lesson",
+   "steps": [
+    {
+     "say": "The Wrecklight, the great Gnaw of the coast, sleeps in the threads round the great lens. At level 14 it rises here on the roof, and the great altar waits until it is beaten.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "storm:wrecklight",
+   "title": "The Wrecklight",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "Harvest Downs' Gleaner lesson with the creatures catalog's words for the Wrecklight ('Cut the tower\\'s threads, unweave the knot round the light, banish it'; 'Lash the beam'; Eleven Altars' 'the beam sweeping')",
+   "steps": [
+    {
+     "say": "The Wrecklight is cut loose in three parts: the tower's threads with Blade, the knot round the light with spells, the light only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:wrecklightPart|ev:fightEnd"
+    },
+    {
+     "say": "Every third turn its beam sweeps the whole roof, round both witches. Keep your light up; there is no running from it.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightAct|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "storm:wrecklightLost",
+   "title": "Overwhelmed by the Wrecklight",
+   "trigger": "ev:gateLost",
+   "oldSave": "st:greatLit",
+   "_words": "Home Isle's wraithLost sentence with the Wrecklight",
+   "steps": [
+    {
+     "say": "They wake at a camp altar. The Wrecklight sinks back into the lens: it rises again once you have walked away and come back up onto the roof.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
    "from": "great",
    "only": [
     0

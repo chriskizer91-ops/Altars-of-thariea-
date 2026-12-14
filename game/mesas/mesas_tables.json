@@ -4,17 +4,34 @@
   "turquoise": {
    "name": "Turquoise",
    "kind": "crystal",
-   "teaches": ["brassFlare", "hollowmark"],
+   "teaches": [
+    "brassFlare",
+    "hollowmark"
+   ],
    "land": "Red Mesas",
-   "model": { "ea": "crystal", "opts": { "color": "ice", "size": "small" } },
+   "model": {
+    "ea": "crystal",
+    "opts": {
+     "color": "ice",
+     "size": "small"
+    }
+   },
    "standIn": "The Altar Workshop's crystal cluster in its ice-blue colour (workshop/pieces.js 'crystal'), until Christopher's picture"
   },
   "cattleSkull": {
    "name": "Cattle skull",
    "kind": "skull",
-   "teaches": ["fatesThread", "moonWard"],
+   "teaches": [
+    "fatesThread",
+    "moonWard"
+   ],
    "land": "Red Mesas",
-   "model": { "ea": "skull", "opts": { "size": "small" } },
+   "model": {
+    "ea": "skull",
+    "opts": {
+     "size": "small"
+    }
+   },
    "standIn": "The Altar Workshop's Horned skull (workshop/pieces.js 'skull'), until Christopher's picture",
    "_kind": "A skull (the catalog's 'Skull: resolve +2', the finer piece of its group), as Mirrormere's Heron skull. A call Christopher can overrule."
   }
@@ -26,7 +43,9 @@
    "attack": 24,
    "element": "Ember",
    "abilities": [],
-   "offering": { "magic": 2 },
+   "offering": {
+    "magic": 2
+   },
    "text": "A bronze crescent from the sun temple, turquoise along the spine.",
    "_abilities": "Eleven Altars' table has it teach Brass Flare; the catalog (12-gear-by-level.csv) gives it strength only, and Turquoise teaches Brass Flare (Christopher's group rule). The catalog is followed."
   }
@@ -37,7 +56,9 @@
    "kind": "spell",
    "element": "Hollow",
    "power": 8,
-   "learn": { "kore": 190 },
+   "learn": {
+    "kore": 190
+   },
    "text": "Marks a foe: it can't hide, and Kore's hits on it count double for the Witching Hour.",
    "_power": "A PROPOSAL: the catalog plans it with no numbers ('planned only'). It does its work in fights (step 4); 8 keeps it below Undertow (10)."
   },
@@ -45,8 +66,13 @@
    "name": "Bright Tithe",
    "kind": "passive",
    "cost": 4,
-   "effect": { "witchingLong": 25 },
-   "learn": { "io": 190, "kore": 190 },
+   "effect": {
+    "witchingLong": 25
+   },
+   "learn": {
+    "io": 190,
+    "kore": 190
+   },
    "text": "The Witching Hour lasts longer.",
    "_teacher": "No teacher in the Red Mesas: the catalog's 'NEEDS A PIECE' (moon and star charms). A question for Christopher. The effect key is new and does nothing until step 4's fights read it."
   },
@@ -54,8 +80,12 @@
    "name": "Fate's Thread",
    "kind": "passive",
    "cost": 6,
-   "effect": { "sharedMark": 25 },
-   "learn": { "kore": 200 },
+   "effect": {
+    "sharedMark": 25
+   },
+   "learn": {
+    "kore": 200
+   },
    "text": "The foe she has drawn takes more from Io too.",
    "_effect": "The catalog's words; the effect key is new and does nothing until step 4's fights read it."
   },
@@ -63,8 +93,15 @@
    "name": "Moon Ward",
    "kind": "passive",
    "cost": 4,
-   "effect": { "resist": ["Moon"] },
-   "learn": { "io": 200, "kore": 200 },
+   "effect": {
+    "resist": [
+     "Moon"
+    ]
+   },
+   "learn": {
+    "io": 200,
+    "kore": 200
+   },
    "text": "Resists Moon."
   },
   "stonesong": {
@@ -77,5 +114,89 @@
    "_lore": "Eleven Altars' lore (3-places.md, the Red Mesas): the land teaches Stonesong ('sing to stone and ledges and steps rise out of it for a while'); 2-chapters.md: 'The witches sing steps out of the canyon walls'. That the Rite of Echoes is what teaches it is a call (the land's one rite). Eleven Altars has no rules or look for it; this page's own (game/mesas/mesas_cast.js): a stair of the Altar Workshop's dressed risers (3.2 times their size) steps out of the cliff she faces, up to 24 ledges 1.2 m apart (about 29 m), for 40 seconds, then sinks back; it can be sung again 20 seconds after. A call Christopher can overrule."
   }
  },
- "recipes": {}
+ "recipes": {},
+ "foes": {
+  "_about": "The Red Mesas, step 4 (wave 2, Dec 14, 2026): the foes of the land's staged fights and its animals as the rules see them, laid over game/shared/rules/foes.json in this page's bundle only (tools/mesas/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades. No elements: Eleven Altars' lore gives these none. Their curse and blows in a staged fight are in mesas_fights.json; the animals' curse in the world is mesas_kinds.js. Every number is a PROPOSAL tuned with the virtual play testers (docs/balance/mesas.md).",
+  "snarlMesa": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 600,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "mirrorHusk": {
+   "name": "Mirror husk",
+   "kind": "entity",
+   "curse": 1200,
+   "threads": 3,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "thirdSun": {
+   "name": "The Third Sun",
+   "kind": "entity",
+   "curse": 6000,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "jackrabbit": {
+   "name": "jackrabbit",
+   "kind": "beast",
+   "curse": 60,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "bighorn": {
+   "name": "bighorn sheep",
+   "kind": "beast",
+   "curse": 120,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "vulture": {
+   "name": "vulture",
+   "kind": "beast",
+   "curse": 80,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "rattlesnake": {
+   "name": "rattlesnake",
+   "kind": "beast",
+   "curse": 70,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "lizard": {
+   "name": "collared lizard",
+   "kind": "beast",
+   "curse": 50,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "forgespark": {
+   "name": "Forge-Spark",
+   "kind": "beast",
+   "curse": 70,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "shellback": {
+   "name": "Old Shellback, the mesa tortoise",
+   "kind": "beast",
+   "curse": 1000,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  }
+ }
 }

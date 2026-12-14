@@ -226,6 +226,85 @@ Starts: ev:bed; shows under the water
 2. Hold Jump to rise; let go to sink again. [MIRRORMERE]
 3. When her breath runs out, up she comes; Reedbreath gathers again for the next dive. [MIRRORMERE]
 
+## A cursed animal (beast)
+
+Starts: ev:beastSeen
+
+1. A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it. [HOME]
+2. Keep casting until its curse is gone; Kore helps. [HOME]
+
+## Calmed (thanks)
+
+Starts: ev:calmed
+
+1. Calmed: it comes to make its thank-you, then goes back to its wild life. [HOME]
+
+## Blade (blade)
+
+Starts: st:bladeShown
+
+1. Up close, Blade is a gentle strike: it pushes the animal back and calms it a little. [HOME]
+
+## Her light (hurt)
+
+Starts: ev:hurt
+
+1. A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back. [HOME]
+
+## The bell tolls (hw:toll)
+
+Starts: ev:firstToll
+
+1. The Knell tolls by itself. Each ring of violet that passes a cursed animal gives back some of its curse, and turns it on you if you are near. [NEW]
+
+## The Elder Hart (hw:hart)
+
+Starts: ev:hartNear
+
+1. The Elder Hart cannot be hurt. Calm it with your spells like any cursed animal, and step aside when it lowers its antlers: it charges at every toll. [NEW]
+2. Until it is calmed it will not let you near the bell. [NEW]
+
+## A staged fight (fight)
+
+Starts: ev:fightStart
+
+1. A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up. [HOME]
+2. Pick one of her spells: every spell she has works here. [HOME]
+3. Pick which snarl it goes at. [HOME]
+4. Then Kore's bar fills: both witches cast. Cut every snarl loose. [HOME]
+
+## How hard? (bossPick)
+
+Starts: ev:bossPicker
+
+1. A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. [HOME]
+
+## A Rotwarden (hw:warden)
+
+Starts: ev:wardenMet
+
+1. A Rotwarden: armour from the town walls with nobody in it. Spells only scratch it; Blade cuts the threads that walk it. [NEW]
+2. Every few turns its roots grasp at both witches. Keep your light up. [NEW]
+
+## The Knell (hw:gate)
+
+Starts: ev:gateStart
+
+1. The Heartwood's gate: the Knell, one fight. There is no running. [NEW]
+
+## Its three parts (hw:knellParts)
+
+Starts: ev:knellStage
+
+1. The Knell is cut loose in three parts: its roots of thread with Blade, the wrap round the bell with spells, its heart only with a great ritual. Its bar says which part is in front. [NEW]
+2. Every few turns it tolls: a ring of sound hits both witches. Keep your light up. [NEW]
+
+## Overwhelmed by the Knell (hw:knellLost)
+
+Starts: ev:gateLost
+
+1. They wake at a camp altar. The Knell waits in its timbers: it can be met again once you have walked away and come back. [NEW]
+
 ## The great altar lit (hw:greatLit)
 
 Starts: ev:greatLit

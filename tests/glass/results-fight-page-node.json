@@ -1,0 +1,572 @@
+{
+ "when": "2026-12-14T22:22:24.572Z",
+ "pass": 41,
+ "of": 41,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 17
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the shard-and-bottle model (one shows the shard, one the bottle)",
+   "ok": true,
+   "got": [
+    "snarlGlass",
+    "snarlGlass"
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 2,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 717.146329
+    },
+    {
+     "closed": false,
+     "at": 740.961451
+    },
+    {
+     "closed": true,
+     "at": 862.535778
+    },
+    {
+     "closed": false,
+     "at": 868.528355
+    }
+   ]
+  },
+  {
+   "what": "snarls: without the Rite of the Glass there is no Sandglass on her menu",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "shardstep",
+    "silverleafSalve",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player at level 19)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its deed (cutSnarl each)",
+   "ok": true,
+   "got": [
+    "cutSnarl",
+    "cutSnarl"
+   ]
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the foes are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 2,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm), and the game is saved",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 814,
+    "taps": 6
+   }
+  },
+  {
+   "what": "husk: an hourglass husk (its own model) and a snarl",
+   "ok": true,
+   "got": [
+    "husk",
+    "snarlGlass"
+   ]
+  },
+  {
+   "what": "husk: after the Rite of the Glass, Sandglass is on her menu (a time spell), and Run (not a gate)",
+   "ok": true,
+   "got": [
+    "starbolt:spell",
+    "moonwell:heal",
+    "brambleCradle:action",
+    "crescentBlades:spell",
+    "lunarMend:heal",
+    "shardstep:blade",
+    "silverleafSalve:heal",
+    "lanternSight:field",
+    "moonstep:field",
+    "sandglass:time",
+    "starfold:field",
+    "blade:blade",
+    "run:run"
+   ]
+  },
+  {
+   "what": "husk: it ends (won, lost or fled) and the page closes",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "husk: it Turns on its third turn (turnEvery 3): Turned, or did not live to its third turn",
+   "ok": true,
+   "got": {
+    "acts": 2,
+    "ev": [
+     "sandglass",
+     "sandglassEnd"
+    ]
+   }
+  },
+  {
+   "what": "husk: the careful player cast Sandglass in the fight",
+   "ok": true,
+   "got": [
+    "sandglass",
+    "sandglassEnd"
+   ]
+  },
+  {
+   "what": "husk won: its legs were cut first, then the knot",
+   "ok": true,
+   "got": [
+    {
+     "t": 3.299999999999998,
+     "ct": 3.3,
+     "what": "part",
+     "foe": 0,
+     "gone": "legs",
+     "next": "knot",
+     "name": "knot",
+     "how": "spell"
+    }
+   ]
+  },
+  {
+   "what": "husk: with no Sandglass its Turn lands: the witches are slowed (a husk alone against the one-spell player, who never casts Sandglass; some seed of 8)",
+   "ok": true,
+   "got": {
+    "seed": 1,
+    "slowed": true,
+    "said": [
+     "The Gnaw here is cut loose. The sand is quiet a while."
+    ],
+    "fightSaid": "The husk is cut loose.",
+    "result": "won"
+   }
+  },
+  {
+   "what": "husk: result, careful at L19rite",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "turns": 0,
+    "sandglass": 1,
+    "held": 0
+   }
+  },
+  {
+   "what": "encounter: walking on open sand far from everything, a fight comes",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "husk",
+      "keys": [
+       "husk"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "husk",
+      "keys": [
+       "husk"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none on the Old Burn near the Hourglass",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "husk",
+      "keys": [
+       "husk"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: about a third are husks (huskShare 0.35); none once the Hourglass is cut loose",
+   "ok": true,
+   "got": {
+    "husks": 145,
+    "after": 0
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "husk",
+      "keys": [
+       "husk"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "gate: the Hourglass is under the sand at first (hidden), on the Burn's floor",
+   "ok": true,
+   "got": {
+    "state": "under",
+    "x": 0,
+    "z": 0,
+    "spent": false,
+    "canRise": true
+   }
+  },
+  {
+   "what": "gate: at level 19 without the Rite of the Glass it does not rise",
+   "ok": true,
+   "got": {
+    "state": "under",
+    "x": 0,
+    "z": 0,
+    "spent": false,
+    "canRise": false
+   }
+  },
+  {
+   "what": "gate: below level 19 it does not rise",
+   "ok": true,
+   "got": {
+    "state": "under",
+    "x": 0,
+    "z": 0,
+    "spent": false,
+    "canRise": false
+   }
+  },
+  {
+   "what": "gate: at level 19 after the rite, within 46 m it rises (its rise move, the line), then the picker shows",
+   "ok": true,
+   "got": {
+    "glass": {
+     "state": "up",
+     "x": 0,
+     "z": 0,
+     "spent": false,
+     "canRise": true
+    },
+    "said": [
+     "On the Old Burn's floor the sand falls upward.",
+     "The sand on the Old Burn falls upward, and the Hourglass rises out of it.",
+     "The sand on the Old Burn falls upward, and the Hourglass rises out of it.",
+     "The Hourglass stands still, and the sand falls down again."
+    ]
+   }
+  },
+  {
+   "what": "gate: the picker names the Hourglass and offers Easy, Medium, Hard, Crazy and Not yet, Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Hourglass · its roots, its wrap, its cracked bulb</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def"
+  },
+  {
+   "what": "gate: Not yet: it sinks back into the sand and waits until they have been away",
+   "ok": true,
+   "got": {
+    "state": "under",
+    "x": 0,
+    "z": 0,
+    "spent": true,
+    "canRise": true
+   }
+  },
+  {
+   "what": "gate: it does not rise again while they stay",
+   "ok": true,
+   "got": "under"
+  },
+  {
+   "what": "gate: after going away and coming back, it rises again",
+   "ok": true,
+   "got": {
+    "state": "up",
+    "x": 0,
+    "z": 0,
+    "spent": false,
+    "canRise": true
+   }
+  },
+  {
+   "what": "gate: Medium chosen: one fight with the Hourglass in three parts, no Run on the menu, Sandglass on it",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "hourglass",
+      "name": "The Hourglass",
+      "hp": 4200,
+      "max": 4200,
+      "part": "roots"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.66,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.7,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "slowed": false,
+    "sandglass": false,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        20,
+        0
+       ],
+       "walked": 0,
+       "t": 8.166666666666648,
+       "result": "won"
+      }
+     ]
+    },
+    "glass": {
+     "state": "fight",
+     "x": 0,
+     "z": 0,
+     "spent": false,
+     "canRise": true
+    },
+    "cut": false,
+    "stage": {
+     "moved": 20,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand on the Burn's floor 20 m out from it toward the caravan town, the Hourglass where it rose",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 20,
+     "y": 1,
+     "z": 0
+    },
+    "foe": {
+     "x": 0,
+     "y": 1,
+     "z": 0
+    }
+   }
+  },
+  {
+   "what": "gate: it Turned, and Sandglass answered it (cast, or a Turn held)",
+   "ok": true,
+   "got": {
+    "turns": 3,
+    "sand": 5,
+    "held": 2
+   }
+  },
+  {
+   "what": "gate won: the Hourglass is cut loose: it stands still (cutloose), Medium kept for the journey, saved, the line said",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "hourglass": "medium"
+    },
+    "state": "cut"
+   }
+  },
+  {
+   "what": "gate won: its three parts were cut in order (roots, wrap, bulb) and it gave its deeds",
+   "ok": true,
+   "got": {
+    "parts": [
+     "wrap",
+     "bulb"
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "gate won: it stays standing still on the Burn, and never rises again",
+   "ok": true,
+   "got": "cut"
+  },
+  {
+   "what": "gate: result with the careful player at L19best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "turns": 3,
+    "sandglass": 5
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Hourglass · its roots, its wrap, its cracked bulb</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A"
+  },
+  {
+   "what": "saved: with the Hourglass cut loose it stands still (not cursed) and never rises",
+   "ok": true,
+   "got": "cut"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "_about": "Bogmire Fen, step 4 (Dec 14, 2026): the fen's animals, calmed in real time, never killed (bog_beasts.js, from Mirrormere's mere_beasts.js). Eleven Altars' own code does the rest unchanged (game/src/chapter/beasts.js with the fen's kinds, chapter/bogmire/kinds.js: how each moves, sees, chases and lunges, its curse; chapter/bogmire/index.js: where they live, from the land's places, and how many). The numbers here are Mirrormere's (mere_beasts.json) unless they say otherwise.",
+ "keys": [
+  "bittern",
+  "toad",
+  "eel",
+  "marshlantern",
+  "vole",
+  "oldgulp"
+ ],
+ "_keys": "Eleven Altars' fen keys without the bogcap: it is an M7 glowcap recoloured, and the M7 models (3.7 MB) would take the page over 26 MB (a call he can overrule).",
+ "toads": {
+  "twin": true,
+  "twinPhone": false,
+  "_toads": "Eleven Altars' chapter: every second toad has a second one beside it (not on a phone)"
+ },
+ "voles": {
+  "each": 3,
+  "eachPhone": 2
+ },
+ "lanterns": {
+  "each": 3,
+  "eachPhone": 2,
+  "_lanterns": "Eleven Altars' chapter: three marsh lanterns round every sixth dead lamp-pole (two on a phone)"
+ },
+ "cursedEvery": {
+  "bittern": 5,
+  "vole": 3,
+  "_cursedEvery": "Eleven Altars' chapter: every fifth bittern and every third vole family is already calm; the toads, eels and marsh lanterns are all cursed; four calm ones near the landing"
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "gulp": {
+  "xpTimes": 3,
+  "near": 34,
+  "_gulp": "A PROPOSAL: Old Gulp, the fen toad, is calmed in the world, never fought (Eleven Altars: 'He cannot be hurt: dodge his tongue, and calm him'; curse 900, he stays by his seat on the peat island). Calming him is worth three calmBeast deeds (as Stillwater on Mirrormere), and wakes the Lantern Choir (bog_fight.js). His line is said when the witches are on the island within 34 m of him (Eleven Altars' own)."
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

@@ -1,0 +1,109 @@
+{
+ "checks": [
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: no requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: the journey card (Chapter X, The Hourglass) shows on arriving",
+   "pass": true,
+   "got": true
+  },
+  {
+   "name": "phone: the witches stand on the ground, level 18 (the baked arrival)",
+   "pass": true,
+   "got": [
+    true,
+    18
+   ]
+  },
+  {
+   "name": "laptop: no page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "laptop: no requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "laptop: the journey card (Chapter X, The Hourglass) shows on arriving",
+   "pass": true,
+   "got": true
+  },
+  {
+   "name": "laptop: the witches stand on the ground, level 18 (the baked arrival)",
+   "pass": true,
+   "got": [
+    true,
+    18
+   ]
+  },
+  {
+   "name": "10M View: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "phone": {
+  "tapped": "[data-q=\"phone\"]",
+  "load_s": 18.6,
+  "card_at_load": true,
+  "hud": true,
+  "touch": true,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk",
+   "Dash",
+   "Jump",
+   "Cast",
+   "Starbolt"
+  ],
+  "frames": 45,
+  "cap": "30",
+  "witches_on_ground": true,
+  "where": "On the sand",
+  "level": 18,
+  "card": false,
+  "errors": [],
+  "requests": []
+ },
+ "laptop": {
+  "tapped": "[data-q=\"laptop\"]",
+  "load_s": 20.6,
+  "card_at_load": true,
+  "hud": true,
+  "touch": false,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk"
+  ],
+  "frames": 36,
+  "cap": "off",
+  "witches_on_ground": true,
+  "where": "On the sand",
+  "level": 18,
+  "card": false,
+  "errors": [],
+  "requests": []
+ },
+ "ultra": {
+  "load_s": 17.3,
+  "start_view": {
+   "tris": 3915105,
+   "calls": 184
+  },
+  "errors": [],
+  "requests": []
+ },
+ "when": "2026-12-14 21:33"
+}

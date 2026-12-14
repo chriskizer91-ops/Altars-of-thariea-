@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = {'checks': []}
 SCREEN = '''() => ({ hud: !document.querySelector('#hud').classList.contains('gone'), touch: !document.querySelector('#touch').classList.contains('gone'),
   buttons: [...document.querySelectorAll('#hud button, #touch button')].filter(b => b.offsetParent).map(b => b.textContent), frames: __M().S.frame, cap: __M().S.cap,
   witches_on_ground: [__M().player, __M().ally].every(w => w.ground), where: __M().world.place.where(__M().world, __M().player.pos),
-  level: __M().growth.st.level, card: document.body.innerText.includes('Chapter X') })'''
+  level: __M().growth.st.level, card: /chapter x/i.test(document.body.innerText) })'''
 def check(name, ok, got=None):
     R['checks'].append({'name': name, 'pass': bool(ok), 'got': got}); print(('ok  ' if ok else 'FAIL') + ' ' + name, '' if ok else json.dumps(got)[:300], flush=True)
 for name, size, touch, btn in (('phone', (412, 915), True, '[data-q="phone"]'), ('laptop', (960, 540), False, '[data-q="laptop"]')):
@@ -23,7 +23,7 @@ for name, size, touch, btn in (('phone', (412, 915), True, '[data-q="phone"]'), 
         time.sleep(1)
         (m.pg.tap if touch else m.pg.click)(btn); t0 = time.time()
         m.pg.wait_for_function('window.__ready === true', timeout=900000, polling=1000); load = time.time() - t0
-        card = m.js("() => document.body.innerText.includes('Chapter X')")
+        card = m.js("() => /chapter x/i.test(document.body.innerText)")
         time.sleep(20)
         R[name] = {'tapped': btn, 'load_s': round(load, 1), 'card_at_load': card, **m.js(SCREEN), 'errors': m.errors[:10], 'requests': m.requests[:10]}
         print(name, R[name], flush=True)

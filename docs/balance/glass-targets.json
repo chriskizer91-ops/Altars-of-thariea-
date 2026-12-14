@@ -1,0 +1,467 @@
+{
+ "_about": "The Glass Desert's fight targets (Dec 14, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json) for the desert's fights: the random ones (snarls; an hourglass husk; a husk with a snarl) and the gate (the Hourglass alone, in its three parts). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down. Kits: A18 (arriving), L19 (the short way at level 19, no Sandglass yet), L19rite (the same with the Rite of the Glass done: Sandglass), L19best (everything, at level 19). The Crazy aim is bosses.json's crazyGrowth for land 10 (the desert is the tenth land of eleven). One new kind of target, 'moreThanTester': Sandglass must matter. Checked by: node tests/glass/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls (levels 18 and 19): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A18",
+    "L19"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 8 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A18",
+    "L19"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    8,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 15 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A18",
+    "L19"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    15,
+    50
+   ]
+  },
+  {
+   "id": "husk-safe",
+   "words": "An hourglass husk: the card-follower and the careful player always win, at worst 10 to 40% down.",
+   "fights": [
+    "husk"
+   ],
+   "kits": [
+    "A18",
+    "L19"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    40
+   ]
+  },
+  {
+   "id": "husk-snarl",
+   "words": "A husk with a snarl (the hardest random fight): always won, at worst 20 to 60% down.",
+   "fights": [
+    "huskSnarl"
+   ],
+   "kits": [
+    "A18",
+    "L19"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.98,
+   "worst": [
+    20,
+    60
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the desert gives: the card-follower and the careful player always win (no band: the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "husk",
+    "huskSnarl"
+   ],
+   "kits": [
+    "L19best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too (snarls are cut with blades).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A18"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "husk-onespell",
+   "words": "The one-spell player sometimes loses to a husk with a snarl at level 18 (the random tapper mostly runs).",
+   "fights": [
+    "huskSnarl"
+   ],
+   "kits": [
+    "A18"
+   ],
+   "testers": [
+    "oneSpell"
+   ],
+   "loseSometimes": 0.02
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "husk",
+    "huskSnarl"
+   ],
+   "kits": [
+    "A18"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "The Hourglass on Easy: the careful player always wins, at worst about 20 to 55% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    55
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "The Hourglass on Easy: the card-follower always wins, at worst about 20 to 65% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    65
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "The Hourglass on Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "The Hourglass on Medium: the card-follower and the careful player win at least 9 in 10, at worst about 40 to 75% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.9,
+   "worst": [
+    40,
+    75
+   ]
+  },
+  {
+   "id": "medium-careless",
+   "words": "The Hourglass on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L19rite"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "The Hourglass on Medium: the random tapper wins only about a third of the time with the typical kit.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L19rite"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.35
+  },
+  {
+   "id": "medium-random-best",
+   "words": "(with the best kit, under about two thirds: Io's menu is mostly heals, so a random tap heals often)",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L19best"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.65
+  },
+  {
+   "id": "hard-careful",
+   "words": "The Hourglass on Hard: the careful player wins at least about 3 in 5 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L19rite"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.6
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least 3 in 4)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L19best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.75
+  },
+  {
+   "id": "hard-cards",
+   "words": "The Hourglass on Hard: the card-follower wins only about a fifth to two thirds of the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L19rite"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.2,
+   "winAtMost": 0.67
+  },
+  {
+   "id": "hard-careless",
+   "words": "The Hourglass on Hard: the player who never heals and the random tapper essentially never win (under about 1 in 12).",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.08
+  },
+  {
+   "id": "crazy-best",
+   "words": "The Hourglass on Crazy, best kit: the careful player wins rarely, about 1 in 75 (bosses.json crazyGrowth, land 10: 0.013), here between 1 in 200 and 1 in 16.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L19best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.005,
+   "winAtMost": 0.06
+  },
+  {
+   "id": "crazy-typical",
+   "words": "The Hourglass on Crazy, typical kit: the careful player wins under 1 in 25.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L19rite"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtMost": 0.04
+  },
+  {
+   "id": "crazy-cards",
+   "words": "The Hourglass on Crazy: the card-follower essentially never wins.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "sandglass-matters",
+   "words": "Sandglass matters: on Medium and Hard the careful player wins noticeably more than the same player who never casts it (at least 10 in 100 more).",
+   "fights": [
+    "gate-medium",
+    "gate-hard"
+   ],
+   "kits": [
+    "L19rite"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanTester": "noSand",
+   "by": 0.1
+  },
+  {
+   "id": "gate-blade",
+   "words": "The Hourglass, every setting: the Blade masher never wins (its wrap and its bulb barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "The Hourglass, every setting: the one-spell player never wins (its roots and its bulb barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "The Hourglass, every setting: nobody wins in fewer than about 12 turns.",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L19rite",
+    "L19best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "noSand",
+    "random",
+    "runner"
+   ],
+   "minTurns": 12
+  }
+ ]
+}

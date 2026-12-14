@@ -9,7 +9,7 @@
 //   the arrival (level 8, its altar, what it carries), every camp altar raised, every find taken, every place found, the
 //   Rite of the Rings solved by turning its rings from the heart out, Rootway learned and the trees glowing, Rootway into
 //   the ring of the oldest trees and out again, the ring holding a witch on her side, Vinecall opening the arch, the bar
-//   stopping at level 9, the great altar lit (level 10) without the Knell, the edge eased toward Northwood, leaving through
+//   stopping at level 9, the great altar asking for the Knell (step 4) and lit (level 10) once it is cut loose, the edge eased toward Northwood, leaving through
 //   the shared journey, the save and its reload, and which lessons showed.
 //   node tests/heartwood/page_check.mjs           (writes tests/heartwood/results-page-node.json)
 import fs from 'fs';
@@ -53,7 +53,7 @@ const covenStub = { name: 'coven-stub', setup(b) { b.onResolve({ filter: /coven_
 const r = await P.esbuild.build({
   stdin: { contents: ENTRY, resolveDir: P.LAND, loader: 'js' }, nodePaths: [path.join(P.WORK, 'node_modules')],
   bundle: true, format: 'esm', platform: 'neutral', write: false, target: 'es2020', logLevel: 'error', mainFields: ['module', 'main'],
-  plugins: [covenStub, ...hwPlugin(P.EA), P.altarsPlugin({ items: path.join(HERE, 'stub_items.js') })],
+  plugins: [covenStub, ...hwPlugin(P.EA), P.altarsPlugin({ items: path.join(HERE, 'stub_items.js'), noCreatures: true })],
 });
 fs.writeFileSync(OUT, r.outputFiles[0].text);
 const M = await import(pathToFileURL(OUT).href + '?t=' + Date.now());
@@ -260,7 +260,11 @@ ok('the bar stops at level 9 (the great altar)', A.barOf(st).last === 'great', A
 ok('XP gained in the Heartwood fills the bar to level 9 (820 to 1040)', st.xp - xp0 === 220 && st.xp === A.xpFor(9), st.xp - xp0);
 { const g = growth.great; both(g.x + 3, g.z + 3); await run(3);
   const n = growth.nearest(); ok('at the great altar', n && n.what === 'site' && n.s === g, n && growth.label(n));
-  const gs = growth.greatState(); ok('the great altar can be lit without the Knell (until step 4)', gs.canLight, gs.missing);
+  // (step 4: the great altar asks for the Knell cut loose first, hw_levels.json asks.knell; the fight itself is checked by
+  // tests/heartwood/fight_page_test.mjs; here it is set as won on Medium, as Bogmire's headless test does for its Choir)
+  { const g0 = growth.greatState(); ok('the great altar asks for the Knell first (step 4)', !g0.canLight && g0.missing.some(m => m.what === 'knell'), g0.missing); }
+  growth.knellCut = true; growth.bosses = { ...(growth.bosses || {}), knell: 'medium' };
+  const gs = growth.greatState(); ok('the great altar can be lit now (level 9, the rite, the Knell cut loose)', gs.canLight, gs.missing);
   growth.act(n); await sleep(200); await run(10);
   if (!st.great.heartwood) { const n2 = growth.nearest(); if (n2) growth.act(n2); await sleep(400); await run(10); }
   for (let i = 0; i < 30 && growth.lighting; i++) { await sleep(50); }

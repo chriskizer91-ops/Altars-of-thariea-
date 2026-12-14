@@ -1,5 +1,5 @@
 {
- "_about": "Northwood, step 3 (Dec 14, 2026): Northwood's own numbers for growing, laid over the shared table game/shared/rules/levels.json when Northwood's page is built (tools/northwood/rules_plugin.mjs: every key here replaces the same key there, one level deep for objects). The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). Northwood is one level in the level plan (docs/catalog/10-level-plan.csv: level 10, closed by the Owl's Rite, Gate 2). The witches arrive at level 10 (the Heartwood's great altar gives it), so the bar is stopped from the start (barStop 10): it reads 'light the great altar', and XP here teaches the spells of the altar and the worn gear (as on Home Isle past its stop: XP past the stop is not kept). 'greatAltars.northwood': what Eldergrove's great altar asks (level 10: ten dark candle holders, Christopher's rule 'each level requires a candle'; the Owl's Rite; 'bareCrown': the gate boss, step 4, false here, one switch) and what lighting it gives (level 11, the first level of Harvest Downs). 'candleAuto': where the game stands candles at levels 10 and 11 (clusters of 3 and 2).",
+ "_about": "Northwood, step 3 (Dec 14, 2026): Northwood's own numbers for growing, laid over the shared table game/shared/rules/levels.json when Northwood's page is built (tools/northwood/rules_plugin.mjs: every key here replaces the same key there, one level deep for objects). The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). Northwood is one level in the level plan (docs/catalog/10-level-plan.csv: level 10, closed by the Owl's Rite, Gate 2). The witches arrive at level 10 (the Heartwood's great altar gives it), so the bar is stopped from the start (barStop 10): it reads 'light the great altar', and XP here teaches the spells of the altar and the worn gear (as on Home Isle past its stop: XP past the stop is not kept). 'greatAltars.northwood': what Eldergrove's great altar asks (level 10: ten dark candle holders, Christopher's rule 'each level requires a candle'; the Owl's Rite; 'bareCrown': the gate boss, true since step 4) and what lighting it gives (level 11, the first level of Harvest Downs). 'candleAuto': where the game stands candles at levels 10 and 11 (clusters of 3 and 2).",
  "land": "northwood",
  "bars": {
   "4": 0,
@@ -21,8 +21,8 @@
     ],
     "_rites": "The Owl's Rite (Eleven Altars' lore: 3-places.md 'Rite: The Owl's Rite'; the level plan's rite that closes the land). Its id here is 'owl' (Eleven Altars has no code for it, so no id of its own).",
     "shrines": [],
-    "bareCrown": false,
-    "_bareCrown": "Gate 2 (step 4: two sub-bosses, then the Bare Crown in the ring of the oldest pines). false: not asked yet; one switch when step 4 brings the fight."
+    "bareCrown": true,
+    "_bareCrown": "Gate 2 (step 4: two sub-bosses, the pine wolf pack and the lynx, then the Bare Crown in the ring of the oldest pines). true since step 4 (Dec 14): the great altar asks it first."
    },
    "holders": 10,
    "gives": {

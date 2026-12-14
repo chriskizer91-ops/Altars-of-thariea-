@@ -29,8 +29,8 @@
      "lampRoom"
     ],
     "shrines": [],
-    "wrecklight": false,
-    "_wrecklight": "The Wrecklight, the great Gnaw of the Stormwall (lore: 3-places.md), at the top of the lighthouse (storm_layout.js P.wrecklight). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch."
+    "wrecklight": true,
+    "_wrecklight": "The Wrecklight, the great Gnaw of the Stormwall (lore: 3-places.md), at the top of the lighthouse (storm_layout.js P.wrecklight). Step 4 (Dec 14) brings the fight (storm_fight.js): the great altar waits until it is beaten. One switch."
    },
    "holders": 14,
    "gives": {

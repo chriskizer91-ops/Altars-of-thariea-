@@ -42,7 +42,7 @@ h1 small{display:block;font:italic 500 clamp(17px,3.6vw,23px)/1.25 var(--serif);
 .corner{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
 .corner button{min-width:56px;height:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(240,201,122,.55);background:rgba(24,16,40,.55);font:600 15px var(--serif);color:#f6ead4}
 .corner button.on{background:rgba(240,201,122,.4);color:#fff}
-#toast{position:fixed;left:50%;bottom:62px;transform:translate(-50%,10px);max-width:86vw;text-align:center;font:italic 600 19px var(--serif);
+#toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,10px);max-width:min(86vw,720px);text-align:center;font:italic 600 19px var(--serif); /* Altars (Bogmire, wave 2): low, under the witches feet, not over them (was 62px) */
   color:#fff3df;text-shadow:0 2px 10px #000;opacity:0;transition:.4s;pointer-events:none;z-index:6}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(pointer:coarse){#toast{bottom:auto;top:58px;font-size:17px}}

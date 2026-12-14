@@ -316,6 +316,119 @@
    }
   },
   {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "id": "hw:toll",
+   "title": "The bell tolls",
+   "trigger": "ev:firstToll",
+   "_words": "new (step 4), from Eleven Altars' own rule and words (chapter/heartwood/index.js onToll, turnBeasts): every ring of the bell gives the cursed animals it passes back some of their curse",
+   "steps": [
+    {
+     "say": "The Knell tolls by itself. Each ring of violet that passes a cursed animal gives back some of its curse, and turns it on you if you are near.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "hw:hart",
+   "title": "The Elder Hart",
+   "trigger": "ev:hartNear",
+   "_words": "new (step 4): Eleven Altars' own line (index.js SAY.hartNear: 'It cannot be hurt: dodge it, hold it with Root, and calm it') as a lesson, and what calming it opens (the Knell)",
+   "steps": [
+    {
+     "say": "The Elder Hart cannot be hurt. Calm it with your spells like any cursed animal, and step aside when it lowers its antlers: it charges at every toll.",
+     "done": "ok|ev:hartCalmed"
+    },
+    {
+     "say": "Until it is calmed it will not let you near the bell.",
+     "done": "ok|ev:hartCalmed"
+    }
+   ]
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "hw:warden",
+   "title": "A Rotwarden",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:wardenMet",
+   "_words": "new (step 4): Eleven Altars' own words for it (index.js SAY.warden, its catalog: 'Cut the threads that walk it'), and Bogmire's pole-walker lesson's second step for its sweep",
+   "steps": [
+    {
+     "say": "A Rotwarden: armour from the town walls with nobody in it. Spells only scratch it; Blade cuts the threads that walk it.",
+     "point": "#ffFoes",
+     "done": "ev:fightMenu|ok|ev:fightEnd"
+    },
+    {
+     "say": "Every few turns its roots grasp at both witches. Keep your light up.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightAct|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "hw:gate",
+   "title": "The Knell",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "new (step 4): Bogmire's bog:gate words (Mirrormere's Gate 1) for the Heartwood's gate, which is one fight",
+   "steps": [
+    {
+     "say": "The Heartwood's gate: the Knell, one fight. There is no running.",
+     "point": "#ffGate",
+     "done": "ok|ev:fightMenu"
+    }
+   ]
+  },
+  {
+   "id": "hw:knellParts",
+   "title": "Its three parts",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:knellStage",
+   "_words": "new (step 4): Bogmire's bog:choirParts words (Mirrormere's mere:moonParts) for the Knell (Eleven Altars' knell.js: roots of thread, the wrap round the bell, its heart; it tolls)",
+   "steps": [
+    {
+     "say": "The Knell is cut loose in three parts: its roots of thread with Blade, the wrap round the bell with spells, its heart only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:knellPart|ev:fightEnd"
+    },
+    {
+     "say": "Every few turns it tolls: a ring of sound hits both witches. Keep your light up.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightAct|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "hw:knellLost",
+   "title": "Overwhelmed by the Knell",
+   "trigger": "ev:gateLost",
+   "_words": "Home Isle's wraithLost words (as Bogmire's bog:choirLost), for the Knell",
+   "steps": [
+    {
+     "say": "They wake at a camp altar. The Knell waits in its timbers: it can be met again once you have walked away and come back.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
    "id": "hw:greatLit",
    "title": "The great altar lit",
    "trigger": "ev:greatLit",

@@ -17,7 +17,7 @@ import path from 'path';
 import { growthPlugin, REPO, RULES_DATA } from '../home-isle/growth_plugin.mjs';
 
 const LAND = path.join(REPO, 'game', 'harvest'), MERE = path.join(REPO, 'game', 'mirrormere');
-export const OVERLAY = { levels: ['harvest_levels.json', null], items: ['harvest_tables.json', 'items'], gear: ['harvest_tables.json', 'gear'], abilities: ['harvest_tables.json', 'abilities'], recipes: ['harvest_tables.json', 'recipes'] };
+export const OVERLAY = { levels: ['harvest_levels.json', null], items: ['harvest_tables.json', 'items'], gear: ['harvest_tables.json', 'gear'], abilities: ['harvest_tables.json', 'abilities'], recipes: ['harvest_tables.json', 'recipes'], foes: ['harvest_tables.json', 'foes'] };      // (foes: step 4)
 // Mirrormere's own entries (read only), under Harvest Downs': only the four tables a carried save can name
 const MERE_OVERLAY = { items: 'items', gear: 'gear', abilities: 'abilities', recipes: 'recipes' };
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));

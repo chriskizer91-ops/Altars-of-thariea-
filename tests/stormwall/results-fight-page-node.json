@@ -1,0 +1,771 @@
+{
+ "when": "2026-12-14T22:09:51.149Z",
+ "pass": 41,
+ "of": 41,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on good ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "walls": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 18
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the net-and-cork model (one shows the net, one the cork float)",
+   "ok": true,
+   "got": [
+    "snarlStorm",
+    "snarlStorm"
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were; the snarls stand where the stage put them (on the ground)",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 1,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 348.949123
+    },
+    {
+     "closed": false,
+     "at": 372.179503
+    },
+    {
+     "closed": true,
+     "at": 502.805987
+    },
+    {
+     "closed": false,
+     "at": 508.043645
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player arriving at level 13)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its XP (cutSnarl each)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "xp0": 1210,
+    "xp": 1226
+   }
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the snarls are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 1,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm), and the game is saved",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 1084,
+    "taps": 8
+   }
+  },
+  {
+   "what": "road: the cliff road's distance is measured to the track (5 m off it, 0 on it, 100 m past its end)",
+   "ok": true,
+   "got": [
+    5,
+    100
+   ]
+  },
+  {
+   "what": "husk: on the road a fight can be one anchor husk, its model's four legs of thread found (threadsLeft 4)",
+   "ok": true,
+   "got": [
+    {
+     "key": "anchorHusk",
+     "name": "Anchor husk",
+     "hp": 1100,
+     "max": 1100,
+     "part": null,
+     "legs": 4
+    }
+   ]
+  },
+  {
+   "what": "husk fight: Run is on her menu, no great ritual (only at the Wrecklight)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "spindrift",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "husk won: its four legs snapped one by one (left 3, 2, 1, 0), each leg of its model hidden, and cutEntity given",
+   "ok": true,
+   "got": {
+    "th": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutEntity",
+     "cutEntity",
+     "cutEntity",
+     "cutEntity",
+     "cutSnarl",
+     "cutEntity",
+     "cutEntity",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl"
+    ]
+   }
+  },
+  {
+   "what": "husk fight: frayed and thread events",
+   "ok": true,
+   "got": {
+    "thread": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "frayed": 4
+   }
+  },
+  {
+   "what": "husk: on the road both come (anchor husks about half the time, encounter.huskShare), 12 fights",
+   "ok": true,
+   "got": {
+    "husks": 9,
+    "snarls": 3,
+    "seq": [
+     "anchorHusk",
+     "anchorHusk",
+     "anchorHusk",
+     "snarlStorm",
+     "snarlStorm",
+     "anchorHusk",
+     "anchorHusk",
+     "anchorHusk",
+     "anchorHusk",
+     "snarlStorm",
+     "anchorHusk",
+     "anchorHusk"
+    ],
+    "open": false,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm"
+      ],
+      "at": [
+       380,
+       4
+      ],
+      "walked": 2,
+      "t": 450.7333333334763,
+      "result": "won"
+     },
+     {
+      "kind": "husk",
+      "keys": [
+       "anchorHusk"
+      ],
+      "at": [
+       380,
+       4
+      ],
+      "walked": 2,
+      "t": 467.8333333334899,
+      "result": "won"
+     },
+     {
+      "kind": "husk",
+      "keys": [
+       "anchorHusk"
+      ],
+      "at": [
+       380,
+       4
+      ],
+      "walked": 2,
+      "t": 515.8333333335215,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "husk: off the road (200 m from it) only snarls come, 8 fights",
+   "ok": true,
+   "got": {
+    "husks": 0,
+    "snarls": 8,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       380,
+       200
+      ],
+      "walked": 3,
+      "t": 754.0999999999715,
+      "result": "won"
+     },
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       380,
+       200
+      ],
+      "walked": 3,
+      "t": 790.133333333272,
+      "result": "won"
+     },
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       380,
+       200
+      ],
+      "walked": 3,
+      "t": 830.7999999999017,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: walking on the headland far from everything, a fight comes (snarls)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       -300,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none where they came in (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       -300,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none at the foot of the lighthouse (the Wrecklight's ground)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       -300,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       -300,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "Wrecklight: made at load, out of sight, on the roof's floor (22 m over the ground)",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": false,
+    "fallen": false,
+    "spent": false,
+    "lensHidden": false
+   }
+  },
+  {
+   "what": "Wrecklight: at the tower's foot (not on the roof) nothing happens",
+   "ok": true,
+   "got": [
+    "The great lens is dark, but something stirs in the threads round it. At level 14 it will wake."
+   ]
+  },
+  {
+   "what": "Wrecklight: on the roof below level 14 it does not rise; it is said once that it will at level 14",
+   "ok": true,
+   "got": {
+    "said": [
+     "The great lens is dark, but something stirs in the threads round it. At level 14 it will wake."
+    ],
+    "evs": [
+     "wrecklightWaits"
+    ]
+   }
+  },
+  {
+   "what": "Wrecklight: at level 14 on the roof it rises (seen, the rite's lens hidden), then the picker shows",
+   "ok": true,
+   "got": {
+    "picking": true,
+    "said": [
+     "Threads climb out of the roof round the great lens. It shines violet, and the seabirds wheel in. The Wrecklight!",
+     "Threads climb out of the roof round the great lens. It shines violet, and the seabirds wheel in. The Wrecklight!",
+     "The Wrecklight is cut loose. Its light turns gold and goes out, the lens settles in its frame, and the birds scatter."
+    ],
+    "wl": {
+     "x": 0,
+     "z": 0,
+     "y": 23,
+     "made": true,
+     "up": true,
+     "fallen": false,
+     "spent": false,
+     "lensHidden": true
+    }
+   }
+  },
+  {
+   "what": "Wrecklight: the picker offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap), and names the Wrecklight",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Wrecklight · on the lighthouse roof</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</smal"
+  },
+  {
+   "what": "Wrecklight: Not yet: it sinks back (out of sight, the lens back) and waits until they have been away",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": false,
+    "fallen": false,
+    "spent": true,
+    "lensHidden": false
+   }
+  },
+  {
+   "what": "Wrecklight: it does not rise again while they stay",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": false,
+    "fallen": false,
+    "spent": true,
+    "lensHidden": false
+   }
+  },
+  {
+   "what": "Wrecklight: after going away and coming back up, it rises again",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": true,
+    "fallen": false,
+    "spent": false,
+    "lensHidden": true
+   }
+  },
+  {
+   "what": "Wrecklight: Medium chosen: one fight on the roof, the Wrecklight that rose as its foe, no Run, a great ritual on the menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "wrecklight",
+      "name": "The Wrecklight",
+      "hp": 6250,
+      "max": 6250,
+      "part": "tower",
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.62,
+      "down": false,
+      "y": 23
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.68,
+      "down": false,
+      "y": 23
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        4,
+        1
+       ],
+       "walked": 0,
+       "t": 2.1000000000000023,
+       "result": "won"
+      }
+     ]
+    },
+    "wrecklight": {
+     "x": 0,
+     "z": 0,
+     "y": 23,
+     "made": true,
+     "up": true,
+     "fallen": false,
+     "spent": false,
+     "lensHidden": true
+    },
+    "beaten": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0,
+     "roofY": 23
+    }
+   }
+  },
+  {
+   "what": "Wrecklight: on the roof's floor: it in the roof's middle, the witches 3.6 m from it, 1.6 m each side, on the side they came up",
+   "ok": true,
+   "got": {
+    "c0": {
+     "x": 3.492513000523195,
+     "y": 23,
+     "z": 0.8731282501307988
+    },
+    "io": {
+     "x": 4,
+     "y": 23,
+     "z": 1
+    },
+    "kore": {
+     "x": 4,
+     "y": 23,
+     "z": -1
+    }
+   }
+  },
+  {
+   "what": "Wrecklight: the camera looks down over the parapet: the wide shot at least 5 m over the roof's floor",
+   "ok": true,
+   "got": {
+    "x": 9.586056820195575,
+    "y": 30.982875053499548,
+    "z": 2.4334683792681644
+   }
+  },
+  {
+   "what": "Wrecklight won: beaten on Medium (kept for the journey), saved, the great altar may be lit, its line said",
+   "ok": true,
+   "got": {
+    "beaten": true,
+    "bosses": {
+     "wrecklight": "medium"
+    }
+   }
+  },
+  {
+   "what": "Wrecklight won: its three parts cut in order (tower's threads, knot, light) and 3 times cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "knot",
+     "light"
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "Wrecklight won: on the roof its light goes out (cutloose played) and the witches stand where they stood",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": true,
+    "fallen": true,
+    "spent": false,
+    "lensHidden": true
+   }
+  },
+  {
+   "what": "Wrecklight won: after its light goes out it is gone and the rite's lens is back on the roof; it never rises again",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": false,
+    "fallen": true,
+    "spent": false,
+    "lensHidden": false
+   }
+  },
+  {
+   "what": "Wrecklight: result with the careful player at L14best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "secondWind": 0,
+    "luck": 0
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Wrecklight · on the lighthouse roof</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: h"
+  },
+  {
+   "what": "lost on Crazy (the careless player): they wake (the animals' wake), the Wrecklight sinks back, not beaten",
+   "ok": true,
+   "got": {
+    "result": "lost",
+    "woke": 1,
+    "wl": {
+     "x": 0,
+     "z": 0,
+     "y": 23,
+     "made": true,
+     "up": false,
+     "fallen": false,
+     "spent": true,
+     "lensHidden": false
+    }
+   }
+  },
+  {
+   "what": "saved: with the Wrecklight beaten it is not made and never rises",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": false,
+    "up": false,
+    "fallen": true,
+    "spent": false,
+    "lensHidden": false
+   }
+  },
+  {
+   "what": "test switch: wrecklightGone() before it rose: it never rises",
+   "ok": true,
+   "got": {
+    "x": 0,
+    "z": 0,
+    "y": 23,
+    "made": true,
+    "up": false,
+    "fallen": true,
+    "spent": false,
+    "lensHidden": false
+   }
+  }
+ ]
+}

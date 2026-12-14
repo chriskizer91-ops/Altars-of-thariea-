@@ -1,0 +1,296 @@
+{
+ "when": "2026-12-14T22:11:44.466Z",
+ "pass": 13,
+ "of": 13,
+ "checks": [
+  {
+   "name": "animals: every kind on the land, Horncliff once and cursed",
+   "pass": true,
+   "info": {
+    "kinds": {
+     "gull": 15,
+     "puffin": 4,
+     "seaeagle": 2,
+     "seal": 4,
+     "crab": 6,
+     "cliffgoat": 6,
+     "horncliff": 1
+    },
+    "horncliff": {
+     "cursed": true,
+     "curse": 900,
+     "x": -86,
+     "z": -628
+    }
+   }
+  },
+  {
+   "name": "animals: near Horncliff he is built (his real model)",
+   "pass": true,
+   "info": 15
+  },
+  {
+   "name": "snarls: two snarls staged with their real models",
+   "pass": true,
+   "info": [
+    {
+     "key": "snarlStorm",
+     "name": "Snarl 1",
+     "hp": 540,
+     "max": 540,
+     "part": null,
+     "legs": null
+    },
+    {
+     "key": "snarlStorm",
+     "name": "Snarl 2",
+     "hp": 540,
+     "max": 540,
+     "part": null,
+     "legs": null
+    }
+   ]
+  },
+  {
+   "name": "snarls: played to the end, she is back where she stood",
+   "pass": true,
+   "info": {
+    "result": "won",
+    "taps": 7
+   }
+  },
+  {
+   "name": "husk: staged on the cliff road with its real model, its four legs of thread found",
+   "pass": true,
+   "info": [
+    {
+     "key": "anchorHusk",
+     "name": "Anchor husk",
+     "hp": 1100,
+     "max": 1100,
+     "part": null,
+     "legs": 4
+    }
+   ]
+  },
+  {
+   "name": "husk: played to the end (its legs snapped in turn when won)",
+   "pass": true,
+   "info": {
+    "result": "won",
+    "taps": 13,
+    "th": [
+     3,
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Wrecklight: at level 14 the great altar asks for it",
+   "pass": true,
+   "info": {
+    "level": 14,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "lampRoom",
+      "line": "Still to do: the Rite of the Lamp Room."
+     },
+     {
+      "what": "wrecklight",
+      "line": "The Wrecklight must be beaten first, at the top of the lighthouse."
+     }
+    ]
+   }
+  },
+  {
+   "name": "Wrecklight: on the roof it rises (its real model, the lens hidden) and \"How hard?\" shows",
+   "pass": true,
+   "info": {
+    "x": -28,
+    "z": 566,
+    "y": 29.55,
+    "made": true,
+    "up": true,
+    "fallen": false,
+    "spent": false,
+    "lensHidden": true
+   }
+  },
+  {
+   "name": "Wrecklight: Medium, the fight on the roof's floor",
+   "pass": true,
+   "info": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "wrecklight",
+      "name": "The Wrecklight",
+      "hp": 6250,
+      "max": 6250,
+      "part": "tower",
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.76,
+      "down": false,
+      "y": 29.55
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.55,
+      "down": false,
+      "y": 29.55
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 3,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlStorm",
+        "snarlStorm"
+       ],
+       "at": [
+        156,
+        229
+       ],
+       "walked": 0,
+       "t": 2.333333333333335,
+       "result": "won"
+      },
+      {
+       "kind": "husk",
+       "keys": [
+        "anchorHusk"
+       ],
+       "at": [
+        172,
+        229
+       ],
+       "walked": 0,
+       "t": 34.40000000000061,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -24,
+        566
+       ],
+       "walked": 0,
+       "t": 89.26666666666416,
+       "result": "won"
+      }
+     ]
+    },
+    "wrecklight": {
+     "x": -28,
+     "z": 566,
+     "y": 29.55,
+     "made": true,
+     "up": true,
+     "fallen": false,
+     "spent": false,
+     "lensHidden": true
+    },
+    "beaten": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 1,
+     "roofY": 29.549999999999997
+    }
+   }
+  },
+  {
+   "name": "Wrecklight: every shot of the roof fight looks over the parapet (none of its lines to a witch's feet or the Wrecklight passes under the parapet's top)",
+   "pass": true,
+   "info": {
+    "bad": [],
+    "wide": [
+     -19.9,
+     36.3,
+     566
+    ],
+    "roof": [
+     -28,
+     29.549999999999997,
+     566
+    ],
+    "d": 7.5
+   }
+  },
+  {
+   "name": "Wrecklight: played to the end (won: beaten on Medium)",
+   "pass": true,
+   "info": {
+    "result": "won",
+    "taps": 50,
+    "parts": [
+     "knot",
+     "light"
+    ]
+   }
+  },
+  {
+   "name": "Wrecklight won: the great altar no longer asks for it; it is gone and the lens is back",
+   "pass": true,
+   "info": {
+    "missing": [
+     {
+      "what": "rite",
+      "id": "lampRoom",
+      "line": "Still to do: the Rite of the Lamp Room."
+     }
+    ],
+    "w": {
+     "x": -28,
+     "z": 566,
+     "y": 29.55,
+     "made": true,
+     "up": false,
+     "fallen": true,
+     "spent": false,
+     "lensHidden": false
+    },
+    "t": 3.2333333333333316,
+    "paused": false,
+    "open": false,
+    "picking": false,
+    "hold": false,
+    "building": false
+   }
+  },
+  {
+   "name": "no errors",
+   "pass": true,
+   "info": ""
+  }
+ ],
+ "errors": []
+}

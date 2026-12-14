@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 PAGE = os.environ.get('ALTARS_PAGE') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'build', 'heartisle.html'))
 # where pictures go, and a tag for the results files (wave 1 by default)
 STEP = os.environ.get('ALTARS_STEP', 'wave-1')
-OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'heartisle', STEP))
+OUT = os.path.join('/home/claude/work/heartisle/shots', STEP)   # pictures land here; the kept ones are copied to docs/heartisle/pictures/
 TAG = '-' + STEP.replace('-', '')
 
 
@@ -57,5 +57,5 @@ class Heart:
 
     def shot(self, path, settle=3):
         r = self.step(settle)
-        self.pg.screenshot(path=path, type='jpeg', quality=88)
+        self.pg.screenshot(path=path, type='jpeg', quality=85, timeout=180000)
         return r

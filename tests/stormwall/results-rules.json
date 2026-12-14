@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:48:23.830Z",
+ "when": "2026-12-14T22:12:07.696Z",
  "layers": {
   "mirrormere": {
    "levels": "mere_levels.json",
@@ -432,7 +432,7 @@
    "want": "none"
   },
   {
-   "name": "the great altar: 14 holders, asks level 14 and the Rite of the Lamp Room, gives level 15 (Frostcrown's first); its gate boss switch (wrecklight) off until step 4",
+   "name": "the great altar: 14 holders, asks level 14 and the Rite of the Lamp Room, gives level 15 (Frostcrown's first); its gate boss switch (wrecklight) on (step 4: the Wrecklight first)",
    "pass": true,
    "got": {
     "asks": {
@@ -441,15 +441,15 @@
       "lampRoom"
      ],
      "shrines": [],
-     "wrecklight": false,
-     "_wrecklight": "The Wrecklight, the great Gnaw of the Stormwall (lore: 3-places.md), at the top of the lighthouse (storm_layout.js P.wrecklight). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch."
+     "wrecklight": true,
+     "_wrecklight": "The Wrecklight, the great Gnaw of the Stormwall (lore: 3-places.md), at the top of the lighthouse (storm_layout.js P.wrecklight). Step 4 (Dec 14) brings the fight (storm_fight.js): the great altar waits until it is beaten. One switch."
     },
     "holders": 14,
     "gives": {
      "level": 15
     }
    },
-   "want": "14, 14, lampRoom, 15"
+   "want": "14, 14, lampRoom, 15, wrecklight"
   },
   {
    "name": "at level 13 it cannot be lit and its line names both: level 14 and the rite",

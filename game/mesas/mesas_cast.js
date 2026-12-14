@@ -146,6 +146,7 @@ export class MesasCast {
       P.parts.ring(p.clone().add(V3(0, 1.0, 0)), COL.io, 110, 0.6, 16, 0.5, 0.8); P.parts.ring(p.clone().add(V3(0, 0.4, 0)), COL.free, 80, 0.8, 11, 0.5, 1.0);
       for (let k = 0; k < 70; k++) { const a = Math.random() * TAU, sp = 6 + Math.random() * 8; P.parts.emit(p.x, p.y + 1.1, p.z, Math.cos(a) * sp, 1 + Math.random() * 3, Math.sin(a) * sp, Math.random() < 0.5 ? COL.io : COL.free, 0.45, 0.7, 0.8); }
       chime(587, 1.2, 0.05); chime(880, 1.4, 0.04); playMove(w.m, 'e_raise');
+      if (this.beasts) this.beasts.flare(w);      // (step 4: every cursed animal all round her, within reach)
     } else if (A.kind === 'spell') {      // (isle_cast.js) a bolt in her spell's element
       w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.lastTgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
       const d = tgt ? tgt.point().sub(from).normalize() : fwd.clone();
@@ -158,6 +159,7 @@ export class MesasCast {
       P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
       for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
       if (id === 'silverleafSalve') this.salve(w, form);
+      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: a heal lifts her light, Bramble Cradle's thorns in the world)
       chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
@@ -195,13 +197,16 @@ export class MesasCast {
     const c0 = w.pos.clone().add(V3(0, 1.3, 0)), W = P.world;
     const end = aim || (() => { const e = c0.clone().addScaledVector(fwd, BLADES.reach); for (let k = 1; k <= 22; k++) { const q = c0.clone().addScaledVector(fwd, BLADES.reach * k / 22); if (q.y < Math.max(W.h(q.x, q.z), W.wlAt(q.x, q.z)) + 0.2) return q; } return e; })();
     this.fx.push({ kind: 'blades', w, list, t: 0, end, n });
-    chime(784, 1.0, 0.04); chime(988, 1.2, 0.035);
+    chime(784, 1.0, 0.04); // step 4: at a cursed animal, the spell is one hit shared by its blades (as in a staged fight), landing with the last blade
+    if (tgt && tgt.sp && this.beasts) setTimeout(() => { if (tgt.cursed) this.beasts.hitBy(tgt, { owner: w, spell: 'crescentBlades', share: 1 }); }, (BLADES.hold + n * BLADES.gap) * 1000);
+    chime(988, 1.2, 0.035);
   }
   moonCut(w, fwd) {
     const P = this.p, mesh = crescentWave(CUT.c1, CUT.c2); P.scene.add(mesh);
     const from = w.pos.clone().add(V3(0, 1.15, 0)).addScaledVector(fwd, 0.8);
     mesh.position.copy(from); mesh.lookAt(from.clone().add(fwd)); mesh.rotateZ(-0.9);
     this.fx.push({ kind: 'cut', mesh, from, f: fwd.clone(), t: 0 });
+    if (this.beasts) this.beasts.cutWave(w, fwd);      // (step 4: every cursed animal in front of her, within reach)
     chime(659, 0.8, 0.04);
   }
   // Silverleaf Salve: silver leaves drift down round her; full form: a second, wider ring and twice the leaves
@@ -227,7 +232,7 @@ export class MesasCast {
       if (Math.abs(dx * s + dz * c) <= b.len / 2 + 0.3 && Math.abs(dx * c - dz * s) <= b.w / 2 + 0.3 && Math.abs(w.pos.y - b.y) < 0.6) return b; }
     return null;
   }
-  // what a bolt can strike here: nothing yet (no shrines on the mesas; its creatures are step 4: this.beasts)
+  // what a bolt can strike here: the cursed animals (step 4: this.beasts); no shrines on the mesas
   target(w, fwd) {
     let best = null, bs = 1e9;
     for (const t of this.targets()) { const p = t.point(), d = Math.hypot(p.x - w.pos.x, p.z - w.pos.z); if (d > 40) continue;

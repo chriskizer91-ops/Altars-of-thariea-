@@ -239,6 +239,72 @@ Starts: st:nearFindUnder; shows under the water
 
 1. Down here too, tap Take. [MIRRORMERE]
 
+## A cursed animal (beast)
+
+Starts: ev:beastSeen
+
+1. A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it. [HOME]
+2. Keep casting until its curse is gone; Kore helps. [HOME]
+
+## Calmed (thanks)
+
+Starts: ev:calmed
+
+1. Calmed: it comes to make its thank-you, then goes back to its wild life. [HOME]
+
+## Blade (blade)
+
+Starts: st:bladeShown
+
+1. Up close, Blade is a gentle strike: it pushes the animal back and calms it a little. [HOME]
+
+## Her light (hurt)
+
+Starts: ev:hurt
+
+1. A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back. [HOME]
+
+## A staged fight (fight)
+
+Starts: ev:fightStart
+
+1. A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up. [HOME]
+2. Pick one of her spells: every spell she has works here. [HOME]
+3. Pick which snarl it goes at. [HOME]
+4. Then Kore's bar fills: both witches cast. Cut every snarl loose. [HOME]
+
+## A pole-walker (bog:walker)
+
+Starts: ev:walkerStart
+
+1. A pole-walker stands on three stilts of thread: spells wear the stilt in front down until it frays. [NEW]
+2. When a stilt frays (its bar says so), a Blade cut snaps it. On a whole stilt, Blade only glances. Cut all three and it topples. [NEW]
+
+## How hard? (bossPick)
+
+Starts: ev:bossPicker
+
+1. A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. [HOME]
+
+## The Lantern Choir (bog:gate)
+
+Starts: ev:gateStart
+
+1. The fen's gate: the Lantern Choir, one fight. There is no running. [NEW]
+
+## Its three parts (bog:choirParts)
+
+Starts: ev:choirStage
+
+1. The Lantern Choir is cut loose in three parts: its lamp-strings with Blade, its spokes with spells, its heart only with a great ritual. Its bar says which part is in front. [NEW]
+2. Every few turns it hums: a ring of sound hits both witches. Keep your light up. [NEW]
+
+## Overwhelmed by the Choir (bog:choirLost)
+
+Starts: ev:gateLost
+
+1. They wake at a camp altar. The Choir waits over the black water: it can be met again once you have walked away and come back. [NEW]
+
 ## The great altar lit (bog:greatLit)
 
 Starts: ev:greatLit

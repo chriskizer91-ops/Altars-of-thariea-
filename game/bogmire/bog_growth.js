@@ -23,7 +23,7 @@
 //     Rush-Lights, bog_rite.js: Featherfoot) and the great altar: seven dark candle holders (level 7), lit at level 7 with
 //     the rite done, for level 8; the web falls, the fen's lamps warm (Eleven Altars' marks.warm), the edge eases toward
 //     the Heartwood, one plain end card on leaving. The gate boss (the Lantern Choir, step 4) is one condition:
-//     bog_levels.json asks.choir, and this.choirCut. Until step 4 the great altar lights without it.
+//     bog_levels.json asks.choir, and this.choirCut (step 4, wave 2: asks.choir is on; bog_fight.js cuts it loose).
 //   - THE BLACK MIRE (bog_cast.js mireStep): it holds a witch back unless Featherfoot is on; the peat cutters' huts lie
 //     across it.
 //   - SAVING into the browser in the same shape every land saves (snapshot()), under Bogmire's own key.
@@ -561,7 +561,7 @@ export class BogGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), land: LAND, rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: [],
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, bosses: this.bosses || {}, falseMoon: !!this.falseMoonCut, trip: this.trip || null, journey: this.journey || null };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, bosses: this.bosses || {}, choir: !!this.choirCut, trip: this.trip || null, journey: this.journey || null };
   }
   save(why) {
     if (this.noSave) return false;
@@ -611,6 +611,7 @@ export class BogGrowth {
     const s = this.st, plan = FINDS.testPlan[String(s.level + 1)];
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (the great altar asks for the Rite of the Rush-Lights)
+      if (!this.choirCut && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).choir) { this.choirCut = true; this.bosses = { ...(this.bosses || {}), choir: this.bosses && this.bosses.choir || 'medium' }; if (this.fight && this.fight.choirGone) this.fight.choirGone(); }      // (step 4: as cutting the Lantern Choir loose would, at Medium; for testing only)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); this.fenLit(true); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }

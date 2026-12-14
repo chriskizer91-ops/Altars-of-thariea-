@@ -1,0 +1,319 @@
+{
+ "setting": "laptop",
+ "checks": [
+  {
+   "name": "laptop: the animals are on the land (ponies, swans, the Hearth Swan), cursed",
+   "pass": true,
+   "got": {
+    "total": 12,
+    "cursed": 11,
+    "built": 6,
+    "queen": null
+   }
+  },
+  {
+   "name": "laptop: ten Blight Wraiths wait at the towers, the last gate not yet ready",
+   "pass": true,
+   "got": [
+    {
+     "k": 0,
+     "state": "standing",
+     "built": false,
+     "x": 41,
+     "z": -7
+    },
+    {
+     "k": 1,
+     "state": "standing",
+     "built": false,
+     "x": 87,
+     "z": 27
+    },
+    {
+     "k": 2,
+     "state": "standing",
+     "built": false,
+     "x": 104,
+     "z": 80
+    }
+   ]
+  },
+  {
+   "name": "laptop: a random fight: two snarls staged where she stood",
+   "pass": true,
+   "got": {
+    "moved": 20,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 8,
+    "ms": 34
+   }
+  },
+  {
+   "name": "laptop: the snarls fight ends by taps (or time ran out)",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 12,
+    "open": false
+   }
+  },
+  {
+   "name": "laptop: a tower's Blight Wraith: its staged fight at the tower's foot",
+   "pass": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 1,
+    "good": 1,
+    "ms": 0
+   }
+  },
+  {
+   "name": "laptop: cut loose (for this test), its tower can be lit",
+   "pass": true,
+   "got": [
+    0
+   ]
+  },
+  {
+   "name": "laptop: the rite done: the last gate is ready at the stair's head",
+   "pass": true,
+   "got": {
+    "label": "Go down to the Cold HeartE"
+   }
+  },
+  {
+   "name": "laptop: \"How hard?\" shows: Easy, Medium, Hard, Crazy and Not yet",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "laptop: Medium: down the stair, the final fight opens round the root (the Cold Heart)",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "tower": null,
+    "foes": [
+     {
+      "key": "coldHeart",
+      "name": "The Gnaw's Cold Heart",
+      "hp": 7400,
+      "max": 7400,
+      "part": "coils",
+      "frayed": false
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.95,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 1,
+      "down": false
+     }
+    ],
+    "menu": "kore",
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 3,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlHeart",
+        "snarlHeart"
+       ],
+       "at": [
+        253,
+        181
+       ],
+       "walked": 0,
+       "t": 0.9999999999999999,
+       "tower": null,
+       "result": "won"
+      },
+      {
+       "kind": "wraith",
+       "keys": [
+        "wraithHeart"
+       ],
+       "at": [
+        11,
+        -7
+       ],
+       "walked": 0,
+       "t": 42.400000000000155,
+       "tower": 0,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        33,
+        77
+       ],
+       "walked": 0,
+       "t": 48.666666666666465,
+       "tower": null
+      }
+     ]
+    },
+    "wraiths": [
+     {
+      "k": 0,
+      "state": "cut",
+      "built": true,
+      "x": 41,
+      "z": -7
+     },
+     {
+      "k": 1,
+      "state": "standing",
+      "built": true,
+      "x": 87,
+      "z": 27
+     },
+     {
+      "k": 2,
+      "state": "standing",
+      "built": true,
+      "x": 104,
+      "z": 80
+     },
+     {
+      "k": 3,
+      "state": "standing",
+      "built": true,
+      "x": 87,
+      "z": 133
+     },
+     {
+      "k": 4,
+      "state": "standing",
+      "built": true,
+      "x": 41,
+      "z": 167
+     },
+     {
+      "k": 5,
+      "state": "standing",
+      "built": true,
+      "x": -15,
+      "z": 167
+     },
+     {
+      "k": 6,
+      "state": "standing",
+      "built": true,
+      "x": -60,
+      "z": 133
+     },
+     {
+      "k": 7,
+      "state": "standing",
+      "built": true,
+      "x": -78,
+      "z": 80
+     },
+     {
+      "k": 8,
+      "state": "standing",
+      "built": true,
+      "x": -60,
+      "z": 27
+     },
+     {
+      "k": 9,
+      "state": "standing",
+      "built": true,
+      "x": -15,
+      "z": -7
+     }
+    ],
+    "cutK": [
+     0
+    ],
+    "ready": false,
+    "heart": {
+     "move": "idle",
+     "cursed": true
+    },
+    "cut": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "name": "laptop: the final fight played to its end by taps",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 80,
+    "foes": [],
+    "heroes": []
+   }
+  },
+  {
+   "name": "laptop: after it: the Cold Heart cut loose, Medium kept, the root burns gold",
+   "pass": true,
+   "got": {
+    "cut": true
+   }
+  },
+  {
+   "name": "laptop: the ending: its last card is the star, with Play again",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "laptop: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 22:29",
+ "times": {
+  "load": 16.3,
+  "snarls": 40.2,
+  "wraith": 49.4,
+  "gate": 62.5,
+  "final": 175.6,
+  "all": 176.2
+ },
+ "gatePlay": {
+  "result": "won",
+  "taps": 80,
+  "foes": [],
+  "heroes": []
+ },
+ "errors": []
+}

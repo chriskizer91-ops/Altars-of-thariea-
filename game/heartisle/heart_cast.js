@@ -149,6 +149,7 @@ export class HeartCast {
       P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
       for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
       if (id === 'silverleafSalve') this.salve(w, form);
+      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: a heal lifts her light, Bramble Cradle's thorns in the world)
       chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
@@ -186,6 +187,8 @@ export class HeartCast {
     const c0 = w.pos.clone().add(V3(0, 1.3, 0)), W = P.world;
     const end = aim || (() => { const e = c0.clone().addScaledVector(fwd, BLADES.reach); for (let k = 1; k <= 22; k++) { const q = c0.clone().addScaledVector(fwd, BLADES.reach * k / 22); if (q.y < Math.max(W.h(q.x, q.z), W.wlAt(q.x, q.z)) + 0.2) return q; } return e; })();
     this.fx.push({ kind: 'blades', w, list, t: 0, end, n });
+    // step 4: at a cursed animal, the spell is one hit shared by its blades (as in a staged fight), landing with the last blade
+    if (tgt && tgt.sp && this.beasts) setTimeout(() => { if (tgt.cursed) this.beasts.hitBy(tgt, { owner: w, spell: 'crescentBlades', share: 1 }); }, (BLADES.hold + n * BLADES.gap) * 1000);
     chime(784, 1.0, 0.04); chime(988, 1.2, 0.035);
   }
   moonCut(w, fwd, col = [CUT.c1, CUT.c2]) {
@@ -193,13 +196,14 @@ export class HeartCast {
     const from = w.pos.clone().add(V3(0, 1.15, 0)).addScaledVector(fwd, 0.8);
     mesh.position.copy(from); mesh.lookAt(from.clone().add(fwd)); mesh.rotateZ(-0.9);
     this.fx.push({ kind: 'cut', mesh, from, f: fwd.clone(), t: 0 });
+    if (this.beasts) this.beasts.cutWave(w, fwd, col === HEARTFIRE ? 'heartfireCut' : 'crescentCut');      // (step 4: every cursed animal in front of her, within reach)
     chime(659, 0.8, 0.04);
   }
   // Altars (Heartisle): Heartfire Cut's light: both witches get a little light back (never past their own most), and a
   // small ring of embers at the feet of each
   warmBoth(A) {
     const P = this.p, s = this.st();
-    for (const v of [P.player(), P.ally()]) { if (!v) continue; const most = this.R.stats(s, v.kind).light; v.light = Math.min(most, (v.light ?? most) + (A.lightBoth || 0));
+    for (const v of [P.player(), P.ally()]) { if (!v) continue; const most = this.R.stats(s, v.kind).light; v.light = Math.min(100, (v.light ?? 100) + (A.lightBoth || 0) / most * 100);      // (step 4: her light in the world is in % of her most, as the beasts' blows take it)
       P.parts.ring(v.pos.clone().add(V3(0, 0.3, 0)), [1.0, 0.6, 0.2], 40, 0.6, 5, 0.4, 0.8); }
     this.ev('warmBoth');
   }

@@ -1,0 +1,666 @@
+{
+ "when": "2026-12-14T20:43:18.318Z",
+ "pass": 52,
+ "of": 52,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on good ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 54
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the handbell-and-candlestick model (one shows the handbell, one the candlestick)",
+   "ok": true,
+   "got": [
+    [
+     "snarlHeart",
+     "snarls_heart"
+    ],
+    [
+     "snarlHeart",
+     "snarls_heart"
+    ]
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 1,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 1908.04162
+    },
+    {
+     "closed": false,
+     "at": 1968.590077
+    },
+    {
+     "closed": true,
+     "at": 2097.066226
+    },
+    {
+     "closed": false,
+     "at": 2101.928019
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player at level 9)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its deed (cutSnarl each)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "xp0": 1040,
+    "xp": 1040
+   }
+  },
+  {
+   "what": "snarls: the lines say what each dropped (its handbell, its candlestick)",
+   "ok": true,
+   "got": [
+    "2 snarls!",
+    "Its handbell drops, ordinary again. +8 XP",
+    "Its candlestick drops, ordinary again. +8 XP",
+    "The snarls are cut loose."
+   ]
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the foes are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 1,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm), and the game is saved; the closing line is the wood's",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1,
+    "said": [
+     "The Gnaw here is cut loose. The wood is quiet a while."
+    ]
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 997,
+    "taps": 7
+   }
+  },
+  {
+   "what": "warden: one Rotwarden, the rotwarden model, standing idle",
+   "ok": true,
+   "got": [
+    [
+     "rotwarden",
+     "rotwarden",
+     [
+      "idle",
+      "flinch",
+      "flinch",
+      "attack",
+      "flinch",
+      "flinch",
+      "cutloose"
+     ]
+    ]
+   ]
+  },
+  {
+   "what": "warden: Eleven Altars' own line the first time (\"Spells only scratch a Rotwarden: cut the threads that walk it\")",
+   "ok": true,
+   "got": [
+    "A Rotwarden!",
+    "Armour from the town walls, with nobody in it. Spells only scratch a Rotwarden: cut the threads that walk it.",
+    "It sinks to its knees and topples, empty armour again. +16 XP",
+    "The Rotwarden is cut loose."
+   ]
+  },
+  {
+   "what": "warden: her menu has Run (not a gate) and no great ritual (only at the Knell)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "rootboundReturn",
+    "rootsnare",
+    "silverleafSalve",
+    "undertow",
+    "featherfoot",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "warden: the careful player cuts it loose (Blade)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "warden: worth two cutSnarl deeds (hw_fights.json xpTimes 2)",
+   "ok": true,
+   "got": [
+    "cutSnarl",
+    "cutSnarl"
+   ]
+  },
+  {
+   "what": "warden: its cut line (\"empty armour again\")",
+   "ok": true,
+   "got": [
+    "A Rotwarden!",
+    "Armour from the town walls, with nobody in it. Spells only scratch a Rotwarden: cut the threads that walk it.",
+    "It sinks to its knees and topples, empty armour again. +16 XP",
+    "The Rotwarden is cut loose."
+   ]
+  },
+  {
+   "what": "warden: its sweep is Grasping Roots (its own move), its blow Rootlash (attack)",
+   "ok": true,
+   "got": 1
+  },
+  {
+   "what": "warden with a snarl: two foes, the Rotwarden and one snarl; its line is not said a second time in a new game only once per game",
+   "ok": true,
+   "got": [
+    "rotwarden",
+    "snarlHeart"
+   ]
+  },
+  {
+   "what": "warden: the runner ends it (fled, won or lost) and the page closes",
+   "ok": true,
+   "got": "fled"
+  },
+  {
+   "what": "encounter: walking in the wood far from the town, a fight comes, and it is snarls",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       200,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: Rotwardens only in and near the walled town (about 45% of fights there, none far from it)",
+   "ok": true,
+   "got": {
+    "far": 0,
+    "near": 183
+   }
+  },
+  {
+   "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
+   "ok": true,
+   "got": {
+    "both": 98,
+    "alone": 302
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       200,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none inside the ring of the oldest trees (the Knell is its fight)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       200,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       200,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "knell: it stands quiet in its timbers in the belfry's clearing (toll)",
+   "ok": true,
+   "got": {
+    "state": "toll",
+    "x": 5,
+    "z": 3,
+    "spent": false,
+    "staged": false,
+    "tolls": 0
+   }
+  },
+  {
+   "what": "knell: its own real-time fight is never let start (wakeOk always false; its own line by the bell switched off)",
+   "ok": true,
+   "got": {
+    "nearSaid": true
+   }
+  },
+  {
+   "what": "knell: it tolls by itself; each stroke goes to the animals (hw_beasts.js tolled, from the bell)",
+   "ok": true,
+   "got": {
+    "tolls": 1,
+    "beasts": 1
+   }
+  },
+  {
+   "what": "knell: Eleven Altars' first-toll line, once",
+   "ok": true,
+   "got": [
+    "The bell tolls. A ring of violet runs out through the trees, and every cursed beast it passes turns.",
+    "The Elder Hart will not let you near the bell. Calm it first.",
+    "The Knell drops out of its timbers and rings once, warm. The violet goes out of the trees."
+   ]
+  },
+  {
+   "what": "knell: it keeps tolling (about every 26 s), the line not said again",
+   "ok": true,
+   "got": {
+    "tolls": 2
+   }
+  },
+  {
+   "what": "knell: the page hooked the Elder Hart's calming to it",
+   "ok": true,
+   "got": "function"
+  },
+  {
+   "what": "knell: the Hart still cursed: no picker by the bell, Eleven Altars' line (\"Calm it first\"), once",
+   "ok": true,
+   "got": [
+    "The bell tolls. A ring of violet runs out through the trees, and every cursed beast it passes turns.",
+    "The Elder Hart will not let you near the bell. Calm it first.",
+    "The Knell drops out of its timbers and rings once, warm. The violet goes out of the trees."
+   ]
+  },
+  {
+   "what": "gate: below level 9 it is not met; a line says to come back at level 9, once",
+   "ok": true,
+   "got": [
+    "The Knell tolls in its timbers, too strong for you yet. Come back at level 9."
+   ]
+  },
+  {
+   "what": "gate: the Hart calmed, at level 9, within 30 m of the bell, the \"How hard?\" card shows",
+   "ok": true,
+   "got": {
+    "state": "toll",
+    "x": 5,
+    "z": 3,
+    "spent": false,
+    "staged": false,
+    "tolls": 2
+   }
+  },
+  {
+   "what": "gate: the card names the Knell and offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap)",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Knell · in three parts</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: heal when you are low.</small></button><button data-b=\"hard\"  class=\"\">Hard<span class=\"k\">3</span><small>Heal and"
+  },
+  {
+   "what": "gate: Not yet: it stays tolling in its timbers and waits until they have been away",
+   "ok": true,
+   "got": {
+    "state": "toll",
+    "x": 5,
+    "z": 3,
+    "spent": true,
+    "staged": false,
+    "tolls": 2
+   }
+  },
+  {
+   "what": "gate: it is not met again while they stay",
+   "ok": true,
+   "got": {
+    "state": "toll",
+    "x": 5,
+    "z": 3,
+    "spent": true,
+    "staged": false,
+    "tolls": 2
+   }
+  },
+  {
+   "what": "gate: after going away and coming back, the card shows again",
+   "ok": true,
+   "got": {
+    "state": "toll",
+    "x": 5,
+    "z": 3,
+    "spent": false,
+    "staged": false,
+    "tolls": 2
+   }
+  },
+  {
+   "what": "gate: Medium chosen: one fight, the Knell, no Run, a great ritual on her menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "knell",
+      "name": "The Knell",
+      "hp": 3360,
+      "max": 3360,
+      "part": "roots"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.55,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.75,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        15,
+        10
+       ],
+       "walked": 0,
+       "t": 45.13333333333333,
+       "result": "won"
+      }
+     ]
+    },
+    "knell": {
+     "state": "gone",
+     "x": 5,
+     "z": 3,
+     "spent": false,
+     "staged": true,
+     "tolls": 2
+    },
+    "hart": true,
+    "cut": false,
+    "stage": {
+     "moved": 15,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand about 15 m from the bell, on the side they came from, facing it, inside the ring",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 15,
+     "y": 1,
+     "z": 10
+    },
+    "kore": {
+     "x": 302,
+     "y": 1,
+     "z": 300
+    },
+    "dIo": 15.107613974417006,
+    "dK": 15.107613974417008
+   }
+  },
+  {
+   "what": "gate: the Knell is the one in the belfry (the same model), staged: its own update only draws",
+   "ok": true,
+   "got": {
+    "staged": true,
+    "state": "gone"
+   }
+  },
+  {
+   "what": "gate: the first line is Eleven Altars' (\"Cut them with your blades\")",
+   "ok": true,
+   "got": "Six roots of thread hold the bell to the ground. Cut them with your blades."
+  },
+  {
+   "what": "gate: the bar over it names the great beastie and the setting",
+   "ok": true,
+   "got": "The great beastie · Medium"
+  },
+  {
+   "what": "gate: its tolls in the fight are its sweeps (drawn), and they do not reach the animals",
+   "ok": true,
+   "got": {
+    "tolls": 2,
+    "before": 2
+   }
+  },
+  {
+   "what": "gate: the bell's parts were shown as the rules cut them (knell.js showParts: roots, then the wrap, then the heart)",
+   "ok": true,
+   "got": [
+    "0:420",
+    "0:368",
+    "0:292",
+    "0:239",
+    "0:144",
+    "0:92"
+   ]
+  },
+  {
+   "what": "gate won: the Knell is cut loose, Medium kept for the journey, saved, Eleven Altars' line",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "knell": "medium"
+    },
+    "state": "cut",
+    "said": [
+     "The bell tolls. A ring of violet runs out through the trees, and every cursed beast it passes turns.",
+     "The Elder Hart will not let you near the bell. Calm it first.",
+     "The Knell drops out of its timbers and rings once, warm. The violet goes out of the trees."
+    ]
+   }
+  },
+  {
+   "what": "gate won: its three parts were cut in order (roots, wrap, heart) and it gave 4 times cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "wrap",
+     "heart"
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "gate won: it is gone, it never tolls again, and it is never met again",
+   "ok": true,
+   "got": {
+    "state": "gone",
+    "tolls": 5,
+    "t0": 5
+   }
+  },
+  {
+   "what": "gate: result with the careful player at L9best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won"
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the card shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Knell · in three parts</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: heal when you "
+  },
+  {
+   "what": "saved: with the Knell cut loose it is gone (its cut look), never tolls and is never met",
+   "ok": true,
+   "got": {
+    "state": "gone",
+    "tolls": 0
+   }
+  }
+ ]
+}

@@ -362,6 +362,7 @@ export class HarvestGrowth {
     const res = A.lightGreat(s, LAND, this.greatDone());
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge();
+    if (this.beasts) this.beasts.freeAll();      // (step 4: the curse over the downs lets go: every cursed animal is calmed, as in Mirrormere)
     this.lighting = false;
     await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in clusters of three and two. The wind eases over the river at the ford, toward the Stormwall.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
   }
@@ -595,6 +596,7 @@ export class HarvestGrowth {
     const s = this.st, plan = this.testPlan(s.level + 1);
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (the great altar asks for the Rite of the Last Sheaf)
+      if (!this.gleanerBeaten && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).gleaner) { this.gleanerBeaten = true; this.bosses = { ...(this.bosses || {}), gleaner: this.bosses && this.bosses.gleaner || 'medium' }; if (this.fight && this.fight.gleanerGone) this.fight.gleanerGone(); }      // (step 4: as beating the Gleaner would, at Medium; for testing only)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }

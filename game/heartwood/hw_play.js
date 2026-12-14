@@ -4,7 +4,7 @@
 // Bogmire Fen's page as it is today (game/bogmire/bog_play.js, made from Mirrormere's, made from Home Isle's) copied and
 // given the Heartwood. Kept exactly as Bogmire has them: both full-size witches, swap, follow, walk, run, jump, glide,
 // Moonleap, dash, Talk, the wind at the wall, the hidden test panel, the frame cap, growing, casting, the lessons. The
-// animals and the fights (step 4) keep their empty slots (beasts, fight), as Mirrormere's page did before its step 4.
+// animals and the fights (step 4): hw_beasts.js and hw_fight.js, started as Bogmire's page starts its own.
 // Changes from Bogmire's page are marked "Altars (Heartwood):": the land (hw_world.js: Eleven Altars' Heartwood at one
 // third, its wall of ancient trunks), its places full size (hw_marks.js), the ring of the oldest trees that holds each
 // witch on her side unless she goes through the open arch or comes up by Rootway (Eleven Altars' RootRing.hold), the
@@ -41,6 +41,8 @@ import { HeartMarks } from './hw_marks.js';      // Altars (Heartwood): the plac
 import { HeartGrowth } from './hw_growth.js';      // Altars (Heartwood): the growing
 import { HeartCast } from './hw_cast.js';          // Altars (Heartwood): casting, the Rite of the Rings, Rootway, Vinecall at the arch
 import { HeartLessons } from './hw_lessons.js';
+import { HeartBeasts } from './hw_beasts.js';      // Altars (Heartwood, step 4): the animals, cursed and calmed, the Elder Hart, the Knell's tolls
+import { HeartFight } from './hw_fight.js';        // Altars (Heartwood, step 4): staged fights (snarls, Rotwardens) and the gate (the Knell)
 import { Journey } from '../shared/journey.js';      // Altars (the journey): the chapter's title card
 import FINDS from './hw_finds.json';
 const HW_LINES = FINDS.lines;
@@ -151,6 +153,22 @@ async function start(preset) {
   lessons = growth.lessons = new HeartLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Heartwood, step 4): the animals (on for players; in the tests only with &creatures), as Bogmire's bog_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures of the Heartwood', 0.98);
+    beasts = growth.beasts = cast.beasts = new HeartBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Heartwood, step 4): staged fights (snarls and Rotwardens at random) and the gate (the Knell); in the tests only
+  // with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    await prog('Something tolls under the trees', 0.99);
+    fight = growth.fight = new HeartFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -167,7 +185,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Heartwood test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (step 3): the growing switches
@@ -618,8 +636,9 @@ function windFx(dt) {
   // Altars (Heartwood): the forest's edge (the region kit's wind on foot and in the air)
   if (s > 0.02 && !S.windTold) { S.windTold = true; toast('The wind off the ancient trunks pushes you back.', 3000); }
   if (s < 0.4) S.windTold = s < 0.02 ? false : S.windTold;
-  if (s <= 0.02) return;
+  if (s <= 0.02 || S.hold) return;      // (step 4: none while a fight holds the world: the staged witches are not walking into it)
   const wd = world.windAt(player.pos.x, player.pos.z), n = Math.min(60, Math.round(s * 900 * dt));
+  if (Math.hypot(wd.x, wd.z) < 0.2) return;      // (step 4: where the wall's pull has no one way, its streaks stood in a column over her)
   for (let i = 0; i < n; i++) {
     const side = (Math.random() - 0.5) * 22, back = 2 + Math.random() * 16, up = Math.random() * 4.5;
     const x = player.pos.x - wd.x * back - wd.z * side, z = player.pos.z - wd.z * back + wd.x * side, y = Math.max(world.h(x, z), WL) + 0.3 + up;

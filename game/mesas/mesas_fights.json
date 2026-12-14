@@ -1,0 +1,344 @@
+{
+ "_about": "The Red Mesas, step 4 (wave 2, Dec 14, 2026): the land's staged fights, as one table that fight_core.js (copied unchanged from Mirrormere) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage and great rituals are kept as they are); what is the Red Mesas' own: its foes and its gate. Lore (Eleven Altars: docs/lore/5-encounters.md row 9, 3-places.md, and the creatures session's catalog rows for the mesas, creatures2/catalog.js): snarls hide in the cliff dwellings' painted pots and water jars (creatures2 'snarls_mesa'); mirror husks stand on the cliffs and flash the suns into the witches' eyes ('cut the three legs and it topples; cut the knot and the mirrors fall': Home Isle's thread rule, three legs, its Flash on both witches; creatures2 'mirrorhusk'); the Third Sun, the great Gnaw of the Red Mesas, hangs too low over the temple mesa and gnaws the suns' light ('cut the threads it hangs by, unweave the wrap round its rim, banish it': fought in three parts, as Eleven Altars' False Moon is; its 'Flare' on one witch, a flare on both, and every fifth turn it 'Gnaws the light': both witches' turn bars emptied, the land's one thing, as the False Moon's Pull; creatures2 'thirdsun'). Levels 16 and 17: the level plan (docs/catalog/10-level-plan.csv) gives the Red Mesas no gate of sub-bosses, so the gate is the Third Sun alone. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/mesas.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in; the Red Mesas: the Third Sun's Gnaw the light takes the Pull's 2.2 s, the bars emptied 1.2 s in"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "around": [
+  "brassFlare"
+ ],
+ "_around": "spells that land their whole hit on every foe still standing: Brass Flare, the catalog's 'A burst of sunlight that hits all around her' (fight_core.js bolt; the one change from Mirrormere's rules)",
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "foes": {
+  "snarlMesa": {
+   "rules": "snarlMesa",
+   "rule": "plain",
+   "curse": 450,
+   "gauge": 3.6,
+   "hit": 19,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl hidden in a cliff dwelling's painted pot or water jar: Mirrormere's snarl grown for levels 16 and 17 (curse 300 -> 450: the witches' spells at level 16 hit about 1.5 times as hard as at level 4; their light is about the same, so its blow stays near Mirrormere's: 19, tuned with the virtual play testers)"
+  },
+  "mirrorHusk": {
+   "rules": "mirrorHusk",
+   "rule": "threads",
+   "curse": 480,
+   "threads": 3,
+   "bladeWhole": 0.2,
+   "gauge": 4.0,
+   "hit": 24,
+   "move": "lunge",
+   "sweep": 14,
+   "sweepEvery": 3,
+   "sweepMove": "flash",
+   "xp": "cutSnarl",
+   "xpTimes": 2,
+   "_": "a mirror husk: three of the sun temple's bronze mirrors held up on three thread legs (the lore: 'cut the three legs and it topples'). Home Isle's Blight Wraith rule with three threads: spells unweave the leg in front until it frays, a Blade snaps a frayed one (a Blade on a whole leg does a fifth). Every third turn its Flash: the suns thrown into both witches' eyes (a blow on both). Cut loose: 2 times cutSnarl. Numbers tuned with the virtual play testers (docs/balance/mesas.md): curse 480, blow 24, Flash 14, bar 4 s, so a husk alone is about as hard as two snarls (a PROPOSAL)"
+  },
+  "thirdSun": {
+   "rules": "thirdSun",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 36,
+   "move": "flare",
+   "sweep": 26,
+   "sweepEvery": 3,
+   "sweepMove": "flare",
+   "pullEvery": 5,
+   "pullTo": 0,
+   "pullMove": "gnaw",
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "threads",
+     "name": "threads it hangs by",
+     "how": "blade",
+     "curse": 1700,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "wrap",
+     "name": "wrap round its rim",
+     "how": "spell",
+     "curse": 1600,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "disc",
+     "name": "bronze disc",
+     "how": "great",
+     "curse": 1350,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Third Sun: three parts in the lore's order (its catalog row: 'cut the threads it hangs by, unweave the wrap round its rim, banish it'), with the False Moon's shares of each kind of hit (blades for the threads, spells for the wrap, a great ritual for the disc) and its parts about 1.5 times the False Moon's (1140 : 1080 : 900), as the witches hit about 1.5 times as hard at level 16. Its blows: Flare at one witch (its model's 'attack', named Flare), a flare on both every third turn; every fifth turn it does not strike but Gnaws the light (its model's 'gnaw', 'Gnaw the light'): both witches' bars emptied (the lore: 'it gnaws their light before it reaches the ground'). Cut loose: 3 times cutEntity, as the False Moon (a PROPOSAL)"
+  }
+ },
+ "gate": {
+  "order": [
+   "thirdSun"
+  ],
+  "between": 15,
+  "_order": "the level plan gives the Red Mesas no sub-bosses: the gate is the Third Sun alone (a call Christopher can overrule; Mirrormere's gate has two mirrorlings first)",
+  "settings": {
+   "easy": {
+    "thirdSun": {
+     "hit": 20,
+     "sweep": 12,
+     "sweepEvery": 3,
+     "gauge": 3.8,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "medium": {
+    "thirdSun": {
+     "hit": 52,
+     "sweep": 34,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "thirdSun": {
+     "hit": 64,
+     "sweep": 52,
+     "sweepEvery": 2,
+     "gauge": 3.2,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "thirdSun": {
+     "hit": 96,
+     "sweep": 80,
+     "sweepEvery": 2,
+     "gauge": 2.6,
+     "retort": true,
+     "mend": 0
+    }
+   }
+  },
+  "_settings": "each setting's numbers laid over the row above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Crazy is tuned toward bosses.json crazyGrowth's line for land 9 (about 2 careful best-kit players in 100)"
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (about one fight every 250 m walked on open ground); none for the next 200 m after a fight and none in the first 300 m",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20,
+   "thirdSun": 60
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, one of the places (the temple, the stones, the slot canyon, the dry falls, a cliff dwelling) or where the Third Sun hangs; never in the air, on Stonesong's ledges, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "cliff": 16,
+  "drop": 10,
+  "huskShare": 0.4,
+  "_cliff": "A PROPOSAL (lore: mirror husks 'stand on the cliffs and flash the suns'). Where the ground within 16 m of her falls or rises more than 10 m (a cliff's edge or foot), 4 fights in 10 are a mirror husk; everywhere else snarls (pots and jars stolen from the cliff dwellings)",
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the day is warm again and the small Gnaw let go: no more fights",
+  "huskPacks": [
+   [
+    1,
+    0.7
+   ],
+   [
+    2,
+    0.3
+   ]
+  ],
+  "_huskPacks": "a mirror husk alone 7 times in 10, with a snarl 3 times in 10 (the play testers' 'husk' and 'huskSnarl')"
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Mirrormere's stage (mere_stage.js, itself Home Isle's isle_stage.js), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. The Red Mesas' own: mesas_stage.js (no water; the canyon walls are the edge).",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [],
+  "_openLandmarks": "none on the mesas",
+  "wall": 60,
+  "_wall": "at least 60 m inside the canyon walls (the land's edge)",
+  "scale": {
+   "snarlMesa": 2.4,
+   "mirrorHusk": 1.0,
+   "thirdSun": 1.0
+  },
+  "_scale": "A PROPOSAL, as Mirrormere's: in a staged fight a snarl's pot or jar is drawn 2.4 times its model's size (about 1.2 m tall), so it reads on a phone; the mirror husk (3.4 m tall) and the Third Sun (its disc 9.5 m up) at their own size. The models are not changed.",
+  "tall": {
+   "snarlMesa": 1.3,
+   "mirrorHusk": 3.4,
+   "thirdSun": 12
+  },
+  "wide": {
+   "snarlMesa": 0.6,
+   "mirrorHusk": 1.2,
+   "thirdSun": 6
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Third Sun: its disc 9.5 m up, 1.35 times its model's 4 m disc, with its halo)",
+  "pitchMoon": 6,
+  "castTurnMoon": 12,
+  "_moon": "against the Third Sun the camera looks down 6 degrees (it hangs high) and stays 12 degrees off her back, as against the False Moon"
+ },
+ "gateStage": {
+  "ahead": 16,
+  "rise": 46,
+  "away": 30,
+  "level": 17,
+  "_gateStage": "The Third Sun hangs over its spot on the temple mesa (mesas_layout.js THIRD_SUN, 70 m from the great altar). It rises (its model's 'rise') when the witches come within 46 m of it and only once they are level 17 (a PROPOSAL: the gate stands before the great altar, which asks level 17). Its stage is always the same: the witches 16 m from the spot on the side toward the great altar, facing it; it hangs over the spot. Lost or left: it rises out of reach again, and comes down once they have been more than 46 + 30 m away and come back.",
+  "progress": false,
+  "_progress": "each try at the gate is the whole fight"
+ }
+}

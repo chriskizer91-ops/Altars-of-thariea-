@@ -25,6 +25,8 @@ export const OVERLAY = {
   gear: [[path.join(MERE, 'mere_tables.json'), 'gear'], [path.join(LAND, 'mesas_tables.json'), 'gear']],
   abilities: [[path.join(MERE, 'mere_tables.json'), 'abilities'], [path.join(LAND, 'mesas_tables.json'), 'abilities']],
   recipes: [[path.join(MERE, 'mere_tables.json'), 'recipes'], [path.join(LAND, 'mesas_tables.json'), 'recipes']],
+  // (step 4, wave 2) the foes of the Red Mesas' fights and its animals as the rules see them (mesas_tables.json 'foes')
+  foes: [[path.join(LAND, 'mesas_tables.json'), 'foes']],
 };
 // a key here replaces the same key there; objects are merged one level deep (as Mirrormere's)
 function lay(out, add, isLevels) {

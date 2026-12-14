@@ -1,0 +1,444 @@
+{
+ "_about": "The Stormwall's fight targets (Dec 14, PROPOSALS for Christopher to change), Harvest Downs' targets (docs/balance/harvest-targets.json, themselves Mirrormere's kinds) for the Stormwall's fights: the random ones (snarls in nets and cork floats; an anchor husk on the cliff road) and the gate, the Wrecklight alone in three parts (the level plan gives levels 13 and 14 no other gate fight). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A13 (arriving), L14 (the shortest way at level 14), L14best (everything, at level 14). Crazy: about a quarter of careful best-kit players win, as in the lands before. Checked by: node tests/stormwall/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls in nets and cork floats (levels 13 and 14): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's and Mirrormere's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A13",
+    "L14"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 8 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A13",
+    "L14"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 15 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A13",
+    "L14"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "husk-safe",
+   "words": "An anchor husk on the cliff road: the card-follower and the careful player always win, at worst 10 to 40% down.",
+   "fights": [
+    "husk"
+   ],
+   "kits": [
+    "A13",
+    "L14"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    8,
+    40
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the Stormwall gives: the card-follower and the careful player always win (no band: the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "husk"
+   ],
+   "kits": [
+    "L14best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too (blades cut nets).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A13"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "husk-masher",
+   "words": "An anchor husk: the Blade masher wins at most half the time (a Blade only glances off a leg of thread that is not frayed: a spell first, then the Blade).",
+   "fights": [
+    "husk"
+   ],
+   "kits": [
+    "A13",
+    "L14"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.5
+  },
+  {
+   "id": "snarls-random",
+   "words": "The random tapper sometimes loses to three snarls on arrival (at least 1 in 100).",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A13"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.01
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "husk"
+   ],
+   "kits": [
+    "A13"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "The Wrecklight on Easy: the careful player always wins, at worst about 20 to 55% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    55
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "The Wrecklight on Easy: the card-follower nearly always wins, at worst about 20 to 65% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.97,
+   "worst": [
+    20,
+    65
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "The Wrecklight on Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "The Wrecklight on Medium: the careful player wins at least 19 in 20, at worst about 40 to 75% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    40,
+    75
+   ]
+  },
+  {
+   "id": "medium-cards",
+   "words": "The Wrecklight on Medium: the card-follower wins most of the time (at least 7 in 10).",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.7
+  },
+  {
+   "id": "medium-careless",
+   "words": "The Wrecklight on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L14"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "The Wrecklight on Medium: the random tapper wins less than about 1 in 4 with the typical kit.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L14"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "The Wrecklight on Hard: the careful player wins at least about 3 in 5 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L14"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.6
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least 3 in 4)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L14best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.75
+  },
+  {
+   "id": "hard-cards",
+   "words": "The Wrecklight on Hard: the card-follower wins only about a fifth to three quarters of the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L14"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.2,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "The Wrecklight on Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-typical",
+   "words": "The Wrecklight on Crazy, typical kit: the careful player wins only about 1 in 5 (5 to 30 in 100).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L14"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.05,
+   "winAtMost": 0.3
+  },
+  {
+   "id": "crazy-best",
+   "words": "The Wrecklight on Crazy, best kit: noticeably more wins than with the typical kit, at least 10 in 100 more (exploring matters).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L14best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanKit": "L14",
+   "by": 0.1
+  },
+  {
+   "id": "crazy-cards",
+   "words": "The Wrecklight on Crazy: the card-follower wins rarely (under about 1 in 3).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.3
+  },
+  {
+   "id": "gate-blade",
+   "words": "The Wrecklight, every setting: the Blade masher never wins (its knot and its light barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "The Wrecklight, every setting: the one-spell player never wins (the tower's threads and the light barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "The Wrecklight, every setting: nobody wins it in fewer than about 14 turns (one fight in three parts, as Harvest Downs' Gleaner).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L14",
+    "L14best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 14
+  }
+ ]
+}

@@ -16,6 +16,10 @@ export const SHARED = path.join(REPO, 'game', 'shared'), LAND = path.join(REPO, 
 export const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 export const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
 export const FGEN = '/home/claude/work/frostcrown/gen';      // Frostcrown's own generated files
+// step 4: the peaks' animals and Gnaw (Eleven Altars' creatures2/frostcrown), their pictures packed smaller once
+// (slim_creatures.py; the models are not changed), as Mirrormere's
+export const CGEN = path.join(FGEN, 'creatures');
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
 const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
 const { patchCloth } = await import(path.join(SHARED, 'cloth_patches.mjs'));
@@ -26,6 +30,7 @@ export function makeGen() {
   fs.mkdirSync(FGEN, { recursive: true });
   const run = (script, out, args = []) => { if (!fs.existsSync(out)) execFileSync('python3', ['-I', script, ...args, out], { stdio: 'inherit' }); };
   run(path.join(HERE, 'slim_items_frost.py'), path.join(FGEN, 'items_frost.js'));
+  if (!fs.existsSync(path.join(CGEN, 'frostcrown', 'hoarmantle.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py')], { stdio: 'inherit' });
   run(path.join(REPO, 'tools', 'home-isle', 'slim_candles.py'), path.join(WORK, 'gen', 'candles_home.js'));
   run(path.join(SHARED, 'make_tex.py'), path.join(WORK, 'gen', 'meadow_tex.js'));
   if (!fs.existsSync(path.join(LAND, 'frost_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_frostcrown.py')], { stdio: 'inherit' });
@@ -62,7 +67,11 @@ export const frostPlugin = {
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), floorCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));      // step 4 (creatures): not in this wave
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // step 4: Frostcrown's own animals and Gnaw, slim (slim_creatures.py); every other land's: none
+    // step 4 (size): the shared Coven trees' shapes (3.4 MB) are left out: the peaks plant none (frost_play.js only reads
+    // OLD_TREES from trees.js, whose tree kinds are built only where a land plants them)
+    b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]trees[\\/][a-z]+\.json$/ }, () => stub('export default null;'));
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4: the M7 creatures, the home valley's models, are not on the peaks: none of its animals is one; Mirrormere's)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // the home valley's far land (Frostcrown's is farland_frostcrown.js)
   },
 };

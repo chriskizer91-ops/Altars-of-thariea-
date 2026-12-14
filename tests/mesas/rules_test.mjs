@@ -64,7 +64,7 @@ ok('she reaches 17 before the rite too (the places and camp altars alone)', befo
 
 // 4. the great altar
 const G = LV.greatAltars.mesas;
-ok('the great altar asks for level 17 and the Rite of Echoes, with the Third Sun switched off', G.asks.level === 17 && JSON.stringify(G.asks.rites) === '["echoes"]' && G.asks.thirdSun === false, G.asks, { level: 17, rites: ['echoes'], thirdSun: false });
+ok('the great altar asks for level 17, the Rite of Echoes and the Third Sun beaten (step 4)', G.asks.level === 17 && JSON.stringify(G.asks.rites) === '["echoes"]' && G.asks.thirdSun === true, G.asks, { level: 17, rites: ['echoes'], thirdSun: true });
 const g0 = A.load(JSON.parse(JSON.stringify(ARR.save))).st;
 const gs0 = A.greatState(g0, 'mesas', { rites: g0.rites });
 ok('on arriving it cannot be lit (level and rite missing)', gs0 && !gs0.canLight && gs0.missing.some(m => m.what === 'level') && gs0.missing.some(m => m.what === 'rite'), gs0 && gs0.missing.map(m => m.what), ['level', 'rite']);

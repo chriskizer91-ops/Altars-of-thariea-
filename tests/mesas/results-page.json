@@ -1,0 +1,60 @@
+{
+ "laptop": {
+  "load_s": 17.5,
+  "errors": [],
+  "requests": [],
+  "start": {
+   "x": 23.3,
+   "z": -190.7,
+   "ground": 231,
+   "on_ground": true,
+   "facing_temple_deg": 0,
+   "card": true
+  },
+  "draw": {
+   "tris": 2844305,
+   "calls": 161
+  },
+  "draw_altar": {
+   "tris": 2489670,
+   "calls": 159
+  },
+  "draw_stones": {
+   "tris": 1955870,
+   "calls": 134
+  },
+  "draw_slot": {
+   "tris": 1819098,
+   "calls": 126
+  },
+  "draw_falls": {
+   "tris": 2015438,
+   "calls": 141
+  },
+  "draw_dwelling": {
+   "tris": 2174896,
+   "calls": 129
+  },
+  "rite_prompt": "Begin the rite",
+  "rite_open": true,
+  "errors_end": []
+ },
+ "phone": {
+  "load_s": 25.8,
+  "errors": [],
+  "requests": [],
+  "start": {
+   "x": 23.3,
+   "z": -190.7,
+   "ground": 231,
+   "on_ground": true,
+   "facing_temple_deg": 0,
+   "card": true
+  },
+  "draw": {
+   "tris": 1656082,
+   "calls": 138
+  },
+  "errors_end": []
+ }
+}

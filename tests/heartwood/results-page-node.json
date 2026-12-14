@@ -1,7 +1,7 @@
 {
- "when": "2026-12-14T19:36:59.875Z",
- "landSeconds": 1.451,
- "checks": 101,
+ "when": "2026-12-14T22:31:52.039Z",
+ "landSeconds": 1.52,
+ "checks": 102,
  "failed": 0,
  "fails": [],
  "xp": {
@@ -82,6 +82,10 @@
   "bog:ring",
   "bog:featherfoot",
   "bog:mire",
+  "bog:walker",
+  "bog:gate",
+  "bog:choirParts",
+  "bog:choirLost",
   "bog:greatLit",
   "bog:wayOut",
   "hw:arrive",

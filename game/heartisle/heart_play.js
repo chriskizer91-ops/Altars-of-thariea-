@@ -4,8 +4,8 @@
 // glide, Moonleap, dash, Talk, the one wind with its gusts, the hidden test panel, the frame cap, the growing, casting and
 // the lessons. The Heartisle's own, marked "Altars (Heartisle):": the land (heart_world.js, heart_place.js, heart_data.js:
 // Eleven Altars' Heartisle at one third, the sea and its current as the wall), Hearthstone Keep at full size
-// (heart_keep.js, heart_marks.js), the room under the keep (goRoom below), the chapter's card. Step 4's slots (beasts,
-// fight) stay empty.
+// (heart_keep.js, heart_marks.js), the room under the keep (goRoom below), the chapter's card. Step 4: the animals
+// (heart_beasts.js) and the fights (heart_fight.js).
 //   ?preset=phone|laptop|ultra   start at once on that setting (also #auto-phone etc., as play.js)
 //   ?grass=old                   the meadow's step 1 grass (twice the blades)
 //   ?gust=demo                   a gust every 20 seconds (also ISLE.gust() from the console)
@@ -38,6 +38,8 @@ import { HeartMarks } from './heart_marks.js';      // Altars (Heartisle, step 2
 import { HeartGrowth } from './heart_growth.js';      // Altars (Heartisle, step 3): the growing
 import { HeartCast } from './heart_cast.js';          // Altars (Heartisle, step 3): casting, the Rite of Ten Roots, Reedbreath, the view under the water
 import { HeartLessons } from './heart_lessons.js';
+import { HeartBeasts } from './heart_beasts.js';      // Altars (Heartisle, step 4): the animals, cursed and calmed
+import { HeartFight } from './heart_fight.js';        // Altars (Heartisle, step 4): staged fights, the ten tower guards, the last gate
 import { Journey } from '../shared/journey.js';      // Altars (the journey, Dec 14): the chapter's title card
 
 const $ = s => document.querySelector(s);
@@ -154,6 +156,22 @@ async function start(preset) {
   lessons = growth.lessons = new HeartLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Heartisle, step 4): the animals (on for players; in the tests only with &creatures), as Mirrormere's mere_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    beasts = growth.beasts = cast.beasts = new HeartBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Heartisle, step 4): staged fights (snarls at random), the ten Blight Wraiths at the towers' feet, the last gate
+  // and the Gnaw's Cold Heart; in the tests only with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    await prog('The Cold Heart stirs', 0.99);
+    fight = growth.fight = new HeartFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -170,7 +188,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Heartisle test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (Mirrormere, step 3 stage A): the growing switches
@@ -648,7 +666,7 @@ function roomWorld() {
   world.wlAt = (x, z) => (ROOM.on ? R().floorY - 40 : wl0(x, z));
   world.windAt = (x, z) => (ROOM.on ? { x: 0, z: 0, s: 0 } : wa0(x, z));
   world.holdInside = p => { if (!ROOM.on) return hi0(p); const c = R().centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), r = R().r; if (d > r) { p.x = c.x + dx / d * r; p.z = c.z + dz / d * r; return true; } return false; };
-  world.collide = (p, r) => { if (!ROOM.on) return co0(p, r); const c = R().centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), rr = 1.6 + r;      // (the great root's trunk in its middle)
+  world.collide = (p, r) => { if (!ROOM.on) return co0(p, r); const c = R().centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), rr = (R().trunkR || 1.6) + r;      // (the great root in its middle; once the Cold Heart is loaded, its coils: heart_fight.js sets trunkR)
     if (d < rr && d > 1e-4) { p.x = c.x + dx / d * rr; p.z = c.z + dz / d * rr; } };
 }
 function roomCam(want2, tgt) {

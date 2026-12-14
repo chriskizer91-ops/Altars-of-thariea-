@@ -1,25 +1,272 @@
 {
  "_about": "Harvest Downs, step 3 (Dec 14, 2026): what Harvest Downs adds to the shared rules tables (game/shared/rules/items.json, gear.json, abilities.json, recipes.json), laid over them, and over Mirrormere's own entries, when Harvest Downs' page is built (tools/harvest/rules_plugin.mjs). The shared files are not changed. From the level plan (docs/catalog/10-level-plan.csv rows 11 and 12), the catalog's spells (3-spells.csv), gear (1-gear.csv), altar items (2-altar-items.csv) and what teaches what (11-what-teaches-what.csv). Every number marked a PROPOSAL is a call Christopher can overrule.",
  "items": {
-  "strawStar": { "name": "A star of plaited straw", "kind": "starCharm", "teaches": ["harvestMoon"], "land": "Harvest Downs", "model": { "ea": "roundel", "opts": { "emblem": "orrery", "size": "small" } }, "standIn": "Eleven Altars' 'Enamel roundel' with its star emblem (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it", "_kind": "A star charm (the catalog's 'Star charm: witching +7', the finer piece of its group: finer pieces stand from level 4). The catalog: it teaches Harvest Moon (11-what-teaches-what.csv)." },
-  "poppiesCornflowers": { "name": "Poppies and cornflowers", "kind": "flower", "teaches": ["moonflowerGarden", "poppySleep"], "land": "Harvest Downs", "model": { "ea": "flower", "opts": { "kind": "clump", "color": "rose" } }, "standIn": "Eleven Altars' 'Pale flowers' in rose (workshop/pieces.js), until Christopher's picture", "_teaches": "The catalog: Moonflower Garden. Poppy Sleep too (a call Christopher can overrule): the catalog sets the Poppy Hat aside and says its spell 'moves to an altar item of its land'; Harvest Downs' altar items have no crystal (the group the catalog gives Poppy Sleep), and the poppies are the one named for it." },
-  "stonewareCrock": { "name": "Stoneware crock", "kind": "vessel", "teaches": ["galeWard"], "land": "Harvest Downs", "model": { "ea": "pot" }, "standIn": "Eleven Altars' 'Galaxy pot' (workshop/pieces.js), until Christopher's picture", "_teaches": "Gale Ward (a call Christopher can overrule): the catalog sets the Harvest Robe (found at the windmill) aside and moves its spell 'to an altar item of its land'; the crock is found at the windmill. Its group (jars and vessels) is not the one the catalog gives Gale Ward (skulls and bones): Harvest Downs has no such piece." },
-  "flintBlades": { "name": "Flint blades", "kind": "thorn", "teaches": ["jestersLuck"], "land": "Harvest Downs", "model": { "ea": "shards" }, "standIn": "Eleven Altars' 'Splintered shards' (workshop/pieces.js), until Christopher's picture", "_teaches": "Jester's Luck (a call Christopher can overrule): the catalog sets the Hagstone (found in a barrow) aside and moves its spell 'to an altar item of its land'; the flint blades are found in a barrow. Its kind is the finer piece of blades and thorns (strength +2)." }
+  "strawStar": {
+   "name": "A star of plaited straw",
+   "kind": "starCharm",
+   "teaches": [
+    "harvestMoon"
+   ],
+   "land": "Harvest Downs",
+   "model": {
+    "ea": "roundel",
+    "opts": {
+     "emblem": "orrery",
+     "size": "small"
+    }
+   },
+   "standIn": "Eleven Altars' 'Enamel roundel' with its star emblem (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it",
+   "_kind": "A star charm (the catalog's 'Star charm: witching +7', the finer piece of its group: finer pieces stand from level 4). The catalog: it teaches Harvest Moon (11-what-teaches-what.csv)."
+  },
+  "poppiesCornflowers": {
+   "name": "Poppies and cornflowers",
+   "kind": "flower",
+   "teaches": [
+    "moonflowerGarden",
+    "poppySleep"
+   ],
+   "land": "Harvest Downs",
+   "model": {
+    "ea": "flower",
+    "opts": {
+     "kind": "clump",
+     "color": "rose"
+    }
+   },
+   "standIn": "Eleven Altars' 'Pale flowers' in rose (workshop/pieces.js), until Christopher's picture",
+   "_teaches": "The catalog: Moonflower Garden. Poppy Sleep too (a call Christopher can overrule): the catalog sets the Poppy Hat aside and says its spell 'moves to an altar item of its land'; Harvest Downs' altar items have no crystal (the group the catalog gives Poppy Sleep), and the poppies are the one named for it."
+  },
+  "stonewareCrock": {
+   "name": "Stoneware crock",
+   "kind": "vessel",
+   "teaches": [
+    "galeWard"
+   ],
+   "land": "Harvest Downs",
+   "model": {
+    "ea": "pot"
+   },
+   "standIn": "Eleven Altars' 'Galaxy pot' (workshop/pieces.js), until Christopher's picture",
+   "_teaches": "Gale Ward (a call Christopher can overrule): the catalog sets the Harvest Robe (found at the windmill) aside and moves its spell 'to an altar item of its land'; the crock is found at the windmill. Its group (jars and vessels) is not the one the catalog gives Gale Ward (skulls and bones): Harvest Downs has no such piece."
+  },
+  "flintBlades": {
+   "name": "Flint blades",
+   "kind": "thorn",
+   "teaches": [
+    "jestersLuck"
+   ],
+   "land": "Harvest Downs",
+   "model": {
+    "ea": "shards"
+   },
+   "standIn": "Eleven Altars' 'Splintered shards' (workshop/pieces.js), until Christopher's picture",
+   "_teaches": "Jester's Luck (a call Christopher can overrule): the catalog sets the Hagstone (found in a barrow) aside and moves its spell 'to an altar item of its land'; the flint blades are found in a barrow. Its kind is the finer piece of blades and thorns (strength +2)."
+  }
  },
  "gear": {
-  "reapersScythe": { "name": "Reaper's Scythe", "slot": "blade", "for": "kore", "attack": 23, "abilities": [], "offering": { "strength": 2 }, "text": "A reaper's scythe, left in the one field no one cut.", "_attack": "A PROPOSAL: the Ossuary Scythe's 15 and the Tide Crescent's 17 before it; one step on for level 11. The catalog: strength only (it teaches nothing under the group rule)." },
-  "moonpetalStaff": { "name": "Moonpetal Staff", "slot": "blade", "for": "io", "attack": 19, "element": "Moon", "abilities": ["moonsteel"], "offering": { "magic": 2 }, "text": "A staff that blooms moonpetals. (The Cast of Five)", "_note": "The catalog: Io's staff in the blade slot; it teaches Moonsteel (11-what-teaches-what.csv). Attack a PROPOSAL." },
-  "mothBrooch": { "name": "Moth Brooch", "slot": "charm", "for": "io", "stats": { "resolve": 2 }, "abilities": ["secondWind"], "offering": { "resolve": 1 }, "text": "A moth of silver and moonstone. (The Cast of Five)", "_note": "The catalog: it teaches Second Wind, worn (the Wheat-Plait Bangle's spell moves to it). Its numbers a PROPOSAL." }
+  "reapersScythe": {
+   "name": "Reaper's Scythe",
+   "slot": "blade",
+   "for": "kore",
+   "attack": 23,
+   "abilities": [],
+   "offering": {
+    "strength": 2
+   },
+   "text": "A reaper's scythe, left in the one field no one cut.",
+   "_attack": "A PROPOSAL: the Ossuary Scythe's 15 and the Tide Crescent's 17 before it; one step on for level 11. The catalog: strength only (it teaches nothing under the group rule)."
+  },
+  "moonpetalStaff": {
+   "name": "Moonpetal Staff",
+   "slot": "blade",
+   "for": "io",
+   "attack": 19,
+   "element": "Moon",
+   "abilities": [
+    "moonsteel"
+   ],
+   "offering": {
+    "magic": 2
+   },
+   "text": "A staff that blooms moonpetals. (The Cast of Five)",
+   "_note": "The catalog: Io's staff in the blade slot; it teaches Moonsteel (11-what-teaches-what.csv). Attack a PROPOSAL."
+  },
+  "mothBrooch": {
+   "name": "Moth Brooch",
+   "slot": "charm",
+   "for": "io",
+   "stats": {
+    "resolve": 2
+   },
+   "abilities": [
+    "secondWind"
+   ],
+   "offering": {
+    "resolve": 1
+   },
+   "text": "A moth of silver and moonstone. (The Cast of Five)",
+   "_note": "The catalog: it teaches Second Wind, worn (the Wheat-Plait Bangle's spell moves to it). Its numbers a PROPOSAL."
+  }
  },
  "abilities": {
-  "harvestMoon": { "name": "Harvest Moon", "kind": "action", "learn": { "io": 140 }, "text": "For Kore's next three moves every blow writes Fate on its foe. (Coven of the Moon Faire)", "forms": { "full": { "moves": 3 }, "says": "moves:", "source": "Coven of the Moon Faire, game/battle/rules.js: Harvest Moon, harvest 3 (Kore's next three moves)" }, "firstForm": true, "_learn": "140 XP (the catalog's suggestion)." },
-  "moonsteel": { "name": "Moonsteel", "kind": "action", "learn": { "io": 150 }, "text": "Kore's next blow lands with a moon edge. (Coven of the Moon Faire)", "_learn": "150 XP (the catalog's suggestion). Taught by the Moonpetal Staff, worn." },
-  "poppySleep": { "name": "Poppy Sleep", "kind": "spell", "element": "Moon", "power": 6, "learn": { "io": 140 }, "text": "Small beasts fall asleep and wake calm.", "_power": "A PROPOSAL (Starbolt's 8 is the plain bolt); its sleep on beasts comes with step 4 (the animals)." },
-  "moonflowerGarden": { "name": "Moonflower Garden", "kind": "heal", "power": 9, "learn": { "io": 150 }, "text": "A bigger heal for both. (Coven of the Moon Faire)", "forms": { "full": { "heal": 380 }, "says": "heals both", "source": "Coven of the Moon Faire, game/battle/rules.js: Moonflower Garden heal 380, both witches" }, "firstForm": true, "_power": "Lunar Mend's 6 for one witch; 9 here for both (a PROPOSAL)." },
-  "jestersLuck": { "name": "Jester's Luck", "kind": "passive", "cost": 5, "effect": { "dodge": 10 }, "learn": { "kore": 140 }, "text": "Now and then a hit passes straight through her.", "_effect": "One hit in ten passes through (a PROPOSAL; step 4 reads it in fights)." },
-  "galeWard": { "name": "Gale Ward", "kind": "passive", "cost": 4, "effect": { "resist": ["Gale"] }, "learn": { "io": 150, "kore": 150 }, "text": "Resists Gale." },
-  "secondWind": { "name": "Second Wind", "kind": "passive", "cost": 12, "effect": { "secondWind": 25 }, "learn": { "io": 150, "kore": 150 }, "text": "Once a fight, get up from no light with a quarter.", "_effect": "The catalog's words; step 4 reads it in fights." },
-  "thistledown": { "name": "Thistledown", "kind": "field", "field": "thistledown", "rite": "lastSheaf", "learn": {}, "text": "Glide much further and slower, carried by the breeze.", "_lore": "Eleven Altars' lore (3-places.md, Harvest Downs): the Rite of the Last Sheaf teaches Thistledown. It is always on once learned (no casting): her glide sinks slower and carries further (harvest_play.js THISTLE)." }
+  "harvestMoon": {
+   "name": "Harvest Moon",
+   "kind": "action",
+   "learn": {
+    "io": 140
+   },
+   "text": "For Kore's next three moves every blow writes Fate on its foe. (Coven of the Moon Faire)",
+   "forms": {
+    "full": {
+     "moves": 3
+    },
+    "says": "moves:",
+    "source": "Coven of the Moon Faire, game/battle/rules.js: Harvest Moon, harvest 3 (Kore's next three moves)"
+   },
+   "firstForm": true,
+   "_learn": "140 XP (the catalog's suggestion)."
+  },
+  "moonsteel": {
+   "name": "Moonsteel",
+   "kind": "action",
+   "learn": {
+    "io": 150
+   },
+   "text": "Kore's next blow lands with a moon edge. (Coven of the Moon Faire)",
+   "_learn": "150 XP (the catalog's suggestion). Taught by the Moonpetal Staff, worn."
+  },
+  "poppySleep": {
+   "name": "Poppy Sleep",
+   "kind": "spell",
+   "element": "Moon",
+   "power": 6,
+   "learn": {
+    "io": 140
+   },
+   "text": "Small beasts fall asleep and wake calm.",
+   "_power": "A PROPOSAL (Starbolt's 8 is the plain bolt); its sleep on beasts comes with step 4 (the animals)."
+  },
+  "moonflowerGarden": {
+   "name": "Moonflower Garden",
+   "kind": "heal",
+   "power": 9,
+   "learn": {
+    "io": 150
+   },
+   "text": "A bigger heal for both. (Coven of the Moon Faire)",
+   "forms": {
+    "full": {
+     "heal": 380
+    },
+    "says": "heals both",
+    "source": "Coven of the Moon Faire, game/battle/rules.js: Moonflower Garden heal 380, both witches"
+   },
+   "firstForm": true,
+   "_power": "Lunar Mend's 6 for one witch; 9 here for both (a PROPOSAL)."
+  },
+  "jestersLuck": {
+   "name": "Jester's Luck",
+   "kind": "passive",
+   "cost": 5,
+   "effect": {
+    "dodge": 10
+   },
+   "learn": {
+    "kore": 140
+   },
+   "text": "Now and then a hit passes straight through her.",
+   "_effect": "One hit in ten passes through (a PROPOSAL; step 4 reads it in fights)."
+  },
+  "galeWard": {
+   "name": "Gale Ward",
+   "kind": "passive",
+   "cost": 4,
+   "effect": {
+    "resist": [
+     "Gale"
+    ]
+   },
+   "learn": {
+    "io": 150,
+    "kore": 150
+   },
+   "text": "Resists Gale."
+  },
+  "secondWind": {
+   "name": "Second Wind",
+   "kind": "passive",
+   "cost": 12,
+   "effect": {
+    "secondWind": 25
+   },
+   "learn": {
+    "io": 150,
+    "kore": 150
+   },
+   "text": "Once a fight, get up from no light with a quarter.",
+   "_effect": "The catalog's words; step 4 reads it in fights."
+  },
+  "thistledown": {
+   "name": "Thistledown",
+   "kind": "field",
+   "field": "thistledown",
+   "rite": "lastSheaf",
+   "learn": {},
+   "text": "Glide much further and slower, carried by the breeze.",
+   "_lore": "Eleven Altars' lore (3-places.md, Harvest Downs): the Rite of the Last Sheaf teaches Thistledown. It is always on once learned (no casting): her glide sinks slower and carries further (harvest_play.js THISTLE)."
+  }
  },
- "recipes": {}
+ "recipes": {},
+ "foes": {
+  "_about": "Harvest Downs, step 4 (Dec 14): the foes of Harvest Downs' staged fights and its animals as the rules see them, laid over game/shared/rules/foes.json in Harvest Downs' bundle only (tools/harvest/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades (Mirrormere's snarl 2 and 1, the wraith's 3 and 2). No elements: the lore gives these none. Their curse and blows are in harvest_fights.json. PROPOSALS.",
+  "snarlHarvest": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 760,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "scarecrow": {
+   "name": "Scarecrow",
+   "kind": "entity",
+   "curse": 1500,
+   "guard": 2,
+   "ward": 2,
+   "elements": {}
+  },
+  "gleaner": {
+   "name": "The Gleaner",
+   "kind": "entity",
+   "curse": 6000,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "crow": {
+   "name": "crow",
+   "kind": "beast",
+   "curse": 40,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "harvestmice": {
+   "name": "harvest mice",
+   "kind": "beast",
+   "curse": 60,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "chalkmare": {
+   "name": "the Chalk Mare",
+   "kind": "beast",
+   "curse": 900,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "_beasts": "Step 4 (a PROPOSAL): Harvest Downs' animals as the rules see them when a bolt calms one: guard 2 and ward 3 as every beast before them (Mirrormere's), no element weak or strong. Their curse is in harvest_beasts.json (crows and mice small, the Chalk Mare, a great beast, as big as Mirrormere's Heron Queen and a little more)."
+ }
 }

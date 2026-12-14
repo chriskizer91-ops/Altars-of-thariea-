@@ -257,11 +257,6 @@
   },
   {
    "t": 6.7,
-   "id": "mesas:stillToDo",
-   "what": "already"
-  },
-  {
-   "t": 6.7,
    "id": "learning",
    "what": "start",
    "step": 0
@@ -313,6 +308,18 @@
    "id": "take",
    "what": "start",
    "step": 0
+  },
+  {
+   "t": 10.2,
+   "id": "mesas:stillToDo",
+   "what": "already"
+  },
+  {
+   "t": 10.2,
+   "id": "take",
+   "what": "show",
+   "step": 0,
+   "words": "Something waits here: tap Take. (key: E)"
   },
   {
    "t": 13,
@@ -530,8 +537,8 @@
   "yaw": 1.4999999999999998,
   "r": 4
  },
- "when": "2026-12-14T19:40:43.812Z",
- "ms": 16652,
+ "when": "2026-12-14T20:32:28.173Z",
+ "ms": 17587,
  "level": 18,
  "xp": 1655,
  "lessonsMet": [
@@ -561,9 +568,9 @@
   "great",
   "learned",
   "mesas:stones",
-  "mesas:stillToDo",
   "learning",
   "mesas:noWall",
+  "mesas:stillToDo",
   "take",
   "level",
   "mesas:barStop",
@@ -590,7 +597,7 @@
   "Lily-pad jar: learned. Keep it on your altar for its strength, or make room.",
   "The sun temple. Its great bronze sun disc is gone, and the columns stand round an altar gone dark. +20 XP",
   "On the highest mesa: the sun temple, and the great altar dark in its middle.",
-  "The great altar stands dark. It asks for level 17. 1 holder stands empty. Still to do: the Rite of Echoes.",
+  "The great altar stands dark. It asks for level 17. 1 holder stands empty. Still to do: the Rite of Echoes. The Third Sun must be brought down first.",
   "Three singing stones on the rim, carved with rings of turquoise. The canyon below waits to answer. +20 XP",
   "Kore has learned Last Laugh for good.",
   "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
@@ -614,7 +621,7 @@
   "The camp altar rises. +15 XP",
   "The camp altar rises. +15 XP",
   "The camp altar rises. +15 XP",
-  "The great altar stands dark. Still to do: the Rite of Echoes.",
+  "The great altar stands dark. Still to do: the Rite of Echoes. The Third Sun must be brought down first.",
   "The wind off the canyon walls has eased here."
  ],
  "events": [
@@ -933,18 +940,18 @@
    "why": "lesson"
   },
   {
-   "t": 10.166666666666641,
+   "t": 10.233333333333308,
    "what": "great lit",
    "level": 18
   },
   {
-   "t": 10.166666666666641,
+   "t": 10.233333333333308,
    "what": "set",
    "level": 18,
    "at": "mesas"
   },
   {
-   "t": 10.166666666666641,
+   "t": 10.233333333333308,
    "what": "saved",
    "why": "great altar lit"
   },
@@ -999,16 +1006,16 @@
    "why": "lesson"
   },
   {
-   "t": 32.40000000000072,
+   "t": 32.60000000000071,
    "what": "left"
   },
   {
-   "t": 32.40000000000072,
+   "t": 32.60000000000071,
    "what": "saved",
    "why": "left"
   },
   {
-   "t": 32.40000000000072,
+   "t": 32.60000000000071,
    "what": "sail",
    "to": "glass"
   }
@@ -1175,7 +1182,7 @@
    "d": null
   },
   {
-   "t": 10.17,
+   "t": 10.23,
    "n": "greatLit",
    "d": {
     "places": 20,
@@ -1198,7 +1205,7 @@
   {
    "name": "casting and the lessons start",
    "pass": true,
-   "got": 26,
+   "got": 34,
    "want": "> 20 lessons"
   },
   {
@@ -1293,7 +1300,7 @@
    "pass": true,
    "got": [
     17,
-    "The great altar stands dark. Still to do: the Rite of Echoes."
+    "The great altar stands dark. Still to do: the Rite of Echoes. The Third Sun must be brought down first."
    ],
    "want": "the rite named"
   },
@@ -1385,6 +1392,17 @@
    "pass": true,
    "got": "Stonesong needs a wall of rock in front of her: face a cliff, close up, and sing again.",
    "want": "a line"
+  },
+  {
+   "name": "until the Third Sun is brought down, the great altar says so and cannot be lit",
+   "pass": true,
+   "got": [
+    {
+     "what": "thirdSun",
+     "line": "The Third Sun must be brought down first."
+    }
+   ],
+   "want": "thirdSun missing"
   },
   {
    "name": "now the great altar can be lit",

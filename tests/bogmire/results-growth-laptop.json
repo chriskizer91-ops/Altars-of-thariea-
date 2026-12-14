@@ -1,0 +1,767 @@
+{
+ "checks": [
+  {
+   "name": "they arrive at level 6 with 620 XP (from Mirrormere)",
+   "pass": true,
+   "got": {
+    "level": 6,
+    "xp": 620,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1
+    },
+    "raised": [],
+    "found": [],
+    "taken": [],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "eased": false,
+    "left": false,
+    "prompt": "",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath"
+    ]
+   }
+  },
+  {
+   "name": "seven camp altars",
+   "pass": true,
+   "got": [
+    "bogmire-camp-1",
+    "bogmire-camp-2",
+    "bogmire-camp-3",
+    "bogmire-camp-4",
+    "bogmire-camp-5",
+    "bogmire-camp-6",
+    "bogmire-camp-7"
+   ]
+  },
+  {
+   "name": "walking to the first camp altar and pressing its prompt raises it and gives the Bog myrtle",
+   "pass": true,
+   "got": {
+    "pressed": "Raise the camp altarE",
+    "level": 6,
+    "xp": 635,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1
+    },
+    "raised": [
+     "bogmire-camp-1"
+    ],
+    "found": [],
+    "taken": [
+     "bogMyrtle"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "eased": false,
+    "left": false,
+    "prompt": "Rest",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow"
+    ]
+   }
+  },
+  {
+   "name": "every camp altar is walked to and raised",
+   "pass": true,
+   "got": {
+    "raised": [
+     "bogmire-camp-1",
+     "bogmire-camp-2",
+     "bogmire-camp-3",
+     "bogmire-camp-4",
+     "bogmire-camp-5",
+     "bogmire-camp-6",
+     "bogmire-camp-7"
+    ],
+    "walks": []
+   }
+  },
+  {
+   "name": "every place is found by walking (and swimming) to it",
+   "pass": false,
+   "got": {
+    "found": [
+     "The black mire",
+     "The peat cutters' huts",
+     "The eel weirs",
+     "The ferry chain",
+     "The drowned stilt town",
+     "The bell buoy"
+    ],
+    "of": [
+     "The dark heart",
+     "The drowned stilt town",
+     "The ferry chain",
+     "The eel weirs",
+     "The bell buoy",
+     "The peat cutters' huts",
+     "The black mire"
+    ]
+   }
+  },
+  {
+   "name": "in the black mire she is slowed to about a third of her pace",
+   "pass": true,
+   "got": 3.2
+  },
+  {
+   "name": "at the surface the drowned thickets hold her outside the band",
+   "pass": true,
+   "got": 67.05
+  },
+  {
+   "name": "Reedbreath takes them under, and walking on beneath the thickets she comes into the dark heart",
+   "pass": false,
+   "got": {
+    "diving": false,
+    "from_middle": 67.05
+   }
+  },
+  {
+   "name": "at the ring the prompt reads Begin the rite and opens the rite",
+   "pass": false,
+   "got": "Begin the riteE"
+  },
+  {
+   "name": "pressing the rite's own buttons solves it: Featherfoot to both, the rush-lights given",
+   "pass": true,
+   "got": {
+    "presses": [
+     1
+    ],
+    "level": 7,
+    "xp": 820,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "rushLights": 1
+    },
+    "raised": [
+     "bogmire-camp-1",
+     "bogmire-camp-2",
+     "bogmire-camp-3",
+     "bogmire-camp-4",
+     "bogmire-camp-5",
+     "bogmire-camp-6",
+     "bogmire-camp-7"
+    ],
+    "found": [
+     "The black mire",
+     "The peat cutters' huts",
+     "The eel weirs",
+     "The ferry chain",
+     "The drowned stilt town",
+     "The bell buoy",
+     "The dark heart"
+    ],
+    "taken": [
+     "bogMyrtle"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "eased": false,
+    "left": false,
+    "prompt": "",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot"
+    ]
+   }
+  },
+  {
+   "name": "level 7 by now (camps, places, the rite)",
+   "pass": true,
+   "got": 7
+  },
+  {
+   "name": "with Featherfoot the mire bears her at her own pace",
+   "pass": false,
+   "got": 3.52
+  },
+  {
+   "name": "every find is taken where it lies",
+   "pass": false,
+   "got": {
+    "took": [
+     "bogOakKnife",
+     "eelSkinCord",
+     "bellmakersSickle",
+     "thornwoodStaff"
+    ],
+    "of": [
+     "bogOakKnife",
+     "eelSkinCord",
+     "bellmakersSickle",
+     "thornwoodStaff",
+     "toadSkull"
+    ]
+   }
+  },
+  {
+   "name": "the great altar asks for the Lantern Choir first",
+   "pass": true,
+   "got": [
+    {
+     "what": "choir",
+     "line": "The Lantern Choir must be cut loose first."
+    }
+   ]
+  },
+  {
+   "name": "lighting the great altar gives level 8; the edge eases toward the Heartwood",
+   "pass": true,
+   "got": {
+    "pressed": "Light the great altarE",
+    "level": 8,
+    "xp": 820,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "rushLights": 1
+    },
+    "raised": [
+     "bogmire-camp-1",
+     "bogmire-camp-2",
+     "bogmire-camp-3",
+     "bogmire-camp-4",
+     "bogmire-camp-5",
+     "bogmire-camp-6",
+     "bogmire-camp-7"
+    ],
+    "found": [
+     "The black mire",
+     "The peat cutters' huts",
+     "The eel weirs",
+     "The ferry chain",
+     "The drowned stilt town",
+     "The bell buoy",
+     "The dark heart"
+    ],
+    "taken": [
+     "bogMyrtle",
+     "bogOakKnife",
+     "eelSkinCord",
+     "bellmakersSickle",
+     "thornwoodStaff"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    },
+    "eased": true,
+    "left": false,
+    "prompt": "Rest",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot"
+    ]
+   }
+  },
+  {
+   "name": "the web over the dark heart falls",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "walking out where the edge eased ends the land (the end card)",
+   "pass": true,
+   "got": {
+    "level": 8,
+    "xp": 820,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "rushLights": 1
+    },
+    "raised": [
+     "bogmire-camp-1",
+     "bogmire-camp-2",
+     "bogmire-camp-3",
+     "bogmire-camp-4",
+     "bogmire-camp-5",
+     "bogmire-camp-6",
+     "bogmire-camp-7"
+    ],
+    "found": [
+     "The black mire",
+     "The peat cutters' huts",
+     "The eel weirs",
+     "The ferry chain",
+     "The drowned stilt town",
+     "The bell buoy",
+     "The dark heart"
+    ],
+    "taken": [
+     "bogMyrtle",
+     "bogOakKnife",
+     "eelSkinCord",
+     "bellmakersSickle",
+     "thornwoodStaff"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    },
+    "eased": true,
+    "left": true,
+    "prompt": "",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot"
+    ]
+   }
+  },
+  {
+   "name": "the game is saved in the fen's own place in storage",
+   "pass": true,
+   "got": [
+    "altars-of-thariea.bogmire.3"
+   ]
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 14,
+ "of": 19,
+ "setting": "laptop",
+ "walks": [
+  {
+   "reached": true,
+   "left_m": 3.8,
+   "at": [
+    -84.7,
+    162,
+    3.92
+   ],
+   "seconds": 2.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "bogmire-camp-1"
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    -22,
+    -428.4,
+    6.47
+   ],
+   "seconds": 90,
+   "jumps": 1,
+   "swimSeconds": 6.6,
+   "standing": true,
+   "to": "bogmire-camp-2"
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    488.3,
+    125.8,
+    4.04
+   ],
+   "seconds": 135.3,
+   "jumps": 5,
+   "swimSeconds": 25.5,
+   "standing": true,
+   "to": "bogmire-camp-3"
+  },
+  {
+   "reached": true,
+   "left_m": 3.8,
+   "at": [
+    -489.2,
+    -81.5,
+    3.7
+   ],
+   "seconds": 150.4,
+   "jumps": 4,
+   "swimSeconds": 20,
+   "standing": true,
+   "to": "bogmire-camp-4"
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    208.4,
+    377.5,
+    3.89
+   ],
+   "seconds": 149.2,
+   "jumps": 5,
+   "swimSeconds": 73.1,
+   "standing": true,
+   "to": "bogmire-camp-5"
+  },
+  {
+   "reached": true,
+   "left_m": 3.8,
+   "at": [
+    146.8,
+    -106.5,
+    3.98
+   ],
+   "seconds": 79.1,
+   "jumps": 3,
+   "swimSeconds": 23.9,
+   "standing": true,
+   "to": "bogmire-camp-6"
+  },
+  {
+   "reached": true,
+   "left_m": 3.8,
+   "at": [
+    -171.9,
+    -124.2,
+    3.87
+   ],
+   "seconds": 46.8,
+   "jumps": 1,
+   "swimSeconds": 3,
+   "standing": true,
+   "to": "bogmire-camp-7"
+  },
+  {
+   "reached": false,
+   "left_m": 67,
+   "at": [
+    -284.7,
+    53,
+    2.1
+   ],
+   "seconds": 240,
+   "jumps": 203,
+   "swimSeconds": 84.1,
+   "standing": true,
+   "to": "The dark heart"
+  },
+  {
+   "reached": true,
+   "left_m": 13.8,
+   "at": [
+    -317.3,
+    301,
+    2.1
+   ],
+   "seconds": 72.4,
+   "jumps": 0,
+   "swimSeconds": 72.4,
+   "standing": true,
+   "to": "The drowned stilt town"
+  },
+  {
+   "reached": true,
+   "left_m": 7.8,
+   "at": [
+    -217.9,
+    128.7,
+    2.22
+   ],
+   "seconds": 41.2,
+   "jumps": 2,
+   "swimSeconds": 34.9,
+   "standing": true,
+   "to": "The ferry chain"
+  },
+  {
+   "reached": true,
+   "left_m": 5.3,
+   "at": [
+    -86.2,
+    25.3,
+    2.1
+   ],
+   "seconds": 26.6,
+   "jumps": 2,
+   "swimSeconds": 11.8,
+   "standing": true,
+   "to": "The eel weirs"
+  },
+  {
+   "reached": true,
+   "left_m": 4.1,
+   "at": [
+    -374.6,
+    -259.6,
+    2.1
+   ],
+   "seconds": 62.7,
+   "jumps": 3,
+   "swimSeconds": 13,
+   "standing": true,
+   "to": "The bell buoy"
+  },
+  {
+   "reached": false,
+   "left_m": 5.4,
+   "at": [
+    -59.9,
+    54.6,
+    4.17
+   ],
+   "seconds": 240,
+   "jumps": 859,
+   "swimSeconds": 14.1,
+   "standing": true,
+   "to": "The peat cutters' huts"
+  },
+  {
+   "reached": true,
+   "left_m": 7.2,
+   "at": [
+    -53.9,
+    90.4,
+    3.25
+   ],
+   "seconds": 11.5,
+   "jumps": 4,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The black mire"
+  }
+ ],
+ "errors": [],
+ "when": "2026-12-14 21:39"
+}

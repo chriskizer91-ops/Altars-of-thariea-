@@ -1,0 +1,430 @@
+{
+ "_about": "Frostcrown's fight targets (Dec 14, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json) for Frostcrown's fights: the random ones (snarls of the ice town's stolen things; a rime wraith by the crevasse bridges) and Gate 3 (a rime wraith, the rime wraith of the crown, then the Rime Orrery, in a row, light carried over: won only if all three are). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down. Kits: A15 (arriving), R15 (arriving and the rite done: the least a player has when the Orrery comes down), F15 (everything, at level 15). The Crazy aim is bosses.json's crazyGrowth for land 8 (about 3.5 in 100 careful best-kit players win). Checked by: node tests/frostcrown/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "One snarl (level 15): the card-follower and the careful player always win, at worst 2 to 20% down.",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "Two snarls: always won, 10 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "Three snarls: always won, 20 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "wraith-safe",
+   "words": "A rime wraith by the bridges (the hardest random fight): the card-follower and the careful player win at least 19 in 20, at worst 20 to 60% down.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    20,
+    60
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "wraith"
+   ],
+   "kits": [
+    "F15"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "wraith-random",
+   "words": "A rime wraith on arrival: the random tapper wins under half (it runs, or the wraith's threads outlast it).",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.5
+  },
+  {
+   "id": "wraith-onespell",
+   "words": "A rime wraith: the one-spell player (who never cuts a frayed thread) does not win.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "oneSpell"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "wraith"
+   ],
+   "kits": [
+    "A15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "Gate 3 on Easy (all three fights in a row): the careful player always wins, at worst about 15 to 60% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    15,
+    60
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "Gate 3 on Easy: the card-follower nearly always wins (at least 19 in 20), at worst about 25 to 70% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    25,
+    70
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "Gate 3 on Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-careful",
+   "words": "Gate 3 on Medium: the careful player wins at least 9 in 10, at worst about 45 to 75% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.9,
+   "worst": [
+    45,
+    75
+   ]
+  },
+  {
+   "id": "medium-cards",
+   "words": "Gate 3 on Medium: the card-follower wins at least about 3 in 5.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.6
+  },
+  {
+   "id": "medium-careless",
+   "words": "Gate 3 on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R15"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "Gate 3 on Medium: the random tapper wins less than about 1 in 4.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "Gate 3 on Hard: a real test: the careful player wins about 2 in 5 to 4 in 5 with the least kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "R15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.4,
+   "winAtMost": 0.8
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(with everything the peaks give, at least half)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "F15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "hard-cards",
+   "words": "Gate 3 on Hard: the card-follower wins under half.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.5
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 3 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-best",
+   "words": "Gate 3 on Crazy, everything the peaks give: the careful player wins rarely, about 1 to 8 in 100 (bosses.json crazyGrowth, land 8: 3.5 in 100).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "F15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.01,
+   "winAtMost": 0.08
+  },
+  {
+   "id": "crazy-least",
+   "words": "Gate 3 on Crazy, the least kit: the careful player wins under 5 in 100.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "R15"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "cards",
+    "careless",
+    "random",
+    "masher",
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R15",
+    "F15"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 24
+  }
+ ]
+}

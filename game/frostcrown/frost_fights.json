@@ -1,0 +1,445 @@
+{
+ "_about": "Frostcrown Peaks, step 4 (Dec 14, 2026): the land's staged fights, one table read by fight_core.js (Mirrormere's land-free fight rules, copied unchanged) and frost_fight_core.js (Frostcrown's three additions: Ember-in-Hand in a fight, Rimebite's frost lock, Echo's second heal). Mirrormere's mere_fights.json is the start (turn rule, timing, Run, thorns, Mirage, great rituals kept as they are). Lore (Eleven Altars: docs/lore/3-places.md and 5-encounters.md row 8, creatures2/catalog.js Frostcrown rows): snarls round things stolen from the ice town (a hand of icicles from its eaves, a little house-bell sheathed in ice: snarls_frost); rime wraiths guard the crevasse bridges in the whiteout ('Small spells barely touch it: hold off the cold with Ember-in-Hand, cut the threads that root it, banish it with the great rituals'); the Rime Orrery, the great Gnaw of Frostcrown, turns over the ice town: 'its rings lash and fling icicles; when it Freezes, the rings stop and a ring of frost runs out over the snow. Thaw its rings in the right order with Ember-in-Hand (the Rite of the Frozen Rings, in a fight), cut the threads that bind them, banish it.' Gate 3 (docs/catalog/10-level-plan.csv level 15: 'two sub-bosses, then a boss'): a rime wraith at the bridge, a second one, then the Rime Orrery, one after another, light carried over. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/frostcrown.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in",
+  "ember": 1.8,
+  "emberAt": 0.9,
+  "_frost": "Frostcrown's own: Ember-in-Hand in a fight takes 1.8 s, its warmth lands 0.9 s in; Echo's second heal comes 0.5 s after the first",
+  "echoGap": 0.5
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "ember": {
+  "thaw": 300,
+  "cut": 0.5,
+  "turns": 2,
+  "_ember": "Ember-in-Hand in a fight (Eleven Altars has no fight rule for it; its catalog words: 'hold off the cold with Ember-in-Hand', 'thaw its rings with Ember-in-Hand'). A PROPOSAL: in a fight with a rime wraith or the Rime Orrery (a row with 'ember'), it holds the cold off both witches for the foes' next 2 turns (each blow does half), and against the Orrery's rings it thaws 300 of their frost. Against snarls it is not in her menu (a travel spell)."
+ },
+ "rimebite": {
+  "slip": 0.5,
+  "_rimebite": "Rimebite ('Frost locks a foe's feet for a moment', frost_tables.json): a hit also sets the foe's turn bar back by half of a full bar (a PROPOSAL)"
+ },
+ "echo": {
+  "_echo": "Echo ('Each heal echoes once, smaller', frost_tables.json, healEcho 50): a witch who wears it heals again, half as much, half a second after her heal"
+ },
+ "notInFights": {
+  "toll": "rung in the world: it pulls snarls out of the animals near by (frost_beasts.js), not in a staged fight"
+ },
+ "foes": {
+  "snarlFrost": {
+   "rules": "snarlFrost",
+   "rule": "plain",
+   "curse": 420,
+   "gauge": 3.6,
+   "hit": 18,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the ice town's stolen things (icicles, a frozen bell): Mirrormere's snarl, grown for level 15"
+  },
+  "rimeWraithBridge": {
+   "rules": "rimeWraith",
+   "rule": "threads",
+   "threads": 4,
+   "curse": 1100,
+   "gauge": 4.0,
+   "hit": 28,
+   "move": "attack",
+   "ember": true,
+   "xp": "cutEntity",
+   "_": "a rime wraith met near the crevasse bridges (a random fight, Run allowed): Home Isle's Blight Wraith rule (spells unweave the thread in front, a Blade snaps a frayed one); no great rituals here (they are for a gate)"
+  },
+  "rimeWraith": {
+   "rules": "rimeWraith",
+   "rule": "threads",
+   "threads": 4,
+   "curse": 1800,
+   "gauge": 4.0,
+   "hit": 50,
+   "move": "attack",
+   "greats": true,
+   "ember": true,
+   "xp": "cutEntity",
+   "_": "the gate's first rime wraith, at the bridge: threads; the great rituals are in her menu"
+  },
+  "rimeWraithCrown": {
+   "rules": "rimeWraith",
+   "name": "Rime wraith of the crown",
+   "rule": "threads",
+   "threads": 5,
+   "curse": 2000,
+   "gauge": 3.8,
+   "hit": 46,
+   "move": "attack",
+   "sweep": 34,
+   "sweepEvery": 3,
+   "sweepMove": "attack",
+   "greats": true,
+   "ember": true,
+   "xp": "cutEntity",
+   "_": "the gate's second rime wraith: five threads, and every third turn its slam falls on both witches"
+  },
+  "rimeOrrery": {
+   "rules": "rimeOrrery",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 56,
+   "move": "attack",
+   "sweep": 40,
+   "sweepEvery": 3,
+   "sweepMove": "attack",
+   "pullEvery": 5,
+   "pullTo": 0,
+   "pullMove": "freeze",
+   "greats": true,
+   "ember": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "rings",
+     "name": "frozen rings",
+     "how": "ember",
+     "curse": 1200,
+     "bite": {
+      "ember": 1,
+      "spell": 0.3,
+      "great": 0.5,
+      "blade": 0.15,
+      "thorns": 0.3
+     }
+    },
+    {
+     "id": "threads",
+     "name": "binding threads",
+     "how": "blade",
+     "curse": 1200,
+     "bite": {
+      "blade": 1,
+      "spell": 0.3,
+      "great": 0.5,
+      "thorns": 0.2
+     }
+    },
+    {
+     "id": "heart",
+     "name": "brass sun",
+     "how": "great",
+     "curse": 900,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Rime Orrery: three parts, as the lore orders them (thaw the rings with Ember-in-Hand, cut the threads that bind them, banish it: a great ritual for its brass sun). Its blows: a ring lash at one witch, flung icicles on both every third turn; every fifth turn it Freezes (the rings stop and a ring of frost runs out: both witches' bars back to empty: fight_core.js's pull). Cut loose: 3 times cutEntity, as the False Moon (a PROPOSAL). The lore's 'right order' of the rings is one part here (a call)."
+  }
+ },
+ "gate": {
+  "order": [
+   "rimeWraith",
+   "rimeWraithCrown",
+   "rimeOrrery"
+  ],
+  "between": 15,
+  "_between": "Mirrormere's: between the gate's fights each witch gets 15% of her light back",
+  "settings": {
+   "easy": {
+    "rimeWraith": {
+     "curse": 1200,
+     "hit": 22,
+     "gauge": 4.4
+    },
+    "rimeWraithCrown": {
+     "curse": 1400,
+     "hit": 20,
+     "sweep": 12,
+     "gauge": 4.2
+    },
+    "rimeOrrery": {
+     "hit": 20,
+     "sweep": 12,
+     "gauge": 4.2,
+     "pullEvery": 6
+    }
+   },
+   "medium": {
+    "rimeWraith": {
+     "curse": 1800,
+     "hit": 50,
+     "gauge": 4.0
+    },
+    "rimeWraithCrown": {
+     "curse": 2000,
+     "hit": 46,
+     "sweep": 34,
+     "gauge": 3.8
+    },
+    "rimeOrrery": {
+     "hit": 56,
+     "sweep": 40,
+     "gauge": 3.6
+    }
+   },
+   "hard": {
+    "rimeWraith": {
+     "curse": 2550,
+     "hit": 72,
+     "gauge": 3.55,
+     "sweep": 46,
+     "sweepEvery": 3,
+     "sweepMove": "attack",
+     "retort": true
+    },
+    "rimeWraithCrown": {
+     "curse": 2750,
+     "hit": 68,
+     "sweep": 54,
+     "gauge": 3.35,
+     "retort": true
+    },
+    "rimeOrrery": {
+     "hit": 86,
+     "sweep": 66,
+     "sweepEvery": 2,
+     "gauge": 2.95,
+     "retort": true
+    }
+   },
+   "crazy": {
+    "rimeWraith": {
+     "curse": 2900,
+     "hit": 85,
+     "gauge": 3.1,
+     "sweep": 55,
+     "sweepEvery": 2,
+     "sweepMove": "attack",
+     "retort": true
+    },
+    "rimeWraithCrown": {
+     "curse": 3100,
+     "hit": 80,
+     "sweep": 66,
+     "sweepEvery": 2,
+     "gauge": 2.9,
+     "retort": true
+    },
+    "rimeOrrery": {
+     "hit": 112,
+     "sweep": 88,
+     "sweepEvery": 2,
+     "gauge": 2.5,
+     "retort": true
+    }
+   },
+   "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec); the settings' meaning is the shared one (game/shared/rules/bosses.json); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
+  }
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, or one of the places (the ice town, the observatory, the cave, the cairns...); never in the air, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the peaks lets go: no more fights",
+  "bridges": 30,
+  "wraithShare": 0.5,
+  "_bridges": "A PROPOSAL (lore: rime wraiths 'guard the crevasse bridges in the whiteout'): within 30 m of a crevasse bridge, half the fights are a rime wraith alone (rimeWraithBridge); everywhere else snarls (icicles, frozen bells), 1 to 3. Once the great altar is lit, none."
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Mirrormere's stage (mere_stage.js), copied into frost_stage.js: the clearest good ground near where they stood, every shot fitted to the phone screen, things in the way put out of sight for the fight.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [],
+  "_openLandmarks": "the broken pillars stand in a ring round the great altar: counted as one landmark the ring's measured round would close the whole drowned island; each pillar is too slim to hide a witch, so the ring is left out of what can be in the way",
+  "_wade": "foes may stand in water up to 0.8 m deep (snarls and mirrorlings live in the shallows: creatures2 catalog 'ground: shallows'); the witches still stand on dry ground",
+  "wall": 60,
+  "_wall": "at least 60 m inside the crater's wall (the land's edge)",
+  "scale": {
+   "snarlFrost": 2.4,
+   "rimeWraithBridge": 0.72,
+   "rimeWraith": 0.72,
+   "rimeWraithCrown": 0.82,
+   "rimeOrrery": 1.0
+  },
+  "_scale": "A PROPOSAL, as Home Isle's (its snarls are drawn 0.9 m across where Eleven Altars' are 0.3 to 0.5 m, so a staged foe reads on a phone): in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its float or lure), a heron's mirrorling 1.5 times (1.6 m), an otter's 2.6 times (0.6 m tall, 3 m with its tail); the False Moon at Eleven Altars' own 1.8 (falsemoon.js SCALE). The models are not changed.",
+  "tall": {
+   "snarlFrost": 1.6,
+   "rimeWraithBridge": 6.3,
+   "rimeWraith": 6.3,
+   "rimeWraithCrown": 7.2,
+   "rimeOrrery": 12.6
+  },
+  "wide": {
+   "snarlFrost": 0.9,
+   "rimeWraithBridge": 1.8,
+   "rimeWraith": 1.8,
+   "rimeWraithCrown": 2.0,
+   "rimeOrrery": 9
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the False Moon: its middle 7.4 m over the water, as Eleven Altars' falsemoon.js RISE, the disc 5.8 m across each way)",
+  "pitchMoon": 8,
+  "castTurnMoon": 12,
+  "_moon": "against the False Moon the camera looks down 8 degrees and stays 12 degrees off her back, as Home Isle's against the Blight Wraith (it is as big)",
+  "aheadOf": {
+   "rimeWraithBridge": 9,
+   "rimeWraith": 9,
+   "rimeWraithCrown": 10
+  },
+  "_size": "Frostcrown: each foe's size in the fight, and what a shot frames of it, from the creatures session's models measured in node (Dec 14): a snarl's knot 0.75 m across and 0.65 m tall (shown 2.4 times, as Mirrormere's); a rime wraith 8.8 m tall with its frost spread round it (shown at 0.72, so about 6.3 m: taller than the witches by three times; the crown's 0.82); the Rime Orrery 12.7 m tall and 21 m across its rings (shown as it is). A rime wraith stands 9 m off (the crown's 10), not 6.5."
+ },
+ "gateStage": {
+  "fromMiddle": 8,
+  "orreryAhead": 20,
+  "orreryUp": 7,
+  "rise": 60,
+  "away": 40,
+  "level": 15,
+  "needs": "emberInHand",
+  "_gateStage": "Gate 3. The Rime Orrery turns 40 m over the ice town (frost_layout.js P.orrery). It comes down to fight when the witches come within 60 m of the town's middle, once they are level 15 and both know Ember-in-Hand (the Rite of the Frozen Rings: the lore thaws its rings with it; a PROPOSAL). Its stage: the witches 8 m out from the town's middle toward the open snow, facing the middle; the rime wraiths, then the Orrery, 20 m in front of them (the Orrery 7 m up). Lost or left: it rises back over the town, and comes down again once they have been more than 60 + 40 m away and come back.",
+  "progress": false,
+  "_progress": "Mirrormere's: each try at the gate is the whole gate"
+ },
+ "whiteout": {
+  "inFight": 0.15,
+  "_": "while a fight is staged the whiteout is held at 15% (a thin haze) so the fight stays readable; it comes back after"
+ }
+}

@@ -18,7 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { altarsPlugin, REPO, LAND, WORK, EA, HGEN } from './plugin.mjs';
+import { altarsPlugin, REPO, LAND, WORK, EA, HGEN, CGEN } from './plugin.mjs';
 import { harvestPlugin, USED } from './rules_plugin.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -28,6 +28,8 @@ fs.mkdirSync(HGEN, { recursive: true });
 const ITEMS = path.join(HGEN, 'items_harvest.js');
 if (!fs.existsSync(ITEMS)) execFileSync('python3', ['-I', path.join(HERE, 'slim_items_harvest.py'), ITEMS], { stdio: 'inherit' });
 for (const f of ['candles_home.js', 'meadow_tex.js']) if (!fs.existsSync(path.join(WORK, 'gen', f))) throw new Error('the shared work folder lacks gen/' + f + ': run sh tools/home-isle/setup.sh');
+if (!['barn', 'ruinhouse', 'windmill', 'hedgerow'].every(k => fs.existsSync(path.join(HGEN, 'kits', k + '.baked.js')))) execFileSync('python3', ['-I', path.join(HERE, 'slim_kits.py'), path.join(HGEN, 'kits')], { stdio: 'inherit' });      // step 4: the farm kit's four biggest pictures, slim
+if (!fs.existsSync(path.join(CGEN, 'harvest', 'chalkmare.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });      // step 4: the land's animals and Gnaw, slim
 if (!fs.existsSync(path.join(LAND, 'harvest_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_harvest.py')], { stdio: 'inherit' });
 
 const r = await esbuild.build({

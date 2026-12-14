@@ -15,6 +15,8 @@ export const SHARED = path.join(REPO, 'game', 'shared'), LAND = path.join(REPO, 
 export const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 export const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
 export const GEN = '/home/claude/work/heartwood/gen';
+export const CGEN = path.join(GEN, 'creatures');      // (step 4: slim_creatures.py's copies of the Heartwood's creature models)
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
 export const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
 const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
@@ -28,6 +30,7 @@ export function makeGenerated() {
   if (!fs.existsSync(path.join(WORK, 'gen', 'candles_home.js'))) execFileSync('python3', ['-I', path.join(REPO, 'tools', 'home-isle', 'slim_candles.py'), path.join(WORK, 'gen', 'candles_home.js')], { stdio: 'inherit' });
   if (!fs.existsSync(path.join(WORK, 'gen', 'meadow_tex.js'))) execFileSync('python3', ['-I', path.join(SHARED, 'make_tex.py'), path.join(WORK, 'gen', 'meadow_tex.js')], { stdio: 'inherit' });
   if (!fs.existsSync(path.join(LAND, 'hw_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_heartwood.py')], { stdio: 'inherit' });
+  if (!fs.existsSync(path.join(CGEN, 'heartwood', 'm7coven.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });      // (step 4: the creatures' slim copies)
 }
 
 // (Mirrormere's) the far land's reach (edges/farland.js makeMesh), from the options it is given: one third of 22 km
@@ -68,7 +71,15 @@ export function altarsPlugin(o = {}) {
       b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), floorCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
       b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
       const stub = (contents) => ({ contents, loader: 'js' });
-      b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+      // (step 4: the Heartwood's own creature models, slim; any other land's are left out; o.noCreatures: the node checks)
+      b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = !o.noCreatures && slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });
+      // (step 4, page size) the shared Look A trees without the thorn: the Heartwood never plants one (hw_place.js species:
+      // fir, oak, birch); a copy changed in this build only, game/shared/trees.js itself is not changed
+      b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]trees\.js$/ }, (a) => { let s = fs.readFileSync(a.path, 'utf8');
+        s = once(s, "import THORN from './trees/thorn.json';", "const THORN = null;      /* Altars (Heartwood): no thorn trees here */", 'trees.js');
+        s = once(s, ", thorn: [THORN, 8, 0.0] };", " };      /* Altars (Heartwood): no thorn */", 'trees.js');
+        return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) }; });
+      b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4: Christopher's home-valley M7 models are not in the wood; the Sapwight and the Rotwarden come from m7coven.data.js)
       b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; the Heartwood's own is regions/places/heartwood.js's farland)
     },
   };

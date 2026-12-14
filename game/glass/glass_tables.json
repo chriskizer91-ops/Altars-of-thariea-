@@ -193,5 +193,81 @@
    "b": "glassKnife",
    "makes": "noonCrescent"
   }
+ },
+ "foes": {
+  "_about": "The Glass Desert, step 4 (Dec 14): the foes of the desert's staged fights and its animals as the rules see them, laid over game/shared/rules/foes.json in the desert's bundle only (tools/glass/rules_plugin.mjs, OVERLAY 'foes'). 'ward' resists spells, 'guard' resists blades (Mirrormere's: the shared snarl's 2 and 1, the wraith's 3 and 2). No elements: Eleven Altars' lore gives these none. The staged foes' curse and blows are in glass_fights.json (the 'curse' here is only what the rules' own screens show). PROPOSALS.",
+  "snarlGlass": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 300,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "husk": {
+   "name": "Hourglass husk",
+   "kind": "entity",
+   "curse": 800,
+   "guard": 2,
+   "ward": 2,
+   "elements": {}
+  },
+  "hourglass": {
+   "name": "The Hourglass",
+   "kind": "entity",
+   "curse": 4200,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "fennec": {
+   "name": "fennec fox",
+   "kind": "beast",
+   "curse": 70,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "oryx": {
+   "name": "oryx",
+   "kind": "beast",
+   "curse": 160,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "viper": {
+   "name": "sand viper",
+   "kind": "beast",
+   "curse": 80,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "scorpion": {
+   "name": "glass scorpion",
+   "kind": "beast",
+   "curse": 90,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "desertmoth": {
+   "name": "desert moth",
+   "kind": "beast",
+   "curse": 45,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "sounding": {
+   "name": "Old Sounding, the sand whale",
+   "kind": "beast",
+   "curse": 1100,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "_beasts": "Step 4 (a PROPOSAL): the desert's animals as the rules see them when a bolt calms one (their curse is in glass_beasts.js KINDS, the shape of Eleven Altars' chapter/beasts.js KINDS, which has no desert rows); guard 2 and ward 3 as every animal in this game; no element weak or strong, because Eleven Altars gives them none."
  }
 }

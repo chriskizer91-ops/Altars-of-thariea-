@@ -1,0 +1,187 @@
+{
+ "checks": [
+  {
+   "name": "phone: the page starts and runs its own loop",
+   "pass": true,
+   "got": {
+    "hud": true,
+    "touch": true,
+    "buttons": [
+     "Gear",
+     "Io",
+     "Talk",
+     "Dash",
+     "Jump",
+     "Cast",
+     "Starbolt"
+    ],
+    "frames": 41,
+    "cap": "30",
+    "on_ground": [
+     true,
+     true
+    ],
+    "level": 8,
+    "xp": 840,
+    "title": "The Heartwood \u00b7 Altars of Thariea",
+    "card": false
+   }
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: no requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: they arrive at level 8 with 820 XP (from Bogmire Fen)",
+   "pass": true,
+   "got": [
+    8,
+    840
+   ]
+  },
+  {
+   "name": "phone: the title names the Heartwood",
+   "pass": true,
+   "got": "The Heartwood \u00b7 Altars of Thariea"
+  },
+  {
+   "name": "phone: the chapter card shows Chapter IV, The Tolling",
+   "pass": true,
+   "got": true
+  },
+  {
+   "name": "laptop: the page starts and runs its own loop",
+   "pass": true,
+   "got": {
+    "hud": true,
+    "touch": false,
+    "buttons": [
+     "Gear",
+     "Io",
+     "Talk"
+    ],
+    "frames": 37,
+    "cap": "off",
+    "on_ground": [
+     true,
+     true
+    ],
+    "level": 8,
+    "xp": 840,
+    "title": "The Heartwood \u00b7 Altars of Thariea",
+    "card": false
+   }
+  },
+  {
+   "name": "laptop: no page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "laptop: no requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "laptop: they arrive at level 8 with 820 XP (from Bogmire Fen)",
+   "pass": true,
+   "got": [
+    8,
+    840
+   ]
+  },
+  {
+   "name": "laptop: the title names the Heartwood",
+   "pass": true,
+   "got": "The Heartwood \u00b7 Altars of Thariea"
+  },
+  {
+   "name": "laptop: the chapter card shows Chapter IV, The Tolling",
+   "pass": true,
+   "got": true
+  },
+  {
+   "name": "10M View: loads with no errors",
+   "pass": true,
+   "got": {
+    "load_s": 14.2,
+    "start_view": {
+     "tris": 2713875,
+     "calls": 154
+    },
+    "errors": [],
+    "requests": []
+   }
+  }
+ ],
+ "passed": 13,
+ "of": 13,
+ "runs": {
+  "phone": {
+   "load_s": 16.0,
+   "card_at_start": true,
+   "hud": true,
+   "touch": true,
+   "buttons": [
+    "Gear",
+    "Io",
+    "Talk",
+    "Dash",
+    "Jump",
+    "Cast",
+    "Starbolt"
+   ],
+   "frames": 41,
+   "cap": "30",
+   "on_ground": [
+    true,
+    true
+   ],
+   "level": 8,
+   "xp": 840,
+   "title": "The Heartwood \u00b7 Altars of Thariea",
+   "card": false,
+   "errors": [],
+   "requests": []
+  },
+  "laptop": {
+   "load_s": 15.6,
+   "card_at_start": true,
+   "hud": true,
+   "touch": false,
+   "buttons": [
+    "Gear",
+    "Io",
+    "Talk"
+   ],
+   "frames": 37,
+   "cap": "off",
+   "on_ground": [
+    true,
+    true
+   ],
+   "level": 8,
+   "xp": 840,
+   "title": "The Heartwood \u00b7 Altars of Thariea",
+   "card": false,
+   "errors": [],
+   "requests": []
+  },
+  "ultra": {
+   "load_s": 14.2,
+   "start_view": {
+    "tris": 2713875,
+    "calls": 154
+   },
+   "errors": [],
+   "requests": []
+  }
+ },
+ "when": "2026-12-14 21:51"
+}

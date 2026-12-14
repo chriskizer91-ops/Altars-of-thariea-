@@ -1,7 +1,6 @@
 """drive.py: opens build/frostcrown.html in headless Chrome (software drawing, no graphics card: about one frame a second)
 and gives a small helper to step the game by hand, move the witches and the camera, and take pictures.
 Copied from Northwood's tests/northwood/drive.py (Mirrormere's and Home Isle's before it), for Frostcrown Peaks.
-NOT RUN YET: there was no browser here that draws 3D on Dec 14 (the node tests in this folder check the rules and the page's logic instead).
     from drive import Mere
     with Mere('phone', (412, 915), touch=True, mobile=True) as m: m.step(20); m.shot('start.jpg')
 Run with: python3 -I tests/frostcrown/<test>.py  (one Chrome at a time; each run closes it)
@@ -58,5 +57,5 @@ class Mere:
 
     def shot(self, path, settle=3):
         r = self.step(settle)
-        self.pg.screenshot(path=path, type='jpeg', quality=88)
+        self.pg.screenshot(path=path, type='jpeg', quality=85, timeout=180000)
         return r

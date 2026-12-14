@@ -365,6 +365,7 @@ export class HeartGrowth {
     const res = A.lightGreat(s, LAND, this.greatDone());
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge(); this.woodLit(false);
+    if (this.beasts) this.beasts.freeAll();      // (step 4: the curse over the wood lets go, as Mirrormere's: every cursed animal is calmed)
     this.lighting = false;
     await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in three clusters of three and a beeswax taper. The curse lets go of the forest, and the wall of trunks eases to the north-west, toward Northwood.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
   }

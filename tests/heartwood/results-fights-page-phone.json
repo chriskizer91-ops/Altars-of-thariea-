@@ -1,0 +1,286 @@
+{
+ "checks": [
+  {
+   "name": "phone: the wood's animals are on the land (deer, badgers, sapwights, the Elder Hart), most of them cursed",
+   "pass": true,
+   "got": {
+    "total": 24,
+    "cursed": 19,
+    "built": 5
+   }
+  },
+  {
+   "name": "phone: the kinds kept (deer, badger, sapwight, Elder Hart); no owl, boar or marten (left out for the page size)",
+   "pass": true,
+   "got": [
+    "badger",
+    "deerhind",
+    "deerstag",
+    "elderhart",
+    "sapwight"
+   ]
+  },
+  {
+   "name": "phone: the Elder Hart stands by the bell, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 900,
+    "state": "wander",
+    "x": 139,
+    "z": -71
+   }
+  },
+  {
+   "name": "phone: the Knell stands quiet in its timbers (toll)",
+   "pass": true,
+   "got": {
+    "state": "toll",
+    "x": 157,
+    "z": -57,
+    "spent": false,
+    "staged": false,
+    "tolls": 0
+   }
+  },
+  {
+   "name": "phone: in 40 s it tolls by itself at least once",
+   "pass": true,
+   "got": {
+    "state": "toll",
+    "x": 157,
+    "z": -57,
+    "spent": false,
+    "staged": false,
+    "tolls": 2
+   }
+  },
+  {
+   "name": "phone: open dry ground found just outside the walled town",
+   "pass": true,
+   "got": [
+    89.86581597952426,
+    -82.19392236422959
+   ]
+  },
+  {
+   "name": "phone: a random fight by the town opens (a Rotwarden, maybe with a snarl)",
+   "pass": true,
+   "got": {
+    "kind": "warden",
+    "foes": [
+     "rotwarden"
+    ]
+   }
+  },
+  {
+   "name": "phone: it ends, and she is back where she stood",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 7,
+    "after": [
+     89.86581597952426,
+     -82.19392236422959
+    ]
+   }
+  },
+  {
+   "name": "phone: at level 9 the great altar asks for the Knell first",
+   "pass": true,
+   "got": {
+    "level": 9,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "rings",
+      "line": "Still to do: the Rite of the Rings."
+     },
+     {
+      "what": "knell",
+      "line": "The Knell must be cut loose from the belfry first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: the Elder Hart calmed",
+   "pass": true,
+   "got": {
+    "cursed": false,
+    "curse": 0,
+    "state": "peace",
+    "x": 139,
+    "z": -71
+   }
+  },
+  {
+   "name": "phone: by the bell, \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "state": "toll",
+    "x": 157,
+    "z": -57,
+    "spent": false,
+    "staged": false,
+    "tolls": 2
+   }
+  },
+  {
+   "name": "phone: Medium: the gate opens, the Knell alone, its roots first",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "knell",
+      "name": "The Knell",
+      "hp": 3360,
+      "max": 3360,
+      "part": "roots"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.96,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.89,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "warden",
+       "keys": [
+        "rotwarden"
+       ],
+       "at": [
+        90,
+        -82
+       ],
+       "walked": 0,
+       "t": 40.333333333333606,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        175,
+        -60
+       ],
+       "walked": 0,
+       "t": 71.33333333333185
+      }
+     ]
+    },
+    "knell": {
+     "state": "gone",
+     "x": 157,
+     "z": -57,
+     "spent": false,
+     "staged": true,
+     "tolls": 2
+    },
+    "hart": true,
+    "cut": false,
+    "stage": {
+     "moved": 15,
+     "turn": 60,
+     "hidden": 2,
+     "landmarks": 1,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 1
+    }
+   }
+  },
+  {
+   "name": "phone: Medium won by taps (the Knell cut loose), or lost and it stands tolling again",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "knell": {
+     "state": "cut",
+     "x": 157,
+     "z": -57,
+     "spent": false,
+     "staged": false,
+     "tolls": 6
+    },
+    "cut": true,
+    "taps": 33
+   }
+  },
+  {
+   "name": "phone: after it, the great altar no longer asks for the Knell",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "rings",
+     "line": "Still to do: the Rite of the Rings."
+    }
+   ]
+  },
+  {
+   "name": "phone: Medium is kept for the journey; the Knell lies still (gone) and tolls no more",
+   "pass": true,
+   "got": {
+    "b": {
+     "knell": "medium"
+    },
+    "k": {
+     "state": "gone",
+     "x": 157,
+     "z": -57,
+     "spent": false,
+     "staged": false,
+     "tolls": 6
+    }
+   }
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 16,
+ "of": 16,
+ "shots": [
+  "fight-phone-1-random.jpg",
+  "fight-phone-1-menu.jpg",
+  "fight-phone-1-hurt.jpg",
+  "fight-phone-1-cut.jpg",
+  "fight-phone-2-how-hard.jpg",
+  "fight-phone-3-knell.jpg",
+  "fight-phone-4-menu.jpg",
+  "fight-phone-4-hurt.jpg",
+  "fight-phone-4-part.jpg",
+  "fight-phone-5-belfry-after.jpg"
+ ],
+ "load": 15,
+ "took": 108,
+ "errors": [],
+ "when": "2026-12-14 22:26"
+}

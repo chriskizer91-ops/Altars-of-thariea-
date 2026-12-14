@@ -1,0 +1,392 @@
+{
+ "_about": "The Glass Desert, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules, copied from Mirrormere's with the desert's Turn and Sandglass) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, great rituals, iris, camera and stage are kept as they are); what is the desert's own: its foes, its Turn, Sandglass in a fight, and its gate. Lore (Eleven Altars: docs/lore/3-places.md 10 and 5-encounters.md; creatures2 catalog, the Glass Desert's rows): small Gnaw: snarls wearing glass shards (a shard of the desert's fused glass, a broken blue caravan bottle: 'they ring like the glass fields when they move: one cut each'); hourglass husks wearing broken caravan hourglasses ('It turns itself over, and for a moment everything near it runs slow. Cut its five legs, then the knot'). The great Gnaw: the Hourglass, a ruined hourglass as tall as a tower; 'round it the sand falls up and time runs wrong; when it Turns over, everything slows and the witches must use Sandglass to keep pace. Cut its roots and the wrap, banish it.' So: the husk in two parts (its legs take Blade, its knot takes spells) and a Turn; the Hourglass in three parts (its roots take Blade, its wrap takes spells, its cracked bulb takes a great ritual: 'banish it') and a Turn that Sandglass answers. The level plan gives the Glass Desert no sub-bosses (docs/catalog/10-level-plan.csv, levels 18 and 19: no gate words), so its gate is the Hourglass alone (a call he can overrule). Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/glass.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4,
+   "sandglass": 1.6
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in; the desert's own: Sandglass takes 1.6 s (a heal's time), a Turn 2.4 s, the slow landing 1.4 s in (the glass turning over)",
+  "turn": 2.4,
+  "turnAt": 1.4
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (here the Hourglass) (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "inFight": {
+  "sandglass": {
+   "seconds": 6,
+   "starwise": 9,
+   "pace": 0.3333,
+   "every": 2
+  },
+  "_inFight": "Sandglass, the Rite of the Glass's spell, in her fight menu (a PROPOSAL: Eleven Altars' lore says the witches must use it to keep pace when the Hourglass Turns). Cast: a Turn's slow on the witches ends at once, a Turn while it holds does not slow them, and for 6 seconds of the fight's clock (9 with Starwise switched on, the world's numbers in glass_cast.js) the foes' bars fill at a third; then it gathers for 2 of her turns. A player who has not done the Rite of the Glass does not have it (the Hourglass only rises after the rite: gateStage)."
+ },
+ "foes": {
+  "snarlGlass": {
+   "rules": "snarlGlass",
+   "rule": "plain",
+   "curse": 300,
+   "gauge": 3.6,
+   "hit": 16,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the glass dunes, knotted round a shard of fused glass or a broken caravan bottle (creatures2 'snarls_glass'): Mirrormere's snarl grown for levels 18 and 19"
+  },
+  "husk": {
+   "rules": "husk",
+   "rule": "parts",
+   "gauge": 3.8,
+   "hit": 30,
+   "move": "lunge",
+   "turnEvery": 3,
+   "turnSlow": 0.5,
+   "turnFor": 5,
+   "xp": "cutEntity",
+   "parts": [
+    {
+     "id": "legs",
+     "name": "five legs",
+     "how": "blade",
+     "curse": 400,
+     "bite": {
+      "blade": 1,
+      "spell": 0.4,
+      "great": 0.5,
+      "thorns": 0.4
+     }
+    },
+    {
+     "id": "knot",
+     "name": "knot",
+     "how": "spell",
+     "curse": 400,
+     "bite": {
+      "spell": 1,
+      "blade": 0.5,
+      "great": 0.5,
+      "thorns": 1
+     }
+    }
+   ],
+   "_": "an hourglass husk (creatures2 'hourglasshusk'): a broken caravan hourglass on five legs of thread. Its legs take Blade best (spells fray them a little), then its knot takes spells (Eleven Altars: 'Cut its five legs, then the knot'). Every third of its turns it Turns itself over instead of striking: for 5 s the witches' bars fill at half speed ('for a moment everything near it runs slow'). Cut loose: one cutEntity (a husk is a Gnaw that fights, as Eleven Altars counts husks)",
+   "turnGauge": 0.3
+  },
+  "hourglass": {
+   "rules": "hourglass",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 40,
+   "move": "lash",
+   "sweep": 30,
+   "sweepEvery": 3,
+   "sweepMove": "lash",
+   "turnEvery": 4,
+   "turnSlow": 0.3,
+   "turnFor": 8,
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "roots",
+     "name": "roots",
+     "how": "blade",
+     "curse": 1500,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "wrap",
+     "name": "wrap",
+     "how": "spell",
+     "curse": 1500,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "bulb",
+     "name": "cracked bulb",
+     "how": "great",
+     "curse": 1200,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Hourglass, the great Gnaw of the Glass Desert (creatures2 'hourglass': a ruined hourglass 12 m tall, its roots of thread in the sand, a wrap of threads round it, one cracked bulb). Its three parts in Eleven Altars' order ('Cut its roots and the wrap, banish it'): its roots take Blade, its wrap takes spells, its cracked bulb (where the curse sits: the model's one cracked bulb, a call he can overrule) only a great ritual; each part takes Mirrormere's shares of the other kinds of hit. Its blows: a sand lash at one witch (creatures2 'Sand lash'), and every third turn a lash round both. Every fourth of its turns it Turns over instead (creatures2 'Turn'): for 9 s the witches' bars fill at 0.35 unless Sandglass answers it. Cut loose: 3 times cutEntity, as the False Moon",
+   "turnGauge": 0.4
+  }
+ },
+ "gate": {
+  "order": [
+   "hourglass"
+  ],
+  "between": 15,
+  "_between": "between the gate's fights the witches catch their breath: each gets 15% of her light back (a witch who was overwhelmed in a fight they won stands again with that much)",
+  "settings": {
+   "easy": {
+    "hourglass": {
+     "hit": 22,
+     "sweep": 14,
+     "sweepEvery": 3,
+     "gauge": 3.8,
+     "turnSlow": 0.4,
+     "turnFor": 8,
+     "retort": false,
+     "mend": 0,
+     "turnEvery": 4,
+     "turnGauge": 0.4
+    }
+   },
+   "medium": {
+    "hourglass": {
+     "hit": 44,
+     "sweep": 30,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "turnSlow": 0.3,
+     "turnFor": 8,
+     "retort": false,
+     "mend": 0,
+     "turnEvery": 4,
+     "turnGauge": 0.4
+    }
+   },
+   "hard": {
+    "hourglass": {
+     "hit": 44,
+     "sweep": 32,
+     "sweepEvery": 2,
+     "gauge": 3.1,
+     "turnSlow": 0.2,
+     "turnFor": 10,
+     "retort": true,
+     "mend": 0,
+     "turnEvery": 3,
+     "turnGauge": 0.5
+    }
+   },
+   "crazy": {
+    "hourglass": {
+     "hit": 62,
+     "sweep": 50,
+     "sweepEvery": 2,
+     "gauge": 2.5,
+     "turnSlow": 0.2,
+     "turnFor": 10,
+     "retort": true,
+     "mend": 0,
+     "turnEvery": 3,
+     "turnGauge": 0.6
+    }
+   },
+   "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
+  },
+  "_order": "The level plan gives the Glass Desert's gate no sub-bosses (levels 18 and 19 have no gate words): the Hourglass alone, in its three parts (a call he can overrule; two hourglass husks before it, as Mirrormere's two mirrorlings, would be one line here).",
+  "_tuned": "Dec 14: tuned with the virtual play testers (node tests/glass/playtest.mjs; docs/balance/glass.md). The Turn: 'turnEvery' (every how many of its turns it turns over instead of striking), 'turnSlow' (how fast the witches' bars fill meanwhile: 0.2 = a fifth), 'turnFor' (seconds), 'turnGauge' (its own bar starts this full again after turning, so a Turn costs it little). From Medium up the Turn is the danger Sandglass answers."
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, or one of the places (the caravan town, the dry oasis and the rite's table, the glass fields, the Old Burn, the buried caravan); never in the air, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the desert lets go (as Mirrormere's): no more fights",
+  "huskShare": 0.35,
+  "huskWith": [
+   [
+    0,
+    0.7
+   ],
+   [
+    1,
+    0.3
+   ]
+  ],
+  "_husk": "A PROPOSAL (lore: the desert's small Gnaw are snarls wearing glass shards and hourglass husks wearing broken caravan hourglasses): 35 fights in 100 are an hourglass husk (3 in 10 of them with a snarl beside it); the rest snarls (1 to 3). Once the Hourglass is cut loose no husk rises (time runs right again), only snarls."
+ },
+ "stage": {
+  "_about": "Home Isle's stage (isle_stage.js, Dec 11 mend), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. Mirrormere's own: mere_stage.js; the numbers below that are not Home Isle's say why.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "wall": 60,
+  "_wall": "at least 60 m inside the wall of sandstorm (the land's edge)",
+  "scale": {
+   "snarlGlass": 2.4,
+   "husk": 1.0,
+   "hourglass": 1.0
+  },
+  "_scale": "As Mirrormere's: in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its shard or bottle) so it reads on a phone; the husk (2.3 m) and the Hourglass (12 m) at their own size. The models are not changed.",
+  "tall": {
+   "snarlGlass": 1.3,
+   "husk": 2.3,
+   "hourglass": 13
+  },
+  "wide": {
+   "snarlGlass": 0.5,
+   "husk": 1.4,
+   "hourglass": 5
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Hourglass: 12 m and its knot above, about 5 m out each side with its wrap)",
+  "openLandmarks": [],
+  "wade": 0,
+  "pitchBig": 8,
+  "castTurnBig": 12,
+  "_big": "against the Hourglass the camera looks down 8 degrees and stays 12 degrees off her back, as Mirrormere's against the False Moon (it is as big)"
+ },
+ "gateStage": {
+  "fromMiddle": 20,
+  "ahead": 20,
+  "rise": 46,
+  "away": 30,
+  "level": 19,
+  "rite": "glass",
+  "_gateStage": "The Hourglass stands on the Old Burn's floor (glass_layout.js marks it there). It rises when the witches come within 46 m of it (as the False Moon) and only once they are level 19 and have done the Rite of the Glass (a PROPOSAL: the gate stands before the great altar, which asks level 19 and the rite; and the lore says Sandglass, the rite's spell, is what answers its Turn). Its stage is always the same: the witches 20 m out from it toward the caravan town, facing it; it stands where it is. Lost or left: it sinks back into the sand, and rises again once they have been more than 46 + 30 m away and come back.",
+  "progress": false,
+  "_progress": "A PROPOSAL: each try at the gate is the whole gate (the Hourglass, from its roots). Nothing is kept between tries, as the virtual play testers measured it."
+ }
+}

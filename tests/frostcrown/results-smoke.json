@@ -1,0 +1,91 @@
+{
+ "phone": {
+  "tapped": "[data-q=\"phone\"]",
+  "load_s": 32.1,
+  "hud": true,
+  "touch": true,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk",
+   "Dash",
+   "Jump",
+   "Cast",
+   "Starbolt"
+  ],
+  "frames": 39,
+  "cap": "30",
+  "witches_on_ground": true,
+  "where": "Where Noi set down",
+  "card": null,
+  "whiteout": {
+   "wall": [
+    {
+     "piece": "iceblock",
+     "kind": "",
+     "n": 887,
+     "near": 2502,
+     "far": 422
+    }
+   ],
+   "wallTris": 2219274,
+   "wallDrawn": 0,
+   "stormT": 0,
+   "foot": 0,
+   "hold": 0
+  },
+  "exposure": 1.12,
+  "level": 15,
+  "title": "Frostcrown Peaks \u00b7 Altars of Thariea",
+  "errors": [],
+  "requests": []
+ },
+ "laptop": {
+  "tapped": "[data-q=\"laptop\"]",
+  "load_s": 29.1,
+  "hud": true,
+  "touch": false,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk"
+  ],
+  "frames": 36,
+  "cap": "off",
+  "witches_on_ground": true,
+  "where": "Where Noi set down",
+  "card": null,
+  "whiteout": {
+   "wall": [
+    {
+     "piece": "iceblock",
+     "kind": "",
+     "n": 887,
+     "near": 2502,
+     "far": 422
+    }
+   ],
+   "wallTris": 2219274,
+   "wallDrawn": 0,
+   "stormT": 0,
+   "foot": 0,
+   "hold": 0
+  },
+  "exposure": 1.12,
+  "level": 15,
+  "title": "Frostcrown Peaks \u00b7 Altars of Thariea",
+  "errors": [],
+  "requests": []
+ },
+ "ultra": {
+  "load_s": 19.7,
+  "start_view": {
+   "tris": 3877913,
+   "calls": 157
+  },
+  "errors": [],
+  "requests": []
+ },
+ "pass": true,
+ "when": "2026-12-14 20:34"
+}

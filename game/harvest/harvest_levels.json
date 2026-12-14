@@ -8,7 +8,7 @@
  "barStop": 12,
  "greatAltars": {
   "harvest": {
-   "asks": { "level": 12, "rites": ["lastSheaf"], "shrines": [], "gleaner": false, "_gleaner": "The Gleaner, the great Gnaw of Harvest Downs (lore: 3-places.md), stands in the uncut field (harvest_layout.js findUncut). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch." },
+   "asks": { "level": 12, "rites": ["lastSheaf"], "shrines": [], "gleaner": true, "_gleaner": "The Gleaner, the great Gnaw of Harvest Downs (lore: 3-places.md), stands in the uncut field (harvest_layout.js findUncut). Step 4 (Dec 14, wave 2): on. The great altar waits until it is beaten (harvest_fight.js, Easy to Crazy, picked when it rises)." },
    "holders": 12,
    "gives": { "level": 13 }
   }

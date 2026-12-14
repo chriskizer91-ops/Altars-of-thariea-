@@ -1,0 +1,330 @@
+{
+ "_about": "Bogmire Fen, step 4 (Dec 14, 2026): the fen's staged fights, as one table that fight_core.js (copied unchanged from Mirrormere's: the land-free fight rules) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage and stage are kept); what is the fen's own: its foes and its gate. Lore (Eleven Altars: docs/lore/5-encounters.md and 3-places.md; chapter/bogmire/kinds.js SMALL, choir.js; creatures2 catalog): snarls wait in the dead lamps by the lamp-poles (knots of threads round a dead lamp or a lamp-hook: 'snarls_fen'); pole-walkers stilt across the black water (a whole lamp-pole on three stilts of threads: 'Cut the three stilts and it topples; cut the knot and the pole is only a pole'), fought here by Home Isle's thread rule: spells unweave the stilt in front until it frays, then a Blade cuts it; the Lantern Choir, the great Gnaw of the fen, wakes when Old Gulp is calmed and is fought in three parts, as the False Moon (Eleven Altars' choir.js PHASES: lamp-strings 460, blade 1, spell 0.18, great 0.5; spokes 420, spell 1, blade 0.45, great 0.5; heart 360, great 1, anything else 0.03); it flings three burning lamps in a fan at one witch, and hums (a ring of sound that knocks both witches back). The level plan names no sub-bosses for the fen's gate (docs/catalog/10-level-plan.csv: levels 6 and 7 have no 'Gate' entry), so the gate is the Choir alone. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/bogmire.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual is in her menu only against a great Gnaw (a row with 'greats': the Lantern Choir); after she casts it she takes 2 more turns before it is ready again (Mirrormere's)",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "foes": {
+  "snarlFen": {
+   "rules": "snarlFen",
+   "rule": "plain",
+   "curse": 360,
+   "gauge": 3.6,
+   "hit": 17,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the fen, out of a dead lamp by a lamp-pole: Mirrormere's snarl grown for levels 6 and 7 (Eleven Altars: the fen's Gnaw 'carry more of the curse and hit a little harder than Mirrormere's')"
+  },
+  "poleWalker": {
+   "rules": "poleWalker",
+   "rule": "threads",
+   "threads": 3,
+   "curse": 660,
+   "gauge": 4.2,
+   "hit": 19,
+   "move": "swing",
+   "bladeWhole": 0.2,
+   "xp": "cutSnarl",
+   "xpTimes": 2,
+   "_": "a pole-walker: three stilts of threads (Eleven Altars' catalog: 'Cut the three stilts and it topples'). Home Isle's thread rule: spells unweave the stilt in front until it frays, then a Blade cuts it (a Blade on a whole stilt only scratches it: 0.2). It swings its lamp at one witch. Worth two snarls' XP (it is Eleven Altars' bigger small Gnaw: hp 120 to a snarl's 34). A PROPOSAL."
+  },
+  "choir": {
+   "rules": "choir",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 36,
+   "bites": 3,
+   "move": "lamps",
+   "sweep": 26,
+   "sweepEvery": 3,
+   "sweepMove": "hum",
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "rim",
+     "name": "lamp-strings",
+     "how": "blade",
+     "curse": 1380,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "spokes",
+     "name": "spokes",
+     "how": "spell",
+     "curse": 1260,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "heart",
+     "name": "heart",
+     "how": "great",
+     "curse": 1080,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Lantern Choir: Eleven Altars' three parts in its proportions (460 : 420 : 360), three times its curse for a staged fight at level 7 (as Mirrormere did for the False Moon); its blows (choir.js): three burning lamps flung in a fan at one witch (three bites, each a third of its blow), and every third turn its hum, a ring of sound on both. Cut loose: 3 times cutEntity (a PROPOSAL, as the False Moon's)."
+  }
+ },
+ "gate": {
+  "order": [
+   "choir"
+  ],
+  "between": 15,
+  "_between": "(the fen's gate is one fight; kept for the shape fight_core.js reads)",
+  "settings": {
+   "easy": {
+    "choir": {
+     "hit": 17,
+     "sweep": 10,
+     "sweepEvery": 3,
+     "gauge": 3.8,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "medium": {
+    "choir": {
+     "hit": 49,
+     "sweep": 32,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "choir": {
+     "hit": 70,
+     "sweep": 42,
+     "sweepEvery": 2,
+     "gauge": 3.4,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "choir": {
+     "hit": 70,
+     "sweep": 60,
+     "sweepEvery": 2,
+     "gauge": 2.9,
+     "retort": true,
+     "mend": 0
+    }
+   }
+  },
+  "_settings": "each setting's numbers laid over the Choir's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Tuned with the virtual play testers."
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, or one of the places; never in the air, swimming, under the water, in the dark heart, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the fen lets go (Eleven Altars' chapter: 'the small Gnaw fall apart'): no more fights",
+  "water": 14,
+  "walkerShare": 0.35,
+  "_water": "A PROPOSAL (lore: 'pole-walkers stilt across the black water'; 'snarls wait in the dead lamps by the poles'). Within 14 m of the black water, 35 in 100 fights are a pole-walker (with a snarl at its side one time in three); everywhere else snarls (one to three).",
+  "walkerWithSnarl": 0.33
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Mirrormere's stage (mere_stage.js, from Home Isle's isle_stage.js), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. The fen's own: bog_stage.js.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [
+   "rushlights",
+   "poles"
+  ],
+  "_openLandmarks": "the rush-lights stand in a ring on the peat and the dead lamp-poles are thin: each is too slim to hide a witch, so they are left out of what can be in the way",
+  "wade": 0.8,
+  "_wade": "foes may stand in water up to 0.8 m deep (snarls and mirrorlings live in the shallows: creatures2 catalog 'ground: shallows'); the witches still stand on dry ground",
+  "wall": 40,
+  "_wall": "at least 40 m inside the fen's wall of drowned thickets (the land's edge)",
+  "scale": {
+   "snarlFen": 2.4,
+   "poleWalker": 1.0,
+   "choir": 1.25
+  },
+  "_scale": "A PROPOSAL, as Mirrormere's: in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its lamp or hook), so it reads on a phone; a pole-walker at its own size (about 4.2 m tall: Eleven Altars' SMALL top); the Lantern Choir at Eleven Altars' own 1.25 (choir.js SCALE). The models are not changed.",
+  "tall": {
+   "snarlFen": 1.3,
+   "poleWalker": 4.4,
+   "choir": 9.5
+  },
+  "wide": {
+   "snarlFen": 0.5,
+   "poleWalker": 1.6,
+   "choir": 5.5
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Choir: its hub 6.5 m up at its size, its lamps hanging below)",
+  "pitchBig": 8,
+  "castTurnBig": 12,
+  "_big": "against the Lantern Choir the camera looks down 8 degrees and stays 12 degrees off her back, as Mirrormere's against the False Moon (it is as big)"
+ },
+ "gateStage": {
+  "fromMiddle": 20,
+  "choirAhead": 24,
+  "dryStep": 1,
+  "meet": 40,
+  "away": 30,
+  "level": 7,
+  "_gateStage": "The Lantern Choir wakes when Old Gulp is calmed (Eleven Altars' chapter: 'his lure glows gold and every stolen lamp turns to look'). Once awake, its gate is met when the witches come within 40 m of it on the peat island, and only once they are level 7 (a PROPOSAL: the great altar asks level 7; before that the Choir hums over the water and a line says so). Its stage is always the same: the witches on the peat island, 20 m out from the island's middle toward the Choir (past the great altar; the island is 36 m across the middle) (moved back toward the middle a metre at a time until both stand dry), facing it; the Choir 24 m in front of them, 44 m from the middle: over the black water of the moat, where Eleven Altars hangs it (46 m). Lost or left: it hangs back over the moat, and is met again once they have been more than 40 + 30 m away and come back.",
+  "progress": false,
+  "_progress": "A PROPOSAL: each try at the gate is the whole fight. Nothing is kept between tries."
+ }
+}

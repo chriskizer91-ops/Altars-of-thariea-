@@ -165,5 +165,57 @@
    "_when": "Eleven Altars' lore: 'Taught, after the end'. The ending (step 4) teaches it; nothing in this wave does, and it has no look yet."
   }
  },
- "recipes": {}
+ "recipes": {},
+ "foes": {
+  "_about": "The Heartisle, step 4 (Dec 14): the foes of the Heartisle's staged fights, laid over game/shared/rules/foes.json and Mirrormere's in the Heartisle's bundle only (tools/heartisle/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades: the snarl and the Blight Wraith keep the shared snarl's 2 and 1 and the wraith's 3 and 2 (the same Gnaw, grown); the Cold Heart a step past the False Moon's (3 and 4). No elements: the lore gives these none. Their curse and blows in a staged fight are in heart_fights.json (the curse here is the same number); the animals' in heart_beasts.json kinds. PROPOSALS.",
+  "snarlHeart": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 600,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "wraithHeart": {
+   "name": "Blight Wraith",
+   "kind": "entity",
+   "curse": 2000,
+   "threads": 4,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "coldHeart": {
+   "name": "The Gnaw's Cold Heart",
+   "kind": "entity",
+   "curse": 7400,
+   "guard": 3,
+   "ward": 4,
+   "elements": {}
+  },
+  "pony": {
+   "name": "wild pony",
+   "kind": "beast",
+   "curse": 300,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "swan": {
+   "name": "swan",
+   "kind": "beast",
+   "curse": 200,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "hearthswan": {
+   "name": "the Hearth Swan",
+   "kind": "beast",
+   "curse": 2600,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  }
+ }
 }

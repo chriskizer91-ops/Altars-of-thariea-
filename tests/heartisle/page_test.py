@@ -1,12 +1,12 @@
-"""page_test.py: the Heartisle (wave 1: steps 1 to 3) checked on the page, for a machine with Chrome. NOT RUN YET: the
-machine it was written on has no browser (the node checks are land_test.mjs, rules_test.mjs, lessons_test.mjs).
+"""page_test.py: the Heartisle (wave 1: steps 1 to 3) checked on the page, for a machine with Chrome. Run in wave 2 under the shared
+browser lock (ALTARS_STEP=wave-2 puts its pictures in /home/claude/work/heartisle/shots/wave-2/).
 Opens build/heartisle.html the way Mirrormere's tests open theirs (drive.py), steps the game by hand, and checks:
   1. it opens with no page errors and no requests to the internet, the witches on the ground at the start
   2. the arriving state: level 20, 20 candles set, the chapter's card shown when asked (&card)
   3. the keep: the gate, the great hall's floor under the witches, the greatest altar's prompt and its words
   4. the Rite of Ten Roots: at each tower's foot the prompt is "Light the tower", Use lights it; ten lit -> the rite done,
      the beams on the star, +30 XP
-  5. the greatest altar lit -> the ending card ("The eleventh altar ...", Back to the keep)
+  5. the greatest altar lit (after the Cold Heart, step 4) -> the ending's cards (Go on, then Stay)
   6. the stair: at its head "Go down the stair", Use -> the room under the keep (the witches on its floor, the camera
      inside it); "Go up the stair" -> back in the hall
   7. the room's find (the Hollow Scythe) and the hall of hats and veils' (the First Crescent): Take
@@ -36,7 +36,9 @@ window.__H = {
   state() { const M = __M(), G = M.growth, s = G.st; return { level: s.level, xp: s.xp, rites: [...(s.rites || [])], great: { ...s.great }, lit: M.cast && M.cast.rite ? M.cast.rite.litCount() : null, inRoom: M.ROOM.on, y: +M.player.pos.y.toFixed(2) }; },
 };'''
 
-with Heart(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, extra='&fresh&card&lessons=new') as m:
+# the chapter card fades away after about 5 s, often before the page is ready: a watcher notes it when it comes
+SEEN = "new MutationObserver(() => { if (document.getElementById('chapterCard')) window.__chapterSeen = true; }).observe(document.documentElement, { childList: true, subtree: true });"
+with Heart(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, extra='&fresh&card&lessons=new', init=SEEN) as m:
     res['load_s'] = round(m.load, 1)
     m.js(LIB); T = lambda c, a=None: m.js(c, a)
     def shot(name):
@@ -47,8 +49,12 @@ with Heart(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, 
     shot('01-start')
     s = T('() => __H.state()')
     check('2. arriving at level 20', s['level'] == 20, s)
-    check('2. the chapter card was shown (Chapter XI)', T("() => !!document.querySelector('.journey-card, #jCard, [data-journey]') || (__M().growth.evLog || []).some(e => /card/.test(e.n))"))
-    check('9. a lesson card shows', T("() => { const c = document.querySelector('#lessonCard, .lcard'); return !!c && !c.classList.contains('gone'); }"))
+    check('2. the chapter card was shown (Chapter XI)', T("() => !!window.__chapterSeen || !!document.getElementById('chapterCard')"))
+    for k in range(6):
+        if T("() => { const c = document.getElementById('lesson'); return !!c && !c.classList.contains('gone'); }"): break
+        T('() => __H.run(60)'); time.sleep(0.5)
+    check('9. a lesson card shows', T("() => { const c = document.getElementById('lesson'); return !!c && !c.classList.contains('gone'); }"), T("() => { const L = __M().growth.lessons; return L && { showing: L.showing, log: (L.log || []).slice(-3) }; }"))
+    shot('01b-lesson')
     P = T('() => { const P = __M().marks.P; return { gate: P.gateOut, hall: P.hall, stair: P.stair, towers: P.towers.map(t => t.foot), statue: { x: P.statueHall.x, z: P.statueHall.z } }; }')
     T('([x, z]) => __H.put(x, z, 3.14)', [P['gate']['x'], P['gate']['z']]); shot('02-gate')
     T('([x, z]) => __H.put(x, z, 0)', [P['hall']['x'] + 10, P['hall']['z'] + 10]); shot('03-hall')
@@ -63,11 +69,20 @@ with Heart(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, 
     s = T('() => __H.state()')
     check('4. the Rite of Ten Roots done (+30 XP to learning)', 'tenroots' in s['rites'], s)
     T('([x, z]) => __H.put(x, z, 0)', [P['hall']['x'], P['hall']['z'] + 9]); T('() => __H.run(10)')
+    check('5. step 4: before the Cold Heart is cut loose the greatest altar waits for it', T("() => __M().growth.greatState().missing.some(m => m.what === 'coldHeart')"), T('() => __M().growth.greatState().missing'))
+    T('() => { const G = __M().growth; G.coldHeartCut = true; G.bosses = { ...(G.bosses || {}), coldHeart: "medium" }; __H.run(10); }')      # (as the final fight does; the fight itself: fights_page.py)
     p = T('() => __H.prompt()')
     check('5. the greatest altar can be lit', p == 'Light the great altar', p)
     T('() => __H.act()'); T('() => __H.run(300)'); shot('05-lit')
+    for k in range(30):      # the altar's own card (Done) first; the ending's cards come when it is closed
+        if T("() => !!document.querySelector('#gb:not(.gone) [data-a=\"done\"]')"): break
+        T('() => __H.run(30)'); time.sleep(0.5)
+    shot('05b-altar-card')
+    T("() => { const b = document.querySelector('#gb [data-a=\"done\"]'); if (b) b.click(); __H.run(10); }"); time.sleep(0.5)
+    if T("() => !!document.getElementById('gEnd')"): shot('05c-ending')
     check('5. lit: the ending card', T("() => !!document.getElementById('gEnd')"), T("() => (document.getElementById('gEnd') || {}).textContent"))
-    T("() => { const b = document.querySelector('#gEnd button'); if (b) b.click(); __H.run(10); }")
+    T("() => { for (let i = 0; i < 3; i++) { const b = document.getElementById('gEndNext'); if (b) b.click(); } const st = document.getElementById('gEndStay'); if (st) st.click(); __H.run(10); }")
+    check('5. the ending\'s cards end with Stay on the Heartisle, and the game goes on', not T("() => !!document.getElementById('gEnd')"))
     T('([x, z]) => __H.put(x, z, 0)', [P['stair']['x'], P['stair']['z']])
     p = T('() => __H.prompt()'); T('() => __H.act()'); time.sleep(1); T('() => __H.run(20)')
     s = T('() => __H.state()'); shot('06-room')

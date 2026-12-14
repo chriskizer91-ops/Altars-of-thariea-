@@ -1,0 +1,427 @@
+{
+ "_about": "The Red Mesas' fight targets (Dec 14, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json) for the Red Mesas' fights: the random ones (snarls in pots and jars; mirror husks near the cliffs) and the gate, the Third Sun alone. 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A16 (arriving), L17 (a short way at level 17), L17best (everything, at level 17). The Crazy aim is bosses.json's crazyGrowth for land 9 (about 2 careful best-kit players in 100). Checked by: node tests/mesas/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls (levels 16 and 17): the card-follower and the careful player always win; against one snarl they are at worst 1 to 20% down (Home Isle's band, 2 to 20, opened at the bottom: with the Sun-Bronze Knife Kore's Blade cuts a snarl in about two blows).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A16",
+    "L17"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 8 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A16",
+    "L17"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    8,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 18 to 55% down (the card-follower on arriving, before the knife and Brass Flare, pays the most).",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A16",
+    "L17"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    18,
+    55
+   ]
+  },
+  {
+   "id": "husk-safe",
+   "words": "A mirror husk at a cliff: the card-follower and the careful player always win, at worst 5 to 30% down.",
+   "fights": [
+    "husk"
+   ],
+   "kits": [
+    "A16",
+    "L17"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    5,
+    30
+   ]
+  },
+  {
+   "id": "husk-safe-2",
+   "words": "A mirror husk with a snarl (the hardest random fight): always won, at worst 15 to 65% down (the card-follower on arriving pays the most: she never heals outside a gate fight).",
+   "fights": [
+    "huskSnarl"
+   ],
+   "kits": [
+    "A16",
+    "L17"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    15,
+    65
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the mesas give: the card-follower and the careful player always win.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "husk",
+    "huskSnarl"
+   ],
+   "kits": [
+    "L17best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too (Mirrormere's target: a blade is a fair answer to a snarl).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A16"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "husk-random",
+   "words": "The random tapper sometimes loses to a mirror husk with a snarl (about 1 in 100 or more: it runs away more often than it loses, as Run is one of its buttons).",
+   "fights": [
+    "huskSnarl"
+   ],
+   "kits": [
+    "L17"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.005
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "husk",
+    "huskSnarl"
+   ],
+   "kits": [
+    "A16"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "The Third Sun on Easy: the careful player always wins, at worst about 20 to 50% down (one fight, not Mirrormere's three in a row: Home Isle's band for its one boss, 25 to 45, widened a little).",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "The Third Sun on Easy: the card-follower always wins, at worst about 20 to 60% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    60
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "The Third Sun on Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "The Third Sun on Medium: the card-follower and the careful player win at least 19 in 20, at worst about 40 to 70% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    40,
+    70
+   ]
+  },
+  {
+   "id": "medium-careless",
+   "words": "The Third Sun on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L17"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "The Third Sun on Medium: the random tapper wins under about 1 in 2 (Io's menu is mostly heals, so a random tap heals often; Mirrormere's line for its best kit).",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.5
+  },
+  {
+   "id": "hard-careful",
+   "words": "The Third Sun on Hard: the careful player wins at least about 2 in 3 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L17"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.65
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least about 2 in 3 too; at level 17 the best kit adds little to the typical one: the rite's Stonesong is a travel spell)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L17best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.65
+  },
+  {
+   "id": "hard-cards",
+   "words": "The Third Sun on Hard: the card-follower wins only about a third to three quarters of the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L17"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.3,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "The Third Sun on Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-best",
+   "words": "The Third Sun on Crazy: the careful player wins rarely, about 1 to 6 in 100 (bosses.json crazyGrowth's line for land 9 is about 2 in 100 with the best kit).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.005,
+   "winAtMost": 0.06
+  },
+  {
+   "id": "crazy-cards",
+   "words": "The Third Sun on Crazy: the card-follower and the others essentially never win.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "cards",
+    "careless",
+    "random",
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-blade",
+   "words": "The Third Sun, every setting: the Blade masher never wins (its wrap and its bronze disc barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "The Third Sun, every setting: the one-spell player never wins (the threads and the disc barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "The Third Sun, every setting: nobody wins it in fewer than about 14 turns (a great Gnaw in three parts; Home Isle's one boss asks 8, Mirrormere's three in a row 24).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L17",
+    "L17best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 14
+  }
+ ]
+}

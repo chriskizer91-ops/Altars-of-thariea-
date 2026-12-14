@@ -79,15 +79,16 @@ check('the panel closes by itself, the witches move again', !rite.open && !G.S.h
 check('Owl\'s Eye: learned by both for good', ['io', 'kore'].every(k => g.st.witches[k].learned.includes('owlsEye')), { io: g.st.witches.io.learned.includes('owlsEye'), kore: g.st.witches.kore.learned.includes('owlsEye') });
 check('the rite\'s XP was given (taught; the bar is stopped)', g.events.some(e => e.what === 'solveRite'), g.events.filter(e => e.what === 'solveRite'));
 check('the rite is saved as done (rites: owl)', (g.st.rites || []).includes('owl'), g.st.rites);
-check('the great altar can now be lit', g.greatState().canLight, g.greatState().missing);
+check('the great altar now asks only that the Bare Crown be cut loose (step 4, Gate 2)', !g.greatState().canLight && g.greatState().missing.length === 1 && g.greatState().missing[0].what === 'bareCrown', g.greatState().missing);
 check('Owl\'s Eye is in the chooser, and chosen', c.list('io').includes('owlsEye') && c.list('kore').includes('owlsEye') && c.current() === 'owlsEye', { io: c.list('io'), chosen: c.current() });
 
 // ---- Owl's Eye
 steps(1);
+g.bareCrownCut = true;      // (for the threads: the Antler Bangle by the great altar lies there once the Crown is cut; put back below)
 const k0 = c.owlK(); const cid = c.cast(); steps(60);
 check('cast: Owl\'s Eye lasts 45 s and the dark lifts', cid === 'owlsEye' && c.owl.t > 40 && c.owlK() > 0.9 && k0 < 0.05, { cast: cid, left: +c.owl.t.toFixed(1), k: +c.owlK().toFixed(2), before: k0 });
-check('threads rise from what is still to be found near (the Antler Bangle by the great altar)', c.told.thread === 1, c.told.thread);
-G.player().cd.cast = 0; const again = c.cast();
+check('threads rise from what is still to be found near (the Antler Bangle by the great altar, once the Crown is cut)', c.told.thread === 1, c.told.thread);
+g.bareCrownCut = false; G.player().cd.cast = 0; const again = c.cast();
 check('cast again at once: it is gathering (60 s)', again === null && c.field.cd.owlseye > 55, { again, cd: c.field.cd.owlseye });
 steps(46 * 10, 0.1);
 check('after 45 s it fades and the dark comes back', c.owl.t === 0 && c.owlK() < 0.05 && evs().includes('owlsEyeEnd'), { left: c.owl.t, k: +c.owlK().toFixed(3) });
@@ -100,6 +101,9 @@ check('each place gave findPlace XP once (12 in all)', g.events.filter(e => e.wh
 for (const p of g.places) check(`place "${p.name}" on walkable ground`, W.wallDist(p.x, p.z) > 40 && W.slopeAt(p.x, p.z) < 0.6, { x: Math.round(p.x), z: Math.round(p.z), wall: Math.round(W.wallDist(p.x, p.z)), slope: +W.slopeAt(p.x, p.z).toFixed(2) });
 
 // ---- the finds
+{ const bf = g.finds.find(f => f.id === 'antlerBangle'); G.park(bf.x + 0.8, bf.z); steps(7); const n = g.lastNear;
+  check('before the Bare Crown is cut loose the Antler Bangle cannot be taken (it drops from the Crown, step 4)', !(n && n.what === 'take' && n.f === bf), n && g.label(n));
+  g.bareCrownCut = true; g.bosses = { ...(g.bosses || {}), bareCrown: 'medium' }; }      // (the Crown cut, as north_fight.js does when Gate 2 is won)
 for (const f of g.finds) { G.park(f.x + 0.8, f.z); steps(7); const n = g.lastNear; check(`at the ${f.name}: "Take the ${f.name}"`, n && n.what === 'take' && n.f === f, n && g.label(n)); if (n && n.what === 'take') g.act(n); }
 check('both are in the bag', g.st.bag.wolfToothScythe === 1 && g.st.bag.antlerBangle === 1, g.st.bag);
 check('the weave event for the lesson', (g.evLog || []).filter(e => e.n === 'takeWeave').length === 2, null);
@@ -130,7 +134,7 @@ check('saved under Northwood\'s own key', !!saved && key === 'altars-of-thariea.
 
 // ---- the lessons: the list, and every condition it names answers
 { const L = G.M.northLessonList(), ids = new Set(L.map(l => l.id));
-  check('lessons: 25 in the list, every one with a title and steps with words', L.length === 25 && L.every(l => l.title && l.steps.length && l.steps.every(s => s.say)), L.length);
+  check('lessons: 34 in the list (25, and step 4 adds 9), every one with a title and steps with words', L.length === 34 && L.every(l => l.title && l.steps.length && l.steps.every(s => s.say)), L.length);
   const conds = new Set(); for (const l of L) { for (const t of String(l.trigger).split('|')) if (t.startsWith('st:')) conds.add(t.slice(3)); if (l.doneIf) conds.add(l.doneIf.slice(3));
     for (const s of l.steps) { for (const t of String(s.done || '').split('|')) if (t.startsWith('st:')) conds.add(t.slice(3)); if (s.where) conds.add(s.where); for (const t of String(s.skipIf || '').split('|')) if (t.startsWith('st:')) conds.add(t.slice(3)); } }
   const H = await playInNode({ lessons: true }), ls = H.lessons, err = [], warn0 = console.warn, nosuch = [];

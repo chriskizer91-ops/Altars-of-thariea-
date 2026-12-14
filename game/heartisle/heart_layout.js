@@ -62,22 +62,25 @@ export function placeSpots(W) {
 // Eleven Altars' lore (3-places.md, 5-encounters.md): the Cold Heart waits in the room under the keep, round the root of
 // the island, where the Hollow Scythe lies (catalog: "the Heartisle: the root under the keep"). Eleven Altars never built
 // it, and how the witches get down is Christopher's to say (its open question). Here, a call he can overrule: a stair
-// down at the foot of the great hall's south wall into a round undercroft under the greatest altar, 14 m across, 7 m high,
-// its floor 9 m under the hall's. It is its own room: taking the stair fades to it and back (heart_keep.js, heart_play.js).
-export const ROOM = { depth: 9, r: 7, h: 7, door: { x: 0, z: -(22 - 4.5) } };
+// down at the foot of the great hall's south wall into a round undercroft under the greatest altar (its size below). It is its own room: taking the stair fades to it and back (heart_keep.js, heart_play.js).
+// Step 4 (Dec 14): made larger, 44 m across, 20 m high, its floor 26 m under the hall's, so that the Gnaw's Cold Heart
+// (Eleven Altars' gnaw.js at its own rootScale 3: the root 15.6 m tall, its coils 6.6 m out from the root, its door of
+// threads 11.7 m out) stands in it whole and the witches can stand and fight in front of it (also a call he can overrule).
+export const ROOM = { depth: 26, r: 22, h: 20, door: { x: 0, z: -(22 - 4.5) } };
 
-// ---------------------------------------------------------------- step 4's slots (nothing here is built)
-// Where each fight will stand, by Eleven Altars' lore (5-encounters.md: ten Blight Wraiths, one at each tower of the
-// ring; the Cold Heart in the room under the keep, the final fight) and the level plan (the last gate: Easy, Medium,
-// Hard or Crazy, then the final fight; its picker stands at the stair's head).
+// ---------------------------------------------------------------- step 4: where each fight stands (built Dec 14)
+// By Eleven Altars' lore (5-encounters.md: ten Blight Wraiths, one at each tower of the ring; the Cold Heart in the room
+// under the keep, the final fight) and the level plan (the last gate: Easy, Medium, Hard or Crazy, then the final fight;
+// its picker stands at the stair's head). heart_fight.js builds them; the Hearth Swan (the catalog's great beast here)
+// is calmed in the world, not fought (heart_beasts.js).
 export const FIGHTS = {
-  wraiths: TOWERS.map(t => ({ k: t.k, tower: t.region, what: 'Blight Wraith', where: "at the tower's foot, inside the ring", step: 4, built: false })),
-  lastGate: { what: 'the last gate: Easy, Medium, Hard or Crazy (its great beast, by the catalog: the Hearth Swan)', where: "at the stair's head, in the great hall", step: 4, built: false },
-  coldHeart: { what: 'the Cold Heart (the final fight)', where: 'in the room under the keep', step: 4, built: false },
+  wraiths: TOWERS.map(t => ({ k: t.k, tower: t.region, what: 'Blight Wraith', where: "at the tower's foot, inside the ring", step: 4, built: true })),
+  lastGate: { what: 'the last gate: Easy, Medium, Hard or Crazy, then the final fight', where: "at the stair's head, in the great hall", step: 4, built: true },
+  coldHeart: { what: 'the Cold Heart (the final fight)', where: 'in the room under the keep', step: 4, built: true },
 };
 // where the ending begins: the moment the eleventh altar (the greatest altar) is lit. heart_growth.js lightGreat() calls
-// ending() there; in this wave it shows the lighting and a card that says the ending comes next (step 4).
-export const ENDING = { at: 'the greatest altar, lit', calls: 'HeartGrowth.ending()', built: false };
+// ending() there: a few plain cards in Eleven Altars' own words, then play again.
+export const ENDING = { at: 'the greatest altar, lit', calls: 'HeartGrowth.ending()', built: true };
 
 // ---------------------------------------------------------------- the camp altars (Mirrormere's rule, the Heartisle's places)
 // Eleven Altars' spread at a third (scan every 4 m, 5.3 m from the water, 60 m in from the frame's edge, slope under

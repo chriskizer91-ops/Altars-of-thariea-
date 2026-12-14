@@ -38,6 +38,13 @@ if (!fs.existsSync(path.join(GGEN, 'items_glass.js'))) execFileSync('python3', [
 for (const f of ['candles_home.js', 'meadow_tex.js']) if (!fs.existsSync(path.join(WORK, 'gen', f))) throw new Error('missing ' + path.join(WORK, 'gen', f) + ' (run tools/home-isle/setup.sh once)');
 if (!fs.existsSync(path.join(LAND, 'glass_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_glass.py')], { stdio: 'inherit' });
 
+// Altars (Glass Desert, step 4): the creatures session's models for the desert's animals, its snarls, hourglass husks and
+// the Hourglass. Their pictures are packed smaller once into the work folder (slim_creatures.py, as Mirrormere's; the models
+// are not changed); every other land's creature files stay out of this page (empty)
+const CGEN = path.join(GGEN, 'creatures');
+if (!fs.existsSync(path.join(CGEN, 'desert', 'greatglass.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
+
 // (Mirrormere's) the far land's reach (edges/farland.js makeMesh), from the options it is given
 const FARLAND_PATCHES = [['const [A, NR] = q, RMAX = 22000;', 'const [A, NR] = q, RMAX = o.rmax || 22000;      // Altars (Mirrormere, and the Glass Desert): the reach may be given (one third: 22 km / 3)']];
 
@@ -64,7 +71,9 @@ const plugin = {
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8')))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));      // (step 4 brings the desert's creatures)
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: the desert's own, slim)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4, as Mirrormere's: the M7 creatures are not in the desert: none of its animals is one)
+    b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]trees[\\/](oak|fir|birch|thorn)\.json$/ }, () => ({ contents: '{}', loader: 'json' }));      // (step 4, for room: the home valley's trees; the desert has none of them, only OLD_TREES is read from trees.js)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; the desert's own is edges/farland_glass.js)
   },
 };

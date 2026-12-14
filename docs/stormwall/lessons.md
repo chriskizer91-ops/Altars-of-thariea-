@@ -167,6 +167,78 @@ When: ev:fell
 
 1. She is falling: hold Jump to glide down gently.
 
+## A cursed animal (from Home Isle)
+
+When: ev:beastSeen
+
+1. A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it.
+2. Keep casting until its curse is gone; Kore helps.
+
+## Calmed (from Home Isle)
+
+When: ev:calmed
+
+1. Calmed: it comes to make its thank-you, then goes back to its wild life.
+
+## Blade (from Home Isle)
+
+When: st:bladeShown
+
+1. Up close, Blade is a gentle strike: it pushes the animal back and calms it a little.
+
+## Her light (from Home Isle)
+
+When: ev:hurt
+
+1. A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back.
+
+## Horncliff
+
+When: ev:horncliffNear
+
+1. Horncliff is the great ram of the coast, and cursed. He rears and butts and is never hurt: dodge him, then calm him with your spells; Kore (or Io) helps.
+
+## A staged fight (from Home Isle)
+
+When: ev:fightStart
+
+1. A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up.
+2. Pick one of her spells: every spell she has works here.
+3. Pick which snarl it goes at.
+4. Then Kore's bar fills: both witches cast. Cut every snarl loose.
+
+## An anchor husk
+
+When: ev:huskStart
+
+1. Four legs of thread carry the anchor husk. Spells wear the leg in front down until it frays.
+2. When a leg frays (its bar says so), a Blade cut snaps it. On a whole leg, Blade only glances.
+
+## How hard? (from Home Isle)
+
+When: ev:bossPicker
+
+1. A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder.
+
+## The Wrecklight
+
+When: ev:wrecklightWaits
+
+1. The Wrecklight, the great Gnaw of the coast, sleeps in the threads round the great lens. At level 14 it rises here on the roof, and the great altar waits until it is beaten.
+
+## The Wrecklight
+
+When: ev:gateStart
+
+1. The Wrecklight is cut loose in three parts: the tower's threads with Blade, the knot round the light with spells, the light only with a great ritual. Its bar says which part is in front.
+2. Every third turn its beam sweeps the whole roof, round both witches. Keep your light up; there is no running from it.
+
+## Overwhelmed by the Wrecklight
+
+When: ev:gateLost
+
+1. They wake at a camp altar. The Wrecklight sinks back into the lens: it rises again once you have walked away and come back up onto the roof.
+
 ## The great altar (from Home Isle)
 
 When: st:nearGreat

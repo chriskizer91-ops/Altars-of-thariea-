@@ -1,0 +1,157 @@
+{
+ "_about": "Harvest Downs, step 4 (Dec 14, 2026, wave 2): the downs' animals, calmed in real time, never killed (harvest_beasts.js). Eleven Altars' own chapter code moves them unchanged (game/src/chapter/beasts.js: they see a witch, chase and lunge; calmed, each plays its change, its thank-you and goes back to its wild life). The creatures session's own Harvest Downs models (Eleven Altars' creatures2/harvest): the crow, the harvest mice (a swarm) and the Chalk Mare. The hare, rook, goat, wild horse, boar and the single harvest mouse are left out to keep the page small (a call he can overrule). Numbers are Mirrormere's (mere_beasts.json) unless they say otherwise.",
+ "keys": [
+  "crow",
+  "chalkmare"
+ ],
+ "_keys": "the swarm (harvestmice) is not a 'beast' in creatures2's preload: harvest_beasts.js builds its swarms itself (creatures2's make, a few ahead)",
+ "kinds": {
+  "crow": {
+   "name": "crow",
+   "R": 0.15,
+   "L": 0.3,
+   "top": 0.2,
+   "walk": 1.5,
+   "run": 8,
+   "sight": 30,
+   "fov": 3.4,
+   "reach": 4.5,
+   "windup": 0.4,
+   "dash": 13,
+   "dashT": 0.4,
+   "dmg": 7,
+   "curse": 40,
+   "ground": "fly"
+  },
+  "harvestmice": {
+   "name": "swarm of harvest mice",
+   "R": 0.45,
+   "L": 0.5,
+   "top": 0.12,
+   "walk": 1.2,
+   "run": 6.5,
+   "sight": 18,
+   "fov": 3.0,
+   "reach": 1.7,
+   "windup": 0.3,
+   "dash": 9,
+   "dashT": 0.25,
+   "dmg": 7,
+   "curse": 60,
+   "ground": "land"
+  },
+  "chalkmare": {
+   "name": "the Chalk Mare",
+   "great": true,
+   "R": 1.4,
+   "L": 4.4,
+   "top": 3.6,
+   "walk": 2.2,
+   "run": 7.5,
+   "sight": 60,
+   "fov": 3.0,
+   "reach": 6.5,
+   "windup": 0.85,
+   "dash": 11,
+   "dashT": 0.5,
+   "dmg": 22,
+   "curse": 900,
+   "ground": "land",
+   "leash": 70,
+   "freedLine": "The Chalk Mare is herself again. She bows, one foreleg folded, her mane to the grass."
+  },
+  "_kinds": "the shape of Eleven Altars' KINDS (chapter/beasts.js). Curses match harvest_tables.json foes (crow 40, harvest mice 60, the Chalk Mare 900). The crows fly (the catalog: 'they mob the witches from the stubble'); the swarm is one beast of seven mice ('one small spell each, or one wide one for them all': here one curse for the swarm). The Chalk Mare is Harvest Downs' great beast: 'first she is a white shape on the skyline, then the chase. She rears and strikes and is never hurt: dodge, hold her, calm her' (the catalog); her strike as Stillwater's (22), her leash 70 m round her skyline"
+ },
+ "flocks": {
+  "n": 6,
+  "nPhone": 4,
+  "each": 3,
+  "eachPhone": 2,
+  "calmEvery": 3,
+  "_flocks": "crows in flocks of three (two on a phone) in the stubble fields, then the fallow meadows (the downs have few stubble fields); every third flock is not cursed (pecking in the stubble, as the catalog's wild line)",
+  "crops": [
+   "stubble",
+   "fallow"
+  ]
+ },
+ "swarms": {
+  "n": 6,
+  "nPhone": 4,
+  "crops": [
+   "wheat",
+   "corn"
+  ],
+  "ahead": 2,
+  "_swarms": "harvest-mouse swarms in the standing wheat and corn; the swarm's models are made two at a time ahead (creatures2's make is not instant for a swarm)"
+ },
+ "spread": {
+  "scan": 40,
+  "inside": 85,
+  "apart": 110,
+  "notNear": 60,
+  "seed": 1106
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "poppy": {
+  "small": true,
+  "great": 0,
+  "_poppy": "A PROPOSAL: Poppy Sleep (Io's, while the poppies and cornflowers stand on her altar) puts a small cursed animal (a crow, a swarm) to sleep: it is calmed at once. On the Chalk Mare it is an ordinary bolt through the rules."
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "mare": {
+  "xpTimes": 3,
+  "near": 90,
+  "_mare": "A PROPOSAL: the Chalk Mare is calmed in the world, never fought in a staged fight (Christopher's brief, as Stillwater). Calming her is worth three calmBeast deeds (30 XP). The Moonpetal Staff lies on her skyline (harvest_finds.json; the catalog: 'Freeing a great beast')."
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

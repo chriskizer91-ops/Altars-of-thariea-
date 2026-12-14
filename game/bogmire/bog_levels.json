@@ -16,8 +16,8 @@
     ],
     "_rites": "The level plan's rite for level 7 (10-level-plan.csv: The Rite of the Rush-Lights; Eleven Altars' id 'rushlights'), as Mirrormere's asks for the Rite of the Still Mere.",
     "shrines": [],
-    "choir": false,
-    "_choir": "Step 4: the Lantern Choir (Eleven Altars' great Gnaw of the fen, the land's great beastie) must be cut loose first. False until step 4 brings it (one switch, as Mirrormere's falseMoon)."
+    "choir": true,
+    "_choir": "Step 4 (wave 2, on): the Lantern Choir (Eleven Altars' great Gnaw of the fen, the land's great beastie) must be cut loose first (bog_fight.js), as Mirrormere's falseMoon."
    },
    "holders": 7,
    "gives": {

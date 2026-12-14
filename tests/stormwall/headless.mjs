@@ -159,6 +159,10 @@ ok('a lesson shows at the landing', !!lessonNow(), `first lesson: ${lessonNow()}
   sec(0.2); ok('level 14 reached', s.level >= 14, `level ${s.level}, xp ${s.xp}`);
   const g = G.great; standAt(g.x + 3, g.z, g.y, 0); sec(0.4);
   const l1 = label(); if (l1 === 'Stand your candles') { G.act(G.lastNear); sec(0.4); }
+  // step 4: the great altar waits for the Wrecklight (storm_levels.json asks.wrecklight); beaten as storm_fight.js's finish does (this page has no &fights)
+  const waits = /The Wrecklight must be beaten first/.test(G.greatLine()) && !G.greatState().canLight;
+  ok('step 4: before the Wrecklight is beaten the great altar waits for it', waits, G.greatLine());
+  G.wrecklightBeaten = true; G.bosses = { ...(G.bosses || {}), wrecklight: 'medium' }; sec(0.4);
   const l2 = label();
   ok('at the great altar: "Light the great altar"', l2 === 'Light the great altar', `prompts "${l1}" then "${l2}"; ${G.greatLine()}`);
   if (l2 === 'Light the great altar') { G.act(G.lastNear); for (let i = 0; i < 100 && !s.great.stormwall; i++) { await tick(30); sec(0.1); } for (let i = 0; i < 60 && (G.lighting || G.ui.building); i++) { await tick(50); sec(0.1); } }

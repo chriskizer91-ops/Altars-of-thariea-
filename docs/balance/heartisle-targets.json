@@ -1,0 +1,422 @@
+{
+ "_about": "The Heartisle's fight targets (Dec 14, 2026, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json) for the Heartisle's fights: the random ones (one, two or three snarls), the ten Blight Wraiths at the towers' feet (one fight each, no Run) and the last gate (the How hard? card, then the final fight with the Gnaw's Cold Heart under the keep). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A20 (arriving at level 20), R20 (the First Crescent and the Hollow Scythe worn, the ten towers lit: what every player has at the last gate), B20 (everything the Heartisle gives). The Crazy aim is bosses.json's crazyGrowth for land 11: the careful player with the best kit wins under 1 in 100. A fight that runs past 15 minutes of fight time counts as not won. Checked by: node tests/heartisle/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "One snarl: the card-follower and the careful player always win, at worst 2 to 20% down (Home Isle's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "Two snarls: always won, 10 to 45% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    45
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "Three snarls (the hardest random fight): the careful player always wins, 20 to 55% down; the card-follower wins at least 4 in 5 (with no heals in a random fight, three snarls at once are a real danger at the last land).",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    55
+   ]
+  },
+  {
+   "id": "snarls-3-cards",
+   "words": "(the card-follower against three snarls: at least 4 in 5)",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A20"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "tower-safe",
+   "words": "A Blight Wraith at a tower's foot (met ten times, no Run): the card-follower and the careful player always win, at worst 35 to 65% down.",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    35,
+    65
+   ]
+  },
+  {
+   "id": "tower-careless",
+   "words": "A tower's wraith: the player who never heals loses (the guards are meant to teach healing again before the last gate).",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.2
+  },
+  {
+   "id": "tower-onespell",
+   "words": "A tower's wraith: the Blade masher and the one-spell player never win (its threads must be unwoven with spells and snapped with Blade).",
+   "fights": [
+    "wraith"
+   ],
+   "kits": [
+    "A20",
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "masher",
+    "oneSpell"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "easy-safe",
+   "words": "The final fight on Easy: the card-follower, the careful player and the random tapper always win; at worst about 25 to 60% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    60
+   ]
+  },
+  {
+   "id": "easy-random",
+   "words": "(on Easy the random tapper nearly always wins too)",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "easy-careless",
+   "words": "On Easy the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "The final fight on Medium: the careful player always wins and the card-follower at least 9 in 10, at worst about 45 to 75% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    45,
+    75
+   ]
+  },
+  {
+   "id": "medium-cards",
+   "words": "(the card-follower on Medium: at least 9 in 10)",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "medium-careless",
+   "words": "On Medium the player who never heals loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.1
+  },
+  {
+   "id": "medium-random",
+   "words": "On Medium the random tapper wins under about 1 in 4.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "The final fight on Hard: the careful player wins at least 4 in 5.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "hard-cards",
+   "words": "On Hard the card-follower wins only about a quarter to three quarters of the time (a real test).",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.25,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "On Hard the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-final",
+   "words": "The final fight on Crazy (bosses.json crazyGrowth, the last line): the careful player with the best kit wins under about 1 in 100 (at most 15 in 1000 allowed for chance).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtMost": 0.015
+  },
+  {
+   "id": "crazy-cards",
+   "words": "On Crazy the card-follower never wins.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.01
+  },
+  {
+   "id": "gate-blade",
+   "words": "The final fight, every setting: the Blade masher never wins (the spokes and the heart barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "The final fight, every setting: the one-spell player and the runner never win (the coils and the heart barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "The final fight, every setting: nobody wins it in fewer than about 30 turns (it should feel like the end of the whole game).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "runner"
+   ],
+   "minTurns": 30
+  },
+  {
+   "id": "gate-long-random",
+   "words": "(the random tapper, whose great rituals come up by luck, at least about 15 turns)",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "R20",
+    "B20"
+   ],
+   "testers": [
+    "random"
+   ],
+   "minTurns": 15
+  }
+ ]
+}

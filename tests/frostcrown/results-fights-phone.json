@@ -1,0 +1,357 @@
+{
+ "setting": "phone",
+ "checks": [
+  {
+   "name": "phone: the peaks' animals are on the land (hares, lynx, goats, Wickstoats, the Hoarmantle), most of them cursed",
+   "pass": true,
+   "got": {
+    "total": 26,
+    "cursed": 20,
+    "built": 5,
+    "great": {
+     "cursed": true,
+     "curse": 1400,
+     "x": -69,
+     "z": 115
+    }
+   }
+  },
+  {
+   "name": "phone: the Hoarmantle stands in the road, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 1400,
+    "x": -69,
+    "z": 115
+   }
+  },
+  {
+   "name": "phone: every awake animal stands on the snow (within 0.6 m of the ground: none floating, none sunk)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: walking, a random fight comes (snarls, away from the bridges), the whiteout held thin",
+   "pass": true,
+   "got": {
+    "calm": 0,
+    "walked": 1,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlFrost",
+       "snarlFrost"
+      ],
+      "at": [
+       -118,
+       351
+      ],
+      "walked": 1,
+      "t": 0.8666666666666666
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: it ends and she is back where she was; the whiteout as it was",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 8
+   }
+  },
+  {
+   "name": "phone: at the crevasse bridges, a rime wraith (the stage chosen off the cracks)",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "wraith",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "rimeWraithBridge",
+      "name": "Rime wraith",
+      "hp": 1100,
+      "max": 1100,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.87,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 1,
+      "down": false
+     }
+    ],
+    "menu": "kore",
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 1,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlFrost",
+        "snarlFrost"
+       ],
+       "at": [
+        -118,
+        351
+       ],
+       "walked": 1,
+       "t": 0.8666666666666666,
+       "result": "won"
+      },
+      {
+       "kind": "wraith",
+       "keys": [
+        "rimeWraithBridge"
+       ],
+       "at": [
+        -57,
+        422
+       ],
+       "walked": 1,
+       "t": 28.20000000000056
+      }
+     ]
+    },
+    "ember": null,
+    "orrery": {
+     "state": "up",
+     "x": -107,
+     "y": 389,
+     "z": -203,
+     "spent": false,
+     "notReady": "ember"
+    },
+    "cut": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 612,
+     "good": 0,
+     "ms": 10
+    }
+   }
+  },
+  {
+   "name": "phone: at level 15 with the rite done, the great altar asks for the Rime Orrery first",
+   "pass": true,
+   "got": [
+    {
+     "what": "rimeOrrery",
+     "line": "The Rime Orrery must be cut loose first, in the whiteout over the ice town."
+    }
+   ]
+  },
+  {
+   "name": "phone: near the ice town the Rime Orrery comes down, and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "open": false,
+    "ready": false,
+    "picking": true,
+    "hold": true,
+    "off": false,
+    "spent": null,
+    "left": false,
+    "d": 45,
+    "state": "up",
+    "why": null,
+    "lesson": false,
+    "light": [
+     100,
+     100
+    ],
+    "faint": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "phone: Not yet: it rises back over the town",
+   "pass": true,
+   "got": {
+    "state": "up",
+    "x": -107,
+    "y": 389,
+    "z": -203,
+    "spent": true,
+    "notReady": null
+   }
+  },
+  {
+   "name": "phone: Easy: the gate opens in the town with a rime wraith",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "easy",
+    "gate": {
+     "i": 0,
+     "setting": "easy"
+    },
+    "foes": [
+     {
+      "key": "rimeWraith",
+      "name": "Rime wraith",
+      "hp": 1200,
+      "max": 1200,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.93,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.82,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 1,
+     "n": 3,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlFrost",
+        "snarlFrost"
+       ],
+       "at": [
+        -118,
+        351
+       ],
+       "walked": 1,
+       "t": 0.8666666666666666,
+       "result": "won"
+      },
+      {
+       "kind": "wraith",
+       "keys": [
+        "rimeWraithBridge"
+       ],
+       "at": [
+        -57,
+        422
+       ],
+       "walked": 1,
+       "t": 28.20000000000056,
+       "result": "fled"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -152,
+        -203
+       ],
+       "walked": 1,
+       "t": 31.53333333333406
+      }
+     ]
+    },
+    "ember": null,
+    "orrery": {
+     "state": "up",
+     "x": -107,
+     "y": 389,
+     "z": -203,
+     "spent": false,
+     "notReady": null
+    },
+    "cut": false,
+    "stage": {
+     "moved": 8,
+     "turn": 0,
+     "hidden": 1,
+     "landmarks": 2,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 1
+    }
+   }
+  },
+  {
+   "name": "phone: the gate's stages in order",
+   "pass": true,
+   "got": [
+    "rimeWraith",
+    "rimeWraithCrown",
+    "rimeOrrery"
+   ]
+  },
+  {
+   "name": "phone: Easy won by taps (the Rime Orrery cut loose), or lost and it rose back",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "orrery": {
+     "state": "fallen",
+     "x": -72,
+     "y": 360,
+     "z": -219,
+     "spent": false,
+     "notReady": null
+    },
+    "cut": true
+   }
+  },
+  {
+   "name": "phone: after it, the great altar no longer asks for the Rime Orrery; Easy kept for the journey",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: the Hoarfrost Bell now lies by the fallen Orrery, to be taken",
+   "pass": true,
+   "got": {
+    "shown": true,
+    "locked": false,
+    "x": -83,
+    "z": -214
+   }
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 22:17",
+ "load_s": 15.6,
+ "phone-tris": {
+  "max": 1624998,
+  "n": 45
+ },
+ "phone-errors": [],
+ "seconds": 151
+}

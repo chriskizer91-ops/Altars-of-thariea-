@@ -36,7 +36,7 @@ globalThis.Image = class { set src(v) { this._s = v; } addEventListener() {} };
 const r = await P.esbuild.build({
   stdin: { contents: ENTRY, resolveDir: P.LAND, loader: 'js' }, nodePaths: [path.join(P.WORK, 'node_modules')],
   bundle: true, format: 'esm', platform: 'neutral', write: false, target: 'es2020', logLevel: 'error',
-  plugins: [P.altarsPlugin({ items: path.join(HERE, 'stub_items.js') })], mainFields: ['module', 'main'],
+  plugins: [P.altarsPlugin({ items: path.join(HERE, 'stub_items.js'), noCreatures: true })], mainFields: ['module', 'main'],
 });
 fs.writeFileSync(OUT, r.outputFiles[0].text);
 const M = await import(pathToFileURL(OUT).href + '?t=' + Date.now());
@@ -91,6 +91,11 @@ if (S.bridge) { check('root bridge end a', S.bridge.a, { slope: 0.8 }); check('r
 (S.trees || []).forEach((t, i) => check(`Rootway tree ${i + 1}`, t, { slope: 0.6 }));
 (S.lesser || []).forEach((l, i) => check(`camp altar ${i + 1} (${l.id})`, l, { slope: 0.25 }));
 out.lesserCount = (S.lesser || []).length; out.landPool = S.landPool;
+// Altars (step 4): where the beasts live (hw_layout.js, Eleven Altars' own search at a third): each spot on dry ground inside the wall
+out.beasts = {};
+for (const k of ['herds', 'owls', 'badgers', 'boars', 'sapwights', 'calm']) { out.beasts[k] = (S[k] || []).length; (S[k] || []).forEach((p, i) => check(`beasts: ${k} ${i + 1}`, p, { slope: 0.6, wall: 15 })); }
+check('beasts: the old grey badger', S.oldBadger, { slope: 0.6, house: true });
+check('beasts: the Elder Hart (inside the ring)', S.hart);
 // two places must not sit on each other
 const named = [['great altar', S.great], ['the cut trunk', S.rings], ['the oldest oak', S.oak], ['the hollow giant', S.hollow], ['landing', S.landing], ...(S.lesser || []).map((l, i) => [`camp altar ${i + 1}`, l])];
 for (let i = 0; i < named.length; i++) for (let j = i + 1; j < named.length; j++) { const a = named[i][1], b = named[j][1]; if (!a || !b) continue; const d = Math.hypot(a.x - b.x, a.z - b.z); if (d < 6) out.fails.push(`${named[i][0]} and ${named[j][0]} are ${d.toFixed(1)} m apart`); }
@@ -119,7 +124,7 @@ out.ok = out.fails.length === 0;
 out.ruins = W.ruins ? { houses: (W.ruins.houses || []).length, walls: (W.ruins.walls || []).length } : null;
 out.wall = { tris: W.stats && W.stats.wall };
 out.knell = S.knellSpot;
-out.S = JSON.parse(JSON.stringify({ landing: S.landing, great: S.great, rings: S.rings, oak: S.oak, gate: S.gate, hollow: S.hollow, ring: S.ring, arch: S.arch, trees: S.trees, lesser: S.lesser, bridge: S.bridge, knell: S.knellSpot }, (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v)));
+out.S = JSON.parse(JSON.stringify({ landing: S.landing, great: S.great, rings: S.rings, oak: S.oak, gate: S.gate, hollow: S.hollow, ring: S.ring, arch: S.arch, trees: S.trees, lesser: S.lesser, bridge: S.bridge, knell: S.knellSpot, hart: S.hart, herds: S.herds, owls: S.owls, badgers: S.badgers, boars: S.boars, sapwights: S.sapwights, oldBadger: S.oldBadger, calm: S.calm }, (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v)));
 fs.writeFileSync(path.join(HERE, 'results-land.json'), JSON.stringify(out, null, 1));
 for (const p of out.places) console.log((p.ok === false ? 'FAIL ' : '  ok ') + p.name + (p.h != null ? `  h ${p.h} above water ${p.aboveWater} slope ${p.slope} wall ${p.wallIn}${p.walkable === false ? ' NOT WALKABLE' : p.gentle === false ? ' (only by a scramble)' : ''}` : p.metres != null ? `  ${p.metres} m (ring + site ${p.needs})` : ''));
 console.log('walk', out.walk, 'camp altars', out.lesserCount, 'build', out.buildSeconds, 's');

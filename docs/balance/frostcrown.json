@@ -1,0 +1,7810 @@
+{
+ "made": "2026-12-14T20:47:14.558Z",
+ "n": 200,
+ "ms": 108749,
+ "kits": {
+  "A15": {
+   "words": "arriving from the Stormwall: level 15, the altar the Stormwall left",
+   "holds": {
+    "level": 15,
+    "xp": 1410,
+    "altar": [
+     "Lilac blossom",
+     "Basket of yarn",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents",
+     "Galaxy pot",
+     "Splintered shards",
+     "Pearls",
+     "Water lilies",
+     "Lily-pad jar",
+     "Heron skull",
+     "Bog myrtle",
+     "Toad skull",
+     "Acorns and oak leaves",
+     "A star of plaited straw",
+     "Poppies and cornflowers"
+    ],
+    "candles": 15,
+    "worn": {
+     "io": [
+      "Crescent Herb Knife",
+      "Leather Bracers",
+      "Silver Thimble"
+     ],
+     "kore": [
+      "Briar Sickle"
+     ]
+    },
+    "passives": {
+     "io": [],
+     "kore": []
+    },
+    "menu": {
+     "io": [
+      "Starbolt",
+      "Moonwell",
+      "Bramble Cradle",
+      "Crescent Blades",
+      "Lunar Mend",
+      "Silverleaf Salve",
+      "Undertow"
+     ],
+     "kore": [
+      "Jest Sparks",
+      "Mirage",
+      "Gale Knot",
+      "Undertow"
+     ]
+    },
+    "greats": {
+     "io": [
+      "Lunara's Answer"
+     ],
+     "kore": [
+      "Sealed Fate"
+     ]
+    },
+    "light": {
+     "io": 112,
+     "kore": 152
+    },
+    "guard": {
+     "io": 2,
+     "kore": 3
+    },
+    "magic": {
+     "io": 7,
+     "kore": 6
+    },
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings",
+     "owl",
+     "lastSheaf",
+     "lampRoom"
+    ]
+   }
+  },
+  "R15": {
+   "words": "arriving, then the Rite of the Frozen Rings done (Ember-in-Hand both witches' for good): the least a player has when the Rime Orrery comes down",
+   "holds": {
+    "level": 15,
+    "xp": 1410,
+    "altar": [
+     "Lilac blossom",
+     "Basket of yarn",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents",
+     "Galaxy pot",
+     "Splintered shards",
+     "Pearls",
+     "Water lilies",
+     "Lily-pad jar",
+     "Heron skull",
+     "Bog myrtle",
+     "Toad skull",
+     "Acorns and oak leaves",
+     "A star of plaited straw",
+     "Poppies and cornflowers"
+    ],
+    "candles": 15,
+    "worn": {
+     "io": [
+      "Crescent Herb Knife",
+      "Leather Bracers",
+      "Silver Thimble"
+     ],
+     "kore": [
+      "Briar Sickle"
+     ]
+    },
+    "passives": {
+     "io": [],
+     "kore": []
+    },
+    "menu": {
+     "io": [
+      "Starbolt",
+      "Moonwell",
+      "Bramble Cradle",
+      "Crescent Blades",
+      "Lunar Mend",
+      "Silverleaf Salve",
+      "Undertow",
+      "Ember-in-Hand"
+     ],
+     "kore": [
+      "Jest Sparks",
+      "Mirage",
+      "Gale Knot",
+      "Undertow",
+      "Ember-in-Hand"
+     ]
+    },
+    "greats": {
+     "io": [
+      "Lunara's Answer"
+     ],
+     "kore": [
+      "Sealed Fate"
+     ]
+    },
+    "light": {
+     "io": 112,
+     "kore": 152
+    },
+    "guard": {
+     "io": 2,
+     "kore": 3
+    },
+    "magic": {
+     "io": 7,
+     "kore": 6
+    },
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings",
+     "owl",
+     "lastSheaf",
+     "lampRoom",
+     "frozenRings"
+    ]
+   }
+  },
+  "F15": {
+   "words": "every place, camp altar and find of Frostcrown, the rite done, at level 15 before the great altar: the Frost Scythe worn, the four pieces set at camp altar 1, their passives worn where they fit",
+   "holds": {
+    "level": 15,
+    "xp": 1410,
+    "altar": [
+     "Lilac blossom",
+     "Basket of yarn",
+     "Potion bottle",
+     "Moonstones",
+     "Briar crowns",
+     "Brass crescents",
+     "Galaxy pot",
+     "Splintered shards",
+     "Pearls",
+     "Water lilies",
+     "Lily-pad jar",
+     "Heron skull",
+     "Bog myrtle",
+     "Rime crystals",
+     "White heather",
+     "Ox skull with frost",
+     "A ring of icicles"
+    ],
+    "candles": 15,
+    "worn": {
+     "io": [
+      "Crescent Herb Knife",
+      "Leather Bracers",
+      "Silver Thimble"
+     ],
+     "kore": [
+      "Frost Scythe"
+     ]
+    },
+    "passives": {
+     "io": [
+      "Echo",
+      "Ember Ward"
+     ],
+     "kore": [
+      "Ember Ward"
+     ]
+    },
+    "menu": {
+     "io": [
+      "Starbolt",
+      "Moonwell",
+      "Bramble Cradle",
+      "Crescent Blades",
+      "Lunar Mend",
+      "Rimebite",
+      "Silverleaf Salve",
+      "Undertow",
+      "Ember-in-Hand"
+     ],
+     "kore": [
+      "Jest Sparks",
+      "Mirage",
+      "Gale Knot",
+      "Rimebite",
+      "Undertow",
+      "Ember-in-Hand"
+     ]
+    },
+    "greats": {
+     "io": [
+      "Lunara's Answer"
+     ],
+     "kore": [
+      "Sealed Fate"
+     ]
+    },
+    "light": {
+     "io": 112,
+     "kore": 152
+    },
+    "guard": {
+     "io": 2,
+     "kore": 3
+    },
+    "magic": {
+     "io": 8,
+     "kore": 7
+    },
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings",
+     "owl",
+     "lastSheaf",
+     "lampRoom",
+     "frozenRings"
+    ]
+   }
+  }
+ },
+ "fights": {
+  "snarl1": {
+   "foes": [
+    "snarlFrost"
+   ],
+   "words": "one snarl"
+  },
+  "snarl2": {
+   "foes": [
+    "snarlFrost",
+    "snarlFrost"
+   ],
+   "words": "two snarls"
+  },
+  "snarl3": {
+   "foes": [
+    "snarlFrost",
+    "snarlFrost",
+    "snarlFrost"
+   ],
+   "words": "three snarls"
+  },
+  "wraith": {
+   "foes": [
+    "rimeWraithBridge"
+   ],
+   "words": "a rime wraith by the crevasse bridges"
+  },
+  "gate-easy": {
+   "gate": "easy",
+   "words": "Gate 3 on Easy: a rime wraith, the rime wraith of the crown, then the Rime Orrery"
+  },
+  "gate-medium": {
+   "gate": "medium",
+   "words": "Gate 3 on Medium: a rime wraith, the rime wraith of the crown, then the Rime Orrery"
+  },
+  "gate-hard": {
+   "gate": "hard",
+   "words": "Gate 3 on Hard: a rime wraith, the rime wraith of the crown, then the Rime Orrery"
+  },
+  "gate-crazy": {
+   "gate": "crazy",
+   "words": "Gate 3 on Crazy: a rime wraith, the rime wraith of the crown, then the Rime Orrery"
+  }
+ },
+ "fightKits": {
+  "gate": [
+   "R15",
+   "F15"
+  ],
+  "random": [
+   "A15",
+   "F15"
+  ]
+ },
+ "testers": {
+  "cards": {
+   "name": "Card-follower",
+   "words": "A first-time player doing what the lesson cards say: her first spell at the first foe, Blade when a rime wraith's thread is frayed; against the Rime Orrery what the bar says its part takes (Ember-in-Hand for the frozen rings, Blade for the binding threads, her great ritual for the brass heart, and her first spell while it gathers); Lunar Mend or Silverleaf Salve when a witch is under 45, Bramble Cradle when one is under 70 and no thorns are up (gate fights only)."
+  },
+  "masher": {
+   "name": "Blade masher",
+   "words": "Blade on every turn, at the first foe."
+  },
+  "oneSpell": {
+   "name": "One-spell player",
+   "words": "Always her first spell (Io: Starbolt, Kore: Jest Sparks), at the first foe; never anything else."
+  },
+  "careless": {
+   "name": "Never heals, never guards",
+   "words": "Her first spell, Blade on a frayed thread, and what the bar says a part takes, but never a heal, a guard or Mirage."
+  },
+  "careful": {
+   "name": "Careful player",
+   "words": "Has learned each foe's rhythm (its sweeps, the Orrery's Freeze) and keeps the cold off with Ember-in-Hand (Kore, at a gate, once a witch is hurt and the warmth is gone), and the size of its blows (the numbers she has seen): heals when a witch is under 55, or when the next blow could take one to the ground (Silverleaf Salve for one low witch, Lunar Mend when both are down a lot); before a sweep Io raises Bramble Cradle if its thorns are not up, Kore Mirage if she is under 70; Blade on a frayed thread; against the Rime Orrery what its part takes, her strongest spell where a spell serves, and while her great ritual gathers at the heart she heals, guards or waits with Blade; otherwise her strongest spell at the weakest foe."
+  },
+  "random": {
+   "name": "Random tapper",
+   "words": "Taps any button that can be tapped, at any foe, by chance."
+  },
+  "runner": {
+   "name": "Runner",
+   "words": "Taps Run every time it is there; at the gate (no running) her first spell."
+  }
+ },
+ "numbers": {
+  "foes": {
+   "snarlFrost": {
+    "rules": "snarlFrost",
+    "rule": "plain",
+    "curse": 420,
+    "gauge": 3.6,
+    "hit": 18,
+    "move": "lunge",
+    "xp": "cutSnarl",
+    "_": "a snarl of the ice town's stolen things (icicles, a frozen bell): Mirrormere's snarl, grown for level 15"
+   },
+   "rimeWraithBridge": {
+    "rules": "rimeWraith",
+    "rule": "threads",
+    "threads": 4,
+    "curse": 1100,
+    "gauge": 4,
+    "hit": 28,
+    "move": "attack",
+    "ember": true,
+    "xp": "cutEntity",
+    "_": "a rime wraith met near the crevasse bridges (a random fight, Run allowed): Home Isle's Blight Wraith rule (spells unweave the thread in front, a Blade snaps a frayed one); no great rituals here (they are for a gate)"
+   },
+   "rimeWraith": {
+    "rules": "rimeWraith",
+    "rule": "threads",
+    "threads": 4,
+    "curse": 1800,
+    "gauge": 4,
+    "hit": 50,
+    "move": "attack",
+    "greats": true,
+    "ember": true,
+    "xp": "cutEntity",
+    "_": "the gate's first rime wraith, at the bridge: threads; the great rituals are in her menu"
+   },
+   "rimeWraithCrown": {
+    "rules": "rimeWraith",
+    "name": "Rime wraith of the crown",
+    "rule": "threads",
+    "threads": 5,
+    "curse": 2000,
+    "gauge": 3.8,
+    "hit": 46,
+    "move": "attack",
+    "sweep": 34,
+    "sweepEvery": 3,
+    "sweepMove": "attack",
+    "greats": true,
+    "ember": true,
+    "xp": "cutEntity",
+    "_": "the gate's second rime wraith: five threads, and every third turn its slam falls on both witches"
+   },
+   "rimeOrrery": {
+    "rules": "rimeOrrery",
+    "rule": "parts",
+    "gauge": 3.6,
+    "hit": 56,
+    "move": "attack",
+    "sweep": 40,
+    "sweepEvery": 3,
+    "sweepMove": "attack",
+    "pullEvery": 5,
+    "pullTo": 0,
+    "pullMove": "freeze",
+    "greats": true,
+    "ember": true,
+    "xp": "cutEntity",
+    "xpTimes": 3,
+    "parts": [
+     {
+      "id": "rings",
+      "name": "frozen rings",
+      "how": "ember",
+      "curse": 1200,
+      "bite": {
+       "ember": 1,
+       "spell": 0.3,
+       "great": 0.5,
+       "blade": 0.15,
+       "thorns": 0.3
+      }
+     },
+     {
+      "id": "threads",
+      "name": "binding threads",
+      "how": "blade",
+      "curse": 1200,
+      "bite": {
+       "blade": 1,
+       "spell": 0.3,
+       "great": 0.5,
+       "thorns": 0.2
+      }
+     },
+     {
+      "id": "heart",
+      "name": "brass sun",
+      "how": "great",
+      "curse": 900,
+      "bite": {
+       "great": 1,
+       "other": 0.03,
+       "thorns": 0.03
+      }
+     }
+    ],
+    "_": "the Rime Orrery: three parts, as the lore orders them (thaw the rings with Ember-in-Hand, cut the threads that bind them, banish it: a great ritual for its brass sun). Its blows: a ring lash at one witch, flung icicles on both every third turn; every fifth turn it Freezes (the rings stop and a ring of frost runs out: both witches' bars back to empty: fight_core.js's pull). Cut loose: 3 times cutEntity, as the False Moon (a PROPOSAL). The lore's 'right order' of the rings is one part here (a call)."
+   }
+  },
+  "gate": {
+   "order": [
+    "rimeWraith",
+    "rimeWraithCrown",
+    "rimeOrrery"
+   ],
+   "between": 15,
+   "_between": "Mirrormere's: between the gate's fights each witch gets 15% of her light back",
+   "settings": {
+    "easy": {
+     "rimeWraith": {
+      "curse": 1200,
+      "hit": 22,
+      "gauge": 4.4
+     },
+     "rimeWraithCrown": {
+      "curse": 1400,
+      "hit": 20,
+      "sweep": 12,
+      "gauge": 4.2
+     },
+     "rimeOrrery": {
+      "hit": 20,
+      "sweep": 12,
+      "gauge": 4.2,
+      "pullEvery": 6
+     }
+    },
+    "medium": {
+     "rimeWraith": {
+      "curse": 1800,
+      "hit": 50,
+      "gauge": 4
+     },
+     "rimeWraithCrown": {
+      "curse": 2000,
+      "hit": 46,
+      "sweep": 34,
+      "gauge": 3.8
+     },
+     "rimeOrrery": {
+      "hit": 56,
+      "sweep": 40,
+      "gauge": 3.6
+     }
+    },
+    "hard": {
+     "rimeWraith": {
+      "curse": 2550,
+      "hit": 72,
+      "gauge": 3.55,
+      "sweep": 46,
+      "sweepEvery": 3,
+      "sweepMove": "attack",
+      "retort": true
+     },
+     "rimeWraithCrown": {
+      "curse": 2750,
+      "hit": 68,
+      "sweep": 54,
+      "gauge": 3.35,
+      "retort": true
+     },
+     "rimeOrrery": {
+      "hit": 86,
+      "sweep": 66,
+      "sweepEvery": 2,
+      "gauge": 2.95,
+      "retort": true
+     }
+    },
+    "crazy": {
+     "rimeWraith": {
+      "curse": 2900,
+      "hit": 85,
+      "gauge": 3.1,
+      "sweep": 55,
+      "sweepEvery": 2,
+      "sweepMove": "attack",
+      "retort": true
+     },
+     "rimeWraithCrown": {
+      "curse": 3100,
+      "hit": 80,
+      "sweep": 66,
+      "sweepEvery": 2,
+      "gauge": 2.9,
+      "retort": true
+     },
+     "rimeOrrery": {
+      "hit": 112,
+      "sweep": 88,
+      "sweepEvery": 2,
+      "gauge": 2.5,
+      "retort": true
+     }
+    },
+    "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec); the settings' meaning is the shared one (game/shared/rules/bosses.json); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
+   }
+  },
+  "gauge": {
+   "io": 3.2,
+   "kore": 3,
+   "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+  },
+  "greatEvery": 2,
+  "rules": {
+   "snarlFrost": {
+    "name": "Snarl",
+    "kind": "entity",
+    "curse": 420,
+    "guard": 1,
+    "ward": 2,
+    "elements": {}
+   },
+   "rimeWraithBridge": {
+    "name": "Rime wraith",
+    "kind": "entity",
+    "curse": 1800,
+    "threads": 4,
+    "guard": 2,
+    "ward": 3,
+    "elements": {}
+   },
+   "rimeWraith": {
+    "name": "Rime wraith",
+    "kind": "entity",
+    "curse": 1800,
+    "threads": 4,
+    "guard": 2,
+    "ward": 3,
+    "elements": {}
+   },
+   "rimeWraithCrown": {
+    "name": "Rime wraith",
+    "kind": "entity",
+    "curse": 1800,
+    "threads": 4,
+    "guard": 2,
+    "ward": 3,
+    "elements": {}
+   },
+   "rimeOrrery": {
+    "name": "The Rime Orrery",
+    "kind": "entity",
+    "curse": 3300,
+    "guard": 2,
+    "ward": 3,
+    "elements": {}
+   }
+  }
+ },
+ "cells": [
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.325,
+   "turnsMin": 3,
+   "taps": 3.325,
+   "seconds": 14.82149999999999,
+   "lostIo": 6.38400000000001,
+   "lostKore": 6.09,
+   "blows": 6.236999999999999,
+   "worst": 6.240131578947401,
+   "worstWon": 6.240131578947401,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 400,
+    "starbolt": 265
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.773,
+    "starbolt": 0.227
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "masher",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.67,
+   "turnsMin": 3,
+   "taps": 3.67,
+   "seconds": 13.033000000000005,
+   "lostIo": 8.284000000000015,
+   "lostKore": 5.3025,
+   "blows": 6.793249999999993,
+   "worst": 6.794055451127852,
+   "worstWon": 6.794055451127852,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 734
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.3,
+   "turnsMin": 3,
+   "taps": 3.3,
+   "seconds": 14.767000000000005,
+   "lostIo": 7.6760000000000135,
+   "lostKore": 5.1975,
+   "blows": 6.436749999999998,
+   "worst": 6.437852443609057,
+   "worstWon": 6.437852443609057,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 400,
+    "starbolt": 260
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.779,
+    "starbolt": 0.221
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.265,
+   "turnsMin": 3,
+   "taps": 3.265,
+   "seconds": 14.665000000000003,
+   "lostIo": 6.612000000000011,
+   "lostKore": 5.9325,
+   "blows": 6.272249999999999,
+   "worst": 6.275023496240634,
+   "worstWon": 6.275023496240634,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 400,
+    "starbolt": 253
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.781,
+    "starbolt": 0.219
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.065,
+   "turnsMin": 3,
+   "taps": 3.065,
+   "seconds": 14.428499999999996,
+   "lostIo": 8.132000000000016,
+   "lostKore": 4.8825,
+   "blows": 6.507249999999998,
+   "worst": 6.507636278195522,
+   "worstWon": 6.507636278195522,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "crescentBlades": 256,
+    "jestSparks": 357
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.684,
+    "crescentBlades": 0.316
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "random",
+   "n": 200,
+   "won": 136,
+   "fled": 64,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 4.73,
+   "turnsMin": 1,
+   "taps": 4.73,
+   "seconds": 18.708,
+   "lostIo": 12.236000000000004,
+   "lostKore": 5.9325,
+   "blows": 9.084249999999994,
+   "worst": 7.537711466165437,
+   "worstWon": 8.791567613887679,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 15.17857142857143,
+   "fell": 0,
+   "heals": 0.735,
+   "guards": 0.675,
+   "greats": 0,
+   "needHeal": 0.7794117647058824,
+   "used": {
+    "blade": 136,
+    "crescentBlades": 42,
+    "undertow": 114,
+    "mirage": 92,
+    "jestSparks": 94,
+    "run": 131,
+    "lunarMend": 43,
+    "galeKnot": 92,
+    "brambleCradle": 43,
+    "moonwell": 45,
+    "starbolt": 55,
+    "silverleafSalve": 59
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "undertow": 0.243,
+    "jestSparks": 0.242,
+    "blade": 0.231,
+    "galeKnot": 0.171,
+    "crescentBlades": 0.057,
+    "starbolt": 0.052,
+    "brambleCradle": 0.004
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 1.915,
+   "turnsMin": 1,
+   "taps": 1.915,
+   "seconds": 5.122499999999999,
+   "lostIo": 2.1279999999999992,
+   "lostKore": 1.4175,
+   "blows": 1.7727500000000003,
+   "worst": 1.773026315789476,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 383
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.105,
+   "turnsMin": 3,
+   "taps": 3.105,
+   "seconds": 14.293999999999999,
+   "lostIo": 7.980000000000015,
+   "lostKore": 4.9875,
+   "blows": 6.483749999999997,
+   "worst": 6.484375000000034,
+   "worstWon": 6.484375000000034,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 372,
+    "starbolt": 249
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.764,
+    "starbolt": 0.236
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 1.425,
+   "turnsMin": 1,
+   "taps": 1.425,
+   "seconds": 5.043000000000002,
+   "lostIo": 0,
+   "lostKore": 0,
+   "blows": 0,
+   "worst": 0,
+   "worstWon": 0,
+   "worstWonP10": 0,
+   "worstWonP90": 0,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 285
+   },
+   "xp": 8,
+   "turnsWonMin": 1,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.18,
+   "turnsMin": 3,
+   "taps": 3.18,
+   "seconds": 14.487,
+   "lostIo": 7.904000000000014,
+   "lostKore": 5.04,
+   "blows": 6.471999999999996,
+   "worst": 6.472744360902288,
+   "worstWon": 6.472744360902288,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 259,
+    "jestSparks": 377
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.751,
+    "starbolt": 0.249
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.155,
+   "turnsMin": 3,
+   "taps": 3.155,
+   "seconds": 14.419,
+   "lostIo": 8.740000000000016,
+   "lostKore": 4.4625,
+   "blows": 6.601249999999993,
+   "worst": 6.60068139097748,
+   "worstWon": 6.60068139097748,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 247,
+    "jestSparks": 384
+   },
+   "xp": 8,
+   "turnsWonMin": 3,
+   "work": {
+    "jestSparks": 0.764,
+    "starbolt": 0.236
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 2.42,
+   "turnsMin": 2,
+   "taps": 2.42,
+   "seconds": 9.815000000000005,
+   "lostIo": 0.22799999999999998,
+   "lostKore": 0.2625,
+   "blows": 0.24525000000000002,
+   "worst": 0.24541823308270708,
+   "worstWon": 0.24541823308270708,
+   "worstWonP10": 0,
+   "worstWonP90": 0,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "rimebite": 221,
+    "jestSparks": 263
+   },
+   "xp": 8,
+   "turnsWonMin": 2,
+   "work": {
+    "jestSparks": 0.597,
+    "rimebite": 0.403
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 160,
+   "fled": 40,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.41,
+   "turnsMin": 1,
+   "taps": 3.41,
+   "seconds": 13.504999999999995,
+   "lostIo": 6.536000000000007,
+   "lostKore": 2.9925,
+   "blows": 4.764250000000006,
+   "worst": 4.4537124060150495,
+   "worstWon": 4.899259868421065,
+   "worstWonP10": 0,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0.445,
+   "guards": 0.48,
+   "greats": 0,
+   "needHeal": 0.625,
+   "used": {
+    "blade": 77,
+    "run": 84,
+    "rimebite": 83,
+    "moonwell": 29,
+    "jestSparks": 63,
+    "galeKnot": 55,
+    "starbolt": 29,
+    "undertow": 75,
+    "mirage": 62,
+    "brambleCradle": 34,
+    "crescentBlades": 31,
+    "silverleafSalve": 27,
+    "lunarMend": 33
+   },
+   "xp": 8,
+   "turnsWonMin": 1,
+   "work": {
+    "rimebite": 0.248,
+    "blade": 0.216,
+    "jestSparks": 0.182,
+    "undertow": 0.166,
+    "galeKnot": 0.113,
+    "crescentBlades": 0.043,
+    "starbolt": 0.03,
+    "brambleCradle": 0.002
+   }
+  },
+  {
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 2.04,
+   "turnsMin": 1,
+   "taps": 2.04,
+   "seconds": 5.679500000000001,
+   "lostIo": 3.0399999999999996,
+   "lostKore": 1.7325,
+   "blows": 2.386250000000001,
+   "worst": 2.3862781954887247,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 408
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 7.03,
+   "turnsMin": 7,
+   "taps": 10.305,
+   "seconds": 32.6095,
+   "lostIo": 26.52399999999998,
+   "lostKore": 18.9,
+   "blows": 22.711999999999986,
+   "worst": 22.71698778195489,
+   "worstWon": 22.71698778195489,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 606,
+    "jestSparks": 800
+   },
+   "xp": 16,
+   "turnsWonMin": 7,
+   "work": {
+    "jestSparks": 0.741,
+    "starbolt": 0.259
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "masher",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 7.455,
+   "turnsMin": 7,
+   "taps": 11.13,
+   "seconds": 28.1425,
+   "lostIo": 28.119999999999955,
+   "lostKore": 19.4775,
+   "blows": 23.798749999999977,
+   "worst": 23.803336466165415,
+   "worstWon": 23.803336466165415,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 1491
+   },
+   "xp": 16,
+   "turnsWonMin": 7,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 7.03,
+   "turnsMin": 7,
+   "taps": 10.285,
+   "seconds": 32.602,
+   "lostIo": 27.435999999999964,
+   "lostKore": 18.375,
+   "blows": 22.905499999999982,
+   "worst": 22.90918703007519,
+   "worstWon": 22.90918703007519,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 606,
+    "jestSparks": 800
+   },
+   "xp": 16,
+   "turnsWonMin": 7,
+   "work": {
+    "jestSparks": 0.741,
+    "starbolt": 0.259
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 7.065,
+   "turnsMin": 7,
+   "taps": 10.315,
+   "seconds": 32.569500000000005,
+   "lostIo": 24.547999999999956,
+   "lostKore": 19.53,
+   "blows": 22.038999999999955,
+   "worst": 22.046170112781965,
+   "worstWon": 22.046170112781965,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 800,
+    "starbolt": 613
+   },
+   "xp": 16,
+   "turnsWonMin": 7,
+   "work": {
+    "jestSparks": 0.736,
+    "starbolt": 0.264
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 6.23,
+   "turnsMin": 5,
+   "taps": 9.305,
+   "seconds": 29.000000000000014,
+   "lostIo": 24.24399999999996,
+   "lostKore": 16.59,
+   "blows": 20.41699999999996,
+   "worst": 20.049812030075206,
+   "worstWon": 20.049812030075206,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 25.704887218045116,
+   "fell": 0,
+   "heals": 0.12,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0.12,
+   "used": {
+    "crescentBlades": 565,
+    "jestSparks": 657,
+    "silverleafSalve": 24
+   },
+   "xp": 16,
+   "turnsWonMin": 5,
+   "work": {
+    "jestSparks": 0.664,
+    "crescentBlades": 0.336
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "random",
+   "n": 200,
+   "won": 82,
+   "fled": 118,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 7.505,
+   "turnsMin": 1,
+   "taps": 10.62,
+   "seconds": 31.66349999999999,
+   "lostIo": 34.351999999999975,
+   "lostKore": 19.4775,
+   "blows": 26.914749999999994,
+   "worst": 20.133106203007518,
+   "worstWon": 26.124381074637807,
+   "worstWonP10": 15.78947368421052,
+   "worstWonP90": 37.94642857142858,
+   "fell": 0,
+   "heals": 1.145,
+   "guards": 1.125,
+   "greats": 0,
+   "needHeal": 0.9512195121951219,
+   "used": {
+    "undertow": 189,
+    "moonwell": 80,
+    "jestSparks": 133,
+    "lunarMend": 87,
+    "run": 219,
+    "blade": 235,
+    "mirage": 140,
+    "crescentBlades": 79,
+    "silverleafSalve": 62,
+    "galeKnot": 130,
+    "brambleCradle": 85,
+    "starbolt": 62
+   },
+   "xp": 16,
+   "turnsWonMin": 7,
+   "work": {
+    "blade": 0.259,
+    "undertow": 0.246,
+    "jestSparks": 0.219,
+    "galeKnot": 0.161,
+    "crescentBlades": 0.066,
+    "starbolt": 0.04,
+    "brambleCradle": 0.009
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 2.025,
+   "turnsMin": 1,
+   "taps": 2.025,
+   "seconds": 6.026499999999995,
+   "lostIo": 4.680500000000002,
+   "lostKore": 3.885,
+   "blows": 4.282750000000003,
+   "worst": 4.284421992481201,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0.005,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 405
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 6.605,
+   "turnsMin": 5,
+   "taps": 9.79,
+   "seconds": 30.403500000000005,
+   "lostIo": 25.383999999999947,
+   "lostKore": 17.5875,
+   "blows": 21.48574999999996,
+   "worst": 21.489896616541373,
+   "worstWon": 21.489896616541373,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 25.704887218045116,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 600,
+    "jestSparks": 721
+   },
+   "xp": 16,
+   "turnsWonMin": 5,
+   "work": {
+    "jestSparks": 0.716,
+    "starbolt": 0.284
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 3.295,
+   "turnsMin": 3,
+   "taps": 4.73,
+   "seconds": 12.105000000000004,
+   "lostIo": 7.448000000000013,
+   "lostKore": 5.355,
+   "blows": 6.401499999999996,
+   "worst": 6.402960526315825,
+   "worstWon": 6.402960526315825,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 7.589285714285722,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 659
+   },
+   "xp": 16,
+   "turnsWonMin": 3,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 6.57,
+   "turnsMin": 5,
+   "taps": 9.77,
+   "seconds": 30.3275,
+   "lostIo": 23.78799999999996,
+   "lostKore": 18.6375,
+   "blows": 21.212749999999964,
+   "worst": 21.219337406015033,
+   "worstWon": 21.219337406015033,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 25.704887218045116,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 593,
+    "jestSparks": 721
+   },
+   "xp": 16,
+   "turnsWonMin": 5,
+   "work": {
+    "jestSparks": 0.718,
+    "starbolt": 0.282
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 6.595,
+   "turnsMin": 5,
+   "taps": 9.755,
+   "seconds": 30.40749999999999,
+   "lostIo": 25.839999999999964,
+   "lostKore": 17.1675,
+   "blows": 21.50374999999997,
+   "worst": 21.50704887218046,
+   "worstWon": 21.50704887218046,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 593,
+    "jestSparks": 726
+   },
+   "xp": 16,
+   "turnsWonMin": 5,
+   "work": {
+    "jestSparks": 0.719,
+    "starbolt": 0.281
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 4.865,
+   "turnsMin": 4,
+   "taps": 7.295,
+   "seconds": 20.785999999999998,
+   "lostIo": 8.892000000000015,
+   "lostKore": 6.3,
+   "blows": 7.595999999999992,
+   "worst": 7.5976268796992725,
+   "worstWon": 7.5976268796992725,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 12.852443609022558,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "rimebite": 448,
+    "jestSparks": 525
+   },
+   "xp": 16,
+   "turnsWonMin": 4,
+   "work": {
+    "jestSparks": 0.608,
+    "rimebite": 0.392
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 139,
+   "fled": 61,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 6.19,
+   "turnsMin": 1,
+   "taps": 8.67,
+   "seconds": 26.15349999999999,
+   "lostIo": 22.723999999999982,
+   "lostKore": 13.965,
+   "blows": 18.344499999999975,
+   "worst": 14.031837406015038,
+   "worstWon": 16.507883918429165,
+   "worstWonP10": 5.26315789473685,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0.89,
+   "guards": 0.755,
+   "greats": 0,
+   "needHeal": 0.8129496402877698,
+   "used": {
+    "moonwell": 62,
+    "mirage": 93,
+    "rimebite": 151,
+    "undertow": 154,
+    "brambleCradle": 58,
+    "galeKnot": 106,
+    "silverleafSalve": 61,
+    "crescentBlades": 60,
+    "lunarMend": 55,
+    "blade": 156,
+    "run": 135,
+    "starbolt": 52,
+    "jestSparks": 95
+   },
+   "xp": 16,
+   "turnsWonMin": 3,
+   "work": {
+    "rimebite": 0.248,
+    "blade": 0.241,
+    "undertow": 0.158,
+    "jestSparks": 0.155,
+    "galeKnot": 0.119,
+    "crescentBlades": 0.046,
+    "starbolt": 0.029,
+    "brambleCradle": 0.005
+   }
+  },
+  {
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 2,
+   "turnsMin": 1,
+   "taps": 2,
+   "seconds": 5.877500000000001,
+   "lostIo": 4.756499999999999,
+   "lostKore": 3.4125,
+   "blows": 4.084500000000001,
+   "worst": 4.0855263157894735,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0.005,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 400
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 10.985,
+   "turnsMin": 10,
+   "taps": 18.015,
+   "seconds": 53.060999999999964,
+   "lostIo": 56.57000000000001,
+   "lostKore": 40.74,
+   "blows": 48.654999999999966,
+   "worst": 48.666588345864696,
+   "worstWon": 48.666588345864696,
+   "worstWonP10": 43.820488721804516,
+   "worstWonP90": 53.735902255639104,
+   "fell": 0.02,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 1200,
+    "starbolt": 997
+   },
+   "xp": 24,
+   "turnsWonMin": 10,
+   "work": {
+    "jestSparks": 0.714,
+    "starbolt": 0.286
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "masher",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 11.28,
+   "turnsMin": 10,
+   "taps": 18.705,
+   "seconds": 45.63600000000003,
+   "lostIo": 60.149500000000025,
+   "lostKore": 41.265,
+   "blows": 50.70725,
+   "worst": 50.71769266917295,
+   "worstWon": 50.71769266917295,
+   "worstWonP10": 43.820488721804516,
+   "worstWonP90": 58.999060150375946,
+   "fell": 0.055,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 2256
+   },
+   "xp": 24,
+   "turnsWonMin": 10,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 10.975,
+   "turnsMin": 9,
+   "taps": 18.035,
+   "seconds": 52.94950000000003,
+   "lostIo": 57.1465,
+   "lostKore": 39.69,
+   "blows": 48.418249999999965,
+   "worst": 48.42821898496244,
+   "worstWon": 48.42821898496244,
+   "worstWonP10": 43.820488721804516,
+   "worstWonP90": 53.735902255639104,
+   "fell": 0.025,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 1200,
+    "starbolt": 995
+   },
+   "xp": 24,
+   "turnsWonMin": 9,
+   "work": {
+    "jestSparks": 0.715,
+    "starbolt": 0.285
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 10.965,
+   "turnsMin": 9,
+   "taps": 18.035,
+   "seconds": 52.81649999999998,
+   "lostIo": 56.386500000000034,
+   "lostKore": 39.5325,
+   "blows": 47.95949999999997,
+   "worst": 47.969807330827116,
+   "worstWon": 47.969807330827116,
+   "worstWonP10": 41.49436090225564,
+   "worstWonP90": 53.735902255639104,
+   "fell": 0.025,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 993,
+    "jestSparks": 1200
+   },
+   "xp": 24,
+   "turnsWonMin": 9,
+   "work": {
+    "jestSparks": 0.716,
+    "starbolt": 0.284
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 9.85,
+   "turnsMin": 8,
+   "taps": 15.87,
+   "seconds": 48.2365,
+   "lostIo": 52.44,
+   "lostKore": 36.015,
+   "blows": 44.2275,
+   "worst": 34.70641447368422,
+   "worstWon": 34.70641447368422,
+   "worstWonP10": 26.31578947368422,
+   "worstWonP90": 41.49436090225564,
+   "fell": 0,
+   "heals": 0.86,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0.785,
+   "used": {
+    "jestSparks": 1052,
+    "crescentBlades": 746,
+    "silverleafSalve": 127,
+    "lunarMend": 45
+   },
+   "xp": 24,
+   "turnsWonMin": 8,
+   "work": {
+    "jestSparks": 0.702,
+    "crescentBlades": 0.298
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "random",
+   "n": 200,
+   "won": 62,
+   "fled": 134,
+   "lost": 4,
+   "timeout": 0,
+   "turns": 10.225,
+   "turnsMin": 1,
+   "taps": 15.33,
+   "seconds": 48.34600000000003,
+   "lostIo": 70.27050000000006,
+   "lostKore": 44.3635,
+   "blows": 57.31699999999998,
+   "worst": 37.459468984962406,
+   "worstWon": 50.60597562454523,
+   "worstWonP10": 33.29417293233084,
+   "worstWonP90": 66.58834586466166,
+   "fell": 0.065,
+   "heals": 1.59,
+   "guards": 1.505,
+   "greats": 0,
+   "needHeal": 1,
+   "used": {
+    "blade": 269,
+    "jestSparks": 186,
+    "run": 281,
+    "starbolt": 117,
+    "undertow": 281,
+    "mirage": 209,
+    "galeKnot": 181,
+    "moonwell": 99,
+    "silverleafSalve": 109,
+    "lunarMend": 110,
+    "brambleCradle": 92,
+    "crescentBlades": 111
+   },
+   "xp": 24,
+   "turnsWonMin": 11,
+   "work": {
+    "undertow": 0.264,
+    "jestSparks": 0.23,
+    "blade": 0.206,
+    "galeKnot": 0.162,
+    "crescentBlades": 0.076,
+    "starbolt": 0.054,
+    "brambleCradle": 0.008
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 1.895,
+   "turnsMin": 1,
+   "taps": 1.895,
+   "seconds": 5.749499999999999,
+   "lostIo": 5.32,
+   "lostKore": 4.41,
+   "blows": 4.865000000000001,
+   "worst": 4.866776315789473,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 379
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 9.905,
+   "turnsMin": 8,
+   "taps": 16.47,
+   "seconds": 47.92749999999999,
+   "lostIo": 56.11400000000001,
+   "lostKore": 33.9675,
+   "blows": 45.04074999999998,
+   "worst": 45.04417293233083,
+   "worstWon": 45.04417293233083,
+   "worstWonP10": 36.2312030075188,
+   "worstWonP90": 53.735902255639104,
+   "fell": 0.02,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 1066,
+    "starbolt": 915
+   },
+   "xp": 24,
+   "turnsWonMin": 8,
+   "work": {
+    "jestSparks": 0.713,
+    "starbolt": 0.287
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 5.09,
+   "turnsMin": 5,
+   "taps": 8.305,
+   "seconds": 20.24749999999999,
+   "lostIo": 20.44399999999999,
+   "lostKore": 15.96,
+   "blows": 18.201999999999956,
+   "worst": 18.207589285714278,
+   "worstWon": 18.207589285714278,
+   "worstWonP10": 12.852443609022558,
+   "worstWonP90": 20.441729323308266,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 1018
+   },
+   "xp": 24,
+   "turnsWonMin": 5,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 9.94,
+   "turnsMin": 8,
+   "taps": 16.525,
+   "seconds": 48.03300000000001,
+   "lostIo": 51.769000000000034,
+   "lostKore": 36.9075,
+   "blows": 44.338249999999995,
+   "worst": 44.348214285714306,
+   "worstWon": 44.348214285714306,
+   "worstWonP10": 36.2312030075188,
+   "worstWonP90": 53.735902255639104,
+   "fell": 0.01,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 916,
+    "jestSparks": 1072
+   },
+   "xp": 24,
+   "turnsWonMin": 8,
+   "work": {
+    "jestSparks": 0.711,
+    "starbolt": 0.289
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 9.875,
+   "turnsMin": 8,
+   "taps": 16.37,
+   "seconds": 47.712500000000006,
+   "lostIo": 50.70500000000001,
+   "lostKore": 37.065,
+   "blows": 43.88499999999999,
+   "worst": 43.895911654135354,
+   "worstWon": 43.895911654135354,
+   "worstWonP10": 36.2312030075188,
+   "worstWonP90": 53.735902255639104,
+   "fell": 0.01,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 910,
+    "jestSparks": 1065
+   },
+   "xp": 24,
+   "turnsWonMin": 8,
+   "work": {
+    "jestSparks": 0.714,
+    "starbolt": 0.286
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 7.415,
+   "turnsMin": 6,
+   "taps": 12.215,
+   "seconds": 33.68050000000001,
+   "lostIo": 26.97999999999997,
+   "lostKore": 18.2175,
+   "blows": 22.598749999999978,
+   "worst": 21.574365601503764,
+   "worstWon": 21.574365601503764,
+   "worstWonP10": 18.115601503759393,
+   "worstWonP90": 28.03101503759399,
+   "fell": 0,
+   "heals": 0.205,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0.2,
+   "used": {
+    "jestSparks": 793,
+    "rimebite": 649,
+    "silverleafSalve": 40,
+    "lunarMend": 1
+   },
+   "xp": 24,
+   "turnsWonMin": 6,
+   "work": {
+    "jestSparks": 0.617,
+    "rimebite": 0.383
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 108,
+   "fled": 92,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 8.16,
+   "turnsMin": 1,
+   "taps": 12.295,
+   "seconds": 37.10100000000002,
+   "lostIo": 46.41750000000002,
+   "lostKore": 29.1375,
+   "blows": 37.77750000000001,
+   "worst": 28.387922932330838,
+   "worstWon": 34.13307574491786,
+   "worstWonP10": 15.78947368421052,
+   "worstWonP90": 49.08364661654136,
+   "fell": 0.015,
+   "heals": 1.165,
+   "guards": 0.89,
+   "greats": 0,
+   "needHeal": 0.9074074074074074,
+   "used": {
+    "galeKnot": 108,
+    "crescentBlades": 87,
+    "rimebite": 209,
+    "undertow": 194,
+    "mirage": 112,
+    "moonwell": 78,
+    "starbolt": 65,
+    "jestSparks": 164,
+    "blade": 199,
+    "silverleafSalve": 66,
+    "run": 195,
+    "lunarMend": 89,
+    "brambleCradle": 66
+   },
+   "xp": 24,
+   "turnsWonMin": 5,
+   "work": {
+    "blade": 0.247,
+    "rimebite": 0.246,
+    "jestSparks": 0.179,
+    "undertow": 0.16,
+    "galeKnot": 0.086,
+    "crescentBlades": 0.05,
+    "starbolt": 0.027,
+    "brambleCradle": 0.004
+   }
+  },
+  {
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 2.035,
+   "turnsMin": 1,
+   "taps": 2.035,
+   "seconds": 6.549499999999999,
+   "lostIo": 8.436000000000002,
+   "lostKore": 5.0925,
+   "blows": 6.76425,
+   "worst": 6.7646851503759375,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 407
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 16.455,
+   "turnsMin": 15,
+   "taps": 16.455,
+   "seconds": 67.92249999999999,
+   "lostIo": 66.33049999999997,
+   "lostKore": 48.70800000000004,
+   "blows": 57.51924999999993,
+   "worst": 57.611842105263214,
+   "worstWon": 57.611842105263214,
+   "worstWonP10": 49.34210526315789,
+   "worstWonP90": 62.87593984962406,
+   "fell": 0.095,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 896,
+    "jestSparks": 1565,
+    "blade": 830
+   },
+   "xp": 40,
+   "turnsWonMin": 15,
+   "work": {
+    "jestSparks": 0.758,
+    "starbolt": 0.241,
+    "blade": 0.001
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 27.075,
+   "turnsMin": 22,
+   "taps": 27.075,
+   "seconds": 103.89699999999998,
+   "lostIo": 99.90000000000005,
+   "lostKore": 99.70000000000036,
+   "blows": 99.79999999999964,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 5415
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 27.055,
+   "turnsMin": 22,
+   "taps": 27.055,
+   "seconds": 125.51899999999995,
+   "lostIo": 99.90000000000005,
+   "lostKore": 99.70000000000036,
+   "blows": 99.79999999999964,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 2394,
+    "jestSparks": 3017
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.734,
+    "starbolt": 0.266
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 16.65,
+   "turnsMin": 15,
+   "taps": 16.65,
+   "seconds": 68.6165,
+   "lostIo": 68.07049999999995,
+   "lostKore": 48.380000000000024,
+   "blows": 58.22524999999994,
+   "worst": 58.317904135338395,
+   "worstWon": 58.317904135338395,
+   "worstWonP10": 51.26879699248121,
+   "worstWonP90": 64.3327067669173,
+   "fell": 0.095,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 912,
+    "jestSparks": 1572,
+    "blade": 846
+   },
+   "xp": 40,
+   "turnsWonMin": 15,
+   "work": {
+    "jestSparks": 0.754,
+    "starbolt": 0.245,
+    "blade": 0.001
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 17.29,
+   "turnsMin": 15,
+   "taps": 17.29,
+   "seconds": 71.91549999999994,
+   "lostIo": 70.412,
+   "lostKore": 49.85600000000002,
+   "blows": 60.13399999999997,
+   "worst": 33.572838345864646,
+   "worstWon": 33.572838345864646,
+   "worstWonP10": 24.671052631578945,
+   "worstWonP90": 39.66165413533835,
+   "fell": 0,
+   "heals": 1.73,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 1428,
+    "crescentBlades": 855,
+    "blade": 829,
+    "lunarMend": 47,
+    "silverleafSalve": 299
+   },
+   "xp": 40,
+   "turnsWonMin": 15,
+   "work": {
+    "jestSparks": 0.677,
+    "crescentBlades": 0.322,
+    "blade": 0.001
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "random",
+   "n": 200,
+   "won": 6,
+   "fled": 194,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 14.405,
+   "turnsMin": 1,
+   "taps": 14.405,
+   "seconds": 55.24700000000003,
+   "lostIo": 58.070999999999984,
+   "lostKore": 28.12599999999998,
+   "blows": 43.0985,
+   "worst": 23.314144736842092,
+   "worstWon": 40.789473684210535,
+   "worstWonP10": 19.830827067669176,
+   "worstWonP90": 67.71616541353384,
+   "fell": 0.01,
+   "heals": 2.315,
+   "guards": 2.035,
+   "greats": 0,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 271,
+    "brambleCradle": 156,
+    "blade": 392,
+    "undertow": 422,
+    "silverleafSalve": 153,
+    "galeKnot": 237,
+    "lunarMend": 163,
+    "mirage": 251,
+    "run": 386,
+    "crescentBlades": 155,
+    "moonwell": 147,
+    "starbolt": 148
+   },
+   "xp": 40,
+   "turnsWonMin": 25,
+   "work": {
+    "undertow": 0.357,
+    "jestSparks": 0.245,
+    "galeKnot": 0.166,
+    "crescentBlades": 0.085,
+    "blade": 0.073,
+    "starbolt": 0.057,
+    "brambleCradle": 0.017
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 2.05,
+   "turnsMin": 1,
+   "taps": 2.05,
+   "seconds": 5.472999999999998,
+   "lostIo": 3.3640000000000008,
+   "lostKore": 2.5419999999999985,
+   "blows": 2.953000000000001,
+   "worst": 2.957706766917295,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 410
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 16.165,
+   "turnsMin": 15,
+   "taps": 16.165,
+   "seconds": 66.59850000000002,
+   "lostIo": 67.44549999999995,
+   "lostKore": 46.24800000000004,
+   "blows": 56.846749999999886,
+   "worst": 56.93632518796998,
+   "worstWon": 56.93632518796998,
+   "worstWonP10": 51.26879699248121,
+   "worstWonP90": 62.87593984962406,
+   "fell": 0.105,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "jestSparks": 1506,
+    "starbolt": 892,
+    "blade": 835
+   },
+   "xp": 40,
+   "turnsWonMin": 15,
+   "work": {
+    "jestSparks": 0.738,
+    "starbolt": 0.261,
+    "blade": 0.001
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 189,
+   "fled": 0,
+   "lost": 11,
+   "timeout": 0,
+   "turns": 23.975,
+   "turnsMin": 20,
+   "taps": 23.975,
+   "seconds": 87.64849999999997,
+   "lostIo": 90.18299999999985,
+   "lostKore": 83.40550000000005,
+   "blows": 86.79425000000003,
+   "worst": 86.9534774436089,
+   "worstWon": 86.19415602498296,
+   "worstWonP10": 82.89473684210526,
+   "worstWonP90": 91.11842105263158,
+   "fell": 0.61,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "blade": 4795
+   },
+   "xp": 40,
+   "turnsWonMin": 20,
+   "work": {
+    "blade": 1
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 27.07,
+   "turnsMin": 22,
+   "taps": 27.07,
+   "seconds": 125.60449999999993,
+   "lostIo": 99.90000000000005,
+   "lostKore": 99.70000000000036,
+   "blows": 99.79999999999964,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 3004,
+    "starbolt": 2410
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.718,
+    "starbolt": 0.282
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 16.145,
+   "turnsMin": 15,
+   "taps": 16.145,
+   "seconds": 66.35,
+   "lostIo": 65.37649999999996,
+   "lostKore": 46.98600000000002,
+   "blows": 56.18124999999996,
+   "worst": 56.27067669172935,
+   "worstWon": 56.27067669172935,
+   "worstWonP10": 47.88533834586467,
+   "worstWonP90": 62.87593984962406,
+   "fell": 0.075,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0,
+   "used": {
+    "starbolt": 896,
+    "jestSparks": 1502,
+    "blade": 831
+   },
+   "xp": 40,
+   "turnsWonMin": 15,
+   "work": {
+    "jestSparks": 0.738,
+    "starbolt": 0.261,
+    "blade": 0.001
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 12.425,
+   "turnsMin": 12,
+   "taps": 12.425,
+   "seconds": 47.735999999999976,
+   "lostIo": 27.14399999999996,
+   "lostKore": 21.812000000000047,
+   "blows": 24.478000000000048,
+   "worst": 22.256578947368435,
+   "worstWon": 22.256578947368435,
+   "worstWonP10": 16.44736842105263,
+   "worstWonP90": 31.437969924812037,
+   "fell": 0,
+   "heals": 0.355,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": 0.35,
+   "used": {
+    "rimebite": 756,
+    "jestSparks": 844,
+    "blade": 814,
+    "silverleafSalve": 71
+   },
+   "xp": 40,
+   "turnsWonMin": 12,
+   "work": {
+    "jestSparks": 0.526,
+    "rimebite": 0.473,
+    "blade": 0.001
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 8,
+   "fled": 191,
+   "lost": 1,
+   "timeout": 0,
+   "turns": 16.51,
+   "turnsMin": 1,
+   "taps": 16.51,
+   "seconds": 63.90649999999998,
+   "lostIo": 48.813500000000005,
+   "lostKore": 25.717999999999996,
+   "blows": 37.26574999999999,
+   "worst": 19.777490601503754,
+   "worstWon": 34.41318139097745,
+   "worstWonP10": 19.830827067669176,
+   "worstWonP90": 47.32142857142858,
+   "fell": 0.005,
+   "heals": 2.29,
+   "guards": 3.515,
+   "greats": 0,
+   "needHeal": 1,
+   "used": {
+    "run": 365,
+    "lunarMend": 143,
+    "jestSparks": 211,
+    "undertow": 362,
+    "crescentBlades": 144,
+    "galeKnot": 229,
+    "brambleCradle": 119,
+    "emberInHand": 391,
+    "moonwell": 158,
+    "rimebite": 361,
+    "blade": 325,
+    "mirage": 193,
+    "starbolt": 144,
+    "silverleafSalve": 157
+   },
+   "xp": 40,
+   "turnsWonMin": 30,
+   "work": {
+    "rimebite": 0.302,
+    "undertow": 0.243,
+    "galeKnot": 0.139,
+    "jestSparks": 0.117,
+    "blade": 0.101,
+    "crescentBlades": 0.055,
+    "starbolt": 0.039,
+    "brambleCradle": 0.006
+   }
+  },
+  {
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 200,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 1.93,
+   "turnsMin": 1,
+   "taps": 1.93,
+   "seconds": 5.271,
+   "lostIo": 3.8280000000000016,
+   "lostKore": 2.05,
+   "blows": 2.939000000000001,
+   "worst": 2.9431390977443623,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 0,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "run": 386
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {}
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 60.26,
+   "turnsMin": 55,
+   "taps": 60.26,
+   "seconds": 243.78149999999988,
+   "lostIo": 163.5470000000002,
+   "lostKore": 111.88700000000004,
+   "blows": 137.717,
+   "worst": 51.04621710526319,
+   "worstWon": 51.04621710526319,
+   "worstWonP10": 45.06578947368421,
+   "worstWonP90": 58.10150375939851,
+   "fell": 0,
+   "heals": 2.83,
+   "guards": 9.18,
+   "greats": 1.16,
+   "needHeal": 1,
+   "used": {
+    "starbolt": 1834,
+    "jestSparks": 3547,
+    "blade": 4037,
+    "brambleCradle": 1036,
+    "silverleafSalve": 566,
+    "emberInHand": 800,
+    "lunara": 104,
+    "sealedFate": 128
+   },
+   "xp": 200,
+   "turnsWonMin": 55,
+   "work": {
+    "jestSparks": 0.344,
+    "blade": 0.203,
+    "emberInHand": 0.203,
+    "starbolt": 0.089,
+    "lunara": 0.077,
+    "sealedFate": 0.076,
+    "brambleCradle": 0.007
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 34.59,
+   "turnsMin": 28,
+   "taps": 34.59,
+   "seconds": 130.78849999999994,
+   "lostIo": 100.29999999999961,
+   "lostKore": 100.29999999999961,
+   "blows": 100.29999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 6918
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 34.745,
+   "turnsMin": 28,
+   "taps": 34.745,
+   "seconds": 158.78350000000003,
+   "lostIo": 100.29999999999961,
+   "lostKore": 100.29999999999961,
+   "blows": 100.29999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 3856,
+    "starbolt": 3093
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.756,
+    "starbolt": 0.244
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "careless",
+   "n": 200,
+   "won": 153,
+   "fled": 0,
+   "lost": 47,
+   "timeout": 0,
+   "turns": 52.805,
+   "turnsMin": 36,
+   "taps": 52.805,
+   "seconds": 224.01699999999997,
+   "lostIo": 125.48100000000005,
+   "lostKore": 117.33750000000009,
+   "blows": 121.40924999999996,
+   "worst": 92.08470394736841,
+   "worstWon": 89.65320777433777,
+   "worstWonP10": 82.35902255639098,
+   "worstWonP90": 98.48684210526315,
+   "fell": 0.75,
+   "heals": 0,
+   "guards": 3.94,
+   "greats": 0.975,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 3571,
+    "starbolt": 1924,
+    "blade": 4083,
+    "emberInHand": 788,
+    "lunara": 78,
+    "sealedFate": 117
+   },
+   "xp": 200,
+   "turnsWonMin": 48,
+   "work": {
+    "jestSparks": 0.36,
+    "emberInHand": 0.21,
+    "blade": 0.206,
+    "starbolt": 0.1,
+    "sealedFate": 0.083,
+    "lunara": 0.041
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 197
+    },
+    {
+     "reached": 197,
+     "won": 153
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 67.4,
+   "turnsMin": 62,
+   "taps": 67.4,
+   "seconds": 273.1824999999999,
+   "lostIo": 131.2705,
+   "lostKore": 86.98450000000003,
+   "blows": 109.12749999999994,
+   "worst": 41.138228383458646,
+   "worstWon": 41.138228383458646,
+   "worstWonP10": 36.61654135338346,
+   "worstWonP90": 45.47462406015039,
+   "fell": 0,
+   "heals": 2.11,
+   "guards": 17.375,
+   "greats": 1.235,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 2443,
+    "crescentBlades": 2860,
+    "emberInHand": 2270,
+    "blade": 4033,
+    "brambleCradle": 979,
+    "mirage": 226,
+    "lunarMend": 170,
+    "lunara": 142,
+    "sealedFate": 105,
+    "silverleafSalve": 252
+   },
+   "xp": 200,
+   "turnsWonMin": 62,
+   "work": {
+    "jestSparks": 0.251,
+    "emberInHand": 0.203,
+    "blade": 0.203,
+    "crescentBlades": 0.186,
+    "lunara": 0.105,
+    "sealedFate": 0.048,
+    "brambleCradle": 0.004
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "random",
+   "n": 200,
+   "won": 195,
+   "fled": 0,
+   "lost": 5,
+   "timeout": 0,
+   "turns": 152,
+   "turnsMin": 54,
+   "taps": 152,
+   "seconds": 635.6005000000002,
+   "lostIo": 351.88149999999973,
+   "lostKore": 170.7675,
+   "blows": 261.32449999999994,
+   "worst": 40.33016917293232,
+   "worstWon": 38.80017351069982,
+   "worstWonP10": 26.785714285714278,
+   "worstWonP90": 54.14943609022557,
+   "fell": 0.04,
+   "heals": 22.26,
+   "guards": 37.445,
+   "greats": 15.315,
+   "needHeal": 1,
+   "used": {
+    "brambleCradle": 1432,
+    "emberInHand": 3764,
+    "undertow": 3886,
+    "lunarMend": 1537,
+    "jestSparks": 2386,
+    "blade": 3786,
+    "galeKnot": 2402,
+    "lunara": 1277,
+    "silverleafSalve": 1422,
+    "mirage": 2293,
+    "crescentBlades": 1456,
+    "starbolt": 1480,
+    "sealedFate": 1786,
+    "moonwell": 1493
+   },
+   "xp": 200,
+   "turnsWonMin": 87,
+   "work": {
+    "sealedFate": 0.329,
+    "lunara": 0.198,
+    "undertow": 0.128,
+    "jestSparks": 0.082,
+    "galeKnot": 0.069,
+    "emberInHand": 0.066,
+    "blade": 0.066,
+    "crescentBlades": 0.036,
+    "starbolt": 0.024,
+    "brambleCradle": 0.004
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 199
+    },
+    {
+     "reached": 199,
+     "won": 196
+    },
+    {
+     "reached": 196,
+     "won": 195
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 34.475,
+   "turnsMin": 28,
+   "taps": 34.475,
+   "seconds": 158.20650000000012,
+   "lostIo": 100.29999999999961,
+   "lostKore": 100.29999999999961,
+   "blows": 100.29999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 3116,
+    "jestSparks": 3779
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.756,
+    "starbolt": 0.244
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 51.02,
+   "turnsMin": 46,
+   "taps": 51.02,
+   "seconds": 207.1529999999999,
+   "lostIo": 143.22500000000005,
+   "lostKore": 93.56949999999999,
+   "blows": 118.3972499999999,
+   "worst": 51.07055921052629,
+   "worstWon": 51.07055921052629,
+   "worstWonP10": 41.77161654135339,
+   "worstWonP90": 60.004699248120296,
+   "fell": 0,
+   "heals": 2.39,
+   "guards": 8.56,
+   "greats": 1,
+   "needHeal": 1,
+   "used": {
+    "starbolt": 1711,
+    "jestSparks": 3350,
+    "blade": 2753,
+    "brambleCradle": 912,
+    "silverleafSalve": 478,
+    "emberInHand": 800,
+    "sealedFate": 90,
+    "lunara": 110
+   },
+   "xp": 200,
+   "turnsWonMin": 46,
+   "work": {
+    "jestSparks": 0.342,
+    "blade": 0.204,
+    "emberInHand": 0.203,
+    "starbolt": 0.093,
+    "lunara": 0.084,
+    "sealedFate": 0.069,
+    "brambleCradle": 0.006
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 42.32,
+   "turnsMin": 30,
+   "taps": 42.32,
+   "seconds": 161.509,
+   "lostIo": 115.21550000000008,
+   "lostKore": 115.12749999999987,
+   "blows": 115.17149999999978,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 8464
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 199
+    },
+    {
+     "reached": 199,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 34.725,
+   "turnsMin": 29,
+   "taps": 34.725,
+   "seconds": 158.702,
+   "lostIo": 100.29999999999961,
+   "lostKore": 100.29999999999961,
+   "blows": 100.29999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 3847,
+    "starbolt": 3098
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.725,
+    "starbolt": 0.275
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 45.43,
+   "turnsMin": 41,
+   "taps": 45.43,
+   "seconds": 189.92800000000005,
+   "lostIo": 115.47299999999994,
+   "lostKore": 92.82949999999991,
+   "blows": 104.15125000000006,
+   "worst": 78.7977208646617,
+   "worstWon": 78.7977208646617,
+   "worstWonP10": 74.04135338345864,
+   "worstWonP90": 84.64755639097744,
+   "fell": 0.445,
+   "heals": 0,
+   "guards": 4,
+   "greats": 1,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 3407,
+    "starbolt": 1929,
+    "blade": 2750,
+    "emberInHand": 800,
+    "lunara": 129,
+    "sealedFate": 71
+   },
+   "xp": 200,
+   "turnsWonMin": 41,
+   "work": {
+    "jestSparks": 0.334,
+    "blade": 0.204,
+    "emberInHand": 0.203,
+    "starbolt": 0.106,
+    "lunara": 0.098,
+    "sealedFate": 0.054
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 40.99,
+   "turnsMin": 39,
+   "taps": 40.99,
+   "seconds": 158.32500000000005,
+   "lostIo": 49.18699999999996,
+   "lostKore": 33.643,
+   "blows": 41.415,
+   "worst": 20.868679511278206,
+   "worstWon": 20.868679511278206,
+   "worstWonP10": 15.079887218045116,
+   "worstWonP90": 26.92199248120302,
+   "fell": 0,
+   "heals": 0.09,
+   "guards": 8.52,
+   "greats": 1,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 1801,
+    "rimebite": 1848,
+    "blade": 2627,
+    "emberInHand": 1290,
+    "brambleCradle": 411,
+    "lunara": 182,
+    "mirage": 3,
+    "silverleafSalve": 18,
+    "sealedFate": 18
+   },
+   "xp": 200,
+   "turnsWonMin": 39,
+   "work": {
+    "rimebite": 0.226,
+    "jestSparks": 0.214,
+    "blade": 0.204,
+    "emberInHand": 0.203,
+    "lunara": 0.139,
+    "sealedFate": 0.014,
+    "brambleCradle": 0
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 196,
+   "fled": 0,
+   "lost": 4,
+   "timeout": 0,
+   "turns": 146.045,
+   "turnsMin": 50,
+   "taps": 146.045,
+   "seconds": 607.0505,
+   "lostIo": 324.5959999999999,
+   "lostKore": 166.56249999999997,
+   "blows": 245.57924999999994,
+   "worst": 40.5045817669173,
+   "worstWon": 39.29038955807887,
+   "worstWonP10": 25.89285714285714,
+   "worstWonP90": 53.80639097744362,
+   "fell": 0.035,
+   "heals": 19.2,
+   "guards": 32.28,
+   "greats": 13.08,
+   "needHeal": 1,
+   "used": {
+    "blade": 3226,
+    "undertow": 3290,
+    "lunara": 1073,
+    "jestSparks": 1886,
+    "brambleCradle": 1287,
+    "emberInHand": 3331,
+    "silverleafSalve": 1268,
+    "galeKnot": 1946,
+    "crescentBlades": 1302,
+    "mirage": 1838,
+    "starbolt": 1313,
+    "lunarMend": 1328,
+    "rimebite": 3334,
+    "sealedFate": 1543,
+    "moonwell": 1244
+   },
+   "xp": 200,
+   "turnsWonMin": 91,
+   "work": {
+    "sealedFate": 0.269,
+    "lunara": 0.16,
+    "rimebite": 0.143,
+    "blade": 0.117,
+    "undertow": 0.098,
+    "jestSparks": 0.062,
+    "emberInHand": 0.052,
+    "galeKnot": 0.051,
+    "crescentBlades": 0.027,
+    "starbolt": 0.017,
+    "brambleCradle": 0.002
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 198
+    },
+    {
+     "reached": 198,
+     "won": 196
+    },
+    {
+     "reached": 196,
+     "won": 196
+    }
+   ]
+  },
+  {
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 34.645,
+   "turnsMin": 28,
+   "taps": 34.645,
+   "seconds": 158.579,
+   "lostIo": 100.29999999999961,
+   "lostKore": 100.29999999999961,
+   "blows": 100.29999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 3078,
+    "jestSparks": 3851
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.729,
+    "starbolt": 0.271
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "cards",
+   "n": 200,
+   "won": 182,
+   "fled": 0,
+   "lost": 18,
+   "timeout": 0,
+   "turns": 79.865,
+   "turnsMin": 48,
+   "taps": 79.865,
+   "seconds": 338.4799999999999,
+   "lostIo": 646.979,
+   "lostKore": 472.9230000000001,
+   "blows": 559.9509999999998,
+   "worst": 69.86990131578952,
+   "worstWon": 66.89000144592255,
+   "worstWonP10": 57.4953007518797,
+   "worstWonP90": 78.04981203007517,
+   "fell": 0.225,
+   "heals": 14.07,
+   "guards": 12.31,
+   "greats": 0.96,
+   "needHeal": 1,
+   "used": {
+    "starbolt": 1814,
+    "jestSparks": 5116,
+    "brambleCradle": 1722,
+    "blade": 3575,
+    "silverleafSalve": 2814,
+    "emberInHand": 740,
+    "sealedFate": 162,
+    "lunara": 30
+   },
+   "xp": 200,
+   "turnsWonMin": 76,
+   "work": {
+    "jestSparks": 0.449,
+    "emberInHand": 0.162,
+    "blade": 0.161,
+    "sealedFate": 0.103,
+    "starbolt": 0.077,
+    "brambleCradle": 0.03,
+    "lunara": 0.017
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 185
+    },
+    {
+     "reached": 185,
+     "won": 182
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 17.235,
+   "turnsMin": 13,
+   "taps": 17.235,
+   "seconds": 68.36199999999997,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 3447
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 16.91,
+   "turnsMin": 13,
+   "taps": 16.91,
+   "seconds": 81.46600000000007,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 2028,
+    "starbolt": 1354
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.721,
+    "starbolt": 0.279
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 17.075,
+   "turnsMin": 13,
+   "taps": 17.075,
+   "seconds": 79.89550000000004,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 1852,
+    "starbolt": 1066,
+    "blade": 497
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.764,
+    "starbolt": 0.236
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 89.035,
+   "turnsMin": 81,
+   "taps": 89.035,
+   "seconds": 370.1525000000001,
+   "lostIo": 529.4709999999998,
+   "lostKore": 330.144,
+   "blows": 429.8075,
+   "worst": 55.80554511278201,
+   "worstWon": 55.80554511278201,
+   "worstWonP10": 49.53007518796992,
+   "worstWonP90": 63.32236842105264,
+   "fell": 0,
+   "heals": 10.34,
+   "guards": 23.485,
+   "greats": 1.195,
+   "needHeal": 1,
+   "used": {
+    "crescentBlades": 3041,
+    "jestSparks": 3776,
+    "emberInHand": 2946,
+    "blade": 3986,
+    "silverleafSalve": 1163,
+    "brambleCradle": 1269,
+    "lunarMend": 905,
+    "mirage": 482,
+    "lunara": 125,
+    "sealedFate": 114
+   },
+   "xp": 200,
+   "turnsWonMin": 81,
+   "work": {
+    "jestSparks": 0.334,
+    "crescentBlades": 0.191,
+    "emberInHand": 0.169,
+    "blade": 0.168,
+    "lunara": 0.077,
+    "sealedFate": 0.05,
+    "brambleCradle": 0.012
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "random",
+   "n": 200,
+   "won": 9,
+   "fled": 0,
+   "lost": 191,
+   "timeout": 0,
+   "turns": 60.93,
+   "turnsMin": 14,
+   "taps": 60.93,
+   "seconds": 269.28400000000016,
+   "lostIo": 338.19049999999964,
+   "lostKore": 243.408,
+   "blows": 290.79925000000003,
+   "worst": 98.74718045112782,
+   "worstWon": 72.1595655806182,
+   "worstWonP10": 54.84022556390977,
+   "worstWonP90": 98.68421052631578,
+   "fell": 0.97,
+   "heals": 8.395,
+   "guards": 15.175,
+   "greats": 6.045,
+   "needHeal": 1,
+   "used": {
+    "undertow": 1535,
+    "lunarMend": 554,
+    "galeKnot": 1027,
+    "moonwell": 576,
+    "sealedFate": 754,
+    "mirage": 980,
+    "blade": 1596,
+    "lunara": 455,
+    "jestSparks": 1054,
+    "emberInHand": 1533,
+    "brambleCradle": 522,
+    "crescentBlades": 522,
+    "starbolt": 529,
+    "silverleafSalve": 549
+   },
+   "xp": 200,
+   "turnsWonMin": 107,
+   "work": {
+    "sealedFate": 0.298,
+    "undertow": 0.187,
+    "lunara": 0.136,
+    "jestSparks": 0.133,
+    "galeKnot": 0.106,
+    "blade": 0.043,
+    "crescentBlades": 0.04,
+    "starbolt": 0.029,
+    "emberInHand": 0.015,
+    "brambleCradle": 0.013
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 104
+    },
+    {
+     "reached": 104,
+     "won": 25
+    },
+    {
+     "reached": 25,
+     "won": 9
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 16.93,
+   "turnsMin": 13,
+   "taps": 16.93,
+   "seconds": 81.52950000000001,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 1341,
+    "jestSparks": 2045
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.724,
+    "starbolt": 0.276
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 189,
+   "fled": 0,
+   "lost": 11,
+   "timeout": 0,
+   "turns": 66.47,
+   "turnsMin": 46,
+   "taps": 66.47,
+   "seconds": 279.58900000000006,
+   "lostIo": 511.6375,
+   "lostKore": 361.0115000000002,
+   "blows": 436.3245000000001,
+   "worst": 66.23261278195493,
+   "worstWon": 64.2673151131798,
+   "worstWonP10": 56.766917293233085,
+   "worstWonP90": 67.69266917293234,
+   "fell": 0.15,
+   "heals": 11.1,
+   "guards": 10.96,
+   "greats": 0.945,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 4410,
+    "starbolt": 1751,
+    "blade": 2532,
+    "brambleCradle": 1436,
+    "silverleafSalve": 2220,
+    "emberInHand": 756,
+    "sealedFate": 134,
+    "lunara": 55
+   },
+   "xp": 200,
+   "turnsWonMin": 62,
+   "work": {
+    "jestSparks": 0.446,
+    "blade": 0.164,
+    "emberInHand": 0.164,
+    "sealedFate": 0.087,
+    "starbolt": 0.078,
+    "lunara": 0.036,
+    "brambleCradle": 0.025
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 189
+    },
+    {
+     "reached": 189,
+     "won": 189
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 17.125,
+   "turnsMin": 13,
+   "taps": 17.125,
+   "seconds": 68.2475,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 3425
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 16.77,
+   "turnsMin": 13,
+   "taps": 16.77,
+   "seconds": 81.10300000000002,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 1324,
+    "jestSparks": 2030
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.734,
+    "starbolt": 0.266
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 17.09,
+   "turnsMin": 13,
+   "taps": 17.09,
+   "seconds": 79.48950000000004,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 1198,
+    "jestSparks": 1630,
+    "blade": 590
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.75,
+    "starbolt": 0.25
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 200,
+   "fled": 0,
+   "lost": 0,
+   "timeout": 0,
+   "turns": 58.84,
+   "turnsMin": 52,
+   "taps": 58.84,
+   "seconds": 234.81049999999985,
+   "lostIo": 244.15949999999984,
+   "lostKore": 160.5465000000001,
+   "blows": 202.35299999999998,
+   "worst": 52.83975563909774,
+   "worstWon": 52.83975563909774,
+   "worstWonP10": 42.31203007518798,
+   "worstWonP90": 61.762218045112775,
+   "fell": 0,
+   "heals": 4.575,
+   "guards": 13.09,
+   "greats": 1,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 2690,
+    "rimebite": 2729,
+    "blade": 2616,
+    "emberInHand": 1719,
+    "lunarMend": 401,
+    "brambleCradle": 651,
+    "silverleafSalve": 514,
+    "mirage": 248,
+    "lunara": 83,
+    "sealedFate": 117
+   },
+   "xp": 200,
+   "turnsWonMin": 52,
+   "work": {
+    "jestSparks": 0.27,
+    "rimebite": 0.259,
+    "emberInHand": 0.169,
+    "blade": 0.169,
+    "sealedFate": 0.074,
+    "lunara": 0.053,
+    "brambleCradle": 0.006
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    },
+    {
+     "reached": 200,
+     "won": 200
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 4,
+   "fled": 0,
+   "lost": 196,
+   "timeout": 0,
+   "turns": 52.215,
+   "turnsMin": 14,
+   "taps": 52.215,
+   "seconds": 232.50999999999985,
+   "lostIo": 293.23249999999973,
+   "lostKore": 215.7330000000001,
+   "blows": 254.48275000000015,
+   "worst": 99.59938909774435,
+   "worstWon": 79.96945488721803,
+   "worstWonP10": 69.57236842105263,
+   "worstWonP90": 97.76785714285714,
+   "fell": 0.98,
+   "heals": 6.545,
+   "guards": 11.365,
+   "greats": 4.61,
+   "needHeal": 1,
+   "used": {
+    "emberInHand": 1117,
+    "jestSparks": 772,
+    "mirage": 703,
+    "brambleCradle": 453,
+    "lunarMend": 443,
+    "blade": 1189,
+    "undertow": 1162,
+    "sealedFate": 587,
+    "moonwell": 414,
+    "rimebite": 1164,
+    "starbolt": 436,
+    "galeKnot": 796,
+    "crescentBlades": 420,
+    "silverleafSalve": 452,
+    "lunara": 335
+   },
+   "xp": 200,
+   "turnsWonMin": 118,
+   "work": {
+    "rimebite": 0.212,
+    "sealedFate": 0.198,
+    "undertow": 0.155,
+    "lunara": 0.096,
+    "jestSparks": 0.092,
+    "blade": 0.09,
+    "galeKnot": 0.087,
+    "crescentBlades": 0.032,
+    "starbolt": 0.023,
+    "brambleCradle": 0.011,
+    "emberInHand": 0.005
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 76
+    },
+    {
+     "reached": 76,
+     "won": 11
+    },
+    {
+     "reached": 11,
+     "won": 4
+    }
+   ]
+  },
+  {
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 17.295,
+   "turnsMin": 13,
+   "taps": 17.295,
+   "seconds": 82.318,
+   "lostIo": 100.09999999999995,
+   "lostKore": 101.00000000000001,
+   "blows": 100.54999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 2001,
+    "starbolt": 1458
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.734,
+    "starbolt": 0.266
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "cards",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 54.155,
+   "turnsMin": 12,
+   "taps": 54.155,
+   "seconds": 279.35099999999994,
+   "lostIo": 1332.89,
+   "lostKore": 451.7229999999999,
+   "blows": 892.3065000000003,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 20.025,
+   "guards": 9.135,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 3480,
+    "starbolt": 665,
+    "silverleafSalve": 4005,
+    "brambleCradle": 1827,
+    "blade": 854
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.788,
+    "brambleCradle": 0.146,
+    "starbolt": 0.066,
+    "blade": 0
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 142
+    },
+    {
+     "reached": 142,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 9.24,
+   "turnsMin": 7,
+   "taps": 9.24,
+   "seconds": 38.678,
+   "lostIo": 100.07599999999995,
+   "lostKore": 100.03099999999996,
+   "blows": 100.0534999999998,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 1848
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 9.305,
+   "turnsMin": 7,
+   "taps": 9.305,
+   "seconds": 46.21299999999999,
+   "lostIo": 100.08149999999998,
+   "lostKore": 100.03149999999998,
+   "blows": 100.05649999999977,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 880,
+    "jestSparks": 981
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.729,
+    "starbolt": 0.271
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 8.63,
+   "turnsMin": 7,
+   "taps": 8.63,
+   "seconds": 41.61599999999998,
+   "lostIo": 100.08049999999996,
+   "lostKore": 100.02700000000004,
+   "blows": 100.05374999999982,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 832,
+    "starbolt": 688,
+    "blade": 206
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.729,
+    "starbolt": 0.271
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "careful",
+   "n": 200,
+   "won": 110,
+   "fled": 0,
+   "lost": 87,
+   "timeout": 3,
+   "turns": 127.95,
+   "turnsMin": 13,
+   "taps": 127.95,
+   "seconds": 563.698,
+   "lostIo": 1650.5594999999998,
+   "lostKore": 971.4575000000004,
+   "blows": 1311.0085000000001,
+   "worst": 85.89006109022561,
+   "worstWon": 74.62559808612441,
+   "worstWonP10": 63.369360902255636,
+   "worstWonP90": 83.95206766917293,
+   "fell": 0.535,
+   "heals": 32.12,
+   "guards": 40.425,
+   "greats": 0.55,
+   "needHeal": 1,
+   "used": {
+    "crescentBlades": 2386,
+    "jestSparks": 5564,
+    "emberInHand": 3975,
+    "brambleCradle": 2494,
+    "mirage": 1616,
+    "lunarMend": 2724,
+    "silverleafSalve": 3701,
+    "blade": 3020,
+    "sealedFate": 110
+   },
+   "xp": 200,
+   "turnsWonMin": 130,
+   "work": {
+    "jestSparks": 0.489,
+    "crescentBlades": 0.142,
+    "emberInHand": 0.139,
+    "blade": 0.117,
+    "sealedFate": 0.066,
+    "brambleCradle": 0.048
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 190
+    },
+    {
+     "reached": 190,
+     "won": 173
+    },
+    {
+     "reached": 173,
+     "won": 110
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "random",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 19.23,
+   "turnsMin": 8,
+   "taps": 19.23,
+   "seconds": 90.88799999999998,
+   "lostIo": 191.68149999999991,
+   "lostKore": 150.4465000000001,
+   "blows": 171.06400000000002,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 2.565,
+   "guards": 4.995,
+   "greats": 1.915,
+   "needHeal": null,
+   "used": {
+    "sealedFate": 250,
+    "brambleCradle": 167,
+    "jestSparks": 322,
+    "crescentBlades": 169,
+    "emberInHand": 512,
+    "silverleafSalve": 175,
+    "undertow": 492,
+    "moonwell": 178,
+    "starbolt": 176,
+    "blade": 468,
+    "mirage": 320,
+    "lunara": 133,
+    "galeKnot": 324,
+    "lunarMend": 160
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "sealedFate": 0.341,
+    "lunara": 0.172,
+    "undertow": 0.167,
+    "jestSparks": 0.112,
+    "galeKnot": 0.095,
+    "crescentBlades": 0.044,
+    "blade": 0.03,
+    "starbolt": 0.025,
+    "brambleCradle": 0.016
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 9.34,
+   "turnsMin": 8,
+   "taps": 9.34,
+   "seconds": 46.23199999999999,
+   "lostIo": 100.07749999999993,
+   "lostKore": 100.02099999999997,
+   "blows": 100.04924999999974,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 1012,
+    "starbolt": 856
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.736,
+    "starbolt": 0.264
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 1,
+   "fled": 0,
+   "lost": 199,
+   "timeout": 0,
+   "turns": 55.245,
+   "turnsMin": 12,
+   "taps": 55.245,
+   "seconds": 288.7675000000001,
+   "lostIo": 1422.2274999999995,
+   "lostKore": 443.12499999999994,
+   "blows": 932.6762499999994,
+   "worst": 99.99776785714286,
+   "worstWon": 99.55357142857143,
+   "worstWonP10": 99.55357142857143,
+   "worstWonP90": 99.55357142857143,
+   "fell": 1,
+   "heals": 20.945,
+   "guards": 9.76,
+   "greats": 0.005,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 3314,
+    "starbolt": 688,
+    "brambleCradle": 1948,
+    "silverleafSalve": 4189,
+    "blade": 905,
+    "emberInHand": 4,
+    "sealedFate": 1
+   },
+   "xp": 200,
+   "turnsWonMin": 140,
+   "work": {
+    "jestSparks": 0.776,
+    "brambleCradle": 0.145,
+    "starbolt": 0.074,
+    "blade": 0.002,
+    "emberInHand": 0.002,
+    "sealedFate": 0.001
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 152
+    },
+    {
+     "reached": 152,
+     "won": 1
+    },
+    {
+     "reached": 1,
+     "won": 1
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 9.13,
+   "turnsMin": 7,
+   "taps": 9.13,
+   "seconds": 38.52600000000001,
+   "lostIo": 100.06899999999996,
+   "lostKore": 100.0245,
+   "blows": 100.0467499999998,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 1826
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 9.17,
+   "turnsMin": 7,
+   "taps": 9.17,
+   "seconds": 45.92299999999998,
+   "lostIo": 100.07599999999995,
+   "lostKore": 100.03299999999999,
+   "blows": 100.05449999999982,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 970,
+    "starbolt": 864
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.773,
+    "starbolt": 0.227
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 8.495,
+   "turnsMin": 7,
+   "taps": 8.495,
+   "seconds": 41.62250000000002,
+   "lostIo": 100.07599999999995,
+   "lostKore": 100.02349999999998,
+   "blows": 100.04974999999976,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 789,
+    "starbolt": 705,
+    "blade": 205
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.74,
+    "starbolt": 0.26
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 134,
+   "fled": 0,
+   "lost": 66,
+   "timeout": 0,
+   "turns": 94.02,
+   "turnsMin": 13,
+   "taps": 94.02,
+   "seconds": 404.1534999999999,
+   "lostIo": 1047.9385,
+   "lostKore": 652.1840000000003,
+   "blows": 850.0612499999994,
+   "worst": 85.23106203007522,
+   "worstWon": 77.95680900011229,
+   "worstWonP10": 63.369360902255636,
+   "worstWonP90": 98.35526315789474,
+   "fell": 0.515,
+   "heals": 20.135,
+   "guards": 26.785,
+   "greats": 0.67,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 4474,
+    "rimebite": 2383,
+    "emberInHand": 2803,
+    "blade": 2429,
+    "mirage": 1082,
+    "silverleafSalve": 2339,
+    "brambleCradle": 1472,
+    "lunarMend": 1688,
+    "sealedFate": 119,
+    "lunara": 15
+   },
+   "xp": 200,
+   "turnsWonMin": 84,
+   "work": {
+    "jestSparks": 0.407,
+    "rimebite": 0.217,
+    "emberInHand": 0.141,
+    "blade": 0.135,
+    "sealedFate": 0.067,
+    "brambleCradle": 0.025,
+    "lunara": 0.008
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 196
+    },
+    {
+     "reached": 196,
+     "won": 189
+    },
+    {
+     "reached": 189,
+     "won": 134
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 18.43,
+   "turnsMin": 7,
+   "taps": 18.43,
+   "seconds": 87.10649999999998,
+   "lostIo": 178.9764999999999,
+   "lostKore": 137.22850000000005,
+   "blows": 158.10250000000002,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 2.17,
+   "guards": 4.32,
+   "greats": 1.745,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 254,
+    "lunara": 135,
+    "starbolt": 135,
+    "galeKnot": 246,
+    "silverleafSalve": 127,
+    "rimebite": 423,
+    "crescentBlades": 140,
+    "undertow": 424,
+    "sealedFate": 214,
+    "brambleCradle": 149,
+    "mirage": 309,
+    "moonwell": 146,
+    "lunarMend": 161,
+    "emberInHand": 406,
+    "blade": 417
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "rimebite": 0.24,
+    "sealedFate": 0.171,
+    "undertow": 0.143,
+    "lunara": 0.131,
+    "jestSparks": 0.089,
+    "galeKnot": 0.085,
+    "blade": 0.069,
+    "crescentBlades": 0.038,
+    "starbolt": 0.021,
+    "brambleCradle": 0.012
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 1
+    },
+    {
+     "reached": 1,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 9.325,
+   "turnsMin": 7,
+   "taps": 9.325,
+   "seconds": 46.296500000000016,
+   "lostIo": 100.07449999999996,
+   "lostKore": 100.02349999999998,
+   "blows": 100.0489999999998,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 854,
+    "jestSparks": 1011
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.767,
+    "starbolt": 0.233
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "cards",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 10.34,
+   "turnsMin": 8,
+   "taps": 10.34,
+   "seconds": 50.02049999999999,
+   "lostIo": 185.55800000000016,
+   "lostKore": 166.58599999999956,
+   "blows": 176.07200000000023,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 1.84,
+   "guards": 1.59,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 1020,
+    "starbolt": 203,
+    "silverleafSalve": 368,
+    "brambleCradle": 318,
+    "blade": 159
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.828,
+    "brambleCradle": 0.098,
+    "starbolt": 0.074
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 7.04,
+   "turnsMin": 6,
+   "taps": 7.04,
+   "seconds": 31.357999999999983,
+   "lostIo": 100.243,
+   "lostKore": 100,
+   "blows": 100.12150000000013,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 1408
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 7.1,
+   "turnsMin": 6,
+   "taps": 7.1,
+   "seconds": 37.33599999999997,
+   "lostIo": 100.25650000000002,
+   "lostKore": 100,
+   "blows": 100.1282500000001,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 677,
+    "jestSparks": 743
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.747,
+    "starbolt": 0.253
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 7.025,
+   "turnsMin": 6,
+   "taps": 7.025,
+   "seconds": 36.59700000000001,
+   "lostIo": 100.22949999999997,
+   "lostKore": 100,
+   "blows": 100.1147500000001,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 749,
+    "starbolt": 622,
+    "blade": 34
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.751,
+    "starbolt": 0.249
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "careful",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 75.01,
+   "turnsMin": 14,
+   "taps": 75.01,
+   "seconds": 335.4024999999997,
+   "lostIo": 1296.3530000000005,
+   "lostKore": 829.5815000000007,
+   "blows": 1062.9672499999988,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 24.84,
+   "guards": 18.92,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "crescentBlades": 862,
+    "jestSparks": 4345,
+    "silverleafSalve": 2838,
+    "lunarMend": 2130,
+    "emberInHand": 1829,
+    "blade": 1043,
+    "brambleCradle": 801,
+    "mirage": 1154
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.777,
+    "crescentBlades": 0.102,
+    "emberInHand": 0.063,
+    "brambleCradle": 0.041,
+    "blade": 0.017
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 115
+    },
+    {
+     "reached": 115,
+     "won": 40
+    },
+    {
+     "reached": 40,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "random",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 11.02,
+   "turnsMin": 6,
+   "taps": 11.02,
+   "seconds": 54.001999999999974,
+   "lostIo": 143.2515000000001,
+   "lostKore": 125.752,
+   "blows": 134.50175000000002,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 1.4,
+   "guards": 2.785,
+   "greats": 1.215,
+   "needHeal": null,
+   "used": {
+    "sealedFate": 151,
+    "starbolt": 108,
+    "jestSparks": 167,
+    "moonwell": 91,
+    "mirage": 204,
+    "galeKnot": 184,
+    "silverleafSalve": 97,
+    "crescentBlades": 78,
+    "emberInHand": 269,
+    "undertow": 283,
+    "blade": 304,
+    "lunara": 92,
+    "brambleCradle": 84,
+    "lunarMend": 92
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "sealedFate": 0.366,
+    "lunara": 0.211,
+    "undertow": 0.136,
+    "jestSparks": 0.103,
+    "galeKnot": 0.083,
+    "blade": 0.029,
+    "crescentBlades": 0.028,
+    "starbolt": 0.027,
+    "brambleCradle": 0.017
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 6.92,
+   "turnsMin": 6,
+   "taps": 6.92,
+   "seconds": 36.288999999999994,
+   "lostIo": 100.198,
+   "lostKore": 100,
+   "blows": 100.09900000000007,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 628,
+    "jestSparks": 756
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.762,
+    "starbolt": 0.238
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "cards",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 10.77,
+   "turnsMin": 8,
+   "taps": 10.77,
+   "seconds": 51.62900000000001,
+   "lostIo": 186.30150000000032,
+   "lostKore": 172.6859999999997,
+   "blows": 179.4937499999999,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 1.915,
+   "guards": 1.7,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 201,
+    "jestSparks": 1019,
+    "brambleCradle": 340,
+    "silverleafSalve": 383,
+    "blade": 211
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.846,
+    "brambleCradle": 0.081,
+    "starbolt": 0.073
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 7.01,
+   "turnsMin": 6,
+   "taps": 7.01,
+   "seconds": 31.3,
+   "lostIo": 100.23400000000004,
+   "lostKore": 100,
+   "blows": 100.11700000000012,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 1402
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 6.88,
+   "turnsMin": 6,
+   "taps": 6.88,
+   "seconds": 36.24299999999998,
+   "lostIo": 100.198,
+   "lostKore": 100,
+   "blows": 100.09900000000007,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 756,
+    "starbolt": 620
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.766,
+    "starbolt": 0.234
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 6.88,
+   "turnsMin": 6,
+   "taps": 6.88,
+   "seconds": 36.468499999999985,
+   "lostIo": 100.2925,
+   "lostKore": 100,
+   "blows": 100.14625000000012,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 726,
+    "starbolt": 570,
+    "blade": 80
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.755,
+    "starbolt": 0.245
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "careful",
+   "n": 200,
+   "won": 9,
+   "fled": 0,
+   "lost": 191,
+   "timeout": 0,
+   "turns": 85.05,
+   "turnsMin": 14,
+   "taps": 85.05,
+   "seconds": 375.672,
+   "lostIo": 1505.3954999999999,
+   "lostKore": 996.6955,
+   "blows": 1251.0455000000002,
+   "worst": 98.8483082706767,
+   "worstWon": 74.40685045948203,
+   "worstWonP10": 69.03195488721803,
+   "worstWonP90": 82.96522556390977,
+   "fell": 0.98,
+   "heals": 29.965,
+   "guards": 16.855,
+   "greats": 0.045,
+   "needHeal": 1,
+   "used": {
+    "jestSparks": 5277,
+    "rimebite": 891,
+    "mirage": 810,
+    "silverleafSalve": 3240,
+    "emberInHand": 1799,
+    "brambleCradle": 762,
+    "blade": 1469,
+    "lunarMend": 2753,
+    "sealedFate": 9
+   },
+   "xp": 200,
+   "turnsWonMin": 115,
+   "work": {
+    "jestSparks": 0.717,
+    "rimebite": 0.122,
+    "emberInHand": 0.084,
+    "blade": 0.044,
+    "brambleCradle": 0.025,
+    "sealedFate": 0.007
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 165
+    },
+    {
+     "reached": 165,
+     "won": 78
+    },
+    {
+     "reached": 78,
+     "won": 9
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "random",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 11.45,
+   "turnsMin": 6,
+   "taps": 11.45,
+   "seconds": 56.31699999999997,
+   "lostIo": 138.025,
+   "lostKore": 124.06499999999998,
+   "blows": 131.045,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 1.34,
+   "guards": 2.81,
+   "greats": 1.055,
+   "needHeal": null,
+   "used": {
+    "lunarMend": 77,
+    "undertow": 255,
+    "blade": 252,
+    "sealedFate": 142,
+    "galeKnot": 185,
+    "mirage": 204,
+    "rimebite": 233,
+    "brambleCradle": 83,
+    "crescentBlades": 90,
+    "starbolt": 76,
+    "lunara": 69,
+    "jestSparks": 158,
+    "moonwell": 89,
+    "emberInHand": 275,
+    "silverleafSalve": 102
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "sealedFate": 0.273,
+    "rimebite": 0.187,
+    "lunara": 0.128,
+    "undertow": 0.125,
+    "jestSparks": 0.085,
+    "galeKnot": 0.079,
+    "blade": 0.063,
+    "crescentBlades": 0.032,
+    "starbolt": 0.018,
+    "brambleCradle": 0.011
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 7.095,
+   "turnsMin": 6,
+   "taps": 7.095,
+   "seconds": 37.26949999999999,
+   "lostIo": 100.25200000000001,
+   "lostKore": 100,
+   "blows": 100.12600000000013,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "starbolt": 675,
+    "jestSparks": 744
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.758,
+    "starbolt": 0.242
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    },
+    {
+     "reached": 0,
+     "won": 0
+    }
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "id": "snarls-safe-1",
+   "words": "One snarl (level 15): the card-follower and the careful player always win, at worst 2 to 20% down.",
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 6.240131578947401
+   }
+  },
+  {
+   "id": "snarls-safe-1",
+   "words": "One snarl (level 15): the card-follower and the careful player always win, at worst 2 to 20% down.",
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 6.507636278195522
+   }
+  },
+  {
+   "id": "snarls-safe",
+   "words": "Two snarls: always won, 10 to 35% down.",
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 22.71698778195489
+   }
+  },
+  {
+   "id": "snarls-safe",
+   "words": "Two snarls: always won, 10 to 35% down.",
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 20.049812030075206
+   }
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "Three snarls: always won, 20 to 50% down.",
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 48.666588345864696
+   }
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "Three snarls: always won, 20 to 50% down.",
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 34.70641447368422
+   }
+  },
+  {
+   "id": "wraith-safe",
+   "words": "A rime wraith by the bridges (the hardest random fight): the card-follower and the careful player win at least 19 in 20, at worst 20 to 60% down.",
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 57.611842105263214
+   }
+  },
+  {
+   "id": "wraith-safe",
+   "words": "A rime wraith by the bridges (the hardest random fight): the card-follower and the careful player win at least 19 in 20, at worst 20 to 60% down.",
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 33.572838345864646
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "snarl1",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "snarl2",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "snarl3",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with everything the peaks give: the card-follower and the careful player always win (the reward for exploring).",
+   "fight": "wraith",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "wraith-random",
+   "words": "A rime wraith on arrival: the random tapper wins under half (it runs, or the wraith's threads outlast it).",
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.03
+   }
+  },
+  {
+   "id": "wraith-onespell",
+   "words": "A rime wraith: the one-spell player (who never cuts a frayed thread) does not win.",
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fight": "snarl1",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fight": "snarl2",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fight": "snarl3",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fight": "wraith",
+   "kit": "A15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "easy-safe",
+   "words": "Gate 3 on Easy (all three fights in a row): the careful player always wins, at worst about 15 to 60% down.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 41.138228383458646
+   }
+  },
+  {
+   "id": "easy-safe",
+   "words": "Gate 3 on Easy (all three fights in a row): the careful player always wins, at worst about 15 to 60% down.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 20.868679511278206
+   }
+  },
+  {
+   "id": "easy-cards",
+   "words": "Gate 3 on Easy: the card-follower nearly always wins (at least 19 in 20), at worst about 25 to 70% down.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 51.04621710526319
+   }
+  },
+  {
+   "id": "easy-cards",
+   "words": "Gate 3 on Easy: the card-follower nearly always wins (at least 19 in 20), at worst about 25 to 70% down.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 51.07055921052629
+   }
+  },
+  {
+   "id": "easy-careless",
+   "words": "Gate 3 on Easy: the player who never heals wins most of the time.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.765
+   }
+  },
+  {
+   "id": "easy-careless",
+   "words": "Gate 3 on Easy: the player who never heals wins most of the time.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1
+   }
+  },
+  {
+   "id": "medium-careful",
+   "words": "Gate 3 on Medium: the careful player wins at least 9 in 10, at worst about 45 to 75% down.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 55.80554511278201
+   }
+  },
+  {
+   "id": "medium-careful",
+   "words": "Gate 3 on Medium: the careful player wins at least 9 in 10, at worst about 45 to 75% down.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 1,
+    "worst": 52.83975563909774
+   }
+  },
+  {
+   "id": "medium-cards",
+   "words": "Gate 3 on Medium: the card-follower wins at least about 3 in 5.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.91
+   }
+  },
+  {
+   "id": "medium-cards",
+   "words": "Gate 3 on Medium: the card-follower wins at least about 3 in 5.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.945
+   }
+  },
+  {
+   "id": "medium-careless",
+   "words": "Gate 3 on Medium: the player who never heals mostly loses.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "medium-random",
+   "words": "Gate 3 on Medium: the random tapper wins less than about 1 in 4.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.045
+   }
+  },
+  {
+   "id": "medium-random",
+   "words": "Gate 3 on Medium: the random tapper wins less than about 1 in 4.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.02
+   }
+  },
+  {
+   "id": "hard-careful",
+   "words": "Gate 3 on Hard: a real test: the careful player wins about 2 in 5 to 4 in 5 with the least kit.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.55
+   }
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(with everything the peaks give, at least half)",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.67
+   }
+  },
+  {
+   "id": "hard-cards",
+   "words": "Gate 3 on Hard: the card-follower wins under half.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "hard-cards",
+   "words": "Gate 3 on Hard: the card-follower wins under half.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.005
+   }
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 3 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 3 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 3 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 3 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-best",
+   "words": "Gate 3 on Crazy, everything the peaks give: the careful player wins rarely, about 1 to 8 in 100 (bosses.json crazyGrowth, land 8: 3.5 in 100).",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0.045
+   }
+  },
+  {
+   "id": "crazy-least",
+   "words": "Gate 3 on Crazy, the least kit: the careful player wins under 5 in 100.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "crazy-others",
+   "words": "Gate 3 on Crazy: every other tester essentially never wins.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 3, every setting: the Blade masher never wins (the Orrery's rings and heart barely feel a blade).",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 3, every setting: the one-spell player and the runner never win (a frayed thread wants a Blade; the rings want Ember-in-Hand; the heart a great ritual).",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "win": 0
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 55
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 48
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 62
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 87
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 46
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 41
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 39
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 91
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-easy",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 76
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 81
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 107
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 62
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 52
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 118
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-medium",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 130
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 140
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 84
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-hard",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "R15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "masher",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "oneSpell",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "careless",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "careful",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 115
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 3, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fight": "gate-crazy",
+   "kit": "F15",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  }
+ ],
+ "spells": [
+  {
+   "kit": "A15",
+   "who": "io",
+   "id": "starbolt",
+   "name": "Starbolt",
+   "element": "Moon",
+   "snarlFrost": 73,
+   "rimeWraith": 60,
+   "rimeOrrery": 59
+  },
+  {
+   "kit": "A15",
+   "who": "io",
+   "id": "crescentBlades",
+   "name": "Crescent Blades",
+   "element": "Moon",
+   "snarlFrost": 110,
+   "rimeWraith": 97,
+   "rimeOrrery": 98
+  },
+  {
+   "kit": "A15",
+   "who": "io",
+   "id": "undertow",
+   "name": "Undertow",
+   "element": "Tide",
+   "snarlFrost": 96,
+   "rimeWraith": 83,
+   "rimeOrrery": 83
+  },
+  {
+   "kit": "A15",
+   "who": "io",
+   "id": "lunara",
+   "name": "Lunara's Answer",
+   "element": "Moon",
+   "snarlFrost": 941,
+   "rimeWraith": 913,
+   "rimeOrrery": 928
+  },
+  {
+   "kit": "A15",
+   "who": "kore",
+   "id": "jestSparks",
+   "name": "Jest Sparks",
+   "element": "Hollow",
+   "snarlFrost": 221,
+   "rimeWraith": 148,
+   "rimeOrrery": 149
+  },
+  {
+   "kit": "A15",
+   "who": "kore",
+   "id": "galeKnot",
+   "name": "Gale Knot",
+   "element": "Gale",
+   "snarlFrost": 146,
+   "rimeWraith": 122,
+   "rimeOrrery": 123
+  },
+  {
+   "kit": "A15",
+   "who": "kore",
+   "id": "undertow",
+   "name": "Undertow",
+   "element": "Tide",
+   "snarlFrost": 197,
+   "rimeWraith": 171,
+   "rimeOrrery": 170
+  },
+  {
+   "kit": "A15",
+   "who": "kore",
+   "id": "sealedFate",
+   "name": "Sealed Fate",
+   "element": "Hollow",
+   "snarlFrost": 1528,
+   "rimeWraith": 1521,
+   "rimeOrrery": 1512
+  },
+  {
+   "kit": "R15",
+   "who": "io",
+   "id": "starbolt",
+   "name": "Starbolt",
+   "element": "Moon",
+   "snarlFrost": 72,
+   "rimeWraith": 60,
+   "rimeOrrery": 59
+  },
+  {
+   "kit": "R15",
+   "who": "io",
+   "id": "crescentBlades",
+   "name": "Crescent Blades",
+   "element": "Moon",
+   "snarlFrost": 106,
+   "rimeWraith": 97,
+   "rimeOrrery": 95
+  },
+  {
+   "kit": "R15",
+   "who": "io",
+   "id": "undertow",
+   "name": "Undertow",
+   "element": "Tide",
+   "snarlFrost": 96,
+   "rimeWraith": 83,
+   "rimeOrrery": 83
+  },
+  {
+   "kit": "R15",
+   "who": "io",
+   "id": "lunara",
+   "name": "Lunara's Answer",
+   "element": "Moon",
+   "snarlFrost": 956,
+   "rimeWraith": 929,
+   "rimeOrrery": 919
+  },
+  {
+   "kit": "R15",
+   "who": "kore",
+   "id": "jestSparks",
+   "name": "Jest Sparks",
+   "element": "Hollow",
+   "snarlFrost": 219,
+   "rimeWraith": 150,
+   "rimeOrrery": 147
+  },
+  {
+   "kit": "R15",
+   "who": "kore",
+   "id": "galeKnot",
+   "name": "Gale Knot",
+   "element": "Gale",
+   "snarlFrost": 146,
+   "rimeWraith": 121,
+   "rimeOrrery": 124
+  },
+  {
+   "kit": "R15",
+   "who": "kore",
+   "id": "undertow",
+   "name": "Undertow",
+   "element": "Tide",
+   "snarlFrost": 198,
+   "rimeWraith": 174,
+   "rimeOrrery": 172
+  },
+  {
+   "kit": "R15",
+   "who": "kore",
+   "id": "sealedFate",
+   "name": "Sealed Fate",
+   "element": "Hollow",
+   "snarlFrost": 1526,
+   "rimeWraith": 1510,
+   "rimeOrrery": 1504
+  },
+  {
+   "kit": "F15",
+   "who": "io",
+   "id": "starbolt",
+   "name": "Starbolt",
+   "element": "Moon",
+   "snarlFrost": 81,
+   "rimeWraith": 67,
+   "rimeOrrery": 67
+  },
+  {
+   "kit": "F15",
+   "who": "io",
+   "id": "crescentBlades",
+   "name": "Crescent Blades",
+   "element": "Moon",
+   "snarlFrost": 121,
+   "rimeWraith": 107,
+   "rimeOrrery": 107
+  },
+  {
+   "kit": "F15",
+   "who": "io",
+   "id": "rimebite",
+   "name": "Rimebite",
+   "element": "Tide",
+   "snarlFrost": 176,
+   "rimeWraith": 159,
+   "rimeOrrery": 162
+  },
+  {
+   "kit": "F15",
+   "who": "io",
+   "id": "undertow",
+   "name": "Undertow",
+   "element": "Tide",
+   "snarlFrost": 107,
+   "rimeWraith": 95,
+   "rimeOrrery": 96
+  },
+  {
+   "kit": "F15",
+   "who": "io",
+   "id": "lunara",
+   "name": "Lunara's Answer",
+   "element": "Moon",
+   "snarlFrost": 1048,
+   "rimeWraith": 1028,
+   "rimeOrrery": 1042
+  },
+  {
+   "kit": "F15",
+   "who": "kore",
+   "id": "jestSparks",
+   "name": "Jest Sparks",
+   "element": "Hollow",
+   "snarlFrost": 249,
+   "rimeWraith": 169,
+   "rimeOrrery": 166
+  },
+  {
+   "kit": "F15",
+   "who": "kore",
+   "id": "galeKnot",
+   "name": "Gale Knot",
+   "element": "Gale",
+   "snarlFrost": 171,
+   "rimeWraith": 137,
+   "rimeOrrery": 139
+  },
+  {
+   "kit": "F15",
+   "who": "kore",
+   "id": "rimebite",
+   "name": "Rimebite",
+   "element": "Tide",
+   "snarlFrost": 365,
+   "rimeWraith": 332,
+   "rimeOrrery": 336
+  },
+  {
+   "kit": "F15",
+   "who": "kore",
+   "id": "undertow",
+   "name": "Undertow",
+   "element": "Tide",
+   "snarlFrost": 224,
+   "rimeWraith": 195,
+   "rimeOrrery": 195
+  },
+  {
+   "kit": "F15",
+   "who": "kore",
+   "id": "sealedFate",
+   "name": "Sealed Fate",
+   "element": "Hollow",
+   "snarlFrost": 1750,
+   "rimeWraith": 1758,
+   "rimeOrrery": 1740
+  }
+ ]
+}

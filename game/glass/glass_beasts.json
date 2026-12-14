@@ -1,0 +1,213 @@
+{
+ "_about": "The Glass Desert, step 4 (Dec 14, 2026): the desert's animals, calmed in real time, never killed (glass_beasts.js). Eleven Altars' own chapter code does the moving and lunging unchanged (game/src/chapter/beasts.js); Eleven Altars has no chapter for the desert, so how each kind moves and fights ('kinds', the shape of its KINDS) and where they live ('spots') are this file's, from the catalog's words for each animal (creatures2/catalog.js, the Glass Desert rows). Every number not marked otherwise is Mirrormere's (mere_beasts.json). All of them PROPOSALS.",
+ "keys": [
+  "fennec",
+  "oryx",
+  "viper",
+  "scorpion",
+  "desertmoth",
+  "sounding"
+ ],
+ "kinds": {
+  "fennec": {
+   "name": "fennec fox",
+   "R": 0.16,
+   "L": 0.3,
+   "top": 0.32,
+   "walk": 1.6,
+   "run": 8.0,
+   "sight": 30,
+   "fov": 2.8,
+   "reach": 2.0,
+   "windup": 0.32,
+   "dash": 13,
+   "dashT": 0.3,
+   "dmg": 12,
+   "curse": 70,
+   "ground": "land"
+  },
+  "oryx": {
+   "name": "oryx",
+   "R": 0.5,
+   "L": 1.05,
+   "top": 1.7,
+   "walk": 1.7,
+   "run": 8.6,
+   "sight": 38,
+   "fov": 2.2,
+   "reach": 3.4,
+   "windup": 0.6,
+   "dash": 14,
+   "dashT": 0.5,
+   "dmg": 20,
+   "curse": 160,
+   "ground": "land"
+  },
+  "viper": {
+   "name": "sand viper",
+   "R": 0.12,
+   "L": 0.4,
+   "top": 0.12,
+   "walk": 0.9,
+   "run": 4.5,
+   "sight": 16,
+   "fov": 3.0,
+   "reach": 2.6,
+   "windup": 0.5,
+   "dash": 12,
+   "dashT": 0.22,
+   "dmg": 16,
+   "curse": 80,
+   "ground": "land"
+  },
+  "scorpion": {
+   "name": "glass scorpion",
+   "R": 0.3,
+   "L": 0.45,
+   "top": 0.35,
+   "walk": 1.2,
+   "run": 5.5,
+   "sight": 22,
+   "fov": 2.6,
+   "reach": 2.2,
+   "windup": 0.5,
+   "dash": 10,
+   "dashT": 0.3,
+   "dmg": 16,
+   "curse": 90,
+   "ground": "land"
+  },
+  "desertmoth": {
+   "name": "desert moth",
+   "R": 0.15,
+   "L": 0.25,
+   "top": 0.1,
+   "walk": 2.8,
+   "run": 7.6,
+   "sight": 28,
+   "fov": 3.6,
+   "reach": 5,
+   "windup": 0.4,
+   "dash": 13,
+   "dashT": 0.45,
+   "dmg": 9,
+   "curse": 45,
+   "ground": "fly"
+  },
+  "sounding": {
+   "name": "Old Sounding, the sand whale",
+   "great": true,
+   "R": 2.6,
+   "L": 8.0,
+   "top": 2.6,
+   "walk": 1.5,
+   "run": 4.6,
+   "sight": 52,
+   "fov": 3.0,
+   "reach": 9.5,
+   "windup": 1.0,
+   "dash": 7,
+   "dashT": 0.5,
+   "dmg": 26,
+   "curse": 1100,
+   "ground": "land",
+   "leash": 40,
+   "freedLine": "Old Sounding rises, rolls to show a long pale flipper and waves it, and sounds once."
+  }
+ },
+ "_kinds": "Eleven Altars' KINDS shape (R, L: its body's half width and half length; top: its height; walk, run: m/s; sight, fov; reach, windup, dash, dashT: its lunge; dmg: a lunge's blow through the rules; curse: how much calming it takes). Sizes from the catalog (the fennec 0.2 m tall, the oryx's 1.35 m at the shoulder, the viper 62 cm, the scorpion 45 cm long at 1.8 times, the moth 0.9 m across, Old Sounding 19 m long). The curse is the desert's foes row (glass_tables.json): the catalog's 'one small spell' (fennec, moth), 'one or two spells' (viper, scorpion), 'dodge, then calm it' (oryx). Chapter X: a little harder than Bogmire's (its blows 13, here 9 to 20). Old Sounding 'never hurt', calmed only, as Stillwater (Christopher's brief: calmed-not-fought where the lore says).",
+ "spots": {
+  "fennec": 6,
+  "fennecPhone": 4,
+  "oryx": 4,
+  "oryxPhone": 3,
+  "viper": 4,
+  "scorpion": 4,
+  "moths": 2,
+  "mothsEach": 3,
+  "mothsEachPhone": 2,
+  "calm": 2,
+  "open": {
+   "inside": 90,
+   "apart": 14,
+   "keep": {
+    "town": 40,
+    "oasis": 36,
+    "burn": 12,
+    "fields": 6,
+    "buried": 16,
+    "landing": 30,
+    "camp": 14
+   },
+   "townLevel": 30,
+   "oasisLevel": 13,
+   "_level": "glass_layout.js's TOWN.level and OASIS.level (the ground made level round the town and the oasis), copied here; keep in step"
+  },
+  "sounding": {
+   "inside": 120,
+   "from": 60
+  },
+  "seed": 1918,
+  "_spots": "Eleven Altars' desert has no placing of its own (no chapter for it), so: fennecs on open sand anywhere (6, 4 on a phone); a herd of oryx (4, 3 on a phone) at the edge of the glass fields toward the oasis (catalog: 'grazing the dry grass at the edge of the glass'); vipers round the caravan town's ruins (4); glass scorpions round the Old Burn (4); two swarms of desert moths (3 each, 2 on a phone) at the glass fields (catalog: 'settling on a glass dune'); two calm ones near the landing (a fennec, an oryx); Old Sounding in the open dunes farthest from every place (catalog: 'Sounding at night'; the desert's dusk counts as its night, a call he can overrule). None nearer the wall of sandstorm than 90 m (Old Sounding 120), none inside the places ('keep', metres past each place's own size), all at least 14 m apart; one fixed dice (seed) so they are where they were after a reload."
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "sandglass": {
+  "_sandglass": "Sandglass in the world (glass_cast.js worldPace): every animal moves at a third while it lasts (catalog, Old Sounding: 'slow it with Sandglass'; the spell's lore: 'for a heartbeat the world slows')."
+ },
+ "sounding": {
+  "xpTimes": 3,
+  "near": 70,
+  "_sounding": "Old Sounding calmed: 3 times calmBeast (Mirrormere's Stillwater gives 3, mere_beasts.json queen). Its line when they first come within 70 m is the catalog's own words."
+ },
+ "stay": true
+}

@@ -47,7 +47,7 @@ check('arrival: level 11 with the rules\' XP, loads with no problems', st0.level
   check('at level 12 the bar stops (the great altar must be lit); XP still counts toward teaching', s.level === 12 && b.stopped && b.last === 'great', { level: s.level, b }); }
 const G = LV.greatAltars.harvest;
 check('the great altar asks level 12 and the Rite of the Last Sheaf, no shrines', G.asks.level === 12 && JSON.stringify(G.asks.rites) === '["lastSheaf"]' && (G.asks.shrines || []).length === 0, G.asks);
-check('the Gleaner is not asked yet (step 4 sets asks.gleaner)', !G.asks.gleaner, G.asks.gleaner);
+check('the Gleaner is asked (step 4: asks.gleaner on, the great altar waits until it is beaten)', G.asks.gleaner === true, G.asks.gleaner);
 check('the great altar holds 12 candles and gives level 13', G.holders === 12 && G.gives.level === 13, { holders: G.holders, gives: G.gives });
 check('level 11 allows 13 pieces and 11 candles; 12: 14 and 12; 13: 15 and 13', [11, 12, 13].every(l => A.allows(l).pieces === l + 2 && A.allows(l).candles === l), [11, 12, 13].map(l => A.allows(l)));
 { const L = R.D.levels.candleAuto; check('candle clusters at 11, 12 and 13 name candles the rules know', [11, 12, 13].every(lv => (L[lv] || []).length && L[lv].every(([, it]) => R.D.items[it])), { 11: L[11], 12: L[12], 13: L[13] }); }

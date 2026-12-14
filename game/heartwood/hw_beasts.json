@@ -1,0 +1,95 @@
+{
+ "_about": "The Heartwood, step 4 (Dec 14, 2026): the wood's animals, calmed in real time, never killed (hw_beasts.js, from Bogmire's bog_beasts.js). Eleven Altars' own code does the rest unchanged (game/src/chapter/beasts.js with the Heartwood's kinds, chapter/heartwood/kinds.js: how each moves, sees, chases and lunges, its curse; chapter/heartwood/index.js: where they live, from the land's places, how many, and what the Knell's tolls do to them). The numbers here are Bogmire's (bog_beasts.json) unless they say otherwise.",
+ "keys": [
+  "deerhind",
+  "deerstag",
+  "badger",
+  "sapwight",
+  "elderhart"
+ ],
+ "_keys": "Eleven Altars' Heartwood keys without five of its kinds, so the page stays near 26 MB (calls he can overrule; each comes back by adding its key here and its file to tools/heartwood/slim_creatures.py): the pine marten (an M7 wickstoat recoloured: the M7 models are 3.7 MB), the old grey badger (0.4 MB), the tawny owls (0.35 MB) and the wild boar (0.33 MB). Kept: the red deer herds, the badgers, the Sapwights (Chris's own Coven model) and the Elder Hart.",
+ "herds": {
+  "hinds": 3,
+  "hindsPhone": 2,
+  "_herds": "Eleven Altars' chapter: a stag and three hinds in every herd (two on a phone)"
+ },
+ "owls": {
+  "n": 8,
+  "nPhone": 6
+ },
+ "badgers": {
+  "n": 6,
+  "nPhone": 4
+ },
+ "boars": {
+  "each": 2,
+  "eachPhone": 1
+ },
+ "sapwights": {
+  "n": 4,
+  "nPhone": 3
+ },
+ "cursedEvery": {
+  "owl": 4,
+  "badger": 3,
+  "_cursedEvery": "Eleven Altars' chapter: every fourth owl and every third badger is already calm; the deer, boars, Sapwights and the old grey badger are all cursed; four calm ones near the landing (a hind, a badger, a boar, a hind)"
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16,
+  "_awake": "Bogmire's. Eleven Altars' own chapter keeps at most 10 awake on a phone; here 5, as the fen and the mere (the deer bodies are the heaviest of the creatures)"
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "hart": {
+  "xpTimes": 3,
+  "_hart": "A PROPOSAL: the Elder Hart is calmed in the world, never fought (Eleven Altars: 'It cannot be hurt: dodge it, hold it with Root, and calm it'; curse 900, it stands in the belfry's clearing and charges at every toll). Calming it is worth three calmBeast deeds (as Old Gulp and Stillwater), and lets the Knell wake (hw_fight.js). Eleven Altars' own lines: hartNear the first time the witches are inside the ring while it is cursed, hartFree when it is calmed."
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

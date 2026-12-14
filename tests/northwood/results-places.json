@@ -1,0 +1,185 @@
+{
+ "laptop": {
+  "start": {
+   "mean": 46.2,
+   "near_black": 0.117,
+   "tris": 2502333,
+   "calls": 168,
+   "frame_ms_software": 4565,
+   "where": "The ridge where the trees stop"
+  },
+  "lodge": {
+   "mean": 48.0,
+   "near_black": 0.095,
+   "tris": 2462559,
+   "calls": 177,
+   "frame_ms_software": 2573,
+   "where": "The hunting lodge"
+  },
+  "town": {
+   "mean": 58.1,
+   "near_black": 0.083,
+   "tris": 2588841,
+   "calls": 174,
+   "frame_ms_software": 2754,
+   "where": "The logging town"
+  },
+  "sawmill": {
+   "mean": 62.2,
+   "near_black": 0.061,
+   "tris": 2590001,
+   "calls": 171,
+   "frame_ms_software": 3064,
+   "where": "The sawmill"
+  },
+  "great": {
+   "mean": 40.5,
+   "near_black": 0.158,
+   "tris": 2599214,
+   "calls": 190,
+   "frame_ms_software": 3359,
+   "where": "Eldergrove"
+  },
+  "perch": {
+   "mean": 38.8,
+   "near_black": 0.165,
+   "tris": 2625659,
+   "calls": 188,
+   "frame_ms_software": 3449,
+   "where": "Eldergrove"
+  },
+  "crown": {
+   "mean": 36.7,
+   "near_black": 0.219,
+   "tris": 2615251,
+   "calls": 180,
+   "frame_ms_software": 3415,
+   "where": "Eldergrove"
+  },
+  "falls": {
+   "mean": 44.5,
+   "near_black": 0.228,
+   "tris": 2447245,
+   "calls": 153,
+   "frame_ms_software": 2409,
+   "where": "The frozen waterfall"
+  },
+  "clearing1": {
+   "mean": 35.8,
+   "near_black": 0.178,
+   "tris": 2474095,
+   "calls": 153,
+   "frame_ms_software": 2718,
+   "where": "A charcoal clearing"
+  },
+  "clearing2": {
+   "mean": 33.7,
+   "near_black": 0.131,
+   "tris": 2523677,
+   "calls": 174,
+   "frame_ms_software": 2886,
+   "where": "A charcoal clearing"
+  },
+  "clearing3": {
+   "mean": 32.0,
+   "near_black": 0.137,
+   "tris": 2426040,
+   "calls": 176,
+   "frame_ms_software": 2752,
+   "where": "A charcoal clearing"
+  },
+  "clearing4": {
+   "mean": 42.0,
+   "near_black": 0.144,
+   "tris": 2579919,
+   "calls": 168,
+   "frame_ms_software": 3051,
+   "where": "A charcoal clearing"
+  },
+  "clearing5": {
+   "mean": 32.8,
+   "near_black": 0.158,
+   "tris": 2548373,
+   "calls": 185,
+   "frame_ms_software": 2940,
+   "where": "A charcoal clearing"
+  },
+  "clearing6": {
+   "mean": 36.2,
+   "near_black": 0.122,
+   "tris": 2530445,
+   "calls": 155,
+   "frame_ms_software": 2637,
+   "where": "A charcoal clearing"
+  },
+  "clearing7": {
+   "mean": 33.2,
+   "near_black": 0.15,
+   "tris": 2557772,
+   "calls": 168,
+   "frame_ms_software": 2982,
+   "where": "A charcoal clearing"
+  },
+  "northwood-camp-1": {
+   "mean": 43.6,
+   "near_black": 0.126,
+   "tris": 2562167,
+   "calls": 171,
+   "frame_ms_software": 3076,
+   "where": "The ridge where the trees stop"
+  },
+  "northwood-camp-2": {
+   "mean": 37.8,
+   "near_black": 0.146,
+   "tris": 2584968,
+   "calls": 190,
+   "frame_ms_software": 3359,
+   "where": "Where the pines grow too thick"
+  },
+  "northwood-camp-3": {
+   "mean": 34.0,
+   "near_black": 0.211,
+   "tris": 2591398,
+   "calls": 181,
+   "frame_ms_software": 2806,
+   "where": "Where the pines grow too thick"
+  },
+  "northwood-camp-4": {
+   "mean": 36.3,
+   "near_black": 0.163,
+   "tris": 2537065,
+   "calls": 168,
+   "frame_ms_software": 3124,
+   "where": "Under the pines"
+  },
+  "northwood-camp-5": {
+   "mean": 40.3,
+   "near_black": 0.187,
+   "tris": 2636124,
+   "calls": 177,
+   "frame_ms_software": 3134,
+   "where": "Where the pines grow too thick"
+  },
+  "northwood-camp-6": {
+   "mean": 36.1,
+   "near_black": 0.172,
+   "tris": 2516856,
+   "calls": 177,
+   "frame_ms_software": 2832,
+   "where": "A charcoal clearing"
+  },
+  "northwood-camp-7": {
+   "mean": 35.9,
+   "near_black": 0.168,
+   "tris": 2753199,
+   "calls": 179,
+   "frame_ms_software": 3313,
+   "where": "Where the pines grow too thick"
+  },
+  "errors": []
+ },
+ "readable": {
+  "laptop": false
+ },
+ "when": "2026-12-14 21:57"
+}

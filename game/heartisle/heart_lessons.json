@@ -1,5 +1,5 @@
 {
- "_about": "The Heartisle, steps 1 to 3 (Dec 14, 2026): the lessons. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/heartisle/heart_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), written exactly as Mirrormere's mirrormere/mere_lessons.json (read its _about for every key). Two kinds: 'from' (a Home Isle lesson, its words taken from Home Isle's lessons.json when the page is built) and the Heartisle's own (ids 'heart:'). A lesson with 'known' set to a Mirrormere lesson is not taught again to a player who did it on Mirrormere in this browser (heart_lessons.js reads Mirrormere's save as well as Home Isle's). Every sentence marked NEW in '_words' is a PROPOSAL. Step 4's lessons (the creatures, the Wraiths, the last gate, the Cold Heart, the ending) are not here.",
+ "_about": "The Heartisle, steps 1 to 4 (Dec 14, 2026): the lessons. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/heartisle/heart_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), written exactly as Mirrormere's mirrormere/mere_lessons.json (read its _about for every key). Two kinds: 'from' (a Home Isle lesson, its words taken from Home Isle's lessons.json when the page is built) and the Heartisle's own (ids 'heart:'). A lesson with 'known' set to a Mirrormere lesson is not taught again to a player who did it on Mirrormere in this browser (heart_lessons.js reads Mirrormere's save as well as Home Isle's). Every sentence marked NEW in '_words' is a PROPOSAL. Step 4's lessons (the creatures, the Wraiths, the last gate, the Cold Heart, the ending) are not here.",
  "lessons": [
   {
    "from": "move"
@@ -268,12 +268,12 @@
    "title": "The Rite of Ten Roots",
    "trigger": "ev:rite:tenroots",
    "oldSave": "st:riteDone",
-   "_words": "new (a PROPOSAL)",
+   "_words": "new (a PROPOSAL); step 4: points to the last gate (the stair) instead of the greatest altar, which now waits for the Cold Heart",
    "steps": [
     {
-     "say": "The ten beams meet on the star: the rite is done. Go back to the greatest altar.",
-     "point": "w:great",
-     "done": "ok|st:nearGreat"
+     "say": "The ten beams meet on the star: the rite is done. The last gate: the stair in the great hall goes down to the Cold Heart.",
+     "point": "w:stair",
+     "done": "ok|ev:gateStair|ev:roomDown"
     }
    ]
   },
@@ -423,8 +423,96 @@
    "_words": "new (a PROPOSAL); Final Bow is Witching Hour only, by the catalog",
    "steps": [
     {
-     "say": "The Hollow Scythe is Kore's. Its Final Bow can only be cast in the Witching Hour, which comes with the fights.",
+     "say": "The Hollow Scythe is Kore's. Its Final Bow can only be cast in the Witching Hour, which comes in the fights.",
      "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "id": "heart:towerGuard",
+   "title": "A tower's guard",
+   "trigger": "ev:wraithSeen",
+   "oldSave": "st:anyWraithCut",
+   "_words": "new (step 4, a PROPOSAL): Eleven Altars' lore, 'ten Blight Wraiths, one in each tower'",
+   "steps": [
+    {
+     "say": "A Blight Wraith guards each tower. Walk up to it to fight it; cut loose, its tower can be lit.",
+     "done": "ok|ev:wraithStart"
+    }
+   ]
+  },
+  {
+   "from": "wraith"
+  },
+  {
+   "from": "wraithLost"
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "heart:coldHeart",
+   "title": "The Gnaw's Cold Heart",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:coldHeartStage",
+   "_words": "new (step 4): the Cold Heart's three parts (Eleven Altars' gnaw.js: coils, spokes, heart) and its Constrict, written as Mirrormere's mere:moonParts",
+   "steps": [
+    {
+     "say": "The Cold Heart is cut loose in three parts. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:coldHeartPart|ev:fightEnd"
+    },
+    {
+     "say": "Its coils take Blade, its spokes take spells, and its heart only a great ritual.",
+     "point": "#ffFoes",
+     "done": "ok|ev:coldHeartPart|ev:fightEnd"
+    },
+    {
+     "say": "Every fifth turn it Constricts: both witches' bars empty. Keep your light up.",
+     "point": "#ffParty",
+     "done": "ok|ev:coldHeartConstrict|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "heart:gateLost",
+   "title": "Overwhelmed under the keep",
+   "trigger": "ev:gateLost",
+   "_words": "new (step 4, a PROPOSAL)",
+   "steps": [
+    {
+     "say": "They wake in the great hall, their light full. The Cold Heart waits under the keep: go down the stair to try again.",
+     "point": "w:stair",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "heart:afterCut",
+   "title": "The root burns gold",
+   "trigger": "ev:coldHeartCut",
+   "_words": "new (step 4, a PROPOSAL)",
+   "steps": [
+    {
+     "say": "The Cold Heart is cut loose. Go up the stair and light the greatest altar.",
+     "point": "w:great",
+     "done": "ok|ev:roomUp"
     }
    ]
   }

@@ -194,5 +194,105 @@
    "makes": "sapwoodStaff",
    "_call": "The catalog's Herb Boline is joined with the Crescent Herb Knife (1-gear.csv), so the Sapwood Staff is woven from the Crescent Herb Knife and the Thornwood Staff."
   }
+ },
+ "foes": {
+  "_about": "The Heartwood, step 4 (Dec 14): the foes of the Heartwood's staged fights, laid over game/shared/rules/foes.json and Mirrormere's and Bogmire's tables in the Heartwood's bundle only (tools/heartwood/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades. No elements: the lore gives these none. Their curse in a staged fight and their blows are in hw_fights.json. PROPOSALS.",
+  "snarlHeart": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 600,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "rotwarden": {
+   "name": "Rotwarden",
+   "kind": "entity",
+   "curse": 900,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "knell": {
+   "name": "The Knell",
+   "kind": "entity",
+   "curse": 3360,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "deerhind": {
+   "name": "red deer",
+   "kind": "beast",
+   "curse": 75,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "deerstag": {
+   "name": "red deer stag",
+   "kind": "beast",
+   "curse": 110,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "owl": {
+   "name": "tawny owl",
+   "kind": "beast",
+   "curse": 40,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "badger": {
+   "name": "badger",
+   "kind": "beast",
+   "curse": 70,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "oldbadger": {
+   "name": "old grey badger",
+   "kind": "beast",
+   "curse": 320,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "boar": {
+   "name": "wild boar",
+   "kind": "beast",
+   "curse": 85,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "marten": {
+   "name": "pine marten",
+   "kind": "beast",
+   "curse": 45,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "sapwight": {
+   "name": "Sapwight",
+   "kind": "beast",
+   "curse": 130,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "elderhart": {
+   "name": "the Elder Hart",
+   "kind": "beast",
+   "curse": 900,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "_beasts": "Step 4 (a PROPOSAL, as Mirrormere's): the Heartwood's animals as the rules see them when a bolt calms one. Their curse is Eleven Altars' own (chapter/heartwood/kinds.js BEASTS); guard 2 and ward 3 as every beast before them; no element weak or strong."
  }
 }

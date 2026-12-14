@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:40:26.855Z",
+ "when": "2026-12-14T20:31:02.218Z",
  "pool": 355,
  "places": 11,
  "camps": 7,
@@ -212,7 +212,7 @@
    "want": 17
   },
   {
-   "name": "the great altar asks for level 17 and the Rite of Echoes, with the Third Sun switched off",
+   "name": "the great altar asks for level 17, the Rite of Echoes and the Third Sun beaten (step 4)",
    "pass": true,
    "got": {
     "level": 17,
@@ -220,15 +220,15 @@
      "echoes"
     ],
     "shrines": [],
-    "thirdSun": false,
-    "_thirdSun": "Step 4: the Third Sun, the mesas' great beastie (Eleven Altars' lore, 5-encounters.md), must be beaten before the great altar can be lit. false: not asked yet (no creatures or fights in steps 1 to 3). Where it stands is marked in game/mesas/mesas_layout.js (THIRD_SUN)."
+    "thirdSun": true,
+    "_thirdSun": "Step 4 (Dec 14): the Third Sun, the mesas' great beastie (Eleven Altars' lore, 5-encounters.md), must be beaten before the great altar can be lit. true: asked (one switch, as Mirrormere's 'falseMoon'). It hangs over its spot on the temple mesa (mesas_layout.js THIRD_SUN) and is fought there (mesas_fight.js)."
    },
    "want": {
     "level": 17,
     "rites": [
      "echoes"
     ],
-    "thirdSun": false
+    "thirdSun": true
    }
   },
   {

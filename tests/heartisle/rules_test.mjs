@@ -45,7 +45,7 @@ const candles = plan => plan.candles.reduce((t, c) => t + A.count(c.item), 0);
   const b0 = A.barOf(st); ok('the bar stands stopped at 20 and points to this land\'s great altar', b0.stopped && b0.last === 'great', { last: b0.last });
   st.rites.push('tenroots');
   const g1 = A.greatState(st, 'heartisle', { rites: st.rites });
-  ok('after the rite it can be lit (the Cold Heart is asked by the page: step 4, off for now)', g1.canLight && G.asks.coldHeart === false, { standing: g1.standing });
+  ok('after the rite the rules can light it; the page asks the Cold Heart first (step 4: asks.coldHeart on, heart_growth.js greatState)', g1.canLight && G.asks.coldHeart === true, { standing: g1.standing, coldHeart: G.asks.coldHeart });
   const r = A.lightGreat(st, 'heartisle', { rites: st.rites });
   ok('lighting it keeps level 20 and 20 candles, and the altar still checks', r.ok && st.level === 20 && candles(st.plan) === 20 && st.great.heartisle, { level: st.level, candles: candles(st.plan) });
   ok('after it, the bar reads the end', A.barOf(st).last === 'end', { last: A.barOf(st).last }); }

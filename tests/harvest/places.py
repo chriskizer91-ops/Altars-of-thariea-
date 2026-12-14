@@ -25,7 +25,8 @@ STAND = '''() => { const M = __M(), W = M.world, p = M.player.pos; return { wher
 def bright(path):
     im = Image.open(path).convert('L'); st = ImageStat.Stat(im); h = im.histogram(); n = sum(h)
     return {'mean': round(st.mean[0], 1), 'near_black': round(sum(h[:12]) / n, 3)}
-for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), True)):
+SETS = [x for x in (('laptop', (960, 540), False), ('phone', (412, 915), True)) if len(sys.argv) < 2 or x[0] in sys.argv[1:]]      # (wave 2: one setting a run, so each run stays under ten minutes in the shared browser)
+for name, size, touch in SETS:
     with Mere(name, size, touch=touch, mobile=touch) as m:
         R[name] = {}
         for s in m.js(SPOTS):
@@ -37,8 +38,8 @@ for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), T
             print(name, s['k'], R[name][s['k']], flush=True)
         R[name]['errors'] = m.errors[:10]
 spots = lambda n: {k: v for k, v in R[n].items() if k != 'errors'}
-R['readable'] = {n: all(v['mean'] > 35 and v['near_black'] < 0.2 for v in spots(n).values()) for n in ('laptop', 'phone')}
-R['standing'] = {n: [k for k, v in spots(n).items() if abs(v['over_ground']) > 0.6 and v['over_water'] < 0] for n in ('laptop', 'phone')}
+R['readable'] = {n: all(v['mean'] > 35 and v['near_black'] < 0.2 for v in spots(n).values()) for n in [x[0] for x in SETS]}
+R['standing'] = {n: [k for k, v in spots(n).items() if abs(v['over_ground']) > 0.6 and v['over_water'] < 0] for n in [x[0] for x in SETS]}
 R['when'] = time.strftime('%Y-%m-%d %H:%M')
-json.dump(R, open(os.path.join(HERE, 'results-places.json'), 'w'), indent=1)
+json.dump(R, open(os.path.join(HERE, 'results-places' + ('-' + '-'.join(sys.argv[1:]) if len(sys.argv) > 1 else '') + '.json'), 'w'), indent=1)
 print('readable', R['readable'], 'not standing on the ground', R['standing'], flush=True)

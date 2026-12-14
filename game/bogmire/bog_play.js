@@ -3,8 +3,8 @@
 //
 // Mirrormere's page as it is today (game/mirrormere/mere_play.js, made from Home Isle's) copied and given the fen. Kept
 // exactly as Mirrormere has them: both full-size witches, swap, follow, walk, run, jump, glide, Moonleap, dash, Talk, the
-// wind at the wall, the hidden test panel, the frame cap, growing, casting, the lessons. The animals and the fights (step 4)
-// keep their empty slots (beasts, fight), as Mirrormere's page did before its step 4.
+// wind at the wall, the hidden test panel, the frame cap, growing, casting, the lessons, and (step 4, wave 2) the animals
+// (bog_beasts.js) and the fights (bog_fight.js), started as Mirrormere's mere_play.js starts its own.
 // Changes from Mirrormere's page are marked "Altars (Bogmire):": the land (bog_world.js: Eleven Altars' Bogmire Fen at one
 // third), its places full size (bog_marks.js), the black water's current at the edge (Eleven Altars' edge kit), the black
 // mire (Eleven Altars' own rule: a third of her pace, sunk to her shins, unless Featherfoot is on), the dark heart's
@@ -41,6 +41,8 @@ import { BogMarks } from './bog_marks.js';      // Altars (Bogmire): the places,
 import { BogGrowth } from './bog_growth.js';      // Altars (Bogmire): the growing
 import { BogCast } from './bog_cast.js';          // Altars (Bogmire): casting, the Rite of the Rush-Lights, Reedbreath under the thickets, Featherfoot, the mire
 import { BogLessons } from './bog_lessons.js';
+import { BogBeasts } from './bog_beasts.js';      // Altars (Bogmire, step 4): the animals, cursed and calmed, and Old Gulp
+import { BogFight } from './bog_fight.js';        // Altars (Bogmire, step 4): staged fights (snarls, pole-walkers) and the gate (the Lantern Choir)
 import { Journey } from '../shared/journey.js';      // Altars (the journey): the chapter's title card
 
 const $ = s => document.querySelector(s);
@@ -150,6 +152,22 @@ async function start(preset) {
   lessons = growth.lessons = new BogLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Bogmire, step 4): the animals (on for players; in the tests only with &creatures), as Mirrormere's mere_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures of the fen', 0.98);
+    beasts = growth.beasts = cast.beasts = new BogBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Bogmire, step 4): staged fights (snarls and pole-walkers at random) and the gate (the Lantern Choir); in the tests
+  // only with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    await prog('Something hums in the dark heart', 0.99);
+    fight = growth.fight = new BogFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -166,7 +184,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Bogmire Fen test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (step 3): the growing switches

@@ -1,0 +1,354 @@
+{
+  "_about": "The Stormwall, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules, copied unchanged from Mirrormere's) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, encounters, stage and iris are kept as they are); what is the Stormwall's own: its foes and its gate. Lore (Eleven Altars: docs/lore/3-places.md 'The Gnaw. Small: snarls wearing old fishing nets and cork floats; anchor husks dragging rusted anchors up the cliff road. Great: the Wrecklight, which wears the lighthouse's great lens and shines violet; every seabird on the coast flies into it'; 5-encounters.md 'anchor husks on the cliff road ... the Wrecklight fight at the top of the lighthouse with the beam sweeping'; the creatures session's catalog: snarls_storm (a bundle of old net, a cork float), anchorhusk ('Cut the four legs of thread, unweave the knot round the shank'), wrecklight ('Cut the tower's threads, unweave the knot round the light, banish it')). The level plan (docs/catalog/10-level-plan.csv) gives the Stormwall no 'Gate' line (levels 13 and 14): its gate boss is the Wrecklight alone, one staged fight with Christopher's four settings. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/stormwall.md).",
+  "gauge": {
+    "io": 3.2,
+    "kore": 3.0,
+    "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+  },
+  "timing": {
+    "bolt": 2.2,
+    "boltFire": 0.45,
+    "boltFly": 0.35,
+    "boltGap": 0.08,
+    "blade": 1.4,
+    "bladeHit": 0.4,
+    "other": 1.6,
+    "otherAt": 0.5,
+    "slow": {
+      "silverleafSalve": 2.4
+    },
+    "great": 3.2,
+    "greatAt": 1.6,
+    "run": 1.0,
+    "foe": 1.4,
+    "foeAt": 0.7,
+    "biteGap": 0.25,
+    "pull": 2.2,
+    "pullAt": 1.2,
+    "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in (the Stormwall: Mirrormere's, unchanged; no Pull here)"
+  },
+  "base": {
+    "spell": 20,
+    "blade": {
+      "io": 16,
+      "kore": 22
+    },
+    "_base": "Home Isle's: only used if the rules cannot give a number"
+  },
+  "run": 0.5,
+  "thornsTurns": 3,
+  "mirageTurns": 1,
+  "greatEvery": 2,
+  "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+  "heals": {
+    "silverleafSalve": {
+      "one": true
+    },
+    "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+  },
+  "foes": {
+    "snarlStorm": {
+      "rules": "snarlStorm",
+      "rule": "plain",
+      "curse": 540,
+      "gauge": 3.6,
+      "hit": 17,
+      "move": "lunge",
+      "xp": "cutSnarl",
+      "_": "a snarl of the coves: a knot of threads in a bundle of old net or round a cork float (the creatures session's snarls_storm), Harvest Downs' snarl (520, 17) grown a little (540, 17) for levels 13 and 14"
+    },
+    "anchorHusk": {
+      "rules": "anchorHusk",
+      "rule": "threads",
+      "threads": 4,
+      "curse": 1100,
+      "gauge": 4.0,
+      "hit": 23,
+      "move": "swing",
+      "sweep": 16,
+      "sweepEvery": 3,
+      "sweepMove": "drag",
+      "xp": "cutEntity",
+      "_": "an anchor husk on the cliff road: Home Isle's thread rule (the Blight Wraith's, Harvest's scarecrow's), with four legs of thread: spells unweave the leg in front until it frays, a Blade snaps a frayed one (a Blade on a whole thread glances: a fifth of its cut); it swings its anchor at one witch ('Swing'), and every third turn drags itself at both ('drag', the creatures session's move). Numbers: Harvest's scarecrow (1000 in 3 threads, blow 26) with a fourth leg and a drag (1100 in 4 threads, blow 26, drag 16 every third turn)",
+      "bladeWhole": 0.2
+    },
+    "wrecklight": {
+      "rules": "wrecklight",
+      "rule": "parts",
+      "gauge": 3.6,
+      "hit": 60,
+      "move": "attack",
+      "sweep": 44,
+      "sweepEvery": 3,
+      "sweepMove": "sweep",
+      "greats": true,
+      "xp": "cutEntity",
+      "xpTimes": 3,
+      "parts": [
+        {
+          "id": "tower",
+          "name": "tower's threads",
+          "how": "blade",
+          "curse": 2300,
+          "bite": {
+            "blade": 1,
+            "spell": 0.18,
+            "great": 0.5,
+            "thorns": 0.18
+          }
+        },
+        {
+          "id": "knot",
+          "name": "knot round the light",
+          "how": "spell",
+          "curse": 2200,
+          "bite": {
+            "spell": 1,
+            "blade": 0.45,
+            "great": 0.5,
+            "thorns": 1
+          }
+        },
+        {
+          "id": "light",
+          "name": "light",
+          "how": "great",
+          "curse": 1750,
+          "bite": {
+            "great": 1,
+            "other": 0.03,
+            "thorns": 0.03
+          }
+        }
+      ],
+      "_": "the Wrecklight, the great Gnaw of the Stormwall, fought in three parts as the creatures session's catalog says ('Cut the tower's threads, unweave the knot round the light, banish it'): the tower's threads part only to blades, the knot to spells, the light only to a great ritual (Mirrormere's False Moon's three-part rule and shares, copied). Its blows: 'Lash the beam' at one witch (its 'attack'), and every third turn the beam sweeps over both (its 'sweep': the lore's 'the beam sweeping'). Cut loose: 3 times cutEntity, as the False Moon"
+    }
+  },
+  "gate": {
+    "order": [
+      "wrecklight"
+    ],
+    "between": 15,
+    "_between": "between the gate's fights the witches catch their breath: each gets 15% of her light back (a witch who was overwhelmed in a fight they won stands again with that much) (the Stormwall's gate is one fight: unused)",
+    "settings": {
+      "easy": {
+        "wrecklight": {
+          "hit": 23,
+          "sweep": 15,
+          "sweepEvery": 3,
+          "gauge": 4.0,
+          "retort": false,
+          "mend": 0,
+          "parts": [
+            {
+              "curse": 1650
+            },
+            {
+              "curse": 1550
+            },
+            {
+              "curse": 1200
+            }
+          ]
+        }
+      },
+      "medium": {
+        "wrecklight": {
+          "hit": 62,
+          "sweep": 46,
+          "sweepEvery": 3,
+          "gauge": 3.6,
+          "retort": false,
+          "mend": 0
+        }
+      },
+      "hard": {
+        "wrecklight": {
+          "hit": 63,
+          "sweep": 44,
+          "sweepEvery": 3,
+          "gauge": 3.3,
+          "retort": true,
+          "mend": 0
+        }
+      },
+      "crazy": {
+        "wrecklight": {
+          "hit": 66,
+          "sweep": 50,
+          "sweepEvery": 2,
+          "gauge": 2.8,
+          "retort": true,
+          "mend": 0,
+          "fits": [
+            0.7,
+            1.35
+          ]
+        }
+      },
+      "_settings": "each setting's numbers laid over the Wrecklight's row (fight_core.js foeSpec), Harvest Downs' Gleaner settings grown a little. The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Crazy turns its beam in fits (its bar fills at 0.7 to 1.35 times its speed, by chance each turn: Mirrormere's mirrorlings' rule), so a careful player cannot count on its rhythm. Hard lashes back when a part goes (retort) and its bar fills a little faster (3.3 s). Easy also makes the Wrecklight's three parts smaller. Tuned with the virtual play testers (docs/balance/stormwall.md)"
+    }
+  },
+  "encounter": {
+    "perMetre": 0.004,
+    "calm": 200,
+    "calm0": 300,
+    "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+    "notNear": {
+      "campAltar": 30,
+      "greatAltar": 45,
+      "start": 45,
+      "landmark": 20
+    },
+    "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, or one of the places (the lodge, the jetties, the stones, the village, the spring, the nest, the cairns); never in the air, swimming, on Moonstep's water, under the water, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+    "packs": [
+      [
+        1,
+        0.25
+      ],
+      [
+        2,
+        0.5
+      ],
+      [
+        3,
+        0.25
+      ]
+    ],
+    "road": 9,
+    "huskShare": 0.5,
+    "_road": "A PROPOSAL (lore: 'anchor husks dragging rusted anchors up the cliff road'): within 9 m of the cliff road, half the fights are an anchor husk; everywhere else snarls (old nets and cork floats, the things the Gnaw stole from the fishers of the coves)",
+    "stopWhen": "greatLit",
+    "_stopWhen": "once the great altar is lit the curse over the coast lets go: no more fights"
+  },
+  "iris": {
+    "seconds": 0.3
+  },
+  "cam": {
+    "castFor": 0.8
+  },
+  "stage": {
+    "_about": "Home Isle's stage (isle_stage.js, Dec 11 mend), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. Mirrormere's own: mere_stage.js; the numbers below that are not Home Isle's say why.",
+    "search": 20,
+    "rings": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "spokes": 10,
+    "facings": 12,
+    "reach": 45,
+    "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+    "apart": 1.8,
+    "ahead": 6.5,
+    "spread": 2.4,
+    "witchTall": 2.25,
+    "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+    "box": {
+      "x": [
+        -0.82,
+        0.82
+      ],
+      "y": [
+        -0.68,
+        0.8
+      ]
+    },
+    "menuBox": {
+      "x": [
+        -0.86,
+        0.86
+      ],
+      "y": [
+        0.16,
+        0.8
+      ]
+    },
+    "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+    "pitchWide": 28,
+    "pitchCast": 12,
+    "castTurn": 28,
+    "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+    "dMin": 2.5,
+    "dMax": 60,
+    "camAbove": 1.2,
+    "groundClear": 0.3,
+    "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+    "minTall": 1.9,
+    "treeTall": 5,
+    "crownK": 0.9,
+    "crownFrom": 0.35,
+    "standClear": 0.9,
+    "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+    "dry": 0.25,
+    "edge": 0.97,
+    "steep": 1.6,
+    "landmarkClear": 2.0,
+    "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+    "cost": {
+      "moved": 0.25,
+      "turn": 1.5,
+      "hidden": 2,
+      "landmark": 1000,
+      "ground": 400,
+      "far": 0.5,
+      "walls": 6
+    },
+    "wallAt": [3, 6],
+    "wallRise": [2.5, 4.5],
+    "wallsOK": 2,
+    "farRings": [26, 32, 40, 48, 56],
+    "_walls": "the Stormwall's own: a spot round one standing (8 ways, at 3 m and 6 m) where the ground rises over them by more than 2.5 m / 4.5 m is a wall; each costs 6 (as 24 m moved). Where nothing within 20 m has no ground in the shots, no landmark and at most 2 walls, the search goes on out to 56 m: the cliff road runs on ledges and the goats keep to crags",
+    "dFar": 14,
+    "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+    "witchWide": 0.7,
+    "animalClear": 6,
+    "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+    "openLandmarks": [
+      "lighthouse"
+    ],
+    "_openLandmarks": "the broken pillars stand in a ring round the great altar: counted as one landmark the ring's measured round would close the whole drowned island; each pillar is too slim to hide a witch, so the ring is left out of what can be in the way",
+    "wade": 0.8,
+    "_wade": "foes may stand in water up to 0.8 m deep (snarls and mirrorlings live in the shallows: creatures2 catalog 'ground: shallows'); the witches still stand on dry ground",
+    "wall": 40,
+    "_wall": "at least 60 m inside the crater's wall (the land's edge)",
+    "scale": {
+      "snarlStorm": 2.4,
+      "anchorHusk": 1.0,
+      "wrecklight": 1.0
+    },
+    "_scale": "A PROPOSAL, as Home Isle's (its snarls are drawn 0.9 m across where Eleven Altars' are 0.3 to 0.5 m, so a staged foe reads on a phone): in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its float or lure), a heron's mirrorling 1.5 times (1.6 m), an otter's 2.6 times (0.6 m tall, 3 m with its tail); the False Moon at Eleven Altars' own 1.8 (falsemoon.js SCALE). The models are not changed.",
+    "tall": {
+      "snarlStorm": 1.3,
+      "anchorHusk": 2.3,
+      "wrecklight": 5.6
+    },
+    "wide": {
+      "snarlStorm": 0.5,
+      "anchorHusk": 1.0,
+      "wrecklight": 2.6
+    },
+    "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the False Moon: its middle 7.4 m over the water, as Eleven Altars' falsemoon.js RISE, the disc 5.8 m across each way)",
+    "pitchMoon": 8,
+    "castTurnMoon": 12,
+    "_moon": "against the False Moon the camera looks down 8 degrees and stays 12 degrees off her back, as Home Isle's against the Blight Wraith (it is as big)",
+    "_foes": "the Stormwall: a snarl drawn 2.4 times its model's size (Mirrormere's); an anchor husk and the Wrecklight at the creatures session's own size (the husk 2.25 m to its chain's top, the Wrecklight 5.2 m to its lens); 'tall' and 'wide' are what a shot frames of each"
+  },
+  "gateStage": {
+    "rise": 9,
+    "riseUp": 4,
+    "away": 20,
+    "level": 14,
+    "apart": 1.6,
+    "back": 3.6,
+    "_gateStage": "The gate (a PROPOSAL from the lore: 'the Wrecklight fight at the top of the lighthouse with the beam sweeping'). The Wrecklight stands on the lighthouse's roof (storm_layout.js P.wrecklight), wearing the great lens; it rises when the witches come onto the roof (within 9 m of its middle and no more than 4 m below the roof's floor) and only once they are level 14 (the great altar asks level 14). Its stage is always the same: the Wrecklight in the roof's middle, the witches 3.6 m from it, 1.6 m each side, facing it from the side they came up. Lost or left: it waits, and rises again once they have been more than 9 + 20 m away and come back.",
+    "progress": false,
+    "_progress": "Each try at the gate is the whole fight; nothing is kept between tries, as the virtual play testers measured it.",
+    "pitch": 34,
+    "pitchCast": 32,
+    "_pitch": "On the roof the camera looks down 34 degrees (32 as she casts), not the False Moon's 8: the roof is 22 m over the headland inside a 2.4 m parapet, and at a low angle the parapet stands between the camera and the witches' feet (tests/stormwall/fights_node.mjs measures every shot's lines against the parapet's top). A call he can overrule."
+  }
+}

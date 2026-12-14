@@ -44,6 +44,8 @@ import { HarvestMarks } from './harvest_marks.js';      // Altars (Harvest Downs
 import { HarvestGrowth } from './harvest_growth.js';      // Altars (Harvest Downs, step 3): the growing
 import { HarvestCast } from './harvest_cast.js';          // Altars (Harvest Downs, step 3): casting, the Rite of the Last Sheaf
 import { HarvestLessons } from './harvest_lessons.js';
+import { HarvestBeasts } from './harvest_beasts.js';      // Altars (Harvest Downs, step 4): the animals, cursed and calmed (crows, harvest mice, the Chalk Mare)
+import { HarvestFight } from './harvest_fight.js';        // Altars (Harvest Downs, step 4): staged fights (snarls, scarecrows) and the Gleaner
 import { Journey } from '../shared/journey.js';      // Altars (the journey): the chapter's title card
 
 const $ = s => document.querySelector(s);
@@ -152,6 +154,22 @@ async function start(preset) {
   lessons = growth.lessons = new HarvestLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Harvest Downs, step 4): the animals (on for players; in the tests only with &creatures), as Mirrormere's mere_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    beasts = growth.beasts = cast.beasts = new HarvestBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Harvest Downs, step 4): staged fights (snarls at random, the scarecrows that creep up) and the Gleaner; in the tests
+  // only with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    await prog('The scarecrows in the fields', 0.99);
+    fight = growth.fight = new HarvestFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -168,7 +186,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Harvest Downs test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (Mirrormere, step 3 stage A): the growing switches

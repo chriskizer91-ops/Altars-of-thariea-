@@ -151,6 +151,7 @@ export class FrostCast {
       w.cd.cast = 1.0; const p = w.pos.clone();
       P.parts.ring(p.clone().add(V3(0, 0.3, 0)), FROST, 110, 0.6, 16, 0.5, 1.0); P.parts.ring(p.clone().add(V3(0, 1.4, 0)), [1, 1, 1], 50, 0.3, 6, 0.4, 0.8);
       chime(1175, 2.4, 0.06); setTimeout(() => chime(1175, 1.6, 0.03), 420); playMove(w.m, 'e_raise');
+      if (this.beasts) this.beasts.toll(w);      // (step 4: every snarl near by pulled out of its beast: frost_beasts.js)
     } else if (A.kind === 'spell') {      // (isle_cast.js) a bolt in her spell's element
       w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.lastTgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
       const d = tgt ? tgt.point().sub(from).normalize() : fwd.clone();
@@ -164,6 +165,7 @@ export class FrostCast {
       P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
       for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
       if (id === 'silverleafSalve') this.salve(w, form);
+      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: a heal lifts her light, Bramble Cradle's thorns in the world)
       chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
@@ -201,6 +203,7 @@ export class FrostCast {
     const c0 = w.pos.clone().add(V3(0, 1.3, 0)), W = P.world;
     const end = aim || (() => { const e = c0.clone().addScaledVector(fwd, BLADES.reach); for (let k = 1; k <= 22; k++) { const q = c0.clone().addScaledVector(fwd, BLADES.reach * k / 22); if (q.y < Math.max(W.h(q.x, q.z), W.wlAt(q.x, q.z)) + 0.2) return q; } return e; })();
     this.fx.push({ kind: 'blades', w, list, t: 0, end, n });
+    if (tgt && tgt.sp && this.beasts) setTimeout(() => { if (tgt.cursed) this.beasts.hitBy(tgt, { owner: w, spell: 'crescentBlades', share: 1 }); }, (BLADES.hold + n * BLADES.gap) * 1000);      // (step 4, Mirrormere's)
     chime(784, 1.0, 0.04); chime(988, 1.2, 0.035);
   }
   moonCut(w, fwd) {
@@ -208,6 +211,7 @@ export class FrostCast {
     const from = w.pos.clone().add(V3(0, 1.15, 0)).addScaledVector(fwd, 0.8);
     mesh.position.copy(from); mesh.lookAt(from.clone().add(fwd)); mesh.rotateZ(-0.9);
     this.fx.push({ kind: 'cut', mesh, from, f: fwd.clone(), t: 0 });
+    if (this.beasts) this.beasts.cutWave(w, fwd);      // (step 4, Mirrormere's: every cursed animal in front of her, within reach)
     chime(659, 0.8, 0.04);
   }
   // Silverleaf Salve: silver leaves drift down round her; full form: a second, wider ring and twice the leaves
@@ -228,6 +232,7 @@ export class FrostCast {
   // Altars (Frostcrown): Rimebite, where its bolt lands: a ring of frost on the ground
   frostRing(at) {
     const P = this.p; P.parts.ring(at.clone().add(V3(0, 0.12, 0)), FROST, 60, 0.4, 5, 0.35, 0.9);
+    if (this.beasts) this.beasts.frostLock(at);      // (step 4: 'Frost locks a foe's feet for a moment')
     for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, d = Math.random() * 1.6; P.parts.emit(at.x + Math.cos(a) * d, at.y + 0.1, at.z + Math.sin(a) * d, 0, 0.3 + Math.random() * 0.4, 0, FROST, 0.2, 1.4, 0.3); }
   }
   // Altars (Frostcrown): Ember-in-Hand, each frame: the whiteout held off (the edge's hold eases in and out over a second),

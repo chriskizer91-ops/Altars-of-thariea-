@@ -90,7 +90,7 @@ export class NorthGrowth {
     this.holders();
     // ---- the finds (north_finds.json)
     this.finds = [];
-    for (const f of FINDS.gear) { if (!R.D.gear[f.gear]) continue; const at = this.placeAt(f); if (at) this.finds.push({ kind: 'gear', id: f.gear, name: R.D.gear[f.gear].name, at: f.at, level: f.level, under: !!(f.under || at.under), ...at }); }
+    for (const f of FINDS.gear) { if (!R.D.gear[f.gear]) continue; const at = this.placeAt(f); if (at) this.finds.push({ kind: 'gear', id: f.gear, name: R.D.gear[f.gear].name, at: f.at, level: f.level, after: f.after || null, under: !!(f.under || at.under), ...at }); }
     for (const f of FINDS.pieces) { if (!R.D.items[f.item]) continue; const at = this.placeAt(f); if (at) this.finds.push({ kind: 'piece', id: f.item, name: R.D.items[f.item].name, at: f.at, level: f.level, under: !!(f.under || at.under), ...at }); }
     this.finds.forEach((f, i) => { f.n = i; });
     for (const s of this.sites) s.waiting = this.finds.filter(f => f.site === s);
@@ -184,6 +184,9 @@ export class NorthGrowth {
   }
   // a find lying where it waits: its own model where the page carries one (Christopher's Reed Necklace; the altar pieces'
   // stand-ins), else only the gold glimmer (as on Home Isle). Northwood's gear has no model of his yet: glimmers only
+  // Northwood (step 4): a find that waits for something (north_finds.json after: 'bareCrown': the Antler Bangle is dropped by
+  // the Bare Crown, so it lies in the ring only once the Crown is cut loose)
+  findReady(f) { return !f.after || (f.after === 'bareCrown' ? !!this.bareCrownCut : true); }
   findModels() {
     for (const f of this.finds) {
       if (f.site) continue;
@@ -400,7 +403,7 @@ export class NorthGrowth {
   nearest() {
     const P = this.p, w = P.player(), x = w.pos.x, z = w.pos.z, y = w.pos.y; let best = null, bd = 1e9;
     const take = (d, o) => { if (d < bd) { bd = d; best = o; } };
-    for (const f of this.finds) if (!f.site && !this.taken.has(f) && (!f.under || this.canDive())) { const d = hypot(x - f.x, z - f.z); if (d < 2.6 && Math.abs(y - f.y) < 2.5) take(d, { what: 'take', f }); }
+    for (const f of this.finds) if (!f.site && !this.taken.has(f) && this.findReady(f) && (!f.under || this.canDive())) { const d = hypot(x - f.x, z - f.z); if (d < 2.6 && Math.abs(y - f.y) < 2.5) take(d, { what: 'take', f }); }
     for (const s of this.sites) { const d = hypot(x - s.x, z - s.z); if (d < s.reach && Math.abs(y - s.y) < (s.kind === 'great' ? 5 : 3)) take(d, { what: 'site', s }); }
     if (this.cast && this.cast.rite.near(w)) { const R_ = this.cast.rite; take(hypot(x - R_.at.x, z - R_.at.z), { what: 'rite' }); }      // (the carved owl perch)
     return best;
@@ -501,7 +504,7 @@ export class NorthGrowth {
       if (o.kind === 'lesser') o.model.grp.visible = !this.off && d < this.cullD[0];      // (the great altar's model is drawn by the places, north_marks.js)
       if (d < 120) o.model.update(dt, S.t);
     }
-    for (const f of this.finds) if (f.obj) f.obj.visible = !this.taken.has(f) && !this.off && hypot(P.camera.position.x - f.x, P.camera.position.z - f.z) < 90;
+    for (const f of this.finds) if (f.obj) f.obj.visible = !this.taken.has(f) && this.findReady(f) && !this.off && hypot(P.camera.position.x - f.x, P.camera.position.z - f.z) < 90;
     if (this.ui.building || this.lighting) return;
     const w = P.player();
     if (S.frame % 30 === 0 && A.setAltar(this.st)) {
@@ -509,7 +512,7 @@ export class NorthGrowth {
       if (best !== this.shownAt) this.showSet(best);
     }
     // glimmers: gold where something waits to be taken (Eleven Altars' own motes, as Home Isle's)
-    if (S.frame % 2 === 0) for (const f of this.finds) if (!f.site && !this.taken.has(f)) { const d = hypot(w.pos.x - f.x, w.pos.z - f.z);
+    if (S.frame % 2 === 0) for (const f of this.finds) if (!f.site && !this.taken.has(f) && this.findReady(f)) { const d = hypot(w.pos.x - f.x, w.pos.z - f.z);
       if (d < 45 && Math.random() < dt * 9) P.parts.emit(f.x + (Math.random() - 0.5) * 0.5, f.y + 0.2 + Math.random() * 0.3, f.z + (Math.random() - 0.5) * 0.5, 0, 0.5, 0, [1.0, 0.8, 0.35], 0.22, 1.4, 0.5); }
     if (S.frame % 6 === 0) {
       for (const l of this.places) if (!this.found.has(l.name) && hypot(w.pos.x - l.x, w.pos.z - l.z) < l.r && (!l.under || w.pos.y < WL - 1.4)) {

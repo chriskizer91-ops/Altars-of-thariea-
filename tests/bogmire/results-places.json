@@ -1,0 +1,415 @@
+{
+ "checks": [
+  {
+   "name": "every place is built (a model with triangles)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "no place floats over its ground (its underside within 0.5 m)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "the start, the camp altars, the great altar and the ring stand on dry ground inside the wall",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "every camp altar and every place on the land is reached from the start by walking (and swimming)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "at the surface the drowned thickets keep her out of the dark heart (held 50 m or more from its middle)",
+   "pass": true,
+   "got": {
+    "walk": {
+     "reached": false,
+     "left_m": 67,
+     "at": [
+      -253.9,
+      121.4,
+      2.1
+     ],
+     "seconds": 240,
+     "jumps": 210,
+     "swimSeconds": 95,
+     "standing": true
+    },
+    "from_middle": 67.05
+   }
+  },
+  {
+   "name": "walking straight at a stilt hut for 6 s she ends outside it (or up on its deck)",
+   "pass": false,
+   "got": 0.09999999999995168
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 6,
+ "of": 7,
+ "places": [
+  {
+   "name": "The drowned stilt town",
+   "kind": "town",
+   "x": -322,
+   "z": 314,
+   "ground": -0.22,
+   "water": 3,
+   "low": -0.37,
+   "tris": 580
+  },
+  {
+   "name": "The ferry chain",
+   "kind": "ferry",
+   "x": -214,
+   "z": 122,
+   "ground": 1.84,
+   "water": 3,
+   "low": 1.99,
+   "tris": 696
+  },
+  {
+   "name": "The eel weirs",
+   "kind": "weirs",
+   "x": -82,
+   "z": 22,
+   "ground": 2.47,
+   "water": 3,
+   "low": 2.35,
+   "tris": 352
+  },
+  {
+   "name": "The bell buoy",
+   "kind": "buoy",
+   "x": -377.5,
+   "z": -262.5,
+   "ground": -0.38,
+   "water": 3,
+   "low": 2.44,
+   "tris": 128
+  },
+  {
+   "name": "The peat cutters' huts",
+   "kind": "huts",
+   "x": -56.1,
+   "z": 58.4,
+   "ground": 4.24,
+   "water": 3,
+   "low": 4.21,
+   "tris": 340
+  },
+  {
+   "name": "The drowned stilt town (houses)",
+   "kind": "town",
+   "x": -322,
+   "z": 314,
+   "ground": -0.22,
+   "water": 3,
+   "low": -1.83,
+   "tris": 37944
+  },
+  {
+   "name": "The drowned thickets",
+   "kind": "thickets",
+   "x": -320,
+   "z": 110,
+   "ground": 4,
+   "water": 3,
+   "low": null,
+   "tris": 708970
+  },
+  {
+   "name": "The great altar",
+   "kind": "altar",
+   "x": -320,
+   "z": 110,
+   "ground": 4,
+   "water": 3,
+   "low": 3.7,
+   "tris": 66498
+  },
+  {
+   "name": "The rush-lights",
+   "kind": "rushlights",
+   "x": -323.5,
+   "z": 93.4,
+   "ground": 3.83,
+   "water": 3,
+   "low": 3.28,
+   "tris": 16744
+  }
+ ],
+ "walks": [
+  {
+   "reached": true,
+   "left_m": 6,
+   "at": [
+    -86,
+    160.3,
+    3.92
+   ],
+   "seconds": 2.1,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "bogmire-camp-1"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    -22.1,
+    -426.5,
+    6.42
+   ],
+   "seconds": 87.5,
+   "jumps": 2,
+   "swimSeconds": 10.7,
+   "standing": true,
+   "to": "bogmire-camp-2"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    485.9,
+    127.9,
+    4.05
+   ],
+   "seconds": 85.6,
+   "jumps": 1,
+   "swimSeconds": 6.5,
+   "standing": true,
+   "to": "bogmire-camp-3"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -487.9,
+    -79.3,
+    3.74
+   ],
+   "seconds": 72.9,
+   "jumps": 2,
+   "swimSeconds": 20.5,
+   "standing": true,
+   "to": "bogmire-camp-4"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    207,
+    376.2,
+    3.61
+   ],
+   "seconds": 67.7,
+   "jumps": 2,
+   "swimSeconds": 34.7,
+   "standing": true,
+   "to": "bogmire-camp-5"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    142.3,
+    -106,
+    3.74
+   ],
+   "seconds": 64.2,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "bogmire-camp-6"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    -173.9,
+    -118.8,
+    3.94
+   ],
+   "seconds": 40.5,
+   "jumps": 1,
+   "swimSeconds": 1,
+   "standing": true,
+   "to": "bogmire-camp-7"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -318.1,
+    309.6,
+    2.1
+   ],
+   "seconds": 49.8,
+   "jumps": 5,
+   "swimSeconds": 25.6,
+   "standing": true,
+   "to": "The drowned stilt town"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -208.2,
+    123.3,
+    3.12
+   ],
+   "seconds": 18,
+   "jumps": 2,
+   "swimSeconds": 5.5,
+   "standing": true,
+   "to": "The ferry chain"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    -82.6,
+    27.8,
+    3.24
+   ],
+   "seconds": 17.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The eel weirs"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -374.2,
+    -257.6,
+    2.1
+   ],
+   "seconds": 72.5,
+   "jumps": 3,
+   "swimSeconds": 5,
+   "standing": true,
+   "to": "The bell buoy"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    -58.4,
+    63.7,
+    4.22
+   ],
+   "seconds": 22.2,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The peat cutters' huts"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -318.1,
+    309.6,
+    2.1
+   ],
+   "seconds": 49.8,
+   "jumps": 5,
+   "swimSeconds": 25.6,
+   "standing": true,
+   "to": "The drowned stilt town (houses)"
+  }
+ ],
+ "spots": [
+  {
+   "n": "start",
+   "x": -95.3,
+   "z": 148.7,
+   "h": 3.57,
+   "wl": 3,
+   "wall": 342.5
+  },
+  {
+   "n": "bogmire-camp-1",
+   "x": -82.3,
+   "z": 165,
+   "h": 3.87,
+   "wl": 3,
+   "wall": 334.9
+  },
+  {
+   "n": "bogmire-camp-2",
+   "x": -21.7,
+   "z": -432.3,
+   "h": 6.47,
+   "wl": 5.36,
+   "wall": 80.7
+  },
+  {
+   "n": "bogmire-camp-3",
+   "x": 491.7,
+   "z": 127.7,
+   "h": 3.87,
+   "wl": 3,
+   "wall": 60
+  },
+  {
+   "n": "bogmire-camp-4",
+   "x": -493,
+   "z": -82.3,
+   "h": 3.74,
+   "wl": 3,
+   "wall": 66.1
+  },
+  {
+   "n": "bogmire-camp-5",
+   "x": 211.7,
+   "z": 379.7,
+   "h": 3.85,
+   "wl": 3,
+   "wall": 102.9
+  },
+  {
+   "n": "bogmire-camp-6",
+   "x": 146.3,
+   "z": -110.3,
+   "h": 3.77,
+   "wl": 3,
+   "wall": 79.8
+  },
+  {
+   "n": "bogmire-camp-7",
+   "x": -175.7,
+   "z": -124.3,
+   "h": 3.83,
+   "wl": 3,
+   "wall": 292.2
+  },
+  {
+   "n": "bogmire",
+   "x": -320,
+   "z": 110,
+   "h": 4,
+   "wl": 3,
+   "wall": 151.5
+  },
+  {
+   "n": "ring",
+   "x": -323.5,
+   "z": 93.4,
+   "h": 3.83,
+   "wl": 3,
+   "wall": 146.3
+  }
+ ],
+ "when": "2026-12-14 21:47"
+}

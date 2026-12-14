@@ -1,0 +1,1799 @@
+{
+ "when": "2026-12-14T21:38:17.823Z",
+ "pass": 43,
+ "of": 43,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on good ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 16
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the sickle-and-vane model (one shows the sickle, one the vane)",
+   "ok": true,
+   "got": [
+    "snarlHarvest",
+    "snarlHarvest"
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 1,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 3273.580937
+    },
+    {
+     "closed": false,
+     "at": 3295.294003
+    },
+    {
+     "closed": true,
+     "at": 3410.369954
+    },
+    {
+     "closed": false,
+     "at": 3415.753289
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player arriving at level 11)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its XP (cutSnarl each)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "xp0": 1020,
+    "xp": 1036
+   }
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the snarls are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 1,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 7,
+    "n0": 7
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm), and the game is saved",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 997,
+    "taps": 7
+   }
+  },
+  {
+   "what": "scarecrows: 6 on a laptop and 4 on a phone, each in its own field, 70 m apart or more, none in the uncut field or near where they come in",
+   "ok": true,
+   "got": [
+    {
+     "x": -559.7771964566782,
+     "z": 785.0806598812342,
+     "field": -11985,
+     "crop": "wheat"
+    },
+    {
+     "x": -776.1474455408752,
+     "z": -867.204885205254,
+     "field": -16018,
+     "crop": "wheat"
+    },
+    {
+     "x": -317.09305190388113,
+     "z": -889.2489784853533,
+     "field": -7018,
+     "crop": "wheat"
+    },
+    {
+     "x": 212.92967802472413,
+     "z": 334.438266097568,
+     "field": 4006,
+     "crop": "wheat"
+    },
+    {
+     "x": 882.808126533404,
+     "z": -774.9179191570729,
+     "field": 16984,
+     "crop": "wheat"
+    },
+    {
+     "x": -987.395898510702,
+     "z": -126.98347751423717,
+     "field": -20003,
+     "crop": "wheat"
+    }
+   ]
+  },
+  {
+   "what": "scarecrows: every one made and standing still on its pole",
+   "ok": true,
+   "got": [
+    {
+     "i": 0,
+     "x": -560,
+     "z": 785,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 1,
+     "x": -776,
+     "z": -867,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 2,
+     "x": -317,
+     "z": -889,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 3,
+     "x": 213,
+     "z": 334,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 4,
+     "x": 883,
+     "z": -775,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 5,
+     "x": -987,
+     "z": -127,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    }
+   ]
+  },
+  {
+   "what": "scarecrows: while she looks away it creeps toward her (1.6 m a second)",
+   "ok": true,
+   "got": {
+    "d0": 30,
+    "d1": 26.80000000000291,
+    "move": "walk"
+   }
+  },
+  {
+   "what": "scarecrows: seen, it stands still on its pole (its 'still' move), not a step closer",
+   "ok": true,
+   "got": {
+    "d1": 26.80000000000291,
+    "d2": 26.80000000000291,
+    "move": "still"
+   }
+  },
+  {
+   "what": "scarecrows: one far away (over 55 m) does not creep",
+   "ok": true,
+   "got": {
+    "i": 1,
+    "x": -776.1474455408752,
+    "z": -867.204885205254,
+    "home": {
+     "x": -776.1474455408752,
+     "z": -867.204885205254
+    },
+    "yaw": 1.319501519853984,
+    "move": "still",
+    "down": false,
+    "field": -16018,
+    "crop": "wheat",
+    "model": {
+     "key": "scarecrow",
+     "root": {
+      "metadata": {
+       "version": 4.7,
+       "type": "Object",
+       "generator": "Object3D.toJSON"
+      },
+      "object": {
+       "uuid": "f04e38aa-651a-4eac-939d-afcc6748ae53",
+       "type": "Group",
+       "name": "",
+       "castShadow": false,
+       "receiveShadow": false,
+       "visible": true,
+       "frustumCulled": true,
+       "renderOrder": 0,
+       "static": false,
+       "matrixAutoUpdate": true,
+       "layers": 1,
+       "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "up": [
+        0,
+        1,
+        0
+       ],
+       "children": [
+        {
+         "uuid": "6bff0129-a07a-4a2a-a710-3230c86abb7e",
+         "type": "Group",
+         "name": "",
+         "castShadow": false,
+         "receiveShadow": false,
+         "visible": true,
+         "frustumCulled": true,
+         "renderOrder": 0,
+         "static": false,
+         "matrixAutoUpdate": true,
+         "layers": 1,
+         "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+         ],
+         "up": [
+          0,
+          1,
+          0
+         ],
+         "children": [
+          {
+           "uuid": "8b544d0b-9b44-4f3b-91b9-c7f9db91a52f",
+           "type": "Group",
+           "name": "",
+           "castShadow": false,
+           "receiveShadow": false,
+           "visible": true,
+           "frustumCulled": true,
+           "renderOrder": 0,
+           "static": false,
+           "matrixAutoUpdate": true,
+           "layers": 1,
+           "matrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+           ],
+           "up": [
+            0,
+            1,
+            0
+           ]
+          },
+          {
+           "uuid": "ab91d203-97c9-46e0-a7b0-a07eebd1b825",
+           "type": "Group",
+           "name": "",
+           "castShadow": false,
+           "receiveShadow": false,
+           "visible": true,
+           "frustumCulled": true,
+           "renderOrder": 0,
+           "static": false,
+           "matrixAutoUpdate": true,
+           "layers": 1,
+           "matrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+           ],
+           "up": [
+            0,
+            1,
+            0
+           ]
+          },
+          {
+           "uuid": "6278b36a-1110-4347-b406-633749f02c54",
+           "type": "Group",
+           "name": "",
+           "castShadow": false,
+           "receiveShadow": false,
+           "visible": true,
+           "frustumCulled": true,
+           "renderOrder": 0,
+           "static": false,
+           "matrixAutoUpdate": true,
+           "layers": 1,
+           "matrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+           ],
+           "up": [
+            0,
+            1,
+            0
+           ]
+          },
+          {
+           "uuid": "ed8cd015-0d8f-41c6-9a53-af7e3d598426",
+           "type": "Group",
+           "name": "",
+           "castShadow": false,
+           "receiveShadow": false,
+           "visible": true,
+           "frustumCulled": true,
+           "renderOrder": 0,
+           "static": false,
+           "matrixAutoUpdate": true,
+           "layers": 1,
+           "matrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+           ],
+           "up": [
+            0,
+            1,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "body": {
+      "metadata": {
+       "version": 4.7,
+       "type": "Object",
+       "generator": "Object3D.toJSON"
+      },
+      "object": {
+       "uuid": "6bff0129-a07a-4a2a-a710-3230c86abb7e",
+       "type": "Group",
+       "name": "",
+       "castShadow": false,
+       "receiveShadow": false,
+       "visible": true,
+       "frustumCulled": true,
+       "renderOrder": 0,
+       "static": false,
+       "matrixAutoUpdate": true,
+       "layers": 1,
+       "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "up": [
+        0,
+        1,
+        0
+       ],
+       "children": [
+        {
+         "uuid": "8b544d0b-9b44-4f3b-91b9-c7f9db91a52f",
+         "type": "Group",
+         "name": "",
+         "castShadow": false,
+         "receiveShadow": false,
+         "visible": true,
+         "frustumCulled": true,
+         "renderOrder": 0,
+         "static": false,
+         "matrixAutoUpdate": true,
+         "layers": 1,
+         "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+         ],
+         "up": [
+          0,
+          1,
+          0
+         ]
+        },
+        {
+         "uuid": "ab91d203-97c9-46e0-a7b0-a07eebd1b825",
+         "type": "Group",
+         "name": "",
+         "castShadow": false,
+         "receiveShadow": false,
+         "visible": true,
+         "frustumCulled": true,
+         "renderOrder": 0,
+         "static": false,
+         "matrixAutoUpdate": true,
+         "layers": 1,
+         "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+         ],
+         "up": [
+          0,
+          1,
+          0
+         ]
+        },
+        {
+         "uuid": "6278b36a-1110-4347-b406-633749f02c54",
+         "type": "Group",
+         "name": "",
+         "castShadow": false,
+         "receiveShadow": false,
+         "visible": true,
+         "frustumCulled": true,
+         "renderOrder": 0,
+         "static": false,
+         "matrixAutoUpdate": true,
+         "layers": 1,
+         "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+         ],
+         "up": [
+          0,
+          1,
+          0
+         ]
+        },
+        {
+         "uuid": "ed8cd015-0d8f-41c6-9a53-af7e3d598426",
+         "type": "Group",
+         "name": "",
+         "castShadow": false,
+         "receiveShadow": false,
+         "visible": true,
+         "frustumCulled": true,
+         "renderOrder": 0,
+         "static": false,
+         "matrixAutoUpdate": true,
+         "layers": 1,
+         "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+         ],
+         "up": [
+          0,
+          1,
+          0
+         ]
+        }
+       ]
+      }
+     },
+     "moves": [
+      "still"
+     ],
+     "info": {
+      "tris": 100
+     }
+    },
+    "hold": {
+     "metadata": {
+      "version": 4.7,
+      "type": "Object",
+      "generator": "Object3D.toJSON"
+     },
+     "object": {
+      "uuid": "ba137485-2622-46b0-a525-05c69d17c6b8",
+      "type": "Group",
+      "name": "",
+      "castShadow": false,
+      "receiveShadow": false,
+      "visible": true,
+      "frustumCulled": true,
+      "renderOrder": 0,
+      "static": false,
+      "matrixAutoUpdate": true,
+      "layers": 1,
+      "matrix": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "children": [
+       {
+        "uuid": "f04e38aa-651a-4eac-939d-afcc6748ae53",
+        "type": "Group",
+        "name": "",
+        "castShadow": false,
+        "receiveShadow": false,
+        "visible": true,
+        "frustumCulled": true,
+        "renderOrder": 0,
+        "static": false,
+        "matrixAutoUpdate": true,
+        "layers": 1,
+        "matrix": [
+         1,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         1
+        ],
+        "up": [
+         0,
+         1,
+         0
+        ],
+        "children": [
+         {
+          "uuid": "6bff0129-a07a-4a2a-a710-3230c86abb7e",
+          "type": "Group",
+          "name": "",
+          "castShadow": false,
+          "receiveShadow": false,
+          "visible": true,
+          "frustumCulled": true,
+          "renderOrder": 0,
+          "static": false,
+          "matrixAutoUpdate": true,
+          "layers": 1,
+          "matrix": [
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1
+          ],
+          "up": [
+           0,
+           1,
+           0
+          ],
+          "children": [
+           {
+            "uuid": "8b544d0b-9b44-4f3b-91b9-c7f9db91a52f",
+            "type": "Group",
+            "name": "",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1
+            ],
+            "up": [
+             0,
+             1,
+             0
+            ]
+           },
+           {
+            "uuid": "ab91d203-97c9-46e0-a7b0-a07eebd1b825",
+            "type": "Group",
+            "name": "",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1
+            ],
+            "up": [
+             0,
+             1,
+             0
+            ]
+           },
+           {
+            "uuid": "6278b36a-1110-4347-b406-633749f02c54",
+            "type": "Group",
+            "name": "",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1
+            ],
+            "up": [
+             0,
+             1,
+             0
+            ]
+           },
+           {
+            "uuid": "ed8cd015-0d8f-41c6-9a53-af7e3d598426",
+            "type": "Group",
+            "name": "",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1,
+             0,
+             0,
+             0,
+             0,
+             1
+            ],
+            "up": [
+             0,
+             1,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "what": "scarecrows: within 6 m it is met in a staged fight, the scarecrow from the field as its foe (its three legs of thread)",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "scarecrow",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "scarecrow",
+      "name": "Scarecrow",
+      "hp": 1000,
+      "max": 1000,
+      "part": null,
+      "legs": 3
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.8,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.67,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "scarecrow",
+       "keys": [
+        "scarecrow"
+       ],
+       "at": [
+        -552,
+        785
+       ],
+       "walked": 0,
+       "t": 4.033333333333329,
+       "result": "won"
+      }
+     ]
+    },
+    "gleaner": {
+     "x": -7,
+     "z": 0,
+     "made": true,
+     "fallen": false,
+     "spent": false
+    },
+    "beaten": false,
+    "scarecrows": [
+     {
+      "i": 0,
+      "x": -557,
+      "z": 785,
+      "down": false,
+      "move": "idle",
+      "crept": 3,
+      "made": true
+     },
+     {
+      "i": 1,
+      "x": -776,
+      "z": -867,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 2,
+      "x": -317,
+      "z": -889,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 3,
+      "x": 213,
+      "z": 334,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 4,
+      "x": 883,
+      "z": -775,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 5,
+      "x": -987,
+      "z": -127,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     }
+    ],
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 612,
+     "good": 612,
+     "ms": 7
+    }
+   }
+  },
+  {
+   "what": "scarecrow fight: Run is on her menu, no great ritual (only at the Gleaner)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "harvestMoon",
+    "lunarMend",
+    "moonflowerGarden",
+    "silverleafSalve",
+    "undertow",
+    "featherfoot",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "scarecrow won: its three legs of thread snapped one by one (left 2, 1, 0), each leg of its model hidden",
+   "ok": true,
+   "got": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "what": "scarecrow won: twice cutSnarl, it lies where it fell, kept down in the save (told.scDown)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "down": true,
+    "told": [
+     0
+    ]
+   }
+  },
+  {
+   "what": "scarecrow won: down, it never creeps or starts a fight again",
+   "ok": true,
+   "got": {
+    "i": 0,
+    "x": -558,
+    "z": 785,
+    "down": true,
+    "move": "idle",
+    "crept": 3,
+    "made": true
+   }
+  },
+  {
+   "what": "scarecrow fight: frayed and thread events",
+   "ok": true,
+   "got": {
+    "thread": [
+     2,
+     1,
+     0
+    ],
+    "frayed": 3
+   }
+  },
+  {
+   "what": "scarecrows saved: the ones cut loose before are down and not made again",
+   "ok": true,
+   "got": [
+    {
+     "i": 0,
+     "x": -560,
+     "z": 785,
+     "down": true,
+     "move": null,
+     "crept": 0,
+     "made": false
+    },
+    {
+     "i": 1,
+     "x": -776,
+     "z": -867,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 2,
+     "x": -317,
+     "z": -889,
+     "down": true,
+     "move": null,
+     "crept": 0,
+     "made": false
+    },
+    {
+     "i": 3,
+     "x": 213,
+     "z": 334,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 4,
+     "x": 883,
+     "z": -775,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 5,
+     "x": -987,
+     "z": -127,
+     "down": false,
+     "move": "still",
+     "crept": 0,
+     "made": true
+    }
+   ]
+  },
+  {
+   "what": "encounter: walking in the fields far from everything, a fight comes (snarls)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHarvest",
+       "snarlHarvest"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none where they came in (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHarvest",
+       "snarlHarvest"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none by the uncut field (the Gleaner's ground)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHarvest",
+       "snarlHarvest"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go), and every scarecrow falls",
+   "ok": true,
+   "got": {
+    "open": false,
+    "kind": "snarls",
+    "setting": null,
+    "gate": null,
+    "foes": [],
+    "heroes": [],
+    "menu": null,
+    "result": "won",
+    "E": {
+     "calm": 0,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlHarvest",
+        "snarlHarvest"
+       ],
+       "at": [
+        400,
+        300
+       ],
+       "walked": 0,
+       "t": 0.03333333333333333,
+       "result": "won"
+      }
+     ]
+    },
+    "gleaner": {
+     "x": -7,
+     "z": 0,
+     "made": true,
+     "fallen": false,
+     "spent": false
+    },
+    "beaten": false,
+    "scarecrows": [
+     {
+      "i": 0,
+      "x": -560,
+      "z": 785,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 1,
+      "x": -776,
+      "z": -867,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 2,
+      "x": -317,
+      "z": -889,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 3,
+      "x": 213,
+      "z": 334,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 4,
+      "x": 883,
+      "z": -775,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 5,
+      "x": -987,
+      "z": -127,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     }
+    ],
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 612,
+     "good": 612,
+     "ms": 5
+    }
+   }
+  },
+  {
+   "what": "Gleaner: it stands in the uncut field, 7 m in from the middle (away from the great altar), made, still",
+   "ok": true,
+   "got": {
+    "x": -7,
+    "z": 0,
+    "made": true,
+    "fallen": false,
+    "spent": false
+   }
+  },
+  {
+   "what": "Gleaner: below level 12 it does not turn; it is said once that it will at level 12",
+   "ok": true,
+   "got": {
+    "said": [
+     "In the uncut field stands a giant of scarecrows, a blade of sickles at its side. The Gleaner. It does not stir yet.",
+     "The Gleaner stands in the uncut field. At level 12 it will turn to face you."
+    ],
+    "evs": [
+     "gleanerNear",
+     "gleanerWaits"
+    ]
+   }
+  },
+  {
+   "what": "Gleaner: at level 12 within 40 m it turns (\"The Gleaner turns\"), then the picker shows",
+   "ok": true,
+   "got": {
+    "picking": true,
+    "said": [
+     "In the uncut field stands a giant of scarecrows, a blade of sickles at its side. The Gleaner. It does not stir yet.",
+     "The Gleaner turns. The windmill sails on its back begin to creak round.",
+     "The Gleaner turns. The windmill sails on its back begin to creak round.",
+     "The Gleaner is cut loose. The scarecrows tumble into the stubble and the sails stop."
+    ]
+   }
+  },
+  {
+   "what": "Gleaner: the picker offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap), and names the Gleaner",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Gleaner · in the uncut field</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></but"
+  },
+  {
+   "what": "Gleaner: Not yet: it stands still again and waits until they have been away",
+   "ok": true,
+   "got": {
+    "x": -7,
+    "z": 0,
+    "made": true,
+    "fallen": false,
+    "spent": true
+   }
+  },
+  {
+   "what": "Gleaner: it does not turn again while they stay",
+   "ok": true,
+   "got": {
+    "x": -7,
+    "z": 0,
+    "made": true,
+    "fallen": false,
+    "spent": true
+   }
+  },
+  {
+   "what": "Gleaner: after going away and coming back, it turns again",
+   "ok": true,
+   "got": {
+    "x": -7,
+    "z": 0,
+    "made": true,
+    "fallen": false,
+    "spent": false
+   }
+  },
+  {
+   "what": "Gleaner: Medium chosen: one fight in the uncut field, the Gleaner from the field as its foe, no Run, a great ritual on the menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "gleaner",
+      "name": "The Gleaner",
+      "hp": 5700,
+      "max": 5700,
+      "part": "threads",
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.66,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.67,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        20,
+        0
+       ],
+       "walked": 0,
+       "t": 2.1000000000000023,
+       "result": "won"
+      }
+     ]
+    },
+    "gleaner": {
+     "x": -7,
+     "z": 0,
+     "made": true,
+     "fallen": false,
+     "spent": false
+    },
+    "beaten": false,
+    "scarecrows": [
+     {
+      "i": 0,
+      "x": -560,
+      "z": 785,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 1,
+      "x": -776,
+      "z": -867,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 2,
+      "x": -317,
+      "z": -889,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 3,
+      "x": 213,
+      "z": 334,
+      "down": false,
+      "move": "idle",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 4,
+      "x": 883,
+      "z": -775,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 5,
+      "x": -987,
+      "z": -127,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     }
+    ],
+    "stage": {
+     "moved": 8,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "Gleaner: the witches stand 8 m out from the field's middle toward the great altar, the Gleaner 15 m in front of them",
+   "ok": true,
+   "got": {
+    "c0": {
+     "x": 8,
+     "y": 1,
+     "z": 0
+    },
+    "foe": {
+     "x": -7,
+     "y": 1,
+     "z": 0
+    }
+   }
+  },
+  {
+   "what": "Gleaner won: beaten on Medium (kept for the journey), saved, the great altar may be lit, its line said",
+   "ok": true,
+   "got": {
+    "beaten": true,
+    "bosses": {
+     "gleaner": "medium"
+    }
+   }
+  },
+  {
+   "what": "Gleaner won: its three parts cut in order (threads, heart, husk) and 3 times cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "heart",
+     "husk"
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "Gleaner won: it lies in the stubble where it stood (cutloose played), and every scarecrow in the fields falls",
+   "ok": true,
+   "got": {
+    "open": false,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": null,
+    "foes": [],
+    "heroes": [],
+    "menu": null,
+    "result": "won",
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        20,
+        0
+       ],
+       "walked": 0,
+       "t": 2.1000000000000023,
+       "result": "won"
+      }
+     ]
+    },
+    "gleaner": {
+     "x": -7,
+     "z": 0,
+     "made": true,
+     "fallen": true,
+     "spent": false
+    },
+    "beaten": true,
+    "scarecrows": [
+     {
+      "i": 0,
+      "x": -560,
+      "z": 785,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 1,
+      "x": -776,
+      "z": -867,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 2,
+      "x": -317,
+      "z": -889,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 3,
+      "x": 213,
+      "z": 334,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 4,
+      "x": 883,
+      "z": -775,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 5,
+      "x": -987,
+      "z": -127,
+      "down": true,
+      "move": "cutloose",
+      "crept": 0,
+      "made": true
+     }
+    ],
+    "stage": {
+     "moved": 8,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "Gleaner won: it never turns again",
+   "ok": true,
+   "got": {
+    "x": -7,
+    "z": 0,
+    "made": true,
+    "fallen": true,
+    "spent": false
+   }
+  },
+  {
+   "what": "Gleaner: result with the careful player at L12best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "secondWind": 0,
+    "luck": 2
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Gleaner · in the uncut field</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: heal whe"
+  },
+  {
+   "what": "lost on Crazy (the careless player): they wake (the animals' wake), the Gleaner stands where it stood, not beaten",
+   "ok": true,
+   "got": {
+    "result": "lost",
+    "woke": 1
+   }
+  },
+  {
+   "what": "saved: with the Gleaner beaten it is not made and never turns",
+   "ok": true,
+   "got": {
+    "x": -7,
+    "z": 0,
+    "made": false,
+    "fallen": true,
+    "spent": false
+   }
+  }
+ ]
+}

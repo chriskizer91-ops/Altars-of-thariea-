@@ -1,7 +1,7 @@
 {
- "when": "2026-12-14T19:48:05.622Z",
- "pass": 24,
- "of": 24,
+ "when": "2026-12-14T22:12:39.175Z",
+ "pass": 25,
+ "of": 25,
  "checks": [
   {
    "name": "lands at the start (on the causeway)",
@@ -94,9 +94,14 @@
    "info": "level 14, xp 1410"
   },
   {
+   "name": "step 4: before the Wrecklight is beaten the great altar waits for it",
+   "pass": true,
+   "info": "The great altar stands dark. The Wrecklight must be beaten first, at the top of the lighthouse."
+  },
+  {
    "name": "at the great altar: \"Light the great altar\"",
    "pass": true,
-   "info": "prompts \"Light the great altar\" then \"Light the great altar\"; All 14 holders hold a candle. The great altar can be lit."
+   "info": "prompts \"Stand your candles\" then \"Light the great altar\"; All 14 holders hold a candle. The great altar can be lit."
   },
   {
    "name": "the great altar is lit: level 15",
@@ -227,7 +232,8 @@
      "t",
      "told",
      "rules",
-     "from"
+     "from",
+     "lowest"
     ],
     "rulesKeys": [
      "v",
@@ -766,7 +772,7 @@
   ],
   "eased": true,
   "left": true,
-  "played": 28.900000000000595,
+  "played": 29.700000000000635,
   "saves": 18,
   "noSave": false,
   "loaded": null,

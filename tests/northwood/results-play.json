@@ -1,7 +1,7 @@
 {
- "when": "2026-12-14T19:33:48.216Z",
- "seconds": 21.359,
- "passed": 73,
+ "when": "2026-12-14T20:33:12.444Z",
+ "seconds": 22.677,
+ "passed": 74,
  "failed": 0,
  "checks": [
   {
@@ -119,7 +119,7 @@
   {
    "name": "its words name the Owl's Rite",
    "ok": true,
-   "got": "The great altar stands dark. Still to do: the Owl's Rite, at the carved owl perch beside it."
+   "got": "The great altar stands dark. Still to do: the Owl's Rite, at the carved owl perch beside it. The Bare Crown must be cut loose first."
   },
   {
    "name": "ten candles stand in its holders",
@@ -154,16 +154,16 @@
    "ok": true,
    "got": [
     [
-     "long",
      "short",
+     "long",
      "short",
      "short"
     ],
     [
      "short",
-     "long",
      "short",
-     "long",
+     "short",
+     "short",
      "long"
     ]
    ]
@@ -173,9 +173,9 @@
    "ok": true,
    "got": [
     "short",
-    "long",
     "short",
-    "long",
+    "short",
+    "short",
     "long"
    ]
   },
@@ -249,9 +249,14 @@
    ]
   },
   {
-   "name": "the great altar can now be lit",
+   "name": "the great altar now asks only that the Bare Crown be cut loose (step 4, Gate 2)",
    "ok": true,
-   "got": []
+   "got": [
+    {
+     "what": "bareCrown",
+     "line": "The Bare Crown must be cut loose first."
+    }
+   ]
   },
   {
    "name": "Owl's Eye is in the chooser, and chosen",
@@ -285,7 +290,7 @@
    }
   },
   {
-   "name": "threads rise from what is still to be found near (the Antler Bangle by the great altar)",
+   "name": "threads rise from what is still to be found near (the Antler Bangle by the great altar, once the Crown is cut)",
    "ok": true,
    "got": 1
   },
@@ -453,6 +458,11 @@
    }
   },
   {
+   "name": "before the Bare Crown is cut loose the Antler Bangle cannot be taken (it drops from the Crown, step 4)",
+   "ok": true,
+   "got": null
+  },
+  {
    "name": "at the Wolf's-Tooth Scythe: \"Take the Wolf's-Tooth Scythe\"",
    "ok": true,
    "got": "Take the Wolf's-Tooth Scythe"
@@ -552,7 +562,7 @@
    "ok": true,
    "got": {
     "key": "altars-of-thariea.northwood.3",
-    "size": 3500
+    "size": 3519
    }
   },
   {
@@ -600,12 +610,12 @@
    ]
   },
   {
-   "name": "lessons: 25 in the list, every one with a title and steps with words",
+   "name": "lessons: 34 in the list (25, and step 4 adds 9), every one with a title and steps with words",
    "ok": true,
-   "got": 25
+   "got": 34
   },
   {
-   "name": "lessons: every condition the list names answers yes or no (26)",
+   "name": "lessons: every condition the list names answers yes or no (29)",
    "ok": true,
    "got": {
     "err": [],

@@ -190,5 +190,88 @@
   }
  },
  "recipes": {},
- "foes": {}
+ "foes": {
+  "_about": "The Stormwall, step 4 (Dec 14): the foes of the Stormwall's staged fights and its animals, laid over game/shared/rules/foes.json (and the earlier lands' own) in the Stormwall's bundle only (tools/stormwall/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades (the shared snarl's 2 and 1, the wraith's 3 and 2; Mirrormere's). No elements: the lore gives these none. Their curse and blows are in storm_fights.json. PROPOSALS.",
+  "snarlStorm": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 540,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "anchorHusk": {
+   "name": "Anchor husk",
+   "kind": "entity",
+   "curse": 1100,
+   "guard": 3,
+   "ward": 2,
+   "elements": {}
+  },
+  "wrecklight": {
+   "name": "The Wrecklight",
+   "kind": "entity",
+   "curse": 6250,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "gull": {
+   "name": "gull",
+   "kind": "beast",
+   "curse": 45,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "puffin": {
+   "name": "puffin",
+   "kind": "beast",
+   "curse": 30,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "seaeagle": {
+   "name": "sea eagle",
+   "kind": "beast",
+   "curse": 90,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "seal": {
+   "name": "grey seal",
+   "kind": "beast",
+   "curse": 110,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "crab": {
+   "name": "shore crab",
+   "kind": "beast",
+   "curse": 20,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "cliffgoat": {
+   "name": "cliff goat",
+   "kind": "beast",
+   "curse": 80,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "horncliff": {
+   "name": "Horncliff, the great ram",
+   "kind": "beast",
+   "curse": 900,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "_beasts": "Step 4 (a PROPOSAL): the coast's animals as the rules see them when a bolt calms one. Eleven Altars gives them no chapter numbers (its chapter code has none for the Stormwall), so their curse is set from the nearest of its own (a gull as a heron, a puffin as an otter, a crab as a dragonfly, a goat as a lake elk, a seal as an elk bull, the sea eagle between; Horncliff as Stillwater, grown for level 13: storm_beasts.json); guard 2 and ward 3 as every animal before; no element weak or strong"
+ }
 }

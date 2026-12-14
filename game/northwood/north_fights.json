@@ -1,0 +1,401 @@
+{
+ "_about": "Northwood, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (Mirrormere's land-free fight rules, copied into game/northwood with two small additions) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, great rituals and stage are kept as they are); what is Northwood's own: its foes and its gate. Lore (Eleven Altars: docs/lore/3-places.md and 5-encounters.md; creatures2/catalog.js): Northwood is dark, 'fights by lantern and spark until Owl's Eye'; its small Gnaw are snarls wearing a shed antler or an old bone that 'wait in the dark between the trunks: Owl's Eye shows them' (creatures2 'snarls_north'); its great Gnaw, the Bare Crown, wears the antlers of an elk that died before the First Coven came, 'first glimpsed between the trunks (it fades into the dark), then it hunts the witches. Cut its legs of thread, unweave the knot where its heart would be, banish it in the ring of the oldest pines.' Gate 2 (docs/catalog/10-level-plan.csv level 10: 'Gate 2: two sub-bosses, then a boss'): a CALL HE CAN OVERRULE: the two most logical from the lore are the pine wolf pack ('the pack comes all at once, out of the dark: keep the light up, calm them one by one') and the lynx ('it pounces out of the dark between the trunks'), the two hunters of the dark wood; Nightwing, the great owl, is the land's great beast and is calmed in the world at the frozen waterfall, never in a staged fight (as Stillwater on Mirrormere). The wolves and the lynx are cursed animals: in a staged fight they are calmed, never killed. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/northwood.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in",
+  "fade": 1.6,
+  "_fadeNW": "Northwood: the Bare Crown fading into the dark takes 1.6 s (its 'fade' move)"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "foes": {
+  "snarlNorth": {
+   "rules": "snarlNorth",
+   "rule": "plain",
+   "curse": 450,
+   "gauge": 3.6,
+   "hit": 18,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the dark wood, wearing a shed antler or an old bone (creatures2 'snarls_north'): Mirrormere's snarl grown for level 10",
+   "name": "Snarl"
+  },
+  "pineWolf": {
+   "rules": "pinewolf",
+   "rule": "plain",
+   "curse": 260,
+   "gauge": 3.2,
+   "hit": 20,
+   "move": "lunge",
+   "xp": "calmBeast",
+   "calm": true,
+   "_": "a cursed pine wolf of the pack (Gate 2's first fight: three at once). Calmed, never killed: the snarl comes out of its scruff",
+   "name": "Pine wolf"
+  },
+  "lynx": {
+   "rules": "lynx",
+   "rule": "plain",
+   "curse": 520,
+   "gauge": 3.8,
+   "fits": [
+    0.6,
+    1.6
+   ],
+   "hit": 44,
+   "move": "pounce",
+   "xp": "calmBeast",
+   "xpTimes": 2,
+   "calm": true,
+   "_": "the cursed lynx (Gate 2's second fight): one heavy pounce; its bar fills at a different speed every turn, from 0.6 to 1.6 times (it waits in the dark and pounces when it likes). Calmed, never killed",
+   "name": "Lynx"
+  },
+  "bareCrown": {
+   "rules": "bareCrown",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 40,
+   "move": "attack",
+   "sweep": 30,
+   "sweepEvery": 3,
+   "sweepMove": "attack",
+   "fadeEvery": 4,
+   "fadeK": 0.25,
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "legs",
+     "name": "legs of thread",
+     "how": "blade",
+     "curse": 700,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "knot",
+     "name": "knot",
+     "how": "spell",
+     "curse": 600,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "heart",
+     "name": "crown",
+     "how": "great",
+     "curse": 1400,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Bare Crown, in three parts as Eleven Altars' lore says (creatures2 catalog: 'Cut its legs of thread, unweave the knot where its heart would be, banish it'): its legs of thread part only to blades, its knot unweaves to spells, and the crown itself is banished by a great ritual (the False Moon's three-part rule and its shares). Its blows: 'Sweep the crown' at one witch, and every third turn a sweep of the crown that reaches both. Every fourth turn it does not strike but fades into the dark (its 'Fade into the dark' move): until it strikes again every hit on it glances (a quarter), unless the witches have Owl's Eye. Cut loose: 3 times cutEntity (as the False Moon), and the Antler Bangle falls ('dropped by the Bare Crown')",
+   "name": "The Bare Crown"
+  }
+ },
+ "gate": {
+  "order": [
+   [
+    "pineWolf",
+    "pineWolf",
+    "pineWolf"
+   ],
+   "lynx",
+   "bareCrown"
+  ],
+  "between": 15,
+  "_between": "between the gate's fights the witches catch their breath: each gets 15% of her light back (a witch who was overwhelmed in a fight they won stands again with that much)",
+  "settings": {
+   "easy": {
+    "pineWolf": {
+     "curse": 200,
+     "hit": 10,
+     "gauge": 3.6
+    },
+    "lynx": {
+     "curse": 400,
+     "hit": 22,
+     "gauge": 4.0
+    },
+    "bareCrown": {
+     "hit": 18,
+     "sweep": 12,
+     "sweepEvery": 3,
+     "gauge": 3.8,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "medium": {
+    "pineWolf": {
+     "curse": 260,
+     "hit": 21,
+     "gauge": 3.4
+    },
+    "lynx": {
+     "curse": 520,
+     "hit": 46,
+     "gauge": 3.8
+    },
+    "bareCrown": {
+     "hit": 44,
+     "sweep": 32,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "pineWolf": {
+     "curse": 300,
+     "hit": 28,
+     "gauge": 3.2
+    },
+    "lynx": {
+     "curse": 600,
+     "hit": 60,
+     "gauge": 3.6
+    },
+    "bareCrown": {
+     "hit": 60,
+     "sweep": 44,
+     "sweepEvery": 2,
+     "gauge": 3.4,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "pineWolf": {
+     "curse": 340,
+     "hit": 40,
+     "gauge": 3.0
+    },
+    "lynx": {
+     "curse": 680,
+     "hit": 84,
+     "gauge": 3.4
+    },
+    "bareCrown": {
+     "hit": 92,
+     "sweep": 74,
+     "sweepEvery": 2,
+     "gauge": 2.8,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
+  }
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, the ridge where Noi's ship set them down, or one of the places (the lodge, the town, the sawmill, the frozen waterfall, the charcoal clearings, the perch); never in the air, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the wood lets go: no more fights",
+  "_packs": "one, two or three snarls (Mirrormere's chances)"
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Mirrormere's stage (mere_stage.js, from Home Isle's isle_stage.js), copied into north_stage.js: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. Northwood's own numbers say why.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [],
+  "_openLandmarks": "none on Northwood",
+  "wade": 0,
+  "_wade": "Northwood has no lake: everyone stands on dry ground",
+  "wall": 60,
+  "_wall": "at least 60 m inside the crater's wall (the land's edge)",
+  "scale": {
+   "snarlNorth": 2.4,
+   "pineWolf": 1.0,
+   "lynx": 1.15,
+   "bareCrown": 1.0
+  },
+  "_scale": "in a staged fight a snarl knot is drawn 2.4 times its model's size (as Mirrormere's: about 1.2 m tall with its antler or bone); the animals at their own size; the Bare Crown at its own size (5.9 m tall). A PROPOSAL; the models are not changed.",
+  "tall": {
+   "snarlNorth": 1.2,
+   "pineWolf": 1.1,
+   "lynx": 0.8,
+   "bareCrown": 6.0
+  },
+  "wide": {
+   "snarlNorth": 0.5,
+   "pineWolf": 0.6,
+   "lynx": 0.6,
+   "bareCrown": 3.2
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Bare Crown: 5.9 m tall, the ring of antler points about 6 m across)",
+  "pitchMoon": 10,
+  "castTurnMoon": 14,
+  "_moon": "against the Bare Crown the camera looks down 10 degrees and stays 14 degrees off her back (as Mirrormere's against the False Moon: it is as big)"
+ },
+ "gateStage": {
+  "rise": 12,
+  "away": 30,
+  "perchKeep": 6,
+  "quiet": 50,
+  "_quiet": "no random snarl fight within 50 m of the Crown's spot (its gate is met there)",
+  "level": 10,
+  "ahead": 11,
+  "dryStep": 1,
+  "_gateStage": "Gate 2. The Bare Crown stands glimpsed between the trunks at its spot in the ring of the oldest pines, 11 m in front of the great altar (north_layout.js P.crown); it comes for the witches when they come within 12 m of it and they are level 10 (the great altar asks level 10), but not while they stand at the owl's perch (within 6 m of it: the perch is 11.4 m from the Crown's spot, so the Owl's Rite can be done before the gate; browser check, Dec 14: at 40 m it rose on every way to the perch). One card: Easy, Medium, Hard, Crazy. Then three staged fights in a row there: the pine wolf pack (three), the lynx, the Bare Crown. The witches stand between the crown's spot and the great altar, facing out toward it; the foes 11 m in front. Lost or left: it fades back into the dark between the trunks, and comes again once they have been more than 12 + 30 m away and come back. A PROPOSAL.",
+  "progress": false,
+  "_progress": "each try at the gate is the whole gate (the wolves, the lynx, then the Bare Crown). Nothing is kept between tries, as the virtual play testers measured it."
+ },
+ "dark": {
+  "lantern": 7,
+  "spark": 7,
+  "_dark": "fights by lantern and spark (Eleven Altars' lore): on the stage Io's lantern and Kore's spark light the witches (metres of reach); with Owl's Eye cast the stage is lit as the wood is"
+ }
+}

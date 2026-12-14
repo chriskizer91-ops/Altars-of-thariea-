@@ -6,7 +6,7 @@ called (read from the panel's marks, as a player watching would); Owl's Eye chos
 laptop), a picture before and while it lasts and their brightness; the great altar lit (level 11), the way on, the end
 card. Pictures go to docs/northwood/pictures/, numbers to tests/northwood/results-play-<setting>.json.
 NOT RUN YET (no browser that draws 3D here on Dec 14). The same walk-through runs in node now: tests/northwood/play_test.mjs.
-    python3 -I tests/northwood/play.py"""
+    python3 -I tests/northwood/play.py [laptop|phone]"""
 import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Mere, OUT
@@ -17,6 +17,7 @@ def act(m, touch):
     if touch: m.pg.tap('#gAct')
     else: m.pg.keyboard.press('KeyE')
 for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), True)):
+    if sys.argv[1:] and name not in sys.argv[1:]: continue      # (one setting a run keeps each run under 10 minutes)
     R = {'setting': name}
     with Mere(name, size, touch=touch, mobile=touch, extra='&fresh') as m:
         g = lambda code: m.js('() => { const M = __M(), G = M.growth, C = M.cast; return ' + code + '; }')
@@ -55,6 +56,7 @@ for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), T
         else: m.pg.keyboard.press('KeyF')
         m.step(60); m.shot(os.path.join(OUT, f'{name}-owlseye.jpg')); b1 = bright(os.path.join(OUT, f'{name}-owlseye.jpg'))
         R['owlseye'] = {'brightness_before': b0, 'brightness_during': b1, 'cast': m.js('() => __M().cast.summary().owl'), 'dark': m.js('() => __M().S.dark')}
+        g('(G.bareCrownCut = true, G.bosses = { ...(G.bosses || {}), bareCrown: "medium" }, true)')      # (step 4: the great altar asks the Bare Crown first; its fight is fights_page.py's)
         m.park(ga['x'] + dx / l * 4, ga['z'] + dz / l * 4, math.atan2(-dx, -dz)); m.step(8)
         R['great_label_after'] = g('G.label(G.lastNear)'); act(m, touch); m.step(200)
         m.js("() => { const b = document.querySelector('#gb [data-a=done]'); if (b) b.click(); }"); m.step(6)

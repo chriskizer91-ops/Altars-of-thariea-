@@ -31,8 +31,8 @@
     ],
     "_rites": "The Rite of the Frozen Rings (Eleven Altars' lore: 3-places.md, 'thaw the orrery's three rings in the right order; each one you thaw lets the next turn'). Its id here is 'frozenRings' (Eleven Altars has no code for it, only the rings' model: props/orrery_rings.js).",
     "shrines": [],
-    "rimeOrrery": false,
-    "_rimeOrrery": "Gate 3 (step 4: two sub-bosses, then the Rime Orrery, 'rings of ice turning slowly in the whiteout over the town': its spot is frost_layout.js P.orrery, over the ice town 40 m up). false: not asked yet; one switch when step 4 brings the fight."
+    "rimeOrrery": true,
+    "_rimeOrrery": "Gate 3 (step 4: two sub-bosses, then the Rime Orrery, 'rings of ice turning slowly in the whiteout over the town': its spot is frost_layout.js P.orrery, over the ice town 40 m up). Step 4 (Dec 14) turned it on: the great altar asks the Rime Orrery cut loose first (frost_fight.js; frost_growth.js rimeOrreryBeaten)."
    },
    "holders": 15,
    "gives": {

@@ -25,7 +25,8 @@ def act(m, touch):
     else: m.pg.keyboard.press('KeyE')
 def done(m):
     m.js("() => { const b = document.querySelector('#gb [data-a=done]'); if (b) b.click(); }")
-for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), True)):
+SETS = [x for x in (('laptop', (960, 540), False), ('phone', (412, 915), True)) if len(sys.argv) < 2 or x[0] in sys.argv[1:]]      # (wave 2: one setting a run, so each run stays under ten minutes in the shared browser)
+for name, size, touch in SETS:
     R = {'setting': name}
     with Mere(name, size, touch=touch, mobile=touch, extra='&fresh') as m:
         g = lambda code: m.js('() => { const M = __M(), G = M.growth, C = M.cast, A = G.A; return ' + code + '; }')
@@ -88,7 +89,9 @@ for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), T
         g('(G.places.forEach(p => { M.park(p.x, p.z, 0); for (let i = 0; i < 7; i++) M.frame(1 / 30); }), true)')
         g("(G.sites.filter(o => o.kind === 'lesser' && !o.raised).forEach(o => { M.park(o.x + 1.2, o.z + 1.2, 0); for (let i = 0; i < 7; i++) M.frame(1 / 30); if (G.lastNear && G.label(G.lastNear) === 'Raise the camp altar') G.act(G.lastNear); for (let i = 0; i < 7; i++) M.frame(1 / 30); }), true)")
         R['level12'] = g("({ level: G.st.level, bar: A.barOf(G.st), canLight: G.greatState().canLight, missing: G.greatState().missing })")
-        # ---- the great altar lit
+        # ---- the great altar lit (step 4: it asks for the Gleaner first; beaten here as the fight would, tests/harvest/fights_page.py plays the fight itself)
+        R['asks_gleaner'] = g("G.greatState().missing.map(m => m.what)")
+        g("(G.gleanerBeaten = true, G.bosses = { ...(G.bosses || {}), gleaner: 'medium' }, true)")
         m.park(ga['x'] + 4, ga['z'], -math.pi / 2); m.step(8)
         R['great_label_after'] = g('G.label(G.lastNear)'); act(m, touch); m.step(200)
         done(m); m.step(6)

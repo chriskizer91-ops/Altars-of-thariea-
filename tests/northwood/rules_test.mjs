@@ -45,7 +45,7 @@ check('arrival: the bar is stopped at level 10 (the great altar must be lit)', b
 const G = LV.greatAltars.northwood;
 check('the great altar asks level 10 and the Owl\'s Rite', G.asks.level === 10 && G.asks.rites.includes('owl'), G.asks);
 check('the great altar holds 10 candles and gives level 11', G.holders === 10 && G.gives.level === 11, { holders: G.holders, gives: G.gives });
-check('the Bare Crown is not asked yet (step 4)', !G.asks.bareCrown, G.asks.bareCrown);
+check('the Bare Crown is asked first (step 4: Gate 2)', G.asks.bareCrown === true, G.asks.bareCrown);
 check('level 10 allows 12 pieces and 10 candles', A.allows(10).pieces === 12 && A.allows(10).candles === 10, A.allows(10));
 check('level 11 allows 13 pieces and 11 candles', A.allows(11).pieces === 13 && A.allows(11).candles === 11, A.allows(11));
 { const L = R.D.levels.candleAuto; const count = (lv) => (L[lv] || []).reduce((n, [, it]) => n + (R.D.items[it] ? (R.D.items[it].candles || (/Pair/.test(it) ? 2 : 3)) : 0), 0);

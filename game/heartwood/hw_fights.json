@@ -1,0 +1,366 @@
+{
+ "_about": "The Heartwood, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules, copied from Mirrormere's) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, great rituals, stage and camera are kept as they are); what is the Heartwood's own: its foes, its encounters and its gate. Lore (Eleven Altars: docs/lore/5-encounters.md row 4, 3-places.md 4; chapter/heartwood/kinds.js SMALL, knell.js, index.js): snarls in the chapel's handbells and candlesticks and along the town street (creatures2 'snarls_heart'); Rotwardens, armour from the town walls with nobody in it, walking the ruined town (blades cut the threads that walk it; small spells only scratch it: Eleven Altars' spellK 0.3, bladeK 2.2; 'rotwarden', Chris's Aethermoor M7 model from Coven); the Knell, the great Gnaw of the Heartwood, in its fallen belfry inside the ring of the oldest trees, fought in three parts (knell.js PHASES: its roots of thread 420, cut with blades (blade 1, great 0.4, spell 0.15); the wrap round the bell 380, unwoven with spells (spell 1, great 0.5, blade 0.4); its heart 320, only the great rituals (great 1, anything else 0.03)). It tolls (a ring of corruption) and swings its timbers and flings notes of false sound. The level plan (docs/catalog/10-level-plan.csv) gives the Heartwood no sub-bosses, so its gate is the Knell alone. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/heartwood.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Mirrormere's (mere_fights.json timing): a great ritual 3.2 s landing 1.6 s in; a foe's blow 1.4 s landing 0.7 s in; the Knell's notes come two to a turn, 0.25 s apart"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore) is in her menu only against a great Gnaw (the Knell); after she casts it she takes 2 more turns before it is ready again (Mirrormere's)",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "bellringer": {
+  "share": 0.15,
+  "_": "Bellringer (hw_tables.json, the catalog: 'a spell that hits a Gnaw also loosens a thread'): in a staged fight 15% of her spell's hit lands again as a blade's work (a PROPOSAL)"
+ },
+ "foes": {
+  "snarlHeart": {
+   "rules": "snarlHeart",
+   "rule": "plain",
+   "curse": 380,
+   "gauge": 3.6,
+   "hit": 17,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the Heartwood: a knot of threads round a chapel handbell or candlestick (Eleven Altars' snarls_heart). Mirrormere's snarl (curse 300, blow 16) and Bogmire's (360, 17) grown a little for levels 8 and 9 (tuned with the testers: three snarls leave a card-follower about half down)"
+  },
+  "rotwarden": {
+   "rules": "rotwarden",
+   "rule": "plain",
+   "curse": 840,
+   "gauge": 4.2,
+   "hit": 25,
+   "move": "rootlash",
+   "sweep": 18,
+   "sweepEvery": 4,
+   "sweepMove": "roots",
+   "bite": {
+    "blade": 1,
+    "spell": 0.35,
+    "great": 0.5,
+    "thorns": 0.35,
+    "other": 0.35
+   },
+   "xp": "cutSnarl",
+   "xpTimes": 2,
+   "_": "a Rotwarden: armour from the town walls with nobody in it. Blades cut the threads that walk it (a blade's full work); spells only scratch it (a third of their work: Eleven Altars' spellK 0.3 against bladeK 2.2, the two made one scale). Slow (its bar 4.2 s); its Rootlash at one witch and, every fourth turn, Grasping Roots at both (Chris's M7 moves). Cut loose: two cutSnarl deeds (it is the town's heavier Gnaw; a PROPOSAL)"
+  },
+  "knell": {
+   "rules": "knell",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 36,
+   "bites": 2,
+   "move": "notes",
+   "sweep": 30,
+   "sweepEvery": 3,
+   "sweepMove": "toll",
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 4,
+   "parts": [
+    {
+     "id": "roots",
+     "name": "roots of thread",
+     "how": "blade",
+     "curse": 1260,
+     "bite": {
+      "blade": 1,
+      "great": 0.4,
+      "spell": 0.15,
+      "thorns": 0.15
+     }
+    },
+    {
+     "id": "wrap",
+     "name": "wrap round the bell",
+     "how": "spell",
+     "curse": 1140,
+     "bite": {
+      "spell": 1,
+      "great": 0.5,
+      "blade": 0.4,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "heart",
+     "name": "heart",
+     "how": "great",
+     "curse": 960,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Knell: Eleven Altars' three parts in its proportions (420 : 380 : 320) and its own shares of each kind of hit (knell.js hit()), three times its curse for a staged fight at level 9. Its blows (knell.js: notes of false sound flung at one witch, two to a turn; every third turn it tolls, a ring of corruption over both). Cut loose: 4 times cutEntity (Eleven Altars' own: index.js G.deed('cutEntity', 4))"
+  }
+ },
+ "gate": {
+  "order": [
+   "knell"
+  ],
+  "between": 15,
+  "_order": "The level plan gives the Heartwood no sub-bosses (Gate 1, Mirrormere's, has two): the gate is the Knell alone",
+  "settings": {
+   "easy": {
+    "knell": {
+     "hit": 22,
+     "sweep": 16,
+     "sweepEvery": 3,
+     "gauge": 3.9,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "medium": {
+    "knell": {
+     "hit": 44,
+     "sweep": 34,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "knell": {
+     "hit": 55,
+     "sweep": 52,
+     "sweepEvery": 2,
+     "gauge": 3.3,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "knell": {
+     "hit": 60,
+     "sweep": 60,
+     "sweepEvery": 2,
+     "gauge": 3.0,
+     "retort": true,
+     "mend": 0
+    }
+   }
+  },
+  "_settings": "each setting's numbers laid over the Knell's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same",
+  "_tuned": "Tuned Dec 14 with the virtual play testers (docs/balance/heartwood.md; node tests/heartwood/playtest.mjs --check: 142 of 142 targets met). Easy: the careful player always wins about 40% down; Medium: careful and card-follower always win, about 55 to 65% down; Hard: careful 100% with the typical kit, card-follower about 6 in 10; Crazy: the careful player about 1 in 4. Note: the testers' results jump at a few points of 'sweep' (a careful player either out-heals the toll or does not), so change these a step at a time and run the check."
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, or one of the places (the town gate, the chapel, the hollow giant, the cut trunk, the Rootway trees); never inside the ring of the oldest trees (the Knell's clearing), in the air, swimming, under the water, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the wood lets go (Eleven Altars' chapter: the bell's corruption is gone, the beasts come back to themselves): no more fights",
+  "town": 20,
+  "wardenShare": 0.45,
+  "wardenOf": [
+   [
+    [
+     "rotwarden"
+    ],
+    0.75
+   ],
+   [
+    [
+     "rotwarden",
+     "snarlHeart"
+    ],
+    0.25
+   ]
+  ],
+  "_town": "A PROPOSAL (lore: Rotwardens walk the ruined town). Inside the walled town and within 20 m of its edge, 45 fights in 100 are a Rotwarden (a Rotwarden alone 3 times in 4, a Rotwarden with a snarl once); everywhere else snarls (one, two or three: chapel handbells and candlesticks, the things the Gnaw stole from the town)"
+ },
+ "stage": {
+  "_about": "Home Isle's stage (isle_stage.js, Dec 11 mend), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. Mirrormere's own: mere_stage.js; the numbers below that are not Home Isle's say why.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [
+   "ring",
+   "pillars"
+  ],
+  "_openLandmarks": "the ring of the oldest trees is one landmark round the whole clearing: counted as one its measured round would close the Knell's stage, so it is left out of what can be in the way",
+  "wade": 0.4,
+  "_wade": "foes may stand in water up to 0.4 m deep (the green lakes' edges); the witches stay on dry ground",
+  "wall": 45,
+  "_wall": "at least 45 m inside the wall of trunks (the land's edge; at a third, the wind's reach 38 m and a little more)",
+  "scale": {
+   "snarlHeart": 2.2,
+   "rotwarden": 1.15,
+   "knell": 1.35
+  },
+  "_scale": "A PROPOSAL, as Mirrormere's: in a staged fight a snarl knot (with its handbell or candlestick) is drawn 2.2 times its model's size, a Rotwarden 1.15 times (Eleven Altars' viewK 1.35 for its viewer; about 2.3 m), the Knell at Eleven Altars' own 1.35 (knell.js SCALE). The models are not changed.",
+  "tall": {
+   "snarlHeart": 1.2,
+   "rotwarden": 2.4,
+   "knell": 9
+  },
+  "wide": {
+   "snarlHeart": 0.5,
+   "rotwarden": 0.9,
+   "knell": 5
+  },
+  "_tall": "how much of each foe a shot must show: its height and its reach out each side (the Knell: the bell and its timbers about 9 m tall at its scale, 5 m each side)",
+  "pitchBig": 10,
+  "castTurnBig": 14,
+  "_moon": "against the Knell the camera looks down 10 degrees and stays 14 degrees off her back (Mirrormere's against the False Moon: 8 and 12; the Knell stands on the ground, so a little more from above)"
+ },
+ "gateStage": {
+  "knellAhead": 15,
+  "level": 9,
+  "meet": 30,
+  "away": 20,
+  "_gateStage": "The Knell's gate (as Eleven Altars: coming within 30 m of the bell wakes it, once the Elder Hart is calmed; here also only at level 9, a PROPOSAL: the gate stands before the great altar, which asks level 9). Its stage is always the same: the witches in the belfry's clearing 15 m from the bell, facing it, on the side they came from (moved round the bell until both stand on good ground). Lost or 'Not yet': it goes quiet and wakes again once they have been more than 30 + 20 m away and come back.",
+  "progress": false,
+  "_progress": "A PROPOSAL (Mirrormere's): each try at the gate is the whole fight; nothing is kept between tries."
+ },
+ "tolls": {
+  "quiet": [
+   26,
+   32
+  ],
+  "reach": 1300,
+  "recurse": 0.35,
+  "hartWithin": 90,
+  "turnWithin": 80,
+  "_tolls": "Eleven Altars' own (knell.js TOLL_QUIET 26 s and up to 6 s more; heard within 1,300 m; index.js turnBeasts): while the Knell is in its belfry it tolls by itself, and every stroke sends a ring of corruption out through the trees: every cursed animal it passes gets back 35% of its curse, and those within 80 m of a witch go for her; the Elder Hart charges at every toll if a witch is within 90 m. Once the Knell is cut loose it never tolls again."
+ }
+}

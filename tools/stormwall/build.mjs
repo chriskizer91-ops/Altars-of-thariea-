@@ -11,12 +11,13 @@
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
-import { HERE, REPO, LAND, WORK, EA, SGEN, makeGen, stormPlugin } from './plugin.mjs';
+import { HERE, REPO, LAND, WORK, EA, SGEN, makeGen, makeCreatures, stormPlugin } from './plugin.mjs';
 import { stormRulesPlugin, LAYERS_USED } from './rules_plugin.mjs';
 
 const OUT = process.env.STORM_OUT || path.join(REPO, 'build', 'stormwall.html');      // (STORM_OUT builds a test copy elsewhere)
 const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
 makeGen();
+makeCreatures();      // step 4: the creatures' slim, lossless files (slim_creatures.py)
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './storm_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',

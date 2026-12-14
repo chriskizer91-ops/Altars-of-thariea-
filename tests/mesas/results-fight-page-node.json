@@ -1,0 +1,572 @@
+{
+ "when": "2026-12-14T21:17:32.793Z",
+ "pass": 41,
+ "of": 41,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 13
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the pot-and-jar model (one shows the pot, one the jar)",
+   "ok": true,
+   "got": [
+    "snarlMesa",
+    "snarlMesa"
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 0,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 2499.194261
+    },
+    {
+     "closed": false,
+     "at": 2518.391419
+    },
+    {
+     "closed": true,
+     "at": 2628.333313
+    },
+    {
+     "closed": false,
+     "at": 2633.685459
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player at level 17)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its deed (cutSnarl each), with the catalog's words (the pot drops and rolls, a pale moth rises)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ]
+   }
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the foes are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 0,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm)",
+   "ok": true,
+   "got": 200
+  },
+  {
+   "what": "snarls: the game is saved after a won fight",
+   "ok": true,
+   "got": 1
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 997,
+    "taps": 7
+   }
+  },
+  {
+   "what": "husk: a mirror husk and a snarl on the stage, the husk's lesson line said once",
+   "ok": true,
+   "got": [
+    "mirrorHusk",
+    "snarlMesa"
+   ]
+  },
+  {
+   "what": "husk: her menu has Run (not a gate) and no great ritual (only at the Third Sun)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "crescentCut",
+    "lunarMend",
+    "silverleafSalve",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "husk: the runner ends it (fled, won or lost) and the page closes",
+   "ok": true,
+   "got": "fled"
+  },
+  {
+   "what": "husk: the careful player at level 17 cuts a mirror husk loose (its legs frayed, then cut: it topples, the mirrors fall, only bronze)",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ]
+   }
+  },
+  {
+   "what": "husk: frames and taps (careful, L17)",
+   "ok": true,
+   "got": {
+    "frames": 708,
+    "taps": 6
+   }
+  },
+  {
+   "what": "encounter: on the open plain no cliff is near (so no mirror husk there)",
+   "ok": true,
+   "got": true
+  },
+  {
+   "what": "encounter: walking on the open plain far from everything, a fight comes (snarls)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMesa",
+       "snarlMesa"
+      ],
+      "at": [
+       0,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: at the foot of the cliff a cliff is near",
+   "ok": true,
+   "got": true
+  },
+  {
+   "what": "encounter: near a cliff about 4 in 10 fights are a mirror husk (encounter.huskShare 0.4)",
+   "ok": true,
+   "got": {
+    "husks": 159,
+    "snarls": 241
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMesa",
+       "snarlMesa"
+      ],
+      "at": [
+       0,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none near the Third Sun's spot (notNear.thirdSun)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMesa",
+       "snarlMesa"
+      ],
+      "at": [
+       0,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMesa",
+       "snarlMesa"
+      ],
+      "at": [
+       0,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "sun: made at load over its spot on the temple mesa, hidden until it comes down",
+   "ok": true,
+   "got": {
+    "state": "waiting",
+    "visible": false,
+    "x": 800,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: below level 17 the Third Sun does not come down",
+   "ok": true,
+   "got": "waiting"
+  },
+  {
+   "what": "gate: at level 17, 60 m away (more than 46), it stays up",
+   "ok": true,
+   "got": "waiting"
+  },
+  {
+   "what": "gate: within 46 m it comes down on its threads (its model's rise, the line said), then the picker shows",
+   "ok": true,
+   "got": {
+    "state": "fight",
+    "picking": true,
+    "moves": [
+     "rise",
+     "rise",
+     "idle",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "cutloose",
+     "cutloose"
+    ]
+   }
+  },
+  {
+   "what": "gate: the picker names the Third Sun and offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap)",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Third Sun · on the temple mesa</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"de"
+  },
+  {
+   "what": "gate: Not yet: it goes back up out of sight and waits until they have been away",
+   "ok": true,
+   "got": {
+    "state": "waiting",
+    "visible": false,
+    "x": 800,
+    "z": 0,
+    "spent": true
+   }
+  },
+  {
+   "what": "gate: it does not come down again while they stay",
+   "ok": true,
+   "got": "waiting"
+  },
+  {
+   "what": "gate: after going away and coming back, it comes down again",
+   "ok": true,
+   "got": {
+    "state": "fight",
+    "visible": true,
+    "x": 800,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: Medium chosen: the gate opens with the Third Sun alone, no Run on the menu, a great ritual on it",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "thirdSun",
+      "name": "The Third Sun",
+      "hp": 4650,
+      "max": 4650,
+      "part": "threads"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.79,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.79,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        770,
+        0
+       ],
+       "walked": 0,
+       "t": 10.099999999999975,
+       "result": "won"
+      }
+     ]
+    },
+    "sun": {
+     "state": "fight",
+     "visible": true,
+     "x": 800,
+     "z": 0,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 16,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand on the temple mesa 16 m from its spot, between it and the great altar, facing it",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 770,
+     "y": 40,
+     "z": 0
+    },
+    "c0": {
+     "x": 816,
+     "y": 40,
+     "z": 0
+    }
+   }
+  },
+  {
+   "what": "gate: its target is 9.5 m up (the disc on its rig)",
+   "ok": true,
+   "got": {
+    "x": 800,
+    "y": 49.5,
+    "z": 0
+   }
+  },
+  {
+   "what": "gate: the Third Sun gnawed the light at least once (every fifth turn: both bars emptied), and its gnaw played",
+   "ok": true,
+   "got": 2
+  },
+  {
+   "what": "gate won: the Third Sun is cut loose, falls on the mesa and lies there tarnished, Medium kept for the journey, saved",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "thirdSun": "medium"
+    },
+    "sun": {
+     "state": "gone",
+     "visible": true,
+     "x": 800,
+     "z": 0,
+     "spent": false
+    }
+   }
+  },
+  {
+   "what": "gate won: its three parts were cut in order (threads, wrap, disc) and it gave cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "wrap",
+     "disc"
+    ],
+    "deeds": [
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "gate won: it never comes down again",
+   "ok": true,
+   "got": "gone"
+  },
+  {
+   "what": "gate: result with the careful player at L17best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "turns": 23
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Third Sun · on the temple mesa</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: heal w"
+  },
+  {
+   "what": "saved: with the Third Sun cut loose it lies on the mesa (its uncursed look) and never comes down",
+   "ok": true,
+   "got": {
+    "state": "gone",
+    "visible": true,
+    "x": 800,
+    "z": 0,
+    "spent": false
+   }
+  }
+ ]
+}

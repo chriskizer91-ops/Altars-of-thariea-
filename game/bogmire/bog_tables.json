@@ -212,5 +212,81 @@
    "_from": "Eleven Altars' own (rites.js SPELLS.featherfoot, fieldspells.js featherfoot: 40 seconds, 50 to gather), taught by the Rite of the Rush-Lights."
   }
  },
- "recipes": {}
+ "recipes": {},
+ "foes": {
+  "_about": "Bogmire Fen, step 4 (Dec 14): the foes of the fen's staged fights and its animals as the rules see them, laid over game/shared/rules/foes.json and Mirrormere's (mere_tables.json foes) in the fen's bundle only (tools/bogmire/rules_plugin.mjs). 'ward' resists spells, 'guard' resists blades (Mirrormere's snarl 2 and 1, its False Moon 3 and 2). No elements: the lore gives these none. The staged foes' curse and blows are in bog_fights.json. PROPOSALS.",
+  "snarlFen": {
+   "name": "Snarl",
+   "kind": "entity",
+   "curse": 360,
+   "guard": 1,
+   "ward": 2,
+   "elements": {}
+  },
+  "poleWalker": {
+   "name": "Pole-walker",
+   "kind": "entity",
+   "curse": 660,
+   "guard": 2,
+   "ward": 2,
+   "elements": {}
+  },
+  "choir": {
+   "name": "The Lantern Choir",
+   "kind": "entity",
+   "curse": 3720,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "bittern": {
+   "name": "bittern",
+   "kind": "beast",
+   "curse": 66,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "toad": {
+   "name": "fen toad",
+   "kind": "beast",
+   "curse": 70,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "eel": {
+   "name": "eel",
+   "kind": "beast",
+   "curse": 46,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "marshlantern": {
+   "name": "marsh lantern",
+   "kind": "beast",
+   "curse": 30,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "vole": {
+   "name": "water vole",
+   "kind": "beast",
+   "curse": 20,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "oldgulp": {
+   "name": "Old Gulp, the fen toad",
+   "kind": "beast",
+   "curse": 900,
+   "guard": 2,
+   "ward": 3,
+   "elements": {}
+  },
+  "_beasts": "Step 4 (a PROPOSAL): the fen's animals as the rules see them when a bolt calms one. Their curse is Eleven Altars' own (chapter/bogmire/kinds.js); guard 2 and ward 3 as every beast before them (Mirrormere's); no element weak or strong, because Eleven Altars gives them none."
+ }
 }

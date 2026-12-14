@@ -61,3 +61,49 @@ Own folders only: game/frostcrown/, tools/frostcrown/, tests/frostcrown/, docs/f
 - Dec 14 23:20: build.mjs now lists the land's own pieces honestly (gen/bundle-own.txt): 3.10 MB of 22.0 MB. Steps 1 to 3
   done. REPORT.md could not be written from this helper (the file tool refuses report files for helpers): its text went
   to the coordinator in the handback instead. Step 4 (creatures, the Rime Orrery, fights) not started.
+
+## Wave 2 (step 4 and the browser check)
+- Dec 14 (wave 2 start): browser check of steps 1-3 queued under the lock (smoke.py; log in
+  /home/claude/work/frostcrown/logs/). Step 4 begun: game/frostcrown/fight_core.js = Mirrormere's fight_core.js UNCHANGED
+  (one header line). Plan (calls): Gate 3 = two rime wraiths (lore: they guard the crevasse bridges) then the Rime Orrery
+  (rings by spells, threads by blade, heart by a great ritual; its Freeze empties both bars); Hoarmantle calmed in the
+  world, never fought; snarls of frost (icicle/frozen bell knots) as random fights; a rime wraith near the bridges;
+  Wickstoats steal small lights; Orrery drops the Hoarfrost Bell. NEXT: frost_fights.json, foes rows, testers.
+- Dec 14 (wave 2): fight rules side done. game/frostcrown/frost_fights.json (foes snarlFrost, rimeWraithBridge,
+  rimeWraith, rimeWraithCrown, rimeOrrery in 3 parts rings/threads/heart; gate settings; encounter with bridges share;
+  gateStage needs Ember-in-Hand; whiteout held at 15% in a fight), frost_tables.json foes rows (+ animals),
+  frost_fight_core.js (FrostCore extends FightCore: Ember-in-Hand in a fight, Rimebite frost lock, Echo, Toll not in
+  fights). Testers: tests/frostcrown/testers.js, playtest.mjs (kits A15, R15, F15), playtest_report.mjs; targets
+  docs/balance/frostcrown-targets.json: 137 of 137 met at n=200; report docs/balance/frostcrown.md/.json.
+  NEXT: page side (frost_kinds.js, frost_beasts.js, frost_stage.js, frost_fight.js, wiring, slim creatures, lessons).
+- Dec 14 (wave 2): page side written. frost_kinds.js (5 kinds), frost_beasts.js (+ .json: where they live, Toll, Rimebite
+  frost lock, Wickstoat sparks, the Hoarmantle in the road, Ember halves its blows, keepOut over crevasses),
+  frost_stage.js (no water; sizes measured in node: snarl knot 0.7 m, rime wraith 8.8 m, Orrery 12.7 m / 21 m across),
+  frost_fight.js (the Orrery over the town; comes down at level 15 + both know Ember-in-Hand within 60 m; How hard? card;
+  3 staged fights; Freeze; whiteout held thin via frost_edge.js capT). frost_play.js wired (beasts with &creatures,
+  fights with &fights). frost_levels.json asks.rimeOrrery TRUE; frost_growth.js: the Hoarfrost Bell locked until
+  rimeOrreryBeaten; quickLevel sets it at Medium (tests). Plugin + node_bundle: slim creatures (gen/creatures), trees
+  JSON stubbed, m7data stubbed; ptarmigan left out. Page 25.8 MB. headless 38/38, rules 37/37, rite 9/9, land_check ok.
+  NEXT: tests/frostcrown/fight_page_test.mjs (node), lessons, fights_page.py (browser), part A browser checks.
+- Dec 14 (wave 2): tests/frostcrown/fight_page_test.mjs 37/37 (node, stand-ins); lessons added to frost_lessons.json
+  (beast, thanks, blade, hurt, fight, bossPick from Home Isle; frost:hoarmantle, frost:wickstoat, frost:wraith (Home
+  Isle's thread sentences), frost:gate, frost:orrery (Mirrormere's words); frost:oneLevel names the Orrery). The fallen
+  Orrery lies in the street 38 m from the middle past the last houses; the Hoarfrost Bell by it (frost_town.js fallSpot).
+  Node run of the page with &creatures&fights: 30 animals (14 hares, 5 lynx, 7 goats, 5 stoats, the Hoarmantle), none
+  off the ground, no errors. Browser runs queued under the lock (scratch/browser_runs.sh: fights phone, fights laptop,
+  places, play laptop, play phone; logs in /home/claude/work/frostcrown/logs/). NEXT: read results, look at pictures.
+- Dec 14 21:00: fights_page.py's steps run first in node on the real world (scratch/real_fights.mjs): all pass, and the
+  tap player wins Gate 3 on Easy (stages rimeWraith, rimeWraithCrown, rimeOrrery; the Orrery 7 m over the snow 20 m ahead;
+  it falls in the street, the bell unlocked). Fixed three faults in fights_page.py found that way (the forced "fled" was a
+  string where the core wants {result, t}; "before" unset when a fight came at once; the gate's stages run in one fight,
+  so play() now stops when the stage's foe changes). Browser runs still queued behind other lands.
+- Dec 14 21:30: first browser run of fights_page.py (phone): animals counted and on the ground, a random snarl fight
+  played by taps and won (pictures fine), a rime wraith at the bridges (picture fine), the great altar asks for the
+  Orrery. Two faults were the test's own: it read the fight before its stage was ready, and moved on before the forced
+  "fled" had finished, so the fight put her back at the bridges while the test waited by the town. Fixed (settle()), and
+  the animal pictures now use a camera on the animal's downhill side (the first ones showed only slope). Reruns queued.
+- Dec 14 22:20: fights_page.py laptop 15/15 in the browser (194 s): random snarl fight won by taps, bridge wraith,
+  "How hard?", Not yet, Easy gate in order rimeWraith > rimeWraithCrown > rimeOrrery, won, Orrery fallen, bell unlocked,
+  no page errors. From the pictures: the gate's first line now says "A rime wraith comes first!" (it said "The Rime
+  Orrery!" over a rime wraith); the fallen-Orrery picture is now taken from above the street (a snow hill hid it).
+  Reruns queued: fights phone, fights laptop, places, play laptop, play phone.

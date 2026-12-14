@@ -1,0 +1,627 @@
+{
+ "when": "2026-12-14T21:59:01.965Z",
+ "pass": 43,
+ "of": 43,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on good ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 18
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the antler-and-bone model (one shows the antler, one the bone)",
+   "ok": true,
+   "got": [
+    "snarlNorth",
+    "snarlNorth"
+   ]
+  },
+  {
+   "what": "snarls: lantern and spark lit on the stage (two lights)",
+   "ok": true,
+   "got": [
+    9,
+    9
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 1,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 2175.185861
+    },
+    {
+     "closed": false,
+     "at": 2199.881712
+    },
+    {
+     "closed": true,
+     "at": 2315.599376
+    },
+    {
+     "closed": false,
+     "at": 2321.814348
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player at N10)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its XP (cutSnarl each)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "xp0": 1020,
+    "xp": 1020
+   }
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the foes are gone from the scene, the lights are out",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 1,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 3,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm)",
+   "ok": true,
+   "got": 200
+  },
+  {
+   "what": "snarls: the game is saved after a won fight",
+   "ok": true,
+   "got": 1
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 998,
+    "taps": 7
+   }
+  },
+  {
+   "what": "snarl: her menu has Run (not a gate) and no great ritual (only at the Bare Crown)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "snarl: the runner ends it (fled, won or lost) and the page closes",
+   "ok": true,
+   "got": "fled"
+  },
+  {
+   "what": "encounter: walking in the wood far from everything, a fight comes (snarls)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlNorth"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none at the start (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlNorth"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none near the Bare Crown's spot (its gate is met there)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlNorth"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlNorth"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "crown: its model stands at its spot, 11 m in front of the great altar",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: below level 10 it only watches and fades (its line once), no picker",
+   "ok": true,
+   "got": {
+    "said": [
+     "Between the trunks, a crown of antlers far too wide for any living elk. It fades into the dark.",
+     "The Bare Crown watches from between the trunks, and fades. It waits for witches of level 10."
+    ]
+   }
+  },
+  {
+   "what": "crown: from 70 m it is glimpsed, and fades into the dark now and then (its idle and fade moves)",
+   "ok": true,
+   "got": {
+    "said": [
+     "Between the trunks, a crown of antlers far too wide for any living elk. It fades into the dark.",
+     "The Bare Crown comes out of the dark between the trunks. It hunts the witches.",
+     "The Bare Crown comes out of the dark between the trunks. It hunts the witches.",
+     "The Bare Crown is cut loose. The antlers fall and lie in the needles, only bone. Where the Crown fell, something glints in the needles: the Antler Bangle."
+    ],
+    "moves": [
+     "idle",
+     "fade",
+     "idle"
+    ]
+   }
+  },
+  {
+   "what": "gate: at 19 m it still only watches (it comes within 12 m)",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: at the owl's perch (11.4 m from it) it does not come: the Owl's Rite can be done first",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: at level 10 within 12 m it comes out of the dark, then the picker shows",
+   "ok": true,
+   "got": {
+    "picking": true,
+    "said": [
+     "Between the trunks, a crown of antlers far too wide for any living elk. It fades into the dark.",
+     "The Bare Crown comes out of the dark between the trunks. It hunts the witches."
+    ]
+   }
+  },
+  {
+   "what": "gate: the picker offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap), names the Bare Crown",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Bare Crown · the wolf pack and the lynx first</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light"
+  },
+  {
+   "what": "gate: Not yet: it fades back into the dark and waits until they have been away",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "fade",
+    "visible": true,
+    "gone": false,
+    "spent": true
+   }
+  },
+  {
+   "what": "gate: it does not come again while they stay",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "fade",
+    "visible": true,
+    "gone": false,
+    "spent": true
+   }
+  },
+  {
+   "what": "gate: after going away and coming back, it comes again",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "fade",
+    "visible": true,
+    "gone": false,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: Medium chosen: the gate opens, the pine wolf pack first (three at once), no Run on the menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 1",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     },
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 2",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     },
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 3",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.52,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.51,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        0,
+        20
+       ],
+       "walked": 0,
+       "t": 16.09999999999996,
+       "result": "won"
+      }
+     ]
+    },
+    "crown": {
+     "at": {
+      "x": 0,
+      "z": 11
+     },
+     "move": "fade",
+     "visible": false,
+     "gone": false,
+     "spent": false
+    },
+    "cut": false,
+    "owlsEye": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand further out from the altar than the Crown's spot, facing the altar; the wolves between",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 0,
+     "y": 1,
+     "z": 20
+    },
+    "foes": [
+     {
+      "x": 3.12,
+      "y": 1,
+      "z": 15.5
+     },
+     {
+      "x": 0,
+      "y": 1,
+      "z": 15.5
+     },
+     {
+      "x": -3.12,
+      "y": 1,
+      "z": 15.5
+     }
+    ]
+   }
+  },
+  {
+   "what": "gate: while the wolves and the lynx come, the Crown is out of sight (it watches from the dark)",
+   "ok": true,
+   "got": false
+  },
+  {
+   "what": "gate: the line over the stage says Gate 2, fight 1 of 3, Medium",
+   "ok": true,
+   "got": "Gate 2 · fight 1 of 3 · Medium"
+  },
+  {
+   "what": "gate: its fights come in order (the pine wolves, the lynx, the Bare Crown) as far as the witches got",
+   "ok": true,
+   "got": [
+    "pineWolf",
+    "lynx",
+    "bareCrown"
+   ]
+  },
+  {
+   "what": "gate: the Bare Crown fades into the dark every 4th of its turns (N10: no Owl's Eye, so its hits glance)",
+   "ok": true,
+   "got": 2
+  },
+  {
+   "what": "gate won: the Bare Crown is cut loose, Medium kept for the journey, the Crown gone from its spot, saved, the bangle line said",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "bareCrown": "medium"
+    }
+   }
+  },
+  {
+   "what": "gate won: its three parts cut in order (legs, knot, crown) and it gave 3 times cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "knot",
+     "heart"
+    ],
+    "deeds": [
+     "calmBeast",
+     "calmBeast",
+     "calmBeast",
+     "calmBeast",
+     "calmBeast",
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "gate won: the wolves and the lynx were calmed, not killed (calmBeast: 3 wolves + the lynx twice)",
+   "ok": true,
+   "got": 5
+  },
+  {
+   "what": "gate won: it never comes again",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "idle",
+    "visible": false,
+    "gone": true,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: result with the careful player at N10 on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "stages": [
+     "pineWolf",
+     "lynx",
+     "bareCrown"
+    ]
+   }
+  },
+  {
+   "what": "owl: the page sees Owl's Eye learned at N10best",
+   "ok": true,
+   "got": true
+  },
+  {
+   "what": "owl: the Crown still fades, but every fade is seen (no glancing hits from the dark)",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "fades": 1,
+    "seen": 1
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The Bare Crown · the wolf pack and the lynx first</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A rea"
+  },
+  {
+   "what": "saved: with the Bare Crown cut loose it is gone and never comes",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": 0,
+     "z": 11
+    },
+    "move": "idle",
+    "visible": false,
+    "gone": true,
+    "spent": false
+   }
+  }
+ ]
+}

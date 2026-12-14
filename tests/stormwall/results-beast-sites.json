@@ -1,0 +1,352 @@
+{
+ "checks": [
+  {
+   "name": "laptop: every animal on ground its kind may stand on",
+   "ok": true,
+   "got": {
+    "n": 38,
+    "bad": []
+   }
+  },
+  {
+   "name": "laptop: every kind of the Stormwall lives somewhere",
+   "ok": true,
+   "got": {
+    "gull": 15,
+    "puffin": 4,
+    "seaeagle": 2,
+    "seal": 4,
+    "crab": 6,
+    "cliffgoat": 6,
+    "horncliff": 1
+   }
+  },
+  {
+   "name": "laptop: Horncliff on his ledge (within 15 m of the north headland's highest ground, 72 m inside the wind)",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": -86,
+     "z": -628
+    },
+    "ledge": {
+     "x": -86,
+     "z": -640
+    }
+   }
+  },
+  {
+   "name": "laptop: none on a camp altar (12 m)",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "phone: every animal on ground its kind may stand on",
+   "ok": true,
+   "got": {
+    "n": 24,
+    "bad": []
+   }
+  },
+  {
+   "name": "phone: every kind of the Stormwall lives somewhere",
+   "ok": true,
+   "got": {
+    "gull": 10,
+    "puffin": 2,
+    "seaeagle": 2,
+    "seal": 2,
+    "crab": 4,
+    "cliffgoat": 3,
+    "horncliff": 1
+   }
+  },
+  {
+   "name": "phone: Horncliff on his ledge (within 15 m of the north headland's highest ground, 72 m inside the wind)",
+   "ok": true,
+   "got": {
+    "at": {
+     "x": -86,
+     "z": -628
+    },
+    "ledge": {
+     "x": -86,
+     "z": -640
+    }
+   }
+  },
+  {
+   "name": "phone: none on a camp altar (12 m)",
+   "ok": true,
+   "got": []
+  }
+ ],
+ "sites": [
+  {
+   "sp": "gull",
+   "x": -31.5,
+   "z": 560.8,
+   "cursed": true,
+   "where": "lighthouse"
+  },
+  {
+   "sp": "gull",
+   "x": -29.5,
+   "z": 572.1,
+   "cursed": true,
+   "where": "lighthouse"
+  },
+  {
+   "sp": "gull",
+   "x": -24.8,
+   "z": 571.7,
+   "cursed": true,
+   "where": "lighthouse"
+  },
+  {
+   "sp": "gull",
+   "x": -67.3,
+   "z": 451.1,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "gull",
+   "x": -63.1,
+   "z": 460.6,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "gull",
+   "x": -68.6,
+   "z": 451.2,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "gull",
+   "x": -42.8,
+   "z": -317.6,
+   "cursed": false,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "gull",
+   "x": -44.1,
+   "z": -323,
+   "cursed": false,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "gull",
+   "x": -55.7,
+   "z": -323.2,
+   "cursed": false,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "gull",
+   "x": -38,
+   "z": 482.6,
+   "cursed": true,
+   "where": "wreck"
+  },
+  {
+   "sp": "gull",
+   "x": -40.7,
+   "z": 482.7,
+   "cursed": true,
+   "where": "wreck"
+  },
+  {
+   "sp": "gull",
+   "x": -41.9,
+   "z": 487,
+   "cursed": true,
+   "where": "wreck"
+  },
+  {
+   "sp": "gull",
+   "x": -7.7,
+   "z": 494.1,
+   "cursed": true,
+   "where": "causewayLand"
+  },
+  {
+   "sp": "gull",
+   "x": -6.1,
+   "z": 485,
+   "cursed": true,
+   "where": "causewayLand"
+  },
+  {
+   "sp": "gull",
+   "x": -13,
+   "z": 483.8,
+   "cursed": true,
+   "where": "causewayLand"
+  },
+  {
+   "sp": "puffin",
+   "x": 219.6,
+   "z": 290.6,
+   "cursed": true,
+   "where": "ledge"
+  },
+  {
+   "sp": "puffin",
+   "x": 216.7,
+   "z": 288.6,
+   "cursed": true,
+   "where": "ledge"
+  },
+  {
+   "sp": "puffin",
+   "x": 219.8,
+   "z": 288.7,
+   "cursed": true,
+   "where": "ledge"
+  },
+  {
+   "sp": "puffin",
+   "x": 220.2,
+   "z": 291.4,
+   "cursed": true,
+   "where": "ledge"
+  },
+  {
+   "sp": "seaeagle",
+   "x": -79.1,
+   "z": -370.4,
+   "cursed": true,
+   "where": "great"
+  },
+  {
+   "sp": "seaeagle",
+   "x": -129,
+   "z": 545,
+   "cursed": true,
+   "where": "cave"
+  },
+  {
+   "sp": "seal",
+   "x": -44.1,
+   "z": 477.1,
+   "cursed": true,
+   "where": "wreck"
+  },
+  {
+   "sp": "seal",
+   "x": -44.9,
+   "z": 478.7,
+   "cursed": true,
+   "where": "wreck"
+  },
+  {
+   "sp": "seal",
+   "x": -50.1,
+   "z": -314.9,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "seal",
+   "x": -52.5,
+   "z": -321.3,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "crab",
+   "x": -70.6,
+   "z": 455.6,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "crab",
+   "x": -66.8,
+   "z": 457.1,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "crab",
+   "x": -67.4,
+   "z": 451.8,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "crab",
+   "x": -48.5,
+   "z": -318.7,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "crab",
+   "x": -53.3,
+   "z": -322.6,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "crab",
+   "x": -50.6,
+   "z": -316.9,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "cliffgoat",
+   "x": 144.1,
+   "z": 216.9,
+   "cursed": true,
+   "where": "road1"
+  },
+  {
+   "sp": "cliffgoat",
+   "x": 145.8,
+   "z": 225.2,
+   "cursed": true,
+   "where": "road1"
+  },
+  {
+   "sp": "cliffgoat",
+   "x": 199,
+   "z": 240.4,
+   "cursed": true,
+   "where": "road2"
+  },
+  {
+   "sp": "cliffgoat",
+   "x": 190.3,
+   "z": 236.8,
+   "cursed": true,
+   "where": "road2"
+  },
+  {
+   "sp": "cliffgoat",
+   "x": -66.4,
+   "z": -626.8,
+   "cursed": false,
+   "where": "horncliffNear"
+  },
+  {
+   "sp": "cliffgoat",
+   "x": -64.6,
+   "z": -618.1,
+   "cursed": false,
+   "where": "horncliffNear"
+  },
+  {
+   "sp": "horncliff",
+   "x": -86,
+   "z": -628,
+   "cursed": true,
+   "where": "his ledge"
+  }
+ ]
+}

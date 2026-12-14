@@ -55,6 +55,8 @@ ok('7 camp altars, the greatest altar, and the finds placed', G.sites.length ===
 { try { G.snapshot(); } catch (e) { console.log('snapshot error:', e.stack.split('\n').slice(0, 4).join(' | ')); } G.save('test'); const key = Object.keys(localStorage.store).find(k => /heartisle/.test(k)); const o = key && JSON.parse(localStorage.store[key]);
   ok('saved: the rite, the towers and the camp altar are in the save', o && JSON.stringify(o.rules || {}).includes('tenroots') && o.cast && o.raised && o.raised.length >= 1, { keys: Object.keys(localStorage.store), saveKeys: o && Object.keys(o), raised: o && o.raised, cast: o && o.cast }); }
 // the greatest altar lit
+{ const gs = G.greatState(); ok('step 4: before the Cold Heart is cut loose the greatest altar waits, and says so', !gs.canLight && gs.missing.some(m => m.what === 'coldHeart'), { missing: gs.missing.map(m => m.line) });
+  G.coldHeartCut = true; G.bosses = { ...(G.bosses || {}), coldHeart: 'medium' }; }      // (the final fight won, as heart_fight.js finish does; the fight itself: fight_page_test.mjs)
 { put(P.hall.x, P.hall.z + 9, Math.PI); step(10); const labels = []; for (let k = 0; k < 4 && label() !== 'Light the great altar'; k++) { labels.push(label()); act(); step(90); } const lb = label(); labels.push(lb); G.fast = true; act(); for (let i = 0; i < 400 && (G.lighting || !G.ui.building); i++) { await new Promise(r => setTimeout(r, 20)); step(2); }
   const before = !!document.getElementById('gEnd'); G.ui.setClose(); step(2);      // (Done on the altar's card, as the player taps it)
   const end = document.getElementById('gEnd');
@@ -62,6 +64,8 @@ ok('7 camp altars, the greatest altar, and the finds placed', G.sites.length ===
 // the stair and the room
 console.log('after the card:', { building: G.ui.building, lighting: G.lighting, hold: S.hold, viewing: G.ui.viewing, gearOpen: G.ui.gear.isOpen(), freeCam: !!S.freeCam });
 { const e = document.getElementById('gEnd'); if (e) e.remove(); }      // (Back to the keep: the page's button; here the card is taken away as its button does)
+{ put(P.stair.x, P.stair.z); const f0 = G.fight; G.fight = { picking: true, open: false, gateReady: () => false }; step(3); const busy = label(); G.fight = f0; step(3);
+  ok('the stair: no way down while "How hard?" is up (its Not yet keeps them in the hall)', busy === null, { label: busy }); }
 { put(P.stair.x, P.stair.z); const lb = label(); act(); step(5);
   ok('the stair: "Go down the stair" takes them down', lb === 'Go down the stair' && roomCalls[roomCalls.length - 1] === true, { label: lb });
   const f = G.finds.find(f => f.id === 'hollowScythe'); put(f.x, f.z); const lt = label(); act();

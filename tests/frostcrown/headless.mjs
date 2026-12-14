@@ -80,6 +80,12 @@ step(3.5);
 
 // ---------------------------------------------------------------- every find taken, every camp altar raised
 { const where = G.where(); let taken = 0;
+  // step 4: the Hoarfrost Bell lies in the ice town only once the Rime Orrery is cut loose (no fights on this run: the gate's
+  // own check is tests/frostcrown/fight_page_test.mjs); it is first looked for and must not be there, then the gate is
+  // counted won (as frost_fight.js finish does) and it is taken
+  { const bf = where.finds.find(f => f.id === 'hoarfrostBell'), gf = G.finds.find(f => f.id === 'hoarfrostBell'); if (bf) { stand(bf.x, bf.z, 0, bf.y); step(0.2); const n = near();
+    ok('step 4: before the Rime Orrery is cut loose, the Hoarfrost Bell is not there to take (no glimmer, no prompt)', !(n && n.what === 'take' && n.f.id === 'hoarfrostBell') && !(gf && gf.obj && gf.obj.visible), { near: n && n.what, shown: !!(gf && gf.obj && gf.obj.visible) });
+    G.rimeOrreryBeaten = true; G.bosses = { ...(G.bosses || {}), rimeOrrery: 'medium' }; } }
   for (const f of where.finds.filter(f => !f.site)) {
     stand(f.x, f.z, 0, f.y); step(0.2); const n = near();
     if (n && n.what === 'take' && n.f.id === f.id) { G.act(n); taken++; } else realLog('  could not take', f.id, n && n.what, n && (n.f ? n.f.id : n.s && n.s.id)); }
@@ -128,7 +134,7 @@ step(3.5);
 
 // ---------------------------------------------------------------- the great altar lit: level 16
 { const g = G.where().great, gx = g.x + Math.sin(marks.O.face) * 2.2, gz = g.z + Math.cos(marks.O.face) * 2.2; stand(gx, gz, 0, floorAt(gx, gz, g.y)); step(0.3);
-  const n = near(); ok('the great altar can be lit now (level 15, the rite; the Rime Orrery not asked until step 4)', n && G.label(n) === 'Light the great altar', n && G.label(n));
+  const n = near(); ok('the great altar can be lit now (level 15, the rite, the Rime Orrery cut loose)', n && G.label(n) === 'Light the great altar', n && G.label(n));
   G.fast = true; G.act(n); for (let i = 0; i < 40 && G.st.level < 16; i++) { await new Promise(r => setTimeout(r, 50)); step(0.05); }
   await new Promise(r => setTimeout(r, 300)); step(0.2);
   const s = sum();
@@ -155,7 +161,7 @@ step(3.5);
 // ---------------------------------------------------------------- saved
 { const raw = globalThis.localStorage.getItem('altars-of-thariea.frostcrown.3'), o = raw && JSON.parse(raw);
   const st = o && o.rules && (o.rules.st || o.rules);
-  ok('the game is saved under its own key, with level 16, the rite, the places and the rings', st && st.level === 16 && (st.rites || []).includes('frozenRings') && (o.found || []).length === 7 && o.cast && o.cast.rings, o ? { keys: Object.keys(o).slice(0, 12), level: st && st.level, found: (o.found || []).length, rings: o.cast && o.cast.rings, rimeOrrery: o.rimeOrrery } : null); }
+  ok('the game is saved under its own key, with level 16, the rite, the places, the rings and the Rime Orrery cut loose (on Medium)', st && st.level === 16 && (st.rites || []).includes('frozenRings') && (o.found || []).length === 7 && o.cast && o.cast.rings && o.rimeOrrery && o.bosses && o.bosses.rimeOrrery === 'medium', o ? { keys: Object.keys(o).slice(0, 12), level: st && st.level, found: (o.found || []).length, rings: o.cast && o.cast.rings, rimeOrrery: o.rimeOrrery } : null); }
 
 ok('the ice wall\'s line was said during the run, or still waits its turn in the line queue ("A wall of old ice. Warmth held in the hand would melt it.")', said.some(t => /^A wall of old ice/.test(t)) || G.toastQ.some(([m]) => /^A wall of old ice/.test(m)), { said: said.some(t => /^A wall of old ice/.test(t)), queued: G.toastQ.length, queue: G.toastQ.map(([m]) => m.slice(0, 50)).slice(0, 6) });
 { const L = M.lessons, seen = [...Object.keys(L.done || {}), ...(L.cur ? [L.cur.id] : []), ...(L.queue || [])];

@@ -94,7 +94,7 @@ check('Thistledown: learned by both for good', ['io', 'kore'].every(k => g.st.wi
 check('the rite\'s XP (+30)', g.st.xp - xpR === 30, g.st.xp - xpR);
 check('the rite is saved as done (rites: lastSheaf)', (g.st.rites || []).includes('lastSheaf'), g.st.rites);
 check('Thistledown is never in the chooser (always on)', !c.list('io').includes('thistledown') && !c.list('kore').includes('thistledown'), null);
-check('the great altar now asks only for level 12', !g.greatState().canLight && g.greatState().missing.length === 1 && g.greatState().missing[0].what === 'level', g.greatState().missing);
+check('the great altar now asks for level 12 and the Gleaner (step 4)', !g.greatState().canLight && g.greatState().missing.map(m => m.what).join() === 'level,gleaner', g.greatState().missing);
 
 // ---- casting what the land teaches
 for (const [who, id] of [['io', 'harvestMoon'], ['io', 'moonflowerGarden'], ['io', 'featherfoot']]) {
@@ -109,7 +109,9 @@ for (const o of lesser.filter(o => !o.raised)) { G.park(o.x + 1.2, o.z + 1.2); s
 check('every camp altar is raised (7)', lesser.every(o => o.raised), lesser.filter(o => !o.raised).map(o => o.id));
 check('level 12, and the bar stops there (the great altar must be lit)', g.st.level === 12 && A.barOf(g.st).stopped, A.barOf(g.st));
 check('the stopped bar was said (event barStop)', evs().includes('barStop'), null);
-check('the great altar can now be lit (the Gleaner waits for step 4)', g.greatState().canLight, g.greatState().missing);
+check('at level 12 the great altar still waits for the Gleaner (step 4)', !g.greatState().canLight && g.greatState().missing.map(m => m.what).join() === 'gleaner', g.greatState().missing);
+g.gleanerBeaten = true; g.bosses = { ...(g.bosses || {}), gleaner: 'medium' };      // (as beating it would: tests/harvest/fight_page_test.mjs plays the fight itself)
+check('the Gleaner beaten: the great altar can now be lit', g.greatState().canLight, g.greatState().missing);
 
 // ---- the finds
 for (const f of g.finds.filter(f => !f.site)) { G.park(f.x + 0.8, f.z); steps(7); const n = g.lastNear; check(`at the ${f.name}: "Take the ${f.name}"`, n && n.what === 'take' && n.f === f, n && g.label(n)); if (n && n.what === 'take') g.act(n); }

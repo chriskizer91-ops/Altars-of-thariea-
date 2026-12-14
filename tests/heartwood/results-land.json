@@ -1,6 +1,6 @@
 {
- "when": "2026-12-14T19:38:33.395Z",
- "buildSeconds": 1.3,
+ "when": "2026-12-14T20:39:59.445Z",
+ "buildSeconds": 1.6,
  "frame": 933.3333333333333,
  "half": 466.66666666666663,
  "sites": [
@@ -360,6 +360,435 @@
    "gentle": true
   },
   {
+   "name": "beasts: herds 1",
+   "x": -157.7,
+   "z": -217.7,
+   "h": 9.75,
+   "aboveWater": 12.45,
+   "slope": 0.026,
+   "wallIn": 93.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: herds 2",
+   "x": -97.7,
+   "z": 10.3,
+   "h": 8.23,
+   "aboveWater": 8.93,
+   "slope": 0.119,
+   "wallIn": 66.1,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: herds 3",
+   "x": 4.3,
+   "z": -223.7,
+   "h": 28.54,
+   "aboveWater": 21.54,
+   "slope": 0.189,
+   "wallIn": 158.6,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: herds 4",
+   "x": -61.7,
+   "z": -97.7,
+   "h": 58.25,
+   "aboveWater": 60.95,
+   "slope": 0.052,
+   "wallIn": 154.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 1",
+   "x": 80.8,
+   "z": 160.8,
+   "h": 63.08,
+   "aboveWater": 63.78,
+   "slope": 0.372,
+   "wallIn": 48.4,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 2",
+   "x": -114.2,
+   "z": 220.8,
+   "h": 8.31,
+   "aboveWater": 9.01,
+   "slope": 0.199,
+   "wallIn": 86,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 3",
+   "x": 65.8,
+   "z": 0.8,
+   "h": 62.57,
+   "aboveWater": 63.27,
+   "slope": 0.343,
+   "wallIn": 101.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 4",
+   "x": 145.8,
+   "z": -309.2,
+   "h": 38,
+   "aboveWater": 35,
+   "slope": 0.479,
+   "wallIn": 77,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 5",
+   "x": 285.8,
+   "z": -104.2,
+   "h": 103.43,
+   "aboveWater": 100.43,
+   "slope": 0.331,
+   "wallIn": 46.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 6",
+   "x": -279.2,
+   "z": -164.2,
+   "h": 25.95,
+   "aboveWater": 28.65,
+   "slope": 0.3,
+   "wallIn": 64.4,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 7",
+   "x": -169.2,
+   "z": 125.8,
+   "h": 28.42,
+   "aboveWater": 29.12,
+   "slope": 0.322,
+   "wallIn": 47.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: owls 8",
+   "x": 45.8,
+   "z": -109.2,
+   "h": 85.29,
+   "aboveWater": 82.21,
+   "slope": 0.016,
+   "wallIn": 174.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: badgers 1",
+   "x": -104.2,
+   "z": -214.2,
+   "h": 9.67,
+   "aboveWater": 2.67,
+   "slope": 0.005,
+   "wallIn": 123.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: badgers 2",
+   "x": -114.2,
+   "z": -39.2,
+   "h": 23.06,
+   "aboveWater": 25.76,
+   "slope": 0.35,
+   "wallIn": 76.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: badgers 3",
+   "x": 10.8,
+   "z": -229.2,
+   "h": 28.46,
+   "aboveWater": 22.71,
+   "slope": 0.17,
+   "wallIn": 154.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: badgers 4",
+   "x": -54.2,
+   "z": -124.2,
+   "h": 57.77,
+   "aboveWater": 60.47,
+   "slope": 0.252,
+   "wallIn": 178.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: badgers 5",
+   "x": -84.2,
+   "z": 75.8,
+   "h": 1.94,
+   "aboveWater": 2.64,
+   "slope": 0.265,
+   "wallIn": 80.4,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: badgers 6",
+   "x": 10.8,
+   "z": 105.8,
+   "h": 16.5,
+   "aboveWater": 17.2,
+   "slope": 0.346,
+   "wallIn": 128.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: boars 1",
+   "x": 145.8,
+   "z": -309.2,
+   "h": 38,
+   "aboveWater": 35,
+   "slope": 0.479,
+   "wallIn": 77,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: boars 2",
+   "x": 120.8,
+   "z": 5.8,
+   "h": 82.99,
+   "aboveWater": 83.69,
+   "slope": 0.361,
+   "wallIn": 49.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: boars 3",
+   "x": -114.2,
+   "z": 220.8,
+   "h": 8.31,
+   "aboveWater": 9.01,
+   "slope": 0.199,
+   "wallIn": 86,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: boars 4",
+   "x": 285.8,
+   "z": -104.2,
+   "h": 103.43,
+   "aboveWater": 100.43,
+   "slope": 0.331,
+   "wallIn": 46.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: boars 5",
+   "x": -279.2,
+   "z": -164.2,
+   "h": 25.95,
+   "aboveWater": 28.65,
+   "slope": 0.3,
+   "wallIn": 64.4,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: sapwights 1",
+   "x": -279.2,
+   "z": -164.2,
+   "h": 25.95,
+   "aboveWater": 28.65,
+   "slope": 0.3,
+   "wallIn": 64.4,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: sapwights 2",
+   "x": -114.2,
+   "z": 220.8,
+   "h": 8.31,
+   "aboveWater": 9.01,
+   "slope": 0.199,
+   "wallIn": 86,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: sapwights 3",
+   "x": 85.8,
+   "z": 145.8,
+   "h": 63.16,
+   "aboveWater": 63.86,
+   "slope": 0.334,
+   "wallIn": 47.6,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: sapwights 4",
+   "x": -84.2,
+   "z": -189.2,
+   "h": 12.76,
+   "aboveWater": 5.76,
+   "slope": 0.384,
+   "wallIn": 155.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: calm 1",
+   "x": 162.8,
+   "z": -184.7,
+   "h": 5.99,
+   "aboveWater": 2.99,
+   "slope": 0.009,
+   "wallIn": 157.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: calm 2",
+   "x": 94.8,
+   "z": -152.7,
+   "h": 85.26,
+   "aboveWater": 82.26,
+   "slope": 0.015,
+   "wallIn": 170.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: calm 3",
+   "x": 98.8,
+   "z": -140.7,
+   "h": 85.22,
+   "aboveWater": 82.22,
+   "slope": 0.008,
+   "wallIn": 158.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: calm 4",
+   "x": 102.8,
+   "z": -132.7,
+   "h": 85.3,
+   "aboveWater": 82.3,
+   "slope": 0.015,
+   "wallIn": 150.4,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: the old grey badger",
+   "x": 48.7,
+   "z": -96.7,
+   "h": 85.29,
+   "aboveWater": 83.07,
+   "slope": 0.009,
+   "wallIn": 164.1,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: the Elder Hart (inside the ring)",
+   "x": 139.1,
+   "z": -72.1,
+   "h": 99.6,
+   "aboveWater": 96.6,
+   "slope": 0.005,
+   "wallIn": 81.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
    "name": "ring to The walled town",
    "metres": 125.8,
    "needs": 104
@@ -378,6 +807,14 @@
  "fails": [],
  "lesserCount": 7,
  "landPool": 70,
+ "beasts": {
+  "herds": 4,
+  "owls": 8,
+  "badgers": 6,
+  "boars": 5,
+  "sapwights": 4,
+  "calm": 4
+ },
  "walk": {
   "cells": 16805,
   "reached": 16805,
@@ -616,6 +1053,182 @@
    "z": -57.04,
    "yaw": -2.2,
    "note": "the Knell, the great beastie, in the fallen belfry's clearing (step 4)"
-  }
+  },
+  "hart": {
+   "x": 139.13,
+   "z": -72.1
+  },
+  "herds": [
+   {
+    "x": -157.67,
+    "z": -217.67,
+    "s": 1
+   },
+   {
+    "x": -97.67,
+    "z": 10.33,
+    "s": 1
+   },
+   {
+    "x": 4.33,
+    "z": -223.67,
+    "s": 1
+   },
+   {
+    "x": -61.67,
+    "z": -97.67,
+    "s": 1
+   }
+  ],
+  "owls": [
+   {
+    "x": 80.83,
+    "z": 160.83,
+    "s": 1
+   },
+   {
+    "x": -114.17,
+    "z": 220.83,
+    "s": 1
+   },
+   {
+    "x": 65.83,
+    "z": 0.83,
+    "s": 1
+   },
+   {
+    "x": 145.83,
+    "z": -309.17,
+    "s": 1
+   },
+   {
+    "x": 285.83,
+    "z": -104.17,
+    "s": 1
+   },
+   {
+    "x": -279.17,
+    "z": -164.17,
+    "s": 1
+   },
+   {
+    "x": -169.17,
+    "z": 125.83,
+    "s": 1
+   },
+   {
+    "x": 45.83,
+    "z": -109.17,
+    "s": 1
+   }
+  ],
+  "badgers": [
+   {
+    "x": -104.17,
+    "z": -214.17,
+    "s": 1
+   },
+   {
+    "x": -114.17,
+    "z": -39.17,
+    "s": 1
+   },
+   {
+    "x": 10.83,
+    "z": -229.17,
+    "s": 1
+   },
+   {
+    "x": -54.17,
+    "z": -124.17,
+    "s": 1
+   },
+   {
+    "x": -84.17,
+    "z": 75.83,
+    "s": 1
+   },
+   {
+    "x": 10.83,
+    "z": 105.83,
+    "s": 1
+   }
+  ],
+  "boars": [
+   {
+    "x": 145.83,
+    "z": -309.17,
+    "s": 1
+   },
+   {
+    "x": 120.83,
+    "z": 5.83,
+    "s": 1
+   },
+   {
+    "x": -114.17,
+    "z": 220.83,
+    "s": 1
+   },
+   {
+    "x": 285.83,
+    "z": -104.17,
+    "s": 1
+   },
+   {
+    "x": -279.17,
+    "z": -164.17,
+    "s": 1
+   }
+  ],
+  "sapwights": [
+   {
+    "x": -279.17,
+    "z": -164.17,
+    "s": 1
+   },
+   {
+    "x": -114.17,
+    "z": 220.83,
+    "s": 1
+   },
+   {
+    "x": 85.83,
+    "z": 145.83,
+    "s": 1
+   },
+   {
+    "x": -84.17,
+    "z": -189.17,
+    "s": 1
+   }
+  ],
+  "oldBadger": {
+   "x": 48.67,
+   "z": -96.67,
+   "s": -0.07
+  },
+  "calm": [
+   {
+    "x": 162.83,
+    "z": -184.73,
+    "s": 1
+   },
+   {
+    "x": 94.83,
+    "z": -152.73,
+    "s": 1
+   },
+   {
+    "x": 98.83,
+    "z": -140.73,
+    "s": 1
+   },
+   {
+    "x": 102.83,
+    "z": -132.73,
+    "s": 1
+   }
+  ]
  }
 }

@@ -28,6 +28,7 @@
 import * as THREE from 'three';
 import { Landmarks } from 'ea/chapter/bogmire/landmarks.js';
 import { Heart } from 'ea/chapter/bogmire/heart.js';
+import { restyleWeb, dimWeb } from './bog_web.js';      // (wave 2: the web drawn as threads, not a wire dome)
 import { RushLights } from 'ea/chapter/bogmire/rushlights.js';
 import { greatAltar } from 'ea/altars2/models.js';
 import { kitMaterials, pieceInstance } from 'ea/altars.js';
@@ -147,6 +148,7 @@ export class BogMarks {
     // the dark heart: the ring of drowned thickets and the web (Eleven Altars' Heart, unchanged)
     const lines = { say: (t, ms) => this.o.say && this.o.say(t, ms), now: (t, ms) => this.o.say && this.o.say(t, ms) };
     this.heart = new Heart({ scene, world: W, S: { heart: P.heart }, place: W.place, quality: this.preset, lines, camera: this.o.camera });
+    this.webLook = restyleWeb(this.heart);
     this.list.push({ name: 'The drowned thickets', kind: 'thickets', x: P.heart.x, z: P.heart.z, grp: this.heart.thick.meshes[0], tris: this.heart.tris });
     // the great altar on the peat island, and the rush-lights
     this.altar(P.altar);
@@ -203,7 +205,7 @@ export class BogMarks {
     const LM = this.lm; if (!LM) return;
     LM.update(dt, cam); LM.grp.visible = !this.off;
     // the thickets and the web (Heart.update keeps the band solid at the surface and the web in the air)
-    this.heartBlocked = this.heart.update(dt, t || 0, witches || [], cam);
+    this.heartBlocked = this.heart.update(dt, t || 0, witches || [], cam); dimWeb(this.heart);
     const g = this.great, d = hypot(cam.x - g.x, cam.z - g.z);
     g.model.grp.visible = !this.off && d < this.cullD;
     if (g.model.grp.visible) {

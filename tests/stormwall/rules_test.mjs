@@ -84,7 +84,7 @@ for (const L of [13, 14, 15]) { const st = arrive(); st.level = L; st.plan.candl
 
 // ---------------------------------------------------------------- the rite and the great altar
 { const st = arrive(), G = D.levels.greatAltars.stormwall;
-  ok('the great altar: 14 holders, asks level 14 and the Rite of the Lamp Room, gives level 15 (Frostcrown\'s first); its gate boss switch (wrecklight) off until step 4', G.holders === 14 && G.asks.level === 14 && JSON.stringify(G.asks.rites) === '["lampRoom"]' && G.gives.level === 15 && G.asks.wrecklight === false, G, '14, 14, lampRoom, 15');
+  ok('the great altar: 14 holders, asks level 14 and the Rite of the Lamp Room, gives level 15 (Frostcrown\'s first); its gate boss switch (wrecklight) on (step 4: the Wrecklight first)', G.holders === 14 && G.asks.level === 14 && JSON.stringify(G.asks.rites) === '["lampRoom"]' && G.gives.level === 15 && G.asks.wrecklight === true, G, '14, 14, lampRoom, 15, wrecklight');
   let gs = A.greatState(st, 'stormwall', done(st)), line = gs.missing.map(m => m.line).filter(Boolean).join(' ');
   ok('at level 13 it cannot be lit and its line names both: level 14 and the rite', !gs.canLight && /level 14/.test(line) && /Lamp Room/.test(line), line, 'both');
   A.gain(st, L14 - st.xp); gs = A.greatState(st, 'stormwall', done(st)); line = gs.missing.map(m => m.line).filter(Boolean).join(' ');

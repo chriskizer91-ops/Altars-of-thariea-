@@ -1,6 +1,6 @@
 {
- "when": "2026-12-14T19:54:01.007Z",
- "startSeconds": 6.5,
+ "when": "2026-12-14T20:42:36.074Z",
+ "startSeconds": 9.5,
  "checks": [
   {
    "name": "the page starts in node with no errors, at the landing below the snow line",
@@ -15,7 +15,7 @@
      -31.3,
      432.7
     ],
-    "seconds": 6.5
+    "seconds": 9.5
    }
   },
   {
@@ -172,6 +172,14 @@
      "d": null
     }
    ]
+  },
+  {
+   "name": "step 4: before the Rime Orrery is cut loose, the Hoarfrost Bell is not there to take (no glimmer, no prompt)",
+   "pass": true,
+   "got": {
+    "near": null,
+    "shown": false
+   }
   },
   {
    "name": "every find taken: frostScythe, hoarfrostBell, iceCandles, rimeCrystals, whiteHeather, oxSkull, ringOfIcicles",
@@ -370,7 +378,7 @@
    }
   },
   {
-   "name": "the great altar can be lit now (level 15, the rite; the Rime Orrery not asked until step 4)",
+   "name": "the great altar can be lit now (level 15, the rite, the Rime Orrery cut loose)",
    "pass": true,
    "got": "Light the great altar"
   },
@@ -457,7 +465,7 @@
    }
   },
   {
-   "name": "the game is saved under its own key, with level 16, the rite, the places and the rings",
+   "name": "the game is saved under its own key, with level 16, the rite, the places, the rings and the Rime Orrery cut loose (on Medium)",
    "pass": true,
    "got": {
     "keys": [
@@ -488,7 +496,7 @@
       true
      ]
     },
-    "rimeOrrery": false
+    "rimeOrrery": true
    }
   },
   {
@@ -518,10 +526,10 @@
     "cur": "jump",
     "queue": [
      "frost:whiteout",
-     "take",
      "great",
      "learned",
      "frost:bridges",
+     "take",
      "frost:iceWall",
      "wear",
      "frost:stillToDo",
@@ -576,10 +584,10 @@
   "cur": "jump",
   "queue": [
    "frost:whiteout",
-   "take",
    "great",
    "learned",
    "frost:bridges",
+   "take",
    "frost:iceWall",
    "wear",
    "frost:stillToDo",
@@ -599,7 +607,7 @@
   "The ruined observatory. Its dome is open to the sky, and the great altar stands under it. +20 XP",
   "A book lies open on the observatory's step: The Observatory Notes.",
   "A loose page under the dome: a star chart with one star crossed out.",
-  "The great altar stands dark. Still to do: the Rite of the Frozen Rings.",
+  "The great altar stands dark. Still to do: the Rite of the Frozen Rings. The Rime Orrery must be cut loose first, in the whiteout over the ice town.",
   "The well above the town. Moonlight was kept here for the long nights. It is dry. +20 XP",
   "Kore has learned Last Laugh for good.",
   "A strong wind off the peaks pushes you back.",
@@ -687,7 +695,7 @@
   "greatLit",
   "eased"
  ],
- "seconds": 50,
- "passed": 37,
- "of": 37
+ "seconds": 64.3,
+ "passed": 38,
+ "of": 38
 }

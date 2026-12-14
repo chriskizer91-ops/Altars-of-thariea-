@@ -1,0 +1,67 @@
+{
+ "phone": {
+  "tapped": "[data-q=\"phone\"]",
+  "load_s": 25.1,
+  "hud": true,
+  "touch": true,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk",
+   "Dash",
+   "Jump",
+   "Cast",
+   "Starbolt"
+  ],
+  "frames": 34,
+  "cap": "30",
+  "witches_on_ground": true,
+  "where": "In a fallow meadow",
+  "card": null,
+  "exposure": 1.12,
+  "level": 11,
+  "xp": 1020,
+  "problems": [],
+  "lesson": null,
+  "wind_at_start": 0,
+  "title": "Harvest Downs \u00b7 Altars of Thariea",
+  "errors": [],
+  "requests": []
+ },
+ "laptop": {
+  "tapped": "[data-q=\"laptop\"]",
+  "load_s": 33.2,
+  "hud": true,
+  "touch": false,
+  "buttons": [
+   "Gear",
+   "Io",
+   "Talk"
+  ],
+  "frames": 28,
+  "cap": "off",
+  "witches_on_ground": true,
+  "where": "In a fallow meadow",
+  "card": null,
+  "exposure": 1.12,
+  "level": 11,
+  "xp": 1020,
+  "problems": [],
+  "lesson": null,
+  "wind_at_start": 0,
+  "title": "Harvest Downs \u00b7 Altars of Thariea",
+  "errors": [],
+  "requests": []
+ },
+ "ultra": {
+  "load_s": 28.3,
+  "start_view": {
+   "tris": 4413869,
+   "calls": 210
+  },
+  "errors": [],
+  "requests": []
+ },
+ "pass": true,
+ "when": "2026-12-14 20:38"
+}

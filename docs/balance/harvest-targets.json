@@ -1,0 +1,444 @@
+{
+ "_about": "Harvest Downs' fight targets (Dec 14, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json, from Home Isle's) for Harvest Downs' fights: the random ones (snarls, a scarecrow husk met in a field) and the Gleaner (one boss fight, its four settings). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A11 (arriving), L12 (the shortest way at level 12), L12best (everything, at level 12). The settings' aims are the brief's: Easy nearly always won, Medium won by most careful players, Hard a real test, Crazy rarely won.",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A11",
+    "L12"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ],
+   "words": "Snarls (levels 11 and 12): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's and Mirrormere's band)."
+  },
+  {
+   "id": "snarls-safe",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A11",
+    "L12"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ],
+   "words": "The same against two snarls: 10 to 35% down."
+  },
+  {
+   "id": "snarls-safe-3",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A11",
+    "L12"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ],
+   "words": "The same against three snarls: 20 to 50% down."
+  },
+  {
+   "id": "scarecrow-safe",
+   "fights": [
+    "scarecrow"
+   ],
+   "kits": [
+    "A11",
+    "L12"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    8,
+    40
+   ],
+   "words": "A scarecrow husk in a field: the card-follower (who Blades a frayed leg, as the lesson card says) and the careful player always win, at worst 8 to 40% down."
+  },
+  {
+   "id": "random-best",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "scarecrow"
+   ],
+   "kits": [
+    "L12best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "words": "Every random fight with the best kit the downs give: the card-follower and the careful player always win (no band: by then they are meant to be easy)."
+  },
+  {
+   "id": "snarls-masher",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A11"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9,
+   "words": "Snarls: the Blade masher wins too (blades are good against snarls, as on Mirrormere)."
+  },
+  {
+   "id": "scarecrow-masher",
+   "fights": [
+    "scarecrow"
+   ],
+   "kits": [
+    "A11",
+    "L12"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.5,
+   "words": "A scarecrow husk: the Blade masher wins at most half the time (a Blade only glances off a leg of thread that is not frayed: the lore's 'cut the legs of thread' needs a spell first)."
+  },
+  {
+   "id": "snarls-random",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A11"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.01,
+   "words": "The random tapper sometimes loses to three snarls on arrival (at least 1 in 100; it mostly runs from a scarecrow husk, which is allowed)."
+  },
+  {
+   "id": "winnable",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "scarecrow"
+   ],
+   "kits": [
+    "A11"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5,
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time."
+  },
+  {
+   "id": "easy-safe",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    55
+   ],
+   "words": "The Gleaner on Easy: the careful player always wins, at worst about 20 to 55% down."
+  },
+  {
+   "id": "easy-cards",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.97,
+   "worst": [
+    20,
+    65
+   ],
+   "words": "The Gleaner on Easy: the card-follower nearly always wins, at worst about 20 to 65% down."
+  },
+  {
+   "id": "easy-careless",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5,
+   "words": "The Gleaner on Easy: the player who never heals wins most of the time."
+  },
+  {
+   "id": "medium-safe",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    40,
+    75
+   ],
+   "words": "The Gleaner on Medium: the careful player wins at least 19 in 20, at worst about 40 to 75% down."
+  },
+  {
+   "id": "medium-cards",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.7,
+   "words": "The Gleaner on Medium: the card-follower wins most of the time (at least 7 in 10)."
+  },
+  {
+   "id": "medium-careless",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L12"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4,
+   "words": "The Gleaner on Medium: the player who never heals mostly loses."
+  },
+  {
+   "id": "medium-random",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L12"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25,
+   "words": "The Gleaner on Medium: the random tapper wins less than about 1 in 4 with the typical kit."
+  },
+  {
+   "id": "hard-careful",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L12"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.6,
+   "words": "The Gleaner on Hard: the careful player wins at least about 3 in 5 with the typical kit."
+  },
+  {
+   "id": "hard-careful-best",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L12best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.75,
+   "words": "(the same with the best kit: at least 3 in 4)"
+  },
+  {
+   "id": "hard-cards",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L12"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.2,
+   "winAtMost": 0.75,
+   "words": "The Gleaner on Hard: the card-follower wins only about a fifth to three quarters of the time."
+  },
+  {
+   "id": "hard-careless",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05,
+   "words": "The Gleaner on Hard: the player who never heals and the random tapper essentially never win."
+  },
+  {
+   "id": "crazy-typical",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L12"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.05,
+   "winAtMost": 0.3,
+   "words": "The Gleaner on Crazy, typical kit: the careful player wins only about 1 in 5 (5 to 30 in 100)."
+  },
+  {
+   "id": "crazy-best",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L12best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanKit": "L12",
+   "by": 0.1,
+   "words": "The Gleaner on Crazy, best kit: noticeably more wins than with the typical kit, at least 10 in 100 more (exploring matters)."
+  },
+  {
+   "id": "crazy-cards",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.3,
+   "words": "The Gleaner on Crazy: the card-follower wins rarely (under about 1 in 3)."
+  },
+  {
+   "id": "gate-blade",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02,
+   "words": "The Gleaner, every setting: the Blade masher never wins (its heart and husk barely feel a blade)."
+  },
+  {
+   "id": "gate-onespell",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02,
+   "words": "The Gleaner, every setting: the one-spell player never wins (its threads and husk barely feel her bolt)."
+  },
+  {
+   "id": "gate-long",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L12",
+    "L12best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 14,
+   "words": "The Gleaner, every setting: nobody wins it in fewer than about 14 turns (one fight, where Mirrormere's gate was three in a row)."
+  }
+ ]
+}

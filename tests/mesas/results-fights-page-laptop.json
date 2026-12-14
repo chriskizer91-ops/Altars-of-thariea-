@@ -1,0 +1,295 @@
+{
+ "checks": [
+  {
+   "name": "laptop: the mesas' animals are on the land (jackrabbits, lizards, rattlesnakes, bighorn, vultures, forge-sparks), most cursed",
+   "pass": true,
+   "got": {
+    "total": 38,
+    "cursed": 30,
+    "built": 4
+   }
+  },
+  {
+   "name": "laptop: Old Shellback is on the plain, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 1400,
+    "x": -287,
+    "z": 433
+   }
+  },
+  {
+   "name": "laptop: a spot near a cliff for a random fight",
+   "pass": true,
+   "got": [
+    -174.6618326534224,
+    -162.43933172135982
+   ]
+  },
+  {
+   "name": "laptop: a random fight: a mirror husk (near the cliff) with a snarl",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "husk",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "mirrorHusk",
+      "name": "Mirror husk",
+      "hp": 480,
+      "max": 480,
+      "part": null
+     },
+     {
+      "key": "snarlMesa",
+      "name": "Snarl",
+      "hp": 450,
+      "max": 450,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.76,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.89,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "husk",
+       "keys": [
+        "mirrorHusk",
+        "snarlMesa"
+       ],
+       "at": [
+        -175,
+        -162
+       ],
+       "walked": 0,
+       "t": 0.3333333333333333
+      }
+     ]
+    },
+    "sun": {
+     "state": "waiting",
+     "visible": false,
+     "x": 158,
+     "z": -354,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 612,
+     "good": 266,
+     "ms": 21
+    }
+   }
+  },
+  {
+   "name": "laptop: it ends by taps (won, fled or lost)",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 22,
+    "open": false,
+    "foes": [],
+    "heroes": []
+   }
+  },
+  {
+   "name": "laptop: at level 17 the great altar asks for the Third Sun first",
+   "pass": true,
+   "got": {
+    "level": 17,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "echoes",
+      "line": "Still to do: the Rite of Echoes."
+     },
+     {
+      "what": "thirdSun",
+      "line": "The Third Sun must be brought down first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "laptop: near its spot on the temple mesa the Third Sun comes down, and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "state": "fight",
+    "visible": true,
+    "x": 158,
+    "z": -354,
+    "spent": false
+   }
+  },
+  {
+   "name": "laptop: Not yet: it goes back up",
+   "pass": true,
+   "got": {
+    "state": "waiting",
+    "visible": false,
+    "x": 158,
+    "z": -354,
+    "spent": true
+   }
+  },
+  {
+   "name": "laptop: Medium: the gate opens with the Third Sun",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "thirdSun",
+      "name": "The Third Sun",
+      "hp": 4650,
+      "max": 4650,
+      "part": "threads"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.82,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.88,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "husk",
+       "keys": [
+        "mirrorHusk",
+        "snarlMesa"
+       ],
+       "at": [
+        -175,
+        -162
+       ],
+       "walked": 0,
+       "t": 0.3333333333333333,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        139,
+        -331
+       ],
+       "walked": 0,
+       "t": 69.73333333333194
+      }
+     ]
+    },
+    "sun": {
+     "state": "fight",
+     "visible": true,
+     "x": 158,
+     "z": -354,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 16,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "name": "laptop: Medium won by taps (the Third Sun cut loose), or lost and it went back up",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "sun": {
+     "state": "gone",
+     "visible": true,
+     "x": 158,
+     "z": -354,
+     "spent": false
+    },
+    "cut": true,
+    "taps": 24
+   }
+  },
+  {
+   "name": "laptop: after it, the great altar no longer asks for the Third Sun",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "echoes",
+     "line": "Still to do: the Rite of Echoes."
+    }
+   ]
+  },
+  {
+   "name": "laptop: Medium is kept for the journey",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "laptop: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 22:06",
+ "setting": "laptop",
+ "load_s": 16.5,
+ "tris": {
+  "max": 2477067,
+  "n": 22
+ },
+ "errors": [],
+ "seconds": 131
+}

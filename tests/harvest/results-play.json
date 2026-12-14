@@ -1,7 +1,7 @@
 {
- "when": "2026-12-14T19:44:11.477Z",
- "seconds": 27.838,
- "passed": 84,
+ "when": "2026-12-14T20:37:40.015Z",
+ "seconds": 36.017,
+ "passed": 85,
  "failed": 0,
  "checks": [
   {
@@ -230,7 +230,7 @@
   {
    "name": "its words name level 12 and the Rite of the Last Sheaf",
    "ok": true,
-   "got": "The great altar stands dark. It asks for level 12. 1 holder stands empty. Still to do: the Rite of the Last Sheaf."
+   "got": "The great altar stands dark. It asks for level 12. 1 holder stands empty. Still to do: the Rite of the Last Sheaf. The Gleaner must be beaten first."
   },
   {
    "name": "eleven candles stand in its twelve holders",
@@ -402,12 +402,16 @@
    "got": null
   },
   {
-   "name": "the great altar now asks only for level 12",
+   "name": "the great altar now asks for level 12 and the Gleaner (step 4)",
    "ok": true,
    "got": [
     {
      "what": "level",
      "line": "It asks for level 12. 1 holder stands empty."
+    },
+    {
+     "what": "gleaner",
+     "line": "The Gleaner must be beaten first."
     }
    ]
   },
@@ -473,7 +477,17 @@
    "got": null
   },
   {
-   "name": "the great altar can now be lit (the Gleaner waits for step 4)",
+   "name": "at level 12 the great altar still waits for the Gleaner (step 4)",
+   "ok": true,
+   "got": [
+    {
+     "what": "gleaner",
+     "line": "The Gleaner must be beaten first."
+    }
+   ]
+  },
+  {
+   "name": "the Gleaner beaten: the great altar can now be lit",
    "ok": true,
    "got": []
   },
@@ -652,7 +666,7 @@
    "ok": true,
    "got": {
     "key": "altars-of-thariea.harvest.1",
-    "size": 4196
+    "size": 4213
    }
   },
   {
@@ -729,7 +743,8 @@
      "t",
      "told",
      "rules",
-     "from"
+     "from",
+     "lowest"
     ]
    }
   },
@@ -770,12 +785,12 @@
    }
   },
   {
-   "name": "lessons: 31 in the list, every one with a title and steps with words",
+   "name": "lessons: 44 in the list, every one with a title and steps with words",
    "ok": true,
-   "got": 31
+   "got": 44
   },
   {
-   "name": "lessons: every condition the list names answers yes or no (32)",
+   "name": "lessons: every condition the list names answers yes or no (35)",
    "ok": true,
    "got": {
     "err": [],

@@ -30,7 +30,7 @@ const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(P.LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT + '.new', html); fs.renameSync(OUT + '.new', OUT);
-const ins = Object.entries(r.metafile.outputs)[0][1].inputs, big = Object.entries(ins).sort((a, b) => b[1].bytesInOutput - a[1].bytesInOutput).slice(0, 24);
+const ins = Object.entries(r.metafile.outputs)[0][1].inputs, big = Object.entries(ins).sort((a, b) => b[1].bytesInOutput - a[1].bytesInOutput).filter(([, v]) => v.bytesInOutput > 50000);
 fs.writeFileSync(path.join(P.GEN, 'bundle-parts.txt'), big.map(([k, v]) => (v.bytesInOutput / 1048576).toFixed(2) + ' MB  ' + k).join('\n') + '\n');
 // the Heartwood's own pieces, apart from what other lands carry too (the ruins kit and the ruin wall are Bogmire's, Glass's
 // and Northwood's as well): its land and far land, its places (the chapter's own code, the trunks and briar of the ring

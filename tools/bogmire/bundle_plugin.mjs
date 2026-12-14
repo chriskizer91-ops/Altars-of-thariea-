@@ -28,6 +28,12 @@ if (!fs.existsSync(path.join(BGEN, 'items_bog.js'))) execFileSync('python3', ['-
 for (const f of ['candles_home.js', 'meadow_tex.js']) if (!fs.existsSync(path.join(WORK, 'gen', f))) throw new Error('the shared work folder has no gen/' + f + ': run tools/home-isle/setup.sh first');
 if (!fs.existsSync(path.join(LAND, 'bog_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_bogmire.py')], { stdio: 'inherit' });
 
+// step 4: the fen's creatures (its animals, Old Gulp, the snarls' dead lamps and lamp-hooks, the pole-walker's pole, the
+// Choir's lamps), slim copies (slim_creatures.py) in the fen's own work folder; every other creature file is left out
+export const CGEN = path.join(BGEN, 'creatures');
+if (!fs.existsSync(path.join(CGEN, 'bogmire', 'pole.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
+
 // Altars (Bogmire): the dead lamp-poles' distance from the wall (chapter/bogmire/landmarks.js), from the option it is given
 const BOG_PATCHES = [['if (W.wallDist(x, z) < 120) continue;', 'if (W.wallDist(x, z) < (this.wallIn ?? 120)) continue;      /* Altars (Bogmire): the distance may be given (one third) */']];
 // Altars (Mirrormere): the far land's reach (edges/farland.js makeMesh), from the options it is given
@@ -73,7 +79,8 @@ export const altarsPlugin = (opts = {}) => ({
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), bogCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: the fen's own, slim)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4: the M7 creatures are left out: the bogcaps, M7 glowcaps recoloured, are not in the fen; a call he can overrule)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; Mirrormere's own is chapter/mirrormere/farland_data.js)
   },
 });

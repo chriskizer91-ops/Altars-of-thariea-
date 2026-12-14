@@ -39,7 +39,7 @@ ok("levels.json is the desert's: land 'glass', the bar stops at 19", LV.land ===
 ok('every bar from 2 to 19 is set, so XP for 18 and 19 is finite', Number.isFinite(A.xpFor(18)) && Number.isFinite(A.xpFor(19)) && A.xpFor(20) === Infinity, [A.xpFor(18), A.xpFor(19), A.xpFor(20)], 'finite, finite, Infinity');
 ok("level 18 to 19 is one bar of 160 XP", A.xpFor(19) - A.xpFor(18) === 160, A.xpFor(19) - A.xpFor(18), 160);
 const GA = LV.greatAltars.glass;
-ok("the great altar asks level 19 and the Rite of the Glass, 19 holders, gives level 20; the Hourglass switch is off until step 4", GA.asks.level === 19 && JSON.stringify(GA.asks.rites) === '["glass"]' && GA.holders === 19 && GA.gives.level === 20 && GA.asks.hourglass === false, GA, 'as written');
+ok("the great altar asks level 19 and the Rite of the Glass, 19 holders, gives level 20; the Hourglass switch is on (step 4: it must be cut loose first)", GA.asks.level === 19 && JSON.stringify(GA.asks.rites) === '["glass"]' && GA.holders === 19 && GA.gives.level === 20 && GA.asks.hourglass === true, GA, 'as written');
 for (const L of [18, 19, 20]) { const st = fresh(); st.level = L; st.plan.candles = []; A.fillCandles(st, true); const n = st.plan.candles.reduce((t, c) => t + A.count(c.item), 0);
   ok(`at level ${L} the game's own candles are ${A.allows(L).candles}, in clusters it allows, and the plan checks`, n === A.allows(L).candles && A.checkPlan({ ...st, plan: { pieces: [], candles: st.plan.candles } }).ok, n, A.allows(L).candles); }
 for (const [id, it] of Object.entries(TABLES.items).filter(([k]) => !k.startsWith('_'))) {
@@ -67,7 +67,7 @@ ok("the earlier lands' own tables are known to the page (read only), so a carrie
   let gs = A.greatState(st, 'glass', { rites: st.rites, names: { glass: 'the Rite of the Glass' } });
   ok('at 19 without the rite the great altar names it and cannot be lit', !gs.canLight && gs.missing.some(m => m.what === 'rite' && /Rite of the Glass/.test(m.line)), gs.missing, 'the rite');
   st.rites = [...st.rites, 'glass']; for (const w of ['io', 'kore']) st.witches[w].learned.push('sandglass'); A.gain(st, 'solveRite');
-  gs = A.greatState(st, 'glass', { rites: st.rites }); ok('with the rite done it can be lit (the Hourglass switch is off until step 4)', gs.canLight, gs.missing, []);
+  gs = A.greatState(st, 'glass', { rites: st.rites }); ok('with the rite done the rules let it be lit (the Hourglass is asked by the page: glass_growth.js greatState, checked in fight_page_test and the browser)', gs.canLight, gs.missing, []);
   const lit = A.lightGreat(st, 'glass', { rites: st.rites });
   ok('lighting it gives level 20, sets the altar with 20 candles, and the bar ends', lit.ok && st.level === 20 && A.setAltar(st).pieces.filter(p => A.isCandle(p.item)).reduce((t, p) => t + A.count(p.item), 0) === 20 && A.barOf(st).last === 'end', [lit.ok, st.level, lit.set.problems], [true, 20]);
   void more; }

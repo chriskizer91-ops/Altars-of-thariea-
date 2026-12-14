@@ -1,0 +1,366 @@
+{
+ "_about": "The Heartisle, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (a copy of Mirrormere's land-free fight rules, unchanged) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, great rituals and the stage are kept as they are); what is the Heartisle's own: its foes, its tower guards and its last gate. Lore (Eleven Altars: docs/lore/3-places.md and 5-encounters.md, 2-chapters.md XI; creatures2/heartisle/gnaw.js and catalog.js 'coldheart'): small Gnaw: 'every kind of snarl' (here Home Isle's snarl, each round the Gnaw's drip candle: the one snarl this game draws in code); guards: 'ten Blight Wraiths, one in each tower' (here one standing at each tower's foot, met as a staged fight, Home Isle's thread rule); the great Gnaw: the Gnaw's Cold Heart, coiled round the Heartfire's root under the keep, 'fought like the False Moon: three parts': its coils (blades), the spokes that tie the coils to its heart (spells), the cold heart itself (a great ritual); its moves: gnaw (it bites the root), constrict (the coils draw in), attack (a coil lashes out). The last gate (docs/catalog/10-level-plan.csv: 'The last gate: easy, medium, hard or crazy, then the final fight'): the How hard? card at the stair's head in the great hall, then the final fight in the room under the keep. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/heartisle.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "foes": {
+  "snarlHeart": {
+   "rules": "snarlHeart",
+   "rule": "plain",
+   "curse": 600,
+   "gauge": 3.6,
+   "hit": 28,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the Heartisle: Home Isle's snarl round the Gnaw's drip candle, grown for level 20"
+  },
+  "wraithHeart": {
+   "rules": "wraithHeart",
+   "rule": "threads",
+   "curse": 2000,
+   "threads": 4,
+   "gauge": 3.8,
+   "hit": 44,
+   "sweep": 28,
+   "sweepEvery": 3,
+   "sweepMove": "sweep",
+   "move": "lash",
+   "bladeWhole": 0.2,
+   "xp": "cutEntity",
+   "_": "a Blight Wraith guarding a tower: Home Isle's gate boss rule (four threads: spells unweave the thread in front until it frays, then a Blade snaps it), grown for level 20. Cut loose: one cutEntity (40 XP), as Home Isle's"
+  },
+  "coldHeart": {
+   "rules": "coldHeart",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 60,
+   "move": "lash",
+   "sweep": 40,
+   "sweepEvery": 3,
+   "sweepMove": "gnaw",
+   "pullEvery": 5,
+   "pullTo": 0,
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 5,
+   "parts": [
+    {
+     "id": "coils",
+     "name": "coils",
+     "how": "blade",
+     "curse": 2700,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "spokes",
+     "name": "spokes",
+     "how": "spell",
+     "curse": 2600,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "heart",
+     "name": "cold heart",
+     "how": "great",
+     "curse": 2100,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Gnaw's Cold Heart: Eleven Altars' three parts (gnaw.js: me.parts coils, spokes, heart; catalog: 'cut its coils with blades, unweave the spokes with spells, banish its cold heart with a great ritual (Io and Kore together, light and dark)'), the False Moon's rule; its blows (gnaw.js moves): a coil lashes at one witch ('attack'), it gnaws the root (a sweep on both, every third of its turns), and every fifth turn it Constricts: no blow, the coils draw in and both witches' bars are dragged back to empty (the False Moon's Pull's rule). Cut loose: 5 times cutEntity (a PROPOSAL: the first and greatest of the Gnaw)"
+  }
+ },
+ "gate": {
+  "order": [
+   "coldHeart"
+  ],
+  "between": 15,
+  "_between": "(one fight: nothing between)",
+  "settings": {
+   "easy": {
+    "coldHeart": {
+     "hit": 18,
+     "sweep": 12,
+     "sweepEvery": 3,
+     "gauge": 4.0,
+     "retort": false,
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 2000
+      },
+      {
+       "curse": 1900
+      },
+      {
+       "curse": 1500
+      }
+     ]
+    }
+   },
+   "medium": {
+    "coldHeart": {
+     "hit": 48,
+     "sweep": 30,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "coldHeart": {
+     "hit": 70,
+     "sweep": 46,
+     "sweepEvery": 2,
+     "gauge": 3.4,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "coldHeart": {
+     "hit": 108,
+     "sweep": 84,
+     "sweepEvery": 2,
+     "gauge": 2.6,
+     "retort": true,
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 3200
+      },
+      {
+       "curse": 3000
+      },
+      {
+       "curse": 2600
+      }
+     ]
+    }
+   },
+   "_settings": "each setting's numbers laid over the Cold Heart's row for the last gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11: 'crazy is the hardest and virtually impossible to beat the final boss'); the cap from earlier gate bosses is the journey's (Journey.ceiling)."
+  }
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20,
+   "keep": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the greatest altar, where Noi's ship set them down, or one of the places; none inside the keep's ring wall or within 20 m outside it (the ten Blight Wraiths guard it); never in the air, swimming, under the water, mid-rite, while a lesson card shows, in Gear or the altar view, in the room under the keep, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the greatest altar is lit the curse lets go: no more fights"
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Home Isle's stage (isle_stage.js, Dec 11 mend), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. Mirrormere's own: mere_stage.js; the numbers below that are not Home Isle's say why.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [
+   "room"
+  ],
+  "_openLandmarks": "the room under the keep (its box lies under the hall) is never in the way of a fight above ground",
+  "wade": 0.8,
+  "_wade": "foes may stand in water up to 0.8 m deep (snarls and mirrorlings live in the shallows: creatures2 catalog 'ground: shallows'); the witches still stand on dry ground",
+  "wall": 60,
+  "_wall": "at least 60 m inside the crater's wall (the land's edge)",
+  "scale": {
+   "snarlHeart": 1.0,
+   "wraithHeart": 1.0,
+   "coldHeart": 1.0
+  },
+  "_scale": "the snarl is Home Isle's own (drawn round its candle), the Blight Wraith Eleven Altars' own (entity.js buildWraith), the Cold Heart Eleven Altars' own at its rootScale 3 (the root 14 m tall). No model is changed.",
+  "tall": {
+   "snarlHeart": 1.3,
+   "wraithHeart": 3.4,
+   "coldHeart": 9
+  },
+  "wide": {
+   "snarlHeart": 0.6,
+   "wraithHeart": 1.2,
+   "coldHeart": 4.5
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Cold Heart: from the floor to its heart and jaws, about 9 m, and its coils about 4.5 m out from the root)",
+  "pitchBig": 10,
+  "castTurnBig": 14,
+  "_big": "against the Cold Heart the camera looks down 10 degrees and stays 14 degrees off her back (Mirrormere's against the False Moon: 8 and 12)"
+ },
+ "towerStage": {
+  "inward": 9,
+  "meet": 14,
+  "_towerStage": "A Blight Wraith stands at each tower's foot inside the ring (heart_layout.js P.towers[k].foot, where the Rite of Ten Roots is worked from); a witch who comes within 14 m of it meets it in a staged fight. Its stage is always the same: the witches 9 m further in toward the keep's middle, facing it. Lost: they wake in the great hall and it stands again; cut loose: it is gone for good (saved), and the tower can be lit (heart_rite.js guard)."
+ },
+ "roomStage": {
+  "_about": "the last gate's stage in the room under the keep: the witches stand fromRoot metres from the root, on the side toward the stair's foot; coils: how far from the root's middle they keep (gnaw.js: its coils reach 6.6 m out at rootScale 3)",
+  "fromRoot": 15,
+  "coils": 6.8
+ },
+ "snarl": {
+  "size": 0.9,
+  "_snarl": "the small Gnaw (the lore: \"every kind of snarl\"): Home Isle's own staged snarl, as it is (fights.json snarl: Eleven Altars' snarl knot, its threads.js makeSnarl, 0.9 m across, round Christopher's drip candle, the lore's candle stub). The creatures session made no snarl of the Heartisle's own. Its blow is in foes.snarlHeart.",
+  "thing": {
+   "tall": 0.72,
+   "base": -0.22,
+   "lit": true
+  },
+  "_thing": "Dec 11 mend (the coordinator: the candle was hard to see). The stolen thing, his drip candle (24.2 cm), is held 0.72 m tall in the middle of the 0.9 m knot, its foot 0.22 m below the knot's middle, so its lit wick and flame stand out of the top of the threads: the lore's 'a knot of threads round a stolen thing' read at a glance. When the snarl is cut loose it drops, ordinary again. No new model.",
+  "lift": 0.25,
+  "_lift": "in a staged fight a snarl floats 0.25 m higher than Eleven Altars' own, so the grass does not hide its knot"
+ },
+ "wraith": {
+  "tallAbove": 1.6,
+  "_wraith": "a Blight Wraith as Home Isle draws it (Eleven Altars' entity.js buildWraith, its look, unchanged), hovering at its tower's foot"
+ }
+}

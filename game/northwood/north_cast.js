@@ -155,6 +155,7 @@ export class NorthCast {
       P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
       for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
       if (id === 'silverleafSalve') this.salve(w, form);
+      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: a heal lifts her light, Bramble Cradle's thorns in the world)
       chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
@@ -192,6 +193,8 @@ export class NorthCast {
     const c0 = w.pos.clone().add(V3(0, 1.3, 0)), W = P.world;
     const end = aim || (() => { const e = c0.clone().addScaledVector(fwd, BLADES.reach); for (let k = 1; k <= 22; k++) { const q = c0.clone().addScaledVector(fwd, BLADES.reach * k / 22); if (q.y < Math.max(W.h(q.x, q.z), W.wlAt(q.x, q.z)) + 0.2) return q; } return e; })();
     this.fx.push({ kind: 'blades', w, list, t: 0, end, n });
+    // step 4: at a cursed animal, the spell is one hit shared by its blades (as in a staged fight), landing with the last blade
+    if (tgt && tgt.sp && this.beasts) setTimeout(() => { if (tgt.cursed) this.beasts.hitBy(tgt, { owner: w, spell: 'crescentBlades', share: 1 }); }, (BLADES.hold + n * BLADES.gap) * 1000);
     chime(784, 1.0, 0.04); chime(988, 1.2, 0.035);
   }
   moonCut(w, fwd) {
@@ -199,6 +202,7 @@ export class NorthCast {
     const from = w.pos.clone().add(V3(0, 1.15, 0)).addScaledVector(fwd, 0.8);
     mesh.position.copy(from); mesh.lookAt(from.clone().add(fwd)); mesh.rotateZ(-0.9);
     this.fx.push({ kind: 'cut', mesh, from, f: fwd.clone(), t: 0 });
+    if (this.beasts) this.beasts.cutWave(w, fwd);      // (step 4: every cursed animal in front of her, within reach)
     chime(659, 0.8, 0.04);
   }
   // Silverleaf Salve: silver leaves drift down round her; full form: a second, wider ring and twice the leaves
@@ -264,7 +268,7 @@ export class NorthCast {
   // the threads Owl's Eye shows: a thin silver column over each untaken find and each unfound place within reach
   threads(dt, w) {
     const P = this.p, W = P.world, G = this.g, list = [];
-    for (const f of G.finds || []) if (!G.taken.has(f)) list.push({ x: f.x, z: f.z, h: 9 });
+    for (const f of G.finds || []) if (!G.taken.has(f) && (!G.findReady || G.findReady(f))) list.push({ x: f.x, z: f.z, h: 9 });
     for (const m of G.places || []) if (!G.found.has(m.name)) list.push({ x: m.x, z: m.z, h: 16 });
     for (const q of list) { const d = Math.hypot(q.x - w.pos.x, q.z - w.pos.z); if (d > OWL.reach || Math.random() > dt * 14) continue;
       const y = W.h(q.x, q.z); P.parts.emit(q.x + (Math.random() - 0.5) * 0.5, y + 0.3 + Math.random() * q.h, q.z + (Math.random() - 0.5) * 0.5, 0, 1.4, 0, OWL.thread, 0.5, 1.6, 0.4);

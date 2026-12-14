@@ -1,0 +1,451 @@
+{
+ "_about": "Bogmire Fen's fight targets (Dec 14, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json) for the fen's fights: the random ones (snarls, pole-walkers by the black water) and the gate (the Lantern Choir, alone: the level plan names no sub-bosses for the fen). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A6 (arriving), L7 (the quick way at level 7), L7best (everything, at level 7). The Crazy aim: about a quarter of careful best-kit players win (bosses.json crazyGrowth). Checked by: node tests/bogmire/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls (levels 6 and 7): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A6",
+    "L7"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 10 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A6",
+    "L7"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 20 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A6",
+    "L7"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "walker-safe",
+   "words": "A pole-walker by the black water: the card-follower and the careful player always win, at worst 5 to 35% down.",
+   "fights": [
+    "walker"
+   ],
+   "kits": [
+    "A6",
+    "L7"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    5,
+    35
+   ]
+  },
+  {
+   "id": "walker-safe-2",
+   "words": "A pole-walker with a snarl (the hardest random fight): always won, at worst 15 to 55% down.",
+   "fights": [
+    "walkerSnarl"
+   ],
+   "kits": [
+    "A6",
+    "L7"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    15,
+    55
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the fen gives: the card-follower and the careful player always win (no band: by then they are meant to be easy, the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "walker",
+    "walkerSnarl"
+   ],
+   "kits": [
+    "L7best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too (as on Mirrormere).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A6"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "walker-masher",
+   "words": "A pole-walker: the Blade masher pays for it (a Blade only scratches a whole stilt): it wins less than the card-follower, or is further down when it wins.",
+   "fights": [
+    "walker"
+   ],
+   "kits": [
+    "A6"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "paysMoreThan": "cards"
+  },
+  {
+   "id": "walker-random",
+   "words": "The random tapper sometimes loses to three snarls on arrival (it runs from most fights, so it loses few).",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A6"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.005
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "walker",
+    "walkerSnarl"
+   ],
+   "kits": [
+    "A6"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "The Lantern Choir on Easy: the careful player always wins, at worst about 25 to 55% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    55
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "On Easy: the card-follower always wins, at worst about 25 to 65% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    65
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "On Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "On Medium: the card-follower and the careful player win at least 19 in 20, at worst about 45 to 72% down (Mirrormere's band is 45 to 70 for three fights with a breath between; the Choir is one long fight with none).",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    45,
+    72
+   ]
+  },
+  {
+   "id": "medium-careless",
+   "words": "On Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L7"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "On Medium: the random tapper wins less than about 1 in 4 with the typical kit.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L7"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "On Hard: the careful player wins at least about 2 in 3 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L7"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.65
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least 4 in 5)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L7best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "hard-cards",
+   "words": "On Hard: the card-follower wins only about a third to three quarters of the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L7"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.3,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "On Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-typical",
+   "words": "On Crazy, typical kit: the careful player wins only about 1 in 5 (10 to 30 in 100).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L7"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.1,
+   "winAtMost": 0.3
+  },
+  {
+   "id": "crazy-best",
+   "words": "On Crazy, best kit: noticeably more wins than with the typical kit, at least 10 in 100 more (exploring matters).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L7best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanKit": "L7",
+   "by": 0.1
+  },
+  {
+   "id": "crazy-cards",
+   "words": "On Crazy: the card-follower wins rarely (under about 1 in 3).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.3
+  },
+  {
+   "id": "gate-blade",
+   "words": "Every setting: the Blade masher never wins (the Choir's spokes and heart barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Every setting: the one-spell player never wins (the lamp-strings and the heart barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L7",
+    "L7best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 16
+  }
+ ]
+}

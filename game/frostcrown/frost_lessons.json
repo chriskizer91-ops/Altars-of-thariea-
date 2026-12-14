@@ -92,10 +92,11 @@
    "oldSave": "st:greatLit|rite:frozenRings",
    "steps": [
     {
-     "say": "Frostcrown is one level: the bar stays at 15 until the great altar is lit, and it asks for the Rite of the Frozen Rings.",
+     "say": "Frostcrown is one level: the bar stays at 15 until the great altar is lit, and it asks for the Rite of the Frozen Rings and the Rime Orrery cut loose.",
      "done": "ok"
     }
-   ]
+   ],
+   "_words": "step 4: Mirrormere's mere:barStop way of naming its gate boss ('and the False Moon cut loose'), with the Rime Orrery"
   },
   {
    "from": "chooser",
@@ -247,6 +248,110 @@
    "trigger": "after:frost:stillToDo|ev:pick:lanternSight",
    "needs": "chooser",
    "oldSave": "cast:lanternSight"
+  },
+  {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "id": "frost:hoarmantle",
+   "title": "The Hoarmantle",
+   "trigger": "ev:hoarmantleNear",
+   "oldSave": "st:greatLit",
+   "_words": "step 4: the creatures session's own words for it (creatures2/catalog.js, the Hoarmantle's 'calm'), as the page says them",
+   "steps": [
+    {
+     "say": "The Hoarmantle can never be hurt: hold off its cold with Ember-in-Hand, dodge its charge, and calm it.",
+     "done": "ok|ev:hoarmantleCalmed"
+    }
+   ]
+  },
+  {
+   "id": "frost:wickstoat",
+   "title": "Snow Wickstoats",
+   "trigger": "ev:wickstoat",
+   "oldSave": "st:greatLit",
+   "_words": "NEW (step 4): what the lore's Wickstoats do (they steal small lights), a PROPOSAL",
+   "steps": [
+    {
+     "say": "A Wickstoat steals sparks from small lights. Calm it and its sparks drift home.",
+     "done": "ok|ev:calmed"
+    }
+   ]
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "id": "frost:wraith",
+   "staged": true,
+   "needs": "",
+   "title": "A rime wraith",
+   "trigger": "ev:wraithStart",
+   "_words": "step 4: Home Isle's wraith lesson's thread sentences word for word (the same thing: threads that fray, Blade snaps them); the first and the Ember-in-Hand sentences are NEW",
+   "steps": [
+    {
+     "say": "A rime wraith: small spells barely touch it. Four threads hold it: spells wear the thread in front down until it frays.",
+     "point": "#ffFoes",
+     "done": "ev:fightMenu|ok|ev:fightEnd"
+    },
+    {
+     "say": "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances.",
+     "point": "#ffFoes",
+     "done": "ev:wraithThread|ok|ev:fightEnd"
+    },
+    {
+     "say": "Ember-in-Hand works in a fight too: while it holds, every blow takes half as much light.",
+     "point": "#ffMenu button[data-sp=emberInHand]|#ffParty",
+     "done": "ev:fightEmber|ok|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "frost:gate",
+   "title": "Gate 3",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "Mirrormere's mere:gate sentence, with Frostcrown's three",
+   "steps": [
+    {
+     "say": "Gate 3: a rime wraith, the rime wraith of the crown, then the Rime Orrery, one after another. There is no running; between them each witch gets a little light back.",
+     "point": "#ffGate",
+     "done": "ok|ev:fightMenu"
+    }
+   ]
+  },
+  {
+   "id": "frost:orrery",
+   "title": "The Rime Orrery",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:orreryStage",
+   "_words": "Mirrormere's mere:moonParts sentences with the Orrery's three parts (the lore: thaw its rings with Ember-in-Hand, cut the threads that bind them, banish it) and its Freeze for the Pull",
+   "steps": [
+    {
+     "say": "The Rime Orrery is cut loose in three parts: its frozen rings with Ember-in-Hand, its binding threads with Blade, its brass sun only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:orreryPart|ev:fightEnd"
+    },
+    {
+     "say": "Every fifth turn it Freezes: both witches' bars empty. Keep your light up.",
+     "point": "#ffParty",
+     "done": "ok|ev:orreryFreeze|ev:fightEnd"
+    }
+   ]
   },
   {
    "id": "frost:greatLit",

@@ -1,7 +1,7 @@
 """drive.py: opens build/mesas.html in headless Chrome (software drawing, no graphics card: about one frame a second)
 and gives a small helper to step the game by hand, move the witches and the camera, and take pictures.
-Copied from Mirrormere's own drive.py (read only), for the Red Mesas. NOT RUN YET: there is no browser that draws 3D on
-the machine these were written on (Dec 14, 2026); it expects Chrome at /usr/bin/google-chrome, as Mirrormere's does.
+Copied from Mirrormere's own drive.py (read only), for the Red Mesas. Run under the shared lock (wave 2, Dec 14: /usr/bin/google-chrome is headless Chromium with SwiftShader WebGL2):
+  flock /home/claude/work/browser/chrome.lock python3 -I tests/mesas/<test>.py
     from drive import Mesas
     with Mesas('phone', (412, 915), touch=True, mobile=True) as m: m.step(20); m.shot('start.jpg')
 Run with: python3 -I tests/mesas/<test>.py  (one Chrome at a time; each run closes it)
@@ -56,5 +56,5 @@ class Mesas:
 
     def shot(self, path, settle=3):
         r = self.step(settle)
-        self.pg.screenshot(path=path, type='jpeg', quality=88)
+        self.pg.screenshot(path=path, type='jpeg', quality=85, timeout=180000)
         return r

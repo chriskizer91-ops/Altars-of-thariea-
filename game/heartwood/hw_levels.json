@@ -14,8 +14,8 @@
     "rites": ["rings"],
     "_rites": "The level plan's rite for level 9 (10-level-plan.csv: the Rite of the Rings; Eleven Altars' id 'rings'), as Mirrormere's asks for the Rite of the Still Mere and Bogmire's for the Rite of the Rush-Lights.",
     "shrines": [],
-    "knell": false,
-    "_knell": "Step 4: the Knell (Eleven Altars' great Gnaw of the wood, hung in the belfry inside the ring of roots) must be cut loose first. False until step 4 brings it (one switch). Where it stands: hw_layout.js S.knellSpot."
+    "knell": true,
+    "_knell": "Step 4: the Knell (Eleven Altars' great Gnaw of the wood, hung in the belfry inside the ring of roots) must be cut loose first. On since step 4 (Dec 14): hw_fight.js stages it. Where it stands: hw_layout.js S.knellSpot."
    },
    "holders": 9,
    "gives": { "level": 10 }

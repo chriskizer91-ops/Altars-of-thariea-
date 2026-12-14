@@ -1,0 +1,432 @@
+{
+ "checks": [
+  {
+   "name": "phone: the downs' animals are on the land (crows in flocks, swarms of harvest mice, the Chalk Mare)",
+   "pass": true,
+   "got": {
+    "crow": 8,
+    "harvestmice": 4,
+    "chalkmare": 1
+   }
+  },
+  {
+   "name": "phone: the Chalk Mare is on her skyline, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 900,
+    "x": 209,
+    "z": 1
+   }
+  },
+  {
+   "name": "phone: near a flock the crows are built and drawn",
+   "pass": true,
+   "got": 7
+  },
+  {
+   "name": "phone: near a swarm of harvest mice it is built (made ahead, seven mice)",
+   "pass": true,
+   "got": {
+    "pool": 2,
+    "err": null
+   }
+  },
+  {
+   "name": "phone: a scarecrow stands in its field, still on its pole while watched",
+   "pass": true,
+   "got": {
+    "i": 0,
+    "x": 54,
+    "z": -115,
+    "down": false,
+    "move": "still",
+    "crept": 0,
+    "made": true
+   }
+  },
+  {
+   "name": "phone: a random fight opens: two snarls on the stage",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "snarls",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "snarlHarvest",
+      "name": "Snarl 1",
+      "hp": 520,
+      "max": 520,
+      "part": null,
+      "legs": null
+     },
+     {
+      "key": "snarlHarvest",
+      "name": "Snarl 2",
+      "hp": 520,
+      "max": 520,
+      "part": null,
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.87,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.89,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlHarvest",
+        "snarlHarvest"
+       ],
+       "at": [
+        -32,
+        126
+       ],
+       "walked": 0,
+       "t": 6.199999999999988
+      }
+     ]
+    },
+    "gleaner": {
+     "x": -141,
+     "z": 118,
+     "made": true,
+     "fallen": false,
+     "spent": false
+    },
+    "beaten": false,
+    "scarecrows": [
+     {
+      "i": 0,
+      "x": 54,
+      "z": -115,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 1,
+      "x": -205,
+      "z": -116,
+      "down": false,
+      "move": "idle",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 2,
+      "x": -279,
+      "z": 5,
+      "down": false,
+      "move": "idle",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 3,
+      "x": -38,
+      "z": -139,
+      "down": false,
+      "move": "idle",
+      "crept": 2,
+      "made": true
+     }
+    ],
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 612,
+     "good": 612,
+     "ms": 13
+    }
+   }
+  },
+  {
+   "name": "phone: it ends (won, fled or lost) and the world runs again",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 10
+   }
+  },
+  {
+   "name": "phone: at level 12 the great altar asks for the Gleaner",
+   "pass": true,
+   "got": {
+    "level": 12,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "lastSheaf",
+      "line": "Still to do: the Rite of the Last Sheaf."
+     },
+     {
+      "what": "gleaner",
+      "line": "The Gleaner must be beaten first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: near the uncut field the Gleaner turns, and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "x": -141,
+    "z": 118,
+    "made": true,
+    "fallen": false,
+    "spent": false
+   }
+  },
+  {
+   "name": "phone: the card offers Easy, Medium, Hard, Crazy and Not yet",
+   "pass": true,
+   "got": "How hard?\nThe Gleaner \u00b7 in the uncut field\nEasy\nA fight you will win if you keep your light up.\nMedium\nA real fight: heal when you are low.\nHard\nHeal and guard before its sweep, or fall.\nCrazy\nAlmost "
+  },
+  {
+   "name": "phone: Medium: the Gleaner fight opens in the uncut field",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "gleaner",
+      "name": "The Gleaner",
+      "hp": 5700,
+      "max": 5700,
+      "part": "threads",
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.88,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.86,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlHarvest",
+        "snarlHarvest"
+       ],
+       "at": [
+        -32,
+        126
+       ],
+       "walked": 0,
+       "t": 6.199999999999988,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -111,
+        110
+       ],
+       "walked": 0,
+       "t": 42.400000000000155
+      }
+     ]
+    },
+    "gleaner": {
+     "x": -141,
+     "z": 118,
+     "made": true,
+     "fallen": false,
+     "spent": false
+    },
+    "beaten": false,
+    "scarecrows": [
+     {
+      "i": 0,
+      "x": 54,
+      "z": -115,
+      "down": false,
+      "move": "still",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 1,
+      "x": -205,
+      "z": -116,
+      "down": false,
+      "move": "idle",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 2,
+      "x": -279,
+      "z": 5,
+      "down": false,
+      "move": "idle",
+      "crept": 0,
+      "made": true
+     },
+     {
+      "i": 3,
+      "x": -38,
+      "z": -139,
+      "down": false,
+      "move": "idle",
+      "crept": 2,
+      "made": true
+     }
+    ],
+    "stage": {
+     "moved": 8,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 1
+    }
+   }
+  },
+  {
+   "name": "phone: no animal is drawn on or near the fight's stage",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: Medium played by taps: won (the Gleaner cut loose) or lost (it stands still again)",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 46,
+    "beaten": true
+   }
+  },
+  {
+   "name": "phone: after it, the great altar no longer asks for the Gleaner; Medium is kept for the journey",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "lastSheaf",
+     "line": "Still to do: the Rite of the Last Sheaf."
+    }
+   ]
+  },
+  {
+   "name": "phone: every scarecrow in the fields has fallen",
+   "pass": true,
+   "got": [
+    {
+     "i": 0,
+     "x": 54,
+     "z": -115,
+     "down": true,
+     "move": "cutloose",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 1,
+     "x": -205,
+     "z": -116,
+     "down": true,
+     "move": "cutloose",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 2,
+     "x": -279,
+     "z": 5,
+     "down": true,
+     "move": "cutloose",
+     "crept": 0,
+     "made": true
+    },
+    {
+     "i": 3,
+     "x": -38,
+     "z": -139,
+     "down": true,
+     "move": "cutloose",
+     "crept": 2,
+     "made": true
+    }
+   ]
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 22:08",
+ "setting": "phone",
+ "tris": {
+  "max": 1879398,
+  "n": 46
+ },
+ "pictures": [
+  "fight-phone-crows.jpg",
+  "fight-phone-mice.jpg",
+  "fight-phone-chalk-mare.jpg",
+  "fight-phone-scarecrow.jpg",
+  "fight-phone-1-stage.jpg",
+  "fight-phone-1-menu.jpg",
+  "fight-phone-1-cut.jpg",
+  "fight-phone-2-how-hard.jpg",
+  "fight-phone-3-gleaner.jpg",
+  "fight-phone-3-menu.jpg",
+  "fight-phone-3-reap.jpg",
+  "fight-phone-3-part.jpg",
+  "fight-phone-4-after.jpg"
+ ],
+ "errors": [],
+ "pass": true
+}

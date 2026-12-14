@@ -13,7 +13,7 @@
 //     done, for level 20; the sandstorm then eases to the north-west, toward the Heartisle; one end card, and on to the
 //     Heartisle by Noi's ship (Journey.leave('heartisle', ...)).
 //     The gate boss (the Hourglass, step 4) is one condition: glass_levels.json asks.hourglass (false until step 4) and
-//     this.hourglassCut. Nothing here fights: this.beasts and this.fight stay empty until step 4.
+//     this.hourglassCut. Step 4 (Dec 14): glass_beasts.js and glass_fight.js fill this.beasts and this.fight.
 //   - SAVING under the desert's own key.
 // For testing, on the page address: ?level=19|20, ?xp=..., ?have=all, ?fresh (as Mirrormere's).
 import * as THREE from 'three';
@@ -67,7 +67,7 @@ export class GlassGrowth {
     this.toastQ = []; this.toastT = 0; this.played = 0; this.told = {};
     this.greatStood = 0; this.eased = false; this.left = false; this.saves = 0;
     this.hourglassCut = false;      // step 4: the gate boss (the Hourglass) cut loose (with glass_levels.json asks.hourglass, the great altar asks it first)
-    this.beasts = null; this.fight = null;      // step 4's slots, empty
+    this.beasts = null; this.fight = null;      // step 4: the animals and the fights (glass_play.js fills them; empty in the tests without &creatures, &fights)
   }
   build() {
     const P = this.p, W = P.world, M = P.marks, h = (x, z) => W.h(x, z);
@@ -335,6 +335,7 @@ export class GlassGrowth {
     const res = A.lightGreat(s, LAND, this.greatDone());
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge();
+    if (this.beasts) this.beasts.freeAll();      // (step 4: the curse over the desert lets go: every cursed animal is calmed, as Mirrormere's)
     this.lighting = false;
     await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in clusters. The sandstorm eases to the north-west, toward the Heartisle.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
   }
@@ -477,7 +478,8 @@ export class GlassGrowth {
       if (o.kind === 'lesser') o.model.grp.visible = !this.off && d < this.cullD[0];      // (the great altar's model is drawn by the places, glass_marks.js)
       if (d < 120) o.model.update(dt, S.t);
     }
-    for (const f of this.finds) if (f.obj) f.obj.visible = !this.taken.has(f) && !this.off && hypot(P.camera.position.x - f.x, P.camera.position.z - f.z) < 90;
+    const st4 = this.fight && this.fight.open && this.fight.stage && this.fight.stage.c0;      // (step 4: a find lying on a fight's stage is out of sight while the fight lasts)
+    for (const f of this.finds) if (f.obj) f.obj.visible = !this.taken.has(f) && !this.off && hypot(P.camera.position.x - f.x, P.camera.position.z - f.z) < 90 && !(st4 && hypot(st4.x - f.x, st4.z - f.z) < 40);
     if (this.ui.building || this.lighting) return;
     const w = P.player();
     if (S.frame % 30 === 0 && A.setAltar(this.st)) {
@@ -573,6 +575,7 @@ export class GlassGrowth {
     const s = this.st, plan = FINDS.testPlan[String(s.level + 1)];
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (the great altar asks for the Rite of the Glass)
+      if (!this.hourglassCut && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).hourglass) { this.hourglassCut = true; this.bosses = { ...(this.bosses || {}), hourglass: this.bosses && this.bosses.hourglass || 'medium' }; if (this.fight && this.fight.glassGone) this.fight.glassGone(); }      // (step 4: as cutting the Hourglass loose would, at Medium; for testing only)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }

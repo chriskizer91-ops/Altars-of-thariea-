@@ -159,3 +159,56 @@ export function campSpots(W, P) {
   return { spots: out.map((p, i) => ({ id: 'mesas-camp-' + (i + 1), kind: 'lesser', x: p.x, z: p.z, y: W.h(p.x, p.z), rot: atan2(A.x - p.x, A.z - p.z), fromLanding: d2(p, P.landing),
     nearest: min(...out.filter(q => q !== p).map(q => d2(p, q)), 1e9), slope: slope(W, p.x, p.z) })), land: land.length, pool: pool.length, rule: C };
 }
+
+// ---------------------------------------------------------------- step 4: where the animals live (Dec 14, 2026)
+// Eleven Altars has no chapter for the mesas, so nothing places its animals; here they are placed where their catalog
+// rows say they live (creatures2/catalog.js, "9. The Red Mesas"), found from the land's own shape (calls Christopher can
+// overrule). The ground is scanned every 12 m, at least 40 m in from the wall, and sorted into:
+//   plain   the low ground between the mesas (under BEASTS.low m), nearly level: jackrabbits ("in the shade of a rock"),
+//           collared lizards and rattlesnakes ("basking on the warm rock"), Old Shellback ("grazing the desert flowers on
+//           the plain": the open plain spot farthest from every place, at least BEASTS.shellbackFrom from the landing)
+//   top     the mesa tops (over BEASTS.high m), nearly level: jackrabbits and lizards too (the witches land on a top)
+//   ledge   a level spot on a top within BEASTS.rim m of a drop of BEASTS.drop m or more (the mesas' cliffs are broad
+//           slopes of scree at one third, so the rim is measured over 45 m): bighorn sheep ("grazing the
+//           dry grass on the ledges") and vultures ("sunning on a ledge"; they circle where the mirror husks flash)
+//   canyon  the low ground within BEASTS.rim m of a wall rising BEASTS.rise m or more: Forge-Sparks ("drifting along the
+//           canyon at dusk")
+// Each kind's spots are spread out (each next as far as it can be from the ones chosen, of its kind), none within
+// BEASTS.keep m of a place, a camp altar, the landing, the great altar or the Third Sun. One in BEASTS.calmEvery of the
+// small kinds is already calm (as Eleven Altars' Mirrormere leaves every fifth heron calm), and BEASTS.calmNear calm ones
+// wait near the landing (as its four calm ones there).
+export const BEASTS = { scan: 12, inside: 40, low: 60, high: 180, flat: 0.15, rim: 45, drop: 30, rise: 50, keep: 30, shellbackFrom: 200,
+  counts: { jackrabbit: 8, lizard: 6, rattlesnake: 5, bighorn: 6, vulture: 4, forgespark: 5 }, phone: { jackrabbit: 6, lizard: 4, rattlesnake: 4, bighorn: 4, vulture: 3, forgespark: 4 },
+  where: { jackrabbit: ['plain', 'top'], lizard: ['plain', 'top'], rattlesnake: ['plain'], bighorn: ['ledge'], vulture: ['ledge'], forgespark: ['canyon'] },
+  calmEvery: 4, calmNear: 3, calmNearR: [25, 60] };
+function riseAt(W, x, z, within) {      // how far the ground rises within `within` m (a cliff's foot)
+  const h0 = W.h(x, z); let hi = h0;
+  for (let k = 0; k < 16; k++) { const a = k / 16 * 2 * PI; for (let r = 3; r <= within; r += 3) hi = max(hi, W.h(x + sin(a) * r, z + cos(a) * r)); }
+  return hi - h0;
+}
+export function beastSites(W, P, camps, phone = false) {
+  const B = BEASTS, H = W.HALF || 700, cells = { plain: [], top: [], ledge: [], canyon: [] };
+  const keepOff = [P.landing, P.altar, P.temple, P.stones, P.thirdSun, P.slot, P.falls, P.falls && P.falls.foot, ...(P.dwellings || []).map(d => d.floor || d), ...(camps || [])].filter(Boolean);
+  for (let z = -H + B.scan / 2; z < H; z += B.scan) for (let x = -H + B.scan / 2; x < H; x += B.scan) {
+    if (W.wallDist(x, z) < B.inside || slope(W, x, z) > B.flat) continue;
+    const p = { x, z }; if (keepOff.some(q => d2(p, q) < B.keep)) continue;
+    const h = W.h(x, z);
+    if (h < B.low) { cells.plain.push(p); if (riseAt(W, x, z, B.rim) > B.rise) cells.canyon.push(p); }
+    else if (h > B.high) { cells.top.push(p); if (dropAt(W, x, z, B.rim).drop > B.drop) cells.ledge.push(p); }
+  }
+  const out = [], taken = [];
+  const spread = (pool, n, from = []) => { const got = []; while (got.length < n) { let b = null, bd = -1; for (const p of pool) { const dd = min(...[...from, ...got].map(q => d2(p, q)), 1e9); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < B.scan) break; got.push(b); } return got; };
+  // Old Shellback first: the open plain spot farthest from every place, far from the landing
+  const plainFar = cells.plain.filter(p => d2(p, P.landing) > B.shellbackFrom && slope(W, p.x, p.z, 10) < B.flat);
+  const sb = spread(plainFar, 1, keepOff)[0];
+  if (sb) { out.push({ sp: 'shellback', x: sb.x, z: sb.z, cursed: true, where: 'plain' }); taken.push(sb); }
+  const counts = phone ? B.phone : B.counts;
+  for (const [sp, n] of Object.entries(counts)) {
+    const pool = B.where[sp].flatMap(k => cells[k]);
+    spread(pool, n, [...taken]).forEach((p, i) => { const small = sp !== 'bighorn' && sp !== 'vulture'; out.push({ sp, x: p.x, z: p.z, cursed: !(small && i % B.calmEvery === B.calmEvery - 1), where: B.where[sp].find(k => cells[k].includes(p)) }); taken.push(p); });
+  }
+  // calm ones near the landing (on its top)
+  const near = cells.top.filter(p => { const d = d2(p, P.landing); return d > B.calmNearR[0] && d < B.calmNearR[1]; });
+  spread(near, B.calmNear, taken).forEach((p, i) => out.push({ sp: ['jackrabbit', 'lizard', 'jackrabbit'][i % 3], x: p.x, z: p.z, cursed: false, where: 'landing' }));
+  return { list: out, cells: Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, v.length])) };
+}

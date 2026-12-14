@@ -29,3 +29,39 @@
   page_check.py are written for a machine with a 3D browser, NOT RUN. Next: docs/mesas/REPORT.md and the hand-back.
 
 - Dec 14 (end): all node tests pass (rules 30/30, marks 20/20, play 37/37, lessons 8/8, journey 8/8); build/mesas.html 18.5 MB. REPORT.md could not be written from this session (the tool refused a report file); the full report went to the coordinator in the hand-back. Work for steps 1 to 3 is finished.
+
+## Wave 2 (Dec 14, later): browser check of steps 1 to 3, then step 4 (Mirrormere's step 4 copied)
+- tests/mesas/drive.py: pictures as jpg 85 with a 180 s timeout (SwiftShader is slow); page_check.py writes
+  tests/mesas/results-page.json after each preset. Run under the shared lock (flock /home/claude/work/browser/chrome.lock);
+  first run queued behind other builders.
+- Fight rules: game/mesas/fight_core.js (Mirrormere's, one change: the table's 'around' spells, Brass Flare, hit every foe
+  standing); game/mesas/mesas_fights.json (snarlMesa, mirrorHusk (threads 3, Flash), thirdSun (parts: threads/blade,
+  wrap/spell, disc/great; Gnaw the light every 5th turn); gate = the Third Sun alone; encounters; stage); foes in
+  mesas_tables.json, overlaid by tools/mesas/rules_plugin.mjs ('foes').
+- Testers: tests/mesas/testers.js (Mirrormere's + Blade on a husk's frayed leg), playtest.mjs (kits A16, L17, L17best),
+  playtest_report.mjs; docs/balance/mesas-targets.json; `node tests/mesas/playtest.mjs --check`: 148 of 148 met
+  (200 fights a cell). Tuned: snarl blow 19; husk curse 480, blow 24, Flash 14, bar 4 s; Third Sun Hard 64/52/3.2 s,
+  Crazy 96/80/2.6 s (careful wins 2 in 100, bosses.json crazyGrowth land 9). Report: docs/balance/mesas.md + .json.
+  Known: on Crazy, once Kore falls, the careful tester's Io heals for ever (a stall, counted as not won).
+- Page side (done): game/mesas/mesas_kinds.js (the seven animals' kinds; Old Shellback great, calmed not fought),
+  mesas_layout.js beastSites (34 animals by ground kind: plain, mesa top, ledge, canyon; Shellback on the plain),
+  mesas_beasts.json/.js (Mirrormere's MereBeasts as MesasBeasts; Brass Flare calms animals within 8 m), mesas_stage.js
+  (gateStage: 16 m from the Third Sun's spot toward the great altar), mesas_fight.js (MesasFight: snarls, mirror husks near
+  cliffs (40 in 100 there, alone 7 in 10 or with a snarl), the Third Sun coming down within 46 m at level 17, "How hard?",
+  Gnaw the light, falls on the mesa when won), wired in mesas_play.js as Mirrormere's (&creatures, &fights, &encounters in
+  tests). mesas_levels.json asks.thirdSun true. Lessons: Home Isle's beast/thanks/blade/hurt/fight/bossPick, new
+  mesas:gate and mesas:sunParts. tools/mesas/slim_creatures.py (small animals' normals halved too); page 25.5 MB.
+- Node checks: rules 30/30, marks 20/20, play 38/38 (the altar refuses until the Third Sun is cut), lessons 8/8 (34
+  lessons), journey 8/8, fight_page_test 41/41, playtest --check 148/148.
+- Browser (under the lock): page_check.py ran (Laptop 17.5 s load, 2.84 M triangles at the start; Phone 25.8 s, 1.66 M;
+  no errors, no requests out; pictures in docs/mesas/pictures/). fights_page.py laptop|phone (one setting per run): the
+  first laptop run showed the husk fight never ending by taps: the page never said a leg was frayed, so a player could
+  not know to Blade it. Fixed in mesas_fight.js with Home Isle's Blight Wraith words ('legs 3 · spells fray' /
+  'frayed: Blade' on its bar, 'A leg frays: cut it with Blade!'), and the test's tapper Blades a frayed leg.
+- fights_page.py after the fix: Laptop 13 of 13 (131 s), Phone 13 of 13 (89 s), no page errors: the animals (Old
+  Shellback cursed on the plain), a mirror husk with a snarl won by taps (22 taps), "How hard?", Not yet, Medium won by
+  taps (23 to 24 taps), the great altar then no longer asks for the Third Sun, Medium kept for the journey. Most
+  triangles in a fight: Laptop 2.48 M, Phone 1.62 M. Pictures fight-<setting>-*.jpg in docs/mesas/pictures/ (3.1 MB).
+- Seen in the pictures, not fixed: page_check's cliff-dwelling picture is badly framed (the camera, parked with the
+  dwelling's cliff behind it, rises to the mesa top and looks down through the rim); on Laptop the Third Sun's disc sits
+  under the foe bar at the top of the gate's wide shot; Laptop starts at 2.84 M triangles (Phone 1.66 M).

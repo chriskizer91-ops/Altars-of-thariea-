@@ -1,0 +1,344 @@
+{
+ "_about": "Harvest Downs, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules, copied from Mirrormere's) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage and stage are kept as they are); what is Harvest Downs' own: its foes and its boss. Lore (Eleven Altars: docs/lore/3-places.md and 5-encounters.md, creatures2/catalog.js): snarls of the harvest (knots of threads round a rusted sickle or a weathervane: the creatures session's snarls_harvest), met at random; scarecrow husks in the fields, a scarecrow walked about on three legs of thread that 'moves only when not watched; look at it and it stands still on its pole. Cut the legs of thread, unweave the knot in its chest' (fought by Home Isle's thread rule: spells unweave the thread in front, a Blade snaps a frayed one); the Gleaner, the great Gnaw of Harvest Downs, in the uncut field: 'It reaps (a full turn of its blade, a ring of corruption) ... Cut the threads that hold the scarecrows, the arm, the tether; unweave the heart; banish it' (fought in three parts as the False Moon: blades for its threads, spells for its heart, a great ritual for the rest). Harvest Downs is not a numbered gate in the level plan (gates at levels 5, 10, 15 and 20: docs/catalog/10-level-plan.csv), so the Gleaner is one boss fight, not a gate of three. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/harvest.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend, Moonwell and Moonflower Garden (Harvest Downs' own: 'A bigger heal for both') heal both"
+ },
+ "foes": {
+  "snarlHarvest": {
+   "rules": "snarlHarvest",
+   "rule": "plain",
+   "curse": 520,
+   "gauge": 3.6,
+   "hit": 17,
+   "move": "attack",
+   "xp": "cutSnarl",
+   "_": "a snarl of the harvest, a knot of threads round a rusted sickle or a weathervane (creatures2 'snarls_harvest'): Mirrormere's snarl (300, a blow of 16) grown for levels 11 and 12 (its curse 520, its blow 17: Kore's Jest Sparks takes about 40% of it, a blow about 15% of Io's light)"
+  },
+  "scarecrow": {
+   "rules": "scarecrow",
+   "rule": "threads",
+   "curse": 1000,
+   "threads": 3,
+   "gauge": 3.8,
+   "hit": 26,
+   "move": "attack",
+   "bladeWhole": 0.2,
+   "xp": "cutSnarl",
+   "xpTimes": 2,
+   "_": "a scarecrow husk (creatures2 'scarecrow'), met in the fields where it crept up while nobody watched: Home Isle's thread rule (the Blight Wraith's), with its three legs of thread as the threads: spells unweave the leg in front until it frays, a Blade then snaps it (a Blade before that only glances: a fifth); 'Lash' at one witch. Cut loose: twice cutSnarl (a PROPOSAL)"
+  },
+  "gleaner": {
+   "rules": "gleaner",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 56,
+   "move": "attack",
+   "sweep": 40,
+   "sweepEvery": 3,
+   "sweepMove": "reap",
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "threads",
+     "name": "threads",
+     "how": "blade",
+     "curse": 2100,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "heart",
+     "name": "heart",
+     "how": "spell",
+     "curse": 2000,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "husk",
+     "name": "husk",
+     "how": "great",
+     "curse": 1600,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the Gleaner, in three parts as Eleven Altars' lore says (creatures2 catalog: 'Cut the threads that hold the scarecrows, the arm, the tether; unweave the heart; banish it'): the threads part only to blades, the heart unweaves to spells, and what is left, the husk of every scarecrow in the vale, is banished by a great ritual (the False Moon's three-part rule and its shares). Its blows: 'Swing' (its blade of six sickles) at one witch, and every third turn it reaps: a full turn of its blade, a ring of corruption that reaches both (its 'reap' move). Cut loose: 3 times cutEntity (as the False Moon), and the scarecrows tumble into the stubble and the sails stop"
+  }
+ },
+ "gate": {
+  "order": [
+   "gleaner"
+  ],
+  "between": 15,
+  "_between": "(Mirrormere's; the Gleaner is one fight, so it is not used)",
+  "settings": {
+   "easy": {
+    "gleaner": {
+     "hit": 22,
+     "sweep": 14,
+     "sweepEvery": 3,
+     "gauge": 4.0,
+     "retort": false,
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 1500
+      },
+      {
+       "curse": 1400
+      },
+      {
+       "curse": 1100
+      }
+     ]
+    }
+   },
+   "medium": {
+    "gleaner": {
+     "hit": 58,
+     "sweep": 42,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "gleaner": {
+     "hit": 58,
+     "sweep": 42,
+     "sweepEvery": 3,
+     "gauge": 3.0,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "gleaner": {
+     "hit": 78,
+     "sweep": 60,
+     "sweepEvery": 2,
+     "gauge": 2.8,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "_settings": "each setting's numbers laid over the Gleaner's row (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Easy also makes the Gleaner's three parts smaller (1500, 1400, 1100 in place of 2100, 2000, 1600: a player who never heals should still win it most of the time); Hard reaps every third turn but its bar fills faster (3.0 s) and it lashes back when a part goes; Crazy reaps every other turn. Tuned with the virtual play testers (docs/balance/harvest.md)"
+  }
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Mirrormere's (Home Isle's one rate, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where they came in, or one of the places (the farms, the barrows, the chalk horse, the ford, the uncut field); never in the air, swimming, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the downs lets go: no more fights"
+ },
+ "scarecrows": {
+  "count": 6,
+  "countPhone": 4,
+  "meet": 6,
+  "creep": 1.6,
+  "seeOff": 0.9,
+  "watch": 55,
+  "fieldIn": 6,
+  "apart": 70,
+  "notNear": 60,
+  "_scarecrows": "A PROPOSAL from the lore ('It moves only when not watched; look at it and it stands still on its pole'): 6 scarecrow husks (4 on a phone) stand in the fields, each in a different field, at least 70 m apart, 6 m in from the field's edge and 60 m from where the witches come in, the great altar and the uncut field. While one is within 55 m of a witch and NOT in the camera's view, it creeps toward her at 1.6 m a second; seen, it stands still on its pole (its 'still' move). A witch who comes within 6 m of one meets it in a staged fight (one scarecrow). Cut loose, it falls into the stubble and stays down; once the great altar is lit they all fall."
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Mirrormere's stage (mere_stage.js, from Home Isle's isle_stage.js), copied (harvest_stage.js): the clearest good ground near where they stood, every shot fitted to the phone screen, trees, hedges and buildings in the way put out of sight for the fight. The numbers below that are not Mirrormere's say why.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [],
+  "_openLandmarks": "none on Harvest Downs",
+  "wade": 0.0,
+  "_wade": "Harvest Downs' foes stand on dry ground (creatures2 'ground: land'), as the witches do",
+  "wall": 60,
+  "_wall": "at least 60 m inside the crater's wall (the land's edge)",
+  "scale": {
+   "snarlHarvest": 2.4,
+   "scarecrow": 1.0,
+   "gleaner": 1.0
+  },
+  "_scale": "A PROPOSAL, as Mirrormere's: a snarl knot is drawn 2.4 times its model's size (about 1.4 m tall with its sickle or vane); the scarecrow husk and the Gleaner at the creatures session's own size (2.5 m and 6.8 m tall). The models are not changed.",
+  "tall": {
+   "snarlHarvest": 1.4,
+   "scarecrow": 2.6,
+   "gleaner": 7.2
+  },
+  "wide": {
+   "snarlHarvest": 0.6,
+   "scarecrow": 1.0,
+   "gleaner": 5.0
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Gleaner: 4.2 m to its middle, 6.8 m tall, its arm and sails out to about 4 m, its millstone 6.5 m behind)",
+  "pitchMoon": 10,
+  "castTurnMoon": 14,
+  "_moon": "against the Gleaner (as big as the False Moon) the camera looks down 10 degrees and stays 14 degrees off her back"
+ },
+ "gateStage": {
+  "fromMiddle": 8,
+  "ahead": 15,
+  "rise": 40,
+  "away": 30,
+  "level": 12,
+  "_gateStage": "The Gleaner (a PROPOSAL, as Mirrormere's gate). It stands in the uncut field (harvest_layout.js findUncut), the only thing standing in the vale's one uncut field, and turns to them when the witches come within 40 m of the field's middle, only once they are level 12 (the great altar asks level 12). Then one card: how hard? Its stage is always the same: the witches 8 m out from the field's middle toward the great altar (where the Moth Brooch lies: harvest_finds.json gleanerFall), facing it; the Gleaner 15 m in front of them. Lost or left: it stands still again, and turns to them again once they have been more than 40 + 30 m away and come back.",
+  "progress": false,
+  "_progress": "A PROPOSAL: each try is the whole fight; nothing is kept between tries"
+ }
+}

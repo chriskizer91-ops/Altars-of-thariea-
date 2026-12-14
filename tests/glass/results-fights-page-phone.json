@@ -1,0 +1,250 @@
+{
+ "checks": [
+  {
+   "name": "the desert's animals are on the land (fennecs, oryx, vipers, scorpions, moths), most of them cursed",
+   "pass": true,
+   "got": {
+    "total": 22,
+    "cursed": 20,
+    "built": 5
+   }
+  },
+  {
+   "name": "Old Sounding is in the open dunes, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 1100,
+    "x": -516,
+    "z": 120
+   }
+  },
+  {
+   "name": "a cursed viper is drawn on the sand (not floating, not sunk)",
+   "pass": true,
+   "got": {
+    "y": 0,
+    "built": true
+   }
+  },
+  {
+   "name": "open sand found for a random fight",
+   "pass": true,
+   "got": [
+    1.4308958677823966,
+    140.08696485628968
+   ]
+  },
+  {
+   "name": "a random fight: two snarls, staged",
+   "pass": true,
+   "got": [
+    {
+     "key": "snarlGlass",
+     "name": "Snarl 1",
+     "hp": 300,
+     "max": 300,
+     "part": null
+    },
+    {
+     "key": "snarlGlass",
+     "name": "Snarl 2",
+     "hp": 300,
+     "max": 300,
+     "part": null
+    }
+   ]
+  },
+  {
+   "name": "it ends and she is back where she was",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 10
+   }
+  },
+  {
+   "name": "at level 19 with the rite done, the great altar asks for the Hourglass first",
+   "pass": true,
+   "got": {
+    "level": [
+     19,
+     [
+      "loom",
+      "votive",
+      "orrery",
+      "basin",
+      "glass"
+     ]
+    ],
+    "missing": [
+     {
+      "what": "hourglass",
+      "line": "The Hourglass must be cut loose first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "near the Old Burn's floor the Hourglass rises, and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "state": "up",
+    "x": -233,
+    "z": -173,
+    "spent": false,
+    "canRise": true
+   }
+  },
+  {
+   "name": "Not yet: it sinks back into the sand",
+   "pass": true,
+   "got": {
+    "state": "under",
+    "x": -233,
+    "z": -173,
+    "spent": true,
+    "canRise": true
+   }
+  },
+  {
+   "name": "Medium: the gate opens: the Hourglass, its roots in front",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "hourglass",
+      "name": "The Hourglass",
+      "hp": 4200,
+      "max": 4200,
+      "part": "roots"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 1,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.82,
+      "down": false
+     }
+    ],
+    "menu": "io",
+    "result": null,
+    "slowed": false,
+    "sandglass": false,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlGlass",
+        "snarlGlass"
+       ],
+       "at": [
+        1,
+        140
+       ],
+       "walked": 0,
+       "t": 1.6666666666666685,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -210,
+        -155
+       ],
+       "walked": 0,
+       "t": 42.60000000000014
+      }
+     ]
+    },
+    "glass": {
+     "state": "fight",
+     "x": -233,
+     "z": -173,
+     "spent": false,
+     "canRise": true
+    },
+    "cut": false,
+    "stage": {
+     "moved": 20,
+     "turn": 0,
+     "hidden": 5,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 1
+    }
+   }
+  },
+  {
+   "name": "in the gate it Turned, and Sandglass was cast",
+   "pass": false,
+   "got": {
+    "turn": 3,
+    "slowed": 3,
+    "turnHeld": 0,
+    "sandglass": 0,
+    "part": 1
+   }
+  },
+  {
+   "name": "Medium played by taps: the Hourglass cut loose, or lost and it sank back",
+   "pass": true,
+   "got": {
+    "result": "lost",
+    "glass": {
+     "state": "under",
+     "x": -233,
+     "z": -173,
+     "spent": true,
+     "canRise": true
+    },
+    "cut": false,
+    "taps": 17
+   }
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 22:20",
+ "setting": "phone",
+ "load": 17,
+ "tris": {
+  "0-animal-viper": 1103867,
+  "1-snarls": 1564999,
+  "1-menu": 1564999,
+  "1-hurt": 1564999,
+  "1-cut": 1574602,
+  "2-how-hard": 1625649,
+  "3-hourglass": 1623625,
+  "4-menu": 1625565,
+  "4-hurt": 1630559,
+  "4-turn": 1630979,
+  "4-part": 1029483
+ },
+ "errors": [],
+ "seconds": 88
+}

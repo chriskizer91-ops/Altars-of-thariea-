@@ -35,3 +35,35 @@ Read first if you are a new helper: docs/plans/finish-the-game.md. Each line bel
 - Dec 14: build/northwood.html 21.1 MB (own pieces about 5 MB). Node tests: rules_test 33/33, land_test 30/30,
   play_test 73/73 (tools/northwood/node_play.mjs runs the page's growing/cast/rite/lessons on a stand-in page).
   Playwright tests written, not run (drive.py, smoke.py, places.py, play.py). Rebuilt and re-ran all three after: same results. Hand-off (REPORT.md text goes in the hand-off; the file write was refused here).
+
+## Wave 2 (step 4 and the browser check)
+- Dec 14: fight rules: game/northwood/fight_core.js (Mirrormere's, copied; adds: a gate stage may be several foes at once
+  (the wolf pack), a foe that fades into the dark every N turns (bites 25% while faded; Owl's Eye sees through it),
+  playerView shows faded). north_fights.json (made by /home/claude/work/northwood/scripts/make_fights.py, tuned with
+  scripts/tune.py): snarls (antler/bone), pine wolf, lynx, Bare Crown (legs of thread: blade; knot: spells; crown:
+  great ritual). Gate 2 = wolf pack (3) -> lynx -> Bare Crown. north_tables.json gained foes; rules_plugin lays foes.
+- Dec 14: tests/northwood/testers.js, playtest.mjs, playtest_report.mjs (Mirrormere's, made Northwood's);
+  docs/balance/northwood-targets.json (24 targets); `node tests/northwood/playtest.mjs` -> northwood.md/.json:
+  128 of 128 targets met (200 fights a cell, 48 s). tools/northwood/slim_creatures.py -> work/northwood/gen/creatures
+  (12.8 -> 6.3 MB), not yet used by build.mjs.
+- Dec 14: page side: north_kinds.js (Northwood's animal rows, new), north_beasts.js/.json (Mirrormere's, made Northwood's:
+  wolf packs at clearings 2/4/6, a lynx off camps 2/4/6, raven pairs at clearings 1/3/5/7, boar near camps 1/3/5/7,
+  martens at lodge/sawmill/falls, 3 calm ones near the start, Nightwing at the frozen falls; none within 60 m of the start
+  or 70 m of the Crown), north_stage.js (gate stage: witches 11 m further out than the Crown's spot, facing the altar),
+  north_fight.js (snarls at random; Gate 2 wolves -> lynx -> Bare Crown; the Crown glimpsed at its spot, idle/fade;
+  lantern and spark lights; Owl's Eye sees through its fading). north_cast.js got Mirrormere's three step-4 hooks.
+  north_levels asks.bareCrown true; north_finds antlerBangle after: bareCrown (growth.findReady). rules_test 33/33,
+  play_test 74/74 (updated for step 4), land_test 30/30, fight_page_test.mjs 41/41. build.mjs: slim creatures, slim
+  m7data, oak/thorn -> fir in this build only. Page 26.0 MB.
+- Dec 14 (later): the pine wolf is an m7cut creature EA's preload cannot make ("preload pinewolf first" in smoke on the
+  laptop): north_beasts.js now has WoodBeasts (Beasts with load/build that make it with makeM7BeastNow + thornless).
+  Lessons 34 (9 for step 4). raven/nightwing pictures halved again (slim 6.2 MB). Page 26.05 MB. play_test 74/74.
+  places.py and play.py take one setting a run (laptop|phone); play.py marks the Bare Crown cut before lighting the great
+  altar (its fight is fights_page.py's). tests/northwood/fights_page.py written (one setting a run). Browser runs queued
+  under the lock: smoke, places x2, play x2, fights_page x2 (logs in /home/claude/work/northwood/logs/).
+- Dec 14 (browser): smoke passed at Phone, Laptop and Ultra (no errors, no internet requests; loads 18 / 23 / 15 s;
+  Ultra start view 4.22 M triangles, 167 calls). places laptop: 22 pictures, no errors, all readable by eye (means 32 to
+  62); the places.py line lowered to mean > 30, near-black < 0.25 (Midnight is dark by design). Seen in the pictures:
+  the owl's perch is 11.4 m from the Bare Crown's spot, so with the Crown rising at 40 m it would rise on every way to the
+  perch. Fixed: it rises within 12 m (gateStage.rise 12), never within 6 m of the perch (perchKeep 6); random snarls stay
+  50 m off (gateStage.quiet 50). fight_page_test 43/43 (two new checks), rules 33/33, playtest --check 128/128. Rebuilt.

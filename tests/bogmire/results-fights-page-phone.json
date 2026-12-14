@@ -1,0 +1,257 @@
+{
+ "checks": [
+  {
+   "name": "phone: the fen's animals are on the land (bitterns, toads, eels, marsh lanterns, voles), most of them cursed",
+   "pass": true,
+   "got": {
+    "total": 59,
+    "cursed": 49,
+    "built": 5
+   }
+  },
+  {
+   "name": "phone: every fen kind is there, and no bogcap (left out: M7 models)",
+   "pass": true,
+   "got": [
+    "bittern",
+    "eel",
+    "marshlantern",
+    "oldgulp",
+    "toad",
+    "vole"
+   ]
+  },
+  {
+   "name": "phone: Old Gulp sits on the peat island, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 900,
+    "x": -326,
+    "z": 128
+   }
+  },
+  {
+   "name": "phone: the Lantern Choir hangs asleep over the black water",
+   "pass": true,
+   "got": {
+    "state": "hang",
+    "x": -365,
+    "z": 102,
+    "spent": false
+   }
+  },
+  {
+   "name": "phone: open dry ground found for the random fight",
+   "pass": true,
+   "got": [
+    300,
+    110
+   ]
+  },
+  {
+   "name": "phone: a random fight opens (snarls, or a pole-walker by the water)",
+   "pass": true,
+   "got": {
+    "kind": "snarls",
+    "foes": [
+     "snarlFen"
+    ]
+   }
+  },
+  {
+   "name": "phone: it ends, and she is back where she stood",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 3,
+    "after": [
+     300,
+     110
+    ]
+   }
+  },
+  {
+   "name": "phone: at level 7 the great altar asks for the Lantern Choir first",
+   "pass": true,
+   "got": {
+    "level": 7,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "rushlights",
+      "line": "Still to do: the Rite of the Rush-Lights."
+     },
+     {
+      "what": "choir",
+      "line": "The Lantern Choir must be cut loose first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: Old Gulp calmed: the Choir wakes and waits over the water",
+   "pass": true,
+   "got": {
+    "state": "awake",
+    "x": -365,
+    "z": 102,
+    "spent": false
+   }
+  },
+  {
+   "name": "phone: on the peat island near it, \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "state": "awake",
+    "x": -365,
+    "z": 102,
+    "spent": false
+   }
+  },
+  {
+   "name": "phone: Medium: the gate opens, the Lantern Choir alone, its lamp-strings first",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "choir",
+      "name": "The Lantern Choir",
+      "hp": 3720,
+      "max": 3720,
+      "part": "rim"
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.85,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.84,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlFen"
+       ],
+       "at": [
+        300,
+        110
+       ],
+       "walked": 0,
+       "t": 0.3333333333333333,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -336,
+        107
+       ],
+       "walked": 0,
+       "t": 20.400000000000173
+      }
+     ]
+    },
+    "choir": {
+     "state": "staged",
+     "x": -363,
+     "z": 103,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 20,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 1,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "name": "phone: Medium won by taps (the Choir cut loose), or lost and it hangs back",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "choir": {
+     "state": "cut",
+     "x": -365,
+     "z": 102,
+     "spent": false
+    },
+    "cut": true,
+    "taps": 34
+   }
+  },
+  {
+   "name": "phone: after it, the great altar no longer asks for the Choir",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "rushlights",
+     "line": "Still to do: the Rite of the Rush-Lights."
+    }
+   ]
+  },
+  {
+   "name": "phone: Medium is kept for the journey; the web over the dark heart has fallen",
+   "pass": true,
+   "got": {
+    "b": {
+     "choir": "medium"
+    },
+    "web": false
+   }
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 15,
+ "of": 15,
+ "shots": [
+  "fight-phone-1-random.jpg",
+  "fight-phone-1-menu.jpg",
+  "fight-phone-1-hurt.jpg",
+  "fight-phone-1-cut.jpg",
+  "fight-phone-2-how-hard.jpg",
+  "fight-phone-3-choir.jpg",
+  "fight-phone-4-menu.jpg",
+  "fight-phone-4-hurt.jpg",
+  "fight-phone-4-part.jpg",
+  "fight-phone-5-heart-after.jpg"
+ ],
+ "load": 16,
+ "took": 87,
+ "errors": [],
+ "when": "2026-12-14 21:53"
+}

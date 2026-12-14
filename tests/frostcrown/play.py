@@ -7,8 +7,8 @@ real ring buttons in the plain way (each ring thawed then turned home, outer to 
 Ember-in-Hand chosen and cast with the Cast button (F on the laptop) beside an ice wall and at the whiteout, pictured; the
 great altar lit (level 16), the way on, the end card. Pictures go to docs/frostcrown/pictures/, numbers to
 tests/frostcrown/results-play-<setting>.json.
-NOT RUN YET (no browser that draws 3D here on Dec 14). The same walk-through runs in node now: tests/frostcrown/headless.mjs.
-    python3 -I tests/frostcrown/play.py"""
+The same walk-through runs in node too: tests/frostcrown/headless.mjs.
+    python3 -I tests/frostcrown/play.py [laptop|phone]"""
 import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Mere, OUT
@@ -23,7 +23,9 @@ def cast(m, touch):
     if touch: m.pg.tap('#bCast')
     else: m.pg.keyboard.press('KeyF')
 PLAIN = ['Outer ring'] * 4 + ['Middle ring'] * 3 + ['Inner ring'] * 3      # the plain way through the rite (10 presses)
+ONLY = sys.argv[1] if len(sys.argv) > 1 else None      # (wave 2: one setting a run, so each run stays under 10 minutes)
 for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), True)):
+    if ONLY and name != ONLY: continue
     R = {'setting': name}
     with Mere(name, size, touch=touch, mobile=touch, extra='&fresh') as m:
         g = lambda code: m.js('() => { const M = __M(), G = M.growth, C = M.cast, E = M.edge, W = M.world; return ' + code + '; }')
@@ -67,6 +69,10 @@ for name, size, touch in (('laptop', (960, 540), False), ('phone', (412, 915), T
         m.shot(os.path.join(OUT, f'{name}-ember-melt.jpg')); R['ember'] = g('({ ember: C.ember, hold: E.hold, melted: C.melted })')
         m.park(sp['x'], sp['z'], 0); m.step(30); m.shot(os.path.join(OUT, f'{name}-ember-whiteout.jpg'))
         R['ember_whiteout'] = {**g('E.numbers()'), 'brightness': bright(os.path.join(OUT, f'{name}-ember-whiteout.jpg')), 'contrast': contrast(os.path.join(OUT, f'{name}-ember-whiteout.jpg'))}
+        # step 4: the great altar asks the Rime Orrery cut loose first (frost_levels.json asks.rimeOrrery); no fights on this
+        # run (the gate's own test is fights_page.py), so it is counted won here as frost_fight.js finish does
+        R['great_asks_orrery'] = g("G.greatState().missing.map(x => x.what)")
+        g("(G.rimeOrreryBeaten = true, G.bosses = { ...(G.bosses || {}), rimeOrrery: 'medium' }, true)")
         # the great altar lit: level 16, the way on, the end card
         m.park(gx, gz, face + math.pi); m.step(8)
         R['great_label_after'] = g('G.label(G.lastNear)'); act(m, touch); m.step(200)

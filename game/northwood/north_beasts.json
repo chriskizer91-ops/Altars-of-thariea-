@@ -1,0 +1,26 @@
+{
+ "_about": "Northwood, step 4 (Dec 14, 2026): the wood's animals, calmed in real time, never killed (north_beasts.js, Mirrormere's mere_beasts.js made Northwood's). Eleven Altars' own chapter code does how each kind moves, sees, chases and lunges (game/src/chapter/beasts.js, unchanged), with Northwood's own rows (north_kinds.js). Eleven Altars has no Northwood chapter, so WHERE they live is new here, worked out from the places (north_layout.js): a PROPOSAL. The other numbers are Mirrormere's (mere_beasts.json) unless they say otherwise.",
+ "keys": ["pinewolf", "lynx", "raven", "boar_north", "marten_north", "nightwing"],
+ "packs": {
+  "at": [2, 4, 6],
+  "wolves": 3,
+  "wolvesPhone": 2,
+  "_packs": "a pack of pine wolves at the edge of the 2nd, 4th and 6th charcoal clearings (numbered as north_layout.js finds them): three wolves each, two on a phone ('the pack comes all at once, out of the dark')"
+ },
+ "lynx": { "camps": [2, 4, 6], "off": 38, "_lynx": "one lynx a short way off the 2nd, 4th and 6th camp altar, between the trunks" },
+ "ravens": { "at": [1, 3, 5, 7], "_ravens": "a tumbling pair at the edge of the 1st, 3rd, 5th and 7th charcoal clearings" },
+ "boar": { "camps": [1, 3, 5, 7], "off": 30, "_boar": "one boar rooting in the needles near the 1st, 3rd, 5th and 7th camp altar" },
+ "martens": { "at": ["lodge", "sawmill", "falls"], "off": 18, "_martens": "a pine marten near the hunting lodge, the sawmill and the frozen waterfall ('running along a fallen pine')" },
+ "calm": { "n": 3, "from": 24, "_calm": "three already calm near where Noi's ship set them down (a raven, a marten, a raven), as Mirrormere has four near its landing: nothing chases in the first minute" },
+ "nightwing": { "off": 9, "xpTimes": 3, "_nightwing": "Nightwing, the great owl, perched at the frozen waterfall ('perched at the frozen waterfall, turning her great head'); calmed in the world, never in a staged fight (as Stillwater on Mirrormere): worth three calmBeast deeds (30 XP). A PROPOSAL." },
+ "keepAway": { "start": 60, "crown": 70, "_keepAway": "no cursed animal is set down within 60 m of the start or 70 m of the Bare Crown's spot (its gate is a staged fight)" },
+ "awake": { "phone": 5, "laptop": 12, "ultra": 16 },
+ "bolt": { "starbolt": 20, "jestSparks": 8, "other": 20 },
+ "blade": { "io": [16, 16, 24], "kore": [22, 22, 34], "beast": 0.3, "reach": 2.4, "arc": 1.25, "push": 2, "dur": { "io": 0.3, "kore": 0.42 }, "combo": 0.5, "showWithin": 12 },
+ "cut": { "reach": 9, "arc": 0.5 },
+ "calmLight": 12,
+ "thorns": { "seconds": 8 },
+ "afterFight": { "clear": 25, "grace": 4 },
+ "drawCap": { "phone": 2100000, "laptop": 0, "ultra": 0 },
+ "stay": true
+}

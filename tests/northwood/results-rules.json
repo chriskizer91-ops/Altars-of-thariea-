@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:33:23.959Z",
+ "when": "2026-12-14T21:59:02.152Z",
  "passed": 33,
  "failed": 0,
  "checks": [
@@ -165,8 +165,8 @@
     ],
     "_rites": "The Owl's Rite (Eleven Altars' lore: 3-places.md 'Rite: The Owl's Rite'; the level plan's rite that closes the land). Its id here is 'owl' (Eleven Altars has no code for it, so no id of its own).",
     "shrines": [],
-    "bareCrown": false,
-    "_bareCrown": "Gate 2 (step 4: two sub-bosses, then the Bare Crown in the ring of the oldest pines). false: not asked yet; one switch when step 4 brings the fight."
+    "bareCrown": true,
+    "_bareCrown": "Gate 2 (step 4: two sub-bosses, the pine wolf pack and the lynx, then the Bare Crown in the ring of the oldest pines). true since step 4 (Dec 14): the great altar asks it first."
    }
   },
   {
@@ -180,9 +180,9 @@
    }
   },
   {
-   "name": "the Bare Crown is not asked yet (step 4)",
+   "name": "the Bare Crown is asked first (step 4: Gate 2)",
    "ok": true,
-   "got": false
+   "got": true
   },
   {
    "name": "level 10 allows 12 pieces and 10 candles",

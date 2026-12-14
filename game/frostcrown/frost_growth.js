@@ -30,6 +30,7 @@ import { BOSSES } from '../shared/boss_rules.js';
 import { Journey } from '../shared/journey.js';
 import { tripOf } from './frost_trip.js';      // (the journey: arriving from the Stormwall, leaving for the Red Mesas)
 import { fixNormals } from './frost_marks.js';
+import { fallSpot, FALL } from './frost_town.js';      // (step 4: the Hoarfrost Bell lies by the fallen Rime Orrery)
 import FINDS from './frost_finds.json';
 import ARRIVE from './frost_arrive.json';
 
@@ -157,7 +158,7 @@ export class FrostGrowth {
     if (key === 'rings') return { x: M.ringAt.x, z: M.ringAt.z };
     if (key === 'door') return { x: M.O.door.x, z: M.O.door.z };
     if (key === 'bridge') return M.bridge ? { x: M.bridge.x, z: M.bridge.z } : null;
-    if (key === 'townOrrery') return { x: L.orrery.x, z: L.orrery.z };
+    if (key === 'townOrrery') return fallSpot(this.p.world, L.town, FALL.bell);      // (step 4: by the fallen Rime Orrery: frost_town.js)
     if (L[key] && L[key].x != null) return { x: L[key].x, z: L[key].z };
     return null;
   }
@@ -396,12 +397,14 @@ export class FrostGrowth {
     for (const a of K.cells) for (const i of a) { const x = K.pos[i * 4], z = K.pos[i * 4 + 2]; if (hypot(x - w.pos.x, z - w.pos.z) < r + 5 * K.pos[i * 4 + 3] && !(cave && hypot(x - cave.x, z - cave.z) < 14)) return true; }
     return false;
   }
+  // step 4: the Hoarfrost Bell lies in the ice town only once the Rime Orrery is cut loose (it falls with it: a call)
+  locked(f) { return f.id === 'hoarfrostBell' && !this.rimeOrreryBeaten && !!((R.D.levels.greatAltars[LAND] || {}).asks || {}).rimeOrrery; }
   canDive() { return !!(this.cast && this.cast.diving && this.cast.diving()); }
   // ---------------------------------------------------------------- what she is standing at, and the prompt (isle_growth.js, no shrines here)
   nearest() {
     const P = this.p, w = P.player(), x = w.pos.x, z = w.pos.z, y = w.pos.y; let best = null, bd = 1e9;
     const take = (d, o) => { if (d < bd) { bd = d; best = o; } };
-    for (const f of this.finds) if (!f.site && !this.taken.has(f) && (!f.under || this.canDive())) { const d = hypot(x - f.x, z - f.z); if (d < 2.6 && Math.abs(y - f.y) < 2.5) take(d, { what: 'take', f }); }
+    for (const f of this.finds) if (!f.site && !this.taken.has(f) && !this.locked(f) && (!f.under || this.canDive())) { const d = hypot(x - f.x, z - f.z); if (d < 2.6 && Math.abs(y - f.y) < 2.5) take(d, { what: 'take', f }); }
     for (const s of this.sites) { const d = hypot(x - s.x, z - s.z); if (d < s.reach && Math.abs(y - s.y) < (s.kind === 'great' ? 5 : 3)) take(d, { what: 'site', s }); }
     if (this.cast && this.cast.rite.near(w)) { const R_ = this.cast.rite; take(hypot(x - R_.at.x, z - R_.at.z), { what: 'rite' }); }      // (stage B: the standing stones)
     return best;
@@ -498,7 +501,7 @@ export class FrostGrowth {
       if (o.kind === 'lesser') o.model.grp.visible = !this.off && d < this.cullD[0];      // (the great altar's model is drawn by the places, frost_marks.js)
       if (d < 120) o.model.update(dt, S.t);
     }
-    for (const f of this.finds) if (f.obj) f.obj.visible = !this.taken.has(f) && !this.off && hypot(P.camera.position.x - f.x, P.camera.position.z - f.z) < 90;
+    for (const f of this.finds) if (f.obj) f.obj.visible = !this.taken.has(f) && !this.locked(f) && !this.off && hypot(P.camera.position.x - f.x, P.camera.position.z - f.z) < 90;
     if (this.ui.building || this.lighting) return;
     const w = P.player();
     if (S.frame % 30 === 0 && A.setAltar(this.st)) {
@@ -506,7 +509,7 @@ export class FrostGrowth {
       if (best !== this.shownAt) this.showSet(best);
     }
     // glimmers: gold where something waits to be taken (Eleven Altars' own motes, as Home Isle's)
-    if (S.frame % 2 === 0) for (const f of this.finds) if (!f.site && !this.taken.has(f)) { const d = hypot(w.pos.x - f.x, w.pos.z - f.z);
+    if (S.frame % 2 === 0) for (const f of this.finds) if (!f.site && !this.taken.has(f) && !this.locked(f)) { const d = hypot(w.pos.x - f.x, w.pos.z - f.z);
       if (d < 45 && Math.random() < dt * 9) P.parts.emit(f.x + (Math.random() - 0.5) * 0.5, f.y + 0.2 + Math.random() * 0.3, f.z + (Math.random() - 0.5) * 0.5, 0, 0.5, 0, [1.0, 0.8, 0.35], 0.22, 1.4, 0.5); }
     if (S.frame % 6 === 0) {
       for (const l of this.places) if (!this.found.has(l.name) && hypot(w.pos.x - l.x, w.pos.z - l.z) < l.r && (!l.under || w.pos.y < WL - 1.4)) {
@@ -590,6 +593,7 @@ export class FrostGrowth {
     const plan = plan0 && !plan0.pieces.length ? { at: plan0.at, pieces: [...new Set([...((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item)), ...Object.keys(s.held).filter(k => s.held[k] > 0 && R.D.items[k] && !R.D.items[k].always && R.D.items[k].kind !== 'candle')])] } : plan0;
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (the great altar asks for the Rite of the Frozen Rings)
+      if (!this.rimeOrreryBeaten && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).rimeOrrery) { this.rimeOrreryBeaten = true; this.bosses = { ...(this.bosses || {}), rimeOrrery: this.bosses && this.bosses.rimeOrrery || 'medium' }; if (this.fight && this.fight.orreryFallen) this.fight.orreryFallen(); }      // (step 4: as cutting the Rime Orrery loose would, at Medium; for testing only)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }

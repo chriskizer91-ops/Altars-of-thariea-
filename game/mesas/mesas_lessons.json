@@ -272,6 +272,59 @@
    ]
   },
   {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "mesas:gate",
+   "title": "The Third Sun",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "new (step 4): Mirrormere's 'mere:gate' sentence for the mesas' gate, the Third Sun alone",
+   "steps": [
+    {
+     "say": "The Third Sun, alone. There is no running: cut it loose, or be overwhelmed and try again.",
+     "point": "#ffGate",
+     "done": "ok|ev:fightMenu"
+    }
+   ]
+  },
+  {
+   "id": "mesas:sunParts",
+   "title": "The Third Sun",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:sunStage",
+   "_words": "new (step 4): Mirrormere's 'mere:moonParts' sentences with the Third Sun's three parts (its catalog row: cut the threads it hangs by, unweave the wrap round its rim, banish it) and its Gnaw the light",
+   "steps": [
+    {
+     "say": "The Third Sun is cut loose in three parts: the threads it hangs by with Blade, the wrap round its rim with spells, the disc only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:sunPart|ev:fightEnd"
+    },
+    {
+     "say": "Every fifth turn it gnaws the light: both witches' bars empty. Keep your light up.",
+     "point": "#ffParty",
+     "done": "ok|ev:sunGnaw|ev:fightEnd"
+    }
+   ]
+  },
+  {
    "id": "mesas:greatLit",
    "title": "The great altar lit",
    "trigger": "ev:greatLit",

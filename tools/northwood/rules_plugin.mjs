@@ -18,7 +18,7 @@ import { growthPlugin, REPO, RULES_DATA } from '../home-isle/growth_plugin.mjs';
 
 const LAND = path.join(REPO, 'game', 'northwood');
 export const EARLIER = [path.join(REPO, 'game', 'mirrormere', 'mere_tables.json')];
-const TABLES = { items: 'items', gear: 'gear', abilities: 'abilities', recipes: 'recipes' };
+const TABLES = { items: 'items', gear: 'gear', abilities: 'abilities', recipes: 'recipes', foes: 'foes' };      // (step 4: 'foes', Northwood's animals and Gnaw as the rules see them)
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 function lay(out, base, add, aboutKey) {
   for (const [k, v] of Object.entries(add)) {

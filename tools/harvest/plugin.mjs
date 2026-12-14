@@ -16,6 +16,8 @@ export const SHARED = path.join(REPO, 'game', 'shared'), LAND = path.join(REPO, 
 export const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 export const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
 export const HGEN = '/home/claude/work/harvest/gen';
+export const CGEN = path.join(HGEN, 'creatures');      // slim creature models (tools/harvest/slim_creatures.py)
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
 const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
 const { patchCloth } = await import(path.join(SHARED, 'cloth_patches.mjs'));
@@ -54,7 +56,31 @@ export function altarsPlugin(o = {}) {
       b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), riverCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
       b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
       const stub = (contents) => ({ contents, loader: 'js' });
-      b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+      // Step 4 (Dec 14): the page is kept under about 26 MB. Harvest Downs' animals and Gnaw come from slim copies of the
+      // creatures session's models (tools/harvest/slim_creatures.py: only their pictures packed smaller); any other creature
+      // model is left out. The four biggest farm-kit pictures come from slim copies too (tools/harvest/slim_kits.py: the
+      // colour picture keeps its size, the rest are halved). The M7 creatures (the home valley's) are not on Harvest Downs.
+      // Northwood's place file is pulled in only for one small rule (dryStops, copied unchanged below), so its far land and
+      // pine kit stay out.
+      b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });
+      // Harvest Downs plants only Coven's oaks and birches (harvest_place.js species): the fir and the thorn are left out of
+      // this page's copy of game/shared/trees.js (read only; changed in memory here, each line found exactly once).
+      b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]trees\.js$/ }, (a) => {
+        let s = fs.readFileSync(a.path, 'utf8');
+        s = once(s, "import FIR from './trees/fir.json';", 'const FIR = null;      /* Altars (Harvest Downs): no firs here */', 'trees.js');
+        s = once(s, "import THORN from './trees/thorn.json';", 'const THORN = null;      /* Altars (Harvest Downs): no thorns here */', 'trees.js');
+        s = once(s, "const KINDS = { oak: [OAK, 14, 0.7], fir: [FIR, 15, 0.55], birch: [BIRCH, 14, 0.55], thorn: [THORN, 8, 0.0] };", 'const KINDS = { oak: [OAK, 14, 0.7], birch: [BIRCH, 14, 0.55] };', 'trees.js');
+        return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
+      });
+      b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
+      b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]kits[\\/]bake[\\/](barn|ruinhouse|windmill|hedgerow)\.baked\.js$/ }, (a) => {
+        const q = path.join(HGEN, 'kits', path.basename(a.path)); return fs.existsSync(q) ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : undefined;
+      });
+      b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]regions[\\/]places[\\/]northwood\.js$/ }, (a) => {
+        const s = fs.readFileSync(a.path, 'utf8'), i = s.indexOf('export function dryStops('); if (i < 0) throw new Error('northwood.js: dryStops not found');
+        let d = 0, j = s.indexOf('{', i); for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && --d === 0) break; }
+        return stub('// Altars (Harvest Downs): only dryStops, copied unchanged from regions/places/northwood.js\n' + s.slice(i, j + 1) + '\n');
+      });
       b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; Harvest Downs' own is edges/farland_harvest.js)
       if (o.stubTextures) b.onLoad({ filter: /[\\/]gen[\\/]meadow_tex\.js$/ }, () => stub("export default { grass: '', forest: '', rock: '', dirt: '' };"));
     },

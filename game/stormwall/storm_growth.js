@@ -334,6 +334,7 @@ export class StormGrowth {
     const res = A.lightGreat(s, LAND, this.greatDone());
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge();
+    if (this.beasts) this.beasts.freeAll();      // Altars (the Stormwall, step 4, as Mirrormere's): the curse over the coast lets go: every cursed animal is calmed
     this.lighting = false;
     await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in clusters of two or three. The wind eases at the border to the north-west, toward Frostcrown Peaks.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
   }
@@ -493,7 +494,7 @@ export class StormGrowth {
       for (const l of this.places) if (!this.found.has(l.name) && hypot(w.pos.x - l.x, w.pos.z - l.z) < l.r && (!l.under || w.pos.y < WL - 1.4)) {
         this.found.add(l.name); this.say(`${l.say} +${R.D.xp.findPlace} XP`, 3800); this.deed('findPlace', l.name); if (l.under) this.ev('villageFound', { name: l.name }); break; }
       for (const f of this.finds) if (f.under && !this.taken.has(f) && !this.canDive() && hypot(w.pos.x - f.x, w.pos.z - f.z) < 6 && (!f.hintT || S.t - f.hintT > 12)) { f.hintT = S.t; this.say(FINDS.lines.under, 3600); this.events.push({ t: S.t, what: 'under', id: f.id }); this.ev('glint', { id: f.id }); }      // (stage C: 'glint', for the lesson on what that line means)
-      const n = S.talking || (this.fight && this.fight.open) || this.ui.gear.isOpen() || (this.cast && this.cast.rite.open) ? null : this.nearest(); this.lastNear = n;
+      const n = S.talking || (this.fight && (this.fight.open || this.fight.picking || this.fight.pending)) || this.ui.gear.isOpen() || (this.cast && this.cast.rite.open) ? null : this.nearest(); this.lastNear = n;
       if (n && n.what === 'rite' && !this.ritePrompted) { this.ritePrompted = true; this.ev('lampPrompt'); this.cast.rite.greet(); } else if (!n || n.what !== 'rite') this.ritePrompted = false;      // (stage B: once each time she walks up)
       this.ui.prompt(this.label(n), () => this.act(this.lastNear));
       const g = this.great, dg = hypot(w.pos.x - g.x, w.pos.z - g.z);
@@ -570,6 +571,7 @@ export class StormGrowth {
     const plan = plan0 && !plan0.pieces.length ? { at: plan0.at, pieces: [...new Set([...((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item)), ...Object.keys(s.held).filter(k => s.held[k] > 0 && R.D.items[k] && !R.D.items[k].always && R.D.items[k].kind !== 'candle')])] } : plan0;
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (stage B: the great altar asks for the Rite of the Still Mere)
+      if (!this.wrecklightBeaten && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).wrecklight) { this.wrecklightBeaten = true; this.bosses = { ...(this.bosses || {}), wrecklight: this.bosses && this.bosses.wrecklight || 'medium' }; if (this.fight && this.fight.wrecklightGone) this.fight.wrecklightGone(); }      // (step 4: as beating the Wrecklight would, at Medium; for testing only, as Harvest Downs' Gleaner)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }

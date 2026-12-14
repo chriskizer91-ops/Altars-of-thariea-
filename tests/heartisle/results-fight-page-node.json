@@ -1,0 +1,1181 @@
+{
+ "when": "2026-12-14T22:22:39.175Z",
+ "pass": 50,
+ "of": 50,
+ "checks": [
+  {
+   "what": "load: the Cold Heart stands in the room under the keep, gnawing; the witches keep outside its coils",
+   "ok": true,
+   "got": {
+    "moves": [
+     "gnaw"
+    ],
+    "trunkR": 6.8
+   }
+  },
+  {
+   "what": "load: ten Blight Wraiths, one at each tower's foot, none cut loose; the rite asks each tower's guard",
+   "ok": true,
+   "got": [
+    {
+     "k": 0,
+     "state": "standing",
+     "built": false,
+     "x": 28,
+     "z": -87
+    },
+    {
+     "k": 1,
+     "state": "standing",
+     "built": false,
+     "x": 74,
+     "z": -53
+    },
+    {
+     "k": 2,
+     "state": "standing",
+     "built": false,
+     "x": 91,
+     "z": 0
+    },
+    {
+     "k": 3,
+     "state": "standing",
+     "built": false,
+     "x": 74,
+     "z": 53
+    },
+    {
+     "k": 4,
+     "state": "standing",
+     "built": false,
+     "x": 28,
+     "z": 87
+    },
+    {
+     "k": 5,
+     "state": "standing",
+     "built": false,
+     "x": -28,
+     "z": 87
+    },
+    {
+     "k": 6,
+     "state": "standing",
+     "built": false,
+     "x": -74,
+     "z": 53
+    },
+    {
+     "k": 7,
+     "state": "standing",
+     "built": false,
+     "x": -91,
+     "z": 0
+    },
+    {
+     "k": 8,
+     "state": "standing",
+     "built": false,
+     "x": -74,
+     "z": -53
+    },
+    {
+     "k": 9,
+     "state": "standing",
+     "built": false,
+     "x": -28,
+     "z": -87
+    }
+   ]
+  },
+  {
+   "what": "load: the last gate is not ready before the ten towers are lit",
+   "ok": true,
+   "got": false
+  },
+  {
+   "what": "snarls: the fight opens, the stage is chosen near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 25
+   }
+  },
+  {
+   "what": "snarls: two snarls, each round a candle (Home Isle's staged snarl)",
+   "ok": true,
+   "got": [
+    "snarlHeart",
+    "snarlHeart"
+   ]
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 255.747146
+    },
+    {
+     "closed": false,
+     "at": 286.720526
+    },
+    {
+     "closed": true,
+     "at": 407.549754
+    },
+    {
+     "closed": false,
+     "at": 412.759432
+    }
+   ]
+  },
+  {
+   "what": "snarls: her menu has Run and no great ritual (great rituals only at the Cold Heart)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "heartfireCut",
+    "lunarMend",
+    "silverleafSalve",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its deed (cutSnarl each)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ]
+   }
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the snarls are gone (their candles lie where they dropped)",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 400,
+     "y": 10,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 0,
+    "n0": 0
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows; saved",
+   "ok": true,
+   "got": {
+    "calm": 200,
+    "saves": 1
+   }
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 1220,
+    "taps": 9
+   }
+  },
+  {
+   "what": "wraith: not built while she is far away (110 m)",
+   "ok": true,
+   "got": {
+    "k": 3,
+    "x": 73.62054648812021,
+    "z": 53.488457958615044,
+    "region": "tower 3",
+    "m": {
+     "root": {
+      "metadata": {
+       "version": 4.7,
+       "type": "Object",
+       "generator": "Object3D.toJSON"
+      },
+      "object": {
+       "uuid": "63903db8-d4e1-42d0-95d5-e7c3196de09f",
+       "type": "Group",
+       "name": "",
+       "castShadow": false,
+       "receiveShadow": false,
+       "visible": false,
+       "frustumCulled": true,
+       "renderOrder": 0,
+       "static": false,
+       "matrixAutoUpdate": true,
+       "layers": 1,
+       "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "up": [
+        0,
+        1,
+        0
+       ]
+      }
+     },
+     "arms": [],
+     "stones": [],
+     "light": null
+    },
+    "state": "cut",
+    "t": 5.333887780280471,
+    "cast": 0,
+    "slamUp": 0
+   }
+  },
+  {
+   "what": "wraith: built and seen at 30 m (its light taken out); \"A Blight Wraith stands at the tower's foot\"",
+   "ok": true,
+   "got": [
+    "A Blight Wraith stands at the tower's foot. It guards the tower."
+   ]
+  },
+  {
+   "what": "wraith: within 14 m its staged fight starts, at the tower (one wraith, threads)",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "wraith",
+    "setting": null,
+    "gate": null,
+    "tower": 3,
+    "foes": [
+     {
+      "key": "wraithHeart",
+      "name": "Blight Wraith",
+      "hp": 2000,
+      "max": 2000,
+      "part": null,
+      "frayed": false
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.77,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.73,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "wraith",
+       "keys": [
+        "wraithHeart"
+       ],
+       "at": [
+        84,
+        53
+       ],
+       "walked": 0,
+       "t": 0.2333333333333333,
+       "tower": 3,
+       "result": "won"
+      }
+     ]
+    },
+    "wraiths": [
+     {
+      "k": 0,
+      "state": "standing",
+      "built": false,
+      "x": 28,
+      "z": -87
+     },
+     {
+      "k": 1,
+      "state": "standing",
+      "built": true,
+      "x": 74,
+      "z": -53
+     },
+     {
+      "k": 2,
+      "state": "standing",
+      "built": true,
+      "x": 91,
+      "z": 0
+     },
+     {
+      "k": 3,
+      "state": "standing",
+      "built": true,
+      "x": 74,
+      "z": 53
+     },
+     {
+      "k": 4,
+      "state": "standing",
+      "built": true,
+      "x": 28,
+      "z": 87
+     },
+     {
+      "k": 5,
+      "state": "standing",
+      "built": false,
+      "x": -28,
+      "z": 87
+     },
+     {
+      "k": 6,
+      "state": "standing",
+      "built": false,
+      "x": -74,
+      "z": 53
+     },
+     {
+      "k": 7,
+      "state": "standing",
+      "built": false,
+      "x": -91,
+      "z": 0
+     },
+     {
+      "k": 8,
+      "state": "standing",
+      "built": false,
+      "x": -74,
+      "z": -53
+     },
+     {
+      "k": 9,
+      "state": "standing",
+      "built": false,
+      "x": -28,
+      "z": -87
+     }
+    ],
+    "cutK": [],
+    "ready": false,
+    "heart": {
+     "move": "gnaw",
+     "cursed": true
+    },
+    "cut": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "wraith: no Run on her menu (a tower's guard, as Home Isle's wraith)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "heartfireCut",
+    "lunarMend",
+    "silverleafSalve",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "blade"
+   ]
+  },
+  {
+   "what": "wraith: the witches stand on the stage facing the tower's foot, the wraith at the foot",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 78.62054648812021,
+     "y": 10,
+     "z": 53.488457958615044
+    },
+    "foe": {
+     "x": 73.62054648812021,
+     "y": 10,
+     "z": 53.488457958615044
+    }
+   }
+  },
+  {
+   "what": "wraith: won by the careful player",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "wraith: cut loose for good: its tower can be lit now (rite.guard), the others still guarded; it gave cutEntity; saved",
+   "ok": true,
+   "got": {
+    "cut": [
+     3
+    ],
+    "deeds": [
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "wraith: walking back to its foot starts nothing",
+   "ok": true,
+   "got": "wraith"
+  },
+  {
+   "what": "wraith (lost): the fight starts",
+   "ok": true,
+   "got": "wraith"
+  },
+  {
+   "what": "wraith (lost): the careless player loses (or the fight ends)",
+   "ok": true,
+   "got": "lost"
+  },
+  {
+   "what": "wraith (lost): they wake (beasts.wake), the tower is still guarded, the wraith waits",
+   "ok": true,
+   "got": {
+    "woke": 1,
+    "state": "spent"
+   }
+  },
+  {
+   "what": "wraith (lost): coming straight back starts nothing",
+   "ok": true,
+   "got": "wraith"
+  },
+  {
+   "what": "wraith (lost): after going away and coming back it rises again",
+   "ok": true,
+   "got": "wraith"
+  },
+  {
+   "what": "room before the rite: the Cold Heart gnaws, and a line says to light the ten towers first; no fight",
+   "ok": true,
+   "got": [
+    "The Gnaw's Cold Heart is coiled five times round the Heartfire's root, its jaws on the root. Light the ten towers first."
+   ]
+  },
+  {
+   "what": "room: never a random fight in the room",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 0,
+    "log": []
+   }
+  },
+  {
+   "what": "gate: the ten towers lit: their wraiths count as cut, the last gate is ready",
+   "ok": true,
+   "got": {
+    "cut": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "ready": true
+   }
+  },
+  {
+   "what": "gate: the picker offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap)",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The last gate · the Gnaw's Cold Heart, under the keep</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your l"
+  },
+  {
+   "what": "gate: Not yet: they stay in the great hall, no fight",
+   "ok": true,
+   "got": {
+    "rooms": [
+     true
+    ]
+   }
+  },
+  {
+   "what": "gate: Medium chosen: down the stair, the final fight opens round the root, the Cold Heart its one foe, no Run, a great ritual on the menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "tower": null,
+    "foes": [
+     {
+      "key": "coldHeart",
+      "name": "The Gnaw's Cold Heart",
+      "hp": 7400,
+      "max": 7400,
+      "part": "coils",
+      "frayed": false
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.53,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.69,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        20,
+        -3
+       ],
+       "walked": 0,
+       "t": 0,
+       "tower": null,
+       "result": "won"
+      }
+     ]
+    },
+    "wraiths": [
+     {
+      "k": 0,
+      "state": "cut",
+      "built": false,
+      "x": 28,
+      "z": -87
+     },
+     {
+      "k": 1,
+      "state": "cut",
+      "built": false,
+      "x": 74,
+      "z": -53
+     },
+     {
+      "k": 2,
+      "state": "cut",
+      "built": false,
+      "x": 91,
+      "z": 0
+     },
+     {
+      "k": 3,
+      "state": "cut",
+      "built": false,
+      "x": 74,
+      "z": 53
+     },
+     {
+      "k": 4,
+      "state": "cut",
+      "built": false,
+      "x": 28,
+      "z": 87
+     },
+     {
+      "k": 5,
+      "state": "cut",
+      "built": false,
+      "x": -28,
+      "z": 87
+     },
+     {
+      "k": 6,
+      "state": "cut",
+      "built": false,
+      "x": -74,
+      "z": 53
+     },
+     {
+      "k": 7,
+      "state": "cut",
+      "built": false,
+      "x": -91,
+      "z": 0
+     },
+     {
+      "k": 8,
+      "state": "cut",
+      "built": false,
+      "x": -74,
+      "z": -53
+     },
+     {
+      "k": 9,
+      "state": "cut",
+      "built": false,
+      "x": -28,
+      "z": -87
+     }
+    ],
+    "cutK": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "ready": false,
+    "heart": {
+     "move": "idle",
+     "cursed": true
+    },
+    "cut": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand on the room's floor, outside the coils, inside the wall, facing the root",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 19.8,
+     "y": -16,
+     "z": -3.4
+    }
+   }
+  },
+  {
+   "what": "gate: its first part is the coils (Blade)",
+   "ok": true,
+   "got": {
+    "id": "coils",
+    "name": "coils",
+    "bite": {
+     "blade": 1,
+     "spell": 0.18,
+     "great": 0.5,
+     "thorns": 0.18
+    },
+    "how": "blade",
+    "hp": 0,
+    "max": 2700,
+    "shown": true
+   }
+  },
+  {
+   "what": "gate: won by the careful player on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "parts": [
+     "spokes",
+     "heart"
+    ]
+   }
+  },
+  {
+   "what": "gate won: the three parts were cut in order (coils, then spokes, then heart), each drawn cut on the model",
+   "ok": true,
+   "got": {
+    "parts": [
+     "spokes",
+     "heart"
+    ],
+    "cuts": [
+     "coils",
+     "spokes"
+    ]
+   }
+  },
+  {
+   "what": "gate won: the lore's end played: \"Kore cuts the last thread\", the door, Kore steps through and walks back out laughing, the root blazes gold",
+   "ok": true,
+   "got": {
+    "moves": [
+     "gnaw",
+     "idle",
+     "gnaw",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "attack",
+     "gnaw",
+     "gnaw",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "constrict",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "constrict",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "constrict",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "gnaw",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "constrict",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "constrict",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "door"
+    ],
+    "cursed": false
+   }
+  },
+  {
+   "what": "gate won: the Cold Heart cut loose and saved (G.coldHeartCut, Medium kept for the journey), 5 times cutEntity",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "coldHeart": "medium"
+    },
+    "deeds": 5
+   }
+  },
+  {
+   "what": "gate won: back where they stood when the fight began (in the room); the gate is not offered again",
+   "ok": true,
+   "got": {
+    "inRoom": true,
+    "ready": false
+   }
+  },
+  {
+   "what": "gate: the careful player at B20 on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "parts": [
+     "spokes",
+     "heart"
+    ],
+    "turns": 60
+   }
+  },
+  {
+   "what": "gate (Crazy): opened on Crazy",
+   "ok": true,
+   "got": {
+    "i": 0,
+    "setting": "crazy"
+   }
+  },
+  {
+   "what": "gate (Crazy, careless): lost",
+   "ok": true,
+   "got": "lost"
+  },
+  {
+   "what": "gate lost: they wake in the great hall (up the stair), light full; the Cold Heart still there; the gate offered again",
+   "ok": true,
+   "got": {
+    "rooms": [
+     true,
+     false
+    ],
+    "light": 100,
+    "ready": true
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The last gate · the Gnaw's Cold Heart, under the keep</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A"
+  },
+  {
+   "what": "encounter: walking far from the keep and everything, snarls come",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "tower": null,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none inside the ring wall (the towers' wraiths guard it)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "tower": null,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "tower": null,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the greatest altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlHeart",
+       "snarlHeart"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "tower": null,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "saved: towers 1 and 2 (saved) and 7 (lit) have no wraith; the others still do",
+   "ok": true,
+   "got": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "what": "saved: with the Cold Heart cut loose, the root burns gold (no curse), and no gate",
+   "ok": true,
+   "got": {
+    "cursed": false
+   }
+  }
+ ]
+}

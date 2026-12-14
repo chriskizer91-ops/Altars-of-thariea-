@@ -2,6 +2,7 @@
 // Read build.mjs's header for what it does. Reads the shared files and the older games' clones; writes nothing.
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -15,6 +16,10 @@ const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
 const { patchCloth } = await import(path.join(SHARED, 'cloth_patches.mjs'));
 const { patchPanel } = await import(path.join(SHARED, 'panel_patches.mjs'));
 const { heartPlugin } = await import(path.join(HERE, 'rules_plugin.mjs'));
+// step 4: the slim creatures (tools/heartisle/slim_creatures.py; the hare is left out of the page: heart_beasts.json)
+const CGEN = '/home/claude/work/heartisle/gen/creatures', KEEP_OUT = ['harvest/hare.data.js'];
+if (!fs.existsSync(path.join(CGEN, 'heartisle', 'heartroot.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); if (!m || KEEP_OUT.includes(m[1])) return null; const q = path.join(CGEN, m[1]); return fs.existsSync(q) ? q : null; };
 
 // Mirrormere's far-land reach (edges/farland.js makeMesh), repeated here
 const FARLAND_PATCHES = [['const [A, NR] = q, RMAX = 22000;', 'const [A, NR] = q, RMAX = o.rmax || 22000;      // Altars: the reach may be given (one third: 22 km / 3)']];
@@ -49,10 +54,13 @@ export const plugin = {
       for (const [from, to] of FARLAND_PATCHES) s = once(s, from, to, 'farland.js');
       return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
     });
-    b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), heartCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'js', resolveDir: path.dirname(a.path) } : undefined));
+    b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), heartCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));      // (as text: coven_chars.js runs them as scripts; 'js' here left window.makeMoonIo unmade, the page never ready: found by the browser check, wave 2)
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));      // (step 4: no creature models yet)
+    // step 4: the Heartisle's own creatures (ponies, swans, the Hearth Swan, the Heartfire's root under the Cold Heart), slim
+    // copies made by slim_creatures.py into /home/claude/work/heartisle/gen/creatures (made again if missing); every other
+    // creature's data stays out of the page
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });
     b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; the Heartisle's own is edges/farland_heartisle.js)
   },

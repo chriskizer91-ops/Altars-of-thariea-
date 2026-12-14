@@ -1,10 +1,10 @@
 {
- "when": "2026-12-14T19:37:40.302Z",
- "lessons": 36,
- "steps": 70,
- "fromHome": 18,
+ "when": "2026-12-14T20:31:24.179Z",
+ "lessons": 46,
+ "steps": 86,
+ "fromHome": 24,
  "fromMere": 6,
- "own": 12,
+ "own": 16,
  "checks": [
   {
    "name": "no two lessons share an id",

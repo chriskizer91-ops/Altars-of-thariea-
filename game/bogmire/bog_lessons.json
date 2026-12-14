@@ -331,6 +331,91 @@
    "fromMere": "mere:takeUnder"
   },
   {
+   "from": "beast"
+  },
+  {
+   "from": "thanks"
+  },
+  {
+   "from": "blade"
+  },
+  {
+   "from": "hurt"
+  },
+  {
+   "from": "fight"
+  },
+  {
+   "id": "bog:walker",
+   "title": "A pole-walker",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:walkerStart",
+   "_words": "new (step 4): Home Isle's Blight Wraith lesson's words for its threads (lessons.json 'wraith'), said of the pole-walker's three stilts (Eleven Altars: 'Cut the three stilts and it topples')",
+   "steps": [
+    {
+     "say": "A pole-walker stands on three stilts of thread: spells wear the stilt in front down until it frays.",
+     "point": "#ffFoes",
+     "done": "ev:fightMenu|ok|ev:fightEnd"
+    },
+    {
+     "say": "When a stilt frays (its bar says so), a Blade cut snaps it. On a whole stilt, Blade only glances. Cut all three and it topples.",
+     "point": "#ffFoes",
+     "done": "ev:stiltSnapped|ok|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "from": "bossPick"
+  },
+  {
+   "id": "bog:gate",
+   "title": "The Lantern Choir",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:gateStart",
+   "_words": "new (step 4): Mirrormere's Gate 1 lesson (mere:gate) for the fen's gate, which is one fight",
+   "steps": [
+    {
+     "say": "The fen's gate: the Lantern Choir, one fight. There is no running.",
+     "point": "#ffGate",
+     "done": "ok|ev:fightMenu"
+    }
+   ]
+  },
+  {
+   "id": "bog:choirParts",
+   "title": "Its three parts",
+   "staged": true,
+   "needs": "",
+   "trigger": "ev:choirStage",
+   "_words": "new (step 4): Mirrormere's mere:moonParts words for the Lantern Choir (Eleven Altars' choir.js: lamp-strings, spokes, heart; it hums)",
+   "steps": [
+    {
+     "say": "The Lantern Choir is cut loose in three parts: its lamp-strings with Blade, its spokes with spells, its heart only with a great ritual. Its bar says which part is in front.",
+     "point": "#ffFoes",
+     "done": "ok|ev:choirPart|ev:fightEnd"
+    },
+    {
+     "say": "Every few turns it hums: a ring of sound hits both witches. Keep your light up.",
+     "point": "#ffParty",
+     "done": "ok|ev:fightAct|ev:fightEnd"
+    }
+   ]
+  },
+  {
+   "id": "bog:choirLost",
+   "title": "Overwhelmed by the Choir",
+   "trigger": "ev:gateLost",
+   "_words": "Home Isle's wraithLost words, for the Choir",
+   "steps": [
+    {
+     "say": "They wake at a camp altar. The Choir waits over the black water: it can be met again once you have walked away and come back.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
    "id": "bog:greatLit",
    "title": "The great altar lit",
    "trigger": "ev:greatLit",

@@ -1,0 +1,161 @@
+{
+ "checks": [
+  {
+   "name": "phone: the page starts and runs its own loop",
+   "pass": true,
+   "got": {
+    "hud": true,
+    "touch": true,
+    "buttons": [
+     "Gear",
+     "Io",
+     "Talk",
+     "Dash",
+     "Jump",
+     "Cast",
+     "Starbolt"
+    ],
+    "frames": 38,
+    "cap": "30",
+    "on_ground": [
+     true,
+     true
+    ],
+    "level": 6,
+    "title": "Bogmire Fen \u00b7 Altars of Thariea"
+   }
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: no requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "phone: she arrives at level 6 (from Mirrormere)",
+   "pass": true,
+   "got": 6
+  },
+  {
+   "name": "phone: the title names the fen",
+   "pass": true,
+   "got": "Bogmire Fen \u00b7 Altars of Thariea"
+  },
+  {
+   "name": "laptop: the page starts and runs its own loop",
+   "pass": true,
+   "got": {
+    "hud": true,
+    "touch": false,
+    "buttons": [
+     "Gear",
+     "Io",
+     "Talk"
+    ],
+    "frames": 30,
+    "cap": "off",
+    "on_ground": [
+     true,
+     true
+    ],
+    "level": 6,
+    "title": "Bogmire Fen \u00b7 Altars of Thariea"
+   }
+  },
+  {
+   "name": "laptop: no page errors",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "laptop: no requests to the internet",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "laptop: she arrives at level 6 (from Mirrormere)",
+   "pass": true,
+   "got": 6
+  },
+  {
+   "name": "laptop: the title names the fen",
+   "pass": true,
+   "got": "Bogmire Fen \u00b7 Altars of Thariea"
+  },
+  {
+   "name": "10M View: loads with no errors",
+   "pass": true,
+   "got": {
+    "load_s": 18.4,
+    "start_view": {
+     "tris": 4472263,
+     "calls": 202
+    },
+    "errors": [],
+    "requests": []
+   }
+  }
+ ],
+ "passed": 11,
+ "of": 11,
+ "runs": {
+  "phone": {
+   "load_s": 17.7,
+   "hud": true,
+   "touch": true,
+   "buttons": [
+    "Gear",
+    "Io",
+    "Talk",
+    "Dash",
+    "Jump",
+    "Cast",
+    "Starbolt"
+   ],
+   "frames": 38,
+   "cap": "30",
+   "on_ground": [
+    true,
+    true
+   ],
+   "level": 6,
+   "title": "Bogmire Fen \u00b7 Altars of Thariea",
+   "errors": [],
+   "requests": []
+  },
+  "laptop": {
+   "load_s": 21.6,
+   "hud": true,
+   "touch": false,
+   "buttons": [
+    "Gear",
+    "Io",
+    "Talk"
+   ],
+   "frames": 30,
+   "cap": "off",
+   "on_ground": [
+    true,
+    true
+   ],
+   "level": 6,
+   "title": "Bogmire Fen \u00b7 Altars of Thariea",
+   "errors": [],
+   "requests": []
+  },
+  "ultra": {
+   "load_s": 18.4,
+   "start_view": {
+    "tris": 4472263,
+    "calls": 202
+   },
+   "errors": [],
+   "requests": []
+  }
+ },
+ "when": "2026-12-14 21:09"
+}

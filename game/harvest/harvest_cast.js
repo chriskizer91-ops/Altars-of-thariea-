@@ -157,6 +157,7 @@ export class HarvestCast {
       for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
       if (id === 'silverleafSalve') this.salve(w, form);
       if (id === 'moonflowerGarden') this.garden(w, form);
+      if (this.beasts) this.beasts.castOther(id, w);      // (step 4, as Mirrormere's: a heal lifts her light, Bramble Cradle's thorns in the world)
       chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
     }
     if (A.kind !== 'field') w.yaw = S.camYaw;
@@ -195,6 +196,8 @@ export class HarvestCast {
     const end = aim || (() => { const e = c0.clone().addScaledVector(fwd, BLADES.reach); for (let k = 1; k <= 22; k++) { const q = c0.clone().addScaledVector(fwd, BLADES.reach * k / 22); if (q.y < Math.max(W.h(q.x, q.z), W.wlAt(q.x, q.z)) + 0.2) return q; } return e; })();
     this.fx.push({ kind: 'blades', w, list, t: 0, end, n });
     chime(784, 1.0, 0.04); chime(988, 1.2, 0.035);
+    // step 4 (as Mirrormere's): at a cursed animal, the spell is one hit shared by its blades, landing with the last blade
+    if (tgt && tgt.sp && this.beasts) setTimeout(() => { if (tgt.cursed) this.beasts.hitBy(tgt, { owner: w, spell: 'crescentBlades', share: 1 }); }, (BLADES.hold + n * BLADES.gap) * 1000);
   }
   moonCut(w, fwd, c1 = CUT.c1) {
     const P = this.p, mesh = crescentWave(c1, CUT.c2); P.scene.add(mesh);
@@ -202,6 +205,7 @@ export class HarvestCast {
     mesh.position.copy(from); mesh.lookAt(from.clone().add(fwd)); mesh.rotateZ(-0.9);
     this.fx.push({ kind: 'cut', mesh, from, f: fwd.clone(), t: 0 });
     chime(659, 0.8, 0.04);
+    if (this.beasts) this.beasts.cutWave(w, fwd, c1 === CUT.c1 ? 'crescentCut' : 'moonsteel');      // (step 4, as Mirrormere's: every cursed animal in front of her, within reach)
   }
   // Silverleaf Salve: silver leaves drift down round her; full form: a second, wider ring and twice the leaves
   salve(w, form) {

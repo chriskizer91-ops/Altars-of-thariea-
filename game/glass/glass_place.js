@@ -67,7 +67,11 @@ export function glassPlace(data) {
       BM[o + 1] = 0; BM[o + 2] = 0; BM[o + 3] = Math.max(steep, w.mesa * 0.8) * 255;
       BM2[o + 3] = Math.min(1, w.desert + w.sand) * 255; BM2[o + 1] = g * 255; BM2[o] = 0;
     },
-    terrain: { ...EAG.terrain, uniforms: { ...EAG.terrain.uniforms, uBurn: { value: new THREE.Vector3(BURN.x, BURN.z, BURN.r) }, uWind: { value: new THREE.Vector2(WIND_DIR[0], WIND_DIR[1]) } } },
+    // (the browser check, Dec 14: Eleven Altars' glass terrain names its ripples' direction uWind, a vec2, and this game's
+    // shared ground shader already has a uWind, the meadow's wind, a vec4 (ea_patches.mjs): two of one name stop the ground
+    // compiling, so the desert's own is called uRipple here; the picture is the same)
+    terrain: { ...EAG.terrain, decl: EAG.terrain.decl.replace('uniform vec2 uWind;', 'uniform vec2 uRipple;'), glsl: EAG.terrain.glsl.replace(/uWind/g, 'uRipple'),
+      uniforms: { uGround: EAG.terrain.uniforms.uGround, uBurn: { value: new THREE.Vector3(BURN.x, BURN.z, BURN.r) }, uRipple: { value: new THREE.Vector2(WIND_DIR[0], WIND_DIR[1]) } } },
     scatter: (world, Kd, R, f) => glassScatter(world, Kd, R, f, { glassAt, duneAt, wind: WIND_DIR, burn: (x, z) => 1.5 * (1 - smooth(BURN.r * 0.9, BURN.r * 1.5, Math.hypot(x - BURN.x, z - BURN.z))) }),
     // the start is set by the places (glass_marks.js: where Noi's ship lands, at the caravan town's ruin); this is only
     // the region kit's own pick until then (its dry start, a third as far round)

@@ -1,5 +1,5 @@
 {
- "_about": "The Glass Desert, step 3 (Dec 14, 2026): its own numbers for growing, laid over the shared table game/shared/rules/levels.json when its page is built (tools/glass/rules_plugin.mjs), as Mirrormere's mere_levels.json is. The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': every level from 4 to 19 must have a bar for the shared rules to count XP (altar_rules.js xpFor), so the lands not built yet are filled in here with PLACEHOLDERS (see '_placeholders'): a level given by a great altar has no bar (0); a two-level land's second level is 200, Mirrormere's one bar. '19': the Glass Desert's own bar, level 18 to 19 (a PROPOSAL, '_glass'). 'barStop' 19: here the bar stops at 19 until the great altar at the dry oasis is lit. 'greatAltars.glass': what it asks (level 19: nineteen dark candle holders, Christopher's rule 'each level requires a candle'; the Rite of the Glass; 'hourglass': the great Gnaw, step 4, false here, one switch, as Mirrormere's falseMoon) and what lighting it gives (level 20, the Heartisle's level). 'candleAuto': where the game stands candles for you at levels 18, 19 and 20 (clusters of 3, and of 2 where a 3 does not fit the count).",
+ "_about": "The Glass Desert, step 3 (Dec 14, 2026): its own numbers for growing, laid over the shared table game/shared/rules/levels.json when its page is built (tools/glass/rules_plugin.mjs), as Mirrormere's mere_levels.json is. The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': every level from 4 to 19 must have a bar for the shared rules to count XP (altar_rules.js xpFor), so the lands not built yet are filled in here with PLACEHOLDERS (see '_placeholders'): a level given by a great altar has no bar (0); a two-level land's second level is 200, Mirrormere's one bar. '19': the Glass Desert's own bar, level 18 to 19 (a PROPOSAL, '_glass'). 'barStop' 19: here the bar stops at 19 until the great altar at the dry oasis is lit. 'greatAltars.glass': what it asks (level 19: nineteen dark candle holders, Christopher's rule 'each level requires a candle'; the Rite of the Glass; 'hourglass': the great Gnaw, step 4: on since Dec 14, one switch, as Mirrormere's falseMoon) and what lighting it gives (level 20, the Heartisle's level). 'candleAuto': where the game stands candles for you at levels 18, 19 and 20 (clusters of 3, and of 2 where a 3 does not fit the count).",
  "land": "glass",
  "bars": {
   "4": 0,
@@ -30,9 +30,9 @@
      "glass"
     ],
     "shrines": [],
-    "hourglass": false,
+    "hourglass": true,
     "_rites": "The Rite of the Glass (Eleven Altars' lore: measure exactly nine minutes with a seven-minute and a four-minute glass), as Mirrormere's asks for the Rite of the Still Mere.",
-    "_hourglass": "Step 4: the Hourglass, the desert's great Gnaw, cut loose first. False until step 4 (one switch, as Mirrormere's falseMoon)."
+    "_hourglass": "Step 4 (Dec 14): the Hourglass, the desert's great Gnaw, must be cut loose first (one switch, as Mirrormere's falseMoon): on."
    },
    "holders": 19,
    "gives": {

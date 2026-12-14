@@ -72,6 +72,7 @@ export class HeartLessons extends IsleLessons {
       case 'diving': return C.diving();
       case 'notUnder': return !C.diving() && C.sink() < 0.05 && !C.dive.under;
       case 'riteDone': return (s.rites || []).includes('tenroots');
+      case 'anyWraithCut': return !!(G.fight && G.fight.cutK.size) || (G.savedWraiths || []).length > 0;      // (step 4: a tower's Blight Wraith cut loose)
       case 'anyTowerLit': return !!(C.rite && C.rite.litCount() > 0);
       case 'nearTower': return !!(n && n.what === 'rite');
       case 'nearStair': return !!(n && n.what === 'stair');

@@ -58,3 +58,41 @@
   places.py, growth.py (laptop and phone), as Bogmire's.
 - Dec 14: (wording) the rite that teaches Vinecall on Home Isle is the Alderroot shrine (rules id 'graft'); hw_finds.json's
   archNoVine line says "the Alderroot Rite, on Home Isle". The step 3 rules note above called it "the Rite of the Grafts".
+- Dec 14 (wave 2): a second helper started: (A) the browser check of steps 1 to 3 (a test browser is here now:
+  /usr/bin/google-chrome, software WebGL2; every run under flock /home/claude/work/browser/chrome.lock), then (B) step 4.
+- Dec 14 (wave 2, step 4, the rules side, DONE): game/heartwood/fight_core.js (Mirrormere's fight rules copied, with three
+  marked Heartwood additions: Bellringer (a spell that hits a Gnaw lands 15% more as a blade's work), Rootbound Return (a
+  fallen witch gets up at 30%), Oakheart (blows on a witch who is not acting are cut by 20%)); game/heartwood/hw_fights.json
+  (foes snarlHeart 380/17, rotwarden 840/25 with blades 1 and spells 0.35, the Knell in three parts 1260/1140/960 from
+  EA's 420:380:320; the gate is the Knell alone; Easy/Medium/Hard/Crazy numbers; encounters; stage; tolls); the foes'
+  rules rows in hw_tables.json 'foes' (and the animals' rows, EA curse, guard 2, ward 3); testers (tests/heartwood/
+  testers.js, playtest.mjs, playtest_report.mjs: Bogmire's copied; kits A8, L9, L9best); targets docs/balance/
+  heartwood-targets.json (Bogmire's; crazy-best wants +5 in 100, not +10: the wood's finds add little in a fight).
+  `node tests/heartwood/playtest.mjs --check`: 142 of 142 met; report docs/balance/heartwood.md and heartwood.json.
+  NEXT: the page side (slim creatures in plugin.mjs, hw_beasts.js, hw_stage.js, hw_fight.js, lessons, knell switch).
+- Dec 14 (wave 2, browser): first Laptop picture taken (tests/heartwood/look.py): loads in 30 s, no page errors, the
+  witches stand on grass by grey cliffs; the start view looks at a cliff, not at a lake or the giant trees (to look at).
+- Dec 14 (wave 2, step 4, the page side, DONE in code; browser pictures queued):
+  - game/heartwood/hw_beasts.json + hw_beasts.js (Bogmire's bog_beasts.js copied as HeartBeasts): EA's creatures2/heartwood
+    animals (deer herds, badgers, sapwights, the calm four) and the Elder Hart near the bell (curse 900, never fought,
+    calmed: 3 deeds and EA's kneel line). Each toll of the Knell re-curses animals within 80 m by 35% and the Hart winds
+    up at the nearest witch within 90 m. Kept on their side of the ring of the oldest trees (ring.fence). Freed when the
+    great altar is lit (hw_growth.js lightGreat: beasts.freeAll).
+  - LEFT OUT for the page size (a call he can overrule): owls, boars, the old grey badger, martens; and in my build only,
+    game/shared/trees.js's THORN tree (the Heartwood plants none; a stub in tools/heartwood/plugin.mjs; 0.63 MB).
+    tools/heartwood/slim_creatures.py halves small animals' colour textures too. Page 26.1 MB (own pieces 4.87 MB).
+  - game/heartwood/hw_stage.js (bog_stage.js copied): the gate stage stands the witches 15 m from the bell on the side
+    they came from, facing it, turned in 15-degree steps until both stand on dry ground clear of the trunks.
+  - game/heartwood/hw_fight.js (bog_fight.js copied as HeartFight): random snarls in the wood (models snarls_heart, one
+    knot: handbell or candlestick), Rotwardens in and near the walled town (45%; spells only scratch it: Blade), none in
+    the ring, at the landing, or after the great altar. The Knell (EA knell.js) stands in its timbers and tolls by itself
+    (its own real-time fight never runs: wakeOk false); near the bell it asks the Hart be calmed first, then level 9,
+    then the "How hard?" card (capped by Journey.ceiling); staged fight in three parts (roots: Blade; wrap: spells;
+    heart: a great ritual); a win records bosses.knell and growth.knellCut, the bell is cut loose and never tolls again.
+  - hw_levels.json asks.knell: true (the great altar asks for the Knell first). hw_lessons.json: toll, hart, warden, gate,
+    knellParts, knellLost, and Home Isle's beast/thanks/blade/hurt/fight/bossPick.
+  - Checks: tests/heartwood/fight_page_test.mjs 52 of 52 (new); page_check.mjs 102 of 102 (now cuts the Knell before
+    lighting); lessons_test 8 of 8; rules_test 36 of 36; journey_test 14 of 14; land_check LAND OK; playtest --check
+    142 of 142. Browser: tests/heartwood/fights_page.py (new; laptop and phone), growth.py (now cuts the Knell first).
+  - NOT done: the Belfry Clapper and the bell's memory crystal as finds after the Knell; heals and Bramble Cradle do not
+    reach animals (as in Bogmire); EA's curse glow on the ground (uSpire) not wired.

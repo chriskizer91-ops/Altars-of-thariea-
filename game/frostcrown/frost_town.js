@@ -64,3 +64,12 @@ export function townCollide(world, p, r) {
     p.x = h.x + (lx * c + lz * s) * h.s; p.z = h.z + (-lx * s + lz * c) * h.s;
   }
 }
+// step 4: where the Rime Orrery falls when it is cut loose (21 m across its rings): in the street, past the last houses at
+// its uphill-left end (38 m along it from the town's middle), so it lies in the open snow and not over a house; the Hoarfrost
+// Bell lies by it, toward the town (frost_growth.js spotOf townOrrery). A call.
+export const FALL = { along: -38, bell: -26 };
+export function fallSpot(world, town, along = FALL.along) {
+  const a0 = world.ruins ? world.ruins.street : 0, ca = Math.cos(a0), sa = Math.sin(a0);
+  return { x: town.x + along * ca, z: town.z - along * sa };
+}
+

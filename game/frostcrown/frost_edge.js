@@ -118,7 +118,7 @@ export class FrostEdge {
   whiteout(cam) {
     const S = this.o.place.storm, { U, scene, world } = this.o; if (!S) return 0;
     if (this.open && this.open(cam.x, cam.z)) { this.stormT = 0; return 0; }
-    const e = Math.min(world.edgeD(cam.x, cam.z), this.reg ? this.reg.dist(cam.x, cam.z) : 1), t = sm(S.from, S.to, e) * (1 - this.hold);
+    const e = Math.min(world.edgeD(cam.x, cam.z), this.reg ? this.reg.dist(cam.x, cam.z) : 1), t = Math.min(sm(S.from, S.to, e) * (1 - this.hold), this.capT ?? 1);      // (step 4: capT, held thin while a fight is staged: frost_fight.js thin)
     this.stormT = t; if (t <= 0) return 0;
     const thick = this.o.quality === 'phone' ? WHITEOUT.thickPhone : S.thick;
     U.uFogDensity.value *= 1 + thick * t; if (scene.fog) scene.fog.density *= 1 + thick * t;

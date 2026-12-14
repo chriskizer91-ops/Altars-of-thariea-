@@ -20,8 +20,9 @@
   {
    "gear": "antlerBangle",
    "at": "crown",
+   "after": "bareCrown",
    "level": 10,
-   "why": "the catalog: 'Northwood: dropped by the Bare Crown'. The Bare Crown is step 4; until then the bangle lies where it will fall, in the ring of the oldest pines (a PROPOSAL: step 4 should give it when the Crown falls instead)"
+   "why": "the catalog: 'Northwood: dropped by the Bare Crown'. The Bare Crown is step 4; until then the bangle lies where it will fall, in the ring of the oldest pines (step 4: 'after: bareCrown': it lies there, and glimmers, only once the Crown is cut loose, where it fell)"
   }
  ],
  "pieces": [],

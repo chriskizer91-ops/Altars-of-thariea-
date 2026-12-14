@@ -9,9 +9,10 @@
   },
   "roomRoot": {
    "from": "room",
-   "dx": 2.4,
-   "dz": 1.2,
-   "room": true
+   "dx": 8,
+   "dz": 4,
+   "room": true,
+   "_why": "step 4: moved out from the root (it was 2.4 m), to lie outside the Cold Heart's coils (6.6 m out)"
   },
   "towerFoot0": {
    "from": "tower0",
@@ -94,7 +95,7 @@
    {
     "at": "room",
     "name": "The root under the keep",
-    "r": 6,
+    "r": 11,
     "room": true,
     "say": "The room under the keep. The island's great root comes down through the stone."
    }

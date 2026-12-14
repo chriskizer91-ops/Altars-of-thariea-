@@ -1,0 +1,407 @@
+{
+ "_about": "Northwood's fight targets (Dec 14, PROPOSALS for Christopher to change), Mirrormere's kinds of target (docs/balance/mirrormere-targets.json) for Northwood's fights: the random ones (snarls in the dark between the trunks) and Gate 2 (the pine wolf pack, the lynx, then the Bare Crown, in a row, light carried over: won only if all three are). The brief: Easy nearly always won, Medium won by most careful players, Hard a real test, Crazy rarely won. 'worst' is the two witches' light together at its lowest point in a fight they win, as % down. Kits: A10 (arriving), N10 (the shortest way to the Bare Crown), N10best (everything, Owl's Eye learned). The Crazy aim is bosses.json's crazyGrowth for land 5 (about 1 in 9 careful best-kit players win). Checked by: node tests/northwood/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls (level 10): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's and Mirrormere's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A10",
+    "N10"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 10 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A10",
+    "N10"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 20 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A10",
+    "N10"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the wood gives: the card-follower and the careful player always win (no band: the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "N10best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins most of the time too (a snarl is cut with blades as well as spells).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A10"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "snarls-random",
+   "words": "The random tapper sometimes loses to three snarls on arrival.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A10"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.02
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A10"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "Gate 2 on Easy (all three fights in a row): the careful player always wins, at worst about 25 to 60% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    60
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "Gate 2 on Easy: the card-follower nearly always wins (at least 19 in 20), at worst about 25 to 70% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    25,
+    70
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "Gate 2 on Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "Gate 2 on Medium: the careful player wins at least 9 in 10, at worst about 45 to 75% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.9,
+   "worst": [
+    45,
+    75
+   ]
+  },
+  {
+   "id": "medium-cards",
+   "words": "Gate 2 on Medium: the card-follower wins at least about 3 in 4.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.75
+  },
+  {
+   "id": "medium-careless",
+   "words": "Gate 2 on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "N10"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "Gate 2 on Medium: the random tapper wins less than about 1 in 4.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "hard-careful",
+   "words": "Gate 2 on Hard: a real test. The careful player wins about half to 4 in 5 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "N10"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.45,
+   "winAtMost": 0.85
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least about 3 in 5; Owl's Eye sees through the Bare Crown's fading)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "N10best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.6
+  },
+  {
+   "id": "hard-cards",
+   "words": "Gate 2 on Hard: the card-follower wins at most about half the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "N10"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.55
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 2 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-best",
+   "words": "Gate 2 on Crazy, best kit: the careful player wins rarely, about 1 in 10 (5 to 20 in 100: bosses.json crazyGrowth line 5, 0.11).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "N10best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.05,
+   "winAtMost": 0.2
+  },
+  {
+   "id": "crazy-typical",
+   "words": "Gate 2 on Crazy, typical kit: the careful player wins under about 1 in 8.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "N10"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtMost": 0.12
+  },
+  {
+   "id": "crazy-cards",
+   "words": "Gate 2 on Crazy: the card-follower almost never wins.",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 2, every setting: the Blade masher never wins (the Bare Crown's knot and crown barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 2, every setting: the one-spell player and the runner never win (the legs and the crown barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 2, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "N10",
+    "N10best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 24
+  }
+ ]
+}

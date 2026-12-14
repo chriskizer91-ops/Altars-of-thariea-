@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:32:07.434Z",
+ "when": "2026-12-14T20:43:45.537Z",
  "pass": 44,
  "of": 44,
  "spots": {
@@ -146,11 +146,11 @@
  },
  "checks": [
   {
-   "name": "the land builds in node (3360 ms), 939x939 cells, 1466.6666666666665 m across",
+   "name": "the land builds in node (2722 ms), 939x939 cells, 1466.6666666666665 m across",
    "pass": true,
    "got": [
     1466.6666666666665,
-    3360
+    2722
    ],
    "want": "built"
   },

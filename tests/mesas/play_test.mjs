@@ -155,6 +155,10 @@ ok('Stonesong away from any wall says so in plain words', typeof open === 'strin
 
 // 7. the great altar lit: level 18, the wind eases, the end card, the ship to the Glass Desert
 standAt(g.x + 2.5, g.z + 2.5, g.y); await frames(4); n = growth.nearest();
+// (step 4: the great altar also asks the Third Sun beaten; this page test has no fights (they are checked in
+// fight_page_test.mjs), so first it is asked and refused, then the fight's own result is set as the fight sets it)
+ok('until the Third Sun is brought down, the great altar says so and cannot be lit', !growth.greatState().canLight && growth.greatState().missing.some(m => m.what === 'thirdSun'), growth.greatState().missing, 'thirdSun missing');
+growth.thirdSunCut = true; growth.bosses = { ...(growth.bosses || {}), thirdSun: 'medium' }; await frames(2); n = growth.nearest();
 ok('now the great altar can be lit', growth.greatState().canLight && growth.label(n) === 'Light the great altar', [growth.greatState().missing, n && growth.label(n)], 'Light the great altar');
 await growth.lightGreat(); for (let i = 0; i < 40; i++) await frames(2);
 ok('lit: level 18, the great altar marked lit', st().level === 18 && st().great.mesas, [st().level, st().great.mesas], 18);

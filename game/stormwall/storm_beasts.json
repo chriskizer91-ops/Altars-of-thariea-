@@ -1,0 +1,260 @@
+{
+ "_about": "The Stormwall, step 4 (Dec 14, 2026, wave 2): the coast's animals, calmed in real time, never killed (storm_beasts.js). Eleven Altars' own chapter code moves them unchanged (game/src/chapter/beasts.js: they see a witch, chase and lunge or dive; calmed, each plays its change, its thank-you and goes back to its wild life). The creatures session's own Stormwall models (Eleven Altars' creatures2/stormwall): gull, puffin, sea eagle, grey seal, shore crab, cliff goat, and Horncliff the great ram. Numbers are Harvest Downs' (harvest_beasts.json) unless they say otherwise; every kind's numbers are PROPOSALS.",
+ "keys": [
+  "gull",
+  "puffin",
+  "seaeagle",
+  "seal",
+  "crab",
+  "cliffgoat",
+  "horncliff"
+ ],
+ "kinds": {
+  "gull": {
+   "name": "gull",
+   "R": 0.15,
+   "L": 0.3,
+   "top": 0.3,
+   "walk": 1.5,
+   "run": 8,
+   "sight": 30,
+   "fov": 3.4,
+   "reach": 4.5,
+   "windup": 0.4,
+   "dash": 13,
+   "dashT": 0.4,
+   "dmg": 7,
+   "curse": 45,
+   "ground": "fly"
+  },
+  "puffin": {
+   "name": "puffin",
+   "R": 0.1,
+   "L": 0.2,
+   "top": 0.2,
+   "walk": 1.2,
+   "run": 9,
+   "sight": 24,
+   "fov": 3.4,
+   "reach": 4,
+   "windup": 0.35,
+   "dash": 12,
+   "dashT": 0.35,
+   "dmg": 5,
+   "curse": 30,
+   "ground": "fly"
+  },
+  "seaeagle": {
+   "name": "sea eagle",
+   "R": 0.3,
+   "L": 0.6,
+   "top": 0.6,
+   "walk": 2,
+   "run": 10,
+   "sight": 50,
+   "fov": 3.4,
+   "reach": 6,
+   "windup": 0.6,
+   "dash": 16,
+   "dashT": 0.5,
+   "dmg": 13,
+   "curse": 90,
+   "ground": "fly"
+  },
+  "seal": {
+   "name": "grey seal",
+   "R": 0.4,
+   "L": 1.0,
+   "top": 0.5,
+   "walk": 1.0,
+   "run": 4,
+   "sight": 22,
+   "fov": 2.6,
+   "reach": 2.2,
+   "windup": 0.5,
+   "dash": 8,
+   "dashT": 0.3,
+   "dmg": 11,
+   "curse": 110,
+   "ground": "shore"
+  },
+  "crab": {
+   "name": "shore crab",
+   "R": 0.12,
+   "L": 0.12,
+   "top": 0.06,
+   "walk": 1.0,
+   "run": 4,
+   "sight": 12,
+   "fov": 3.0,
+   "reach": 1.2,
+   "windup": 0.3,
+   "dash": 6,
+   "dashT": 0.2,
+   "dmg": 4,
+   "curse": 20,
+   "ground": "shore"
+  },
+  "cliffgoat": {
+   "name": "cliff goat",
+   "R": 0.35,
+   "L": 0.8,
+   "top": 0.9,
+   "walk": 1.6,
+   "run": 8,
+   "sight": 32,
+   "fov": 2.4,
+   "reach": 2.8,
+   "windup": 0.5,
+   "dash": 13,
+   "dashT": 0.4,
+   "dmg": 14,
+   "curse": 80,
+   "ground": "land"
+  },
+  "horncliff": {
+   "name": "Horncliff, the great ram",
+   "great": true,
+   "R": 1.3,
+   "L": 2.6,
+   "top": 3.0,
+   "walk": 1.6,
+   "run": 6.5,
+   "sight": 50,
+   "fov": 3.0,
+   "reach": 5.5,
+   "windup": 0.85,
+   "dash": 10,
+   "dashT": 0.5,
+   "dmg": 22,
+   "curse": 900,
+   "ground": "land",
+   "leash": 40,
+   "freedLine": "Horncliff is himself again. He kneels on his forelegs and lowers his great horns, curled three times."
+  },
+  "_kinds": "the shape of Eleven Altars' KINDS (chapter/beasts.js). Curses match storm_tables.json foes. The seabirds fly (gulls dive, puffins whirr, the sea eagle stoops: the creatures session's catalog); seals and crabs keep to the shore and the shallows; goats to dry ground. Horncliff is the Stormwall's great beast: 'he rears and butts, and the cliff shakes. Never hurt: dodge, hold him, calm him' (the catalog); his butt as Stillwater's and the Chalk Mare's (22), his leash 40 m round his ledge (he has stood there a hundred years: 3-places.md). His thank-you line is the catalog's ('Kneels on his forelegs and lowers his great horns') with the lore's 'horns curl three times'."
+ },
+ "groups": {
+  "_groups": "where they live (storm_sites.js), from the places storm_layout.js finds. Every third group of a kind is not cursed (going about its wild life, as the catalog's 'wild' line), so the coast is not only cursed animals. A PROPOSAL.",
+  "gull": {
+   "at": [
+    "lighthouse",
+    "hamletSouth",
+    "hamletNorth",
+    "wreck",
+    "causewayLand"
+   ],
+   "each": 3,
+   "eachPhone": 2,
+   "off": 6,
+   "_": "gulls round the lighthouse and the coves (5-encounters: 'seabirds flying into the Wrecklight'); one flock at the causeway's landward end, where Noi sets them down"
+  },
+  "puffin": {
+   "at": [
+    "ledge"
+   ],
+   "each": 4,
+   "eachPhone": 2,
+   "off": 2.2,
+   "_": "on the puffin ledge (only a glide reaches it)"
+  },
+  "seaeagle": {
+   "at": [
+    "great",
+    "cave"
+   ],
+   "each": 1,
+   "eachPhone": 1,
+   "off": 0,
+   "_": "on the sea stack (the catalog: 'on a sea stack, watching the water') and over the south cove's west cliffs"
+  },
+  "seal": {
+   "at": [
+    "wreck",
+    "hamletNorth"
+   ],
+   "each": 2,
+   "eachPhone": 1,
+   "off": 4,
+   "_": "on the rocks of the south cove's shallows by the wreck, and the north cove's shore"
+  },
+  "crab": {
+   "at": [
+    "hamletSouth",
+    "hamletNorth"
+   ],
+   "each": 3,
+   "eachPhone": 2,
+   "off": 3,
+   "_": "across the coves' shingle by the hamlets"
+  },
+  "cliffgoat": {
+   "at": [
+    "road1",
+    "road2",
+    "horncliffNear"
+   ],
+   "each": 2,
+   "eachPhone": 1,
+   "off": 5,
+   "_": "on the cliff road (the catalog: 'it butts from above on the cliff road') and near Horncliff's ledge"
+  }
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "horncliff": {
+  "xpTimes": 3,
+  "near": 90,
+  "_": "A PROPOSAL: Horncliff is calmed in the world, never fought in a staged fight (Christopher's brief, as Stillwater and the Chalk Mare). Calming him is worth three calmBeast deeds. The catalog's freed Horncliff ('Io's spirit: he charges and knocks the Gnaw off their feet') is not built here: no spirit summons exist in the game yet (a question for Christopher)."
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

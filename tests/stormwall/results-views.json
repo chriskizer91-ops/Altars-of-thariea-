@@ -1,0 +1,262 @@
+{
+ "views": [
+  {
+   "name": "The lighthouse",
+   "file": "01-the-lighthouse.jpg",
+   "camera": [
+    -15.4,
+    15.5,
+    584.5
+   ],
+   "tris": 1665668,
+   "calls": 186
+  },
+  {
+   "name": "The broken causeway",
+   "file": "02-the-broken-causeway.jpg",
+   "camera": [
+    -12.5,
+    11,
+    557.6
+   ],
+   "tris": 1701106,
+   "calls": 184
+  },
+  {
+   "name": "The south cove hamlet",
+   "file": "03-the-south-cove-hamlet.jpg",
+   "camera": [
+    -53.5,
+    12.2,
+    476.1
+   ],
+   "tris": 597100,
+   "calls": 87
+  },
+  {
+   "name": "The north cove hamlet",
+   "file": "04-the-north-cove-hamlet.jpg",
+   "camera": [
+    -35.5,
+    25.8,
+    -298.9
+   ],
+   "tris": 607421,
+   "calls": 71
+  },
+  {
+   "name": "The wreck on the rocks",
+   "file": "05-the-wreck-on-the-rocks.jpg",
+   "camera": [
+    -34.8,
+    11,
+    497.9
+   ],
+   "tris": 445758,
+   "calls": 85
+  },
+  {
+   "name": "The sea cave",
+   "file": "06-the-sea-cave.jpg",
+   "camera": [
+    -118.8,
+    11,
+    559.9
+   ],
+   "tris": 267141,
+   "calls": 72
+  },
+  {
+   "name": "The cliff road",
+   "file": "07-the-cliff-road.jpg",
+   "camera": [
+    242.2,
+    115.4,
+    266.9
+   ],
+   "tris": 620764,
+   "calls": 85
+  },
+  {
+   "name": "The puffin ledge",
+   "file": "08-the-puffin-ledge.jpg",
+   "camera": [
+    228.2,
+    78.0,
+    304.9
+   ],
+   "tris": 356650,
+   "calls": 81
+  },
+  {
+   "name": "The sea stack",
+   "file": "09-the-sea-stack.jpg",
+   "camera": [
+    -66.4,
+    37,
+    -351.9
+   ],
+   "tris": 339872,
+   "calls": 60
+  },
+  {
+   "name": "Horncliff's ledge",
+   "file": "10-horncliff-s-ledge.jpg",
+   "camera": [
+    -73.4,
+    261.4,
+    -621.5
+   ],
+   "tris": 1087926,
+   "calls": 37
+  },
+  {
+   "name": "lighthouse from below",
+   "file": "11-lighthouse-from-below.jpg",
+   "camera": [
+    -13.3,
+    17.5,
+    587.5
+   ],
+   "tris": 1674442,
+   "calls": 199
+  },
+  {
+   "name": "lighthouse roof and the lens",
+   "file": "12-lighthouse-roof-and-the-lens.jpg",
+   "camera": [
+    -24.0,
+    33.5,
+    571.8
+   ],
+   "tris": 1712560,
+   "calls": 195
+  },
+  {
+   "name": "the Wrecklight spot (step 4)",
+   "file": "13-the-wrecklight-spot--step-4.jpg",
+   "camera": [
+    -20.1,
+    35.7,
+    577.6
+   ],
+   "tris": 1708480,
+   "calls": 198
+  },
+  {
+   "name": "sea stack and great altar",
+   "file": "14-sea-stack-and-great-altar.jpg",
+   "camera": [
+    -56.5,
+    41,
+    -337.4
+   ],
+   "tris": 305253,
+   "calls": 60
+  },
+  {
+   "name": "great altar close",
+   "file": "15-great-altar-close.jpg",
+   "camera": [
+    -74.0,
+    32,
+    -363.0
+   ],
+   "tris": 349912,
+   "calls": 60
+  },
+  {
+   "name": "causeway at low tide",
+   "file": "16-causeway-at-low-tide.jpg",
+   "camera": [
+    7.3,
+    17,
+    560.0
+   ],
+   "tris": 1696594,
+   "calls": 188
+  },
+  {
+   "name": "puffin ledge and its sheer face",
+   "file": "17-puffin-ledge-and-its-sheer-face.jpg",
+   "camera": [
+    231.6,
+    74.0,
+    309.8
+   ],
+   "tris": 393974,
+   "calls": 84
+  },
+  {
+   "name": "camp altar stormwall-camp-1",
+   "file": "18-camp-altar-stormwall-camp-1.jpg",
+   "camera": [
+    -9.0,
+    19.8,
+    474.5
+   ],
+   "tris": 620466,
+   "calls": 91
+  },
+  {
+   "name": "camp altar stormwall-camp-2",
+   "file": "19-camp-altar-stormwall-camp-2.jpg",
+   "camera": [
+    59.1,
+    250.4,
+    -650.6
+   ],
+   "tris": 1090152,
+   "calls": 40
+  },
+  {
+   "name": "camp altar stormwall-camp-3",
+   "file": "20-camp-altar-stormwall-camp-3.jpg",
+   "camera": [
+    -344.9,
+    52.3,
+    -170.6
+   ],
+   "tris": 908184,
+   "calls": 48
+  },
+  {
+   "name": "the way out (north-west)",
+   "file": "21-the-way-out--north-west.jpg",
+   "camera": [
+    -226.5,
+    184.3,
+    -544.7
+   ],
+   "tris": 228548,
+   "calls": 34
+  },
+  {
+   "name": "the far land and the sea wall",
+   "file": "22-the-far-land-and-the-sea-wall.jpg",
+   "camera": [
+    379.5,
+    240,
+    325.5
+   ],
+   "tris": 315386,
+   "calls": 81
+  }
+ ],
+ "cost": {
+  "laptop_start": {
+   "tris": 1534880,
+   "calls": 131
+  },
+  "laptop_loop_fps": 0.0,
+  "phone_start": {
+   "tris": 1432467,
+   "calls": 113
+  }
+ },
+ "load_s": 14.6,
+ "errors": [],
+ "requests": [],
+ "phone_errors": [],
+ "when": "2026-12-14 22:05"
+}

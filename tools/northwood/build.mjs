@@ -1,4 +1,4 @@
-// Builds Northwood (Chapter V, "Midnight"), steps 1 to 3: one self-contained page, build/northwood.html (opens offline,
+// Builds Northwood (Chapter V, "Midnight"), steps 1 to 4: one self-contained page, build/northwood.html (opens offline,
 // nothing fetched).
 //   sh tools/home-isle/setup.sh                    (once: gets the shared work folder ready; read only here)
 //   python3 -I tools/northwood/cut_northwood.py    (only if the cut changes: writes game/northwood/north_data.js)
@@ -41,6 +41,19 @@ if (!fs.existsSync(NTEX)) execFileSync('python3', ['-I', path.join(REPO, 'tools'
 for (const f of ['candles_home.js', 'meadow_tex.js']) if (!fs.existsSync(path.join(WORK, 'gen', f))) throw new Error('the shared work folder lacks gen/' + f + ': run sh tools/home-isle/setup.sh');
 if (!fs.existsSync(path.join(LAND, 'north_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_northwood.py')], { stdio: 'inherit' });
 
+// Altars (Northwood, step 4): the creatures session's models for Northwood's animals, its snarls and the Bare Crown. Their
+// pictures are packed smaller once into Northwood's work folder (tools/northwood/slim_creatures.py, as Mirrormere's: the
+// models are not changed); every other creature file stays left out. The M7 data (Christopher's home-valley creatures,
+// m7data.js) is kept with only the two Northwood reuses: the pine wolf (the Thornhound, recoloured, thorns cut) and the
+// pine marten (the Wickstoat).
+const CGEN = path.join(NGEN, 'creatures');
+if (!fs.existsSync(path.join(CGEN, 'm7data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
+// Altars (Northwood, step 4): the page size. Northwood plants only Coven's firs and birches (north_place.js), so in this
+// build only the shared trees.js's oak and thorn shapes are the fir's (the same file twice is bundled once: about 1.7 MB
+// less). game/shared/trees.js is not changed; its oak and thorn kinds are made but never planted here.
+const TREE_SAME = /[\\/]game[\\/]shared[\\/]trees[\\/](oak|thorn)\.json$/;
+
 // Altars (Mirrormere): the far land's reach (edges/farland.js makeMesh), from the options it is given
 const FARLAND_PATCHES = [['const [A, NR] = q, RMAX = 22000;', 'const [A, NR] = q, RMAX = o.rmax || 22000;      // Altars (Mirrormere): the reach may be given (one third: 22 km / 3)']];
 // Altars (Mirrormere, step 3 stage B): Kore's cloth (Coven's jester_kit.js, its old cloth and Home Isle's new one,
@@ -79,7 +92,9 @@ const plugin = {
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), mereCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: Northwood's own, slim)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => ({ contents: fs.readFileSync(path.join(CGEN, 'm7data.js'), 'utf8'), loader: 'js' }));      // (step 4: only the Thornhound and the Wickstoat, slim)
+    b.onResolve({ filter: /^\.\/trees\/(oak|thorn)\.json$/ }, (a) => (a.resolveDir.split(path.sep).join('/').endsWith('game/shared') ? { path: path.join(SHARED, 'trees', 'fir.json') } : undefined));      // (step 4: TREE_SAME)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; Mirrormere's own is chapter/mirrormere/farland_data.js)
   },
 };

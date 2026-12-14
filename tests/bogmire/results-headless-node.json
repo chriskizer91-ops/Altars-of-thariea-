@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:35:02.849Z",
+ "when": "2026-12-14T20:28:56.159Z",
  "gotIt": [
   "bog:barStop:0",
   "bog:mire:0",
@@ -359,69 +359,69 @@
    "what": "done"
   },
   {
-   "t": 222.4,
+   "t": 222.1,
    "id": "bog:greatLit",
    "what": "start",
    "step": 0
   },
   {
-   "t": 222.4,
+   "t": 222.1,
    "id": "bog:greatLit",
    "what": "show",
    "step": 0,
    "words": "Your altar has grown to 10 places and 8 candles."
   },
   {
-   "t": 224,
+   "t": 223.7,
    "id": "bog:greatLit",
    "what": "step",
    "step": 1
   },
   {
-   "t": 224,
+   "t": 223.7,
    "id": "bog:greatLit",
    "what": "show",
    "step": 1,
    "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
   },
   {
-   "t": 225.5,
+   "t": 225.2,
    "id": "bog:greatLit",
    "what": "step",
    "step": 2
   },
   {
-   "t": 225.5,
+   "t": 225.2,
    "id": "bog:greatLit",
    "what": "done"
   },
   {
-   "t": 227.6,
+   "t": 227.2,
    "id": "bog:wayOut",
    "what": "start",
    "step": 0
   },
   {
-   "t": 227.6,
+   "t": 227.2,
    "id": "bog:wayOut",
    "what": "show",
    "step": 0,
    "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
   },
   {
-   "t": 229.2,
+   "t": 228.8,
    "id": "bog:wayOut",
    "what": "step",
    "step": 1
   },
   {
-   "t": 229.2,
+   "t": 228.8,
    "id": "bog:wayOut",
    "what": "done"
   }
  ],
- "frames": 7494,
- "seconds": 249.8,
+ "frames": 7488,
+ "seconds": 249.6,
  "summary": {
   "level": 8,
   "xp": 820,
@@ -790,7 +790,7 @@
   ],
   "eased": true,
   "left": true,
-  "played": 245.033333333322,
+  "played": 245.13333333332199,
   "saves": 25,
   "noSave": false,
   "loaded": null,
@@ -905,7 +905,7 @@
   "You carry Reedbreath from Mirrormere.",
   "The dark heart of the fen: a low island of black peat, and on it, dark, the great altar. +20 XP",
   "The dark heart. A low island of black peat, and on it the great altar, dark.",
-  "The great altar stands dark. It asks for level 7. 1 holder stands empty. Still to do: the Rite of the Rush-Lights.",
+  "The great altar stands dark. It asks for level 7. 1 holder stands empty. Still to do: the Rite of the Rush-Lights. The Lantern Choir must be cut loose first.",
   "The drowned stilt town: the houses slid off their rotten stilts into the black water, and the strange light still burns in their windows. +20 XP",
   "The ferry chain, rusted through, sagging into the channel. The ferry itself lies sunk at the near bank. +20 XP",
   "The eel weirs: stakes and wattle across the channel, the traps still set. +20 XP",
@@ -921,7 +921,7 @@
   "Seven rush-lights on poles of black bog oak, in a ring on the peat. Some flames stand; some hang dark.",
   "Featherfoot: mud and mire will bear you for a while. Across the black mire stand the peat cutters' huts.",
   "You learned Featherfoot, both of you, for good. Choose it beside the Cast button.",
-  "All 7 holders hold a candle. The great altar can be lit.",
+  "The great altar stands dark. The Lantern Choir must be cut loose first.",
   "Io casts Featherfoot (hers for good). For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.",
   "Featherfoot: the mire bears you like dry ground.",
   "Featherfoot fades. The ground is only ground again.",
@@ -1301,7 +1301,17 @@
    }
   },
   {
-   "name": "the great altar can be lit now (level 7 and the rite)",
+   "name": "the great altar asks for the Lantern Choir first (step 4)",
+   "pass": true,
+   "info": [
+    {
+     "what": "choir",
+     "line": "The Lantern Choir must be cut loose first."
+    }
+   ]
+  },
+  {
+   "name": "the great altar can be lit now (level 7, the rite, the Choir cut loose)",
    "pass": true,
    "info": []
   },
@@ -1328,10 +1338,10 @@
     "eased": true,
     "left": true,
     "at": [
-     -502.32,
-     -319.53
+     -502.49,
+     -319.91
     ],
-    "wall": -4.13
+    "wall": -4.47
    }
   },
   {
@@ -1382,63 +1392,63 @@
       "what": "done"
      },
      {
-      "t": 222.4,
+      "t": 222.1,
       "id": "bog:greatLit",
       "what": "start",
       "step": 0
      },
      {
-      "t": 222.4,
+      "t": 222.1,
       "id": "bog:greatLit",
       "what": "show",
       "step": 0,
       "words": "Your altar has grown to 10 places and 8 candles."
      },
      {
-      "t": 224,
+      "t": 223.7,
       "id": "bog:greatLit",
       "what": "step",
       "step": 1
      },
      {
-      "t": 224,
+      "t": 223.7,
       "id": "bog:greatLit",
       "what": "show",
       "step": 1,
       "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
      },
      {
-      "t": 225.5,
+      "t": 225.2,
       "id": "bog:greatLit",
       "what": "step",
       "step": 2
      },
      {
-      "t": 225.5,
+      "t": 225.2,
       "id": "bog:greatLit",
       "what": "done"
      },
      {
-      "t": 227.6,
+      "t": 227.2,
       "id": "bog:wayOut",
       "what": "start",
       "step": 0
      },
      {
-      "t": 227.6,
+      "t": 227.2,
       "id": "bog:wayOut",
       "what": "show",
       "step": 0,
       "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
      },
      {
-      "t": 229.2,
+      "t": 228.8,
       "id": "bog:wayOut",
       "what": "step",
       "step": 1
      },
      {
-      "t": 229.2,
+      "t": 228.8,
       "id": "bog:wayOut",
       "what": "done"
      }

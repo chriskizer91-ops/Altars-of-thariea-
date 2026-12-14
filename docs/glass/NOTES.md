@@ -34,3 +34,21 @@ spot chosen and marked. No 3D browser here (/opt/pw-browsers missing): node chec
   own 5.05 MB. Next: docs/glass/REPORT.md and the hand-back.
 - [hand-back] docs/glass/REPORT.md was refused by the tool here (a helper may not write report files); its words go in
   the hand-back to the coordinator instead. Steps 1 to 3 done; step 4 not started.
+- [wave 2, start] 20:07 UTC: wave-2 helper (brief /home/claude/work/prompt2-glass.txt): (A) browser check of steps 1-3 under the lock, then (B) step 4 (creatures and fights).
+- [wave 2, step 4 rules] 20:35 UTC: game/glass/fight_core.js (Mirrormere's, plus the desert's Turn: a husk or the Hourglass turns over instead of striking and the witches' bars run slow; Sandglass in a fight: ends the slow, holds off the next Turn, slows the foes' bars to a third for 6 s (9 with Starwise), then gathers 2 turns; Heat-Shimmer: the first blow misses), game/glass/glass_fights.json (made by /home/claude/work/glass/tools/make_fights.py, then tuned), foes in glass_tables.json. Testers: tests/glass/testers.js (+ Sandglass, + a new tester 'noSand'), tests/glass/playtest.mjs (kits A18, L19, L19rite, L19best), docs/balance/glass-targets.json (new kind 'moreThanTester': Sandglass must matter), report docs/balance/glass.md + glass.json: 152 of 152 targets met at 200 fights a cell. Finding: the careful player never picks Kore's Glasswind though it hits harder than Jest Sparks (its card's power 15 undersells it).
+- [wave 2, step 4 page] 20:50 UTC: the page side is written and wired: game/glass/glass_beasts.js + glass_beasts.json (the
+  desert's animals from Eleven Altars' creatures2/desert: fennecs, an oryx herd at the glass fields, vipers round the town,
+  glass scorpions round the Old Burn, two swarms of desert moths, two calm ones at the landing, Old Sounding in the open
+  dunes; Sandglass slows them all to a third; Old Sounding calmed only here, 3x calmBeast), game/glass/glass_fight.js
+  (random snarls 1-3 and hourglass husks; the Hourglass rises on the Burn's floor at level 19 after the Rite of the Glass;
+  "How hard?" card; one fight in three parts; Turn / Sandglass / Heat-Shimmer drawn and said), glass_stage.js (gateStage on
+  the Burn's floor), glass_play.js (&creatures, &fights, &encounters as Mirrormere's), 10 lessons added (6 Home Isle's,
+  4 new: Old Sounding, the husk, the Turn, the Hourglass), build.mjs (slim desert creatures 6.2 MB; m7data and the home
+  valley's four tree files left out, 3.4 MB). Page 22.8 MB. Node: fight_page_test 41/41, rules 58/58, land 44/44,
+  lessons 9/9 (36 lessons). Browser: smoke queued under the lock since 20:17 (long queue); fights_page.py next.
+- [wave 2, browser] 21:35 UTC: FIRST REAL BROWSER RUNS. Found and fixed: the ground shader never compiled (Eleven Altars'
+  glass terrain names its ripple direction uWind, a vec2; the shared ground shader already has uWind, a vec4) -> renamed
+  to uRipple in glass_place.js (same picture). smoke.py's card check was case-wrong ("CHAPTER X" is upper case) -> fixed.
+  smoke 9/9 (phone 18.6 s load, laptop 20.6 s, 10M view 3.9 M triangles, no errors, no requests). fights_page laptop
+  15/15 (random fight, How hard?, Not yet, Medium won by taps, Turn + Sandglass seen, altar no longer asks, Medium kept).
+  Finds on a fight's stage are now hidden during the fight (glass_growth.js). Pictures in docs/glass/pictures/.

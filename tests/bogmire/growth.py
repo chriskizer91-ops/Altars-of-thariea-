@@ -34,9 +34,9 @@ window.__B = {
   // hold W toward a spot for some seconds (for the mire's pace): metres a second
   pace(x, z, s) { const M = __M(), p = M.player, a = p.pos.clone(); M.S.noDraw = true; for (let t = 0; t < s; t += 1 / 30) { M.S.camYaw = Math.atan2(x - p.pos.x, z - p.pos.z); M.input.keys = { KeyW: true }; M.frame(1 / 30); }
     M.input.keys = {}; M.S.noDraw = false; return +(a.distanceTo(p.pos) / s).toFixed(2); },
-  press() { const b = document.getElementById('gAct'); if (!b || b.classList.contains('gone')) return null; const l = b.textContent; b.click(); return l; },
+  press() { const b = document.getElementById('gAct'); if (!b || b.classList.contains('gone')) return null; const l = [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(); b.click(); return l; },      // (wave 2: the label without the laptop's key hint, <small>E</small>)
   close() { for (const sel of ['#gv .gr-x', '#gb .gr-x', '.lv-done', '#gv button[data-a="done"]']) { const b = document.querySelector(sel); if (b && b.offsetParent) { b.click(); return sel; } } try { __M().growth.ui.setClose(); } catch (_) { } return 'setClose'; },
-  cast(id) { const M = __M(); M.cast.pick(id); const b = document.getElementById('bCast'); if (b) b.click(); },
+  cast(id) { const M = __M(); M.cast.pick(id); const b = document.getElementById('bCast'); if (b) b.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); },      // (wave 2: the Cast button answers a press (touchstart, mousedown), not a click)
   diving() { return __M().cast.diving(); },
   ringBest() { const l0 = __M().cast.rite.flames(); let best = null;
     for (let m = 0; m < 128; m++) { const l = l0.slice(); for (let k = 0; k < 7; k++) if (m >> k & 1) for (const j of [k - 1, k, k + 1]) l[(j + 7) % 7] = !l[(j + 7) % 7];
@@ -108,6 +108,10 @@ with Fen(SET, size, touch=PHONE, mobile=PHONE) as m:
         if f['id'] in B('() => __B.st().taken'): took.append(f['id'])
     C('every find is taken where it lies', len(took) == len(finds), {'took': took, 'of': [f['id'] for f in finds]})
     ga = next(c for c in sites if c['kind'] == 'great')
+    # (step 4, wave 2: the great altar asks for the Lantern Choir cut loose first; the fight is tests/bogmire/fights_page.py: here
+    # it is cut loose as the won gate would, at Medium)
+    C('the great altar asks for the Lantern Choir first', any(x['what'] == 'choir' for x in m.js("() => __M().growth.greatState().missing")), m.js("() => __M().growth.greatState().missing"))
+    m.js("() => { const G = __M().growth; G.choirCut = true; G.bosses = { ...(G.bosses || {}), choir: 'medium' }; }")
     B('() => __B.run(41, () => !__B.diving())'); B('([x, z]) => __B.put(x + 3, z + 3)', [ga['x'], ga['z']]); B('([x, z]) => __B.approach(x, z, 1.5)', [ga['x'], ga['z']])
     lab = B('() => __B.press()'); time.sleep(8); B('() => __B.run(2)'); m.shot('growth-%s-06-great.jpg' % SET); B('() => __B.close()'); B('() => __B.run(2)')
     s = B('() => __B.st()'); C('lighting the great altar gives level 8; the edge eases toward the Heartwood', s['level'] == 8 and s['great'].get('bogmire') and s['eased'], {'pressed': lab, **s})

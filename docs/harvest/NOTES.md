@@ -47,3 +47,40 @@ Write only in game/harvest/, tools/harvest/, tests/harvest/, docs/harvest/, /hom
   where a browser draws 3D (NOT RUN here: no such browser on Dec 14). Their page-side JavaScript was checked against the
   node play-through (scratch check_py_js.mjs): 20 spots found, the arrival, camp 1, the scales, level 12.
 - docs/harvest/REPORT.md: not written (the file write was refused for a helper); its text went to the coordinator in the hand-off.
+
+## Wave 2 (Dec 14, 2026): browser check of steps 1 to 3, and step 4 (creatures and fights)
+
+- Size first (the page was 25.8 MB): tools/harvest/slim_kits.py (the barn, ruined farmhouse, windmill and hedgerow
+  pictures: colour full size, the rest halved; 6.5 -> 4.2 MB), Northwood's place file cut to its one rule dryStops (its
+  far land and pine kit stay out), the shared trees' fir and thorn left out of this page's copy (Harvest plants only oaks
+  and birches), the M7 creatures stubbed. tools/harvest/slim_creatures.py: the Chalk Mare, crows, the mouse swarm, the
+  scarecrow, the Gleaner's sails and millstone, sickle and vane (6.4 -> 3.2 MB). All in tools/harvest/plugin.mjs (game/
+  shared/trees.js changed in memory only, each line found once). Page before creatures: 20.9 MB.
+- Lore calls (he can overrule): the Gleaner (great Gnaw, uncut field) is the boss that guards the great altar; the Chalk
+  Mare is the land's great beast, calmed not fought (5-encounters.md: "she rears and strikes and is never hurt: dodge,
+  hold her, calm her"). Left out of the page for size: hare, rook, goat, wild horse, boar, the single harvest mouse.
+- Fight rules done (node): game/harvest/fight_core.js (Mirrormere's, copied, + Jester's Luck and Second Wind read in
+  fights), harvest_fights.json (snarls of sickle and vane: plain; the scarecrow husk: Home Isle's thread rule, 3 legs of
+  thread; the Gleaner: three parts, threads/Blade, heart/spells, husk/great ritual, reaps every 3rd (Hard: 3rd, faster;
+  Crazy: 2nd) turn; one boss fight, not a gate of three), harvest_tables.json foes (+ crow, harvest mice, Chalk Mare),
+  rules_plugin OVERLAY foes. tests/harvest/testers.js, playtest.mjs, playtest_report.mjs; docs/balance/harvest-targets.json,
+  harvest.md, harvest.json: 136 of 136 targets met (200 fights a cell). Gleaner careful/card-follower wins of 200: Easy
+  200/200, Medium 200/200, Hard 167/141 (best kit 200/192), Crazy 12/0 (best kit 63/0).
+- Page side of step 4 done (Dec 14, 2026, evening): game/harvest/harvest_beasts.js + harvest_beasts.json (Mirrormere's
+  MereBeasts copied: crows in flocks over the stubble, every third flock already calm; swarms of harvest mice in the wheat
+  and corn, made ahead from creatures2's swarm; the Chalk Mare on her skyline at places.mare, great, leash 70, calmed in
+  the world for 3 calmings' XP; all animals set free when the great altar is lit); harvest_stage.js (mere_stage.js copied,
+  + gateStage: the stage laid in the uncut field, facing the great altar); harvest_fight.js (MereFight copied: random
+  snarl encounters; six scarecrow husks (four on Phone) standing in other fields, creeping toward her only while the
+  camera is off them, a fight when one reaches 6 m; the Gleaner standing in the uncut field, turning at level 12 within
+  40 m: "How hard?" Easy/Medium/Hard/Crazy capped by Journey.ceiling, recorded with Journey.beat; Not yet = it stands
+  still again). harvest_play.js wires both (in ?test only with &creatures / &fights); harvest_lessons.json: lessons for
+  the animals, Poppy Sleep, the Mare, the scarecrows, the scarecrow fight (staged), the Gleaner (waits, fight, lost);
+  harvest_levels.json asks.gleaner = true; harvest_growth.js: lighting the great altar frees the animals, quickLevel
+  counts the Gleaner beaten (tests only).
+- Calls he can overrule (page): all scarecrows fall when the Gleaner is cut loose or the great altar is lit; random
+  encounters are snarls only; Poppy Sleep calms a crow or a swarm at once (not the Mare); bar 12 left at 190 XP though
+  fights now add XP.
+- Checks (node): rules_test 50/50, play_test 85/85, land_node 80/80, fight_page_test (new) 43/43, playtest --check
+  136/136. Page 24.5 MB. Browser runs queued under the lock: fights_page.py laptop/phone (new), places.py laptop,
+  play.py laptop/phone (both now take the setting as an argument; play.py marks the Gleaner beaten before lighting).

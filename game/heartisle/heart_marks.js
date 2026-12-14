@@ -91,7 +91,7 @@ export class HeartMarks {
     }, 2101, {}, null);
     for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(G[q]);
     const inst = pieceInstance(G, M); grp.add(inst.grp);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.5, R.h, 12, 4).translate(0, R.h / 2, 0), new THREE.MeshStandardMaterial({ color: 0x2a2018, roughness: 1 })); grp.add(trunk);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.5, R.h, 12, 4).translate(0, R.h / 2, 0), new THREE.MeshStandardMaterial({ color: 0x2a2018, roughness: 1 })); trunk.name = 'trunk'; grp.add(trunk);      // (a stand-in: hidden once the Cold Heart, round the Heartfire's own root, is loaded: heart_fight.js)
     const steps = new THREE.Group(); for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.35, 0.8), stone.clone()); b.material.side = THREE.FrontSide; b.position.set(R.r - 1.4, 0.18 + i * 0.4, -2.4 + i * 0.75); steps.add(b); } grp.add(steps);
     grp.visible = false; this.scene.add(grp);
     let tris = 0; grp.traverse(o => { if (o.isMesh) tris += triCount(o.geometry) * (o.isInstancedMesh ? o.count : 1); });

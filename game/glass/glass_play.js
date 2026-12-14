@@ -10,7 +10,9 @@
 //   - no water: nothing to swim in, no view under it, no lake mirror; Kore's cloth needs no floor under a lake
 //   - Sandglass: while it holds, the wind's sand and dust, the storm's push and the hourglasses run at a third
 //     (cast.worldPace()); the witches do not slow
-//   - step 4's slots (beasts, fight) stay empty
+//   - step 4: the animals, cursed and calmed in real time (glass_beasts.js), staged fights with snarls and hourglass husks,
+//     and the gate: the Hourglass on the Old Burn's floor (glass_fight.js)
+//   ?creatures / ?fights / ?encounters   (with ?test) the animals / the fights / the random fights, as Mirrormere's page
 //   ?preset=phone|laptop|ultra   start at once on that setting (also #auto-phone etc., as play.js)
 //   ?grass=old                   the meadow's step 1 grass (twice the blades)
 //   ?gust=demo                   a gust every 20 seconds (also ISLE.gust() from the console)
@@ -43,6 +45,8 @@ import { GlassMarks } from './glass_marks.js';      // Altars (Glass Desert, ste
 import { GlassGrowth } from './glass_growth.js';      // Altars (Glass Desert, step 3): the growing
 import { GlassCast } from './glass_cast.js';          // Altars (Glass Desert, step 3): casting, the Rite of the Glass, Sandglass
 import { GlassLessons } from './glass_lessons.js';      // Altars (Glass Desert, step 3): the lessons
+import { GlassBeasts } from './glass_beasts.js';      // Altars (Glass Desert, step 4): the animals, cursed and calmed, and Old Sounding
+import { GlassFight } from './glass_fight.js';        // Altars (Glass Desert, step 4): staged fights (snarls, hourglass husks) and the gate (the Hourglass)
 import { Journey } from '../shared/journey.js';      // Altars (the journey): the chapter's title card
 
 const $ = s => document.querySelector(s);
@@ -136,7 +140,7 @@ async function start(preset) {
   }
   player = W.io; ally = W.kore; S.camYaw = world.SPAWN.yaw;
   // Altars (Glass Desert, step 3): growing: the arriving state, the one altar, the camp altars, the finds, the great altar,
-  // saving (glass_growth.js). The animals and the fights are step 4
+  // saving (glass_growth.js). The animals and the fights (step 4) come after the lessons
   await prog('Setting out the altars', 0.97);
   growth = new GlassGrowth({ scene, world, solids, marks, parts, camera, renderer, U, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
     pause: () => ISLE.pause(), resume: () => ISLE.resume() });
@@ -150,6 +154,21 @@ async function start(preset) {
   lessons = growth.lessons = new GlassLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Glass Desert, step 4): the animals (on for players; in the tests only with &creatures), as Mirrormere's page
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    beasts = growth.beasts = cast.beasts = new GlassBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Glass Desert, step 4): staged fights (snarls and hourglass husks at random) and the gate (the Hourglass); in the
+  // tests only with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    fight = growth.fight = new GlassFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -166,7 +185,7 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Glass Desert test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Glass Desert, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (Glass Desert, step 3): the growing switches

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:32:03.468Z",
+ "when": "2026-12-14T20:43:55.562Z",
  "pass": 58,
  "of": 58,
  "checks": [
@@ -32,7 +32,7 @@
    "want": 160
   },
   {
-   "name": "the great altar asks level 19 and the Rite of the Glass, 19 holders, gives level 20; the Hourglass switch is off until step 4",
+   "name": "the great altar asks level 19 and the Rite of the Glass, 19 holders, gives level 20; the Hourglass switch is on (step 4: it must be cut loose first)",
    "pass": true,
    "got": {
     "asks": {
@@ -41,9 +41,9 @@
       "glass"
      ],
      "shrines": [],
-     "hourglass": false,
+     "hourglass": true,
      "_rites": "The Rite of the Glass (Eleven Altars' lore: measure exactly nine minutes with a seven-minute and a four-minute glass), as Mirrormere's asks for the Rite of the Still Mere.",
-     "_hourglass": "Step 4: the Hourglass, the desert's great Gnaw, cut loose first. False until step 4 (one switch, as Mirrormere's falseMoon)."
+     "_hourglass": "Step 4 (Dec 14): the Hourglass, the desert's great Gnaw, must be cut loose first (one switch, as Mirrormere's falseMoon): on."
     },
     "holders": 19,
     "gives": {
@@ -322,7 +322,7 @@
    "want": "the rite"
   },
   {
-   "name": "with the rite done it can be lit (the Hourglass switch is off until step 4)",
+   "name": "with the rite done the rules let it be lit (the Hourglass is asked by the page: glass_growth.js greatState, checked in fight_page_test and the browser)",
    "pass": true,
    "got": [],
    "want": []
