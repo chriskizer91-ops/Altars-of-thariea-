@@ -1,0 +1,30 @@
+{
+ "18s": {
+  "io": [
+   120,
+   -38.1
+  ],
+  "kore": [
+   123.9,
+   -42.5
+  ],
+  "gap": 5.9,
+  "ioSwims": true,
+  "koreSwims": true
+ },
+ "24s": {
+  "io": [
+   96.9,
+   -26.5
+  ],
+  "kore": [
+   100.7,
+   -30.9
+  ],
+  "gap": 5.9,
+  "ioSwims": true,
+  "koreSwims": true
+ },
+ "errors": [],
+ "requests": []
+}

@@ -1,0 +1,159 @@
+{
+ "checks": [
+  {
+   "name": "?level=4: {\"level\": 4, \"xp\": 436, \"raised\": 0, \"taken\": 0}",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "xp": 436,
+    "set": {
+     "at": "home",
+     "level": 4,
+     "pieces": [
+      "brassCrescents",
+      "galaxyPot",
+      "potionBottle",
+      "briarCrowns",
+      "splinteredShards",
+      "lilacBlossom",
+      "dripCandles@0",
+      "candle@7"
+     ]
+    },
+    "raised": 0,
+    "taken": 0,
+    "great": {
+     "home": true
+    },
+    "noSave": "testing",
+    "eased": false
+   }
+  },
+  {
+   "name": "?level=5: {\"level\": 5, \"xp\": 620, \"raised\": 1, \"taken\": 1}",
+   "pass": true,
+   "got": {
+    "level": 5,
+    "xp": 620,
+    "set": {
+     "at": "mirrormere-camp-1",
+     "level": 5,
+     "pieces": [
+      "brassCrescents",
+      "galaxyPot",
+      "potionBottle",
+      "briarCrowns",
+      "splinteredShards",
+      "lilacBlossom",
+      "pearls",
+      "dripCandles@0",
+      "candlePair@7"
+     ]
+    },
+    "raised": 1,
+    "taken": 1,
+    "great": {
+     "home": true
+    },
+    "noSave": "testing",
+    "eased": false
+   }
+  },
+  {
+   "name": "?level=6: {\"level\": 6, \"xp\": 620, \"raised\": 1, \"taken\": 1}",
+   "pass": true,
+   "got": {
+    "level": 6,
+    "xp": 620,
+    "set": {
+     "at": "mirrormere",
+     "level": 6,
+     "pieces": [
+      "brassCrescents",
+      "galaxyPot",
+      "potionBottle",
+      "briarCrowns",
+      "splinteredShards",
+      "lilacBlossom",
+      "pearls",
+      "dripCandles@0",
+      "dripCandles@7"
+     ]
+    },
+    "raised": 1,
+    "taken": 1,
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "noSave": "testing",
+    "eased": true
+   }
+  },
+  {
+   "name": "?xp=500: {\"level\": 4, \"xp\": 500, \"raised\": 0, \"taken\": 0}",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "xp": 500,
+    "set": {
+     "at": "home",
+     "level": 4,
+     "pieces": [
+      "brassCrescents",
+      "galaxyPot",
+      "potionBottle",
+      "briarCrowns",
+      "splinteredShards",
+      "lilacBlossom",
+      "dripCandles@0",
+      "candle@7"
+     ]
+    },
+    "raised": 0,
+    "taken": 0,
+    "great": {
+     "home": true
+    },
+    "noSave": "testing",
+    "eased": false
+   }
+  },
+  {
+   "name": "?have=all: {\"level\": 4, \"xp\": 436, \"raised\": 7, \"taken\": 7}",
+   "pass": true,
+   "got": {
+    "level": 4,
+    "xp": 436,
+    "set": {
+     "at": "home",
+     "level": 4,
+     "pieces": [
+      "brassCrescents",
+      "galaxyPot",
+      "potionBottle",
+      "briarCrowns",
+      "splinteredShards",
+      "lilacBlossom",
+      "dripCandles@0",
+      "candle@7"
+     ]
+    },
+    "raised": 7,
+    "taken": 7,
+    "great": {
+     "home": true
+    },
+    "noSave": "testing",
+    "eased": false
+   }
+  },
+  {
+   "name": "0 page errors and 0 requests to the internet",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 6,
+ "of": 6
+}

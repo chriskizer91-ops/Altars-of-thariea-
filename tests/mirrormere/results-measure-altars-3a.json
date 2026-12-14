@@ -1,0 +1,348 @@
+{
+ "laptop": {
+  "start_asleep": {
+   "tris": 1883734,
+   "calls": 181
+  },
+  "start_without_camp_altars": {
+   "tris": 1879620,
+   "calls": 178
+  },
+  "start_camp_altars_add": 4114,
+  "errors_fresh": [],
+  "camp_rows": [
+   {
+    "tris": 2167194,
+    "calls": 226,
+    "site": "mirrormere-camp-1",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-1",
+    "setTris": 42910
+   },
+   {
+    "tris": 2094624,
+    "calls": 237,
+    "site": "mirrormere-camp-1",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-1",
+    "setTris": 42910
+   },
+   {
+    "tris": 2337472,
+    "calls": 180,
+    "site": "mirrormere-camp-2",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-2",
+    "setTris": 42910
+   },
+   {
+    "tris": 2585288,
+    "calls": 247,
+    "site": "mirrormere-camp-2",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-2",
+    "setTris": 42910
+   },
+   {
+    "tris": 2359917,
+    "calls": 178,
+    "site": "mirrormere-camp-3",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-3",
+    "setTris": 42910
+   },
+   {
+    "tris": 2585231,
+    "calls": 254,
+    "site": "mirrormere-camp-3",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-3",
+    "setTris": 42910
+   },
+   {
+    "tris": 2253651,
+    "calls": 172,
+    "site": "mirrormere-camp-4",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-4",
+    "setTris": 42910
+   },
+   {
+    "tris": 2485975,
+    "calls": 268,
+    "site": "mirrormere-camp-4",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-4",
+    "setTris": 42910
+   },
+   {
+    "tris": 2475832,
+    "calls": 219,
+    "site": "mirrormere-camp-5",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-5",
+    "setTris": 42910
+   },
+   {
+    "tris": 2096805,
+    "calls": 211,
+    "site": "mirrormere-camp-5",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-5",
+    "setTris": 42910
+   },
+   {
+    "tris": 2392057,
+    "calls": 177,
+    "site": "mirrormere-camp-6",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-6",
+    "setTris": 42910
+   },
+   {
+    "tris": 2703295,
+    "calls": 260,
+    "site": "mirrormere-camp-6",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-6",
+    "setTris": 42910
+   },
+   {
+    "tris": 2384613,
+    "calls": 185,
+    "site": "mirrormere-camp-7",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-7",
+    "setTris": 42910
+   },
+   {
+    "tris": 2594690,
+    "calls": 243,
+    "site": "mirrormere-camp-7",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-7",
+    "setTris": 42910
+   }
+  ],
+  "camp_heaviest": [
+   {
+    "tris": 2703295,
+    "calls": 260,
+    "site": "mirrormere-camp-6",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-6",
+    "setTris": 42910
+   },
+   {
+    "tris": 2594690,
+    "calls": 243,
+    "site": "mirrormere-camp-7",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-7",
+    "setTris": 42910
+   },
+   {
+    "tris": 2585288,
+    "calls": 247,
+    "site": "mirrormere-camp-2",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-2",
+    "setTris": 42910
+   }
+  ],
+  "camp_mean": 2394046,
+  "set_altar_tris": 42910,
+  "camp_altar_tris": 15148,
+  "altar_view_tris": 58108,
+  "errors_level5": [],
+  "great_rows": [
+   {
+    "tris": 1755922,
+    "calls": 263,
+    "view": "facing it from 9 m"
+   },
+   {
+    "tris": 1775844,
+    "calls": 198,
+    "view": "on the dais, looking out"
+   }
+  ],
+  "lit": true,
+  "great_candles_tris": 19730,
+  "errors_level6": [],
+  "when": "2026-12-13 18:15"
+ },
+ "phone": {
+  "start_asleep": {
+   "tris": 1677648,
+   "calls": 160
+  },
+  "start_without_camp_altars": {
+   "tris": 1677648,
+   "calls": 160
+  },
+  "start_camp_altars_add": 0,
+  "errors_fresh": [],
+  "camp_rows": [
+   {
+    "tris": 1711673,
+    "calls": 197,
+    "site": "mirrormere-camp-1",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-1",
+    "setTris": 42910
+   },
+   {
+    "tris": 1777869,
+    "calls": 204,
+    "site": "mirrormere-camp-1",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-1",
+    "setTris": 42910
+   },
+   {
+    "tris": 1707568,
+    "calls": 164,
+    "site": "mirrormere-camp-2",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-2",
+    "setTris": 42910
+   },
+   {
+    "tris": 1871153,
+    "calls": 212,
+    "site": "mirrormere-camp-2",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-2",
+    "setTris": 42910
+   },
+   {
+    "tris": 1742379,
+    "calls": 166,
+    "site": "mirrormere-camp-3",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-3",
+    "setTris": 42910
+   },
+   {
+    "tris": 1836167,
+    "calls": 214,
+    "site": "mirrormere-camp-3",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-3",
+    "setTris": 42910
+   },
+   {
+    "tris": 1661195,
+    "calls": 161,
+    "site": "mirrormere-camp-4",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-4",
+    "setTris": 42910
+   },
+   {
+    "tris": 1873200,
+    "calls": 229,
+    "site": "mirrormere-camp-4",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-4",
+    "setTris": 42910
+   },
+   {
+    "tris": 1777835,
+    "calls": 180,
+    "site": "mirrormere-camp-5",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-5",
+    "setTris": 42910
+   },
+   {
+    "tris": 1733326,
+    "calls": 198,
+    "site": "mirrormere-camp-5",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-5",
+    "setTris": 42910
+   },
+   {
+    "tris": 1738961,
+    "calls": 168,
+    "site": "mirrormere-camp-6",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-6",
+    "setTris": 42910
+   },
+   {
+    "tris": 1878573,
+    "calls": 225,
+    "site": "mirrormere-camp-6",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-6",
+    "setTris": 42910
+   },
+   {
+    "tris": 1726331,
+    "calls": 169,
+    "site": "mirrormere-camp-7",
+    "view": "facing it",
+    "shownAt": "mirrormere-camp-7",
+    "setTris": 42910
+   },
+   {
+    "tris": 1850403,
+    "calls": 208,
+    "site": "mirrormere-camp-7",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-7",
+    "setTris": 42910
+   }
+  ],
+  "camp_heaviest": [
+   {
+    "tris": 1878573,
+    "calls": 225,
+    "site": "mirrormere-camp-6",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-6",
+    "setTris": 42910
+   },
+   {
+    "tris": 1873200,
+    "calls": 229,
+    "site": "mirrormere-camp-4",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-4",
+    "setTris": 42910
+   },
+   {
+    "tris": 1871153,
+    "calls": 212,
+    "site": "mirrormere-camp-2",
+    "view": "over it, facing away",
+    "shownAt": "mirrormere-camp-2",
+    "setTris": 42910
+   }
+  ],
+  "camp_mean": 1777617,
+  "set_altar_tris": 42910,
+  "camp_altar_tris": 15148,
+  "altar_view_tris": 58108,
+  "errors_level5": [],
+  "great_rows": [
+   {
+    "tris": 1668565,
+    "calls": 213,
+    "view": "facing it from 9 m"
+   },
+   {
+    "tris": 1723681,
+    "calls": 173,
+    "view": "on the dais, looking out"
+   }
+  ],
+  "lit": true,
+  "great_candles_tris": 19730,
+  "errors_level6": [],
+  "when": "2026-12-13 18:16"
+ }
+}

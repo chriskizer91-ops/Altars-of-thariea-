@@ -1,0 +1,54 @@
+{
+ "_about": "Mirrormere, step 3 stage A (Dec 13, 2026): where things are found and which places give XP, in one small table that is easy to change (as Home Isle's finds.json). Every spot is worked out from the places' data (mere_layout.js placeSpots: the lodge, the jetties, the nest, the spring, the village, the island, the stones) and the land's height, never from a model, so the land can be dressed again without moving any of it. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below ('spots'). 'level': the level plan's level for it (docs/catalog/10-level-plan.csv). 'under': it lies under the water; it is placed and listed, and cannot be taken until a witch can breathe down there (stage B: Reedbreath). 'why': where the spot comes from. The gear's spots are Eleven Altars' own (its chapter/mirrormere/index.js, the things to find). The four altar pieces have no spot in the catalog: the Lily-pad jar and the Heron skull took over the spells of two pieces of gear the catalog set aside (the Drowned Moon Coin's Lamp-Keeper; the Mist-Silk Robe's Tide Ward), so each lies where that piece lay in Eleven Altars; the Pearls are the one piece that waits for this land at level 4 (docs/plans/leveling-rules.md: 'One waits for this land'), on the first camp altar; the Water lilies at the long jetty's last post (Eleven Altars' spot for its fisher's tally), over the shallows. These four placings are PROPOSALS (calls Christopher can overrule).",
+ "spots": {
+  "_about": "How each named spot is found from the places' data (Eleven Altars' own rules, chapter/mirrormere/index.js): lodgeIn: 1.2 m in from the lodge's middle, away from the lake (its 'lodgeIn'), on the lodge's floor; nest, spring, village: the place's middle; jettyEnd: the long (south) jetty's last post, 2 m in from its end, on its deck (its 'jetEnd'); islandEdge: on the line from the standing stones through the island and on, the first point where the water is 5 m deep (its 'islandEdge', where its Drowned Moon Coin lay); dais: the great altar's dais.",
+  "lodgeIn": { "from": "lodge", "in": 1.2, "up": 3 },
+  "nest": { "from": "nest" },
+  "spring": { "from": "spring" },
+  "village": { "from": "village", "under": true },
+  "jettyEnd": { "from": "jetty2", "fromEnd": 2, "up": 2 },
+  "islandEdge": { "from": "island", "deep": 5, "under": true }
+ },
+ "gear": [
+  { "gear": "heronBillKnife", "at": "nest", "level": 4, "why": "Eleven Altars: 'In the Heron Queen's nest: the Heron-Bill Knife' (there she guards it while cursed; the Heron Queen is step 4)" },
+  { "gear": "reedNecklace", "at": "lodgeIn", "level": 4, "why": "Eleven Altars: 'Hung on a peg in the lodge' (its Reed Hat; the catalog's Reed Necklace)" },
+  { "gear": "pearlShellBangle", "at": "spring", "level": 5, "why": "Eleven Altars: 'At the bottom of the Pearl Spring, shining' (the catalog: Mirrormere: the Pearl Spring)" }
+ ],
+ "pieces": [
+  { "item": "pearls", "at": "mirrormere-camp-1", "level": 4, "why": "the one piece that waits for this land at level 4, on the camp altar nearest the start (a proposal)" },
+  { "item": "waterLilies", "at": "jettyEnd", "level": 5, "why": "the long jetty's last post, over the shallows (Eleven Altars' spot for its fisher's tally; a proposal)" },
+  { "item": "lilyPadJar", "at": "islandEdge", "level": 5, "under": true, "why": "under the great altar's water, where Eleven Altars' Drowned Moon Coin lay (it taught Lamp-Keeper; a proposal)" },
+  { "item": "heronSkull", "at": "village", "level": 5, "under": true, "why": "in the drowned village, where Eleven Altars' Mist-Silk Robe lay (it taught Tide Ward; a proposal)" }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): Eleven Altars' own Mirrormere places, with its own names, reach (metres) and lines (chapter/mirrormere/landmarks.js). The three lookouts are named by where each stands round the lake (Eleven Altars names them east, south, west in the order its search finds them; here cairn 1 stands on the west rim, cairn 2 on the north-east, cairn 3 on the south). The drowned village counts only once a witch is down in it (Eleven Altars: 'under'), so in stage A it cannot be found yet.",
+  "list": [
+   { "at": "lodge", "name": "The moon-watchers' lodge", "r": 14, "say": "The moon-watchers' lodge. Its round window still holds a little light." },
+   { "at": "jetty1", "name": "The long jetties", "r": 10, "say": "The lodge jetties, reaching out over the Mirror. Fishers stood here once." },
+   { "at": "village", "name": "The drowned village", "r": 22, "under": true, "say": "The drowned village. Doorways under the water, and fish where the hearths were." },
+   { "at": "spring", "name": "The Pearl Spring", "r": 10, "say": "The Pearl Spring. The water shines like the inside of a shell." },
+   { "at": "nest", "name": "The Heron Queen's nest", "r": 9, "say": "The Heron Queen's nest: sticks and reeds as big as a cart, with feathers like grey cloaks." },
+   { "at": "cairn1", "name": "The west lookout", "r": 10, "say": "A lookout cairn on the crater rim. The whole Mirror lies below." },
+   { "at": "cairn2", "name": "The east lookout", "r": 10, "say": "A lookout cairn on the crater rim. The whole Mirror lies below." },
+   { "at": "cairn3", "name": "The south lookout", "r": 10, "say": "A lookout cairn on the crater rim. The whole Mirror lies below." }
+  ]
+ },
+ "lines": {
+  "_about": "Eleven Altars' own lines for Mirrormere, said once (chapter/mirrormere/index.js SAY and finds.js).",
+  "islandNear": "Under a hand of water: the drowned island, and the great altar's arch standing out of the lake.",
+  "under": "Something glints far down under the water. You would need to breathe down there."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=5 on the page address, or the test panel): which carried pieces the quickly set altar gets, and at which camp altar. Level 5 holds 7: the arriving altar's six and the Pearls.",
+  "5": { "at": "mirrormere-camp-1", "pieces": ["brassCrescents", "galaxyPot", "potionBottle", "briarCrowns", "splinteredShards", "lilacBlossom", "pearls"] }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL): the next land in the level plan is Bogmire Fen (levels 6 and 7). On Eleven Altars' map of Aethermoor its middle (atlas 1896, 2352) lies 512 px east and 128 px north of Mirrormere's (1384, 2480), a bearing of 76 degrees from north. So once the great altar is lit the wind eases on the crater's rim that way. 'bearing': degrees from north, clockwise, seen from the drowned island; 'half': how many degrees either side the eased rim reaches; 'leaveAt': metres past the wind's line where going out ends the build (the end card); 'calm', 'before', 'after': the plants round there, as Home Isle's.",
+  "bearing": 76,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

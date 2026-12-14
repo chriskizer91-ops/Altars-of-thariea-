@@ -8,8 +8,8 @@
 // Coven's witch files ('coven/...', copied once into the work folder by Home Isle's setup.sh). The same changes are made to
 // the copies while bundling (game/shared/ea_patches.mjs, glide_patches.mjs, cloth_patches.mjs, panel_patches.mjs), each
 // found exactly once or the build stops.
-// Altars (Mirrormere): left out here, as this step has none of them: Home Isle's growth rules plugin, the altar-piece and
-// candle models. One more change, to a copy of Eleven Altars' edges/farland.js only (FARLAND_PATCHES below): the far
+// Altars (Mirrormere, step 3 stage A): the growing is in now: Home Isle's growth rules plugin (through rules_plugin.mjs),
+// the altar-piece and candle models. One more change, to a copy of Eleven Altars' edges/farland.js only (FARLAND_PATCHES below): the far
 // land's sheet may be told how far out to reach (Mirrormere at one third: 22 km / 3).
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -28,6 +28,14 @@ const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
 const { patchCloth } = await import(path.join(SHARED, 'cloth_patches.mjs'));
 const { patchPanel } = await import(path.join(SHARED, 'panel_patches.mjs'));
+// Altars (Mirrormere, step 3 stage A): the growing. Eleven Altars' rules and Gear screen with this game's tables, and
+// Mirrormere's own numbers laid over them in memory (rules_plugin.mjs; the shared files are only read), Home Isle's three
+// drip candle models (packed once by Home Isle's setup into the work folder, read only here), and the item models
+// Mirrormere shows (slim_items_mere.py: the Home Isle pieces a player carries here, and the Reed Necklace)
+const { merePlugin } = await import(path.join(HERE, 'rules_plugin.mjs'));
+const MGEN = '/home/claude/work/mirrormere-3a/gen';
+if (!fs.existsSync(path.join(MGEN, 'items_mere.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_items_mere.py'), path.join(MGEN, 'items_mere.js')], { stdio: 'inherit' });
+if (!fs.existsSync(path.join(WORK, 'gen', 'candles_home.js'))) execFileSync('python3', ['-I', path.join(REPO, 'tools', 'home-isle', 'slim_candles.py'), path.join(WORK, 'gen', 'candles_home.js')], { stdio: 'inherit' });
 if (!fs.existsSync(path.join(WORK, 'gen', 'meadow_tex.js'))) execFileSync('python3', ['-I', path.join(SHARED, 'make_tex.py'), path.join(WORK, 'gen', 'meadow_tex.js')], { stdio: 'inherit' });
 // Altars (Mirrormere, look pass): Coven's cliff picture for the rock faces (tools/mirrormere/make_tex.py), made once into the work folder
 const MTEX = path.join('/home/claude/work/mirrormere-1', 'gen', 'mere_tex.js');
@@ -44,6 +52,8 @@ const plugin = {
     b.onResolve({ filter: /^coven\// }, (a) => ({ path: path.join(WORK, 'coven', a.path.slice(6)) }));
     b.onResolve({ filter: /^\.\/meadow_tex\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'meadow_tex.js') }));
     b.onResolve({ filter: /^\.\/mere_tex\.js$/ }, () => ({ path: MTEX }));
+    b.onResolve({ filter: /^\.\/candles_home\.js$/ }, () => ({ path: path.join(WORK, 'gen', 'candles_home.js') }));      // (step 3 stage A)
+    b.onResolve({ filter: /^\.\/items_home\.js$/ }, () => ({ path: path.join(MGEN, 'items_mere.js') }));
     const once = (s, from, to, f) => { const n = s.split(from).length - 1; if (n !== 1) throw new Error(f + ': expected once, found ' + n + ': ' + from.slice(0, 60)); return s.replace(from, () => to); };
     const byFile = {}; for (const [f, a, c] of PATCHES) (byFile[f] = byFile[f] || []).push([a, c]);
     b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/](world|landmarks|creatures|entity)\.js$/ }, (a) => {
@@ -67,7 +77,7 @@ const plugin = {
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './mere_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [plugin], metafile: true, logLevel: 'warning',
+  plugins: [...merePlugin(EA), plugin], metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);

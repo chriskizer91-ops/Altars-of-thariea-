@@ -123,3 +123,46 @@ export function campSpots(W, P, WL) {
   return { spots: out.map((p, i) => ({ id: 'mirrormere-camp-' + (i + 1), kind: 'lesser', x: p.x, z: p.z, y: W.h(p.x, p.z), rot: atan2(I.x - p.x, I.z - p.z), fromLanding: d(p, P.landing),
     nearest: min(...out.filter(q => q !== p).map(q => d(p, q)), 1e9), slope: slope(p.x, p.z) })), land: land.length, pool: pool.length, rule: C };
 }
+// Altars (Mirrormere, step 3 stage A, the coordinator's call, Dec 13): the first camp altar near the start. Eleven Altars'
+// rule puts the first one as near the landing as flat ground allows; at one third that is 199 m off and 94 m up the east
+// slope, too far for a new player's first one. So the first is moved (seven stay in all; the other six stand exactly where
+// step 2's rule put them, found before the start's ground is levelled, as in step 2): FIRST below finds it on the
+// landing's point of land, and mere_marks.js levels a little ground there. Changes camps.spots[0] in place
+export function moveFirstCamp(W, P, camps, start) {
+  const S = camps.spots; if (!S.length) return null;
+  const f = firstCamp(W, P, start, S.slice(1)); if (!f) return null;
+  const I = P.island, d = (p, q) => hypot(p.x - q.x, p.z - q.z), was = { x: S[0].x, z: S[0].z, y: S[0].y, fromLanding: S[0].fromLanding };
+  S[0] = { ...S[0], x: f.x, z: f.z, y: W.h(f.x, f.z), rot: atan2(I.x - f.x, I.z - f.z), fromLanding: d(f, P.landing), first: f, was };
+  for (const p of S) p.nearest = min(...S.filter(q => q !== p).map(q => d(p, q)), 1e9);
+  camps.firstRule = FIRST; return S[0];
+}
+
+// ---------------------------------------------------------------- the first camp altar, near the start (step 3 stage A)
+// Where: 60 to 90 m from the start as she walks (a straight walk on dry land: every metre of it over the water by 0.3 m,
+// no step steeper than 1 in 1), at least 16.7 m (the rule's 'keep') from every place (the landing, the lodge, the jetties'
+// roots, the stones, the nest, the spring, the cairns, the village, the island), 16/3 m from the water, out of the wind
+// (60 m in from the ridge line), dry within 3 m, at least 100 m from the other camp altars. Of the spots that pass, the
+// one whose ground is flattest within 3.5 m (the least to level), then the nearest to 75 m. 'level': the ground is made
+// level this far round it, eased out to 'ease' (mere_marks.js; as step 2 did at the start)
+export const FIRST = { walk: [60, 90], aim: 75, step: 2, keep: CAMP.keep, shore: CAMP.shore, inside: 60, gap: CAMP.gap, flatR: 3.5, level: 3.5, ease: 7, wet: 0.3, climb: 1.0 };
+export function firstCamp(W, P, s, others) {
+  const F = FIRST, d = (p, q) => hypot(p.x - q.x, p.z - q.z);
+  const places = [P.landing, P.lodge, P.stones, P.nest, P.spring, P.village, P.island, ...P.cairns, ...P.jetties];
+  const rough = (x, z) => { let lo = 1e9, hi = -1e9; for (let a = 0; a < 6.283; a += 0.524) for (const r of [0, 1.75, F.flatR]) { const h = W.h(x + Math.cos(a) * r, z + Math.sin(a) * r); lo = min(lo, h); hi = max(hi, h); } return hi - lo; };
+  const walk = (x, z) => { const L = d(s, { x, z }), n = Math.ceil(L / 1); let prev = W.h(s.x, s.z), len = 0;
+    for (let k = 1; k <= n; k++) { const t = k / n, px = s.x + (x - s.x) * t, pz = s.z + (z - s.z) * t, h = W.h(px, pz);
+      if (h < W.wlAt(px, pz) + F.wet) return null; if (Math.abs(h - prev) > F.climb * (L / n)) return null; len += Math.hypot(L / n, h - prev); prev = h; }
+    return len; };
+  let best = null;
+  for (let r = F.walk[0] - 5; r <= F.walk[1]; r += F.step) for (let a = 0; a < 2 * Math.PI; a += F.step / r) {
+    const x = s.x + Math.sin(a) * r, z = s.z + Math.cos(a) * r;
+    if (W.shoreAt(x, z) < F.shore || W.wallDist(x, z) < F.inside) continue;
+    if (places.some(q => d(q, { x, z }) < F.keep) || others.some(q => d(q, { x, z }) < F.gap)) continue;
+    let dry = true; for (let b = 0; b < 6.283 && dry; b += 0.785) for (const rr of [0, 3]) if (W.h(x + Math.cos(b) * rr, z + Math.sin(b) * rr) < W.wlAt(x, z) + 0.5) dry = false;
+    if (!dry) continue;
+    const len = walk(x, z); if (len == null || len < F.walk[0] || len > F.walk[1]) continue;
+    const c = { x, z, walk: len, straight: r, rough: rough(x, z), nearestPlace: min(...places.map(q => d(q, { x, z }))) };
+    if (!best || c.rough < best.rough - 0.05 || (Math.abs(c.rough - best.rough) <= 0.05 && Math.abs(c.walk - F.aim) < Math.abs(best.walk - F.aim))) best = c;
+  }
+  return best;
+}

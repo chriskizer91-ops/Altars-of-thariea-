@@ -1,0 +1,1169 @@
+{
+ "where": {
+  "camps": [
+   {
+    "id": "mirrormere-camp-1",
+    "n": 1,
+    "x": 263.8807122761086,
+    "z": -28.56311600805902,
+    "y": 26.82425880432129,
+    "waiting": [
+     "pearls"
+    ]
+   },
+   {
+    "id": "mirrormere-camp-2",
+    "n": 2,
+    "x": -335.33333333333326,
+    "z": 104.66666666666674,
+    "y": 65.22068576113261,
+    "waiting": []
+   },
+   {
+    "id": "mirrormere-camp-3",
+    "n": 3,
+    "x": 80.66666666666674,
+    "z": 352.66666666666674,
+    "y": 66.7026470151155,
+    "waiting": []
+   },
+   {
+    "id": "mirrormere-camp-4",
+    "n": 4,
+    "x": 472.66666666666674,
+    "z": -155.33333333333326,
+    "y": 60.554100036332684,
+    "waiting": []
+   },
+   {
+    "id": "mirrormere-camp-5",
+    "n": 5,
+    "x": 92.66666666666674,
+    "z": 132.66666666666674,
+    "y": 24.598489130521312,
+    "waiting": []
+   },
+   {
+    "id": "mirrormere-camp-6",
+    "n": 6,
+    "x": 292.66666666666674,
+    "z": 292.66666666666674,
+    "y": 68.03417697322394,
+    "waiting": []
+   },
+   {
+    "id": "mirrormere-camp-7",
+    "n": 7,
+    "x": -75.33333333333326,
+    "z": 228.66666666666674,
+    "y": 99.07714578148999,
+    "waiting": []
+   }
+  ],
+  "great": {
+   "x": 46.66666666666674,
+   "z": -1.3333333333332575,
+   "y": 2.15
+  },
+  "finds": [
+   {
+    "id": "heronBillKnife",
+    "name": "Heron-Bill Knife",
+    "kind": "gear",
+    "at": "nest",
+    "site": null,
+    "x": -250.33333333333326,
+    "z": 28.666666666666742,
+    "y": 30.198394775390625,
+    "under": false,
+    "level": 4,
+    "model": false
+   },
+   {
+    "id": "reedNecklace",
+    "name": "Reed Necklace",
+    "kind": "gear",
+    "at": "lodgeIn",
+    "site": null,
+    "x": 286.0766459472905,
+    "z": -49.37332301175205,
+    "y": 4.957168718814152,
+    "under": false,
+    "level": 4,
+    "model": true
+   },
+   {
+    "id": "pearlShellBangle",
+    "name": "Pearl-Shell Bangle",
+    "kind": "gear",
+    "at": "spring",
+    "site": null,
+    "x": 134.66666666666674,
+    "z": 214.66666666666674,
+    "y": 50.26250457763672,
+    "under": false,
+    "level": 5,
+    "model": false
+   },
+   {
+    "id": "pearls",
+    "name": "Pearls",
+    "kind": "piece",
+    "at": "mirrormere-camp-1",
+    "site": "mirrormere-camp-1",
+    "x": 263.8807122761086,
+    "z": -28.56311600805902,
+    "y": 26.82425880432129,
+    "under": false,
+    "level": 4,
+    "model": true
+   },
+   {
+    "id": "waterLilies",
+    "name": "Water lilies",
+    "kind": "piece",
+    "at": "jettyEnd",
+    "site": null,
+    "x": 331.5135470493903,
+    "z": -56.439299111202175,
+    "y": 3.5499999523162837,
+    "under": false,
+    "level": 5,
+    "model": true
+   },
+   {
+    "id": "lilyPadJar",
+    "name": "Lily-pad jar",
+    "kind": "piece",
+    "at": "islandEdge",
+    "site": null,
+    "x": 71.01736048612084,
+    "z": -12.997111045172613,
+    "y": -2.585834360336981,
+    "under": true,
+    "level": 5,
+    "model": true
+   },
+   {
+    "id": "heronSkull",
+    "name": "Heron skull",
+    "kind": "piece",
+    "at": "village",
+    "site": null,
+    "x": 331.66666666666674,
+    "z": -148.33333333333326,
+    "y": -1.5081945692095515,
+    "under": true,
+    "level": 5,
+    "model": true
+   }
+  ],
+  "places": [
+   {
+    "name": "The moon-watchers' lodge",
+    "x": 285.00333333333333,
+    "z": -48.836666666666645,
+    "r": 14,
+    "under": false,
+    "say": "The moon-watchers' lodge. Its round window still holds a little light."
+   },
+   {
+    "name": "The long jetties",
+    "x": 278.2951290515215,
+    "z": -61.13504035238141,
+    "r": 10,
+    "under": false,
+    "say": "The lodge jetties, reaching out over the Mirror. Fishers stood here once."
+   },
+   {
+    "name": "The drowned village",
+    "x": 331.66666666666674,
+    "z": -148.33333333333326,
+    "r": 22,
+    "under": true,
+    "say": "The drowned village. Doorways under the water, and fish where the hearths were."
+   },
+   {
+    "name": "The Pearl Spring",
+    "x": 134.66666666666674,
+    "z": 214.66666666666674,
+    "r": 10,
+    "under": false,
+    "say": "The Pearl Spring. The water shines like the inside of a shell."
+   },
+   {
+    "name": "The Heron Queen's nest",
+    "x": -250.33333333333326,
+    "z": 28.666666666666742,
+    "r": 9,
+    "under": false,
+    "say": "The Heron Queen's nest: sticks and reeds as big as a cart, with feathers like grey cloaks."
+   },
+   {
+    "name": "The west lookout",
+    "x": -477.33333333333326,
+    "z": -13.333333333333258,
+    "r": 10,
+    "under": false,
+    "say": "A lookout cairn on the crater rim. The whole Mirror lies below."
+   },
+   {
+    "name": "The east lookout",
+    "x": 482.66666666666674,
+    "z": -221.33333333333326,
+    "r": 10,
+    "under": false,
+    "say": "A lookout cairn on the crater rim. The whole Mirror lies below."
+   },
+   {
+    "name": "The south lookout",
+    "x": 114.66666666666674,
+    "z": 370.66666666666674,
+    "r": 10,
+    "under": false,
+    "say": "A lookout cairn on the crater rim. The whole Mirror lies below."
+   }
+  ],
+  "edge": {
+   "x": 520.1709810893531,
+   "z": -119.39121838597119,
+   "r": 488,
+   "bearing": 76,
+   "from": {
+    "x": 46.66666666666674,
+    "z": -1.3333333333332575
+   },
+   "shore": {
+    "x": 516.2897981842491,
+    "z": -118.42353080357252,
+    "r": 484
+   }
+  },
+  "start": {
+   "x": 199.75333333333327,
+   "z": -78.04724750422345
+  },
+  "island": {
+   "x": 46.66666666666674,
+   "z": -1.3333333333332575
+  },
+  "firstCamp": {
+   "x": 263.8807122761086,
+   "z": -28.56311600805902,
+   "walk": 85.53888258832727,
+   "straight": 81,
+   "rough": 2.177208841216803,
+   "nearestPlace": 29.27767027333702
+  },
+  "P": {
+   "lodge": {
+    "x": 285.00333333333333,
+    "z": -48.836666666666645,
+    "s": -5.280806308067084,
+    "yaw": 2.0344439641988457,
+    "out": {
+     "x": -0.8944271782976438,
+     "z": 0.4472136209045011
+    },
+    "nudged": 15.532224567009067,
+    "why": "on a bluff 21 m above the water and its jetties; brought down to the shore between them",
+    "from": {
+     "x": 272.00333333333333,
+     "z": -40.336666666666645
+    }
+   },
+   "jetties": [
+    {
+     "x": 278.2951290515215,
+     "z": -61.13504035238141,
+     "yaw": 2.0344439641988457,
+     "len": 34,
+     "rootBack": 0.5,
+     "from": {
+      "x": 278.7423426406703,
+      "z": -61.35864716283366
+     },
+     "nudged": 0.5,
+     "why": "its root walked 0.50 m back up the shore, so the step up onto its deck is under 0.45 m"
+    },
+    {
+     "x": 293.94760556088926,
+     "z": -37.656327033213124,
+     "yaw": 2.0344439641988457,
+     "len": 44
+    }
+   ],
+   "landing": {
+    "x": 208.00333333333333,
+    "z": -92.33666666666664
+   },
+   "stones": {
+    "x": -191.33333333333326,
+    "z": 112.66666666666674,
+    "yaw": 2.0174964059892977
+   }
+  }
+ },
+ "secs": {
+  "raise": 3,
+  "take": 2,
+  "set": 9,
+  "perPiece": 15,
+  "great": 12,
+  "run": 7,
+  "swim": 4.2
+ },
+ "arrivingXp": 436,
+ "barNow": 200,
+ "stops": [
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-1",
+   "x": 263.8807122761086,
+   "z": -28.56311600805902,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-2",
+   "x": -335.33333333333326,
+   "z": 104.66666666666674,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-3",
+   "x": 80.66666666666674,
+   "z": 352.66666666666674,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-4",
+   "x": 472.66666666666674,
+   "z": -155.33333333333326,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-5",
+   "x": 92.66666666666674,
+   "z": 132.66666666666674,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-6",
+   "x": 292.66666666666674,
+   "z": 292.66666666666674,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "camp",
+   "name": "mirrormere-camp-7",
+   "x": -75.33333333333326,
+   "z": 228.66666666666674,
+   "xp": 15,
+   "secs": 3
+  },
+  {
+   "kind": "place",
+   "name": "The moon-watchers' lodge",
+   "x": 285.00333333333333,
+   "z": -48.836666666666645,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "place",
+   "name": "The long jetties",
+   "x": 278.2951290515215,
+   "z": -61.13504035238141,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "place",
+   "name": "The Pearl Spring",
+   "x": 134.66666666666674,
+   "z": 214.66666666666674,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "place",
+   "name": "The Heron Queen's nest",
+   "x": -250.33333333333326,
+   "z": 28.666666666666742,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "place",
+   "name": "The west lookout",
+   "x": -477.33333333333326,
+   "z": -13.333333333333258,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "place",
+   "name": "The east lookout",
+   "x": 482.66666666666674,
+   "z": -221.33333333333326,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "place",
+   "name": "The south lookout",
+   "x": 114.66666666666674,
+   "z": 370.66666666666674,
+   "xp": 20,
+   "secs": 0
+  },
+  {
+   "kind": "find",
+   "name": "Heron-Bill Knife",
+   "x": -250.33333333333326,
+   "z": 28.666666666666742,
+   "xp": 0,
+   "secs": 2
+  },
+  {
+   "kind": "find",
+   "name": "Reed Necklace",
+   "x": 286.0766459472905,
+   "z": -49.37332301175205,
+   "xp": 0,
+   "secs": 2
+  },
+  {
+   "kind": "find",
+   "name": "Pearl-Shell Bangle",
+   "x": 134.66666666666674,
+   "z": 214.66666666666674,
+   "xp": 0,
+   "secs": 2
+  },
+  {
+   "kind": "find",
+   "name": "Water lilies",
+   "x": 331.5135470493903,
+   "z": -56.439299111202175,
+   "xp": 0,
+   "secs": 2
+  }
+ ],
+ "stageAxp": 245,
+ "runs": {
+  "140": {
+   "bar": 140,
+   "level5": {
+    "minute": 3.4,
+    "xp": 560,
+    "stop": "The Pearl Spring",
+    "kind": "place",
+    "did": "LEVEL 5; set there (one more piece)"
+   },
+   "stopsDone": 9,
+   "xpStopsDone": 7,
+   "xpStops": 14,
+   "greatLitMinute": 4.7,
+   "endMinute": 6.4,
+   "rows": [
+    {
+     "minute": 0.2,
+     "xp": 456,
+     "stop": "The long jetties",
+     "kind": "place"
+    },
+    {
+     "minute": 0.3,
+     "xp": 456,
+     "stop": "Reed Necklace",
+     "kind": "find"
+    },
+    {
+     "minute": 0.3,
+     "xp": 476,
+     "stop": "The moon-watchers' lodge",
+     "kind": "place"
+    },
+    {
+     "minute": 0.5,
+     "xp": 491,
+     "stop": "mirrormere-camp-1",
+     "kind": "camp"
+    },
+    {
+     "minute": 0.7,
+     "xp": 491,
+     "stop": "Water lilies",
+     "kind": "find"
+    },
+    {
+     "minute": 1.4,
+     "xp": 506,
+     "stop": "mirrormere-camp-4",
+     "kind": "camp"
+    },
+    {
+     "minute": 1.6,
+     "xp": 526,
+     "stop": "The east lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 3.0,
+     "xp": 541,
+     "stop": "mirrormere-camp-6",
+     "kind": "camp"
+    },
+    {
+     "minute": 3.4,
+     "xp": 560,
+     "stop": "The Pearl Spring",
+     "kind": "place",
+     "did": "LEVEL 5; set there (one more piece)"
+    }
+   ]
+  },
+  "160": {
+   "bar": 160,
+   "level5": {
+    "minute": 4.4,
+    "xp": 580,
+    "stop": "mirrormere-camp-3",
+    "kind": "camp",
+    "did": "LEVEL 5; set there (one more piece)"
+   },
+   "stopsDone": 12,
+   "xpStopsDone": 9,
+   "xpStops": 14,
+   "greatLitMinute": 6.0,
+   "endMinute": 7.8,
+   "rows": [
+    {
+     "minute": 0.2,
+     "xp": 456,
+     "stop": "The long jetties",
+     "kind": "place"
+    },
+    {
+     "minute": 0.3,
+     "xp": 456,
+     "stop": "Reed Necklace",
+     "kind": "find"
+    },
+    {
+     "minute": 0.3,
+     "xp": 476,
+     "stop": "The moon-watchers' lodge",
+     "kind": "place"
+    },
+    {
+     "minute": 0.5,
+     "xp": 491,
+     "stop": "mirrormere-camp-1",
+     "kind": "camp"
+    },
+    {
+     "minute": 0.7,
+     "xp": 491,
+     "stop": "Water lilies",
+     "kind": "find"
+    },
+    {
+     "minute": 1.4,
+     "xp": 506,
+     "stop": "mirrormere-camp-4",
+     "kind": "camp"
+    },
+    {
+     "minute": 1.6,
+     "xp": 526,
+     "stop": "The east lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 3.0,
+     "xp": 541,
+     "stop": "mirrormere-camp-6",
+     "kind": "camp"
+    },
+    {
+     "minute": 3.4,
+     "xp": 561,
+     "stop": "The Pearl Spring",
+     "kind": "place"
+    },
+    {
+     "minute": 3.5,
+     "xp": 561,
+     "stop": "Pearl-Shell Bangle",
+     "kind": "find"
+    },
+    {
+     "minute": 3.8,
+     "xp": 576,
+     "stop": "mirrormere-camp-5",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.4,
+     "xp": 580,
+     "stop": "mirrormere-camp-3",
+     "kind": "camp",
+     "did": "LEVEL 5; set there (one more piece)"
+    }
+   ]
+  },
+  "180": {
+   "bar": 180,
+   "level5": {
+    "minute": 4.5,
+    "xp": 600,
+    "stop": "The south lookout",
+    "kind": "place",
+    "did": "LEVEL 5; set there (one more piece)"
+   },
+   "stopsDone": 13,
+   "xpStopsDone": 10,
+   "xpStops": 14,
+   "greatLitMinute": 6.2,
+   "endMinute": 7.9,
+   "rows": [
+    {
+     "minute": 0.2,
+     "xp": 456,
+     "stop": "The long jetties",
+     "kind": "place"
+    },
+    {
+     "minute": 0.3,
+     "xp": 456,
+     "stop": "Reed Necklace",
+     "kind": "find"
+    },
+    {
+     "minute": 0.3,
+     "xp": 476,
+     "stop": "The moon-watchers' lodge",
+     "kind": "place"
+    },
+    {
+     "minute": 0.5,
+     "xp": 491,
+     "stop": "mirrormere-camp-1",
+     "kind": "camp"
+    },
+    {
+     "minute": 0.7,
+     "xp": 491,
+     "stop": "Water lilies",
+     "kind": "find"
+    },
+    {
+     "minute": 1.4,
+     "xp": 506,
+     "stop": "mirrormere-camp-4",
+     "kind": "camp"
+    },
+    {
+     "minute": 1.6,
+     "xp": 526,
+     "stop": "The east lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 3.0,
+     "xp": 541,
+     "stop": "mirrormere-camp-6",
+     "kind": "camp"
+    },
+    {
+     "minute": 3.4,
+     "xp": 561,
+     "stop": "The Pearl Spring",
+     "kind": "place"
+    },
+    {
+     "minute": 3.5,
+     "xp": 561,
+     "stop": "Pearl-Shell Bangle",
+     "kind": "find"
+    },
+    {
+     "minute": 3.8,
+     "xp": 576,
+     "stop": "mirrormere-camp-5",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.4,
+     "xp": 591,
+     "stop": "mirrormere-camp-3",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.5,
+     "xp": 600,
+     "stop": "The south lookout",
+     "kind": "place",
+     "did": "LEVEL 5; set there (one more piece)"
+    }
+   ]
+  },
+  "200": {
+   "bar": 200,
+   "level5": {
+    "minute": 5.2,
+    "xp": 620,
+    "stop": "mirrormere-camp-7",
+    "kind": "camp",
+    "did": "LEVEL 5; set there (one more piece)"
+   },
+   "stopsDone": 14,
+   "xpStopsDone": 11,
+   "xpStops": 14,
+   "greatLitMinute": 6.6,
+   "endMinute": 8.3,
+   "rows": [
+    {
+     "minute": 0.2,
+     "xp": 456,
+     "stop": "The long jetties",
+     "kind": "place"
+    },
+    {
+     "minute": 0.3,
+     "xp": 456,
+     "stop": "Reed Necklace",
+     "kind": "find"
+    },
+    {
+     "minute": 0.3,
+     "xp": 476,
+     "stop": "The moon-watchers' lodge",
+     "kind": "place"
+    },
+    {
+     "minute": 0.5,
+     "xp": 491,
+     "stop": "mirrormere-camp-1",
+     "kind": "camp"
+    },
+    {
+     "minute": 0.7,
+     "xp": 491,
+     "stop": "Water lilies",
+     "kind": "find"
+    },
+    {
+     "minute": 1.4,
+     "xp": 506,
+     "stop": "mirrormere-camp-4",
+     "kind": "camp"
+    },
+    {
+     "minute": 1.6,
+     "xp": 526,
+     "stop": "The east lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 3.0,
+     "xp": 541,
+     "stop": "mirrormere-camp-6",
+     "kind": "camp"
+    },
+    {
+     "minute": 3.4,
+     "xp": 561,
+     "stop": "The Pearl Spring",
+     "kind": "place"
+    },
+    {
+     "minute": 3.5,
+     "xp": 561,
+     "stop": "Pearl-Shell Bangle",
+     "kind": "find"
+    },
+    {
+     "minute": 3.8,
+     "xp": 576,
+     "stop": "mirrormere-camp-5",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.4,
+     "xp": 591,
+     "stop": "mirrormere-camp-3",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.5,
+     "xp": 611,
+     "stop": "The south lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 5.2,
+     "xp": 620,
+     "stop": "mirrormere-camp-7",
+     "kind": "camp",
+     "did": "LEVEL 5; set there (one more piece)"
+    }
+   ]
+  },
+  "220": {
+   "bar": 220,
+   "level5": {
+    "minute": 6.0,
+    "xp": 640,
+    "stop": "mirrormere-camp-2",
+    "kind": "camp",
+    "did": "LEVEL 5; set there (one more piece)"
+   },
+   "stopsDone": 15,
+   "xpStopsDone": 12,
+   "xpStops": 14,
+   "greatLitMinute": 7.9,
+   "endMinute": 9.6,
+   "rows": [
+    {
+     "minute": 0.2,
+     "xp": 456,
+     "stop": "The long jetties",
+     "kind": "place"
+    },
+    {
+     "minute": 0.3,
+     "xp": 456,
+     "stop": "Reed Necklace",
+     "kind": "find"
+    },
+    {
+     "minute": 0.3,
+     "xp": 476,
+     "stop": "The moon-watchers' lodge",
+     "kind": "place"
+    },
+    {
+     "minute": 0.5,
+     "xp": 491,
+     "stop": "mirrormere-camp-1",
+     "kind": "camp"
+    },
+    {
+     "minute": 0.7,
+     "xp": 491,
+     "stop": "Water lilies",
+     "kind": "find"
+    },
+    {
+     "minute": 1.4,
+     "xp": 506,
+     "stop": "mirrormere-camp-4",
+     "kind": "camp"
+    },
+    {
+     "minute": 1.6,
+     "xp": 526,
+     "stop": "The east lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 3.0,
+     "xp": 541,
+     "stop": "mirrormere-camp-6",
+     "kind": "camp"
+    },
+    {
+     "minute": 3.4,
+     "xp": 561,
+     "stop": "The Pearl Spring",
+     "kind": "place"
+    },
+    {
+     "minute": 3.5,
+     "xp": 561,
+     "stop": "Pearl-Shell Bangle",
+     "kind": "find"
+    },
+    {
+     "minute": 3.8,
+     "xp": 576,
+     "stop": "mirrormere-camp-5",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.4,
+     "xp": 591,
+     "stop": "mirrormere-camp-3",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.5,
+     "xp": 611,
+     "stop": "The south lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 5.2,
+     "xp": 626,
+     "stop": "mirrormere-camp-7",
+     "kind": "camp"
+    },
+    {
+     "minute": 6.0,
+     "xp": 640,
+     "stop": "mirrormere-camp-2",
+     "kind": "camp",
+     "did": "LEVEL 5; set there (one more piece)"
+    }
+   ]
+  },
+  "240": {
+   "bar": 240,
+   "level5": {
+    "minute": 6.3,
+    "xp": 660,
+    "stop": "The Heron Queen's nest",
+    "kind": "place",
+    "did": "LEVEL 5; set there (one more piece)"
+   },
+   "stopsDone": 16,
+   "xpStopsDone": 13,
+   "xpStops": 14,
+   "greatLitMinute": 8.0,
+   "endMinute": 9.7,
+   "rows": [
+    {
+     "minute": 0.2,
+     "xp": 456,
+     "stop": "The long jetties",
+     "kind": "place"
+    },
+    {
+     "minute": 0.3,
+     "xp": 456,
+     "stop": "Reed Necklace",
+     "kind": "find"
+    },
+    {
+     "minute": 0.3,
+     "xp": 476,
+     "stop": "The moon-watchers' lodge",
+     "kind": "place"
+    },
+    {
+     "minute": 0.5,
+     "xp": 491,
+     "stop": "mirrormere-camp-1",
+     "kind": "camp"
+    },
+    {
+     "minute": 0.7,
+     "xp": 491,
+     "stop": "Water lilies",
+     "kind": "find"
+    },
+    {
+     "minute": 1.4,
+     "xp": 506,
+     "stop": "mirrormere-camp-4",
+     "kind": "camp"
+    },
+    {
+     "minute": 1.6,
+     "xp": 526,
+     "stop": "The east lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 3.0,
+     "xp": 541,
+     "stop": "mirrormere-camp-6",
+     "kind": "camp"
+    },
+    {
+     "minute": 3.4,
+     "xp": 561,
+     "stop": "The Pearl Spring",
+     "kind": "place"
+    },
+    {
+     "minute": 3.5,
+     "xp": 561,
+     "stop": "Pearl-Shell Bangle",
+     "kind": "find"
+    },
+    {
+     "minute": 3.8,
+     "xp": 576,
+     "stop": "mirrormere-camp-5",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.4,
+     "xp": 591,
+     "stop": "mirrormere-camp-3",
+     "kind": "camp"
+    },
+    {
+     "minute": 4.5,
+     "xp": 611,
+     "stop": "The south lookout",
+     "kind": "place"
+    },
+    {
+     "minute": 5.2,
+     "xp": 626,
+     "stop": "mirrormere-camp-7",
+     "kind": "camp"
+    },
+    {
+     "minute": 6.0,
+     "xp": 641,
+     "stop": "mirrormere-camp-2",
+     "kind": "camp"
+    },
+    {
+     "minute": 6.3,
+     "xp": 660,
+     "stop": "The Heron Queen's nest",
+     "kind": "place",
+     "did": "LEVEL 5; set there (one more piece)"
+    }
+   ]
+  }
+ },
+ "errors": [],
+ "everything": {
+  "bar": 1000000,
+  "level5": null,
+  "stopsDone": 18,
+  "xpStopsDone": 14,
+  "xpStops": 14,
+  "greatLitMinute": 8.9,
+  "endMinute": 10.6,
+  "rows": [
+   {
+    "minute": 0.2,
+    "xp": 456,
+    "stop": "The long jetties",
+    "kind": "place"
+   },
+   {
+    "minute": 0.3,
+    "xp": 456,
+    "stop": "Reed Necklace",
+    "kind": "find"
+   },
+   {
+    "minute": 0.3,
+    "xp": 476,
+    "stop": "The moon-watchers' lodge",
+    "kind": "place"
+   },
+   {
+    "minute": 0.5,
+    "xp": 491,
+    "stop": "mirrormere-camp-1",
+    "kind": "camp"
+   },
+   {
+    "minute": 0.7,
+    "xp": 491,
+    "stop": "Water lilies",
+    "kind": "find"
+   },
+   {
+    "minute": 1.4,
+    "xp": 506,
+    "stop": "mirrormere-camp-4",
+    "kind": "camp"
+   },
+   {
+    "minute": 1.6,
+    "xp": 526,
+    "stop": "The east lookout",
+    "kind": "place"
+   },
+   {
+    "minute": 3.0,
+    "xp": 541,
+    "stop": "mirrormere-camp-6",
+    "kind": "camp"
+   },
+   {
+    "minute": 3.4,
+    "xp": 561,
+    "stop": "The Pearl Spring",
+    "kind": "place"
+   },
+   {
+    "minute": 3.5,
+    "xp": 561,
+    "stop": "Pearl-Shell Bangle",
+    "kind": "find"
+   },
+   {
+    "minute": 3.8,
+    "xp": 576,
+    "stop": "mirrormere-camp-5",
+    "kind": "camp"
+   },
+   {
+    "minute": 4.4,
+    "xp": 591,
+    "stop": "mirrormere-camp-3",
+    "kind": "camp"
+   },
+   {
+    "minute": 4.5,
+    "xp": 611,
+    "stop": "The south lookout",
+    "kind": "place"
+   },
+   {
+    "minute": 5.2,
+    "xp": 626,
+    "stop": "mirrormere-camp-7",
+    "kind": "camp"
+   },
+   {
+    "minute": 6.0,
+    "xp": 641,
+    "stop": "mirrormere-camp-2",
+    "kind": "camp"
+   },
+   {
+    "minute": 6.3,
+    "xp": 661,
+    "stop": "The Heron Queen's nest",
+    "kind": "place"
+   },
+   {
+    "minute": 6.3,
+    "xp": 661,
+    "stop": "Heron-Bill Knife",
+    "kind": "find"
+   },
+   {
+    "minute": 7.1,
+    "xp": 681,
+    "stop": "The west lookout",
+    "kind": "place"
+   }
+  ]
+ }
+}

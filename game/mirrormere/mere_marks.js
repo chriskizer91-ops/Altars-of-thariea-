@@ -43,7 +43,7 @@ import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
 import { U, WL } from 'ea/world.js';
 import { fbm } from 'ea/noise.js';      // Altars (Mirrormere, look pass 3): the lodge's bank roughened
-import { placeSpots, clearings, campSpots, NUDGES } from './mere_layout.js';
+import { placeSpots, clearings, campSpots, moveFirstCamp, NUDGES, FIRST } from './mere_layout.js';
 
 const { atan2, cos, sin, hypot, PI } = Math;
 const QS = new URLSearchParams(location.search);
@@ -163,13 +163,19 @@ export class MereMarks {
     this.altar(I);
     await progress('Setting the standing stones', 0.93);
     this.stones(P.stones);
-    // the camp altars' spots (step 3 builds them)
+    // the camp altars' spots (step 2's rule, mere_layout.js; found here, before the start's ground is levelled, as in step 2)
     this.camps = campSpots(W, P, WL);
     // the start: where the great altar's arch can first be seen from (the coordinator's call, Dec 12)
     this.start = this.startView(P); W.SPAWN = { x: this.start.x, z: this.start.z, yaw: this.start.yaw };
     // Altars (Mirrormere): the knoll's top is not flat (about 1 in 2 where she starts): the ground is levelled 3.5 m round
     // the start, eased out by 7 m, so both witches start on level ground (in Talk Kore stood half a metre below Io)
     if (this.start.moved) { const s = this.start, y = W.h(s.x, s.z); this.startCells = shapeGround(W, U, s.x, s.z, 8, (x, z, h) => y + (h - y) * smooth(3.5, 7, Math.hypot(x - s.x, z - s.z))); }
+    // Altars (Mirrormere, step 3 stage A): the first camp altar moved near the start (mere_layout.js moveFirstCamp, FIRST);
+    // there a little ground is levelled (3.5 m round, eased out to 7 m, to the middle's height, as at the start), and round
+    // every camp altar trees, rocks and ferns are cleared 8 m out, Eleven Altars' own clearing for its lesser altars (its
+    // chapter index.js). Step 3 builds the altars on these spots (mere_growth.js)
+    { const f = moveFirstCamp(W, P, this.camps, this.start); if (f) { const y = W.h(f.x, f.z), F = FIRST; this.firstCampCells = shapeGround(W, U, f.x, f.z, F.ease + 1, (x, z, h) => y + (h - y) * smooth(F.level, F.ease, Math.hypot(x - f.x, z - f.z))); f.y = y; f.levelledTo = +y.toFixed(2); } }
+    this.campCleared = clearProps(W, this.camps.spots.map(c => ({ x: c.x, z: c.z, r: 8 })), Object.keys(W.kinds || {})); W.dirtyKinds = true;
     for (const it of this.list) { it.grp.updateMatrixWorld(true); it.box = new THREE.Box3().setFromObject(it.grp); }
     this.tris = this.list.reduce((s, it) => s + this.trisOf(it), 0);
   }

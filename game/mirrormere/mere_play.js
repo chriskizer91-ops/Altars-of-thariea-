@@ -38,6 +38,7 @@ import { MereWorld } from './mere_world.js';      // Altars (Mirrormere): the la
 import { merePlace } from './mere_place.js';
 import DATA from './mere_data.js';
 import { MereMarks } from './mere_marks.js';      // Altars (Mirrormere, step 2): the places, full size
+import { MereGrowth } from './mere_growth.js';      // Altars (Mirrormere, step 3 stage A): the growing
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -75,7 +76,7 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 export function boot() {
   for (const b of document.querySelectorAll('[data-q]')) b.addEventListener('click', () => start(b.dataset.q));
   $('#controlsHint').innerHTML = TOUCH ? 'Left thumb moves · right thumb looks · Jump (hold to glide, again in the air to Moonleap) · Dash'
-    : 'WASD move · mouse looks · Space jump, hold to glide, again in the air to Moonleap · Shift dash · Q swap witch · T talk';      // Altars (Mirrormere): no Use or Gear yet
+    : 'WASD move · mouse looks · Space jump, hold to glide, again in the air to Moonleap · Shift dash · Q swap witch · T talk · E use · G gear';      // Altars (Mirrormere, step 3 stage A): Use and Gear, as Home Isle's
   // Altars: the phone's frame rate on the start screen: Smooth 30 (the default) or Up to 60, remembered
   const paintCap = () => { const v = rememberedCap('phone'); for (const b of document.querySelectorAll('[data-cap]')) b.classList.toggle('on', b.dataset.cap === v); };
   for (const b of document.querySelectorAll('[data-cap]')) b.addEventListener('click', () => { try { localStorage.setItem(capKey('phone'), b.dataset.cap); } catch (_) { } paintCap(); });
@@ -131,7 +132,12 @@ async function start(preset) {
     w.lamp = new THREE.PointLight(k === 'io' ? '#ffe2c0' : '#f4d4ff', 5, 8, 1.5); w.lamp.position.set(0.5, 2.0, 2.2); m.root.add(w.lamp);
   }
   player = W.io; ally = W.kore; S.camYaw = world.SPAWN.yaw;
-  // Altars (Mirrormere): growing, casting, the lessons, the animals and the fights are later steps
+  // Altars (Mirrormere, step 3 stage A): growing: the arriving state, the one altar, the camp altars, the finds, the great
+  // altar, saving (mere_growth.js). Casting, the lessons, the animals and the fights are later stages and steps
+  await prog('Setting out the altars', 0.97);
+  growth = new MereGrowth({ scene, world, solids, marks, parts, camera, renderer, U, S, input, touch: TOUCH, preset, toast: (m, ms) => toast(m, ms), player: () => player, ally: () => ally,
+    pause: () => ISLE.pause(), resume: () => ISLE.resume() });
+  growth.build();
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -150,7 +156,8 @@ async function start(preset) {
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Mirrormere test',
     player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
-    setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop });      // Altars (Mirrormere): no growing switches yet
+    setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
+    extra: () => growth.panelBox() });       // Altars (Mirrormere, step 3 stage A): the growing switches
   { const ph = panelHash(); if (ph) PANEL.restore(ph); }
   toast('Mirrormere.', 3600);      // Altars (Mirrormere)
   if (!QS.has('test')) requestAnimationFrame(loop);
@@ -400,7 +407,22 @@ function allyStep(dt) {
   }
   if (a.soar) a.vy = Math.min(a.vy, 0);
   const want = d > 1.2 ? V3(goal.x - a.pos.x, 0, goal.z - a.pos.z).normalize().multiplyScalar(Math.min(10, d * 2.2)) : V3();
+  // Altars (Mirrormere, step 3 stage A): she follows into the water. A witch on the ground steps only where the water is
+  // shallow (the region kit's rule), so at the edge of deep water the follower stopped and stayed on the shore while Io
+  // swam off (the coordinator, step 1: 34 to 40 m behind after 3 of 16 crossings). Here, when her next step is into deep
+  // water and Io is in the water or the place she is making for is, she hops in as Io does (the same jump), and swims
+  // And, as a player does, when she has been held in one spot for a third of a second while Io is in the water (a shelf's
+  // lip, a stone), she hops (at most once a second)
+  a.hopWait = Math.max(0, (a.hopWait || 0) - dt);
+  const deep = (x, z) => world.h(x, z) < world.wlAt(x, z) - 0.9, pIn = deep(p.pos.x, p.pos.z) || (!p.ground && world.h(p.pos.x, p.pos.z) < world.wlAt(p.pos.x, p.pos.z));
+  if (a.ground && d > 1.2 && player.faint <= 0 && !a.hopWait) {
+    const nx = a.pos.x + want.x * 0.12, nz = a.pos.z + want.z * 0.12, swimming = deep(a.pos.x, a.pos.z), sf = solids.floor(nx, a.pos.y, nz, 0.55, 2.5);
+    const held = (a.heldT || 0) > 0.33 && d > 3 && pIn;
+    if ((!swimming && deep(nx, nz) && (pIn || deep(goal.x, goal.z)) && (sf === null || sf < world.wlAt(nx, nz) - 0.9)) || held) { a.vy = 7.8; a.ground = false; a.hops = (a.hops || 0) + 1; a.hopWait = 1; a.heldT = 0; }
+  }
+  const was = a.pos.clone();
   stepWitch(a, dt, want, false);
+  a.heldT = a.ground && want.lengthSq() > 1 && Math.hypot(a.pos.x - was.x, a.pos.z - was.z) < want.length() * dt * 0.15 ? (a.heldT || 0) + dt : 0;
 }
 function holdTalk(dt) {   // while talking they stand still, facing each other, and keep talking
   for (const w of [player, ally]) { w.m.root.position.copy(w.pos); w.m.root.rotation.y = w.yaw; w.m.root.rotation.x = 0; animateWitch(w.m, dt, 0, false, S.t, AIR0); if ((w.talkT = (w.talkT || 0) + dt) > 0.5) { w.talkT = 0; talk(w.m, true); } }

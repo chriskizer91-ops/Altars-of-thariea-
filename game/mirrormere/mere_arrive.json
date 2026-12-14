@@ -1,0 +1,262 @@
+{
+ "_about": "Mirrormere, step 3 stage A (Dec 13, 2026): the state Io and Kore arrive in, with nothing saved. Made by tools/mirrormere/arrive.mjs: Home Isle's own pace model (tests/home-isle/pace_policy.js) played again with no page on Home Isle's real stops as recorded in tests/home-isle/results-pace-step4.json (as now {\"2\": 140, \"3\": 280} rate 0.004 calm 200, 'forKits'), with Home Isle's rules unchanged; the shortest way (great altar as soon as the bar stops at level 3 with the three central rites and the Blight Wraith done; lit; out over the eased edge). 'save' is that player's game in the shape Home Isle saves it (game/shared/altar_rules.js save()); the page loads it with load(). 'replayMatches' says this replay gave the same XP, level and altar at every one of the run's stops as the recorded run. Do not edit by hand: run the tool again.",
+ "replayMatches": true,
+ "recordedStops": 31,
+ "summary": {
+  "level": 4,
+  "xp": 436,
+  "minutes": 20,
+  "greatLit": {
+   "home": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin"
+  ],
+  "altarSet": {
+   "at": "home",
+   "level": 4,
+   "pieces": [
+    "Brass crescents",
+    "Galaxy pot",
+    "Potion bottle",
+    "Briar crowns",
+    "Splintered shards",
+    "Lilac blossom"
+   ],
+   "candles": [
+    "Drip candles in lilac wax (3) at spot 0",
+    "Candle (1) at spot 7"
+   ]
+  },
+  "carried": [
+   "Lilac blossom",
+   "Basket of yarn",
+   "Potion bottle",
+   "Moonstones",
+   "Briar crowns",
+   "Brass crescents",
+   "Galaxy pot",
+   "Splintered shards"
+  ],
+  "gearCarried": [
+   "Moon Locket",
+   "Rabbit's Tooth",
+   "Moon Sickle",
+   "Moonsilver Knife"
+  ],
+  "worn": {
+   "io": [
+    "Crescent Herb Knife",
+    "Leather Bracers",
+    "Silver Thimble"
+   ],
+   "kore": [
+    "Briar Sickle"
+   ]
+  },
+  "hersForGood": {
+   "io": [
+    "Lunar Mend",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Eager Hands",
+    "Moonstep",
+    "Bramble Cradle",
+    "Moon's Tithe",
+    "Hearthheart"
+   ],
+   "kore": [
+    "Gale Knot",
+    "Threadbridge",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Thorn Waltz",
+    "Moonstep",
+    "Moon's Tithe",
+    "Hearthheart"
+   ]
+  },
+  "passivesLit": {
+   "io": [],
+   "kore": []
+  },
+  "flames": {
+   "io": 12,
+   "kore": 12
+  },
+  "light": {
+   "io": 106,
+   "kore": 146
+  },
+  "fightsOnTheWay": 2,
+  "animalsCalmed": 7
+ },
+ "save": {
+  "v": 2,
+  "xp": 436,
+  "level": 4,
+  "altars": [
+   {
+    "level": 4,
+    "at": "home",
+    "pieces": [
+     {
+      "kind": "moonCharm",
+      "item": "brassCrescents"
+     },
+     {
+      "kind": "crystal",
+      "item": "galaxyPot"
+     },
+     {
+      "kind": "jar",
+      "item": "potionBottle"
+     },
+     {
+      "kind": "blade",
+      "item": "briarCrowns"
+     },
+     {
+      "kind": "blade",
+      "item": "splinteredShards"
+     },
+     {
+      "kind": "herb",
+      "item": "lilacBlossom"
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 0
+     },
+     {
+      "kind": "candle",
+      "item": "candle",
+      "spot": 7
+     }
+    ]
+   }
+  ],
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1
+  },
+  "witches": {
+   "io": {
+    "worn": {
+     "blade": "crescentKnife",
+     "bangle": "leatherBracers",
+     "ring": null,
+     "charm": "silverThimble",
+     "necklace": null
+    },
+    "progress": {},
+    "learned": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 106,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   },
+   "kore": {
+    "worn": {
+     "blade": "briarSickle",
+     "bangle": null,
+     "ring": null,
+     "charm": null,
+     "necklace": null
+    },
+    "progress": {
+     "lastLaugh": 16
+    },
+    "learned": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 146,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   }
+  },
+  "great": {
+   "home": true
+  },
+  "plan": {
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "candle"
+    }
+   ]
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin"
+  ],
+  "wraith": true
+ }
+}
