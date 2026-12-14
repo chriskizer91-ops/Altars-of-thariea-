@@ -21,7 +21,7 @@ from drive import Mere
 WALK = re.search(r"WALK = r'''(.*?)'''", open(os.path.join(T, 'kore_swim.py')).read(), re.S).group(1)
 LIB = re.search(r"LIB = r'''(.*?)'''", open(os.path.join(T, 'growth.py')).read(), re.S).group(1)
 OUT = os.environ.get('ALTARS_SCRATCH', '/home/claude/work/session-dec13/3b/'); os.makedirs(OUT, exist_ok=True)
-RES = os.path.join(T, 'results-coordinator-check-3b.json')
+RES = os.path.join(T, 'results-coordinator-check-3b%s.json' % os.environ.get('ALTARS_RES_TAG', ''))      # a later pass sets ALTARS_RES_TAG=-look4 to keep this step's results as they are
 R = json.load(open(RES)) if os.path.exists(RES) else {}
 PART = sys.argv[1] if len(sys.argv) > 1 else 'keys'
 MORE = r'''

@@ -357,4 +357,4 @@ Ten pictures, one sheet: `coordinator/under-water-player-camera-sheet.jpg`. All 
 
 ## Calls of mine, his to overrule
 - The helper's three questions go to him as they are (Moonstep bearing Kore too; Crescent Cut in the chooser; the dais seen from below).
-- **A look pass on the lake bed comes next,** before stage C: light on the bed, weed and stones, the fish Eleven Altars' own line speaks of ("Doorways under the water, and fish where the hearths were"), the Laptop chooser's height, and the long first-cast line. Its before and after pictures will say whether it was worth it.
+- **A look pass on the lake bed comes next,** before stage C: light on the bed, weed and stones, the Laptop chooser's height, and the long first-cast line. Eleven Altars' own line for the village speaks of fish ("Doorways under the water, and fish where the hearths were"); fish would be new models, so they are asked of him first and are not in the pass. Its before and after pictures will say whether it was worth it.
