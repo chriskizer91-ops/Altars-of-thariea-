@@ -112,7 +112,7 @@ export class MereLessons extends IsleLessons {
       else if (m.what === 'rite' && m.line) out.push('the Rite of the Still Mere');
       else if (m.what === 'falseMoon') out.push('the False Moon cut loose');
     }
-    return out.length ? out.join(' and ') : 'nothing more';
+    return out.length ? (out.length > 1 ? out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1] : out[0]) : 'nothing more';      // (step 4: three things can be named now)
   }
   words(s) {
     const d = this.data[this.cur.id] = { ...(this.data[this.cur.id] || {}) }, w = this.p.player();

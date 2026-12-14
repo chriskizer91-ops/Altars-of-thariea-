@@ -1,0 +1,174 @@
+{
+ "_about": "Frostcrown Peaks, step 3 (Dec 14, 2026): Frostcrown's own entries for the growing tables, laid over the shared tables (game/shared/rules/) and the earlier lands' own (Mirrormere to the Stormwall: those that are there when the page is built) by tools/frostcrown/rules_plugin.mjs. Nothing shared is changed. From the catalog (docs/catalog: 2-altar-items.csv, 1-gear.csv, 3-spells.csv, 10-level-plan.csv, 11-what-teaches-what.csv) and Eleven Altars' lore (docs/lore/3-places.md, 4-things-to-find.md). Every number not in the catalog is a PROPOSAL Christopher can overrule (the report's calls). Left out on purpose: Envoi (the gate 3 reward, step 4) and Hearth-Warmth (the catalog: 'NEEDS A PIECE', no jar or vessel of Frostcrown is named; a question for him).",
+ "items": {
+  "iceCandles": {
+   "name": "Ice candles that burn blue",
+   "kind": "candle",
+   "count": 3,
+   "cluster": 3,
+   "teaches": [],
+   "land": "Frostcrown Peaks",
+   "model": {
+    "ea": "candles",
+    "opts": {
+     "wax": "bone"
+    }
+   },
+   "groundModel": {
+    "ea": "candles",
+    "opts": {
+     "wax": "bone"
+    }
+   },
+   "standIn": "Eleven Altars' 'Candle group' in bone-white wax (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it. Their flames burn the usual gold here: a blue flame needs his picture or a new candle look (a call).",
+   "_count": "The catalog's candles of Frostcrown (2-altar-items.csv). A cluster of 3, as the Stormwall's lantern and Bogmire's rush-lights."
+  },
+  "ringOfIcicles": {
+   "name": "A ring of icicles",
+   "kind": "blade",
+   "teaches": [],
+   "land": "Frostcrown Peaks",
+   "model": {
+    "ea": "crystal",
+    "opts": {
+     "color": "ice",
+     "size": "small"
+    }
+   },
+   "standIn": "Eleven Altars' 'Crystal cluster' in ice blue, small (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it",
+   "_teaches": "Nothing: the catalog (13-balance-notes.csv) lists it among the named pieces with nothing to teach yet. Strength only (blades and thorns)."
+  },
+  "rimeCrystals": {
+   "name": "Rime crystals",
+   "kind": "crystal",
+   "teaches": [
+    "rimebite"
+   ],
+   "land": "Frostcrown Peaks",
+   "model": {
+    "ea": "crystal",
+    "opts": {
+     "color": "moon",
+     "size": "medium"
+    }
+   },
+   "standIn": "Eleven Altars' 'Crystal cluster' in its pale moon white (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it"
+  },
+  "oxSkull": {
+   "name": "Ox skull with frost",
+   "kind": "skull",
+   "teaches": [
+    "emberWard"
+   ],
+   "land": "Frostcrown Peaks",
+   "model": {
+    "ea": "skull"
+   },
+   "standIn": "Eleven Altars' 'Horned skull' (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it",
+   "_where": "From a long-dead ox, never the Hoarmantle (the catalog: never from a beast the witches freed)."
+  },
+  "whiteHeather": {
+   "name": "White heather",
+   "kind": "herb",
+   "teaches": [
+    "echo"
+   ],
+   "land": "Frostcrown Peaks",
+   "model": {
+    "ea": "flower",
+    "opts": {
+     "kind": "clump",
+     "color": "white"
+    }
+   },
+   "standIn": "Eleven Altars' 'Pale flowers' in white (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it"
+  }
+ },
+ "gear": {
+  "frostScythe": {
+   "name": "Frost Scythe",
+   "slot": "blade",
+   "for": "kore",
+   "attack": 28,
+   "abilities": [],
+   "offering": {
+    "strength": 2
+   },
+   "text": "A long scythe, its blade white with frost.",
+   "_attack": "A PROPOSAL: above Northwood's Wolf-Tooth Scythe (22) and the Antler Scythe (27), Kore's blade at level 15. Teaches nothing (the catalog: strength only under the group rule; Rimebite is the Rime crystals'). The words are a proposal; his picture is 01-Worn-pieces/06-frost-scythe."
+  },
+  "hoarfrostBell": {
+   "name": "Hoarfrost Bell",
+   "slot": "charm",
+   "abilities": [
+    "toll"
+   ],
+   "text": "A small bell under a skin of hoarfrost.",
+   "_where": "The catalog: 'dropped by the Rime Orrery' (step 4). Until step 4 it lies in the ice town under the Orrery's spot (frost_finds.json; a call). For both witches (the catalog). The words are a proposal; his picture is 01-Worn-pieces/09-hoarfrost-bell."
+  }
+ },
+ "abilities": {
+  "rimebite": {
+   "name": "Rimebite",
+   "kind": "spell",
+   "element": "Tide",
+   "power": 15,
+   "learn": {
+    "io": 180,
+    "kore": 180
+   },
+   "text": "Frost locks a foe's feet for a moment.",
+   "_power": "A PROPOSAL: above Spindrift (14) at level 13; step 4 sets the fights. 180 XP: the catalog's suggestion."
+  },
+  "toll": {
+   "name": "Toll",
+   "kind": "action",
+   "learn": {
+    "io": 180,
+    "kore": 180
+   },
+   "text": "Ring once: every snarl near by is pulled out of its beast.",
+   "_now": "The catalog's words. Taught by the Hoarfrost Bell, worn. Here it rings (frost_cast.js: a ring of frost and the bell's note); the snarls come with step 4."
+  },
+  "echo": {
+   "name": "Echo",
+   "kind": "passive",
+   "cost": 6,
+   "effect": {
+    "healEcho": 50
+   },
+   "learn": {
+    "io": 180
+   },
+   "text": "Each heal echoes once, smaller.",
+   "_effect": "A PROPOSAL: the echo at half; step 4 reads it in fights. Taught by White heather (the catalog moves the Snowdrift Robe's spell to it)."
+  },
+  "emberWard": {
+   "name": "Ember Ward",
+   "kind": "passive",
+   "cost": 4,
+   "effect": {
+    "resist": [
+     "Ember"
+    ]
+   },
+   "learn": {
+    "io": 180,
+    "kore": 180
+   },
+   "text": "Resists Ember.",
+   "_from": "Taught by the Ox skull with frost (the catalog moves the Rime Bangle's spell to it)."
+  },
+  "emberInHand": {
+   "name": "Ember-in-Hand",
+   "kind": "field",
+   "field": "emberInHand",
+   "rite": "frozenRings",
+   "learn": {},
+   "text": "Warmth held in the palm: it melts ice walls and holds the cold and the whiteout off for a while.",
+   "_lore": "Eleven Altars' lore (3-places.md, Frostcrown: 'Taught: Ember-in-Hand', its words). Taught to both witches for good by the Rite of the Frozen Rings (a call: the lore names no rite for it, and this land's one rite is the Frozen Rings; the lore says its warmth thaws the orrery's rings). Eleven Altars has no rules or look for it; this page's own (frost_cast.js): 45 seconds, 60 to gather again (PROPOSALS)."
+  }
+ },
+ "recipes": {},
+ "foes": {}
+}

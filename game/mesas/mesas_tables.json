@@ -1,0 +1,81 @@
+{
+ "_about": "The Red Mesas, step 3 (Dec 14, 2026): what the Red Mesas add to the shared rules tables (game/shared/rules/items.json, gear.json, abilities.json), laid over them, after Mirrormere's, when the Red Mesas' page is built (tools/mesas/rules_plugin.mjs). The shared files are not changed. Everything is from the catalog (docs/catalog/2-altar-items.csv, 3-spells.csv, 11-what-teaches-what.csv, 12-gear-by-level.csv) and Eleven Altars' own tables (its rules/data/gear.json: the Sun-Bronze Knife and its numbers). Under Christopher's group rule (Dec 7) each land's named altar pieces teach: Turquoise teaches Brass Flare and Hollowmark, the Cattle skull Fate's Thread and Moon Ward. Bright Tithe has no teacher here: the catalog says its land 'NEEDS A PIECE' of the moon and star charms, and none exists (a question for Christopher). The other four Red Mesas pieces (Clay lamps, Painted pot, Obsidian, Desert flowers) teach nothing and have no model, so they are not in this land yet. Models: Turquoise and the Cattle skull have no model of their own (9-pictures-needed.csv) and no Eleven Altars look; each is shown with an Altar Workshop piece of its kind (a small ice-blue crystal cluster; the Horned skull) as a STAND-IN until Christopher's pictures. XP to learn is the catalog's ('suggested' where it says so).",
+ "items": {
+  "turquoise": {
+   "name": "Turquoise",
+   "kind": "crystal",
+   "teaches": ["brassFlare", "hollowmark"],
+   "land": "Red Mesas",
+   "model": { "ea": "crystal", "opts": { "color": "ice", "size": "small" } },
+   "standIn": "The Altar Workshop's crystal cluster in its ice-blue colour (workshop/pieces.js 'crystal'), until Christopher's picture"
+  },
+  "cattleSkull": {
+   "name": "Cattle skull",
+   "kind": "skull",
+   "teaches": ["fatesThread", "moonWard"],
+   "land": "Red Mesas",
+   "model": { "ea": "skull", "opts": { "size": "small" } },
+   "standIn": "The Altar Workshop's Horned skull (workshop/pieces.js 'skull'), until Christopher's picture",
+   "_kind": "A skull (the catalog's 'Skull: resolve +2', the finer piece of its group), as Mirrormere's Heron skull. A call Christopher can overrule."
+  }
+ },
+ "gear": {
+  "sunBronzeKnife": {
+   "name": "Sun-Bronze Knife",
+   "slot": "blade",
+   "attack": 24,
+   "element": "Ember",
+   "abilities": [],
+   "offering": { "magic": 2 },
+   "text": "A bronze crescent from the sun temple, turquoise along the spine.",
+   "_abilities": "Eleven Altars' table has it teach Brass Flare; the catalog (12-gear-by-level.csv) gives it strength only, and Turquoise teaches Brass Flare (Christopher's group rule). The catalog is followed."
+  }
+ },
+ "abilities": {
+  "hollowmark": {
+   "name": "Hollowmark",
+   "kind": "spell",
+   "element": "Hollow",
+   "power": 8,
+   "learn": { "kore": 190 },
+   "text": "Marks a foe: it can't hide, and Kore's hits on it count double for the Witching Hour.",
+   "_power": "A PROPOSAL: the catalog plans it with no numbers ('planned only'). It does its work in fights (step 4); 8 keeps it below Undertow (10)."
+  },
+  "brightTithe": {
+   "name": "Bright Tithe",
+   "kind": "passive",
+   "cost": 4,
+   "effect": { "witchingLong": 25 },
+   "learn": { "io": 190, "kore": 190 },
+   "text": "The Witching Hour lasts longer.",
+   "_teacher": "No teacher in the Red Mesas: the catalog's 'NEEDS A PIECE' (moon and star charms). A question for Christopher. The effect key is new and does nothing until step 4's fights read it."
+  },
+  "fatesThread": {
+   "name": "Fate's Thread",
+   "kind": "passive",
+   "cost": 6,
+   "effect": { "sharedMark": 25 },
+   "learn": { "kore": 200 },
+   "text": "The foe she has drawn takes more from Io too.",
+   "_effect": "The catalog's words; the effect key is new and does nothing until step 4's fights read it."
+  },
+  "moonWard": {
+   "name": "Moon Ward",
+   "kind": "passive",
+   "cost": 4,
+   "effect": { "resist": ["Moon"] },
+   "learn": { "io": 200, "kore": 200 },
+   "text": "Resists Moon."
+  },
+  "stonesong": {
+   "name": "Stonesong",
+   "kind": "field",
+   "field": "stonesong",
+   "rite": "echoes",
+   "learn": {},
+   "text": "Sing to the stone of a cliff: ledges step out of it for a while, a stair to climb.",
+   "_lore": "Eleven Altars' lore (3-places.md, the Red Mesas): the land teaches Stonesong ('sing to stone and ledges and steps rise out of it for a while'); 2-chapters.md: 'The witches sing steps out of the canyon walls'. That the Rite of Echoes is what teaches it is a call (the land's one rite). Eleven Altars has no rules or look for it; this page's own (game/mesas/mesas_cast.js): a stair of the Altar Workshop's dressed risers (3.2 times their size) steps out of the cliff she faces, up to 24 ledges 1.2 m apart (about 29 m), for 40 seconds, then sinks back; it can be sung again 20 seconds after. A call Christopher can overrule."
+  }
+ },
+ "recipes": {}
+}

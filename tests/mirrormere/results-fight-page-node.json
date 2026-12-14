@@ -1,0 +1,548 @@
+{
+ "when": "2026-12-14T19:34:45.191Z",
+ "pass": 38,
+ "of": 38,
+ "checks": [
+  {
+   "what": "snarls: the fight opens, the stage is chosen on dry ground near where she stood",
+   "ok": true,
+   "got": {
+    "moved": 0,
+    "turn": 0,
+    "hidden": 0,
+    "landmarks": 0,
+    "ground": 0,
+    "tried": 612,
+    "good": 612,
+    "ms": 17
+   }
+  },
+  {
+   "what": "snarls: two snarls, each one knot of the float-and-lure model (one shows the float, one the lure)",
+   "ok": true,
+   "got": [
+    "snarlMere",
+    "snarlMere"
+   ]
+  },
+  {
+   "what": "snarls: the witches stand on the stage, not where they were",
+   "ok": true,
+   "got": {
+    "x": 300,
+    "y": 1,
+    "z": 300
+   }
+  },
+  {
+   "what": "snarls: the world is held while it lasts (S.hold), and the iris closed and opened",
+   "ok": true,
+   "got": [
+    {
+     "closed": true,
+     "at": 304.756989
+    },
+    {
+     "closed": false,
+     "at": 328.075839
+    },
+    {
+     "closed": true,
+     "at": 433.240117
+    },
+    {
+     "closed": false,
+     "at": 438.212764
+    }
+   ]
+  },
+  {
+   "what": "snarls: it ends, won (the cards player at level 5)",
+   "ok": true,
+   "got": "won"
+  },
+  {
+   "what": "snarls: every snarl cut loose gives its XP (cutSnarl each; at level 5 the bar itself waits for the great altar)",
+   "ok": true,
+   "got": {
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl"
+    ],
+    "xp0": 620,
+    "xp": 620
+   }
+  },
+  {
+   "what": "snarls: after, she stands where she stood, the world runs again, the foes are gone from the scene",
+   "ok": true,
+   "got": {
+    "pos": {
+     "x": 300,
+     "y": 1,
+     "z": 300
+    },
+    "hold": false,
+    "kids": 1,
+    "n0": 1
+   }
+  },
+  {
+   "what": "snarls: a quiet stretch follows (encounter.calm)",
+   "ok": true,
+   "got": 200
+  },
+  {
+   "what": "snarls: the game is saved after a won fight",
+   "ok": true,
+   "got": 1
+  },
+  {
+   "what": "snarls: frames and taps",
+   "ok": true,
+   "got": {
+    "frames": 997,
+    "taps": 7
+   }
+  },
+  {
+   "what": "mirrorling: one otter's mirrorling, its model rises",
+   "ok": true,
+   "got": [
+    [
+     "rise"
+    ]
+   ]
+  },
+  {
+   "what": "mirrorling: her menu has Run (not a gate) and no great ritual (only at the False Moon)",
+   "ok": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "blade",
+    "run"
+   ]
+  },
+  {
+   "what": "mirrorling: the runner ends it (fled, won or lost) and the page closes",
+   "ok": true,
+   "got": "fled"
+  },
+  {
+   "what": "moon: it lies on the lake 26 m out from the island, away from the stones",
+   "ok": true,
+   "got": {
+    "state": "reflect",
+    "x": 26,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "moon: it Pulls: the animals are pulled toward it, and the first time Eleven Altars' line is said",
+   "ok": true,
+   "got": {
+    "pulls": [
+     {
+      "x": 26,
+      "z": 0
+     }
+    ],
+    "said": [
+     "The second moon in the lake flares. Every cursed beast on the shore turns toward the water.",
+     "Where the beast looked into the lake, its reflection climbs out. A mirrorling.",
+     "The Gnaw here is cut loose. The shore is quiet a while."
+    ]
+   }
+  },
+  {
+   "what": "moon: the page hooked the animals' water to the mirrorlings",
+   "ok": true,
+   "got": "function"
+  },
+  {
+   "what": "risen: an otter dragged in rises as an otter's mirrorling in the shallows",
+   "ok": true,
+   "got": [
+    "mirrorlingOtter"
+   ]
+  },
+  {
+   "what": "risen: walking up to it starts its staged fight",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "mirrorling",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "mirrorlingOtter",
+      "name": "Otter's mirrorling",
+      "hp": 400,
+      "max": 400,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.66,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.62,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "mirrorling",
+       "keys": [
+        "mirrorlingOtter"
+       ],
+       "at": [
+        153,
+        0
+       ],
+       "walked": 0,
+       "t": 0.36666666666666664,
+       "result": "won"
+      }
+     ]
+    },
+    "risen": [],
+    "moon": {
+     "state": "reflect",
+     "x": 26,
+     "z": 0,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 4,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 612,
+     "good": 345,
+     "ms": 11
+    }
+   }
+  },
+  {
+   "what": "risen: never more than two at once (risen.max)",
+   "ok": true,
+   "got": 2
+  },
+  {
+   "what": "encounter: walking on the open shore far from everything, a fight comes (snarls away from the water)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMere"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none at the landing (notNear.start)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMere"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "encounter: none once the great altar is lit (the curse lets go)",
+   "ok": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlMere"
+      ],
+      "at": [
+       400,
+       300
+      ],
+      "walked": 0,
+      "t": 0.03333333333333333,
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "what": "gate: below level 5 the False Moon does not rise",
+   "ok": true,
+   "got": "reflect"
+  },
+  {
+   "what": "gate: at level 5 within 46 m of the island it rises (\"The False Moon rises.\"), then the picker shows",
+   "ok": true,
+   "got": {
+    "state": "fight",
+    "picking": true
+   }
+  },
+  {
+   "what": "gate: the picker offers Easy, Medium, Hard, Crazy and Not yet, Medium marked (nothing beaten earlier: no cap)",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The False Moon · two mirrorlings first</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small"
+  },
+  {
+   "what": "gate: Not yet: it sinks back into the lake and waits until they have been away",
+   "ok": true,
+   "got": {
+    "state": "reflect",
+    "x": 26,
+    "z": 0,
+    "spent": true
+   }
+  },
+  {
+   "what": "gate: it does not rise again while they stay",
+   "ok": true,
+   "got": "reflect"
+  },
+  {
+   "what": "gate: after going away and coming back, it rises again",
+   "ok": true,
+   "got": {
+    "state": "fight",
+    "x": 26,
+    "z": 0,
+    "spent": false
+   }
+  },
+  {
+   "what": "gate: Medium chosen: the gate opens on the drowned island, the heron's mirrorling first, no Run on the menu",
+   "ok": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "mirrorlingHeron",
+      "name": "Heron's mirrorling",
+      "hp": 800,
+      "max": 800,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.61,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.78,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        20,
+        0
+       ],
+       "walked": 0,
+       "t": 8.166666666666648,
+       "result": "won"
+      }
+     ]
+    },
+    "risen": [],
+    "moon": {
+     "state": "fight",
+     "x": 26,
+     "z": 0,
+     "spent": false
+    },
+    "cut": false,
+    "stage": {
+     "moved": 8,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "what": "gate: the witches stand on dry ground on the island, the mirrorling in front of them",
+   "ok": true,
+   "got": {
+    "io": {
+     "x": 20,
+     "y": 0.6,
+     "z": 0
+    },
+    "foe": {
+     "x": 14.5,
+     "y": 0.6599999999999999,
+     "z": 0
+    }
+   }
+  },
+  {
+   "what": "gate: its stages come in order (heron's mirrorling, otter's, the False Moon) as far as the witches got",
+   "ok": true,
+   "got": [
+    "mirrorlingHeron",
+    "mirrorlingOtter",
+    "falseMoon"
+   ]
+  },
+  {
+   "what": "gate won: the False Moon is cut loose, falls back into the lake, Medium kept for the journey, saved",
+   "ok": true,
+   "got": {
+    "cut": true,
+    "bosses": {
+     "falseMoon": "medium"
+    },
+    "moon": "cut"
+   }
+  },
+  {
+   "what": "gate won: the False Moon's three parts were cut in order (rim, spokes, heart) and it gave 3 times cutEntity",
+   "ok": true,
+   "got": {
+    "parts": [
+     "spokes",
+     "heart"
+    ],
+    "deeds": [
+     "cutSnarl",
+     "cutSnarl",
+     "cutEntity",
+     "cutEntity",
+     "cutEntity"
+    ]
+   }
+  },
+  {
+   "what": "gate won: it is gone from the lake, and it never rises again",
+   "ok": true,
+   "got": "gone"
+  },
+  {
+   "what": "gate: result with the careful player at L5best on Medium",
+   "ok": true,
+   "got": {
+    "result": "won",
+    "stages": [
+     "mirrorlingHeron",
+     "mirrorlingOtter",
+     "falseMoon"
+    ]
+   }
+  },
+  {
+   "what": "cap: after a gate boss beaten on Easy, only Easy can be picked here",
+   "ok": true,
+   "got": [
+    [
+     "easy",
+     true
+    ],
+    [
+     "medium",
+     false
+    ],
+    [
+     "hard",
+     false
+    ],
+    [
+     "crazy",
+     false
+    ]
+   ]
+  },
+  {
+   "what": "cap: after Hard, the picker shows Crazy greyed and Medium marked",
+   "ok": true,
+   "got": "<h3>How hard?</h3><div class=\"who\">The False Moon · two mirrorlings first</div><button data-b=\"easy\"  class=\"\">Easy<span class=\"k\">1</span><small>A fight you will win if you keep your light up.</small></button><button data-b=\"medium\"  class=\"def\">Medium<span class=\"k\">2</span><small>A real fight: he"
+  },
+  {
+   "what": "saved: with the False Moon cut loose it is gone and never rises",
+   "ok": true,
+   "got": "gone"
+  }
+ ]
+}

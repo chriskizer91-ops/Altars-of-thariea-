@@ -1,0 +1,419 @@
+{
+ "wall": {
+  "nearest": 338,
+  "pieces": 1750,
+  "items": [
+   {
+    "piece": "rockface",
+    "kind": "red",
+    "n": 1750,
+    "near": 3914,
+    "far": 592
+   }
+  ],
+  "wallTris": 6849500,
+  "drawnNear": 0,
+  "drawnFar": 313
+ },
+ "when": "2026-12-14T19:39:11.553Z",
+ "ms": 3204,
+ "tris": 76504,
+ "greatTris": 68978,
+ "stonesTris": 7526,
+ "dwellings": [
+  {
+   "name": "Cliff dwelling 1",
+   "x": 318.7,
+   "z": -369.2,
+   "y": 40.5,
+   "floor": 43,
+   "ground": 32.4
+  },
+  {
+   "name": "Cliff dwelling 2",
+   "x": -400,
+   "z": -292.3,
+   "y": 40.6,
+   "floor": 43,
+   "ground": 35.1
+  },
+  {
+   "name": "Cliff dwelling 3",
+   "x": -310.3,
+   "z": -186.2,
+   "y": 45.3,
+   "floor": 47.9,
+   "ground": 35.8
+  },
+  {
+   "name": "Cliff dwelling 4",
+   "x": 450.9,
+   "z": -209.7,
+   "y": 32.3,
+   "floor": 34.9,
+   "ground": 27
+  },
+  {
+   "name": "Cliff dwelling 5",
+   "x": -302.4,
+   "z": -96.8,
+   "y": 41.3,
+   "floor": 44.1,
+   "ground": 32.9
+  },
+  {
+   "name": "Cliff dwelling 6",
+   "x": -363.5,
+   "z": 36,
+   "y": 41.7,
+   "floor": 44.3,
+   "ground": 29.5
+  },
+  {
+   "name": "Cliff dwelling 7",
+   "x": -158.4,
+   "z": 173.5,
+   "y": 48.3,
+   "floor": 50.9,
+   "ground": 38.7
+  }
+ ],
+ "camps": [
+  {
+   "id": "mesas-camp-1",
+   "x": 16.7,
+   "z": -175.3,
+   "y": 230.9
+  },
+  {
+   "id": "mesas-camp-2",
+   "x": 112.7,
+   "z": 520.7,
+   "y": 209.2
+  },
+  {
+   "id": "mesas-camp-3",
+   "x": -459.3,
+   "z": 240.7,
+   "y": 31.6
+  },
+  {
+   "id": "mesas-camp-4",
+   "x": 520.7,
+   "z": 76.7,
+   "y": 208
+  },
+  {
+   "id": "mesas-camp-5",
+   "x": -451.3,
+   "z": -235.3,
+   "y": 29.8
+  },
+  {
+   "id": "mesas-camp-6",
+   "x": 404.7,
+   "z": -327.3,
+   "y": 25.7
+  },
+  {
+   "id": "mesas-camp-7",
+   "x": 164.7,
+   "z": 160.7,
+   "y": 217.9
+  }
+ ],
+ "thirdSun": {
+  "x": 157.58727793647884,
+  "z": -354.23369201569506,
+  "y": 228.91554583949969,
+  "score": 211.6,
+  "fromAltar": 70
+ },
+ "cleared": 0,
+ "summary": [
+  {
+   "name": "The slot canyon",
+   "kind": "slot",
+   "x": -25.08,
+   "z": 488.92,
+   "tris": 0
+  },
+  {
+   "name": "The dry falls",
+   "kind": "falls",
+   "x": -251.33,
+   "z": -287.33,
+   "tris": 0
+  },
+  {
+   "name": "The sun temple (the land kit: its ruin and platform)",
+   "kind": "temple",
+   "x": 113.33,
+   "z": -300,
+   "tris": 0
+  },
+  {
+   "name": "The great altar (the sun temple)",
+   "kind": "altar",
+   "x": 113.33,
+   "z": -300,
+   "tris": 68978,
+   "w": 14.3,
+   "d": 13.53,
+   "h": 7.92,
+   "bottom": 233.56,
+   "top": 241.48
+  },
+  {
+   "name": "The singing stones",
+   "kind": "stones",
+   "x": 159.55,
+   "z": -408.39,
+   "tris": 7526,
+   "w": 3.22,
+   "d": 3.88,
+   "h": 2.5,
+   "bottom": 222.56,
+   "top": 225.06
+  },
+  {
+   "name": "Cliff dwelling 1 (the land kit)",
+   "kind": "dwelling",
+   "x": 318.71,
+   "z": -369.17,
+   "tris": 0
+  },
+  {
+   "name": "Cliff dwelling 2 (the land kit)",
+   "kind": "dwelling",
+   "x": -399.97,
+   "z": -292.34,
+   "tris": 0
+  },
+  {
+   "name": "Cliff dwelling 3 (the land kit)",
+   "kind": "dwelling",
+   "x": -310.34,
+   "z": -186.19,
+   "tris": 0
+  },
+  {
+   "name": "Cliff dwelling 4 (the land kit)",
+   "kind": "dwelling",
+   "x": 450.93,
+   "z": -209.66,
+   "tris": 0
+  },
+  {
+   "name": "Cliff dwelling 5 (the land kit)",
+   "kind": "dwelling",
+   "x": -302.36,
+   "z": -96.8,
+   "tris": 0
+  },
+  {
+   "name": "Cliff dwelling 6 (the land kit)",
+   "kind": "dwelling",
+   "x": -363.49,
+   "z": 36.01,
+   "tris": 0
+  },
+  {
+   "name": "Cliff dwelling 7 (the land kit)",
+   "kind": "dwelling",
+   "x": -158.44,
+   "z": 173.45,
+   "tris": 0
+  },
+  {
+   "name": "The Third Sun's spot (step 4: marked, empty)",
+   "kind": "thirdSun",
+   "x": 157.59,
+   "z": -354.23,
+   "y": 228.92,
+   "tris": 0
+  }
+ ],
+ "checks": [
+  {
+   "name": "every place is built with no error",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "the great altar is made (Eleven Altars' greatAltar, the Red Mesas' own: redmesas)",
+   "pass": true,
+   "got": 68978,
+   "want": "> 0"
+  },
+  {
+   "name": "the singing stones are made",
+   "pass": true,
+   "got": 7526,
+   "want": "> 0"
+  },
+  {
+   "name": "the cliff dwellings are made solid (their own far model)",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "a witch stands on the dais (a little above the ground)",
+   "pass": true,
+   "got": 0.2,
+   "want": "0 to 0.5 m over the ground"
+  },
+  {
+   "name": "the ground in front of the stones is within 1 m of their foot",
+   "pass": true,
+   "got": -0.6,
+   "want": "< 1"
+  },
+  {
+   "name": "a witch can stand in each cliff dwelling, up off the canyon floor (7 of 7)",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "the slot canyon: a floor between walls at least 15 m high either side, from 25 m in",
+   "pass": true,
+   "got": [
+    {
+     "t": 10,
+     "floor": 31.3,
+     "wall": 32.7
+    },
+    {
+     "t": 25,
+     "floor": 32.8,
+     "wall": 48.8
+    },
+    {
+     "t": 40,
+     "floor": 34.3,
+     "wall": 73.5
+    },
+    {
+     "t": 55,
+     "floor": 35.8,
+     "wall": 103.3
+    }
+   ],
+   "want": "walls > 15 m over the floor"
+  },
+  {
+   "name": "its floor rises inward",
+   "pass": true,
+   "got": [
+    31.3,
+    32.8,
+    34.3,
+    35.8
+   ],
+   "want": "rising"
+  },
+  {
+   "name": "it ends blind (the rock closes past its end)",
+   "pass": true,
+   "got": 99.1,
+   "want": "> 10 m"
+  },
+  {
+   "name": "it was cut into rock that stood there before (30 m in, on the floor)",
+   "pass": true,
+   "got": 24.7,
+   "want": "> 10 m cut"
+  },
+  {
+   "name": "the dry falls: a wash cut back from the lip",
+   "pass": true,
+   "got": 1.6,
+   "want": "> 0.8 m deep"
+  },
+  {
+   "name": "the falls drop 74.9 m to a basin at the foot",
+   "pass": true,
+   "got": [
+    74.9,
+    32.4
+   ],
+   "want": "a drop over 40 m"
+  },
+  {
+   "name": "7 camp altars (Eleven Altars' spread at one third, fewer if there is no room)",
+   "pass": true,
+   "got": 7,
+   "want": "4 to 9"
+  },
+  {
+   "name": "each camp altar stands on flat ground (under 1.5 m across 8 m)",
+   "pass": true,
+   "got": [
+    0.8,
+    0.4,
+    0.6,
+    0.7,
+    0.2,
+    0.5,
+    0.2
+   ],
+   "want": "< 1.5"
+  },
+  {
+   "name": "each camp altar is dry (over the water)",
+   "pass": true,
+   "got": [
+    230.9,
+    209.2,
+    31.6,
+    208,
+    29.8,
+    25.7,
+    217.9
+   ],
+   "want": "dry"
+  },
+  {
+   "name": "no two camp altars stand within 120 m",
+   "pass": true,
+   "got": null,
+   "want": "> 120 m apart"
+  },
+  {
+   "name": "the Third Sun's spot is marked on the temple mesa top",
+   "pass": true,
+   "got": {
+    "x": 157.6,
+    "z": -354.2,
+    "y": 228.9
+   },
+   "want": "on the temple mesa"
+  },
+  {
+   "name": "the canyon walls stand round the land (1750 pieces, rockface 1750)",
+   "pass": true,
+   "got": [
+    {
+     "piece": "rockface",
+     "kind": "red",
+     "n": 1750,
+     "near": 3914,
+     "far": 592
+    }
+   ],
+   "want": "> 50 pieces"
+  },
+  {
+   "name": "from the start, looking at the nearest wall (338 m off), it is drawn (0 pieces near, 313 far; past 450 m they are left out, Eleven Altars' own rule for a 10 m piece)",
+   "pass": true,
+   "got": [
+    0,
+    313
+   ],
+   "want": "> 0"
+  }
+ ]
+}

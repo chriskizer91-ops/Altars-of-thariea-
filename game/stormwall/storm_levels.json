@@ -1,0 +1,109 @@
+{
+ "_about": "The Stormwall, step 3 (Dec 14, 2026): the Stormwall's own numbers for growing, laid over the shared table game/shared/rules/levels.json and the earlier lands' own (tools/stormwall/rules_plugin.mjs; every key here replaces the same key there, one level deep for objects). Nothing shared is changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). The Stormwall is levels 13 and 14 (docs/catalog/10-level-plan.csv), closed by the Rite of the Lamp Room. The witches arrive at level 13 (Harvest Downs' great altar gives it); one bar to 14; the great altar asks level 14 and the rite, and gives 15 (Frostcrown's first).",
+ "land": "stormwall",
+ "bars": {
+  "13": 0,
+  "14": 200,
+  "_dec14": "13 is 0: Harvest Downs' great altar gives it. 14 is the Stormwall's one bar, 200 (a PROPOSAL, the earlier lands' way: about 60% of the land's XP before creatures: 10 places at 20, 7 camp altars at 15 and the rite at 30 make 335). When step 4 brings the animals and the fights it should be looked at again."
+ },
+ "_standIns": {
+  "bars": {
+   "4": 0,
+   "5": 200,
+   "6": 0,
+   "7": 200,
+   "8": 0,
+   "9": 200,
+   "10": 0,
+   "11": 0,
+   "12": 190
+  },
+  "_about": "Used only for a level whose bar no earlier land's file sets when the page is built (the plugin fills only missing keys): the same stand-ins Northwood's and Harvest Downs' builders use."
+ },
+ "barStop": 14,
+ "greatAltars": {
+  "stormwall": {
+   "asks": {
+    "level": 14,
+    "rites": [
+     "lampRoom"
+    ],
+    "shrines": [],
+    "wrecklight": false,
+    "_wrecklight": "The Wrecklight, the great Gnaw of the Stormwall (lore: 3-places.md), at the top of the lighthouse (storm_layout.js P.wrecklight). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch."
+   },
+   "holders": 14,
+   "gives": {
+    "level": 15
+   }
+  }
+ },
+ "candleAuto": {
+  "13": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    7,
+    "dripCandles"
+   ],
+   [
+    1,
+    "dripCandles"
+   ],
+   [
+    2,
+    "candlePair"
+   ],
+   [
+    6,
+    "candlePair"
+   ]
+  ],
+  "14": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    7,
+    "dripCandles"
+   ],
+   [
+    1,
+    "dripCandles"
+   ],
+   [
+    2,
+    "dripCandles"
+   ],
+   [
+    6,
+    "candlePair"
+   ]
+  ],
+  "15": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    7,
+    "dripCandles"
+   ],
+   [
+    1,
+    "dripCandles"
+   ],
+   [
+    2,
+    "dripCandles"
+   ],
+   [
+    6,
+    "dripCandles"
+   ]
+  ]
+ }
+}

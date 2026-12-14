@@ -1,0 +1,164 @@
+{
+ "_about": "Bogmire Fen, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json). Every spot is worked out from the places' data (bog_layout.js placeSpots and the stilt town's houses from Eleven Altars' Landmarks: the huts, the weirs, the buoy, the town, the dark heart, the ring of rush-lights), and the land's height and water, never from a model, so the land can be dressed again without moving any of it. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below ('spots'). 'level': the level plan's level for it (docs/catalog/10-level-plan.csv). 'under': it lies under the water (Reedbreath, which they carry from Mirrormere). 'why': where the spot comes from.",
+ "spots": {
+  "_about": "How each named spot is found (Eleven Altars' own spots, chapter/bogmire/index.js finds): huts: the peat cutters' huts' middle (its Bog Oak Knife); weirs: the eel weirs' middle (its Eel-Skin Cord); buoy: the bell buoy, on its float, 'float' metres over the water (its Rush Hat was tied to the cage); street: between the stilt town's first two drowned houses, under the water (its Peat-Dyed Robe); isle: on the dark heart's peat island, 'out' metres from the great altar on the side away from the ring of rush-lights.",
+  "huts": {
+   "from": "huts"
+  },
+  "weirs": {
+   "from": "weirs"
+  },
+  "buoy": {
+   "from": "buoy",
+   "float": 0.6
+  },
+  "street": {
+   "from": "street",
+   "under": true
+  },
+  "isle": {
+   "from": "isle",
+   "out": 9
+  }
+ },
+ "gear": [
+  {
+   "gear": "bogOakKnife",
+   "at": "huts",
+   "level": 6,
+   "why": "Eleven Altars: 'On a nail in the peat cutters' hut: a knife of black bog oak' (the catalog: Bogmire: the peat cutters' huts). Across the black mire."
+  },
+  {
+   "gear": "eelSkinCord",
+   "at": "weirs",
+   "level": 6,
+   "why": "Eleven Altars: 'Caught on a weir stake: an eel's shed skin' (the catalog: Bogmire: the eel weirs)"
+  },
+  {
+   "gear": "bellmakersSickle",
+   "at": "buoy",
+   "level": 7,
+   "why": "A PROPOSAL: the catalog had it in a shop of the second town, and the fen has no shop (its town is drowned). The bell buoy is the fen's one bell, and Eleven Altars' Rush Hat, set aside, lay there."
+  },
+  {
+   "gear": "thornwoodStaff",
+   "at": "isle",
+   "level": 7,
+   "why": "A PROPOSAL: the catalog had it in a shop of the first town. Thornwood, on the peat island inside the ring of drowned thickets, by the great altar."
+  }
+ ],
+ "pieces": [
+  {
+   "item": "bogMyrtle",
+   "at": "bogmire-camp-1",
+   "level": 6,
+   "why": "the one piece that waits for this land at level 6, on the camp altar nearest the start (as Mirrormere's Pearls; a proposal)"
+  },
+  {
+   "item": "toadSkull",
+   "at": "street",
+   "level": 7,
+   "under": true,
+   "why": "in the drowned stilt town, where Eleven Altars' Peat-Dyed Robe lay (it taught Root Ward, which the Toad skull teaches now; a proposal)"
+  }
+ ],
+ "riteGives": {
+  "_about": "What the Rite of the Rush-Lights gives besides Featherfoot (as Home Isle's Weaver's Rite gives its basket): the fen's own candles, a cluster of three rush-lights. A proposal.",
+  "rushlights": [
+   "rushLights"
+  ]
+ },
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): Eleven Altars' own Bogmire places, with its own names, reach (metres) and lines (chapter/bogmire/landmarks.js marks). The dark heart's line drops Eleven Altars' last sentence about what sits beside the altar (Old Gulp: step 4).",
+  "list": [
+   {
+    "at": "heart",
+    "name": "The dark heart",
+    "r": 34,
+    "say": "The dark heart of the fen: a low island of black peat, and on it, dark, the great altar."
+   },
+   {
+    "at": "town",
+    "name": "The drowned stilt town",
+    "r": 46,
+    "say": "The drowned stilt town: the houses slid off their rotten stilts into the black water, and the strange light still burns in their windows."
+   },
+   {
+    "at": "ferry",
+    "name": "The ferry chain",
+    "r": 26,
+    "say": "The ferry chain, rusted through, sagging into the channel. The ferry itself lies sunk at the near bank."
+   },
+   {
+    "at": "weirs",
+    "name": "The eel weirs",
+    "r": 18,
+    "say": "The eel weirs: stakes and wattle across the channel, the traps still set."
+   },
+   {
+    "at": "buoy",
+    "name": "The bell buoy",
+    "r": 14,
+    "say": "The bell buoy, rocking on the black water. Its bell still rings now and then, for nobody."
+   },
+   {
+    "at": "huts",
+    "name": "The peat cutters' huts",
+    "r": 16,
+    "say": "The peat cutters' huts, across the mire: turf roofs, cut peat stacked to dry a hundred years ago."
+   },
+   {
+    "at": "mire",
+    "name": "The black mire",
+    "r": 0,
+    "say": "Black mire, soft as porridge. It sucks at your feet with every step."
+   }
+  ],
+  "_weirs": "Eleven Altars' weirs line goes on: 'Something long and pale is caught on a stake.' That is the Eel-Skin Cord, which here is its own find, so the line stops before it.",
+  "_mire": "r 0: the mire's own radius (marks.P.mire.r)."
+ },
+ "lines": {
+  "_about": "Eleven Altars' own lines for Bogmire Fen, said once (chapter/bogmire/index.js SAY). 'open' and 'open2' when the land opens; 'pole' near a dead lamp-pole; 'bandNo'/'bandYes' at the drowned thickets (without or with Reedbreath); 'web' at the Choir's web in the air; 'dive' the first time under the thickets; 'heart' inside the ring; 'ring' at the rush-lights; 'feather' when the rite is solved; 'mire'/'mireFeather' in the mire; 'lit' when the great altar is lit; 'carried' early on. 'under' is Mirrormere's line for a glint under the water, with the fen's word.",
+  "open": "Bogmire Fen. Every dead lamp on every rotten pole leans its cold flame the same way: toward the dark heart.",
+  "open2": "The fen has been dark a hundred years. Follow the lamps.",
+  "pole": "A dead lamp on a rotten pole. Its flame is cold, and it leans away from you, toward the middle of the fen.",
+  "bandNo": "The drowned thickets stand shoulder to shoulder in the black water. Under them the water runs deep: with Mirrormere's Reedbreath you could go under.",
+  "bandYes": "The drowned thickets: too thick to pass at the surface, but their tangles hang only a little way down. Cast Reedbreath and go under.",
+  "web": "Threads are strung over the dark heart from thicket to thicket. The air will not let you in.",
+  "dive": "Under the black water. The thickets' tangles hang overhead like roots; beneath them the old trunks have rotted away.",
+  "heart": "The dark heart. A low island of black peat, and on it the great altar, dark.",
+  "ring": "Seven rush-lights on poles of black bog oak, in a ring on the peat. Some flames stand; some hang dark.",
+  "feather": "Featherfoot: mud and mire will bear you for a while. Across the black mire stand the peat cutters' huts.",
+  "mire": "Black mire: it sucks at your feet with every step. A rite that made you light would carry you over it.",
+  "mireFeather": "Featherfoot: the mire bears you like dry ground.",
+  "lit": "The great altar of the black fen burns again. Across Bogmire, every lamp stands up straight.",
+  "carried": "You carry Reedbreath from Mirrormere.",
+  "under": "Something glints down under the black water. You would need to breathe down there."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=7 on the page address, or the test panel): which carried pieces the quickly set altar gets, and at which camp altar. Level 7 holds 9: the arriving altar's seven, the Heron skull and the Bog myrtle.",
+  "7": {
+   "at": "bogmire-camp-1",
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls",
+    "heronSkull",
+    "bogMyrtle"
+   ]
+  }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL): the next land in the level plan is the Heartwood (levels 8 and 9). On Eleven Altars' map of Aethermoor its middle (atlas 1532, 1496) lies 364 px west and 856 px north of Bogmire's (1896, 2352), a bearing of 337 degrees from north. So once the great altar is lit the fen's edge eases that way. 'bearing': degrees from north, clockwise, seen from the dark heart; 'half': how many degrees either side the eased edge reaches; 'leaveAt': metres past the wall's line where going out ends the build (the end card); 'calm', 'before', 'after': the edge's look (Mirrormere's numbers).",
+  "bearing": 337,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

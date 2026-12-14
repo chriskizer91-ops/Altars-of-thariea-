@@ -1,0 +1,183 @@
+{
+ "_about": "The Stormwall, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json). Every spot is worked out from the places' data (storm_layout.js placeSpots) and the land's height, never from a model. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or a named spot below. 'level': the level plan's level for it (docs/catalog/10-level-plan.csv). 'why': where the spot comes from. The gear's spots are the catalog's and Eleven Altars' lore's (docs/lore/4-things-to-find.md); the altar pieces' spots are proposals.",
+ "spots": {
+  "_about": "How each named spot is found (storm_growth.js spotOf): wreck: the wreck's spot in the south cove's shallows; ledge: the puffin ledge's middle (reached by a long glide); cave: 3 m short of the sea cave's back; roadEnd: the cliff road's seaward end; roof: the lighthouse's roof, 2 m from its middle, beside the lens; hamletSouth, hamletNorth: 4 m from the hamlet's middle.",
+  "wreck": {
+   "from": "wreck"
+  },
+  "ledge": {
+   "from": "ledge"
+  },
+  "cave": {
+   "from": "cave",
+   "back": 3
+  },
+  "roadEnd": {
+   "from": "roadEnd"
+  },
+  "roof": {
+   "from": "roof",
+   "off": 2
+  },
+  "hamletSouth": {
+   "from": "hamletSouth",
+   "off": 4
+  },
+  "hamletNorth": {
+   "from": "hamletNorth",
+   "off": 4
+  }
+ },
+ "gear": [
+  {
+   "gear": "seaGlassKnife",
+   "at": "wreck",
+   "level": 13,
+   "why": "The catalog and Eleven Altars' lore: 'the Stormwall: the wreck on the rocks' (no wreck model: it lies in the shallows where the wreck would be)"
+  },
+  {
+   "gear": "gullWingNecklace",
+   "at": "ledge",
+   "level": 13,
+   "why": "The catalog and the lore: 'the Stormwall: a puffin ledge' (the lore: 'the only way onto the ledges is a long glide')"
+  }
+ ],
+ "pieces": [
+  {
+   "item": "seaGlassLantern",
+   "at": "stormwall-camp-1",
+   "level": 13,
+   "why": "the land's candles, waiting on the camp altar nearest the start (as Mirrormere's Pearls; a proposal)"
+  },
+  {
+   "item": "conch",
+   "at": "roadEnd",
+   "level": 13,
+   "why": "at the cliff road's end, where the catalog's set-aside Storm Cloak lay at the road's shrine (it taught Squall, which the Conch teaches now; a proposal)"
+  },
+  {
+   "item": "ramSkull",
+   "at": "cave",
+   "level": 14,
+   "why": "in the sea cave, where the catalog's set-aside Barnacle Bangle lay (it taught Cling, as the Ram skull does; a proposal)"
+  },
+  {
+   "item": "seaThrift",
+   "at": "hamletNorth",
+   "level": 14,
+   "why": "by the north hamlet (sea thrift grows on cliff tops by the sea; a proposal)"
+  },
+  {
+   "item": "seaGlassStar",
+   "at": "roof",
+   "level": 14,
+   "why": "on the lighthouse roof beside the lens, where the Rite of the Lamp Room is done (a proposal)"
+  }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): the lore's landmarks of the Stormwall (3-places.md: 'the lighthouse and causeway; the cove hamlets; the cliff road; the sea caves; the wreck on the rocks'; the great altar 'on a sea stack joined to the cliffs by a broken arch'; Horncliff's ledge). Their names and lines are proposals (Eleven Altars has no Stormwall chapter code to take them from). The twin towers lie outside the cut and are left out.",
+  "list": [
+   {
+    "at": "lighthouse",
+    "name": "The lighthouse",
+    "r": 14,
+    "say": "The old lighthouse at the end of the causeway. Its lamp room is dark."
+   },
+   {
+    "at": "causewayGap",
+    "name": "The broken causeway",
+    "r": 7,
+    "say": "The causeway is broken here. At low tide you can wade it."
+   },
+   {
+    "at": "hamletSouth",
+    "name": "The south cove hamlet",
+    "r": 16,
+    "say": "A fishing hamlet, empty since the storms came. The doors face the sea."
+   },
+   {
+    "at": "hamletNorth",
+    "name": "The north cove hamlet",
+    "r": 16,
+    "say": "Another empty hamlet. Nets still hang on the walls."
+   },
+   {
+    "at": "wreck",
+    "name": "The wreck on the rocks",
+    "r": 10,
+    "say": "A boat lost on the rocks. Something glints in the shallows."
+   },
+   {
+    "at": "cave",
+    "name": "The sea cave",
+    "r": 9,
+    "say": "A cleft in the cliff. The sea booms at its back."
+   },
+   {
+    "at": "roadEnd",
+    "name": "The cliff road",
+    "r": 10,
+    "say": "The old cliff road ends here, high over the sea."
+   },
+   {
+    "at": "ledge",
+    "name": "The puffin ledge",
+    "r": 6,
+    "say": "A ledge on the cliff face. Only a long glide reaches it."
+   },
+   {
+    "at": "great",
+    "name": "The sea stack",
+    "r": 14,
+    "say": "The great altar stands on the sea stack. Its arch to the cliffs is broken."
+   },
+   {
+    "at": "horncliff",
+    "name": "Horncliff's ledge",
+    "r": 14,
+    "say": "The highest ledge of the north headland. A ram's ground."
+   }
+  ]
+ },
+ "lines": {
+  "_about": "Said once each (proposals).",
+  "lampDark": "The lamp room. The lens is dark, and its four prisms are turned the wrong way.",
+  "stackSheer": "The stack is sheer. You would need to climb rock like ivy.",
+  "ledgeNear": "A ledge on the cliff face. Glide to it from above.",
+  "keeperLog": "A keeper's log lies open on the sill. Its last line is smudged by sea spray."
+ },
+ "lore": [
+  {
+   "at": "lighthouse",
+   "kind": "leaf",
+   "say": "A loose page: \"A lighthouse is a promise to the sea.\"",
+   "why": "the catalog's lore to find (7-lore-to-find.csv)"
+  },
+  {
+   "at": "roof",
+   "kind": "crystal",
+   "after": "lampRoom",
+   "say": "A memory crystal: the lens lit, boats coming home in a storm.",
+   "why": "the catalog's lore to find; shown once the lens is lit"
+  }
+ ],
+ "testPlan": {
+  "_about": "Only for testing (?level=14 on the page address, or the test panel): which carried pieces the quickly set altar gets. Level 14 holds 16: the arriving altar's and the Stormwall's.",
+  "14": {
+   "at": "stormwall-camp-1",
+   "pieces": []
+  }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL): the next land in the level plan is Frostcrown Peaks (level 15). On Eleven Altars' map of Aethermoor its middle (atlas 3532, 796) lies north-west of the Stormwall's (4312, 1752): a bearing of about 321 degrees from north. So once the great altar is lit the wind eases at the border that way. 'bearing': degrees from north, clockwise, seen from the great altar; 'half', 'leaveAt', 'calm', 'before', 'after' as Mirrormere's.",
+  "bearing": 321,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ },
+ "xp": {
+  "rite": 30
+ }
+}

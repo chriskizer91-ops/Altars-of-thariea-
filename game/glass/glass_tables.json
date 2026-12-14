@@ -1,0 +1,197 @@
+{
+ "_about": "The Glass Desert, step 3 (Dec 14, 2026): what the desert adds to the shared rules tables (game/shared/rules/items.json, gear.json, abilities.json, recipes.json), laid over them when its page is built (tools/glass/rules_plugin.mjs). The shared files are not changed. Everything is from the catalog (docs/catalog/1-gear.csv, 2-altar-items.csv, 3-spells.csv, 6-weaving.csv, 11-what-teaches-what.csv, 12-gear-by-level.csv) and Eleven Altars' own tables (its rules/data/gear.json: the Sun-Bronze Knife, the Glass Knife, the Noon Crescent and their numbers; recipes.json 'noon'). Under Christopher's group rule (Dec 7) each land's named altar pieces teach: Sun-glass teaches Glasswind, An astrolabe Quickening; the Glass flask, Glass thorns and Desert flowers teach nothing in the plan (13-balance-notes.csv). Heat-Shimmer has no teacher (11-what-teaches-what.csv: 'NEEDS A PIECE'): it is listed but nothing teaches it (a question for Christopher). Sandglass: Eleven Altars' lore's rite taught by the Rite of the Glass ('for a heartbeat the world slows'), made here as a field rite (glass_cast.js). Glass lamps (a candle look) are left out: candles are always to hand in this game. Models: the altar pieces have no pictures yet; each is shown as one of Eleven Altars' own workshop pieces as a STAND-IN; the Astrolabe Bangle is Christopher's own model.",
+ "items": {
+  "sunGlass": {
+   "name": "Sun-glass",
+   "kind": "crystal",
+   "teaches": [
+    "glasswind"
+   ],
+   "land": "Glass Desert",
+   "model": {
+    "ea": "crystal",
+    "opts": {
+     "color": "moon",
+     "size": "medium"
+    }
+   },
+   "standIn": "Eleven Altars' workshop piece 'Crystal cluster, moon' (workshop/pieces.js) as a STAND-IN until Christopher's picture (docs/catalog/9-pictures-needed.csv)"
+  },
+  "anAstrolabe": {
+   "name": "An astrolabe",
+   "kind": "moonCharm",
+   "teaches": [
+    "quickening"
+   ],
+   "land": "Glass Desert",
+   "model": {
+    "ea": "orrery"
+   },
+   "standIn": "Eleven Altars' workshop piece 'Armillary orrery' (workshop/pieces.js) as a STAND-IN until Christopher's picture (docs/catalog/9-pictures-needed.csv)"
+  },
+  "glassFlask": {
+   "name": "Glass flask",
+   "kind": "jar",
+   "teaches": [],
+   "land": "Glass Desert",
+   "model": {
+    "ea": "bottle",
+    "opts": {
+     "color": "gold",
+     "size": "small"
+    }
+   },
+   "standIn": "Eleven Altars' workshop piece 'Potion bottle, gold' (workshop/pieces.js) as a STAND-IN until Christopher's picture (docs/catalog/9-pictures-needed.csv)"
+  },
+  "glassThorns": {
+   "name": "Glass thorns",
+   "kind": "blade",
+   "teaches": [],
+   "land": "Glass Desert",
+   "model": {
+    "ea": "crystal",
+    "opts": {
+     "color": "ice",
+     "size": "small"
+    }
+   },
+   "standIn": "Eleven Altars' workshop piece 'Crystal cluster, ice' (workshop/pieces.js) as a STAND-IN until Christopher's picture (docs/catalog/9-pictures-needed.csv)"
+  },
+  "desertFlowers": {
+   "name": "Desert flowers",
+   "kind": "herb",
+   "teaches": [],
+   "land": "Red Mesas, Glass Desert",
+   "model": {
+    "ea": "flower",
+    "opts": {
+     "kind": "clump",
+     "color": "gold"
+    }
+   },
+   "standIn": "Eleven Altars' workshop piece 'Pale flowers, gold' (workshop/pieces.js) as a STAND-IN until Christopher's picture (docs/catalog/9-pictures-needed.csv)"
+  }
+ },
+ "gear": {
+  "sunBronzeKnife": {
+   "name": "Sun-Bronze Knife",
+   "slot": "blade",
+   "attack": 24,
+   "element": "Ember",
+   "abilities": [
+    "brassFlare"
+   ],
+   "offering": {
+    "magic": 2
+   },
+   "text": "A bronze crescent from the sun temple, turquoise along the spine.",
+   "_why": "The Red Mesas' blade (level 16), carried here: the Noon Crescent is woven from it and the Glass Knife. Eleven Altars' own numbers."
+  },
+  "glassKnife": {
+   "name": "Glass Knife",
+   "slot": "blade",
+   "attack": 26,
+   "abilities": [
+    "shardstep"
+   ],
+   "offering": {
+    "strength": 1
+   },
+   "text": "Knapped from the desert's glass, where the first of them burned."
+  },
+  "astrolabeBangle": {
+   "name": "Astrolabe Bangle",
+   "slot": "bangle",
+   "abilities": [
+    "starwise"
+   ],
+   "text": "",
+   "_numbers": "No strength numbers in the catalog (12-gear-by-level.csv); it teaches Starwise, worn."
+  },
+  "noonCrescent": {
+   "name": "Noon Crescent",
+   "slot": "blade",
+   "attack": 31,
+   "element": "Ember",
+   "abilities": [
+    "brassFlare",
+    "shardstep"
+   ],
+   "offering": {
+    "magic": 3
+   },
+   "text": "Woven from the sun-bronze knife and the glass knife. Noon light lives in its glass edge."
+  }
+ },
+ "abilities": {
+  "glasswind": {
+   "name": "Glasswind",
+   "kind": "spell",
+   "element": "Gale",
+   "power": 15,
+   "learn": {
+    "kore": 210
+   },
+   "text": "A storm of glass sand in a cone.",
+   "_power": "A PROPOSAL: the catalog gives no numbers; Brass Flare (level 16) is 16, a cone hits several, so a little less."
+  },
+  "starwise": {
+   "name": "Starwise",
+   "kind": "passive",
+   "cost": 3,
+   "effect": {
+    "riteTime": 50
+   },
+   "learn": {
+    "io": 210,
+    "kore": 210
+   },
+   "text": "Travel rites last half again as long.",
+   "_effect": "The catalog: 'travel rites last longer'. Half again is a PROPOSAL. Used here by Sandglass (glass_cast.js)."
+  },
+  "heatShimmer": {
+   "name": "Heat-Shimmer",
+   "kind": "passive",
+   "cost": 4,
+   "effect": {
+    "firstMiss": true
+   },
+   "learn": {
+    "io": 220,
+    "kore": 220
+   },
+   "text": "The first hit in each fight misses.",
+   "_teacher": "Nothing teaches it yet: the catalog says this land has no named altar piece of its group (skulls and bones). A question for Christopher. Its effect is for the fights (step 4)."
+  },
+  "quickening": {
+   "name": "Quickening",
+   "kind": "passive",
+   "cost": 5,
+   "effect": {
+    "lowLightWitching": 50
+   },
+   "learn": {
+    "io": 220,
+    "kore": 220
+   },
+   "text": "The Witching Hour fills faster while her light is low.",
+   "_effect": "Half again as fast below a quarter of her light: a PROPOSAL, for the fights (step 4)."
+  },
+  "sandglass": {
+   "name": "Sandglass",
+   "kind": "field",
+   "field": "sandglass",
+   "rite": "glass",
+   "learn": {},
+   "text": "For a heartbeat the world slows: the wind, the sand and the glasses run at a third.",
+   "_lore": "Eleven Altars' lore (3-places.md, the Glass Desert): 'Taught: Sandglass (for a heartbeat the world slows: crumbling glass bridges hold, falling things hang)'. Not built in Eleven Altars; made here (glass_cast.js): 6 seconds of slow world (9 with Starwise), 30 to gather again."
+  }
+ },
+ "recipes": {
+  "noon": {
+   "a": "sunBronzeKnife",
+   "b": "glassKnife",
+   "makes": "noonCrescent"
+  }
+ }
+}

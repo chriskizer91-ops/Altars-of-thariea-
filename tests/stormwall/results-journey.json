@@ -1,0 +1,118 @@
+{
+ "when": "2026-12-14T19:48:24.193Z",
+ "checks": [
+  {
+   "name": "journey.js knows the Stormwall: Chapter VII, \"Cliffs of the Wrecklight\", levels 13 and 14, after Harvest Downs, before Frostcrown Peaks",
+   "pass": true,
+   "got": {
+    "id": "stormwall",
+    "n": 7,
+    "roman": "VII",
+    "place": "The Stormwall",
+    "title": "Cliffs of the Wrecklight",
+    "levels": [
+     13,
+     14
+    ]
+   },
+   "want": "VII"
+  },
+  {
+   "name": "on Harvest Downs' own page, leaving keeps the carried save for the Stormwall (the ship's card shows)",
+   "pass": true,
+   "got": false,
+   "want": false
+  },
+  {
+   "name": "the Stormwall's page reads it back from storage (storm_growth.js: Journey.read('stormwall'))",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "another land does not read it (it was meant for the Stormwall)",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "arriving from it under the Stormwall's tables: level 13, 1210 XP, Harvest Downs' great altar lit, nothing lost in loading",
+   "pass": true,
+   "got": [
+    13,
+    1210,
+    []
+   ],
+   "want": [
+    13,
+    1210
+   ]
+  },
+  {
+   "name": "in the whole game, the Stormwall opens and reads the same carried save from the address alone",
+   "pass": true,
+   "got": [
+    true,
+    "stormwall"
+   ],
+   "want": [
+    true,
+    "stormwall"
+   ]
+  },
+  {
+   "name": "earlier gate bosses beaten on Medium at the lowest: the Wrecklight may be Easy or Medium",
+   "pass": true,
+   "got": [
+    "easy:true",
+    "medium:true",
+    "hard:false",
+    "crazy:false"
+   ],
+   "want": "easy,medium"
+  },
+  {
+   "name": "a save knows its trip (storm_trip.js): the same carried save gives the same fingerprint, another trip a different one",
+   "pass": true,
+   "got": [
+    "1vd4cb1.3190"
+   ],
+   "want": "same, then different"
+  },
+  {
+   "name": "Frostcrown reads what the Stormwall carried: level 15, the Stormwall's great altar lit, the Lamp Room done, Ivyhold both witches' (Frostcrown needs it: \"the ice walls\")",
+   "pass": true,
+   "got": 15,
+   "want": 15
+  },
+  {
+   "name": "the cap still Medium and the lands done carried on",
+   "pass": true,
+   "got": [
+    "medium",
+    [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall"
+    ]
+   ],
+   "want": "medium"
+  },
+  {
+   "name": "the Stormwall no longer reads a carried save once they have gone on",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "the page's own calls: Journey.read(LAND) with LAND 'stormwall', Journey.leave('frostcrown', ...), Journey.card('stormwall')",
+   "pass": true,
+   "got": "calls",
+   "want": "all"
+  }
+ ]
+}

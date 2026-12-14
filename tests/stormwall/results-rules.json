@@ -1,0 +1,646 @@
+{
+ "when": "2026-12-14T19:48:23.830Z",
+ "layers": {
+  "mirrormere": {
+   "levels": "mere_levels.json",
+   "tables": "mere_tables.json"
+  },
+  "bogmire": {
+   "levels": "bog_levels.json",
+   "tables": "bog_tables.json"
+  },
+  "heartwood": {
+   "levels": "hw_levels.json",
+   "tables": "hw_tables.json"
+  },
+  "northwood": {
+   "levels": "north_levels.json",
+   "tables": "north_tables.json"
+  },
+  "harvest": {
+   "levels": "harvest_levels.json",
+   "tables": "harvest_tables.json"
+  },
+  "stormwall": {
+   "levels": "storm_levels.json",
+   "tables": "storm_tables.json"
+  }
+ },
+ "checks": [
+  {
+   "name": "the Stormwall's tables (shared + every earlier land's + its own) point only at things that exist",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "every earlier land's files were laid over in order (Mirrormere, Bogmire Fen, the Heartwood, Northwood, Harvest Downs), then the Stormwall's",
+   "pass": true,
+   "got": [
+    "mirrormere",
+    "bogmire",
+    "heartwood",
+    "northwood",
+    "harvest",
+    "stormwall"
+   ],
+   "want": "six"
+  },
+  {
+   "name": "the shared files themselves have no Stormwall entries (laid over only in the bundle)",
+   "pass": true,
+   "got": "shared",
+   "want": "none"
+  },
+  {
+   "name": "every Stormwall entry is in the bundle: 5 altar pieces, 2 gear, 7 abilities",
+   "pass": true,
+   "got": [
+    [
+     "seaGlassLantern",
+     "conch",
+     "ramSkull",
+     "seaThrift",
+     "seaGlassStar"
+    ],
+    [
+     "seaGlassKnife",
+     "gullWingNecklace"
+    ],
+    [
+     "skylark",
+     "spindrift",
+     "squall",
+     "cling",
+     "lanternHeart",
+     "moonlight",
+     "ivyhold"
+    ]
+   ],
+   "want": "all"
+  },
+  {
+   "name": "every bar from 2 to 14 is set by a land's own file (no stand-in used)",
+   "pass": true,
+   "got": {
+    "2": 140,
+    "3": 280,
+    "4": 0,
+    "5": 200,
+    "6": 0,
+    "7": 200,
+    "8": 0,
+    "9": 200,
+    "10": 0,
+    "11": 0,
+    "12": 190,
+    "13": 0,
+    "14": 200,
+    "_about": "XP for each level's bar (to reach that level from the one before). Turn these to change the pace.",
+    "_from": {
+     "2": 60,
+     "3": 120,
+     "_about": "Eleven Altars' own bars, where these came from (the game used them until Dec 11)"
+    },
+    "_dec11": "Step 4, part 5 (Dec 11, the coordinator's decision, a proposal Christopher can overrule; the coordinator had told him on Dec 9 that the bars would need to grow when creatures add XP): 60 -> 140 and 120 -> 280. With the animals (22 cursed, 10 XP each), the snarl fights (8 each) and the Blight Wraith (40) in, level 3 came after a fifth of the island's places (tests/home-isle/pace4.py: 6.4 minutes in); at 140 and 280 it comes after about two thirds of them on the shortest way.",
+    "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280).",
+    "_dec14": "13 is 0: Harvest Downs' great altar gives it. 14 is the Stormwall's one bar, 200 (a PROPOSAL, the earlier lands' way: about 60% of the land's XP before creatures: 10 places at 20, 7 camp altars at 15 and the rite at 30 make 335). When step 4 brings the animals and the fights it should be looked at again."
+   },
+   "want": "2..14"
+  },
+  {
+   "name": "arrives at level 13 with every earlier great altar lit (Home Isle to Harvest Downs) and the Stormwall's dark",
+   "pass": true,
+   "got": [
+    13,
+    {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true
+    }
+   ],
+   "want": 13
+  },
+  {
+   "name": "the earlier rites done, Harvest Downs' Last Sheaf among them: Thistledown both witches' for good (the Stormwall needs it)",
+   "pass": true,
+   "got": [
+    [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings",
+     "owl",
+     "lastSheaf"
+    ],
+    "field"
+   ],
+   "want": "lastSheaf"
+  },
+  {
+   "name": "the altar set: level 13, 15 pieces, 13 candles",
+   "pass": true,
+   "got": [
+    13,
+    15,
+    [
+     "candlePair@2",
+     "candlePair@6",
+     "dripCandles@0",
+     "dripCandles@1",
+     "dripCandles@7"
+    ]
+   ],
+   "want": "13, 15, 13"
+  },
+  {
+   "name": "flames on arriving: Io 30, Kore 30 (the rules' sum: level plus 2 a candle)",
+   "pass": true,
+   "got": [
+    30,
+    30
+   ],
+   "want": ">= 13"
+  },
+  {
+   "name": "XP to reach level 14 is 1410 (13's top 1210 plus the Stormwall's bar 200); 15 none here (the great altar gives it)",
+   "pass": true,
+   "got": [
+    1210,
+    1410,
+    null
+   ],
+   "want": [
+    1210,
+    1410,
+    "Infinity"
+   ]
+  },
+  {
+   "name": "on arriving the bar runs from 1210 to 1410: 200 XP to go",
+   "pass": true,
+   "got": {
+    "level": 13,
+    "from": 1210,
+    "to": 1410,
+    "have": 1210,
+    "k": 0,
+    "stopped": false,
+    "toGo": 200,
+    "last": null
+   },
+   "want": [
+    1210,
+    1410
+   ]
+  },
+  {
+   "name": "one XP short: still level 13",
+   "pass": true,
+   "got": 13,
+   "want": 13
+  },
+  {
+   "name": "at 1410 XP: level 14",
+   "pass": true,
+   "got": [
+    14,
+    [
+     14
+    ]
+   ],
+   "want": 14
+  },
+  {
+   "name": "a level reached adds one candle to the plan (14 now)",
+   "pass": true,
+   "got": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 1,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 2,
+     "item": "candlePair"
+    },
+    {
+     "spot": 6,
+     "item": "candlePair"
+    },
+    {
+     "spot": 3,
+     "item": "candle"
+    }
+   ],
+   "want": 14
+  },
+  {
+   "name": "the bar stops at 14 here, for THIS land's great altar (the earlier lands' lit altars do not count: barOf patch)",
+   "pass": true,
+   "got": [
+    1410,
+    {
+     "level": 14,
+     "from": 1410,
+     "to": null,
+     "have": 1410,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   ],
+   "want": "great"
+  },
+  {
+   "name": "the one altar holds 15, 16, 17 pieces and 13, 14, 15 candles at levels 13, 14, 15",
+   "pass": true,
+   "got": [
+    {
+     "pieces": 15,
+     "candles": 13,
+     "fine": true
+    },
+    {
+     "pieces": 16,
+     "candles": 14,
+     "fine": true
+    },
+    {
+     "pieces": 17,
+     "candles": 15,
+     "fine": true
+    }
+   ],
+   "want": "L + 2, L"
+  },
+  {
+   "name": "level 13: the game stands 13 candles (storm_levels.json candleAuto) and the plan passes",
+   "pass": true,
+   "got": [
+    13,
+    []
+   ],
+   "want": 13
+  },
+  {
+   "name": "level 14: the game stands 14 candles (storm_levels.json candleAuto) and the plan passes",
+   "pass": true,
+   "got": [
+    14,
+    []
+   ],
+   "want": 14
+  },
+  {
+   "name": "level 15: the game stands 15 candles (storm_levels.json candleAuto) and the plan passes",
+   "pass": true,
+   "got": [
+    15,
+    []
+   ],
+   "want": 15
+  },
+  {
+   "name": "the pieces teach (the catalog, and the report's calls): Sea-glass lantern (candles), Conch: Squall, Ram skull: Cling, Sea thrift: Lantern-Heart, Sea-glass star: Moonlight",
+   "pass": true,
+   "got": [
+    "seaGlassLantern:",
+    "conch:squall",
+    "ramSkull:cling",
+    "seaThrift:lanternHeart",
+    "seaGlassStar:moonlight"
+   ],
+   "want": "as tables"
+  },
+  {
+   "name": "the gear: the Sea-Glass Knife teaches Spindrift (Io); the Gull-Wing Necklace Skylark (Io)",
+   "pass": true,
+   "got": [
+    "seaGlassKnife:spindrift",
+    "gullWingNecklace:skylark"
+   ],
+   "want": "as tables"
+  },
+  {
+   "name": "level 14: 16 places; the Conch and the Ram skull set at camp altar 1",
+   "pass": true,
+   "got": [
+    true,
+    []
+   ],
+   "want": "set"
+  },
+  {
+   "name": "set: Squall (Kore) and Cling are taught at once, from the altar",
+   "pass": true,
+   "got": [
+    [
+     "cling"
+    ],
+    [
+     "squall",
+     "cling"
+    ]
+   ],
+   "want": "squall, cling"
+  },
+  {
+   "name": "Squall in the chooser for Kore (it has a look: storm_spells.js)",
+   "pass": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "galeKnot",
+    "squall",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold",
+    "threadbridge"
+   ],
+   "want": "squall"
+  },
+  {
+   "name": "Io wears the Gull-Wing Necklace: Skylark is hers at once, a passive (not in the chooser)",
+   "pass": true,
+   "got": [
+    "lampKeeper:altar",
+    "tideWard:altar",
+    "rootWard:altar",
+    "cling:altar"
+   ],
+   "want": "skylark:worn"
+  },
+  {
+   "name": "Io wears the Sea-Glass Knife: Spindrift in her chooser (from what she wears)",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "spindrift",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold"
+   ],
+   "want": "spindrift"
+  },
+  {
+   "name": "every spell either witch can cast here has a look in the world",
+   "pass": true,
+   "got": [],
+   "want": "all"
+  },
+  {
+   "name": "the always-on field gifts (Thistledown, Reedbreath, Ivyhold) are never in the chooser",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "silverleafSalve",
+    "spindrift",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold"
+   ],
+   "want": "none"
+  },
+  {
+   "name": "the great altar: 14 holders, asks level 14 and the Rite of the Lamp Room, gives level 15 (Frostcrown's first); its gate boss switch (wrecklight) off until step 4",
+   "pass": true,
+   "got": {
+    "asks": {
+     "level": 14,
+     "rites": [
+      "lampRoom"
+     ],
+     "shrines": [],
+     "wrecklight": false,
+     "_wrecklight": "The Wrecklight, the great Gnaw of the Stormwall (lore: 3-places.md), at the top of the lighthouse (storm_layout.js P.wrecklight). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch."
+    },
+    "holders": 14,
+    "gives": {
+     "level": 15
+    }
+   },
+   "want": "14, 14, lampRoom, 15"
+  },
+  {
+   "name": "at level 13 it cannot be lit and its line names both: level 14 and the rite",
+   "pass": true,
+   "got": "It asks for level 14. 1 holder stands empty. Still to do: the Rite of the Lamp Room.",
+   "want": "both"
+  },
+  {
+   "name": "at level 14 without the rite: \"Still to do: the Rite of the Lamp Room.\"",
+   "pass": true,
+   "got": "Still to do: the Rite of the Lamp Room.",
+   "want": "the rite"
+  },
+  {
+   "name": "the rite's XP is the shared solveRite (30)",
+   "pass": true,
+   "got": 30,
+   "want": 30
+  },
+  {
+   "name": "Ivyhold both witches' for good: a field gift of the Lamp Room, always on, never cast",
+   "pass": true,
+   "got": {
+    "name": "Ivyhold",
+    "kind": "field",
+    "field": "ivyhold",
+    "rite": "lampRoom",
+    "learn": {},
+    "always": true,
+    "text": "Climb sheer rock, as ivy does: walk into a cliff and keep going.",
+    "_lore": "Eleven Altars' lore (3-places.md, the Stormwall: 'Taught: Ivyhold (climb sheer rock, as ivy does)'; 2-chapters.md: 'learn to climb sheer rock'). Taught to both witches for good by the Rite of the Lamp Room (a call: the lore names no rite for it, and this land's one rite is the Lamp Room). Always on once learned, no casting (storm_play.js)."
+   },
+   "want": "field"
+  },
+  {
+   "name": "at level 14 with the rite it can be lit (the Wrecklight not yet asked: step 4)",
+   "pass": true,
+   "got": {
+    "holders": 14,
+    "standing": 14,
+    "missing": [],
+    "canLight": true,
+    "lit": false,
+    "gives": {
+     "level": 15
+    }
+   },
+   "want": "can light"
+  },
+  {
+   "name": "lit: level 15, the first level of Frostcrown Peaks",
+   "pass": true,
+   "got": [
+    true,
+    15
+   ],
+   "want": 15
+  },
+  {
+   "name": "the altar grows there and then: 15 candles (storm_levels.json candleAuto 15)",
+   "pass": true,
+   "got": [
+    "dripCandles@0",
+    "dripCandles@1",
+    "dripCandles@2",
+    "dripCandles@6",
+    "dripCandles@7"
+   ],
+   "want": 15
+  },
+  {
+   "name": "after it the bar has nowhere to go here (\"end\")",
+   "pass": true,
+   "got": {
+    "level": 15,
+    "from": null,
+    "to": null,
+    "have": 1410,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "end"
+   },
+   "want": "end"
+  },
+  {
+   "name": "saved and loaded: level 15, the Stormwall lit, the rite and Ivyhold come back",
+   "pass": true,
+   "got": [
+    15,
+    true
+   ],
+   "want": "same"
+  },
+  {
+   "name": "every find is a real piece of gear or altar piece; every spot is named",
+   "pass": true,
+   "got": [
+    "seaGlassKnife",
+    "gullWingNecklace",
+    "seaGlassLantern",
+    "conch",
+    "ramSkull",
+    "seaThrift",
+    "seaGlassStar"
+   ],
+   "want": "all known"
+  },
+  {
+   "name": "every Stormwall piece and gear is placed (5 pieces, 2 gear)",
+   "pass": true,
+   "got": [
+    "seaGlassKnife",
+    "gullWingNecklace",
+    "seaGlassLantern",
+    "conch",
+    "ramSkull",
+    "seaThrift",
+    "seaGlassStar"
+   ],
+   "want": "all"
+  },
+  {
+   "name": "the pieces for level 14 are found at level 14 or before (finds' level)",
+   "pass": true,
+   "got": [
+    13,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14
+   ],
+   "want": "<= 14"
+  },
+  {
+   "name": "the land holds 335 XP before creatures (10 places x 20, 7 camps x 15, the rite 30); the bar (200) is 60% of it",
+   "pass": true,
+   "got": {
+    "places": 10,
+    "findPlace": 20,
+    "camps": 7,
+    "lightAltar": 15,
+    "rite": 30,
+    "total": 335,
+    "bar": 200,
+    "share": 0.6
+   },
+   "want": ">= bar"
+  },
+  {
+   "name": "the way on: toward Frostcrown Peaks, 321 degrees",
+   "pass": true,
+   "got": 321,
+   "want": 321
+  }
+ ],
+ "arrive": {
+  "level": 13,
+  "xp": 1210,
+  "great": {
+   "home": true,
+   "mirrormere": true,
+   "bogmire": true,
+   "heartwood": true,
+   "northwood": true,
+   "harvest": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere",
+   "rushlights",
+   "rings",
+   "owl",
+   "lastSheaf"
+  ]
+ },
+ "xp": {
+  "places": 10,
+  "findPlace": 20,
+  "camps": 7,
+  "lightAltar": 15,
+  "rite": 30,
+  "total": 335,
+  "bar": 200,
+  "share": 0.6
+ },
+ "passed": 43,
+ "of": 43
+}

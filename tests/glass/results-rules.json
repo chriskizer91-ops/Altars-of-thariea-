@@ -1,0 +1,681 @@
+{
+ "when": "2026-12-14T19:32:03.468Z",
+ "pass": 58,
+ "of": 58,
+ "checks": [
+  {
+   "name": "levels.json is the desert's: land 'glass', the bar stops at 19",
+   "pass": true,
+   "got": [
+    "glass",
+    19
+   ],
+   "want": [
+    "glass",
+    19
+   ]
+  },
+  {
+   "name": "every bar from 2 to 19 is set, so XP for 18 and 19 is finite",
+   "pass": true,
+   "got": [
+    1620,
+    1780,
+    null
+   ],
+   "want": "finite, finite, Infinity"
+  },
+  {
+   "name": "level 18 to 19 is one bar of 160 XP",
+   "pass": true,
+   "got": 160,
+   "want": 160
+  },
+  {
+   "name": "the great altar asks level 19 and the Rite of the Glass, 19 holders, gives level 20; the Hourglass switch is off until step 4",
+   "pass": true,
+   "got": {
+    "asks": {
+     "level": 19,
+     "rites": [
+      "glass"
+     ],
+     "shrines": [],
+     "hourglass": false,
+     "_rites": "The Rite of the Glass (Eleven Altars' lore: measure exactly nine minutes with a seven-minute and a four-minute glass), as Mirrormere's asks for the Rite of the Still Mere.",
+     "_hourglass": "Step 4: the Hourglass, the desert's great Gnaw, cut loose first. False until step 4 (one switch, as Mirrormere's falseMoon)."
+    },
+    "holders": 19,
+    "gives": {
+     "level": 20
+    }
+   },
+   "want": "as written"
+  },
+  {
+   "name": "at level 18 the game's own candles are 18, in clusters it allows, and the plan checks",
+   "pass": true,
+   "got": 18,
+   "want": 18
+  },
+  {
+   "name": "at level 19 the game's own candles are 19, in clusters it allows, and the plan checks",
+   "pass": true,
+   "got": 19,
+   "want": 19
+  },
+  {
+   "name": "at level 20 the game's own candles are 20, in clusters it allows, and the plan checks",
+   "pass": true,
+   "got": 20,
+   "want": 20
+  },
+  {
+   "name": "altar piece Sun-glass: in the page's tables, its kind known, its stand-in model (crystal) is one of Eleven Altars' workshop pieces",
+   "pass": true,
+   "got": [
+    true,
+    "crystal",
+    "crystal"
+   ],
+   "want": "known"
+  },
+  {
+   "name": "  Sun-glass teaches glasswind, a spell in the tables",
+   "pass": true,
+   "got": "glasswind",
+   "want": "known"
+  },
+  {
+   "name": "altar piece An astrolabe: in the page's tables, its kind known, its stand-in model (orrery) is one of Eleven Altars' workshop pieces",
+   "pass": true,
+   "got": [
+    true,
+    "moonCharm",
+    "orrery"
+   ],
+   "want": "known"
+  },
+  {
+   "name": "  An astrolabe teaches quickening, a spell in the tables",
+   "pass": true,
+   "got": "quickening",
+   "want": "known"
+  },
+  {
+   "name": "altar piece Glass flask: in the page's tables, its kind known, its stand-in model (bottle) is one of Eleven Altars' workshop pieces",
+   "pass": true,
+   "got": [
+    true,
+    "jar",
+    "bottle"
+   ],
+   "want": "known"
+  },
+  {
+   "name": "altar piece Glass thorns: in the page's tables, its kind known, its stand-in model (crystal) is one of Eleven Altars' workshop pieces",
+   "pass": true,
+   "got": [
+    true,
+    "blade",
+    "crystal"
+   ],
+   "want": "known"
+  },
+  {
+   "name": "altar piece Desert flowers: in the page's tables, its kind known, its stand-in model (flower) is one of Eleven Altars' workshop pieces",
+   "pass": true,
+   "got": [
+    true,
+    "herb",
+    "flower"
+   ],
+   "want": "known"
+  },
+  {
+   "name": "gear glassKnife is in the tables with a slot",
+   "pass": true,
+   "got": "blade",
+   "want": "a slot"
+  },
+  {
+   "name": "gear astrolabeBangle is in the tables with a slot",
+   "pass": true,
+   "got": "bangle",
+   "want": "a slot"
+  },
+  {
+   "name": "gear sunBronzeKnife is in the tables with a slot",
+   "pass": true,
+   "got": "blade",
+   "want": "a slot"
+  },
+  {
+   "name": "gear noonCrescent is in the tables with a slot",
+   "pass": true,
+   "got": "blade",
+   "want": "a slot"
+  },
+  {
+   "name": "the Noon Crescent is woven from the Sun-Bronze Knife and the Glass Knife (the catalog)",
+   "pass": true,
+   "got": {
+    "a": "sunBronzeKnife",
+    "b": "glassKnife",
+    "makes": "noonCrescent"
+   },
+   "want": "sunBronzeKnife + glassKnife"
+  },
+  {
+   "name": "the earlier lands' own tables are known to the page (read only), so a carried save keeps their pieces",
+   "pass": true,
+   "got": {
+    "mirrormere": {
+     "abilities": 6,
+     "gear": 4,
+     "recipes": 1,
+     "items": 4
+    },
+    "bogmire": {
+     "abilities": 9,
+     "gear": 4,
+     "recipes": 0,
+     "items": 3
+    },
+    "heartwood": {
+     "abilities": 6,
+     "gear": 5,
+     "recipes": 2,
+     "items": 2
+    },
+    "northwood": {
+     "abilities": 1,
+     "gear": 3,
+     "recipes": 1,
+     "items": 0
+    },
+    "harvest": {
+     "abilities": 8,
+     "gear": 3,
+     "recipes": 0,
+     "items": 4
+    },
+    "stormwall": {
+     "abilities": 7,
+     "gear": 2,
+     "recipes": 0,
+     "items": 5
+    },
+    "frostcrown": {
+     "abilities": 5,
+     "gear": 2,
+     "recipes": 0,
+     "items": 5
+    },
+    "mesas": {
+     "abilities": 5,
+     "gear": 1,
+     "recipes": 0,
+     "items": 2
+    }
+   },
+   "want": "some"
+  },
+  {
+   "name": "the baked arrival loads with no problems: level 18, exactly the XP of level 18, the bar 160 from 19",
+   "pass": true,
+   "got": [
+    [],
+    18,
+    1620,
+    160
+   ],
+   "want": [
+    [],
+    18,
+    1620,
+    160
+   ]
+  },
+  {
+   "name": "it carries the Sun-Bronze Knife for the weaving",
+   "pass": true,
+   "got": {
+    "moonLocket": 1,
+    "rabbitTooth": 1,
+    "sickle": 1,
+    "moonsilverKnife": 1,
+    "sunBronzeKnife": 1
+   },
+   "want": "sunBronzeKnife"
+  },
+  {
+   "name": "its altar plan checks (pieces and the game's candles for level 18)",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "Home Isle's great altar is lit, this land's is not: the bar does not say 'great' yet",
+   "pass": true,
+   "got": [
+    {
+     "home": true
+    },
+    null
+   ],
+   "want": [
+    {
+     "home": true
+    },
+    null
+   ]
+  },
+  {
+   "name": "a carried save holding Mirrormere's Pearls keeps them here (the earlier lands' tables)",
+   "pass": true,
+   "got": 1,
+   "want": 1
+  },
+  {
+   "name": "160 XP takes them from 18 to 19, and the bar stops there for the great altar",
+   "pass": true,
+   "got": [
+    [
+     19
+    ],
+    {
+     "level": 19,
+     "from": 1780,
+     "to": null,
+     "have": 1780,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   ],
+   "want": "level 19, stopped, great"
+  },
+  {
+   "name": "more XP is not kept past 19 while the great altar is dark",
+   "pass": true,
+   "got": [
+    19,
+    1780
+   ],
+   "want": [
+    19,
+    1780
+   ]
+  },
+  {
+   "name": "at 19 without the rite the great altar names it and cannot be lit",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "glass",
+     "line": "Still to do: the Rite of the Glass."
+    }
+   ],
+   "want": "the rite"
+  },
+  {
+   "name": "with the rite done it can be lit (the Hourglass switch is off until step 4)",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "lighting it gives level 20, sets the altar with 20 candles, and the bar ends",
+   "pass": true,
+   "got": [
+    true,
+    20,
+    null
+   ],
+   "want": [
+    true,
+    20
+   ]
+  },
+  {
+   "name": "below 19 the great altar asks the level first",
+   "pass": true,
+   "got": {
+    "what": "level",
+    "line": "It asks for level 19. 2 holders stand empty."
+   },
+   "want": "level"
+  },
+  {
+   "name": "the Sun-glass set on the altar teaches Glasswind to Kore, from the altar",
+   "pass": true,
+   "got": [
+    true,
+    {
+     "id": "glasswind",
+     "name": "Glasswind",
+     "have": 0,
+     "need": 210,
+     "learned": false,
+     "from": "altar"
+    }
+   ],
+   "want": "from the altar"
+  },
+  {
+   "name": "Glasswind is in Kore's chooser while the Sun-glass is set",
+   "pass": true,
+   "got": [
+    "jestSparks",
+    "mirage",
+    "galeKnot",
+    "glasswind",
+    "lanternSight",
+    "moonstep",
+    "starfold",
+    "threadbridge"
+   ],
+   "want": "glasswind"
+  },
+  {
+   "name": "the Glass Knife worn by Io gives her Shardstep, and it is castable from her chooser",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "shardstep",
+     "silverleafSalve",
+     "lanternSight",
+     "moonstep",
+     "starfold"
+    ]
+   ],
+   "want": "shardstep"
+  },
+  {
+   "name": "the Astrolabe Bangle worn teaches Starwise (a passive, not in the chooser)",
+   "pass": true,
+   "got": [
+    true,
+    [
+     "jestSparks",
+     "mirage",
+     "sealedFate",
+     "gildedRebuke",
+     "hushWard",
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "starwise",
+     "lastLaugh",
+     "glasswind"
+    ]
+   ],
+   "want": "starwise"
+  },
+  {
+   "name": "Sandglass is not in the chooser before the rite",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "shardstep",
+    "silverleafSalve",
+    "lanternSight",
+    "moonstep",
+    "starfold"
+   ],
+   "want": "no sandglass"
+  },
+  {
+   "name": "after the rite Sandglass is in both choosers, hers for good",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "shardstep",
+     "silverleafSalve",
+     "lanternSight",
+     "moonstep",
+     "sandglass",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "glasswind",
+     "lanternSight",
+     "moonstep",
+     "sandglass",
+     "starfold",
+     "threadbridge"
+    ]
+   ],
+   "want": "sandglass"
+  },
+  {
+   "name": "every castable spell in a chooser has a look (glass_spells.js LOOK)",
+   "pass": true,
+   "got": null,
+   "want": "all"
+  },
+  {
+   "name": "Reedbreath is never in the chooser here (no water)",
+   "pass": true,
+   "got": false,
+   "want": false
+  },
+  {
+   "name": "weaving: with both knives in the bag the Noon Crescent can be woven",
+   "pass": true,
+   "got": [
+    true,
+    null
+   ],
+   "want": true
+  },
+  {
+   "name": "one way through: turn both; at 4 turn the four; at 7 turn the seven; at 8 turn the seven; at 9: answered",
+   "pass": true,
+   "got": {
+    "ok": true,
+    "t": 9
+   },
+   "want": {
+    "ok": true,
+    "t": 9
+   }
+  },
+  {
+   "name": "answering at 4 minutes is wrong",
+   "pass": true,
+   "got": {
+    "ok": false,
+    "t": 4
+   },
+   "want": {
+    "ok": false,
+    "t": 4
+   }
+  },
+  {
+   "name": "waiting with no sand running does nothing",
+   "pass": true,
+   "got": {
+    "t": null,
+    "g7": {
+     "top": 0,
+     "flip": 0
+    },
+    "g4": {
+     "top": 0,
+     "flip": 0
+    }
+   },
+   "want": "unchanged"
+  },
+  {
+   "name": "answering before any turn is wrong",
+   "pass": true,
+   "got": null,
+   "want": false
+  },
+  {
+   "name": "turning a glass twice puts the sand back below (nothing runs)",
+   "pass": true,
+   "got": {
+    "t": 0,
+    "g7": {
+     "top": 0,
+     "flip": 0
+    },
+    "g4": {
+     "top": 0,
+     "flip": 2
+    }
+   },
+   "want": "top 0"
+  },
+  {
+   "name": "every way of pressing (29523 tried up to 9 presses): \"Nine minutes now\" is right exactly when nine minutes have passed",
+   "pass": true,
+   "got": {
+    "tried": 29523,
+    "right": 2,
+    "shortest": 9
+   },
+   "want": "no mistakes"
+  },
+  {
+   "name": "the shortest answer takes 9 presses before \"Nine minutes now\" (the one way the lessons show)",
+   "pass": true,
+   "got": 9,
+   "want": 9
+  },
+  {
+   "name": "the journey's table: the Glass Desert is Chapter X, The Hourglass, levels 18 and 19; the next land is the Heartisle",
+   "pass": true,
+   "got": [
+    {
+     "id": "glass",
+     "n": 10,
+     "roman": "X",
+     "place": "Glass Desert",
+     "title": "The Hourglass",
+     "levels": [
+      18,
+      19
+     ]
+    },
+    "heartisle"
+   ],
+   "want": "X, heartisle"
+  },
+  {
+   "name": "the desert's page reads what the Red Mesas carried, from storage",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "arriving from it gives the same state as the baked arrival",
+   "pass": true,
+   "got": 18,
+   "want": 18
+  },
+  {
+   "name": "a trip has a fingerprint (glass_trip.js): the same carried save the same, another trip another",
+   "pass": true,
+   "got": "3irzey.1928",
+   "want": "stable"
+  },
+  {
+   "name": "the Heartisle reads what the desert carried: its rules (the Rite of the Glass done), the lands done now name the desert, the cap kept",
+   "pass": true,
+   "got": [
+    [
+     "home-isle",
+     "mirrormere",
+     "mesas",
+     "glass"
+    ],
+    "medium"
+   ],
+   "want": "glass in lands"
+  },
+  {
+   "name": "the desert no longer reads a carried save once they have gone on",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "in the whole game the Heartisle opens and reads the same from the address alone",
+   "pass": true,
+   "got": "heartisle",
+   "want": "heartisle"
+  },
+  {
+   "name": "the five altar pieces and two pieces of gear are each placed once",
+   "pass": true,
+   "got": [
+    [
+     "sunGlass",
+     "glassThorns",
+     "anAstrolabe",
+     "glassFlask",
+     "desertFlowers"
+    ],
+    [
+     "glassKnife",
+     "astrolabeBangle"
+    ]
+   ],
+   "want": "once each"
+  },
+  {
+   "name": "every find names a spot that exists, or a camp altar",
+   "pass": true,
+   "got": null,
+   "want": "all"
+  },
+  {
+   "name": "the test plan for 19 is a plan the rules accept (7 pieces at 19)",
+   "pass": true,
+   "got": [
+    7,
+    21
+   ],
+   "want": "<="
+  },
+  {
+   "name": "the way on lies to the north-west (bearing 305, toward the Heartisle)",
+   "pass": true,
+   "got": 305,
+   "want": 305
+  }
+ ]
+}

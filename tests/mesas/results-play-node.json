@@ -1,0 +1,1511 @@
+{
+ "afterLit": {
+  "paused": true,
+  "building": false,
+  "lighting": false,
+  "hold": false
+ },
+ "edgeWalk": [
+  [
+   0.9,
+   98.5,
+   true
+  ],
+  [
+   0.9,
+   81.2,
+   true
+  ],
+  [
+   0.9,
+   63.9,
+   true
+  ],
+  [
+   1,
+   46.5,
+   true
+  ],
+  [
+   1,
+   29.1,
+   true
+  ],
+  [
+   1,
+   11.6,
+   true
+  ],
+  [
+   1,
+   -6.1,
+   true
+  ],
+  [
+   1,
+   -23.8,
+   true
+  ],
+  [
+   1.1,
+   -41.6,
+   true
+  ],
+  [
+   1.1,
+   -59.3,
+   true
+  ],
+  [
+   1.1,
+   -77.1,
+   true
+  ],
+  [
+   1.1,
+   -94.8,
+   true
+  ],
+  [
+   1.1,
+   -112.6,
+   true
+  ],
+  [
+   1.2,
+   -130.4,
+   true
+  ],
+  [
+   1.2,
+   -148.1,
+   true
+  ],
+  [
+   1.2,
+   -165.9,
+   true
+  ],
+  [
+   1.2,
+   -183.6,
+   true
+  ],
+  [
+   1.2,
+   -201.4,
+   true
+  ],
+  [
+   1.3,
+   -210.2,
+   true
+  ],
+  [
+   1.3,
+   -214.8,
+   true
+  ]
+ ],
+ "lessonLog": [
+  {
+   "t": 0,
+   "what": "from Home Isle",
+   "done": [
+    "move",
+    "jump",
+    "dash",
+    "swap"
+   ]
+  },
+  {
+   "t": 0,
+   "id": "mesas:arrive",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 0,
+   "id": "mesas:arrive",
+   "what": "show",
+   "step": 0,
+   "words": "Your altar came with you: a camp altar sleeps in the ground near where Noi landed, walk to the marker with W, A, S and D."
+  },
+  {
+   "t": 2.2,
+   "id": "mesas:arrive",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 2.2,
+   "id": "mesas:arrive",
+   "what": "show",
+   "step": 1,
+   "words": "Tap Raise the camp altar. (key: E)"
+  },
+  {
+   "t": 2.3,
+   "id": "mesas:arrive",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 2.3,
+   "id": "mesas:arrive",
+   "what": "show",
+   "step": 2,
+   "words": "Tap Gear. (key: G)"
+  },
+  {
+   "t": 3,
+   "id": "mesas:arrive",
+   "what": "skip"
+  },
+  {
+   "t": 3.1,
+   "id": "great",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 4,
+   "id": "great",
+   "what": "show",
+   "step": 0,
+   "words": "The great altar: tap the button to stand your candles in its holders. (key: E)"
+  },
+  {
+   "t": 5,
+   "id": "great",
+   "what": "show",
+   "step": 0,
+   "words": "The great altar: tap the button to stand your candles in its holders. (key: E)"
+  },
+  {
+   "t": 5.4,
+   "id": "great",
+   "what": "show",
+   "step": 0,
+   "words": "The great altar: tap the button to stand your candles in its holders. (key: E)"
+  },
+  {
+   "t": 6.1,
+   "id": "great",
+   "what": "skip"
+  },
+  {
+   "t": 6.1,
+   "id": "learned",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 6.1,
+   "id": "learned",
+   "what": "show",
+   "step": 0,
+   "words": "Last Laugh is hers for good now: keep its piece for its strength, or make room for another."
+  },
+  {
+   "t": 6.2,
+   "id": "learned",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 6.2,
+   "id": "learned",
+   "what": "done"
+  },
+  {
+   "t": 6.2,
+   "id": "mesas:stones",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 6.2,
+   "id": "mesas:stones",
+   "what": "show",
+   "step": 0,
+   "words": "In this rite you sing: tap the stones for three notes, then listen for the canyon's answer."
+  },
+  {
+   "t": 6.2,
+   "id": "mesas:stones",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 6.2,
+   "id": "learning",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 6.2,
+   "id": "learning",
+   "what": "show",
+   "step": 0,
+   "words": "Tap Gear to see your level and what each witch is learning. (key: G)"
+  },
+  {
+   "t": 6.7,
+   "id": "mesas:stones",
+   "what": "already"
+  },
+  {
+   "t": 6.7,
+   "id": "mesas:stillToDo",
+   "what": "already"
+  },
+  {
+   "t": 6.7,
+   "id": "learning",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 6.7,
+   "id": "learning",
+   "what": "show",
+   "step": 0,
+   "words": "Tap Gear to see your level and what each witch is learning. (key: G)"
+  },
+  {
+   "t": 9.4,
+   "id": "learning",
+   "what": "skip"
+  },
+  {
+   "t": 9.4,
+   "id": "take",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 10,
+   "id": "mesas:noWall",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 10,
+   "id": "mesas:noWall",
+   "what": "show",
+   "step": 0,
+   "words": "Stonesong sings to rock: stand close to a cliff, face it, and cast again."
+  },
+  {
+   "t": 10.1,
+   "id": "mesas:noWall",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 10.1,
+   "id": "mesas:noWall",
+   "what": "done"
+  },
+  {
+   "t": 10.1,
+   "id": "take",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 13,
+   "id": "take",
+   "what": "show",
+   "step": 0,
+   "words": "Something waits here: tap Take. (key: E)"
+  },
+  {
+   "t": 13.1,
+   "id": "take",
+   "what": "skip"
+  },
+  {
+   "t": 13.1,
+   "id": "level",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 13.1,
+   "id": "level",
+   "what": "show",
+   "step": 0,
+   "words": "A new level brings one more candle and one more place: set your altar at a camp altar to use them."
+  },
+  {
+   "t": 13.2,
+   "id": "level",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 13.2,
+   "id": "level",
+   "what": "done"
+  },
+  {
+   "t": 13.2,
+   "id": "mesas:barStop",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 13.2,
+   "id": "mesas:barStop",
+   "what": "show",
+   "step": 0,
+   "words": "On the Red Mesas the bar stops at level 17: light the great altar to grow, and it asks for the Rite of Echoes."
+  },
+  {
+   "t": 13.2,
+   "id": "mesas:barStop",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 13.2,
+   "id": "mesas:barStop",
+   "what": "done"
+  },
+  {
+   "t": 13.2,
+   "id": "wear",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 13.2,
+   "id": "wear",
+   "what": "show",
+   "step": 0,
+   "words": "Tap Gear to wear what you found. (key: G)"
+  },
+  {
+   "t": 16.2,
+   "id": "wear",
+   "what": "skip"
+  },
+  {
+   "t": 16.3,
+   "id": "mesas:stonesong",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 16.3,
+   "id": "mesas:stonesong",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 19.3,
+   "id": "mesas:stonesong",
+   "what": "skip"
+  },
+  {
+   "t": 19.3,
+   "id": "chooser",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 22.4,
+   "id": "chooser",
+   "what": "skip"
+  },
+  {
+   "t": 22.4,
+   "id": "mesas:greatLit",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 22.4,
+   "id": "mesas:greatLit",
+   "what": "show",
+   "step": 0,
+   "words": "Your altar has grown to 20 places and 18 candles."
+  },
+  {
+   "t": 22.4,
+   "id": "mesas:greatLit",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 22.4,
+   "id": "mesas:greatLit",
+   "what": "show",
+   "step": 1,
+   "words": "The wind has eased on the canyon walls to the south-west, toward the Glass Desert: that is the way on."
+  },
+  {
+   "t": 22.5,
+   "id": "mesas:greatLit",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 22.5,
+   "id": "mesas:greatLit",
+   "what": "done"
+  },
+  {
+   "t": 22.5,
+   "id": "rest",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 22.5,
+   "id": "rest",
+   "what": "show",
+   "step": 0,
+   "words": "Tap Rest: her light comes back and the game is saved. (key: E)"
+  },
+  {
+   "t": 25.5,
+   "id": "rest",
+   "what": "skip"
+  },
+  {
+   "t": 25.5,
+   "id": "rite:lanternSight",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 28.6,
+   "id": "rite:lanternSight",
+   "what": "skip"
+  },
+  {
+   "t": 28.8,
+   "id": "mesas:wayOut",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 28.8,
+   "id": "mesas:wayOut",
+   "what": "show",
+   "step": 0,
+   "words": "The wind has eased here: walk on past the canyon wall to leave the Red Mesas."
+  },
+  {
+   "t": 28.8,
+   "id": "mesas:wayOut",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 28.8,
+   "id": "mesas:wayOut",
+   "what": "done"
+  }
+ ],
+ "curLesson": null,
+ "queue": [],
+ "skipped": [
+  "mesas:arrive (step: Tap Gear.)",
+  "great (step: The great altar: tap the button to stand your cand)",
+  "learning (step: Tap Gear to see your level and what each witch is )",
+  "take (step: Something waits here: tap Take.)",
+  "wear (step: Tap Gear to wear what you found.)",
+  "mesas:stonesong (step: Walk up to a wall of rock, face it, and tap Cast: )",
+  "chooser (step: The small button beside Cast shows the spell in he)",
+  "rest (step: Tap Rest: her light comes back and the game is sav)",
+  "rite:lanternSight (step: Lantern Sight is yours: pick it beside Cast.)"
+ ],
+ "wallAt": {
+  "x": -309.0796585648934,
+  "z": -182.39644464602026,
+  "yaw": 1.4999999999999998,
+  "r": 4
+ },
+ "when": "2026-12-14T19:40:43.812Z",
+ "ms": 16652,
+ "level": 18,
+ "xp": 1655,
+ "lessonsMet": [
+  "mesas:arrive",
+  "great",
+  "learned",
+  "mesas:stones",
+  "learning",
+  "take",
+  "mesas:noWall",
+  "level",
+  "mesas:barStop",
+  "wear",
+  "mesas:stonesong",
+  "chooser",
+  "mesas:greatLit",
+  "rest",
+  "rite:lanternSight",
+  "mesas:wayOut"
+ ],
+ "lessonsDone": [
+  "move",
+  "jump",
+  "dash",
+  "swap",
+  "mesas:arrive",
+  "great",
+  "learned",
+  "mesas:stones",
+  "mesas:stillToDo",
+  "learning",
+  "mesas:noWall",
+  "take",
+  "level",
+  "mesas:barStop",
+  "wear",
+  "mesas:stonesong",
+  "chooser",
+  "mesas:greatLit",
+  "rest",
+  "rite:lanternSight",
+  "mesas:wayOut"
+ ],
+ "toasts": [
+  "The camp altar rises. On it: Turquoise. +15 XP",
+  "Heron skull: learned. Keep it on your altar for its strength, or make room.",
+  "Lilac blossom: learned. Keep it on your altar for its strength, or make room.",
+  "Basket of yarn: learned. Keep it on your altar for its strength, or make room.",
+  "Potion bottle: learned. Keep it on your altar for its strength, or make room.",
+  "Moonstones: learned. Keep it on your altar for its strength, or make room.",
+  "Briar crowns: learned. Keep it on your altar for its strength, or make room.",
+  "Brass crescents: learned. Keep it on your altar for its strength, or make room.",
+  "Galaxy pot: learned. Keep it on your altar for its strength, or make room.",
+  "Pearls: learned. Keep it on your altar for its strength, or make room.",
+  "Water lilies: learned. Keep it on your altar for its strength, or make room.",
+  "Lily-pad jar: learned. Keep it on your altar for its strength, or make room.",
+  "The sun temple. Its great bronze sun disc is gone, and the columns stand round an altar gone dark. +20 XP",
+  "On the highest mesa: the sun temple, and the great altar dark in its middle.",
+  "The great altar stands dark. It asks for level 17. 1 holder stands empty. Still to do: the Rite of Echoes.",
+  "Three singing stones on the rim, carved with rings of turquoise. The canyon below waits to answer. +20 XP",
+  "Kore has learned Last Laugh for good.",
+  "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
+  "Three singing stones on the rim: low, middle and high, their notes carved as rings of turquoise.",
+  "The slot canyon: a crack in the red rock so narrow the sky is a thin line overhead. +20 XP",
+  "The dry falls. Water once poured over this lip; now only the wind does. +20 XP",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near where Noi landed.",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold. +20 XP",
+  "Level 17. One more candle and one more place are yours: set your altar at a camp altar. The bar stops here on the Red Mesas: the great altar must be lit to grow.",
+  "The Sun-Bronze Knife. Wear it from the Gear screen.",
+  "The Cattle skull: an altar piece. Try it on your altar (Gear, then Your altar).",
+  "The camp altar rises. +15 XP",
+  "The camp altar rises. +15 XP",
+  "The camp altar rises. +15 XP",
+  "The camp altar rises. +15 XP",
+  "The camp altar rises. +15 XP",
+  "The camp altar rises. +15 XP",
+  "The great altar stands dark. Still to do: the Rite of Echoes.",
+  "The wind off the canyon walls has eased here."
+ ],
+ "events": [
+  {
+   "t": 0,
+   "what": "arrived",
+   "level": 16,
+   "xp": 1420,
+   "by": "baked"
+  },
+  {
+   "t": 2.3000000000000016,
+   "what": "raised",
+   "at": "mesas-camp-1"
+  },
+  {
+   "t": 2.3000000000000016,
+   "what": "took",
+   "id": "turquoise"
+  },
+  {
+   "t": 2.3000000000000016,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 15,
+   "total": 1435,
+   "level": 16,
+   "why": "mesas-camp-1"
+  },
+  {
+   "t": 2.3000000000000016,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 2.6000000000000005,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1455,
+   "level": 16,
+   "why": "temple"
+  },
+  {
+   "t": 2.8,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1475,
+   "level": 16,
+   "why": "stones"
+  },
+  {
+   "t": 2.999999999999999,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1495,
+   "level": 16,
+   "why": "slot"
+  },
+  {
+   "t": 3.0333333333333323,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 3.1999999999999984,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1515,
+   "level": 16,
+   "why": "falls"
+  },
+  {
+   "t": 3.3999999999999977,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1535,
+   "level": 16,
+   "why": "dwelling1"
+  },
+  {
+   "t": 3.599999999999997,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1555,
+   "level": 16,
+   "why": "dwelling2"
+  },
+  {
+   "t": 3.9999999999999956,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1575,
+   "level": 16,
+   "why": "dwelling3"
+  },
+  {
+   "t": 4.199999999999995,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1595,
+   "level": 16,
+   "why": "dwelling4"
+  },
+  {
+   "t": 4.399999999999994,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1615,
+   "level": 16,
+   "why": "dwelling5"
+  },
+  {
+   "t": 4.599999999999993,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1635,
+   "level": 16,
+   "why": "dwelling6"
+  },
+  {
+   "t": 4.799999999999993,
+   "what": "findPlace",
+   "xp": 20,
+   "kept": 20,
+   "total": 1655,
+   "level": 17,
+   "why": "dwelling7"
+  },
+  {
+   "t": 5.033333333333325,
+   "what": "took",
+   "id": "sunBronzeKnife"
+  },
+  {
+   "t": 5.033333333333325,
+   "what": "saved",
+   "why": "take"
+  },
+  {
+   "t": 5.166666666666658,
+   "what": "took",
+   "id": "cattleSkull"
+  },
+  {
+   "t": 5.166666666666658,
+   "what": "saved",
+   "why": "take"
+  },
+  {
+   "t": 5.299999999999991,
+   "what": "raised",
+   "at": "mesas-camp-2"
+  },
+  {
+   "t": 5.299999999999991,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "mesas-camp-2"
+  },
+  {
+   "t": 5.299999999999991,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 5.466666666666657,
+   "what": "raised",
+   "at": "mesas-camp-3"
+  },
+  {
+   "t": 5.466666666666657,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "mesas-camp-3"
+  },
+  {
+   "t": 5.466666666666657,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 5.633333333333323,
+   "what": "raised",
+   "at": "mesas-camp-4"
+  },
+  {
+   "t": 5.633333333333323,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "mesas-camp-4"
+  },
+  {
+   "t": 5.633333333333323,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 5.799999999999989,
+   "what": "raised",
+   "at": "mesas-camp-5"
+  },
+  {
+   "t": 5.799999999999989,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "mesas-camp-5"
+  },
+  {
+   "t": 5.799999999999989,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 5.966666666666655,
+   "what": "raised",
+   "at": "mesas-camp-6"
+  },
+  {
+   "t": 5.966666666666655,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "mesas-camp-6"
+  },
+  {
+   "t": 5.966666666666655,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 6.099999999999988,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 6.133333333333321,
+   "what": "raised",
+   "at": "mesas-camp-7"
+  },
+  {
+   "t": 6.133333333333321,
+   "what": "lightAltar",
+   "xp": 15,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "mesas-camp-7"
+  },
+  {
+   "t": 6.133333333333321,
+   "what": "saved",
+   "why": "raised"
+  },
+  {
+   "t": 6.1666666666666545,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 6.699999999999986,
+   "what": "solveRite",
+   "xp": 30,
+   "kept": 0,
+   "total": 1655,
+   "level": 17,
+   "why": "The Rite of Echoes"
+  },
+  {
+   "t": 6.699999999999986,
+   "what": "rite",
+   "kind": "echoes",
+   "spell": "stonesong"
+  },
+  {
+   "t": 6.699999999999986,
+   "what": "saved",
+   "why": "rite"
+  },
+  {
+   "t": 6.699999999999986,
+   "what": "saved",
+   "why": "rite"
+  },
+  {
+   "t": 9.366666666666644,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 10.066666666666642,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 10.166666666666641,
+   "what": "great lit",
+   "level": 18
+  },
+  {
+   "t": 10.166666666666641,
+   "what": "set",
+   "level": 18,
+   "at": "mesas"
+  },
+  {
+   "t": 10.166666666666641,
+   "what": "saved",
+   "why": "great altar lit"
+  },
+  {
+   "t": 13.099999999999964,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 13.16666666666663,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 13.199999999999964,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 16.2333333333333,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 19.300000000000118,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 22.366666666666937,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 22.466666666666942,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 25.500000000000426,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 28.566666666667246,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 28.833333333333925,
+   "what": "saved",
+   "why": "lesson"
+  },
+  {
+   "t": 32.40000000000072,
+   "what": "left"
+  },
+  {
+   "t": 32.40000000000072,
+   "what": "saved",
+   "why": "left"
+  },
+  {
+   "t": 32.40000000000072,
+   "what": "sail",
+   "to": "glass"
+  }
+ ],
+ "evLog": [
+  {
+   "t": 2.6,
+   "n": "found:temple",
+   "d": null
+  },
+  {
+   "t": 2.8,
+   "n": "learned",
+   "d": {
+    "spell": "Last Laugh"
+   }
+  },
+  {
+   "t": 2.8,
+   "n": "found:stones",
+   "d": null
+  },
+  {
+   "t": 2.8,
+   "n": "stonesPrompt",
+   "d": null
+  },
+  {
+   "t": 3,
+   "n": "found:slot",
+   "d": null
+  },
+  {
+   "t": 3.2,
+   "n": "found:falls",
+   "d": null
+  },
+  {
+   "t": 3.4,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 3.6,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 4,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 4.2,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 4.4,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 4.6,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 4.8,
+   "n": "level",
+   "d": null
+  },
+  {
+   "t": 4.8,
+   "n": "barStop",
+   "d": null
+  },
+  {
+   "t": 4.8,
+   "n": "found:dwelling",
+   "d": null
+  },
+  {
+   "t": 5.03,
+   "n": "take",
+   "d": null
+  },
+  {
+   "t": 5.03,
+   "n": "takeGear",
+   "d": null
+  },
+  {
+   "t": 5.17,
+   "n": "take",
+   "d": null
+  },
+  {
+   "t": 6.37,
+   "n": "greatStand",
+   "d": null
+  },
+  {
+   "t": 6.6,
+   "n": "stonesPrompt",
+   "d": null
+  },
+  {
+   "t": 6.6,
+   "n": "riteBegin",
+   "d": null
+  },
+  {
+   "t": 6.7,
+   "n": "riteTry",
+   "d": {
+    "sung": [
+     2,
+     0,
+     1
+    ],
+    "n": 1
+   }
+  },
+  {
+   "t": 6.7,
+   "n": "riteTry",
+   "d": {
+    "sung": [
+     1,
+     0,
+     2
+    ],
+    "n": 3
+   }
+  },
+  {
+   "t": 6.7,
+   "n": "riteSolved",
+   "d": null
+  },
+  {
+   "t": 6.7,
+   "n": "rite:echoes",
+   "d": null
+  },
+  {
+   "t": 6.7,
+   "n": "riteLeave",
+   "d": {
+    "solved": false
+   }
+  },
+  {
+   "t": 7.03,
+   "n": "stonesongCast",
+   "d": {
+    "n": 24
+   }
+  },
+  {
+   "t": 10.03,
+   "n": "stonesongNoWall",
+   "d": null
+  },
+  {
+   "t": 10.17,
+   "n": "greatLit",
+   "d": {
+    "places": 20,
+    "candles": 18
+   }
+  },
+  {
+   "t": 28.8,
+   "n": "eased",
+   "d": null
+  }
+ ],
+ "checks": [
+  {
+   "name": "the growing is built (camp altars, finds, places, the great altar, the screens)",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "casting and the lessons start",
+   "pass": true,
+   "got": 26,
+   "want": "> 20 lessons"
+  },
+  {
+   "name": "she arrives at level 16 (the baked arrival: nothing carried)",
+   "pass": true,
+   "got": [
+    16,
+    {
+     "level": 16,
+     "xp": 1420,
+     "by": "baked"
+    }
+   ],
+   "want": 16
+  },
+  {
+   "name": "the start is on a mesa top, high over the canyons",
+   "pass": true,
+   "got": 231,
+   "want": "> 200 m"
+  },
+  {
+   "name": "the first lesson is the altar that came with her (Home Isle's walk, jump, dash and swap done there)",
+   "pass": true,
+   "got": [
+    "mesas:arrive"
+   ],
+   "want": "mesas:arrive first"
+  },
+  {
+   "name": "at the first camp altar, the prompt is \"Raise the camp altar\"",
+   "pass": true,
+   "got": "Raise the camp altar",
+   "want": "Raise the camp altar"
+  },
+  {
+   "name": "raising it gives the Turquoise and 15 XP",
+   "pass": true,
+   "got": [
+    true,
+    1
+   ],
+   "want": [
+    true,
+    1
+   ]
+  },
+  {
+   "name": "every place is found by walking into it (11 of 11)",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "every find lying out can be reached and taken (the Sun-Bronze Knife in the temple, the Cattle skull in a dwelling)",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "every camp altar is raised",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "she is level 17 and the bar has stopped",
+   "pass": true,
+   "got": [
+    17,
+    {
+     "level": 17,
+     "from": 1655,
+     "to": null,
+     "have": 1655,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   ],
+   "want": 17
+  },
+  {
+   "name": "at the great altar (on its dais) the prompt is the great altar's",
+   "pass": true,
+   "got": "site",
+   "want": "site"
+  },
+  {
+   "name": "standing the candles: 17 holders filled, the altar still dark and naming the Rite of Echoes",
+   "pass": true,
+   "got": [
+    17,
+    "The great altar stands dark. Still to do: the Rite of Echoes."
+   ],
+   "want": "the rite named"
+  },
+  {
+   "name": "at the singing stones the prompt is \"Begin the rite\"",
+   "pass": true,
+   "got": "Begin the rite",
+   "want": "Begin the rite"
+  },
+  {
+   "name": "the rite's panel opens",
+   "pass": true,
+   "got": null,
+   "want": "open"
+  },
+  {
+   "name": "the panel has three buttons: Sing Low, Sing Middle, Sing High",
+   "pass": true,
+   "got": [
+    "Sing Low",
+    "Sing Middle",
+    "Sing High"
+   ],
+   "want": [
+    "Sing Low",
+    "Sing Middle",
+    "Sing High"
+   ]
+  },
+  {
+   "name": "singing the carving forwards is not answered: the panel says what the canyon sang back, last note first",
+   "pass": true,
+   "got": "The canyon answers: Middle, Low, High. 1 of its notes answer the carving. The canyon sings it back, the last note first.",
+   "want": "The canyon answers: Middle, Low, High. ..."
+  },
+  {
+   "name": "singing Middle, Low, High solves it: the rite done, Stonesong learned by both witches",
+   "pass": true,
+   "got": [
+    true,
+    true,
+    true
+   ],
+   "want": true
+  },
+  {
+   "name": "solving it gives 30 XP but the bar stays stopped at 17",
+   "pass": true,
+   "got": [
+    17,
+    1655
+   ],
+   "want": 17
+  },
+  {
+   "name": "a spot at the foot of a canyon wall is found near a cliff dwelling",
+   "pass": true,
+   "got": {
+    "x": -309.0796585648934,
+    "z": -182.39644464602026,
+    "yaw": 1.4999999999999998,
+    "r": 4
+   },
+   "want": "a spot"
+  },
+  {
+   "name": "Stonesong cast facing the wall raises ledges (solid, to stand on)",
+   "pass": true,
+   "got": 24,
+   "want": "> 3 ledges"
+  },
+  {
+   "name": "the top ledge can be stood on, 28.8 m up the wall",
+   "pass": true,
+   "got": [
+    64.1,
+    64.1
+   ],
+   "want": "a floor at the ledge"
+  },
+  {
+   "name": "cast again at once, it waits (a cooldown) or needs a wall: it says why in words",
+   "pass": true,
+   "got": "Stonesong is gathering again (58 s).",
+   "want": "a line"
+  },
+  {
+   "name": "Stonesong away from any wall says so in plain words",
+   "pass": true,
+   "got": "Stonesong needs a wall of rock in front of her: face a cliff, close up, and sing again.",
+   "want": "a line"
+  },
+  {
+   "name": "now the great altar can be lit",
+   "pass": true,
+   "got": [
+    [],
+    "Light the great altar"
+   ],
+   "want": "Light the great altar"
+  },
+  {
+   "name": "lit: level 18, the great altar marked lit",
+   "pass": true,
+   "got": [
+    18,
+    true
+   ],
+   "want": 18
+  },
+  {
+   "name": "the wind eases toward the Glass Desert (south-west)",
+   "pass": true,
+   "got": 210,
+   "want": 210
+  },
+  {
+   "name": "walking out where the wind has eased brings the end card",
+   "pass": true,
+   "got": [
+    true,
+    true
+   ],
+   "want": true
+  },
+  {
+   "name": "Noi's ship carries them on to the Glass Desert at level 18, with the lands before and the Red Mesas done",
+   "pass": true,
+   "got": [
+    18,
+    [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall",
+     "frostcrown",
+     "mesas"
+    ],
+    "mesas"
+   ],
+   "want": 18
+  },
+  {
+   "name": "another land does not read what was meant for the Glass Desert",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "the lesson mesas:arrive came up on the way",
+   "pass": true,
+   "got": "s",
+   "want": "met"
+  },
+  {
+   "name": "the lesson mesas:barStop came up on the way",
+   "pass": true,
+   "got": 1,
+   "want": "met"
+  },
+  {
+   "name": "the lesson mesas:stillToDo came up on the way",
+   "pass": true,
+   "got": 1,
+   "want": "met"
+  },
+  {
+   "name": "the lesson mesas:stones came up on the way",
+   "pass": true,
+   "got": 1,
+   "want": "met"
+  },
+  {
+   "name": "the lesson mesas:stonesong came up on the way",
+   "pass": true,
+   "got": "s",
+   "want": "met"
+  },
+  {
+   "name": "the lesson mesas:greatLit came up on the way",
+   "pass": true,
+   "got": 1,
+   "want": "met"
+  },
+  {
+   "name": "the Red Mesas' own lessons met on the way include Stonesong and the lit great altar",
+   "pass": true,
+   "got": [
+    "mesas:arrive",
+    "great",
+    "learned",
+    "mesas:stones",
+    "learning",
+    "take",
+    "mesas:noWall",
+    "level",
+    "mesas:barStop",
+    "wear",
+    "mesas:stonesong",
+    "chooser",
+    "mesas:greatLit",
+    "rest",
+    "rite:lanternSight",
+    "mesas:wayOut"
+   ],
+   "want": [
+    "mesas:stonesong",
+    "mesas:greatLit"
+   ]
+  }
+ ]
+}

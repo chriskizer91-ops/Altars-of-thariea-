@@ -1,0 +1,350 @@
+{
+ "_about": "The Heartwood, step 3 (Dec 14, 2026): the lessons in the Heartwood. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/heartwood/hw_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), written exactly as Mirrormere's (read game/mirrormere/mere_lessons.json's _about for every field). Three kinds here: (1) 'from': a Home Isle lesson, its words from Home Isle's lessons.json unchanged; (2) 'fromMere': a Mirrormere lesson, its words from Mirrormere's mere_lessons.json unchanged except a step listed in 'words' (a sentence that had to change for the Heartwood: NEW, a PROPOSAL); a player who did it on Mirrormere is not taught it again, because it keeps Mirrormere's id; (3) the Heartwood's own (ids starting 'hw:'): every sentence NEW, a PROPOSAL, except where '_words' says whose it is. Arriving fresh from Bogmire Fen, the lessons done on Home Isle, Mirrormere and Bogmire Fen in this browser are kept (Bogmire's own lessons are about the fen and are not brought across). {todo} is what the great altar still asks for; {other} the witch you are not playing; {places} and {candles} what lighting the great altar gives.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "hw:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:acornsSet",
+   "_words": "Bogmire's arrival lesson (Mirrormere's, Home Isle's altar and basket steps) with the Heartwood's own piece (Acorns and oak leaves) in place of the Bog Myrtle; 'the landing' kept",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:acornsHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:acornsPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:acornsPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap the Acorns and oak leaves to put it on your altar (if the altar is full, take a piece off first).",
+     "point": "#gv [data-id=acornsOakLeaves]",
+     "done": "st:acornsPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:acornsSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:hw:arrive",
+   "needs": "hw:arrive",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "from": "chooser"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level"
+  },
+  {
+   "id": "hw:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "_words": "Bogmire's (Mirrormere's) barStop sentence with the Heartwood's level and rite",
+   "steps": [
+    {
+     "say": "In the Heartwood the bar stops at level 9: light the great altar to grow, and it asks for the Rite of the Rings.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "hw:woodEdge",
+   "title": "The edge of the Heartwood",
+   "trigger": "ev:woodEdge",
+   "doneIf": "st:greatLit",
+   "_words": "Bogmire's edge lesson with the Heartwood's wall",
+   "steps": [
+    {
+     "say": "The wind off the ancient trunks at the Heartwood's edge blows the witches back until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "updraft"
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "fromMere": "mere:swim"
+  },
+  {
+   "from": "rite:moonstep",
+   "trigger": "st:atLakeEdge",
+   "needs": "chooser"
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ]
+  },
+  {
+   "id": "hw:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "_words": "Mirrormere's sentence (step 0) and the Heartwood's cut trunk (step 1, new)",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of the Rings waits at the cut trunk in the chapel yard, beside the great altar.",
+     "point": "w:trunk",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:hw:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser"
+  },
+  {
+   "from": "rite:starfold",
+   "trigger": "ev:pick:starfold"
+  },
+  {
+   "fromMere": "mere:bridge"
+  },
+  {
+   "id": "hw:ring",
+   "title": "The ring of the oldest trees",
+   "trigger": "ev:ringNear",
+   "doneIf": "st:insideRing",
+   "_words": "new, from Eleven Altars' own words (SAY.belfryNear)",
+   "steps": [
+    {
+     "say": "The fallen belfry is closed in by the oldest trees, trunk to trunk. The one way in is the high root arch.",
+     "point": "w:arch",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "hw:arch",
+   "title": "The high root arch",
+   "trigger": "ev:arch",
+   "doneIf": "st:archOpen|st:insideRing",
+   "_words": "new, from Eleven Altars' own words (SAY.archVine, SAY.archNoVine)",
+   "steps": [
+    {
+     "say": "A curtain of living vine hangs in the arch: Vinecall cast at its foot draws it back.",
+     "done": "ok",
+     "skipIf": "st:noVine"
+    },
+    {
+     "say": "Pick Vinecall and tap Cast here, at the arch's foot.",
+     "point": "#spellList [data-sp=vinecall]|#bSpell|#bCast",
+     "where": "atArch",
+     "done": "ev:cast:vinecall|st:archOpen",
+     "skipIf": "st:noVine"
+    },
+    {
+     "say": "Without Vinecall, Rootway (from the Rite of the Rings, by the chapel) comes up inside, at the belfry's tree.",
+     "done": "ok",
+     "skipIf": "st:hasVine"
+    }
+   ]
+  },
+  {
+   "id": "hw:trunk",
+   "title": "The cut trunk",
+   "trigger": "ev:trunkPrompt",
+   "doneIf": "st:riteDone",
+   "_words": "step 0 from Eleven Altars' own words in the rite ('Turning a ring drags the ring outside it along the same way, so they are set from the heart outward'); step 1 is Home Isle's",
+   "steps": [
+    {
+     "say": "In this rite each ring turns a tenth at a time and drags the ring outside it along: set them from the heart outward.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearRing",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "hw:rootway",
+   "title": "Rootway",
+   "trigger": "ev:rite:rings",
+   "_words": "step 0 follows Home Isle's rite spell lessons; steps 1 and 2 new",
+   "steps": [
+    {
+     "say": "Rootway is yours: pick it beside Cast.",
+     "point": "#spellList [data-sp=rootway]|#bSpell",
+     "done": "st:inHand:rootway|ev:cast:rootway|ev:rootwayCast"
+    },
+    {
+     "say": "The Rootway trees glow now: walk to the foot of one.",
+     "point": "w:rootTree",
+     "travel": true,
+     "done": "st:atRootTree|ev:rootwayCast"
+    },
+    {
+     "say": "Tap Cast and choose where to come up: {other} comes too.",
+     "point": "#bCast",
+     "done": "ev:rootwayCast|ev:rootwayTravel"
+    }
+   ]
+  },
+  {
+   "id": "hw:inside",
+   "title": "Inside the ring",
+   "trigger": "ev:insideRing",
+   "_words": "new",
+   "steps": [
+    {
+     "say": "This is the fallen belfry's clearing. Its Rootway tree takes you back out under the trees.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "fromMere": "mere:reedLand"
+  },
+  {
+   "fromMere": "mere:dive",
+   "words": {
+    "0": {
+     "say": "She has 40 seconds of breath: walk the bottom."
+    }
+   }
+  },
+  {
+   "id": "hw:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "_words": "step 0 is Mirrormere's; step 1 new",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The wind has eased at the Heartwood's northern edge, toward Northwood: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "hw:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "doneIf": "st:leftOnce",
+   "_words": "Mirrormere's, with the Heartwood's words",
+   "steps": [
+    {
+     "say": "The wind has eased here: walk on over the edge to leave the Heartwood.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

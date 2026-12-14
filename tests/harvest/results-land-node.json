@@ -1,0 +1,1283 @@
+{
+ "when": "2026-12-14T19:43:43.373Z",
+ "buildSeconds": 1.794,
+ "frame": 1013.33,
+ "deep": 251.19,
+ "middle": {
+  "x": -114.67,
+  "z": 5.33
+ },
+ "insideHeights": {
+  "lo": -16.37,
+  "hi": 60.49,
+  "mid": 24.17
+ },
+ "places": {
+  "start": {
+   "x": -276.7,
+   "z": 79.3,
+   "y": 28.5,
+   "yaw": 1.6
+  },
+  "great": {
+   "x": 72.3,
+   "z": 60.3,
+   "y": 49.2,
+   "base": 49.2
+  },
+  "horse": {
+   "scale": 0.65,
+   "side": 1,
+   "length": 101.4
+  },
+  "barrows": [
+   {
+    "x": 114.3,
+    "z": 30.3,
+    "y": 52.7
+   },
+   {
+    "x": 0.3,
+    "z": 6.3,
+    "y": 49.2
+   },
+   {
+    "x": 24.3,
+    "z": 48.3,
+    "y": 48.2
+   }
+  ],
+  "ford": {
+   "x": 89.7,
+   "z": 132,
+   "y": 36.9,
+   "span": 19,
+   "wl": 37.4,
+   "bed": 36.9
+  },
+  "uncut": {
+   "x": -134.2,
+   "z": 115.8,
+   "y": 19.4,
+   "area": 6925,
+   "toGreat": 213.8
+  },
+  "gleaner": {
+   "x": -134.2,
+   "z": 115.8,
+   "y": 19.4
+  },
+  "mare": {
+   "x": 209.3,
+   "z": 1.3,
+   "y": 47.1
+  },
+  "farms": [
+   {
+    "name": "The windmill",
+    "x": 60,
+    "z": 0,
+    "r": 18
+   },
+   {
+    "name": "The great barn",
+    "x": -153.3,
+    "z": 6.7,
+    "r": 42
+   },
+   {
+    "name": "The north farm",
+    "x": -20,
+    "z": -186.7,
+    "r": 34
+   },
+   {
+    "name": "The east farm",
+    "x": 340,
+    "z": -106.7,
+    "r": 30
+   }
+  ],
+  "camps": [
+   {
+    "id": "harvest-camp-1",
+    "x": -288.7,
+    "z": 59.3,
+    "y": 28.6,
+    "fromStart": 23.3,
+    "nearest": 196
+   },
+   {
+    "id": "harvest-camp-2",
+    "x": 295.3,
+    "z": -140.7,
+    "y": 19.7,
+    "fromStart": 612.8,
+    "nearest": 248.8
+   },
+   {
+    "id": "harvest-camp-3",
+    "x": -68.7,
+    "z": -224.7,
+    "y": 8.9,
+    "fromStart": 368.3,
+    "nearest": 198.6
+   },
+   {
+    "id": "harvest-camp-4",
+    "x": -12.7,
+    "z": 231.3,
+    "y": 32.8,
+    "fromStart": 304.6,
+    "nearest": 193.3
+   },
+   {
+    "id": "harvest-camp-5",
+    "x": 95.3,
+    "z": 7.3,
+    "y": 49.4,
+    "fromStart": 378.9,
+    "nearest": 194
+   },
+   {
+    "id": "harvest-camp-6",
+    "x": -244.7,
+    "z": -132.7,
+    "y": 15.6,
+    "fromStart": 214.4,
+    "nearest": 197
+   },
+   {
+    "id": "harvest-camp-7",
+    "x": -92.7,
+    "z": 55.3,
+    "y": 24.4,
+    "fromStart": 185.6,
+    "nearest": 193.3
+   }
+  ],
+  "cleared": 33
+ },
+ "shaped": {
+  "great": 740,
+  "barrows": [
+   154,
+   154,
+   157
+  ],
+  "ford": 72
+ },
+ "at": {
+  "start": {
+   "x": -276.67,
+   "z": 79.33,
+   "h": 28.49,
+   "wallDist": 91.59,
+   "slope": 0.11,
+   "dryBy": 26.9,
+   "wind": 0
+  },
+  "great": {
+   "x": 72.33,
+   "z": 60.33,
+   "h": 49.25,
+   "wallDist": 75.96,
+   "slope": 0,
+   "dryBy": 21.44,
+   "wind": 0
+  },
+  "barrow1": {
+   "x": 114.33,
+   "z": 30.33,
+   "h": 52.69,
+   "wallDist": 65.41,
+   "slope": 0.12,
+   "dryBy": 18.99,
+   "wind": 0
+  },
+  "barrow2": {
+   "x": 0.33,
+   "z": 6.33,
+   "h": 49.2,
+   "wallDist": 165.74,
+   "slope": 0.21,
+   "dryBy": 28.65,
+   "wind": 0
+  },
+  "barrow3": {
+   "x": 24.33,
+   "z": 48.33,
+   "h": 48.18,
+   "wallDist": 120.14,
+   "slope": 0.18,
+   "dryBy": 29.42,
+   "wind": 0
+  },
+  "uncut": {
+   "x": -134.17,
+   "z": 115.83,
+   "h": 19.41,
+   "wallDist": 174.84,
+   "slope": 0.05,
+   "dryBy": 26.33,
+   "wind": 0
+  },
+  "harvest-camp-1": {
+   "x": -288.67,
+   "z": 59.33,
+   "h": 28.58,
+   "wallDist": 96.77,
+   "slope": 0.11,
+   "dryBy": 27.17,
+   "wind": 0
+  },
+  "harvest-camp-2": {
+   "x": 295.33,
+   "z": -140.67,
+   "h": 19.66,
+   "wallDist": 61.88,
+   "slope": 0.14,
+   "dryBy": 12.13,
+   "wind": 0
+  },
+  "harvest-camp-3": {
+   "x": -68.67,
+   "z": -224.67,
+   "h": 8.91,
+   "wallDist": 66.57,
+   "slope": 0.16,
+   "dryBy": 21.45,
+   "wind": 0
+  },
+  "harvest-camp-4": {
+   "x": -12.67,
+   "z": 231.33,
+   "h": 32.8,
+   "wallDist": 61.5,
+   "slope": 0.12,
+   "dryBy": 8.86,
+   "wind": 0
+  },
+  "harvest-camp-5": {
+   "x": 95.33,
+   "z": 7.33,
+   "h": 49.4,
+   "wallDist": 95.19,
+   "slope": 0.1,
+   "dryBy": 26.51,
+   "wind": 0
+  },
+  "harvest-camp-6": {
+   "x": -244.67,
+   "z": -132.67,
+   "h": 15.65,
+   "wallDist": 63.66,
+   "slope": 0.08,
+   "dryBy": 13.35,
+   "wind": 0
+  },
+  "harvest-camp-7": {
+   "x": -92.67,
+   "z": 55.33,
+   "h": 24.41,
+   "wallDist": 204.5,
+   "slope": 0.12,
+   "dryBy": 26.59,
+   "wind": 0
+  }
+ },
+ "kinds": {
+  "oak": 0,
+  "birch": 0,
+  "willow": 33,
+  "pine": 0,
+  "cap": 0,
+  "rock": 488,
+  "bush": 219,
+  "crystal": 49,
+  "fern": 3384,
+  "shroom": 855,
+  "lily": 181,
+  "reed": 3214,
+  "c_oak0": 320,
+  "c_oak1": 348,
+  "c_fir0": 0,
+  "c_fir1": 0,
+  "c_birch0": 109,
+  "c_birch1": 102,
+  "c_thorn0": 0,
+  "c_thorn1": 0,
+  "wheat": 1088,
+  "corn": 1161,
+  "hedgerow": 218,
+  "barn": 2,
+  "windmill": 1,
+  "farmhouse": 4,
+  "farmroof": 2,
+  "yardwall": 29
+ },
+ "checks": [
+  {
+   "name": "start (Noi's ship): inside the wall",
+   "ok": true,
+   "got": {
+    "x": -276.67,
+    "z": 79.33,
+    "h": 28.49,
+    "wallDist": 91.59,
+    "slope": 0.11,
+    "dryBy": 26.9,
+    "wind": 0
+   }
+  },
+  {
+   "name": "start (Noi's ship): dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -276.67,
+    "z": 79.33,
+    "h": 28.49,
+    "wallDist": 91.59,
+    "slope": 0.11,
+    "dryBy": 26.9,
+    "wind": 0
+   }
+  },
+  {
+   "name": "start (Noi's ship): walkable slope (under 0.15)",
+   "ok": true,
+   "got": {
+    "x": -276.67,
+    "z": 79.33,
+    "h": 28.49,
+    "wallDist": 91.59,
+    "slope": 0.11,
+    "dryBy": 26.9,
+    "wind": 0
+   }
+  },
+  {
+   "name": "start (Noi's ship): height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -276.67,
+    "z": 79.33,
+    "h": 28.49,
+    "wallDist": 91.59,
+    "slope": 0.11,
+    "dryBy": 26.9,
+    "wind": 0
+   }
+  },
+  {
+   "name": "start (Noi's ship): out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -276.67,
+    "z": 79.33,
+    "h": 28.49,
+    "wallDist": 91.59,
+    "slope": 0.11,
+    "dryBy": 26.9,
+    "wind": 0
+   }
+  },
+  {
+   "name": "great altar (the horse's eye): inside the wall",
+   "ok": true,
+   "got": {
+    "x": 72.33,
+    "z": 60.33,
+    "h": 49.25,
+    "wallDist": 75.96,
+    "slope": 0,
+    "dryBy": 21.44,
+    "wind": 0
+   }
+  },
+  {
+   "name": "great altar (the horse's eye): dry ground (6 m round)",
+   "ok": true,
+   "got": {
+    "x": 72.33,
+    "z": 60.33,
+    "h": 49.25,
+    "wallDist": 75.96,
+    "slope": 0,
+    "dryBy": 21.44,
+    "wind": 0
+   }
+  },
+  {
+   "name": "great altar (the horse's eye): walkable slope (under 0.1)",
+   "ok": true,
+   "got": {
+    "x": 72.33,
+    "z": 60.33,
+    "h": 49.25,
+    "wallDist": 75.96,
+    "slope": 0,
+    "dryBy": 21.44,
+    "wind": 0
+   }
+  },
+  {
+   "name": "great altar (the horse's eye): height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": 72.33,
+    "z": 60.33,
+    "h": 49.25,
+    "wallDist": 75.96,
+    "slope": 0,
+    "dryBy": 21.44,
+    "wind": 0
+   }
+  },
+  {
+   "name": "great altar (the horse's eye): out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": 72.33,
+    "z": 60.33,
+    "h": 49.25,
+    "wallDist": 75.96,
+    "slope": 0,
+    "dryBy": 21.44,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 1: inside the wall",
+   "ok": true,
+   "got": {
+    "x": 114.33,
+    "z": 30.33,
+    "h": 52.69,
+    "wallDist": 65.41,
+    "slope": 0.12,
+    "dryBy": 18.99,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 1: dry ground (0 m round)",
+   "ok": true,
+   "got": {
+    "x": 114.33,
+    "z": 30.33,
+    "h": 52.69,
+    "wallDist": 65.41,
+    "slope": 0.12,
+    "dryBy": 18.99,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 1: walkable slope (under 0.6)",
+   "ok": true,
+   "got": {
+    "x": 114.33,
+    "z": 30.33,
+    "h": 52.69,
+    "wallDist": 65.41,
+    "slope": 0.12,
+    "dryBy": 18.99,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 1: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": 114.33,
+    "z": 30.33,
+    "h": 52.69,
+    "wallDist": 65.41,
+    "slope": 0.12,
+    "dryBy": 18.99,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 1: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": 114.33,
+    "z": 30.33,
+    "h": 52.69,
+    "wallDist": 65.41,
+    "slope": 0.12,
+    "dryBy": 18.99,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 2: inside the wall",
+   "ok": true,
+   "got": {
+    "x": 0.33,
+    "z": 6.33,
+    "h": 49.2,
+    "wallDist": 165.74,
+    "slope": 0.21,
+    "dryBy": 28.65,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 2: dry ground (0 m round)",
+   "ok": true,
+   "got": {
+    "x": 0.33,
+    "z": 6.33,
+    "h": 49.2,
+    "wallDist": 165.74,
+    "slope": 0.21,
+    "dryBy": 28.65,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 2: walkable slope (under 0.6)",
+   "ok": true,
+   "got": {
+    "x": 0.33,
+    "z": 6.33,
+    "h": 49.2,
+    "wallDist": 165.74,
+    "slope": 0.21,
+    "dryBy": 28.65,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 2: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": 0.33,
+    "z": 6.33,
+    "h": 49.2,
+    "wallDist": 165.74,
+    "slope": 0.21,
+    "dryBy": 28.65,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 2: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": 0.33,
+    "z": 6.33,
+    "h": 49.2,
+    "wallDist": 165.74,
+    "slope": 0.21,
+    "dryBy": 28.65,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 3: inside the wall",
+   "ok": true,
+   "got": {
+    "x": 24.33,
+    "z": 48.33,
+    "h": 48.18,
+    "wallDist": 120.14,
+    "slope": 0.18,
+    "dryBy": 29.42,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 3: dry ground (0 m round)",
+   "ok": true,
+   "got": {
+    "x": 24.33,
+    "z": 48.33,
+    "h": 48.18,
+    "wallDist": 120.14,
+    "slope": 0.18,
+    "dryBy": 29.42,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 3: walkable slope (under 0.6)",
+   "ok": true,
+   "got": {
+    "x": 24.33,
+    "z": 48.33,
+    "h": 48.18,
+    "wallDist": 120.14,
+    "slope": 0.18,
+    "dryBy": 29.42,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 3: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": 24.33,
+    "z": 48.33,
+    "h": 48.18,
+    "wallDist": 120.14,
+    "slope": 0.18,
+    "dryBy": 29.42,
+    "wind": 0
+   }
+  },
+  {
+   "name": "barrow 3: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": 24.33,
+    "z": 48.33,
+    "h": 48.18,
+    "wallDist": 120.14,
+    "slope": 0.18,
+    "dryBy": 29.42,
+    "wind": 0
+   }
+  },
+  {
+   "name": "the uncut field (the Scythe; the Gleaner in step 4): inside the wall",
+   "ok": true,
+   "got": {
+    "x": -134.17,
+    "z": 115.83,
+    "h": 19.41,
+    "wallDist": 174.84,
+    "slope": 0.05,
+    "dryBy": 26.33,
+    "wind": 0
+   }
+  },
+  {
+   "name": "the uncut field (the Scythe; the Gleaner in step 4): dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -134.17,
+    "z": 115.83,
+    "h": 19.41,
+    "wallDist": 174.84,
+    "slope": 0.05,
+    "dryBy": 26.33,
+    "wind": 0
+   }
+  },
+  {
+   "name": "the uncut field (the Scythe; the Gleaner in step 4): walkable slope (under 0.3)",
+   "ok": true,
+   "got": {
+    "x": -134.17,
+    "z": 115.83,
+    "h": 19.41,
+    "wallDist": 174.84,
+    "slope": 0.05,
+    "dryBy": 26.33,
+    "wind": 0
+   }
+  },
+  {
+   "name": "the uncut field (the Scythe; the Gleaner in step 4): height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -134.17,
+    "z": 115.83,
+    "h": 19.41,
+    "wallDist": 174.84,
+    "slope": 0.05,
+    "dryBy": 26.33,
+    "wind": 0
+   }
+  },
+  {
+   "name": "the uncut field (the Scythe; the Gleaner in step 4): out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -134.17,
+    "z": 115.83,
+    "h": 19.41,
+    "wallDist": 174.84,
+    "slope": 0.05,
+    "dryBy": 26.33,
+    "wind": 0
+   }
+  },
+  {
+   "name": "the uncut field found (a wheat field of 2000 m2 or more)",
+   "ok": true,
+   "got": {
+    "area": 6925
+   }
+  },
+  {
+   "name": "the great altar is on the highest ground of the vale (top 5%)",
+   "ok": true,
+   "got": {
+    "h": 49.25,
+    "p95": 49
+   }
+  },
+  {
+   "name": "the chalk horse fitted on the great altar's down",
+   "ok": true,
+   "got": {
+    "scale": 0.65,
+    "side": 1,
+    "w": 2.08
+   }
+  },
+  {
+   "name": "the chalk horse lies on dry open ground (every point of its strokes)",
+   "ok": true,
+   "got": {
+    "points": 34,
+    "lowestOverWater": 4.52,
+    "steepest": 0.32
+   }
+  },
+  {
+   "name": "three barrows on the high ground",
+   "ok": true,
+   "got": 3
+  },
+  {
+   "name": "camp altars: between 3 and 7 found",
+   "ok": true,
+   "got": {
+    "n": 7,
+    "flatDryLand": 7773,
+    "keptOffPlaces": 6992
+   }
+  },
+  {
+   "name": "camp altar 1: inside the wall",
+   "ok": true,
+   "got": {
+    "x": -288.67,
+    "z": 59.33,
+    "h": 28.58,
+    "wallDist": 96.77,
+    "slope": 0.11,
+    "dryBy": 27.17,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 1: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -288.67,
+    "z": 59.33,
+    "h": 28.58,
+    "wallDist": 96.77,
+    "slope": 0.11,
+    "dryBy": 27.17,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 1: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": -288.67,
+    "z": 59.33,
+    "h": 28.58,
+    "wallDist": 96.77,
+    "slope": 0.11,
+    "dryBy": 27.17,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 1: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -288.67,
+    "z": 59.33,
+    "h": 28.58,
+    "wallDist": 96.77,
+    "slope": 0.11,
+    "dryBy": 27.17,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 1: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -288.67,
+    "z": 59.33,
+    "h": 28.58,
+    "wallDist": 96.77,
+    "slope": 0.11,
+    "dryBy": 27.17,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 2: inside the wall",
+   "ok": true,
+   "got": {
+    "x": 295.33,
+    "z": -140.67,
+    "h": 19.66,
+    "wallDist": 61.88,
+    "slope": 0.14,
+    "dryBy": 12.13,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 2: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": 295.33,
+    "z": -140.67,
+    "h": 19.66,
+    "wallDist": 61.88,
+    "slope": 0.14,
+    "dryBy": 12.13,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 2: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": 295.33,
+    "z": -140.67,
+    "h": 19.66,
+    "wallDist": 61.88,
+    "slope": 0.14,
+    "dryBy": 12.13,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 2: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": 295.33,
+    "z": -140.67,
+    "h": 19.66,
+    "wallDist": 61.88,
+    "slope": 0.14,
+    "dryBy": 12.13,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 2: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": 295.33,
+    "z": -140.67,
+    "h": 19.66,
+    "wallDist": 61.88,
+    "slope": 0.14,
+    "dryBy": 12.13,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 3: inside the wall",
+   "ok": true,
+   "got": {
+    "x": -68.67,
+    "z": -224.67,
+    "h": 8.91,
+    "wallDist": 66.57,
+    "slope": 0.16,
+    "dryBy": 21.45,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 3: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -68.67,
+    "z": -224.67,
+    "h": 8.91,
+    "wallDist": 66.57,
+    "slope": 0.16,
+    "dryBy": 21.45,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 3: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": -68.67,
+    "z": -224.67,
+    "h": 8.91,
+    "wallDist": 66.57,
+    "slope": 0.16,
+    "dryBy": 21.45,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 3: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -68.67,
+    "z": -224.67,
+    "h": 8.91,
+    "wallDist": 66.57,
+    "slope": 0.16,
+    "dryBy": 21.45,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 3: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -68.67,
+    "z": -224.67,
+    "h": 8.91,
+    "wallDist": 66.57,
+    "slope": 0.16,
+    "dryBy": 21.45,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 4: inside the wall",
+   "ok": true,
+   "got": {
+    "x": -12.67,
+    "z": 231.33,
+    "h": 32.8,
+    "wallDist": 61.5,
+    "slope": 0.12,
+    "dryBy": 8.86,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 4: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -12.67,
+    "z": 231.33,
+    "h": 32.8,
+    "wallDist": 61.5,
+    "slope": 0.12,
+    "dryBy": 8.86,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 4: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": -12.67,
+    "z": 231.33,
+    "h": 32.8,
+    "wallDist": 61.5,
+    "slope": 0.12,
+    "dryBy": 8.86,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 4: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -12.67,
+    "z": 231.33,
+    "h": 32.8,
+    "wallDist": 61.5,
+    "slope": 0.12,
+    "dryBy": 8.86,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 4: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -12.67,
+    "z": 231.33,
+    "h": 32.8,
+    "wallDist": 61.5,
+    "slope": 0.12,
+    "dryBy": 8.86,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 5: inside the wall",
+   "ok": true,
+   "got": {
+    "x": 95.33,
+    "z": 7.33,
+    "h": 49.4,
+    "wallDist": 95.19,
+    "slope": 0.1,
+    "dryBy": 26.51,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 5: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": 95.33,
+    "z": 7.33,
+    "h": 49.4,
+    "wallDist": 95.19,
+    "slope": 0.1,
+    "dryBy": 26.51,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 5: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": 95.33,
+    "z": 7.33,
+    "h": 49.4,
+    "wallDist": 95.19,
+    "slope": 0.1,
+    "dryBy": 26.51,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 5: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": 95.33,
+    "z": 7.33,
+    "h": 49.4,
+    "wallDist": 95.19,
+    "slope": 0.1,
+    "dryBy": 26.51,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 5: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": 95.33,
+    "z": 7.33,
+    "h": 49.4,
+    "wallDist": 95.19,
+    "slope": 0.1,
+    "dryBy": 26.51,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 6: inside the wall",
+   "ok": true,
+   "got": {
+    "x": -244.67,
+    "z": -132.67,
+    "h": 15.65,
+    "wallDist": 63.66,
+    "slope": 0.08,
+    "dryBy": 13.35,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 6: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -244.67,
+    "z": -132.67,
+    "h": 15.65,
+    "wallDist": 63.66,
+    "slope": 0.08,
+    "dryBy": 13.35,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 6: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": -244.67,
+    "z": -132.67,
+    "h": 15.65,
+    "wallDist": 63.66,
+    "slope": 0.08,
+    "dryBy": 13.35,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 6: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -244.67,
+    "z": -132.67,
+    "h": 15.65,
+    "wallDist": 63.66,
+    "slope": 0.08,
+    "dryBy": 13.35,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 6: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -244.67,
+    "z": -132.67,
+    "h": 15.65,
+    "wallDist": 63.66,
+    "slope": 0.08,
+    "dryBy": 13.35,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 7: inside the wall",
+   "ok": true,
+   "got": {
+    "x": -92.67,
+    "z": 55.33,
+    "h": 24.41,
+    "wallDist": 204.5,
+    "slope": 0.12,
+    "dryBy": 26.59,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 7: dry ground (3 m round)",
+   "ok": true,
+   "got": {
+    "x": -92.67,
+    "z": 55.33,
+    "h": 24.41,
+    "wallDist": 204.5,
+    "slope": 0.12,
+    "dryBy": 26.59,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 7: walkable slope (under 0.2)",
+   "ok": true,
+   "got": {
+    "x": -92.67,
+    "z": 55.33,
+    "h": 24.41,
+    "wallDist": 204.5,
+    "slope": 0.12,
+    "dryBy": 26.59,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 7: height inside the vale's range",
+   "ok": true,
+   "got": {
+    "x": -92.67,
+    "z": 55.33,
+    "h": 24.41,
+    "wallDist": 204.5,
+    "slope": 0.12,
+    "dryBy": 26.59,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altar 7: out of the wall's wind",
+   "ok": true,
+   "got": {
+    "x": -92.67,
+    "z": 55.33,
+    "h": 24.41,
+    "wallDist": 204.5,
+    "slope": 0.12,
+    "dryBy": 26.59,
+    "wind": 0
+   }
+  },
+  {
+   "name": "camp altars: the first within 60 m of the start",
+   "ok": true,
+   "got": 23.32
+  },
+  {
+   "name": "camp altars: at least 100 m apart",
+   "ok": true,
+   "got": [
+    196.04,
+    248.81,
+    198.6,
+    193.33,
+    194.03,
+    196.98,
+    193.33
+   ]
+  },
+  {
+   "name": "water to swim: some of it deeper than 0.9 m (the swimming depth)",
+   "ok": true,
+   "got": {
+    "deepest": 91.79,
+    "wetSquares4m": 13520
+   }
+  },
+  {
+   "name": "the ford: knee deep or shallower all the way across (under 0.9 m: walked, not swum)",
+   "ok": true,
+   "got": {
+    "deepestOnTheLine": 0.47,
+    "points": 38,
+    "span": 19
+   }
+  },
+  {
+   "name": "the ford: toward the Stormwall from the vale's middle (within 30 degrees)",
+   "ok": true,
+   "got": {
+    "offBy": 0.03
+   }
+  },
+  {
+   "name": "the river's current carries a swimmer back toward the vale",
+   "ok": true,
+   "got": {
+    "from": 11.19,
+    "to": 14.32,
+    "push": 3.55
+   }
+  },
+  {
+   "name": "nothing grows on the places (trees, hedges, rocks off the great altar, barrows, ford, start, the horse)",
+   "ok": true,
+   "got": {
+    "left": 0
+   }
+  },
+  {
+   "name": "no two places within 14 m of each other",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "no place on a farm's yard",
+   "ok": true,
+   "got": []
+  }
+ ],
+ "passed": 80,
+ "failed": 0
+}

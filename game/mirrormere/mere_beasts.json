@@ -1,0 +1,89 @@
+{
+ "_about": "Mirrormere, step 4 (Dec 14, 2026): the Mere's animals, calmed in real time, never killed (mere_beasts.js). Eleven Altars' own chapter does the rest unchanged (game/src/chapter/beasts.js: how each kind moves, sees, chases and lunges, its curse, the False Moon's Pull; chapter/mirrormere/index.js: where they live, from the land's places, and how many). The numbers here are Home Isle's (beasts.json) unless they say otherwise.",
+ "keys": [
+  "heron",
+  "otter",
+  "elkcow",
+  "elkbull",
+  "pike",
+  "dragonfly",
+  "heronqueen"
+ ],
+ "herd": {
+  "cows": 3,
+  "cowsPhone": 2,
+  "_herd": "Eleven Altars' chapter: each herd a bull and three cows (two on a phone), the cows round him"
+ },
+ "flies": {
+  "each": 3,
+  "eachPhone": 2
+ },
+ "cursedEvery": {
+  "heron": 5,
+  "otter": 3,
+  "_cursedEvery": "Eleven Altars' chapter: every fifth heron and every third otter is already calm; the pike, the elk and the dragonflies are all cursed; four calm ones near the landing"
+ },
+ "awake": {
+  "phone": 5,
+  "laptop": 12,
+  "ultra": 16
+ },
+ "bolt": {
+  "starbolt": 20,
+  "jestSparks": 8,
+  "other": 20,
+  "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
+ },
+ "blade": {
+  "io": [
+   16,
+   16,
+   24
+  ],
+  "kore": [
+   22,
+   22,
+   34
+  ],
+  "beast": 0.3,
+  "reach": 2.4,
+  "arc": 1.25,
+  "push": 2,
+  "dur": {
+   "io": 0.3,
+   "kore": 0.42
+  },
+  "combo": 0.5,
+  "showWithin": 12
+ },
+ "cut": {
+  "reach": 9,
+  "arc": 0.5,
+  "_cut": "Crescent Cut in the world: the wave calms every cursed animal within 9 m in front of her, half a radian each side (its spell's own number through the rules, as a bolt)"
+ },
+ "calmLight": 12,
+ "thorns": {
+  "seconds": 8
+ },
+ "pull": {
+  "r": 600,
+  "k": 2.4,
+  "seconds": 4.2,
+  "_pull": "Eleven Altars' chapter: when the False Moon Pulls, every cursed land animal within 1,600 m is dragged toward it at 2.4 m a second for 4.2 s. Mirrormere is built at one third, so 600 m (the whole crater still)."
+ },
+ "afterFight": {
+  "clear": 25,
+  "grace": 4
+ },
+ "drawCap": {
+  "phone": 2100000,
+  "laptop": 0,
+  "ultra": 0
+ },
+ "queen": {
+  "xpTimes": 3,
+  "_queen": "A PROPOSAL: Stillwater, the Heron Queen, is calmed in the world, never fought in a staged fight (Christopher's brief). She is Eleven Altars' great beast (curse 700, she stays near her shallows). Calming her is worth three calmBeast deeds (30 XP)."
+ },
+ "stay": true,
+ "_stay": "calmed animals stay calmed in the save (Home Isle's calmedStay)"
+}

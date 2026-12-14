@@ -1,0 +1,278 @@
+{
+ "_about": "Northwood, step 3 (Dec 14, 2026; made from Mirrormere's mere_lessons.json, the same shape: read its _about there, game/mirrormere/mere_lessons.json): the lessons in Northwood. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/northwood/north_lessons.js with Home Isle's own runner (not changed). Two kinds: 'from' (a Home Isle lesson brought across, its words exactly as Home Isle has them) and Northwood's own (ids starting 'north:'): every sentence in those is NEW, a PROPOSAL, except where '_words' says where it comes from. A lesson done on Home Isle or on Mirrormere in this browser is not taught again (same ids). The new things a player meets here, each with its lesson: the camp altar on the ridge (north:arrive), the dark (north:dark), the bar stopped from the start (north:barStop), the Antler Scythe's weaving (north:antler), the wind on the ridges (north:wind), what the great altar asks (north:stillToDo), the owl perch and its rite (north:perch), Owl's Eye (north:owlsEye), the great altar lit and the way on (north:greatLit, north:wayOut).",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "north:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:anyNorthSet",
+   "oldSave": "st:anyNorthSet",
+   "_words": "step 0 is new (it follows Mirrormere's: the camp altar sleeps close by on the ridge, where Noi lands); steps 1, 2, 3 are Home Isle's (the altar lesson: Raise, Set my altar, Done). Mirrormere's steps about planning the Pearls are left out: the witches arrive with the altar planned (12 pieces, 10 candles).",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground close by on the ridge, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground close by on the ridge, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:anyNorthSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:anyNorthSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "id": "north:dark",
+   "title": "Night at noon",
+   "trigger": "ev:dark",
+   "needs": "north:arrive",
+   "oldSave": "st:anyNorthSet",
+   "_words": "new; Eleven Altars' own words for Northwood: 'so thick that it is night at noon' (3-places.md)",
+   "steps": [
+    {
+     "say": "The pines are so thick that it is night at noon here: look for the amber glow of the great altar's grove, and keep to the clearings.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:north:arrive",
+   "needs": "north:arrive",
+   "oldSave": "st:anyNorthSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "id": "north:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "oldSave": "st:greatLit",
+   "_words": "new: Home Isle's barStop sentence with Northwood's level and rite",
+   "steps": [
+    {
+     "say": "In Northwood the bar is stopped at level 10 from the start: light the great altar to grow, and it asks for the Owl's Rite.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "id": "north:antler",
+   "title": "The Antler Scythe",
+   "trigger": "st:bothAntler",
+   "needs": "take",
+   "oldSave": "st:antlerWoven",
+   "doneIf": "st:antlerWoven",
+   "_words": "new; the catalog's own recipe (docs/catalog: the Antler Scythe is woven from the Wolf's-Tooth Scythe and the Antler Bangle)",
+   "steps": [
+    {
+     "say": "The Wolf's-Tooth Scythe and the Antler Bangle weave into one: the Antler Scythe, Kore's. At a camp altar, open Gear and tap Weave.",
+     "done": "ok|st:antlerWoven"
+    }
+   ]
+  },
+  {
+   "id": "north:wind",
+   "title": "The wind at the edge",
+   "trigger": "ev:windEdge",
+   "oldSave": "st:greatLit",
+   "_words": "new: Home Isle's wind sentence with Northwood's ridges",
+   "steps": [
+    {
+     "say": "A strong wind off the ridges holds the witches in the wood until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:north:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "north:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "_words": "step 0 is Mirrormere's; step 1 is new",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Owl's Rite waits at the carved owl perch, beside the great altar.",
+     "point": "w:perch",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "id": "north:perch",
+   "title": "The carved owl perch",
+   "trigger": "ev:perchPrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:owl",
+   "_words": "step 1 is Home Isle's (the end of its rite lesson's sentence); step 0 is new, from Eleven Altars' own words for the rite ('the owl calls long and short; answer each call')",
+   "steps": [
+    {
+     "say": "In this rite the owl calls long and short: listen, then answer each call with the long tine or the short one.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearPerch",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "north:owlsEye",
+   "title": "Owl's Eye",
+   "trigger": "ev:rite:owl",
+   "oldSave": "cast:owlsEye",
+   "_words": "step 0 follows Home Isle's rite spell lessons ('Moonstep is yours: pick it beside Cast.'); steps 1 and 2 are new",
+   "steps": [
+    {
+     "say": "Owl's Eye is yours: pick it beside Cast.",
+     "point": "#spellList [data-sp=owlsEye]|#bSpell",
+     "done": "st:inHand:owlsEye|ev:cast:owlsEye"
+    },
+    {
+     "say": "Tap Cast: for a while the dark lifts, and silver threads rise from what is still to be found.",
+     "point": "#bCast",
+     "done": "ev:cast:owlsEye"
+    },
+    {
+     "say": "Follow a thread: each one stands over a find or a place you have not reached yet.",
+     "done": "ok|ev:owlsEyeEnd"
+    }
+   ]
+  },
+  {
+   "id": "north:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "oldSave": "st:greatLit",
+   "_words": "step 0 is Home Isle's first sentence without its second half; step 1 is new, from the page's own line 'The wind eases on the ridges to the north-east, toward Harvest Downs.'",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The wind has eased on the ridges to the north-east, toward Harvest Downs: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "north:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "The wind has eased here: walk on over the ridge to leave Northwood.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

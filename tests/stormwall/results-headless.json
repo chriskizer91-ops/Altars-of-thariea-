@@ -1,0 +1,802 @@
+{
+ "when": "2026-12-14T19:48:05.622Z",
+ "pass": 24,
+ "of": 24,
+ "checks": [
+  {
+   "name": "lands at the start (on the causeway)",
+   "pass": true,
+   "info": "0.0 m from the start, level 13, xp 1210"
+  },
+  {
+   "name": "arrives at level 13",
+   "pass": true,
+   "info": "level 13"
+  },
+  {
+   "name": "a lesson shows at the landing",
+   "pass": true,
+   "info": "first lesson: move"
+  },
+  {
+   "name": "walks with W",
+   "pass": true,
+   "info": "21.0 m in 3 s"
+  },
+  {
+   "name": "no climbing the sheer rock without Ivyhold",
+   "pass": true,
+   "info": "face rises 2.2 m in 1 m; she rose 0.28 m in 2.5 s; climbed flag false"
+  },
+  {
+   "name": "with Ivyhold she climbs it",
+   "pass": true,
+   "info": "she rose 6.84 m in 2.5 s (3 m a second while on the face); climbed flag true"
+  },
+  {
+   "name": "the first climb is marked (S.climbed, the 'climb' lesson's trigger)",
+   "pass": true,
+   "info": "lesson events since: {\"name\":\"moved\",\"n\":10,\"t\":10.2333333333, {\"name\":\"climb\",\"n\":11,\"t\":10.2999999999"
+  },
+  {
+   "name": "Thistledown: the plain glide sinks slower",
+   "pass": true,
+   "info": "vy -1.10 with, -2.20 without (aimed: -1.1 / -2.2)"
+  },
+  {
+   "name": "Thistledown: the soaring glide sinks slower",
+   "pass": true,
+   "info": "vy -1.29 with, -2.38 without (aimed: -1.3 / -2.4)"
+  },
+  {
+   "name": "every camp altar can be raised where it stands",
+   "pass": true,
+   "info": "7 of 7; prompts seen: Raise the camp altar; XP 105"
+  },
+  {
+   "name": "every find shows \"Take the ...\" and is taken",
+   "pass": true,
+   "info": "6 of 6"
+  },
+  {
+   "name": "every named place is found by walking in",
+   "pass": true,
+   "info": "10 of 10; level 14, xp 1410"
+  },
+  {
+   "name": "on the roof the prompt is \"Begin the rite\"",
+   "pass": true,
+   "info": "prompt \"Begin the rite\"; she stands at y 29.5 (roof 29.5)"
+  },
+  {
+   "name": "the rite opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "the rite is solved",
+   "pass": true,
+   "info": "by buttons, 18 presses; beam: 5,1,1,3"
+  },
+  {
+   "name": "both witches learn Ivyhold from it",
+   "pass": true,
+   "info": "{\"io\":[\"lunarMend\",\"evergreen\",\"longReach\",\"lanternSight\",\"starfold\",\"eagerHands\",\"moonstep\",\"brambleCradle\",\"moonTithe\",\"hearthheart\",\"reedbreath\",\"featherfoot\",\"rootway\",\"owlsEye\",\"thistledown\",\"crescentBlades\",\"undertow\",\"silverleafSalve\",\"lampKeeper\",\"tideWard\",\"rootWard\",\"rootboundReturn\",\"ivyhold\"],\"kore\":[\"galeKnot\",\"threadbridge\",\"evergreen\",\"longReach\",\"lanternSight\",\"starfold\",\"thornWaltz\",\"moonstep\",\"moonTithe\",\"hearthheart\",\"reedbreath\",\"featherfoot\",\"rootway\",\"owlsEye\",\"thistledown\",\"lastLaugh\",\"undertow\",\"lampKeeper\",\"tideWard\",\"rootWard\",\"ivyhold\"]}"
+  },
+  {
+   "name": "the rite panel closes and play goes on",
+   "pass": true,
+   "info": "open false, hold false"
+  },
+  {
+   "name": "level 14 reached",
+   "pass": true,
+   "info": "level 14, xp 1410"
+  },
+  {
+   "name": "at the great altar: \"Light the great altar\"",
+   "pass": true,
+   "info": "prompts \"Light the great altar\" then \"Light the great altar\"; All 14 holders hold a candle. The great altar can be lit."
+  },
+  {
+   "name": "the great altar is lit: level 15",
+   "pass": true,
+   "info": "great {\"home\":true,\"mirrormere\":true,\"bogmire\":true,\"heartwood\":true,\"northwood\":true,\"harvest\":true,\"stormwall\":true}; level 15; the wind eased: true"
+  },
+  {
+   "name": "the way out lies within the eased sector",
+   "pass": true,
+   "info": "edge at (-263, -597), 292 m out at bearing 321"
+  },
+  {
+   "name": "the end card shows past the border",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "Sail on: the journey is stored for Frostcrown Peaks",
+   "pass": true,
+   "info": "to frostcrown, from stormwall, lands home-isle stormwall, level carried 15, ship card shown: true"
+  },
+  {
+   "name": "no errors while playing",
+   "pass": true,
+   "info": ""
+  }
+ ],
+ "log": [
+  {
+   "firstLesson": "move"
+  },
+  {
+   "sheer": {
+    "x": -103.97523336576272,
+    "z": -362.88562154806476,
+    "h": 43.80754535160014,
+    "yaw": 3.9269908169872414,
+    "rise": 2.205055112404118
+   }
+  },
+  {
+   "glide": {
+    "soar": false,
+    "y": 61.381111111111025,
+    "ground": false,
+    "soarNow": false,
+    "wall": 96.68258666992188,
+    "paused": false
+   }
+  },
+  {
+   "glide": {
+    "soar": true,
+    "y": 61.43659609420843,
+    "ground": false,
+    "soarNow": true,
+    "wall": 96.68258666992188,
+    "paused": false
+   }
+  },
+  {
+   "glide": {
+    "soar": false,
+    "y": 60.02000000000009,
+    "ground": false,
+    "soarNow": false,
+    "wall": 96.68258666992188,
+    "paused": false
+   }
+  },
+  {
+   "glide": {
+    "soar": true,
+    "y": 60.11371586623097,
+    "ground": false,
+    "soarNow": true,
+    "wall": 96.68258666992188,
+    "paused": false
+   }
+  },
+  {
+   "riteAfterPresses": {
+    "faces": [
+     5,
+     1,
+     1,
+     3
+    ],
+    "answered": true,
+    "turns": 18,
+    "solved": true
+   }
+  },
+  {
+   "beforeLevel14": {
+    "level": 14,
+    "xp": 1410
+   }
+  },
+  {
+   "afterLit": {
+    "doneButton": true,
+    "building": false,
+    "hold": false
+   }
+  },
+  {
+   "wayOut": {
+    "wall": -11.579782309995302,
+    "inWayOut": true,
+    "building": false,
+    "lighting": false,
+    "left": true,
+    "paused": true,
+    "hold": false,
+    "eased": true,
+    "at": [
+     -275.44274664427485,
+     -612.9025631312561
+    ]
+   }
+  },
+  {
+   "carried": {
+    "keys": [
+     "beaten",
+     "lands",
+     "t",
+     "told",
+     "rules",
+     "from"
+    ],
+    "rulesKeys": [
+     "v",
+     "xp",
+     "level",
+     "altars",
+     "bag",
+     "held",
+     "witches",
+     "great",
+     "rites",
+     "plan"
+    ]
+   }
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "level": 15,
+  "xp": 1410,
+  "bar": {
+   "level": 15,
+   "from": null,
+   "to": null,
+   "have": 1410,
+   "k": 1,
+   "stopped": true,
+   "toGo": 0,
+   "last": "end"
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1,
+   "pearls": 1,
+   "waterLilies": 1,
+   "lilyPadJar": 1,
+   "heronSkull": 1,
+   "bogMyrtle": 1,
+   "toadSkull": 1,
+   "acornsOakLeaves": 1,
+   "strawStar": 1,
+   "poppiesCornflowers": 1,
+   "stonewareCrock": 1,
+   "flintBlades": 1,
+   "seaGlassLantern": 1,
+   "conch": 1,
+   "ramSkull": 1,
+   "seaThrift": 1,
+   "seaGlassStar": 1
+  },
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1,
+   "reedNecklace": 1,
+   "tideCrescent": 1,
+   "bogOakKnife": 1,
+   "eelSkinCord": 1,
+   "bellmakersSickle": 1,
+   "thornwoodStaff": 1,
+   "acornKnife": 1,
+   "oakleafRing": 1,
+   "bellBangle": 1,
+   "antlerScythe": 1,
+   "reapersScythe": 1,
+   "mothBrooch": 1,
+   "moonpetalStaff": 1,
+   "seaGlassKnife": 1,
+   "gullWingNecklace": 1
+  },
+  "worn": {
+   "io": {
+    "blade": "crescentKnife",
+    "bangle": "leatherBracers",
+    "ring": null,
+    "charm": "silverThimble",
+    "necklace": null
+   },
+   "kore": {
+    "blade": "briarSickle",
+    "bangle": null,
+    "ring": null,
+    "charm": null,
+    "necklace": null
+   }
+  },
+  "plan": {
+   "pieces": [
+    "lilacBlossom",
+    "basketOfYarn",
+    "potionBottle",
+    "moonstones",
+    "briarCrowns",
+    "brassCrescents",
+    "galaxyPot",
+    "splinteredShards",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull",
+    "bogMyrtle",
+    "toadSkull",
+    "acornsOakLeaves"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 1,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 2,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 6,
+     "item": "dripCandles"
+    }
+   ]
+  },
+  "set": {
+   "at": "stormwall",
+   "level": 15,
+   "pieces": [
+    "lilacBlossom",
+    "basketOfYarn",
+    "potionBottle",
+    "moonstones",
+    "briarCrowns",
+    "brassCrescents",
+    "galaxyPot",
+    "splinteredShards",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull",
+    "bogMyrtle",
+    "toadSkull",
+    "acornsOakLeaves",
+    "dripCandles@0",
+    "dripCandles@7",
+    "dripCandles@1",
+    "dripCandles@2",
+    "dripCandles@6"
+   ]
+  },
+  "differs": false,
+  "check": {
+   "ok": true,
+   "problems": [],
+   "gives": {
+    "healing": 16,
+    "light": 12,
+    "magic": 3,
+    "strength": 2,
+    "witching": 4,
+    "resolve": 4,
+    "flames": 30
+   }
+  },
+  "learned": {
+   "io": [
+    "lunarMend",
+    "evergreen",
+    "longReach",
+    "lanternSight",
+    "starfold",
+    "eagerHands",
+    "moonstep",
+    "brambleCradle",
+    "moonTithe",
+    "hearthheart",
+    "reedbreath",
+    "featherfoot",
+    "rootway",
+    "owlsEye",
+    "thistledown",
+    "crescentBlades",
+    "undertow",
+    "silverleafSalve",
+    "lampKeeper",
+    "tideWard",
+    "rootWard",
+    "rootboundReturn",
+    "ivyhold"
+   ],
+   "kore": [
+    "galeKnot",
+    "threadbridge",
+    "evergreen",
+    "longReach",
+    "lanternSight",
+    "starfold",
+    "thornWaltz",
+    "moonstep",
+    "moonTithe",
+    "hearthheart",
+    "reedbreath",
+    "featherfoot",
+    "rootway",
+    "owlsEye",
+    "thistledown",
+    "lastLaugh",
+    "undertow",
+    "lampKeeper",
+    "tideWard",
+    "rootWard",
+    "ivyhold"
+   ]
+  },
+  "teaching": {
+   "io": [
+    {
+     "id": "brambleCradle",
+     "name": "Bramble Cradle",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "worn"
+    },
+    {
+     "id": "eagerHands",
+     "name": "Eager Hands",
+     "have": 60,
+     "need": 60,
+     "learned": true,
+     "from": "worn"
+    },
+    {
+     "id": "lunarMend",
+     "name": "Lunar Mend",
+     "have": 40,
+     "need": 40,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "evergreen",
+     "name": "Evergreen",
+     "have": 100,
+     "need": 100,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "moonTithe",
+     "name": "Moon's Tithe",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "hearthheart",
+     "name": "Hearthheart",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "crescentBlades",
+     "name": "Crescent Blades",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "undertow",
+     "name": "Undertow",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "silverleafSalve",
+     "name": "Silverleaf Salve",
+     "have": 80,
+     "need": 80,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "lampKeeper",
+     "name": "Lamp-Keeper",
+     "have": 80,
+     "need": 80,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "tideWard",
+     "name": "Tide Ward",
+     "have": 80,
+     "need": 80,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "rootWard",
+     "name": "Root Ward",
+     "have": 100,
+     "need": 100,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "rootboundReturn",
+     "name": "Rootbound Return",
+     "have": 120,
+     "need": 120,
+     "learned": true,
+     "from": "altar"
+    }
+   ],
+   "kore": [
+    {
+     "id": "thornWaltz",
+     "name": "Thorn Waltz",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "worn"
+    },
+    {
+     "id": "threadbridge",
+     "name": "Threadbridge",
+     "have": 60,
+     "need": 60,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "evergreen",
+     "name": "Evergreen",
+     "have": 120,
+     "need": 120,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "galeKnot",
+     "name": "Gale Knot",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "moonTithe",
+     "name": "Moon's Tithe",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "hearthheart",
+     "name": "Hearthheart",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "lastLaugh",
+     "name": "Last Laugh",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "undertow",
+     "name": "Undertow",
+     "have": 60,
+     "need": 60,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "lampKeeper",
+     "name": "Lamp-Keeper",
+     "have": 80,
+     "need": 80,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "tideWard",
+     "name": "Tide Ward",
+     "have": 80,
+     "need": 80,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "rootWard",
+     "name": "Root Ward",
+     "have": 100,
+     "need": 100,
+     "learned": true,
+     "from": "altar"
+    }
+   ]
+  },
+  "stats": {
+   "io": {
+    "light": 112,
+    "magic": 7,
+    "strength": 4,
+    "guard": 2,
+    "ward": 3,
+    "resolve": 9,
+    "flames": 34,
+    "witching": 4,
+    "healing": 16
+   },
+   "kore": {
+    "light": 152,
+    "magic": 6,
+    "strength": 6,
+    "guard": 3,
+    "ward": 2,
+    "resolve": 9,
+    "flames": 34,
+    "witching": 4,
+    "healing": 16
+   }
+  },
+  "passives": {
+   "io": [],
+   "kore": []
+  },
+  "firstForms": {
+   "io": [
+    "harvestMoon",
+    "moonflowerGarden"
+   ],
+   "kore": []
+  },
+  "found": [
+   "The wreck on the rocks",
+   "The puffin ledge",
+   "The cliff road",
+   "The north cove hamlet",
+   "The lighthouse",
+   "The broken causeway",
+   "The south cove hamlet",
+   "The sea cave",
+   "The sea stack",
+   "Horncliff's ledge"
+  ],
+  "taken": [
+   "seaGlassLantern",
+   "seaGlassKnife",
+   "gullWingNecklace",
+   "conch",
+   "ramSkull",
+   "seaThrift",
+   "seaGlassStar"
+  ],
+  "raised": [
+   "stormwall-camp-1",
+   "stormwall-camp-2",
+   "stormwall-camp-3",
+   "stormwall-camp-4",
+   "stormwall-camp-5",
+   "stormwall-camp-6",
+   "stormwall-camp-7"
+  ],
+  "shownAt": "stormwall",
+  "great": {
+   "holders": 14,
+   "standing": 14,
+   "missing": [],
+   "canLight": false,
+   "lit": true,
+   "gives": {
+    "level": 15
+   },
+   "stood": 14
+  },
+  "greatLit": {
+   "home": true,
+   "mirrormere": true,
+   "bogmire": true,
+   "heartwood": true,
+   "northwood": true,
+   "harvest": true,
+   "stormwall": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere",
+   "rushlights",
+   "rings",
+   "owl",
+   "lastSheaf",
+   "lampRoom"
+  ],
+  "eased": true,
+  "left": true,
+  "played": 28.900000000000595,
+  "saves": 18,
+  "noSave": false,
+  "loaded": null,
+  "arrived": {
+   "level": 13,
+   "xp": 1210,
+   "by": "baked"
+  },
+  "edge": {
+   "x": -262.85633882327795,
+   "z": -597.3596439021162,
+   "r": 292,
+   "bearing": 321,
+   "from": {
+    "x": -79.0947846367253,
+    "z": -370.4330231566808
+   },
+   "shore": {
+    "x": -260.3390572590786,
+    "z": -594.2510600562883,
+    "r": 288
+   }
+  }
+ },
+ "lessonsMet": [
+  "move",
+  "jump"
+ ],
+ "lessonsDone": [
+  "move"
+ ],
+ "start": 13
+}

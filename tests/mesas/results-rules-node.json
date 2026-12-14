@@ -1,0 +1,324 @@
+{
+ "when": "2026-12-14T19:40:26.855Z",
+ "pool": 355,
+ "places": 11,
+ "camps": 7,
+ "checks": [
+  {
+   "name": "Eleven Altars' check of the tables finds nothing wrong",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "the piece turquoise is in the tables, with a model named",
+   "pass": true,
+   "got": {
+    "name": "Turquoise",
+    "kind": "crystal",
+    "teaches": [
+     "brassFlare",
+     "hollowmark"
+    ],
+    "land": "Red Mesas",
+    "model": {
+     "ea": "crystal",
+     "opts": {
+      "color": "ice",
+      "size": "small"
+     }
+    },
+    "standIn": "The Altar Workshop's crystal cluster in its ice-blue colour (workshop/pieces.js 'crystal'), until Christopher's picture"
+   },
+   "want": "an item"
+  },
+  {
+   "name": "the piece cattleSkull is in the tables, with a model named",
+   "pass": true,
+   "got": {
+    "name": "Cattle skull",
+    "kind": "skull",
+    "teaches": [
+     "fatesThread",
+     "moonWard"
+    ],
+    "land": "Red Mesas",
+    "model": {
+     "ea": "skull",
+     "opts": {
+      "size": "small"
+     }
+    },
+    "standIn": "The Altar Workshop's Horned skull (workshop/pieces.js 'skull'), until Christopher's picture",
+    "_kind": "A skull (the catalog's 'Skull: resolve +2', the finer piece of its group), as Mirrormere's Heron skull. A call Christopher can overrule."
+   },
+   "want": "an item"
+  },
+  {
+   "name": "the Turquoise teaches Brass Flare and Hollowmark (the level plan, level 16)",
+   "pass": true,
+   "got": [
+    "brassFlare",
+    "hollowmark"
+   ],
+   "want": [
+    "brassFlare",
+    "hollowmark"
+   ]
+  },
+  {
+   "name": "the Cattle skull teaches Fate's Thread and Moon Ward (the level plan, level 17)",
+   "pass": true,
+   "got": [
+    "fatesThread",
+    "moonWard"
+   ],
+   "want": [
+    "fatesThread",
+    "moonWard"
+   ]
+  },
+  {
+   "name": "the Sun-Bronze Knife is gear (the level plan, level 16)",
+   "pass": true,
+   "got": {
+    "name": "Sun-Bronze Knife",
+    "slot": "blade",
+    "attack": 24,
+    "element": "Ember",
+    "abilities": [],
+    "offering": {
+     "magic": 2
+    },
+    "text": "A bronze crescent from the sun temple, turquoise along the spine.",
+    "_abilities": "Eleven Altars' table has it teach Brass Flare; the catalog (12-gear-by-level.csv) gives it strength only, and Turquoise teaches Brass Flare (Christopher's group rule). The catalog is followed."
+   },
+   "want": "gear"
+  },
+  {
+   "name": "Stonesong is a field spell taught by the Rite of Echoes",
+   "pass": true,
+   "got": {
+    "name": "Stonesong",
+    "kind": "field",
+    "field": "stonesong",
+    "rite": "echoes",
+    "learn": {},
+    "text": "Sing to the stone of a cliff: ledges step out of it for a while, a stair to climb.",
+    "_lore": "Eleven Altars' lore (3-places.md, the Red Mesas): the land teaches Stonesong ('sing to stone and ledges and steps rise out of it for a while'); 2-chapters.md: 'The witches sing steps out of the canyon walls'. That the Rite of Echoes is what teaches it is a call (the land's one rite). Eleven Altars has no rules or look for it; this page's own (game/mesas/mesas_cast.js): a stair of the Altar Workshop's dressed risers (3.2 times their size) steps out of the cliff she faces, up to 24 ledges 1.2 m apart (about 29 m), for 40 seconds, then sinks back; it can be sung again 20 seconds after. A call Christopher can overrule."
+   },
+   "want": "field stonesong"
+  },
+  {
+   "name": "turquoise lies at a spot the finds name (mesas-camp-1) and is in the tables",
+   "pass": true,
+   "got": "mesas-camp-1",
+   "want": "a spot"
+  },
+  {
+   "name": "cattleSkull lies at a spot the finds name (dwellingNear) and is in the tables",
+   "pass": true,
+   "got": "dwellingNear",
+   "want": "a spot"
+  },
+  {
+   "name": "sunBronzeKnife lies at a spot the finds name (templeIn) and is in the tables",
+   "pass": true,
+   "got": "templeIn",
+   "want": "a spot"
+  },
+  {
+   "name": "the arrival loads at level 16 with the bar at its start",
+   "pass": true,
+   "got": [
+    16,
+    1420,
+    1420
+   ],
+   "want": [
+    16,
+    1420
+   ]
+  },
+  {
+   "name": "the arrival has a set altar that checks",
+   "pass": true,
+   "got": 18,
+   "want": "set"
+  },
+  {
+   "name": "the arrival carries the Rite of the Still Mere and Reedbreath (Mirrormere)",
+   "pass": true,
+   "got": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin",
+    "stillmere"
+   ],
+   "want": [
+    "stillmere"
+   ]
+  },
+  {
+   "name": "the Red Mesas' great altar is not lit on arriving",
+   "pass": true
+  },
+  {
+   "name": "the land gives 355 XP: 11 places, 7 camp altars, one rite (mesas_levels.json says 355)",
+   "pass": true,
+   "got": 355,
+   "want": 355
+  },
+  {
+   "name": "level 17 is two thirds of it or less",
+   "pass": true,
+   "got": 235,
+   "want": 237
+  },
+  {
+   "name": "all of it takes her to level 17",
+   "pass": true,
+   "got": [
+    17,
+    [
+     17
+    ]
+   ],
+   "want": 17
+  },
+  {
+   "name": "the bar then stops at 17 and says the great altar is next",
+   "pass": true,
+   "got": {
+    "level": 17,
+    "from": 1655,
+    "to": null,
+    "have": 1655,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "great"
+   },
+   "want": {
+    "stopped": true,
+    "last": "great"
+   }
+  },
+  {
+   "name": "she reaches 17 before the rite too (the places and camp altars alone)",
+   "pass": true,
+   "got": 17,
+   "want": 17
+  },
+  {
+   "name": "the great altar asks for level 17 and the Rite of Echoes, with the Third Sun switched off",
+   "pass": true,
+   "got": {
+    "level": 17,
+    "rites": [
+     "echoes"
+    ],
+    "shrines": [],
+    "thirdSun": false,
+    "_thirdSun": "Step 4: the Third Sun, the mesas' great beastie (Eleven Altars' lore, 5-encounters.md), must be beaten before the great altar can be lit. false: not asked yet (no creatures or fights in steps 1 to 3). Where it stands is marked in game/mesas/mesas_layout.js (THIRD_SUN)."
+   },
+   "want": {
+    "level": 17,
+    "rites": [
+     "echoes"
+    ],
+    "thirdSun": false
+   }
+  },
+  {
+   "name": "on arriving it cannot be lit (level and rite missing)",
+   "pass": true,
+   "got": [
+    "level",
+    "rite"
+   ],
+   "want": [
+    "level",
+    "rite"
+   ]
+  },
+  {
+   "name": "after the land's deeds and the rite it can be lit",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "lighting it gives level 18",
+   "pass": true,
+   "got": [
+    true,
+    18
+   ],
+   "want": 18
+  },
+  {
+   "name": "17 candle holders, one for each level asked",
+   "pass": true,
+   "got": 17,
+   "want": 17
+  },
+  {
+   "name": "the candles the game stands at level 16 make 16",
+   "pass": true,
+   "got": 16,
+   "want": 16
+  },
+  {
+   "name": "the candles the game stands at level 17 make 17",
+   "pass": true,
+   "got": 17,
+   "want": 17
+  },
+  {
+   "name": "the candles the game stands at level 18 make 18",
+   "pass": true,
+   "got": 18,
+   "want": 18
+  },
+  {
+   "name": "the echo returns the last note first",
+   "pass": true,
+   "got": [
+    2,
+    1,
+    0
+   ],
+   "want": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "of the 27 songs, only Middle, Low, High is answered with the carving (High, Low, Middle)",
+   "pass": true,
+   "got": [
+    [
+     "Middle",
+     "Low",
+     "High"
+    ]
+   ],
+   "want": [
+    [
+     "Middle",
+     "Low",
+     "High"
+    ]
+   ]
+  },
+  {
+   "name": "singing the carving forwards is not enough (the puzzle is the echo)",
+   "pass": true,
+   "got": 1,
+   "want": "< 3"
+  }
+ ]
+}

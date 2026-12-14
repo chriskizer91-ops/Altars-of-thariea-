@@ -15,7 +15,7 @@ import { growthPlugin, REPO, RULES_DATA } from '../home-isle/growth_plugin.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LAND = path.join(REPO, 'game', 'mirrormere');
-export const OVERLAY = { levels: ['mere_levels.json', null], items: ['mere_tables.json', 'items'], gear: ['mere_tables.json', 'gear'], abilities: ['mere_tables.json', 'abilities'], recipes: ['mere_tables.json', 'recipes'] };
+export const OVERLAY = { levels: ['mere_levels.json', null], items: ['mere_tables.json', 'items'], gear: ['mere_tables.json', 'gear'], abilities: ['mere_tables.json', 'abilities'], recipes: ['mere_tables.json', 'recipes'], foes: ['mere_tables.json', 'foes'] };
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 // a shared table with Mirrormere's entries over it: a key here replaces the same key there; objects are merged one level deep
 export function mereTable(name) {

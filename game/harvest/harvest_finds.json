@@ -1,0 +1,57 @@
+{
+ "_about": "Harvest Downs, step 3 (Dec 14, 2026): where things are found and which places give XP the first time, in one small table that is easy to change (as Mirrormere's mere_finds.json). Every spot is worked out from the places' data (harvest_layout.js findPlaces: the farms, the great altar, the chalk horse, the barrows, the Chalk Mare's skyline, the ford, the uncut field) and from the farm kit's own buildings (world.farm: the barns and the windmill, where Eleven Altars' farm kit stands them), never from a model, so the land can be dressed again without moving any of it. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below ('spots'). 'level': the level plan's level for it (docs/catalog/10-level-plan.csv rows 11 and 12). 'why': where the spot comes from. Every placing here is a PROPOSAL (a call Christopher can overrule).",
+ "spots": {
+  "_about": "How each named spot is found. uncut: the middle of the one field no one cut (harvest_layout.js findUncut). gleanerFall: 8 m from the uncut field's middle toward the great altar (where the Gleaner stands and falls in step 4). mare: the Chalk Mare's skyline (the highest ground at least 120 m from the great altar; findMare). barnLoft: inside the great barn, under the hayloft at its whole west gable (the farm kit's barn: 14 x 8 m, the hayloft high in the gable at x = -7), 5 m from its middle on the threshing floor. barnFloor: the great barn's middle (the threshing floor, between its two cart doors). millFoot: the windmill's foot, 1 m out from its round wall, on the side toward the vale's middle. barrowDoor: the first barrow's doorway (the dolmen at its mouth, on the long side facing the vale's middle), 1.6 m out from it. ford: the ford's middle.",
+  "uncut": { "from": "uncut" },
+  "gleanerFall": { "from": "uncut", "toward": "great", "d": 8 },
+  "mare": { "from": "mare" },
+  "barnLoft": { "from": "barn", "farm": "The great barn", "local": [-5, 0] },
+  "barnFloor": { "from": "barn", "farm": "The great barn", "local": [1.2, 0] },
+  "millFoot": { "from": "mill", "out": 1.0 },
+  "barrowDoor": { "from": "barrow", "n": 1, "out": 1.6 },
+  "ford": { "from": "ford" }
+ },
+ "gear": [
+  { "gear": "reapersScythe", "at": "uncut", "level": 11, "why": "the catalog (1-gear.csv): 'Harvest Downs: the uncut field'; its own words: 'A reaper's scythe, left in the one field no one cut.'" },
+  { "gear": "mothBrooch", "at": "gleanerFall", "level": 12, "why": "the catalog's Moth Brooch takes over the Wheat-Plait Bangle's spell (Second Wind); the Bangle was the Gleaner's prize, so the Brooch lies where the Gleaner stands (a proposal; in step 4 it is dropped when the Gleaner is beaten)" },
+  { "gear": "moonpetalStaff", "at": "mare", "level": 12, "why": "the catalog (1-gear.csv): 'Freeing a great beast' (the Chalk Mare, Harvest Downs' great beast); until step 4 brings her, it lies on her skyline (a proposal)" }
+ ],
+ "pieces": [
+  { "item": "strawStar", "at": "harvest-camp-1", "level": 11, "why": "the land's first altar piece, on the camp altar nearest the start (as Mirrormere's Pearls; a proposal)" },
+  { "item": "poppiesCornflowers", "at": "barnLoft", "level": 11, "why": "in the great barn under the hayloft, where the strange violet light is (a proposal)" },
+  { "item": "stonewareCrock", "at": "millFoot", "level": 12, "why": "at the windmill's foot: Gale Ward moved to it from the Harvest Robe (the catalog: 'The windmill'; a proposal)" },
+  { "item": "flintBlades", "at": "barrowDoor", "level": 12, "why": "at the first barrow's doorway: Jester's Luck moved to it from the Hagstone ('The barrows'; a proposal)" }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20). The four farms are Eleven Altars' own sites with its own names (its map: kits/farm PLANS); the rest are Harvest Downs' places from its lore (docs/lore: the chalk horse, the barrows, the river, the uncut field). The lines are new words (a call Christopher can overrule), plain and short. 'r': metres.",
+  "list": [
+   { "at": "farm:The great barn", "name": "The great barn", "r": 26, "say": "The great barn. Violet light in the hayloft, and no one to light it." },
+   { "at": "farm:The windmill", "name": "The windmill", "r": 20, "say": "The windmill on the rise. Its sails still turn, slowly, for nobody." },
+   { "at": "farm:The north farm", "name": "The north farm", "r": 26, "say": "The north farm. A cold hearth, and the barn door left open." },
+   { "at": "farm:The east farm", "name": "The east farm", "r": 26, "say": "The east farm. Empty windows with a little amber light in them." },
+   { "at": "horse", "name": "The chalk horse", "r": 16, "say": "The chalk horse, cut white into the turf of the highest down. The great altar stands in its eye." },
+   { "at": "barrows", "name": "The barrows", "r": 18, "say": "The old barrows on the high ground. Long mounds, and a stone door in each." },
+   { "at": "ford", "name": "The river ford", "r": 14, "say": "The ford. Knee deep here: everywhere else the river runs deep and carries you back." },
+   { "at": "uncut", "name": "The uncut field", "r": 30, "say": "The one field no one cut. The wheat stands tall and still." }
+  ]
+ },
+ "lines": {
+  "_about": "Lines said once (new words, plain; a call Christopher can overrule).",
+  "greatNear": "On the high down: the great altar, in the chalk horse's eye.",
+  "river": "The river round the vale runs deep and fast. It carries you back to your bank.",
+  "ford": "Here the river is shallow enough to wade."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=12 on the page address, or the test panel): which pieces the quickly set altar gets, and at which camp altar. Level 12 holds 14: the arriving altar's thirteen and the Straw Star.",
+  "12": { "at": "harvest-camp-1", "pieces": "arrival+strawStar" }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL): the next land is the Stormwall (levels 13 and 14). On Eleven Altars' map of Aethermoor its middle (atlas 4312, 1752) lies east and south of Harvest Downs' (1908, 252); the ford is the river's crossing on that side (harvest_layout.js findFord: the river point whose bearing from the vale's middle is nearest the Stormwall's). Once the great altar is lit the wind eases over the ford and the downs beyond it. 'half': degrees either side of the ford's bearing, seen from the vale's middle; 'leaveAt': metres past the wall's line where going out ends the build (the end card); 'calm', 'before', 'after': the plants round there, as Mirrormere's.",
+  "from": "ford",
+  "half": 20,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

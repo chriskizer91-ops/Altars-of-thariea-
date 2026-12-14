@@ -1,0 +1,123 @@
+{
+ "checks": [
+  {
+   "name": "lighthouse roof is a floor (22.2 m up)",
+   "ok": true,
+   "got": {
+    "roof": 29.5,
+    "floor": 29.5
+   }
+  },
+  {
+   "name": "lighthouse wall pushes a witch out (10 m up, 6.4 m from its axis: its face is 6.2)",
+   "ok": true,
+   "got": {
+    "from": 6.4,
+    "to": 7.3
+   }
+  },
+  {
+   "name": "great altar stands on its stack top",
+   "ok": true,
+   "got": {
+    "y": 29,
+    "ground": 29
+   }
+  },
+  {
+   "name": "hamlet houses built (3 each) with solid walls",
+   "ok": true,
+   "got": {
+    "solidParts": 7
+   }
+  },
+  {
+   "name": "the places' triangles under 1.2 million (laptop, all drawn near)",
+   "ok": true,
+   "got": {
+    "tris": 115920
+   }
+  }
+ ],
+ "places": [
+  {
+   "name": "The lighthouse",
+   "kind": "lighthouse",
+   "x": -28,
+   "z": 566,
+   "w": 16.75,
+   "d": 16.73,
+   "h": 30.35,
+   "bottom": 1.7,
+   "top": 32.06,
+   "tris": 17926
+  },
+  {
+   "name": "The south hamlet",
+   "kind": "hamlet",
+   "x": -68,
+   "z": 455,
+   "w": 22.87,
+   "d": 23.22,
+   "h": 9.65,
+   "bottom": 2.94,
+   "top": 12.59,
+   "tris": 16048
+  },
+  {
+   "name": "The north hamlet",
+   "kind": "hamlet",
+   "x": -50,
+   "z": -320,
+   "w": 21.29,
+   "d": 23.9,
+   "h": 9.65,
+   "bottom": 16.54,
+   "top": 26.19,
+   "tris": 16048
+  },
+  {
+   "name": "The great altar",
+   "kind": "altar",
+   "x": -79.09,
+   "z": -370.43,
+   "w": 14.81,
+   "d": 14.81,
+   "h": 7.92,
+   "bottom": 28.7,
+   "top": 36.62,
+   "tris": 65898
+  }
+ ],
+ "tris": 115920,
+ "camps": [
+  [
+   -14,
+   467
+  ],
+  [
+   54,
+   -658
+  ],
+  [
+   -350,
+   -178
+  ],
+  [
+   318,
+   278
+  ],
+  [
+   34,
+   106
+  ],
+  [
+   254,
+   -458
+  ],
+  [
+   -202,
+   -398
+  ]
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "when": "2026-12-14T19:38:33.395Z",
+ "buildSeconds": 1.3,
+ "frame": 933.3333333333333,
+ "half": 466.66666666666663,
+ "sites": [
+  {
+   "name": "The walled town",
+   "x": 46.7,
+   "z": -126.7,
+   "r": 58,
+   "h": 85.3
+  },
+  {
+   "name": "The chapel",
+   "x": -33.3,
+   "z": -86.7,
+   "r": 30,
+   "h": 58.29
+  },
+  {
+   "name": "The fallen belfry",
+   "x": 153.3,
+   "z": -60,
+   "r": 32,
+   "h": 99.77
+  },
+  {
+   "name": "The lakeside houses",
+   "x": -126.7,
+   "z": -206.7,
+   "r": 34,
+   "h": 9.71
+  }
+ ],
+ "places": [
+  {
+   "name": "start (the witches, by the landing)",
+   "x": 155.3,
+   "z": -150,
+   "h": 37.57,
+   "aboveWater": 34.57,
+   "slope": 0.137,
+   "wallIn": 130,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "landing (Noi's airship)",
+   "x": 155.3,
+   "z": -150,
+   "h": 37.57,
+   "aboveWater": 34.57,
+   "slope": 0.137,
+   "wallIn": 130,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "great altar",
+   "x": -16.9,
+   "z": -82.3,
+   "h": 58.28,
+   "aboveWater": 60.01,
+   "slope": 0.005,
+   "wallIn": 178.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the oldest oak",
+   "x": -2.4,
+   "z": -78.4,
+   "h": 58.69,
+   "aboveWater": 59.39,
+   "slope": 0.346,
+   "wallIn": 188.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the cut trunk (Rite of the Rings)",
+   "x": -11.4,
+   "z": -91.2,
+   "h": 58.3,
+   "aboveWater": 60.14,
+   "slope": 0.006,
+   "wallIn": 187.9,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the town gate",
+   "x": 18,
+   "z": -167.6,
+   "h": 85.25,
+   "aboveWater": 78.25,
+   "slope": 0.011,
+   "wallIn": 215.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the hollow giant",
+   "x": -64.7,
+   "z": -0.7,
+   "h": 15.66,
+   "aboveWater": 16.36,
+   "slope": 0.346,
+   "wallIn": 100.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the fallen belfry (the Knell's spot, step 4)",
+   "x": 157.4,
+   "z": -57,
+   "h": 99.66,
+   "aboveWater": 96.66,
+   "slope": 0.019,
+   "wallIn": 58.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the root arch (outside foot)",
+   "x": 112.7,
+   "z": -94.1,
+   "h": 88.56,
+   "aboveWater": 85.56,
+   "slope": 0.523,
+   "wallIn": 116,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "the root arch (inside)",
+   "x": 124.2,
+   "z": -84.4,
+   "h": 98.7,
+   "aboveWater": 95.7,
+   "slope": 0.247,
+   "wallIn": 101.1,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "root bridge end a",
+   "x": -84.7,
+   "z": 72.3,
+   "h": 1.8,
+   "aboveWater": 2.5,
+   "slope": 0.272,
+   "wallIn": 79.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "root bridge end b",
+   "x": -84.7,
+   "z": 38.3,
+   "h": 0.93,
+   "aboveWater": 1.63,
+   "slope": 0.32,
+   "wallIn": 78.3,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "Rootway tree 1",
+   "x": 99.3,
+   "z": -130,
+   "h": 85.3,
+   "aboveWater": 82.3,
+   "slope": 0.003,
+   "wallIn": 150.9,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "Rootway tree 2",
+   "x": -2.4,
+   "z": -78.4,
+   "h": 58.69,
+   "aboveWater": 59.39,
+   "slope": 0.346,
+   "wallIn": 188.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "Rootway tree 3",
+   "x": 14.6,
+   "z": -165.2,
+   "h": 85.33,
+   "aboveWater": 78.33,
+   "slope": 0.011,
+   "wallIn": 216.9,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "Rootway tree 4",
+   "x": 185,
+   "z": -79.1,
+   "h": 99.45,
+   "aboveWater": 96.45,
+   "slope": 0.128,
+   "wallIn": 54.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "Rootway tree 5",
+   "x": -64.7,
+   "z": -0.7,
+   "h": 15.66,
+   "aboveWater": 16.36,
+   "slope": 0.346,
+   "wallIn": 100.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "Rootway tree 6",
+   "x": -92.7,
+   "z": -204.7,
+   "h": 9.67,
+   "aboveWater": 2.67,
+   "slope": 0.004,
+   "wallIn": 137.5,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 1 (heartwood-camp-1)",
+   "x": 139.3,
+   "z": -148.7,
+   "h": 39.67,
+   "aboveWater": 36.67,
+   "slope": 0,
+   "wallIn": 137.6,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 2 (heartwood-camp-2)",
+   "x": -60.7,
+   "z": 311.3,
+   "h": 38.66,
+   "aboveWater": 39.36,
+   "slope": 0,
+   "wallIn": 78.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 3 (heartwood-camp-3)",
+   "x": -144.7,
+   "z": -40.7,
+   "h": 10.83,
+   "aboveWater": 13.53,
+   "slope": 0,
+   "wallIn": 55.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 4 (heartwood-camp-4)",
+   "x": 87.3,
+   "z": 103.3,
+   "h": 60.97,
+   "aboveWater": 61.67,
+   "slope": 0,
+   "wallIn": 53.6,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 5 (heartwood-camp-5)",
+   "x": -0.7,
+   "z": -264.7,
+   "h": 9.66,
+   "aboveWater": 4.46,
+   "slope": 0,
+   "wallIn": 118.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 6 (heartwood-camp-6)",
+   "x": 7.3,
+   "z": -48.7,
+   "h": 55.46,
+   "aboveWater": 56.16,
+   "slope": 0,
+   "wallIn": 175.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 7 (heartwood-camp-7)",
+   "x": -80.7,
+   "z": 83.3,
+   "h": 0.68,
+   "aboveWater": 1.38,
+   "slope": 0,
+   "wallIn": 85.6,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "ring to The walled town",
+   "metres": 125.8,
+   "needs": 104
+  },
+  {
+   "name": "ring to The chapel",
+   "metres": 188.6,
+   "needs": 76
+  },
+  {
+   "name": "ring to The lakeside houses",
+   "metres": 316.1,
+   "needs": 80
+  }
+ ],
+ "fails": [],
+ "lesserCount": 7,
+ "landPool": 70,
+ "walk": {
+  "cells": 16805,
+  "reached": 16805,
+  "share": 1,
+  "gentle": {
+   "cells": 14506,
+   "reached": 14234,
+   "share": 0.981
+  }
+ },
+ "ok": true,
+ "ruins": {
+  "houses": 13,
+  "walls": 21
+ },
+ "wall": {
+  "tris": 14108042
+ },
+ "knell": {
+  "x": 157.35963402983884,
+  "z": -57.03992405746661,
+  "yaw": -2.2043533389265786,
+  "note": "the Knell, the great beastie, in the fallen belfry's clearing (step 4)"
+ },
+ "S": {
+  "landing": {
+   "x": 155.33,
+   "z": -150,
+   "s": -7.42,
+   "yaw": 0.55,
+   "out": {
+    "x": -0.85,
+    "z": 0.53
+   }
+  },
+  "great": {
+   "x": -16.91,
+   "z": -82.27,
+   "rot": -1.83
+  },
+  "rings": {
+   "x": -11.42,
+   "z": -91.15,
+   "s": -0.28,
+   "yaw": -0.55
+  },
+  "oak": {
+   "x": -2.42,
+   "z": -78.39
+  },
+  "gate": {
+   "x": 18.01,
+   "z": -167.64,
+   "yaw": 3.75,
+   "out": {
+    "x": -0.57,
+    "z": -0.82
+   },
+   "trunk": {
+    "x": 14.57,
+    "z": -165.24
+   }
+  },
+  "hollow": {
+   "x": -64.67,
+   "z": -0.67,
+   "s": 0.51
+  },
+  "ring": {
+   "x": 153.33,
+   "z": -60,
+   "r": 46
+  },
+  "arch": {
+   "a": 3.84,
+   "x": 118.09,
+   "z": -89.57,
+   "foot": {
+    "x": 112.73,
+    "z": -94.07
+   },
+   "inner": {
+    "x": 124.22,
+    "z": -84.43
+   },
+   "yaw": -2.27
+  },
+  "trees": [
+   {
+    "id": "lake",
+    "name": "the green lake, by the landing",
+    "x": 99.33,
+    "z": -130,
+    "r": 3.4,
+    "exit": {
+     "x": 104.98,
+     "z": -132.01
+    }
+   },
+   {
+    "id": "oak",
+    "name": "the oldest oak, by the chapel",
+    "x": -2.42,
+    "z": -78.39,
+    "r": 6.5,
+    "big": true,
+    "exit": {
+     "x": 6.37,
+     "z": -76.03
+    }
+   },
+   {
+    "id": "gate",
+    "name": "the town gate",
+    "x": 14.57,
+    "z": -165.24,
+    "r": 4.8,
+    "big": true,
+    "exit": {
+     "x": 19.3,
+     "z": -159.55
+    }
+   },
+   {
+    "id": "belfry",
+    "name": "the belfry's clearing",
+    "x": 185,
+    "z": -79.13,
+    "r": 3.4,
+    "inRing": true,
+    "exit": {
+     "x": 180.31,
+     "z": -75.39
+    }
+   },
+   {
+    "id": "hollow",
+    "name": "the hollow giant",
+    "x": -64.67,
+    "z": -0.67,
+    "r": 8,
+    "big": true,
+    "exit": {
+     "x": -54.07,
+     "z": -0.67
+    }
+   },
+   {
+    "id": "lakeside",
+    "name": "the lakeside houses",
+    "x": -92.67,
+    "z": -204.67,
+    "r": 3.4,
+    "exit": {
+     "x": -98.66,
+     "z": -205.02
+    }
+   }
+  ],
+  "lesser": [
+   {
+    "id": "heartwood-camp-1",
+    "kind": "lesser",
+    "x": 139.33,
+    "z": -148.67,
+    "rot": -1.17,
+    "y": 39.67
+   },
+   {
+    "id": "heartwood-camp-2",
+    "kind": "lesser",
+    "x": -60.67,
+    "z": 311.33,
+    "rot": 3.03,
+    "y": 38.66
+   },
+   {
+    "id": "heartwood-camp-3",
+    "kind": "lesser",
+    "x": -144.67,
+    "z": -40.67,
+    "rot": 1.89,
+    "y": 10.83
+   },
+   {
+    "id": "heartwood-camp-4",
+    "kind": "lesser",
+    "x": 87.33,
+    "z": 103.33,
+    "rot": -2.63,
+    "y": 60.97
+   },
+   {
+    "id": "heartwood-camp-5",
+    "kind": "lesser",
+    "x": -0.67,
+    "z": -264.67,
+    "rot": -0.09,
+    "y": 9.66
+   },
+   {
+    "id": "heartwood-camp-6",
+    "kind": "lesser",
+    "x": 7.33,
+    "z": -48.67,
+    "rot": -2.52,
+    "y": 55.46
+   },
+   {
+    "id": "heartwood-camp-7",
+    "kind": "lesser",
+    "x": -80.67,
+    "z": 83.33,
+    "rot": 2.77,
+    "y": 0.68
+   }
+  ],
+  "bridge": {
+   "s": -9.07,
+   "a": {
+    "x": -84.67,
+    "z": 72.33
+   },
+   "b": {
+    "x": -84.67,
+    "z": 38.33
+   },
+   "wl": -0.7,
+   "mid": {
+    "x": -84.67,
+    "z": 55.33
+   }
+  },
+  "knell": {
+   "x": 157.36,
+   "z": -57.04,
+   "yaw": -2.2,
+   "note": "the Knell, the great beastie, in the fallen belfry's clearing (step 4)"
+  }
+ }
+}

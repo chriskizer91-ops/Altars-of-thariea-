@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T03:12:13.322Z",
+ "when": "2026-12-14T19:34:45.279Z",
  "checks": [
   {
    "name": "Mirrormere's tables (shared + its own) point only at things that exist",
@@ -578,7 +578,7 @@
      ],
      "_rites": "Stage B (Dec 13; the coordinator's call from the level plan, Christopher can overrule): the great altar also asks for the Rite of the Still Mere (Eleven Altars' id 'stillmere'), as Home Isle's asks for its three central rites.",
      "shrines": [],
-     "falseMoon": false
+     "falseMoon": true
     },
     "holders": 5,
     "gives": {
@@ -588,7 +588,7 @@
    "want": "5, 5, 6"
   },
   {
-   "name": "its gate boss is one switch, off in stage A (asks.falseMoon false: step 4 turns it on, and mere_growth.js asks \"The False Moon must be cut loose first.\")",
+   "name": "its gate boss is one switch, on since step 4 (asks.falseMoon true: mere_growth.js asks \"The False Moon must be cut loose first.\")",
    "pass": true,
    "got": {
     "level": 5,
@@ -597,9 +597,9 @@
     ],
     "_rites": "Stage B (Dec 13; the coordinator's call from the level plan, Christopher can overrule): the great altar also asks for the Rite of the Still Mere (Eleven Altars' id 'stillmere'), as Home Isle's asks for its three central rites.",
     "shrines": [],
-    "falseMoon": false
+    "falseMoon": true
    },
-   "want": "falseMoon false"
+   "want": "falseMoon true"
   },
   {
    "name": "at level 4 it cannot be lit: \"It asks for level 5. 1 holder stands empty.\"",

@@ -40,7 +40,10 @@ import DATA from './mere_data.js';
 import { MereMarks } from './mere_marks.js';      // Altars (Mirrormere, step 2): the places, full size
 import { MereGrowth } from './mere_growth.js';      // Altars (Mirrormere, step 3 stage A): the growing
 import { MereCast } from './mere_cast.js';          // Altars (Mirrormere, step 3 stage B): casting, Moonstep, the rite, Reedbreath, the view under the water
-import { MereLessons } from './mere_lessons.js';    // Altars (Mirrormere, step 3 stage C): the lessons (Home Isle's runner, with Mirrormere's list)
+import { MereLessons } from './mere_lessons.js';
+import { MereBeasts } from './mere_beasts.js';      // Altars (Mirrormere, step 4): the animals, cursed and calmed, and the False Moon's Pull
+import { MereFight } from './mere_fight.js';        // Altars (Mirrormere, step 4): staged fights (snarls, mirrorlings) and Gate 1 (the False Moon)
+import { Journey } from '../shared/journey.js';      // Altars (the journey, Dec 14): the chapter's title card    // Altars (Mirrormere, step 3 stage C): the lessons (Home Isle's runner, with Mirrormere's list)
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -150,6 +153,21 @@ async function start(preset) {
   lessons = growth.lessons = new MereLessons(growth.p, growth, cast, { on: !QS.has('test') || QS.has('lessons') });
   lessons.load(growth.savedLessons, !!growth.loaded);
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
+  // Altars (Mirrormere, step 4): the animals (on for players; in the tests only with &creatures), as Home Isle's isle_play.js
+  const flash = () => { const h = $('#hurt'); if (h) { h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); } };
+  for (const id of ['hurt', 'fade']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
+  if (!QS.has('test') || QS.has('creatures')) {
+    await prog('Waking the creatures', 0.98);
+    beasts = growth.beasts = cast.beasts = new MereBeasts(growth.p, growth, cast, { hurtFlash: flash, fade: on => $('#fade').classList.toggle('on', on) });
+    await beasts.load();
+  }
+  // Altars (Mirrormere, step 4): staged fights (snarls and mirrorlings at random) and Gate 1 (the False Moon); in the tests only
+  // with &fights, random fights only with &encounters
+  if (!QS.has('test') || QS.has('fights')) {
+    fight = growth.fight = new MereFight(growth.p, growth, cast, beasts, { hurtFlash: flash });
+    await fight.load();
+    if (QS.has('test') && !QS.has('encounters')) fight.noRandom = true;
+  }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
@@ -166,12 +184,14 @@ async function start(preset) {
   S.started = true; clock = new THREE.Timer(); S.loadSeconds = (performance.now() - t0) / 1000;
   // Altars (panel): the hidden test panel, and what it may hold and change. Altars: and the frame cap switch
   PANEL = makePanel({ S, Q, world, scene, renderer, composer, bloom, parts, U, TOUCH, camera, toast, oldTrees: OLD_TREES, label: LABEL[preset], title: 'Mirrormere test',
-    player: () => player, ally: () => ally, beasts: () => null, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
+    player: () => player, ally: () => ally, beasts: () => beasts, where: () => `${Math.round(player.pos.x)}, ${Math.round(player.pos.z)} · ${world.place.where(world, player.pos)}`,
     getCap: () => S.cap, setCap, sea, marks: () => marks,      // Altars (Mirrormere, step 2): the places (the panel's Landmarks switch)
     setWitchLevel, prepareLevel, setKoreCloth, koreCloth: () => koreCloth(), hold: panelHold, release: panelRelease, startGlide: panelGlideStart, stopGlide: panelGlideStop,
     extra: () => growth.panelBox() });       // Altars (Mirrormere, step 3 stage A): the growing switches
   { const ph = panelHash(); if (ph) PANEL.restore(ph); }
-  toast('Mirrormere.', 3600);      // Altars (Mirrormere)
+  // Altars (the journey, Dec 14): the chapter's title card, "Chapter II / Moonlight in the Mere", once each arrival (game/shared/
+  // journey.js; in the tests only with &card, so the earlier tests' pictures stay as they were)
+  if (!QS.has('test') || QS.has('card')) Journey.card('mirrormere'); else toast('Mirrormere.', 3600);
   if (!QS.has('test')) requestAnimationFrame(loop);
   window.__ready = true;
 }

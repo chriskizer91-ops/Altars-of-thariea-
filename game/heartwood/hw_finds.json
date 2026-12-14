@@ -1,0 +1,222 @@
+{
+ "_about": "The Heartwood, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json and Bogmire's bog_finds.json). Every spot is worked out from the places' data (hw_layout.js heartSites: Eleven Altars' own findSites at a third, and the places Landmarks builds there), the land's height and water, never from a model, so the land can be dressed again without moving any of it. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below ('spots'). 'level': the level plan's level for it (docs/catalog/10-level-plan.csv). 'model': Christopher's model shown where it lies (packed by tools/heartwood/slim_items_hw.py); without one only the gold glimmer shows.",
+ "spots": {
+  "_about": "How each named spot is found (Eleven Altars' own spots, chapter/heartwood/index.js finds): hollowTop: high inside the hollow giant, at the top of its updraft (Landmarks.hollowTop); chapelStep: the ruined chapel's broken altar step (the chapel house's middle, S.chapelHouse); shore: the nearest point to the lakeside houses where the green water's shore is 2 to 5 m away (Eleven Altars' own search, W.shoreAt); gateIn: 2 m inside the town gate; trunkBark: beside the cut trunk of the Rite of the Rings (2.2 m east, 1.4 m north); townHouse: the walled town's house nearest its middle.",
+  "hollowTop": {
+   "from": "hollow",
+   "up": "hollowTop"
+  },
+  "chapelStep": {
+   "from": "chapelHouse"
+  },
+  "shore": {
+   "from": "lakeside",
+   "shore": [
+    2,
+    5
+   ],
+   "reach": 90
+  },
+  "gateIn": {
+   "from": "gate",
+   "in": 2
+  },
+  "trunkBark": {
+   "from": "rings",
+   "dx": 2.2,
+   "dz": -1.4
+  },
+  "townHouse": {
+   "from": "townHouse"
+  }
+ },
+ "gear": [
+  {
+   "gear": "acornKnife",
+   "at": "hollowTop",
+   "level": 8,
+   "model": "02-acorn-knife",
+   "say": "High inside the hollow giant, wedged in the old wood: the Acorn Knife. A blade for Io.",
+   "why": "Eleven Altars' own spot (index.js finds: 'High up inside the hollow giant. The wind goes up it like a chimney.'); the catalog: 'Heartwood: inside the hollow giant'."
+  },
+  {
+   "gear": "oakleafRing",
+   "at": "shore",
+   "level": 8,
+   "model": "12-oakleaf-ring",
+   "say": "Hung on a root over the green water: a ring of oak leaves, green as summer.",
+   "why": "Where Eleven Altars' Oakleaf Robe hung (index.js finds: 'By the green lakes, near the lakeside houses'); its line says 'a ring of oak leaves' for 'a robe the colour of oak leaves' (a call he can overrule)."
+  },
+  {
+   "gear": "bellBangle",
+   "at": "chapelStep",
+   "level": 9,
+   "model": "Bell-Bangle",
+   "say": "On the chapel's broken altar step: a band of small bells. They never quite stop ringing. Kore's.",
+   "why": "A PROPOSAL: where Eleven Altars' Chapel Hood lay (set aside by the catalog, its Bellringer moved to the Bell Bangle). The line is Eleven Altars' Chapel Hood line with the bangle's own words from the catalog (a call he can overrule)."
+  }
+ ],
+ "pieces": [
+  {
+   "item": "acornsOakLeaves",
+   "at": "heartwood-camp-1",
+   "level": 8,
+   "why": "the Heartwood's one named altar piece (2-altar-items.csv: 'Acorns and oak leaves'), on the camp altar nearest the start (as Mirrormere's Pearls and Bogmire's Bog myrtle; a proposal)"
+  }
+ ],
+ "lore": {
+  "_about": "Eleven Altars' own three pieces of lore (index.js finds: two leaves and a book), with its own words; they give no XP and teach nothing (as there). Its memory crystal and the Belfry Clapper wait for the Knell (step 4).",
+  "list": [
+   {
+    "id": "leaf-bell",
+    "at": "gateIn",
+    "name": "Coven leaf: \"When the bell rings by itself, leave\"",
+    "say": "A Coven leaf, pinned under a stone in the town gate: \"When the bell rings by itself, leave.\"",
+    "text": "\"When the bell rings by itself, leave.\" A loose page in the First Coven's hand, found in the town gate."
+   },
+   {
+    "id": "leaf-hymn",
+    "at": "trunkBark",
+    "name": "A chapel hymn with no words",
+    "say": "Tucked under the cut trunk's bark: a hymn from the chapel, all notes and no words.",
+    "text": "A page of the chapel's hymns: the notes are all there, and where the words should be, nothing. The singers knew them."
+   },
+   {
+    "id": "book-chronicle",
+    "at": "townHouse",
+    "name": "The Heartwood Chronicle",
+    "say": "The Heartwood Chronicle, dry in a stone chest: the towns, the Long Quiet, the Dimming.",
+    "text": "The towns' own record: the richest years, the trees growing taller every spring, the altar under the chapel tended every night. Then the Long Quiet, when people forgot why. Then the Dimming, and the bell."
+   }
+  ]
+ },
+ "riteGives": {
+  "_about": "The Rite of the Rings gives Rootway only (as Eleven Altars).",
+  "rings": []
+ },
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): Eleven Altars' own Heartwood places, with its own names, reach (metres) and lines (chapter/heartwood/landmarks.js marks). The fallen belfry is inside the ring of the oldest trees: reached by the Rootway (or Vinecall at the arch).",
+  "list": [
+   {
+    "at": "town",
+    "name": "The walled town",
+    "r": 52,
+    "say": "The walled town. Light burns in every window, and nobody is home."
+   },
+   {
+    "at": "gate",
+    "name": "The town gate",
+    "r": 12,
+    "say": "The town gate, half swallowed by a trunk that grew right through it."
+   },
+   {
+    "at": "chapel",
+    "name": "The ruined chapel",
+    "r": 26,
+    "say": "The ruined chapel. Straylight in every window."
+   },
+   {
+    "at": "oak",
+    "name": "The oldest oak",
+    "r": 20,
+    "say": "The oldest oak in the world. Its roots run under the great altar like the ribs of a boat."
+   },
+   {
+    "at": "lakeside",
+    "name": "The lakeside houses",
+    "r": 34,
+    "say": "The lakeside houses, their doorways full of green light off the water."
+   },
+   {
+    "at": "lake",
+    "name": "The green lakes",
+    "r": 40,
+    "say": "The green lakes: four of them, each at its own height, green as moss under the trees."
+   },
+   {
+    "at": "bridge",
+    "name": "The root bridge",
+    "r": 14,
+    "say": "The root bridge: roots grown bank to bank across the green water, smooth from a thousand feet."
+   },
+   {
+    "at": "hollow",
+    "name": "The hollow giant",
+    "r": 14,
+    "say": "The hollow giant. Its heart rotted out long ago, and the wind goes up inside it like a chimney."
+   },
+   {
+    "at": "archFoot",
+    "name": "The high root arch",
+    "r": 16,
+    "say": "The high root arch: two great roots bowed between the oldest trees, a curtain of living vine hung in it."
+   },
+   {
+    "at": "belfry",
+    "name": "The fallen belfry",
+    "r": 34,
+    "inside": true,
+    "say": "The fallen belfry. Its tower lies in pieces across the clearing; the bell hangs in what is left of its timbers."
+   }
+  ]
+ },
+ "lines": {
+  "_about": "Eleven Altars' own lines for the Heartwood, said once (chapter/heartwood/index.js SAY). 'open' and 'open2' when the land opens; 'belfryNear' near the ring of the oldest trees; 'archVine'/'archNoVine' at the high root arch (with or without Vinecall); 'archOpen' when Vinecall opens it; 'inside' inside the ring; 'rite' at the cut trunk; 'rootway' when the rite is solved; 'replay' in the chapel; 'lit' when the great altar is lit. Changed (calls he can overrule): 'archNoVine' says 'on Home Isle' for 'in the home valley' (Home Isle is where Eleven Altars' Alderroot Rite stands here); 'inside' leaves out the Elder Hart, who comes with step 4. 'dive' (the first time the camera goes under a lake, with Reedbreath) is new, in plain words, as Bogmire's: Eleven Altars' Heartwood has no line for going under (a call he can overrule).",
+  "open": "The Heartwood. The trees grew enormous while its altar burned, and the towns did not. The forest closed over them.",
+  "open2": "Far off under the trees, a bell is ringing by itself. With every stroke the corruption spreads a little further.",
+  "belfryNear": "The fallen belfry is closed in by the oldest trees in the world, trunk to trunk. There is one way in: the high root arch.",
+  "archVine": "A curtain of living vine hangs in the high root arch. The old oak's vines might answer a vine: cast Vinecall at its foot.",
+  "archNoVine": "A curtain of living vine hangs in the high root arch, too thick to pass. Vinecall (the Alderroot Rite, on Home Isle) would open it; or the Rite of the Rings, by the chapel, teaches a way under the trees.",
+  "archOpen": "The old oak's vines answer the vine. The curtain in the high root arch draws back.",
+  "inside": "Inside the ring of the oldest trees. The bell hangs in what is left of the belfry's timbers.",
+  "rite": "A great oak cut flat in the chapel yard. The years in it have slid out of order.",
+  "rootway": "Rootway: the old trees' roots are linked under the forest. Step into one's roots, come up out of another. The Rootway trees glow now.",
+  "replay": "The straylight in the chapel remembers: the great bell poured in the yard, hooded figures hauling it up into the belfry, its first stroke.",
+  "lit": "By the ruined chapel, among the oldest oak's roots, the Heartwood's great altar burns again. The curse lets go of the forest.",
+  "carried": "You carry Featherfoot from Bogmire Fen, and Reedbreath from Mirrormere.",
+  "dive": "Under the green water: the light comes down moss-green, and the lake bed is below. Reedbreath keeps you breathing."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=8 or ?level=9 on the page address, or the test panel): which carried pieces the quickly set altar gets, and at which camp altar. Level 8 holds 10: the arriving altar's nine and the Acorns and oak leaves; level 9 holds 11: those and the Toad skull.",
+  "8": {
+   "at": "heartwood-camp-1",
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls",
+    "heronSkull",
+    "bogMyrtle",
+    "acornsOakLeaves"
+   ]
+  },
+  "9": {
+   "at": "heartwood-camp-1",
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls",
+    "heronSkull",
+    "bogMyrtle",
+    "acornsOakLeaves",
+    "toadSkull"
+   ]
+  }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL): the next land in the level plan is Northwood (level 10). On Eleven Altars' map of Aethermoor its middle (atlas 1180, 676) lies 352 px west and 820 px north of the Heartwood's (1532, 1496), a bearing of 337 degrees from north. So once the great altar is lit the wall of trunks eases that way. 'bearing': degrees from north, clockwise, seen from the great altar; 'half': how many degrees either side the eased edge reaches; 'leaveAt': metres past the wall's line where going out ends the build (the end card); 'calm', 'before', 'after': the edge's look (Mirrormere's and Bogmire's numbers).",
+  "bearing": 337,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

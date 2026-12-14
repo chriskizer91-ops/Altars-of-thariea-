@@ -1,0 +1,216 @@
+{
+ "_about": "Bogmire Fen, step 3 (Dec 14, 2026): what Bogmire Fen adds to the shared rules tables (game/shared/rules/items.json, gear.json, abilities.json, recipes.json), laid over them AFTER Mirrormere's own (game/mirrormere/mere_tables.json: the witches carry Mirrormere's pieces, gear and Reedbreath into the fen) when Bogmire's page is built (tools/bogmire/rules_plugin.mjs). The shared files and Mirrormere's are not changed. Everything is from the catalog (docs/catalog/1-gear.csv, 2-altar-items.csv, 3-spells.csv, 10-level-plan.csv, 11-what-teaches-what.csv, 12-gear-by-level.csv) and Eleven Altars' own Bogmire chapter (chapter/bogmire/index.js: the finds' words; fieldspells.js and rites.js: Featherfoot). Level 6: Bog Oak Knife (Io's blade, teaches Moth Feint), Eel-Skin Cord (bangle, both, teaches Steady Hands), Foxfire Lure (Kore). Level 7: Bellmaker's Sickle (Kore's blade, teaches Attack Taunt and Heal Taunt), Thornwood Staff (Io, the blade slot, teaches Thornwake), Toad skull (teaches Root Ward), Featherweight. Numbers the catalog does not give (blade attacks, spell powers, the passives' effects in the rules' words) are PROPOSALS, marked '_power' or '_numbers', each a call Christopher can overrule. Foxfire Lure and Featherweight are in the table but NOTHING teaches them yet: the catalog says 'NEEDS A PIECE' (no named Bogmire altar piece of the crystal or the jar group exists) and no name may be invented, so they wait for his piece (a question in docs/bogmire/REPORT.md). Models: the Bog Oak Knife and the Eel-Skin Cord are his own (assets/3d/items-01-17/01-Worn-pieces); the Bellmaker's Sickle and the Thornwood Staff his Cast of Five models (assets/3d/items/weapons in that repo, read only); the three Bogmire altar pieces (toad skull, bog myrtle, rush-lights) have no pictures yet (9-pictures-needed.csv) and are shown with Eleven Altars' own altar-kit looks for them (props/altar-looks/looks.js: look_toadskull, look_bogmyrtle, look_rushlight) as STAND-INS until his pictures.",
+ "items": {
+  "toadSkull": {
+   "name": "Toad skull",
+   "kind": "skull",
+   "teaches": [
+    "rootWard"
+   ],
+   "land": "Bogmire Fen",
+   "model": {
+    "ea": "look_toadskull"
+   },
+   "standIn": "Eleven Altars' 'Toad skull (Bogmire Fen)' (props/altar-looks/looks.js), until Christopher's picture",
+   "_kind": "A skull (the catalog's 'Skull: resolve +2', the finer piece of its group), as Mirrormere's Heron skull. A call Christopher can overrule."
+  },
+  "bogMyrtle": {
+   "name": "Bog myrtle",
+   "kind": "herb",
+   "teaches": [],
+   "land": "Bogmire Fen",
+   "model": {
+    "ea": "look_bogmyrtle"
+   },
+   "standIn": "Eleven Altars' 'Bog myrtle (Bogmire Fen)' (props/altar-looks/looks.js), until Christopher's picture",
+   "_teaches": "Nothing (docs/catalog/13-balance-notes.csv: one of the ten named pieces that teach nothing in the plan; it still gives its group's strength)."
+  },
+  "rushLights": {
+   "name": "Rush-lights",
+   "kind": "candle",
+   "count": 3,
+   "teaches": [],
+   "land": "Bogmire Fen",
+   "model": {
+    "ea": "look_rushlight"
+   },
+   "groundModel": {
+    "ea": "look_rushlight"
+   },
+   "cluster": 3,
+   "standIn": "Eleven Altars' 'Rush-light (Bogmire Fen)' (props/altar-looks/looks.js), three to a cluster, until Christopher's picture",
+   "_count": "The catalog's candles of Bogmire Fen (2-altar-items.csv: 'Rush-lights', Candles). A cluster of 3 (his rule: clusters of 2 or 3 from level 4). Given by the Rite of the Rush-Lights (bog_finds.json riteGives), as Home Isle's Weaver's Rite gives its basket. Calls Christopher can overrule."
+  }
+ },
+ "gear": {
+  "bogOakKnife": {
+   "name": "Bog Oak Knife",
+   "slot": "blade",
+   "for": "io",
+   "attack": 15,
+   "abilities": [
+    "mothFeint"
+   ],
+   "offering": {
+    "magic": 1
+   },
+   "text": "A knife of bog oak, black and hard as iron.",
+   "model": {
+    "glb": "01-bog-oak-knife"
+   },
+   "_numbers": "attack 15: a PROPOSAL (the catalog gives none). Between Mirrormere's Heron-Bill Knife (13, level 4) and its Tide Crescent (17, woven at level 5); the Ossuary Scythe is 15."
+  },
+  "eelSkinCord": {
+   "name": "Eel-Skin Cord",
+   "slot": "bangle",
+   "abilities": [
+    "steadyHands"
+   ],
+   "text": "An eel's shed skin, dried into a cord.",
+   "model": {
+    "glb": "07-eel-skin-cord"
+   },
+   "_numbers": "No strength numbers in the catalog (as Mirrormere's Reed Necklace): it only teaches."
+  },
+  "bellmakersSickle": {
+   "name": "Bellmaker's Sickle",
+   "slot": "blade",
+   "for": "kore",
+   "attack": 18,
+   "abilities": [
+    "attackTaunt",
+    "healTaunt"
+   ],
+   "offering": {
+    "strength": 1
+   },
+   "text": "",
+   "model": {
+    "glb": "Bellmakers-Sickle"
+   },
+   "_numbers": "attack 18: a PROPOSAL (level 7, one past the Tide Crescent's 17). Its Cast of Five spells (Pratfall, Doom Rattle) have no rules; the catalog's balance pass gives it Attack Taunt and Heal Taunt (11-what-teaches-what.csv, with his open question 10: do Kore's taunts stay? Suggested for staged boss fights only). They are in the table; nothing casts them in the world (step 4's fights)."
+  },
+  "thornwoodStaff": {
+   "name": "Thornwood Staff",
+   "slot": "blade",
+   "for": "io",
+   "attack": 18,
+   "abilities": [
+    "thornwake"
+   ],
+   "offering": {
+    "magic": 1
+   },
+   "text": "",
+   "model": {
+    "glb": "Thornwood-Staff"
+   },
+   "_numbers": "attack 18: a PROPOSAL. A staff in the blade slot (12-gear-by-level.csv; his words: Io gets staffs and knives). Its Cast of Five spells (Cleanse, Regrow) have no rules; the balance pass gives it Thornwake."
+  }
+ },
+ "abilities": {
+  "mothFeint": {
+   "name": "Moth Feint",
+   "kind": "blade",
+   "mult": 1.6,
+   "learn": {
+    "io": 90
+   },
+   "text": "A step back and a cut as the foe follows.",
+   "_power": "mult 1.6 a PROPOSAL: between Crescent Cut (1.5) and Reaping Arc (1.7). Learn 90 is the catalog's suggestion."
+  },
+  "steadyHands": {
+   "name": "Steady Hands",
+   "kind": "passive",
+   "cost": 3,
+   "effect": {
+    "castMove": 100
+   },
+   "learn": {
+    "io": 90,
+    "kore": 90
+   },
+   "text": "Full speed while casting.",
+   "_power": "The catalog's: a passive of 3 flames, full speed while casting. 'castMove' 100 (per cent of her speed kept while casting) is the rule's word for it; nothing in the world reads it until step 4's fights."
+  },
+  "foxfireLure": {
+   "name": "Foxfire Lure",
+   "kind": "spell",
+   "element": "Ember",
+   "power": 12,
+   "learn": {
+    "kore": 90
+   },
+   "text": "A small flame that follows one foe and burns it.",
+   "_power": "power 12 a PROPOSAL (Crescent Blades 11, Undertow 10). NOTHING TEACHES IT YET: the catalog says 'NEEDS A PIECE' (a crystal of Bogmire Fen). Eleven Altars' Lamp-Hook Charm taught it, dropped by the Lantern Choir; that charm is set aside (1-gear.csv). A question for Christopher."
+  },
+  "attackTaunt": {
+   "name": "Attack Taunt",
+   "kind": "taunt",
+   "learn": {
+    "kore": 100
+   },
+   "text": "A blow, then she catches the next three blows aimed at the party.",
+   "_open": "Coven of the Moon Faire's move. His open question 10 (docs/catalog/8-open-questions.csv): do Kore's taunts stay? Suggested for staged boss fights only. Not cast in the world."
+  },
+  "healTaunt": {
+   "name": "Heal Taunt",
+   "kind": "taunt",
+   "learn": {
+    "kore": 100
+   },
+   "text": "Heals herself, then catches the next three blows.",
+   "_open": "As Attack Taunt."
+  },
+  "featherweight": {
+   "name": "Featherweight",
+   "kind": "passive",
+   "cost": 2,
+   "effect": {
+    "fallLight": 0
+   },
+   "learn": {
+    "io": 100,
+    "kore": 100
+   },
+   "text": "No light lost from falls.",
+   "_power": "The catalog's: a passive of 2 flames. NOTHING TEACHES IT YET: the catalog says 'NEEDS A PIECE' (a jar or vessel of Bogmire Fen). Eleven Altars' Rush Hat taught it, at the bell buoy; the hat is set aside (1-gear.csv). A question for Christopher."
+  },
+  "rootWard": {
+   "name": "Root Ward",
+   "kind": "passive",
+   "cost": 4,
+   "effect": {
+    "resist": [
+     "Root"
+    ]
+   },
+   "learn": {
+    "io": 100,
+    "kore": 100
+   },
+   "text": "Resists Root."
+  },
+  "thornwake": {
+   "name": "Thornwake",
+   "kind": "spell",
+   "element": "Root",
+   "power": 13,
+   "learn": {
+    "io": 100
+   },
+   "text": "Roots burst up round the foe and hold it.",
+   "_power": "power 13 and the element Root: PROPOSALS (the catalog gives neither; its words are roots that hold). Coven of the Moon Faire animates it on the detailed witch."
+  },
+  "featherfoot": {
+   "name": "Featherfoot",
+   "kind": "field",
+   "field": "featherfoot",
+   "rite": "rushlights",
+   "learn": {},
+   "text": "For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.",
+   "_from": "Eleven Altars' own (rites.js SPELLS.featherfoot, fieldspells.js featherfoot: 40 seconds, 50 to gather), taught by the Rite of the Rush-Lights."
+  }
+ },
+ "recipes": {}
+}

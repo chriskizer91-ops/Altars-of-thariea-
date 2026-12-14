@@ -1,0 +1,432 @@
+{
+ "_about": "The Heartisle, steps 1 to 3 (Dec 14, 2026): the lessons. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/heartisle/heart_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), written exactly as Mirrormere's mirrormere/mere_lessons.json (read its _about for every key). Two kinds: 'from' (a Home Isle lesson, its words taken from Home Isle's lessons.json when the page is built) and the Heartisle's own (ids 'heart:'). A lesson with 'known' set to a Mirrormere lesson is not taught again to a player who did it on Mirrormere in this browser (heart_lessons.js reads Mirrormere's save as well as Home Isle's). Every sentence marked NEW in '_words' is a PROPOSAL. Step 4's lessons (the creatures, the Wraiths, the last gate, the Cold Heart, the ending) are not here.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "heart:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:starSet",
+   "oldSave": "st:anyHeartSet",
+   "_words": "steps 0 and 4 are new, from Mirrormere's mere:arrive with the star in place of the Pearls (a PROPOSAL); steps 1, 2, 3, 5, 6, 7 are Mirrormere's own sentences",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:starHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:starPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:starPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap the ten-pointed gold star to put it on your altar (if the altar is full, take a piece off first).",
+     "point": "#gv [data-id=tenPointedStar]",
+     "done": "st:starPlanned"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:starSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:heart:arrive",
+   "needs": "heart:arrive",
+   "oldSave": "st:anyHeartSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "id": "heart:lastLevel",
+   "title": "The last level",
+   "trigger": "ev:barStop|after:learning",
+   "needs": "learning",
+   "oldSave": "st:anyHeartSet",
+   "_words": "new (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "Level 20 is the last level: from here, XP goes to learning spells at your altar.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "heart:current",
+   "title": "The current round the island",
+   "trigger": "ev:windEdge",
+   "oldSave": "st:greatLit",
+   "_words": "new (a PROPOSAL), after Mirrormere's mere:wind",
+   "steps": [
+    {
+     "say": "A strong current round the island holds the witches to the Heartisle.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "id": "heart:swim",
+   "title": "Swimming",
+   "trigger": "st:swimming",
+   "known": "mere:swim",
+   "oldSave": "st:anyHeartSet",
+   "_words": "Mirrormere's mere:swim, unchanged",
+   "steps": [
+    {
+     "say": "In deep water she swims, and {other} swims along with her.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "heart:moonstep",
+   "title": "Moonstep on the sea",
+   "trigger": "ev:moonstepOnLake",
+   "known": "mere:moonstep",
+   "oldSave": "cast:moonstep",
+   "_words": "Mirrormere's mere:moonstep sentence, unchanged; the title says the sea",
+   "steps": [
+    {
+     "say": "Moonstep lasts 22 seconds, then she swims; it bears only her, so {other} swims after.",
+     "done": "ok|ev:moonstepEnd"
+    }
+   ]
+  },
+  {
+   "id": "heart:keep",
+   "title": "Hearthstone Keep",
+   "trigger": "ev:keepNear",
+   "oldSave": "st:greatLit",
+   "_words": "new (a PROPOSAL); the ten towers and the greatest altar are Eleven Altars' lore (3-places.md)",
+   "steps": [
+    {
+     "say": "Hearthstone Keep: ten towers round a great hall, and the greatest altar in its middle. Walk up the road to its gate.",
+     "point": "w:gate",
+     "travel": true,
+     "done": "ok|st:inKeep"
+    }
+   ]
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "heart:stillToDo",
+   "title": "What the greatest altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "_words": "step 0 is Mirrormere's mere:stillToDo; step 1 is new (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of Ten Roots: light the ten towers round the keep, one at each tower's foot.",
+     "point": "w:tower",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:heart:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "from": "rite:starfold",
+   "trigger": "ev:pick:starfold",
+   "oldSave": "cast:starfold"
+  },
+  {
+   "id": "heart:tower",
+   "title": "Lighting a tower",
+   "trigger": "ev:towerPrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "st:anyTowerLit",
+   "_words": "new (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "Each tower you light sends its beam in toward the star over the great hall. Light all ten, in any order.",
+     "done": "ok|ev:towerLit"
+    },
+    {
+     "say": "Tap Light the tower.",
+     "point": "#gAct",
+     "where": "nearTower",
+     "done": "ev:towerLit"
+    }
+   ]
+  },
+  {
+   "id": "heart:riteDone",
+   "title": "The Rite of Ten Roots",
+   "trigger": "ev:rite:tenroots",
+   "oldSave": "st:riteDone",
+   "_words": "new (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "The ten beams meet on the star: the rite is done. Go back to the greatest altar.",
+     "point": "w:great",
+     "done": "ok|st:nearGreat"
+    }
+   ]
+  },
+  {
+   "id": "heart:bridge",
+   "title": "Kore's bridge of thread",
+   "trigger": "ev:pick:threadbridge",
+   "known": "mere:bridge",
+   "oldSave": "cast:threadbridge",
+   "_words": "Mirrormere's mere:bridge, unchanged",
+   "steps": [
+    {
+     "say": "On flat ground, tap Cast: a bridge spins out ahead of her.",
+     "point": "#bCast",
+     "done": "ev:cast:threadbridge"
+    },
+    {
+     "say": "Walk onto the bridge.",
+     "point": "w:bridge",
+     "done": "st:onBridge",
+     "back": {
+      "if": "st:noBridge",
+      "to": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "heart:reedbreath",
+   "title": "Reedbreath in the sea",
+   "trigger": "ev:pick:reedbreath",
+   "known": "mere:reedbreath",
+   "oldSave": "cast:reedbreath",
+   "_words": "Mirrormere's mere:reedbreath steps 1 and 2, with 'the sea bed' for 'the lake bed' (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "Swim out over deep water first: cast it there, not on the shore.",
+     "point": "w:deep",
+     "travel": true,
+     "done": "st:overDeep|ev:cast:reedbreath"
+    },
+    {
+     "say": "Now tap Cast: she sinks to the sea bed, and {other} with her.",
+     "point": "#bCast",
+     "where": "overDeep",
+     "done": "ev:cast:reedbreath"
+    }
+   ]
+  },
+  {
+   "id": "heart:reedLand",
+   "title": "Reedbreath on the shore",
+   "trigger": "ev:reedbreathOnLand",
+   "cut": true,
+   "known": "mere:reedLand",
+   "oldSave": "cast:reedbreath",
+   "_words": "Mirrormere's mere:reedLand, unchanged",
+   "steps": [
+    {
+     "say": "Reedbreath's breath runs from the moment it is cast: cast it out over deep water, not on the shore.",
+     "done": "ok|ev:sink"
+    }
+   ]
+  },
+  {
+   "id": "heart:dive",
+   "title": "Under the water",
+   "trigger": "ev:bed",
+   "under": true,
+   "known": "mere:dive",
+   "oldSave": "cast:reedbreath",
+   "_words": "Mirrormere's mere:dive, with 'the sea bed' for 'the lake bed' (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "She has 40 seconds of breath: walk the sea bed.",
+     "done": "ev:moved|ev:breathEnd|ev:surfaced"
+    },
+    {
+     "say": "Hold Jump to rise; let go to sink again.",
+     "point": "#bJump",
+     "done": "ev:jump|ev:breathEnd|ev:surfaced"
+    },
+    {
+     "say": "When her breath runs out, up she comes; Reedbreath gathers again for the next dive.",
+     "where": "notUnder",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "heart:stair",
+   "title": "The stair under the keep",
+   "trigger": "ev:stairNear",
+   "oldSave": "st:roomSeen",
+   "_words": "new (a PROPOSAL); the room under the keep is Eleven Altars' lore, the stair down to it is a call Christopher can overrule",
+   "steps": [
+    {
+     "say": "A stair goes down here, under the keep: tap Go down the stair.",
+     "point": "#gAct",
+     "where": "nearStair",
+     "done": "ev:roomDown|ok"
+    }
+   ]
+  },
+  {
+   "id": "heart:room",
+   "title": "The room under the keep",
+   "trigger": "ev:roomDown",
+   "oldSave": "st:roomSeen",
+   "_words": "new (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "The island's great root comes down through this room. The stair by the wall takes you back up.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "heart:heartfire",
+   "title": "Heartfire Cut",
+   "trigger": "ev:pick:heartfireCut",
+   "oldSave": "cast:heartfireCut",
+   "_words": "new (a PROPOSAL), after the catalog's line for Heartfire Cut; step 1 follows Mirrormere's mere:fullForm step 1",
+   "steps": [
+    {
+     "say": "Heartfire Cut is the First Crescent's: a cut of fire that also gives both witches a little light.",
+     "done": "ok|ev:cast:heartfireCut"
+    },
+    {
+     "say": "Heartfire Cut is Io's: tap the Kore button to play as Io.",
+     "point": "#bSwap",
+     "done": "st:isIo",
+     "skipIf": "st:isIo"
+    },
+    {
+     "say": "Tap Cast.",
+     "point": "#bCast",
+     "done": "ev:cast:heartfireCut"
+    }
+   ]
+  },
+  {
+   "id": "heart:scythe",
+   "title": "The Hollow Scythe",
+   "trigger": "st:scytheHeld",
+   "oldSave": "st:scytheHeld",
+   "_words": "new (a PROPOSAL); Final Bow is Witching Hour only, by the catalog",
+   "steps": [
+    {
+     "say": "The Hollow Scythe is Kore's. Its Final Bow can only be cast in the Witching Hour, which comes with the fights.",
+     "done": "ok"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "when": "2026-12-14T19:34:45.430Z",
+ "checks": [
+  {
+   "name": "Home Isle's carried save: the Blight Wraith beaten on Medium sets the cap to Medium",
+   "pass": true,
+   "got": {
+    "home-isle": "medium"
+   },
+   "want": {
+    "home-isle": "medium"
+   }
+  },
+  {
+   "name": "on Home Isle's own page, leaving keeps the carried save for Mirrormere and does not open a land (the ship's card shows)",
+   "pass": true,
+   "got": false,
+   "want": false
+  },
+  {
+   "name": "Mirrormere's page reads it back from storage",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "the lands done now name Home Isle",
+   "pass": true,
+   "got": [
+    "home-isle"
+   ],
+   "want": [
+    "home-isle"
+   ]
+  },
+  {
+   "name": "another land does not read it (it was meant for Mirrormere)",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "arriving from it under Mirrormere's tables gives the same state as the baked arrival: level 4, 436 XP, the same altar",
+   "pass": true,
+   "got": [
+    4,
+    436
+   ],
+   "want": [
+    4,
+    436
+   ]
+  },
+  {
+   "name": "the replayed Home Isle run (arrive.mjs) ends where mere_arrive.json says",
+   "pass": true,
+   "got": [
+    4,
+    436
+   ],
+   "want": [
+    4,
+    436
+   ]
+  },
+  {
+   "name": "in the whole game, the next land opens and reads the same carried save from the address alone (no storage)",
+   "pass": true,
+   "got": [
+    true,
+    "mirrormere"
+   ],
+   "want": [
+    true,
+    "mirrormere"
+   ]
+  },
+  {
+   "name": "beaten on Medium at Home Isle: the False Moon may be Easy or Medium, not Hard or Crazy",
+   "pass": true,
+   "got": [
+    "easy:true",
+    "medium:true",
+    "hard:false",
+    "crazy:false"
+   ],
+   "want": "easy,medium"
+  },
+  {
+   "name": "with nothing carried (the baked arrival), all four settings are open",
+   "pass": true,
+   "got": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": "all"
+  },
+  {
+   "name": "a save knows its trip: the same carried save gives the same fingerprint, another trip a different one",
+   "pass": true,
+   "got": [
+    "1afr1x0.1772",
+    "lqoy8k.1770"
+   ],
+   "want": "same, then different"
+  },
+  {
+   "name": "Bogmire Fen reads what Mirrormere carried: its rules, both gate bosses' settings, the cap now Easy, both lands done",
+   "pass": true,
+   "got": [
+    "easy",
+    {
+     "home-isle": "medium",
+     "mirrormere": "easy"
+    },
+    [
+     "home-isle",
+     "mirrormere"
+    ]
+   ],
+   "want": [
+    "easy"
+   ]
+  },
+  {
+   "name": "Mirrormere no longer reads a carried save once they have gone on (it was for Bogmire)",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "beating a later boss on a harder setting never raises the cap (it was picked within it anyway)",
+   "pass": true,
+   "got": "easy",
+   "want": "easy"
+  }
+ ]
+}

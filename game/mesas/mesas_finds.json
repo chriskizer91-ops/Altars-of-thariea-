@@ -1,0 +1,88 @@
+{
+ "_about": "The Red Mesas, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json). Every spot is worked out from the places' data (mesas_layout.js placeSpots: the temple, the stones, the slot canyon, the dry falls, the cliff dwellings) and the land's height, never from a model. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below ('spots'). 'level': the level plan's level for it (docs/catalog/10-level-plan.csv). Eleven Altars has no chapter for the mesas, so none of these has a spot of its own there: every placing is a PROPOSAL (a call Christopher can overrule). The level plan's gear for the mesas is the Sun-Bronze Knife (level 16); the land's two altar pieces are the Turquoise (it teaches level 16's Brass Flare and Hollowmark) and the Cattle skull (level 17's Fate's Thread and Moon Ward). The lore's other gear for the mesas (Wide Sun Hat, Canyon Robe, Turquoise Bangle, Clay Whistle) is not in the level plan and is left out.",
+ "spots": {
+  "_about": "templeIn: inside the sun temple's ring of columns, 5.6 m out from its middle (between the great altar's dais and the columns), on the side of the fallen seventh column, on the platform. dwellingNear: in the cliff dwelling nearest the start, on its floor (the dwelling is made solid: mesas_marks.js dwellings). slotEnd: at the blind end of the slot canyon, 4 m short of where it closes. fallsFoot: in the dry plunge basin at the foot of the dry falls.",
+  "templeIn": {
+   "from": "temple",
+   "out": 5.6
+  },
+  "dwellingNear": {
+   "from": "dwelling"
+  },
+  "slotEnd": {
+   "from": "slot",
+   "back": 4
+  },
+  "fallsFoot": {
+   "from": "fallsFoot"
+  }
+ },
+ "gear": [
+  {
+   "gear": "sunBronzeKnife",
+   "at": "templeIn",
+   "level": 16,
+   "why": "the catalog's text: 'A bronze crescent from the sun temple'; so it lies in the temple, by the fallen column (a proposal)"
+  }
+ ],
+ "pieces": [
+  {
+   "item": "turquoise",
+   "at": "mesas-camp-1",
+   "level": 16,
+   "why": "the piece that waits for this land at level 16, on the camp altar nearest the start (as Mirrormere's Pearls; a proposal)"
+  },
+  {
+   "item": "cattleSkull",
+   "at": "dwellingNear",
+   "level": 17,
+   "why": "in the cliff dwelling nearest the start, left when the dwellers went (the lore: 'the nights turned bitter cold, the dwellers left'); reached by Moonleap and gliding, or by Stonesong once the rite is done (a proposal)"
+  }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): the Red Mesas' landmarks in Eleven Altars' lore (3-places.md), with their reach in metres (mesas_layout.js placesToFind; a cliff dwelling counts only when a witch is up at it, measured in three dimensions). Their lines are new here (Eleven Altars has none for the mesas): each says only what the lore says of the place (calls Christopher can overrule).",
+  "say": {
+   "temple": "The sun temple. Its great bronze sun disc is gone, and the columns stand round an altar gone dark.",
+   "stones": "Three singing stones on the rim, carved with rings of turquoise. The canyon below waits to answer.",
+   "slot": "The slot canyon: a crack in the red rock so narrow the sky is a thin line overhead.",
+   "falls": "The dry falls. Water once poured over this lip; now only the wind does.",
+   "dwelling": "A cliff dwelling in the canyon wall, empty since the nights turned bitter cold."
+  }
+ },
+ "lines": {
+  "_about": "Said once each.",
+  "templeNear": "On the highest mesa: the sun temple, and the great altar dark in its middle.",
+  "stonesHint": "Sing three notes so that the canyon's echo answers with the song carved on the dais."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=17 on the page address, or the test panel): which carried pieces the quickly set altar gets, and at which camp altar. Level 17 holds 19 pieces; the witches carry 14 by then: the arriving altar's 12, the Turquoise and the Cattle skull.",
+  "17": {
+   "at": "mesas-camp-1",
+   "pieces": [
+    "heronSkull",
+    "lilacBlossom",
+    "basketOfYarn",
+    "potionBottle",
+    "moonstones",
+    "briarCrowns",
+    "brassCrescents",
+    "galaxyPot",
+    "splinteredShards",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "turquoise",
+    "cattleSkull"
+   ]
+  }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL): the next land in the level plan is the Glass Desert (levels 18 to 20). On Eleven Altars' map of Aethermoor its caravan town (atlas about 3560, 2108; 3-places.md) lies 340 px west and 580 px south of the mesas' middle (3900, 1528), a bearing of 210 degrees from north. So once the great altar is lit the wind eases on the canyon walls that way. 'bearing': degrees from north, clockwise, seen from the great altar; 'half': how many degrees either side the eased wall reaches; 'leaveAt': metres past the wind's line where going out ends the visit (the end card); 'calm', 'before', 'after': the plants round there, as Mirrormere's.",
+  "bearing": 210,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

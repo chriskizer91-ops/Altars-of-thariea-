@@ -1,0 +1,335 @@
+{
+ "_about": "The Stormwall, step 3 (Dec 14, 2026): the lessons on the Stormwall, in Mirrormere's format (game/mirrormere/mere_lessons.json's _about says every key), run by game/stormwall/storm_lessons.js on Mirrormere's runner (itself Home Isle's, unchanged). Christopher (Dec 10): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Home Isle's lessons that carry across are brought in word for word ('from'); a player who did them on Home Isle in this browser is not taught them again. The Stormwall's own lessons (ids starting 'storm:') teach what is new here, one sentence a step: every sentence in them is NEW, a PROPOSAL, except where '_words' says it is Home Isle's or Mirrormere's.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "storm:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:lanternSet",
+   "oldSave": "st:anyStormSet",
+   "_words": "Mirrormere's mere:arrive, with the lantern of sea glass in place of the Pearls",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:lanternHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:lanternPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:lanternPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "The lantern of sea glass is a cluster of candles: tap it to put it on your altar.",
+     "point": "#gv [data-id=seaGlassLantern]",
+     "done": "st:lanternPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:lanternSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:storm:arrive",
+   "needs": "storm:arrive",
+   "oldSave": "st:anyStormSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "id": "storm:causeway",
+   "title": "The broken causeway",
+   "trigger": "st:nearGap",
+   "oldSave": "rite:lampRoom|level14",
+   "steps": [
+    {
+     "say": "The causeway is broken near the lighthouse: the gap is shallow at low tide, so wade across.",
+     "done": "ok|st:pastGap"
+    }
+   ]
+  },
+  {
+   "id": "storm:thistledown",
+   "title": "Thistledown",
+   "trigger": "ev:glide",
+   "needs": "storm:arrive",
+   "oldSave": "st:leftOnce|level14|rite:lampRoom",
+   "steps": [
+    {
+     "say": "Thistledown carries you: her glide sinks slowly and goes far here. Hold Jump in the air to glide.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "storm:lamp",
+   "title": "The lamp room",
+   "trigger": "ev:lighthouseSeen",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:lampRoom",
+   "steps": [
+    {
+     "say": "The lighthouse has no stair: its lamp room is on the roof. Glide down onto it from the cliffs.",
+     "point": "w:roof",
+     "done": "ok|st:onRoof"
+    }
+   ]
+  },
+  {
+   "id": "storm:rite",
+   "title": "The Rite of the Lamp Room",
+   "trigger": "ev:lampPrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:lampRoom",
+   "steps": [
+    {
+     "say": "In this rite each Turn button turns one prism: send the beam through all four and out to sea.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearRite",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "storm:ivyhold",
+   "title": "Ivyhold",
+   "trigger": "ev:rite:lampRoom",
+   "oldSave": "rite:lampRoom",
+   "steps": [
+    {
+     "say": "Ivyhold is yours, both of you, for good: it is always on, nothing to cast.",
+     "done": "ok"
+    },
+    {
+     "say": "Walk into a sheer rock face and keep going: she climbs. Let go to drop.",
+     "done": "ok|ev:climb"
+    }
+   ]
+  },
+  {
+   "id": "storm:stack",
+   "title": "The sea stack",
+   "trigger": "ev:stackFoot",
+   "doneIf": "st:onStack",
+   "oldSave": "told:great",
+   "steps": [
+    {
+     "say": "The great altar stands on the sea stack: climb it with Ivyhold, or leap across the broken arch from the cliff.",
+     "point": "w:great",
+     "done": "ok|st:onStack"
+    }
+   ]
+  },
+  {
+   "id": "storm:ledge",
+   "title": "The puffin ledge",
+   "trigger": "ev:ledgeSeen",
+   "oldSave": "st:ledgeTaken",
+   "steps": [
+    {
+     "say": "Something waits on the puffin ledge below: glide down onto it.",
+     "point": "w:ledge",
+     "done": "ok|st:onLedge"
+    }
+   ]
+  },
+  {
+   "id": "storm:skylark",
+   "title": "Skylark",
+   "trigger": "st:skylarkOn",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "Skylark is lit: she glides a third faster.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level",
+   "oldSave": "level14"
+  },
+  {
+   "id": "storm:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "oldSave": "level14",
+   "steps": [
+    {
+     "say": "On the Stormwall the bar stops at level 14: light the great altar to grow, and it asks for the Rite of the Lamp Room.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "storm:wind",
+   "title": "The wind at the edge",
+   "trigger": "ev:windEdge",
+   "oldSave": "st:greatLit",
+   "steps": [
+    {
+     "say": "A strong wind off the sea holds the witches on this coast until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "storm:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of the Lamp Room waits on the lighthouse roof.",
+     "point": "w:roof",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:storm:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "id": "storm:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "oldSave": "st:greatLit",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The wind has eased at the border to the north-west, toward Frostcrown Peaks: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "storm:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "The wind has eased here: walk on over the border to leave the Stormwall.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

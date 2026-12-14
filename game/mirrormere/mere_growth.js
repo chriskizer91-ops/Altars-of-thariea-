@@ -41,6 +41,8 @@ import { candleGroup, tickCandles, setLit as candleLit } from '../shared/candles
 import * as A from '../shared/altar_rules.js';
 import { makeGrowthUI } from '../shared/growth_ui.js';
 import { BOSSES } from '../shared/boss_rules.js';
+import { Journey } from '../shared/journey.js';
+import { tripOf } from './mere_trip.js';      // (the journey, Dec 14: arriving from Home Isle, leaving for Bogmire Fen)
 import { fixNormals } from './mere_marks.js';
 import FINDS from './mere_finds.json';
 import ARRIVE from './mere_arrive.json';
@@ -124,15 +126,36 @@ export class MereGrowth {
     });
     // ---- what was kept from last time, or arriving, or the test switches
     this.storage();
+    // the journey (Dec 14): what the witches carry from Home Isle (game/shared/journey.js), when they came by Noi's ship.
+    // A save of this land from the same trip is kept; a new trip (they left Home Isle again) starts Mirrormere again from
+    // what they carry now. With nothing carried, the baked arrival (mere_arrive.json), as before.
+    const carried = TESTING ? null : Journey.read(LAND);
     if (QS.has('fresh')) this.forget();
-    if (TESTING || QS.has('fresh') || !this.load()) this.arrive();
+    else if (carried && this.savedTrip() !== tripOf(carried)) { this.forget(); this.newTrip = true; }
+    if (TESTING || QS.has('fresh') || !this.load()) this.arrive(carried);
     this.testSwitches();
   }
   // ---------------------------------------------------------------- arriving (mere_arrive.json)
-  arrive() {
-    const r = A.load(ARRIVE.save); this.st = r.st; this.arriveProblems = r.problems; this.arrived = { level: this.st.level, xp: this.st.xp };
-    this.events.push({ t: 0, what: 'arrived', level: this.st.level, xp: this.st.xp });
+  arrive(carried = null) {
+    const by = carried && carried.rules ? 'journey' : 'baked';
+    const r = A.load(by === 'journey' ? carried.rules : ARRIVE.save); this.st = r.st; this.arriveProblems = r.problems; this.arrived = { level: this.st.level, xp: this.st.xp, by };
+    // what travels on with them besides the rules: the settings gate bosses were beaten at (the cap), the lands done, minutes
+    this.journey = { beaten: { ...((carried && carried.beaten) || {}) }, lowest: carried && carried.lowest, lands: [...((carried && carried.lands) || ['home-isle'])], t: (carried && carried.t) || 0, told: { ...((carried && carried.told) || {}) } };
+    if (!this.journey.lowest) delete this.journey.lowest;
+    this.trip = carried ? tripOf(carried) : null;
+    this.events.push({ t: 0, what: 'arrived', level: this.st.level, xp: this.st.xp, by });
   }
+  // the save's trip (which Noi's-ship arrival it started from), read without loading it
+  savedTrip() { try { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return o && o.v === 1 ? (o.trip || null) : undefined; } catch (_) { return undefined; } }
+  // what the witches carry on to Bogmire Fen (game/shared/journey.js): the rules save, the False Moon's setting, the time
+  carriedOut() {
+    const J = this.journey || {};
+    let c = { ...J, rules: A.save(this.st), beaten: { ...(J.beaten || {}) }, lands: [...(J.lands || [])], t: Math.round(((J.t || 0) + this.played / 60) * 10) / 10, from: LAND };
+    if (this.bosses && this.bosses.falseMoon) c = Journey.beat(c, LAND, this.bosses.falseMoon);
+    return c;
+  }
+  // the settings earlier gate bosses were beaten at (the cap for the False Moon's pick: boss_rules.js bossChoices)
+  beatenEarlier() { return Object.entries((this.journey && this.journey.beaten) || {}).filter(([k]) => k !== LAND).map(([, v]) => v); }
   // ---------------------------------------------------------------- where things are, from the places' data
   spotOf(key) {
     const L = this.L, W = this.p.world;
@@ -324,6 +347,7 @@ export class MereGrowth {
     const res = A.lightGreat(s, LAND, this.greatDone());
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge();
+    if (this.beasts) this.beasts.freeAll();      // (step 4: Eleven Altars' "Across the Mirror, the curse lets go": every cursed animal is calmed)
     this.lighting = false;
     await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in two clusters of three. The wind eases on the crater's east rim, toward Bogmire Fen.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
   }
@@ -435,10 +459,14 @@ export class MereGrowth {
     d.style.cssText = 'position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(14,8,22,.82);font-family:var(--serif,Georgia,serif);color:#efe6f7;padding:16px';
     const row = (a, b) => `<tr><td style="text-align:left;padding:7px 4px;border-top:1px solid rgba(226,184,110,.18)">${a}</td><td style="text-align:right;padding:7px 4px;border-top:1px solid rgba(226,184,110,.18);color:#ffe0a0;font-weight:700">${b}</td></tr>`;
     d.innerHTML = `<div style="width:min(420px,100%);border-radius:18px;padding:18px 18px 14px;background:rgba(26,12,38,.97);border:1px solid rgba(240,201,122,.5);text-align:center">
-      <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">Mirrormere</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">This is as far as the build goes.</div>
+      <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">Mirrormere</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">${Journey.inGame() ? 'Noi\'s ship waits where the wind has eased.' : 'This is as far as the build goes.'}</div>
       <table style="width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums">${row('Level', s.level)}${row('Pieces found', `${pieces.filter(f => this.taken.has(f)).length} of ${pieces.length}`)}${row('Places found', `${this.found.size} of ${this.places.length}`)}${row('Camp altars raised', `${raised} of ${this.sites.filter(o => o.kind === 'lesser').length}`)}${row('Time played', `${mins} min ${String(secs).padStart(2, '0')} s`)}</table>
-      <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:14px;min-height:50px">Back to the lake</button></div>`;
+      <button class="gr-btn" id="gEndSail" style="width:100%;margin-top:14px;min-height:50px">Sail on to Bogmire Fen</button>
+      <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:8px;min-height:50px">Back to the lake</button></div>`;
     document.body.appendChild(d); P.pause(); this.left = true; this.events.push({ t: P.S.t, what: 'left' }); this.save('left');
+    // the journey (Dec 14): Noi's ship takes them on to Bogmire Fen with what they carry; on this page alone its card says so
+    // and stands over this one ("Stay here" comes back to it), and the carried save waits for Bogmire's page
+    d.querySelector('#gEndSail').onclick = () => { this.events.push({ t: P.S.t, what: 'sail', to: 'bogmire' }); this.sailed = this.carriedOut(); Journey.leave('bogmire', this.sailed); };
     d.querySelector('#gEndBack').onclick = () => {
       d.remove(); const e = this.edge, k = (e.r - 40) / e.r;
       for (const v of [P.player(), P.ally()]) { v.pos.x = e.from.x + (e.x - e.from.x) * k + (v === P.player() ? 0 : 2); v.pos.z = e.from.z + (e.z - e.from.z) * k; v.pos.y = max(P.world.h(v.pos.x, v.pos.z), P.world.wlAt(v.pos.x, v.pos.z) - 0.9); v.vy = 0; }
@@ -500,7 +528,7 @@ export class MereGrowth {
   }
   snapshot() {
     return { v: 1, when: Date.now(), land: LAND, rules: A.save(this.st), found: [...this.found], taken: [...this.taken].map(f => f.n), kindled: [],
-      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, bosses: this.bosses || {}, falseMoon: !!this.falseMoonCut };
+      raised: this.sites.filter(o => o.kind === 'lesser' && o.raised).map(o => o.id), greatStood: this.greatStood, eased: this.eased, left: this.left, played: Math.round(this.played * 10) / 10, told: { ...this.told }, last: this.lastAt || null, cast: this.cast ? this.cast.save() : null, castTold: this.cast ? { ...this.cast.told } : {}, lessons: this.lessons ? this.lessons.save() : (this.savedLessons || null), beasts: this.beasts ? this.beasts.save() : (this.savedBeasts || null), wraith: !!this.wraithBeaten, bosses: this.bosses || {}, falseMoon: !!this.falseMoonCut, trip: this.trip || null, journey: this.journey || null };
   }
   save(why) {
     if (this.noSave) return false;
@@ -522,6 +550,7 @@ export class MereGrowth {
     else if (o.greatStood) this.standGreat(min(o.greatStood, this.great.holders.length));
     this.easeEdge();
     this.savedLessons = o.lessons || null; this.savedBeasts = o.beasts || null; this.wraithBeaten = !!o.wraith; this.bosses = o.bosses || {}; this.falseMoonCut = !!o.falseMoon;
+    this.trip = o.trip || null; this.journey = o.journey || { beaten: {}, lands: ['home-isle'], t: 0, told: {} };      // (the journey: a save from before has none)
     this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};
     const at = this.sites.find(x => x.id === o.last);
     if (at) { const c = cos(at.rot), sn = sin(at.rot), d = at.kind === 'great' ? 8 : 3.2;
@@ -549,6 +578,7 @@ export class MereGrowth {
     const s = this.st, plan = FINDS.testPlan[String(s.level + 1)];
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (stage B: the great altar asks for the Rite of the Still Mere)
+      if (!this.falseMoonCut && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).falseMoon) { this.falseMoonCut = true; this.bosses = { ...(this.bosses || {}), falseMoon: this.bosses && this.bosses.falseMoon || 'medium' }; if (this.fight && this.fight.moonGone) this.fight.moonGone(); }      // (step 4: as cutting the False Moon loose would, at Medium; for testing only)
       if (this.greatState().canLight) { this.standGreat(this.great.holders.length); this.great.lit.value = 1; const r = A.lightGreat(s, LAND, this.greatDone()); this.eased = true; this.easeEdge(); for (const h of this.great.holders) if (h.candle) candleLit(h.candle, true); this.shownAt = null; return r.ok; }
       return false;
     }

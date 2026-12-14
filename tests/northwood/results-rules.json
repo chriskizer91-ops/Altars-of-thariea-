@@ -1,0 +1,321 @@
+{
+ "when": "2026-12-14T19:33:23.959Z",
+ "passed": 33,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "tables: Eleven Altars checkData finds nothing wrong",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "gear wolfToothScythe is in the rules (Wolf's-Tooth Scythe)",
+   "ok": true,
+   "got": {
+    "slot": "blade",
+    "attack": 22,
+    "abilities": [
+     "reapingArc"
+    ]
+   }
+  },
+  {
+   "name": "gear antlerBangle is in the rules (Antler Bangle)",
+   "ok": true,
+   "got": {
+    "slot": "bangle",
+    "abilities": [
+     "kindred"
+    ]
+   }
+  },
+  {
+   "name": "gear antlerScythe is in the rules (Antler Scythe)",
+   "ok": true,
+   "got": {
+    "slot": "blade",
+    "attack": 27,
+    "abilities": []
+   }
+  },
+  {
+   "name": "gear wolfToothScythe: its ability reapingArc exists",
+   "ok": true,
+   "got": "blade"
+  },
+  {
+   "name": "gear antlerBangle: its ability kindred exists",
+   "ok": true,
+   "got": "passive"
+  },
+  {
+   "name": "Owl's Eye: a field spell the Owl's Rite teaches",
+   "ok": true,
+   "got": {
+    "name": "Owl's Eye",
+    "kind": "field",
+    "field": "owlseye",
+    "rite": "owl",
+    "learn": {},
+    "text": "For a while you see in the dark, and the threads show: what is still to be found shines through the pines."
+   }
+  },
+  {
+   "name": "the Antler Scythe recipe: Wolf's-Tooth Scythe + Antler Bangle",
+   "ok": true,
+   "got": {
+    "a": "wolfToothScythe",
+    "b": "antlerBangle",
+    "makes": "antlerScythe"
+   }
+  },
+  {
+   "name": "every find names gear the rules know",
+   "ok": true,
+   "got": [
+    "wolfToothScythe",
+    "antlerBangle"
+   ]
+  },
+  {
+   "name": "every find stands at a named spot",
+   "ok": true,
+   "got": [
+    "charcoal",
+    "crown"
+   ]
+  },
+  {
+   "name": "no Northwood altar pieces (none has a model)",
+   "ok": true,
+   "got": 0
+  },
+  {
+   "name": "twelve places give XP (the lodge, the town, the sawmill, the falls, Eldergrove, seven clearings)",
+   "ok": true,
+   "got": [
+    "lodge",
+    "town",
+    "sawmill",
+    "falls",
+    "great",
+    "clearing1",
+    "clearing2",
+    "clearing3",
+    "clearing4",
+    "clearing5",
+    "clearing6",
+    "clearing7"
+   ]
+  },
+  {
+   "name": "the way on bears 59 degrees (Harvest Downs on the map)",
+   "ok": true,
+   "got": 59
+  },
+  {
+   "name": "the bearing is worked out from the map",
+   "ok": true,
+   "got": 59
+  },
+  {
+   "name": "arrival: level 10",
+   "ok": true,
+   "got": 10
+  },
+  {
+   "name": "arrival: XP is the rules' own for level 10",
+   "ok": true,
+   "got": {
+    "xp": 1020,
+    "xpFor10": 1020
+   }
+  },
+  {
+   "name": "arrival: the save loads with no problems",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "arrival: the bar is stopped at level 10 (the great altar must be lit)",
+   "ok": true,
+   "got": {
+    "stopped": true,
+    "last": "great",
+    "top": 10
+   }
+  },
+  {
+   "name": "XP still teaches while the bar is stopped (it is kept, the level stays)",
+   "ok": true,
+   "got": {
+    "xp": 20,
+    "kept": 0,
+    "level": 10,
+    "total": 1020
+   }
+  },
+  {
+   "name": "the great altar asks level 10 and the Owl's Rite",
+   "ok": true,
+   "got": {
+    "level": 10,
+    "rites": [
+     "owl"
+    ],
+    "_rites": "The Owl's Rite (Eleven Altars' lore: 3-places.md 'Rite: The Owl's Rite'; the level plan's rite that closes the land). Its id here is 'owl' (Eleven Altars has no code for it, so no id of its own).",
+    "shrines": [],
+    "bareCrown": false,
+    "_bareCrown": "Gate 2 (step 4: two sub-bosses, then the Bare Crown in the ring of the oldest pines). false: not asked yet; one switch when step 4 brings the fight."
+   }
+  },
+  {
+   "name": "the great altar holds 10 candles and gives level 11",
+   "ok": true,
+   "got": {
+    "holders": 10,
+    "gives": {
+     "level": 11
+    }
+   }
+  },
+  {
+   "name": "the Bare Crown is not asked yet (step 4)",
+   "ok": true,
+   "got": false
+  },
+  {
+   "name": "level 10 allows 12 pieces and 10 candles",
+   "ok": true,
+   "got": {
+    "pieces": 12,
+    "candles": 10,
+    "fine": true
+   }
+  },
+  {
+   "name": "level 11 allows 13 pieces and 11 candles",
+   "ok": true,
+   "got": {
+    "pieces": 13,
+    "candles": 11,
+    "fine": true
+   }
+  },
+  {
+   "name": "candle clusters at 10 and 11 name candles the rules know",
+   "ok": true,
+   "got": {
+    "10": [
+     [
+      0,
+      "dripCandles"
+     ],
+     [
+      7,
+      "dripCandles"
+     ],
+     [
+      1,
+      "candlePair"
+     ],
+     [
+      2,
+      "candlePair"
+     ]
+    ],
+    "11": [
+     [
+      0,
+      "dripCandles"
+     ],
+     [
+      7,
+      "dripCandles"
+     ],
+     [
+      1,
+      "dripCandles"
+     ],
+     [
+      2,
+      "candlePair"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the arrival plan is a plan the rules accept (12 pieces)",
+   "ok": true,
+   "got": {
+    "ok": true,
+    "problems": [],
+    "pieces": 12,
+    "set": true
+   }
+  },
+  {
+   "name": "before the rite the great altar cannot be lit",
+   "ok": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "owl",
+     "line": "Still to do: owl."
+    }
+   ]
+  },
+  {
+   "name": "with the rite done it can be lit",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "lighting it gives level 11",
+   "ok": true,
+   "got": {
+    "ok": true,
+    "level": 11
+   }
+  },
+  {
+   "name": "after it the bar runs on (to level 12's XP, or stops at the plan's end)",
+   "ok": true,
+   "got": {
+    "stopped": true,
+    "to": null,
+    "last": "end"
+   }
+  },
+  {
+   "name": "weaving: both in the bag make the Antler Scythe",
+   "ok": true,
+   "got": {
+    "ok": true,
+    "made": "antlerScythe",
+    "bag": {
+     "moonLocket": 1,
+     "rabbitTooth": 1,
+     "sickle": 1,
+     "moonsilverKnife": 1,
+     "reedNecklace": 1,
+     "tideCrescent": 1,
+     "antlerScythe": 1
+    }
+   }
+  },
+  {
+   "name": "the layout names the Bare Crown's spot (step 4)",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "trip fingerprints differ for two different arrivals",
+   "ok": true,
+   "got": [
+    "12qlvkh.7",
+    "12qiq2i.7"
+   ]
+  }
+ ]
+}

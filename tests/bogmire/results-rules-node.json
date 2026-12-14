@@ -1,0 +1,557 @@
+{
+ "when": "2026-12-14T19:37:36.307Z",
+ "nums": {
+  "arrive": {
+   "level": 6,
+   "xp": 620,
+   "great": {
+    "home": true,
+    "mirrormere": true
+   },
+   "rites": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin",
+    "stillmere"
+   ]
+  },
+  "bar6": {
+   "level": 6,
+   "from": 620,
+   "to": 820,
+   "have": 620,
+   "k": 0,
+   "stopped": false,
+   "toGo": 200,
+   "last": null
+  },
+  "barStop": {
+   "level": 7,
+   "xp": 820,
+   "bar": {
+    "level": 7,
+    "from": 820,
+    "to": null,
+    "have": 820,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "great"
+   }
+  },
+  "xpLand": {
+   "places": 7,
+   "camps": 7,
+   "findPlace": 20,
+   "lightAltar": 15,
+   "solveRite": 30,
+   "total": 275,
+   "bar": 200
+  },
+  "reach7": {
+   "after": 12,
+   "of": 14
+  },
+  "allows6": {
+   "pieces": 8,
+   "candles": 6,
+   "fine": true
+  },
+  "allows7": {
+   "pieces": 9,
+   "candles": 7,
+   "fine": true
+  },
+  "allows8": {
+   "pieces": 10,
+   "candles": 8,
+   "fine": true
+  },
+  "plan7": {
+   "pieces": 9,
+   "candles": [
+    "dripCandles@0",
+    "candlePair@3",
+    "candlePair@4"
+   ],
+   "problems": []
+  },
+  "great6": {
+   "holders": 7,
+   "standing": 6,
+   "missing": [
+    {
+     "what": "level",
+     "line": "It asks for level 7. 1 holder stands empty."
+    },
+    {
+     "what": "rite",
+     "id": "rushlights",
+     "line": "Still to do: the Rite of the Rush-Lights."
+    }
+   ],
+   "canLight": false,
+   "lit": false,
+   "gives": {
+    "level": 8
+   }
+  },
+  "lit": {
+   "ok": true,
+   "level": 8,
+   "candles": [
+    "dripCandles@0",
+    "dripCandles@7",
+    "candlePair@3"
+   ],
+   "pieces": {
+    "pieces": 10,
+    "candles": 8,
+    "fine": true
+   }
+  },
+  "featherfoot": {
+   "name": "Featherfoot",
+   "kind": "field",
+   "field": "featherfoot",
+   "rite": "rushlights",
+   "learn": {},
+   "text": "For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.",
+   "_from": "Eleven Altars' own (rites.js SPELLS.featherfoot, fieldspells.js featherfoot: 40 seconds, 50 to gather), taught by the Rite of the Rush-Lights."
+  },
+  "orphan": [
+   "featherweight",
+   "foxfireLure"
+  ],
+  "gear": [
+   {
+    "id": "bogOakKnife",
+    "name": "Bog Oak Knife",
+    "slot": "blade"
+   },
+   {
+    "id": "eelSkinCord",
+    "name": "Eel-Skin Cord",
+    "slot": "bangle"
+   },
+   {
+    "id": "bellmakersSickle",
+    "name": "Bellmaker's Sickle",
+    "slot": "blade"
+   },
+   {
+    "id": "thornwoodStaff",
+    "name": "Thornwood Staff",
+    "slot": "blade"
+   }
+  ],
+  "spells": {
+   "before": {
+    "io": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    "kore": [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   },
+   "after": {
+    "io": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    "kore": [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "Eleven Altars' checkData finds nothing wrong",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "every item, gear and ability in bog_tables.json is in the rules the page builds",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "Mirrormere's own tables are still there under the fen's (its Pearls, Reedbreath, Reed Necklace)",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "bog_arrive.json is what Mirrormere played through gives today (replayed)",
+   "pass": true,
+   "info": {
+    "level": 6,
+    "xp": 620
+   }
+  },
+  {
+   "name": "they arrive at level 6 with Mirrormere and Home Isle lit and Reedbreath hers for good",
+   "pass": true,
+   "info": {
+    "level": 6,
+    "xp": 620,
+    "great": {
+     "home": true,
+     "mirrormere": true
+    },
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere"
+    ]
+   }
+  },
+  {
+   "name": "the altar they arrive with is a whole level 6 altar",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "level 6 to 7 is a bar of 200 XP (bog_levels.json)",
+   "pass": true,
+   "info": {
+    "level": 6,
+    "from": 620,
+    "to": 820,
+    "have": 620,
+    "k": 0,
+    "stopped": false,
+    "toGo": 200,
+    "last": null
+   }
+  },
+  {
+   "name": "the bar stops at level 7 until the great altar is lit (1000 XP given: level 7, the rest not kept)",
+   "pass": true,
+   "info": {
+    "level": 7,
+    "xp": 820,
+    "bar": {
+     "level": 7,
+     "from": 820,
+     "to": null,
+     "have": 820,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   }
+  },
+  {
+   "name": "the fen holds more XP before its creatures than its one bar (places, camp altars, the rite)",
+   "pass": true,
+   "info": {
+    "places": 7,
+    "camps": 7,
+    "findPlace": 20,
+    "lightAltar": 15,
+    "solveRite": 30,
+    "total": 275,
+    "bar": 200
+   }
+  },
+  {
+   "name": "level 7 is reached before every camp altar and place is done (no creatures needed)",
+   "pass": true,
+   "info": {
+    "after": 12,
+    "of": 14
+   }
+  },
+  {
+   "name": "the altar holds 8/9/10 pieces and 6/7/8 candles at levels 6/7/8",
+   "pass": true,
+   "info": [
+    {
+     "pieces": 8,
+     "candles": 6,
+     "fine": true
+    },
+    {
+     "pieces": 9,
+     "candles": 7,
+     "fine": true
+    },
+    {
+     "pieces": 10,
+     "candles": 8,
+     "fine": true
+    }
+   ]
+  },
+  {
+   "name": "the test plan at level 7 (9 pieces, the auto candles: two drip clusters of 3 and a pair) is a whole altar",
+   "pass": true,
+   "info": {
+    "pieces": 9,
+    "candles": [
+     "dripCandles@0",
+     "candlePair@3",
+     "candlePair@4"
+    ],
+    "problems": []
+   }
+  },
+  {
+   "name": "it sets at a camp altar",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "at level 6 the great altar asks for level 7 and the rite",
+   "pass": true,
+   "info": [
+    {
+     "what": "level",
+     "line": "It asks for level 7. 1 holder stands empty."
+    },
+    {
+     "what": "rite",
+     "id": "rushlights",
+     "line": "Still to do: the Rite of the Rush-Lights."
+    }
+   ]
+  },
+  {
+   "name": "at level 7 without the rite it cannot be lit, and its line names the rite",
+   "pass": true,
+   "info": [
+    {
+     "what": "rite",
+     "id": "rushlights",
+     "line": "Still to do: the Rite of the Rush-Lights."
+    }
+   ]
+  },
+  {
+   "name": "at level 7 with the rite it can be lit",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "lighting it gives level 8 and sets the altar there with level 8 candles in clusters",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "level": 8,
+    "candles": [
+     "dripCandles@0",
+     "dripCandles@7",
+     "candlePair@3"
+    ],
+    "pieces": {
+     "pieces": 10,
+     "candles": 8,
+     "fine": true
+    }
+   }
+  },
+  {
+   "name": "after it the bar stops at 8 (the fen gives no level past 8; the Heartwood's bars come with it)",
+   "pass": true,
+   "info": {
+    "level": 8,
+    "from": null,
+    "to": null,
+    "have": 820,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "end"
+   }
+  },
+  {
+   "name": "a save and load keeps level, XP, the great altars, the rites and the set altar",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "Featherfoot is a field rite taught by the Rite of the Rush-Lights",
+   "pass": true,
+   "info": {
+    "name": "Featherfoot",
+    "kind": "field",
+    "field": "featherfoot",
+    "rite": "rushlights",
+    "learn": {},
+    "text": "For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.",
+    "_from": "Eleven Altars' own (rites.js SPELLS.featherfoot, fieldspells.js featherfoot: 40 seconds, 50 to gather), taught by the Rite of the Rush-Lights."
+   }
+  },
+  {
+   "name": "the rite gives the Rush-lights (a candle cluster of 3, given, not carried in)",
+   "pass": true,
+   "info": {
+    "name": "Rush-lights",
+    "kind": "candle",
+    "count": 3,
+    "teaches": [],
+    "land": "Bogmire Fen",
+    "model": {
+     "ea": "look_rushlight"
+    },
+    "groundModel": {
+     "ea": "look_rushlight"
+    },
+    "cluster": 3,
+    "standIn": "Eleven Altars' 'Rush-light (Bogmire Fen)' (props/altar-looks/looks.js), three to a cluster, until Christopher's picture",
+    "_count": "The catalog's candles of Bogmire Fen (2-altar-items.csv: 'Rush-lights', Candles). A cluster of 3 (his rule: clusters of 2 or 3 from level 4). Given by the Rite of the Rush-Lights (bog_finds.json riteGives), as Home Isle's Weaver's Rite gives its basket. Calls Christopher can overrule."
+   }
+  },
+  {
+   "name": "the Toad skull teaches Root Ward; the Bog myrtle teaches nothing",
+   "pass": true,
+   "info": {
+    "toad": [
+     "rootWard"
+    ],
+    "myrtle": []
+   }
+  },
+  {
+   "name": "the spells nothing teaches yet are only the two listed as questions (Foxfire Lure, Featherweight)",
+   "pass": true,
+   "info": [
+    "featherweight",
+    "foxfireLure"
+   ]
+  },
+  {
+   "name": "every find names gear or a piece the rules have, at a spot the land has",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "the four gear finds go into the bag",
+   "pass": true,
+   "info": [
+    {
+     "id": "bogOakKnife",
+     "name": "Bog Oak Knife",
+     "slot": "blade"
+    },
+    {
+     "id": "eelSkinCord",
+     "name": "Eel-Skin Cord",
+     "slot": "bangle"
+    },
+    {
+     "id": "bellmakersSickle",
+     "name": "Bellmaker's Sickle",
+     "slot": "blade"
+    },
+    {
+     "id": "thornwoodStaff",
+     "name": "Thornwood Staff",
+     "slot": "blade"
+    }
+   ]
+  },
+  {
+   "name": "both can cast Reedbreath on arriving, and Featherfoot once the rite is solved",
+   "pass": true,
+   "info": {
+    "before": {
+     "io": [
+      "starbolt",
+      "moonwell",
+      "brambleCradle",
+      "crescentBlades",
+      "lunarMend",
+      "silverleafSalve",
+      "undertow",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "starfold"
+     ],
+     "kore": [
+      "jestSparks",
+      "mirage",
+      "galeKnot",
+      "undertow",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "starfold",
+      "threadbridge"
+     ]
+    },
+    "after": {
+     "io": [
+      "starbolt",
+      "moonwell",
+      "brambleCradle",
+      "crescentBlades",
+      "lunarMend",
+      "silverleafSalve",
+      "undertow",
+      "featherfoot",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "starfold"
+     ],
+     "kore": [
+      "jestSparks",
+      "mirage",
+      "galeKnot",
+      "undertow",
+      "featherfoot",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "starfold",
+      "threadbridge"
+     ]
+    }
+   }
+  }
+ ]
+}

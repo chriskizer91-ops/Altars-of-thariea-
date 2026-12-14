@@ -1,0 +1,117 @@
+{
+ "when": "2026-12-14T19:37:40.125Z",
+ "checks": [
+  {
+   "name": "journey.js has Bogmire Fen as Chapter III, 'Lamps of the Black Fen', levels 6 and 7, and the Heartwood after it",
+   "pass": true,
+   "got": {
+    "id": "bogmire",
+    "n": 3,
+    "roman": "III",
+    "place": "Bogmire Fen",
+    "title": "Lamps of the Black Fen",
+    "levels": [
+     6,
+     7
+    ]
+   },
+   "want": null
+  },
+  {
+   "name": "on Mirrormere's own page, leaving keeps the carried save for the fen (the ship's card shows)",
+   "pass": true,
+   "got": false,
+   "want": false
+  },
+  {
+   "name": "the fen's page reads it back from storage",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "the Heartwood does not read it (it was meant for the fen)",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "arriving from it under the fen's tables gives the same state as the baked arrival: level 6, 620 XP, the same altar",
+   "pass": true,
+   "got": [
+    6,
+    620
+   ],
+   "want": [
+    6,
+    620
+   ]
+  },
+  {
+   "name": "the trip fingerprint (bog_trip.js) tells two different carried saves apart and the same one alike",
+   "pass": true,
+   "got": "18jpj9z.2046",
+   "want": null
+  },
+  {
+   "name": "in the whole game, the fen opens and reads the same carried save from the address alone",
+   "pass": true,
+   "got": [
+    true,
+    "bogmire"
+   ],
+   "want": [
+    true,
+    "bogmire"
+   ]
+  },
+  {
+   "name": "the fen played through without creatures: level 7, then the great altar lit, level 8",
+   "pass": true,
+   "got": [
+    true,
+    8
+   ],
+   "want": [
+    true,
+    8
+   ]
+  },
+  {
+   "name": "the Heartwood reads what the fen hands on: level 8, the fen's great altar lit, the Rite of the Rush-Lights, three lands done",
+   "pass": true,
+   "got": [
+    8,
+    [
+     "home-isle",
+     "mirrormere",
+     "bogmire"
+    ]
+   ],
+   "want": [
+    8,
+    [
+     "home-isle",
+     "mirrormere",
+     "bogmire"
+    ]
+   ]
+  },
+  {
+   "name": "the fen no longer reads a carried save once they have gone on",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "the cap from earlier gate bosses travels on unchanged (the Lantern Choir, step 4, would add its own)",
+   "pass": true,
+   "got": {
+    "home-isle": "medium"
+   },
+   "want": {
+    "home-isle": "medium"
+   }
+  }
+ ]
+}

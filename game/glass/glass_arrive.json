@@ -1,0 +1,291 @@
+{
+ "_about": "The Glass Desert, step 3 (Dec 14, 2026): the state Io and Kore arrive in when nothing was carried by Noi's ship (a player who comes by the journey brings their own). Made by tools/glass/arrive.mjs: Mirrormere's arrival (a player who left Home Isle by the shortest way, from Home Isle's own pace model) loaded with the desert's rules, at the level the level plan gives here (18) with exactly the XP that level needs (glass_levels.json bars, with placeholders for the lands not built), with the Sun-Bronze Knife from the Red Mesas (for the weaving) and the candles the game plans at 18. The pieces, gear and spells of the lands in between cannot be carried yet (their tables do not exist). Do not edit by hand: run the tool again.",
+ "summary": {
+  "level": 18,
+  "xp": 1620,
+  "bar": {
+   "level": 18,
+   "from": 1620,
+   "to": 1780,
+   "have": 1620,
+   "k": 0,
+   "stopped": false,
+   "toGo": 160,
+   "last": null
+  },
+  "greatLit": {
+   "home": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin"
+  ],
+  "plan": {
+   "pieces": [
+    "Brass crescents",
+    "Galaxy pot",
+    "Potion bottle",
+    "Briar crowns",
+    "Splintered shards",
+    "Lilac blossom"
+   ],
+   "candles": [
+    "Drip candles in lilac wax (3) at spot 0",
+    "Drip candles in lilac wax (3) at spot 1",
+    "Drip candles in lilac wax (3) at spot 2",
+    "Drip candles in lilac wax (3) at spot 3",
+    "Drip candles in lilac wax (3) at spot 4",
+    "Drip candles in lilac wax (3) at spot 5"
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": [],
+   "gives": {
+    "witching": 4,
+    "magic": 1,
+    "light": 6,
+    "strength": 2,
+    "healing": 4,
+    "flames": 36
+   }
+  },
+  "carried": [
+   "Lilac blossom",
+   "Basket of yarn",
+   "Potion bottle",
+   "Moonstones",
+   "Briar crowns",
+   "Brass crescents",
+   "Galaxy pot",
+   "Splintered shards"
+  ],
+  "gearCarried": [
+   "Moon Locket",
+   "Rabbit's Tooth",
+   "Moon Sickle",
+   "Moonsilver Knife",
+   "Sun-Bronze Knife"
+  ],
+  "worn": {
+   "io": [
+    "Crescent Herb Knife",
+    "Leather Bracers",
+    "Silver Thimble"
+   ],
+   "kore": [
+    "Briar Sickle"
+   ]
+  },
+  "hersForGood": {
+   "io": [
+    "Lunar Mend",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Eager Hands",
+    "Moonstep",
+    "Bramble Cradle",
+    "Moon's Tithe",
+    "Hearthheart"
+   ],
+   "kore": [
+    "Gale Knot",
+    "Threadbridge",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Thorn Waltz",
+    "Moonstep",
+    "Moon's Tithe",
+    "Hearthheart"
+   ]
+  },
+  "loadProblems": [],
+  "fromHomeIsle": {
+   "level": 4,
+   "xp": 436
+  }
+ },
+ "save": {
+  "v": 2,
+  "xp": 1620,
+  "level": 18,
+  "altars": [
+   {
+    "level": 4,
+    "at": "home",
+    "pieces": [
+     {
+      "kind": "moonCharm",
+      "item": "brassCrescents"
+     },
+     {
+      "kind": "crystal",
+      "item": "galaxyPot"
+     },
+     {
+      "kind": "jar",
+      "item": "potionBottle"
+     },
+     {
+      "kind": "blade",
+      "item": "briarCrowns"
+     },
+     {
+      "kind": "blade",
+      "item": "splinteredShards"
+     },
+     {
+      "kind": "herb",
+      "item": "lilacBlossom"
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 0
+     },
+     {
+      "kind": "candle",
+      "item": "candle",
+      "spot": 7
+     }
+    ]
+   }
+  ],
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1,
+   "sunBronzeKnife": 1
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1
+  },
+  "witches": {
+   "io": {
+    "worn": {
+     "blade": "crescentKnife",
+     "bangle": "leatherBracers",
+     "ring": null,
+     "charm": "silverThimble",
+     "necklace": null
+    },
+    "progress": {},
+    "learned": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 106,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   },
+   "kore": {
+    "worn": {
+     "blade": "briarSickle",
+     "bangle": null,
+     "ring": null,
+     "charm": null,
+     "necklace": null
+    },
+    "progress": {
+     "lastLaugh": 16
+    },
+    "learned": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 146,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   }
+  },
+  "great": {
+   "home": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin"
+  ],
+  "plan": {
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 1,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 2,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 3,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 4,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 5,
+     "item": "dripCandles"
+    }
+   ]
+  }
+ }
+}

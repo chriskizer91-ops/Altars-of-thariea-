@@ -1,0 +1,665 @@
+{
+ "when": "2026-12-14T19:37:56.284Z",
+ "nums": {
+  "arrive": {
+   "level": 8,
+   "xp": 820,
+   "great": {
+    "home": true,
+    "mirrormere": true,
+    "bogmire": true
+   },
+   "rites": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin",
+    "stillmere",
+    "rushlights"
+   ]
+  },
+  "xpFor": {
+   "8": 820,
+   "9": 1040,
+   "10": null
+  },
+  "bar8": {
+   "level": 8,
+   "from": 820,
+   "to": 1040,
+   "have": 820,
+   "k": 0,
+   "stopped": false,
+   "toGo": 220,
+   "last": null
+  },
+  "barStop": {
+   "level": 9,
+   "xp": 1040,
+   "bar": {
+    "level": 9,
+    "from": 1040,
+    "to": null,
+    "have": 1040,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "great"
+   }
+  },
+  "xpLand": {
+   "places": 10,
+   "camps": 7,
+   "findPlace": 20,
+   "lightAltar": 15,
+   "solveRite": 30,
+   "total": 335,
+   "bar": 220,
+   "share": 0.66
+  },
+  "reach9": {
+   "after": 13,
+   "of": 17
+  },
+  "allows8": {
+   "pieces": 10,
+   "candles": 8,
+   "fine": true
+  },
+  "allows9": {
+   "pieces": 11,
+   "candles": 9,
+   "fine": true
+  },
+  "allows10": {
+   "pieces": 12,
+   "candles": 10,
+   "fine": true
+  },
+  "plan8": {
+   "pieces": 10,
+   "candles": [
+    "dripCandles@0",
+    "dripCandles@7",
+    "candlePair@3"
+   ],
+   "problems": []
+  },
+  "plan9": {
+   "pieces": 11,
+   "candles": [
+    "dripCandles@0",
+    "dripCandles@7",
+    "candlePair@3",
+    "beeswaxTaper@5"
+   ],
+   "problems": []
+  },
+  "great8": {
+   "holders": 9,
+   "standing": 8,
+   "missing": [
+    {
+     "what": "level",
+     "line": "It asks for level 9. 1 holder stands empty."
+    },
+    {
+     "what": "rite",
+     "id": "rings",
+     "line": "Still to do: the Rite of the Rings."
+    }
+   ],
+   "canLight": false,
+   "lit": false,
+   "gives": {
+    "level": 10
+   }
+  },
+  "lit": {
+   "ok": true,
+   "level": 10,
+   "candles": [
+    "dripCandles@0",
+    "dripCandles@7",
+    "dripCandles@3",
+    "beeswaxTaper@5"
+   ],
+   "pieces": {
+    "pieces": 12,
+    "candles": 10,
+    "fine": true
+   }
+  },
+  "bar10": {
+   "level": 10,
+   "from": null,
+   "to": null,
+   "have": 1040,
+   "k": 1,
+   "stopped": true,
+   "toGo": 0,
+   "last": "end"
+  },
+  "rootway": {
+   "name": "Rootway",
+   "kind": "field",
+   "field": "rootway",
+   "rite": "rings",
+   "learn": {},
+   "text": "Step into an old tree's roots and come up out of another linked tree. The Rootway trees glow.",
+   "_call": "Eleven Altars' own travelling rite (chapter/heartwood/rootway.js, its words), taught to both witches for good by the Rite of the Rings (index.js). The level plan names no spell for the rite, so Eleven Altars' is used."
+  },
+  "orphan": [
+   "bramblewhip"
+  ],
+  "gear": [
+   {
+    "id": "acornKnife",
+    "name": "Acorn Knife",
+    "slot": "blade"
+   },
+   {
+    "id": "oakleafRing",
+    "name": "Oakleaf Ring",
+    "slot": "ring"
+   },
+   {
+    "id": "bellBangle",
+    "name": "Bell Bangle",
+    "slot": "bangle"
+   }
+  ],
+  "spells": {
+   "before": {
+    "io": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    "kore": [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   },
+   "after": {
+    "io": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "rootway",
+     "starfold"
+    ],
+    "kore": [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "rootway",
+     "starfold",
+     "threadbridge"
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "Eleven Altars' checkData finds nothing wrong",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "every item, gear, ability and weaving in hw_tables.json is in the rules the page builds",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "Mirrormere's and Bogmire's own tables are still there under the wood's (Pearls, Reedbreath, Toad skull, Featherfoot)",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "the Root Bangle is not in the Heartwood (the catalog does not have it: removed)",
+   "pass": true,
+   "info": [
+    "acornKnife",
+    "oakleafRing",
+    "bellBangle",
+    "chimingBracers",
+    "sapwoodStaff"
+   ]
+  },
+  {
+   "name": "hw_arrive.json is what Bogmire played through gives today (replayed)",
+   "pass": true,
+   "info": {
+    "level": 8,
+    "xp": 820
+   }
+  },
+  {
+   "name": "they arrive at level 8 with 820 XP, Home Isle, Mirrormere and Bogmire lit, Featherfoot theirs for good",
+   "pass": true,
+   "info": {
+    "level": 8,
+    "xp": 820,
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    },
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ]
+   }
+  },
+  {
+   "name": "they arrive without Vinecall (Home Isle's Alderroot Rite is off the shortest way)",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "the altar they arrive with is a whole level 8 altar",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "xpFor: level 8 at 820, level 9 at 1040, level 10 only by the great altar",
+   "pass": true,
+   "info": {
+    "8": 820,
+    "9": 1040,
+    "10": null
+   }
+  },
+  {
+   "name": "level 8 to 9 is a bar of 220 XP (hw_levels.json)",
+   "pass": true,
+   "info": {
+    "level": 8,
+    "from": 820,
+    "to": 1040,
+    "have": 820,
+    "k": 0,
+    "stopped": false,
+    "toGo": 220,
+    "last": null
+   }
+  },
+  {
+   "name": "the bar stops at level 9 until the great altar is lit (1000 XP given: level 9, the rest not kept)",
+   "pass": true,
+   "info": {
+    "level": 9,
+    "xp": 1040,
+    "bar": {
+     "level": 9,
+     "from": 1040,
+     "to": null,
+     "have": 1040,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   }
+  },
+  {
+   "name": "the wood holds more XP before its creatures than its one bar (places, camp altars, the rite)",
+   "pass": true,
+   "info": {
+    "places": 10,
+    "camps": 7,
+    "findPlace": 20,
+    "lightAltar": 15,
+    "solveRite": 30,
+    "total": 335,
+    "bar": 220,
+    "share": 0.66
+   }
+  },
+  {
+   "name": "level 9 is reached before every camp altar and place is done (no creatures needed)",
+   "pass": true,
+   "info": {
+    "after": 13,
+    "of": 17
+   }
+  },
+  {
+   "name": "the altar holds 10/11/12 pieces and 8/9/10 candles at levels 8/9/10",
+   "pass": true,
+   "info": [
+    {
+     "pieces": 10,
+     "candles": 8,
+     "fine": true
+    },
+    {
+     "pieces": 11,
+     "candles": 9,
+     "fine": true
+    },
+    {
+     "pieces": 12,
+     "candles": 10,
+     "fine": true
+    }
+   ]
+  },
+  {
+   "name": "the test plan at level 8 (10 pieces, the auto candles) is a whole altar",
+   "pass": true,
+   "info": {
+    "pieces": 10,
+    "candles": [
+     "dripCandles@0",
+     "dripCandles@7",
+     "candlePair@3"
+    ],
+    "problems": []
+   }
+  },
+  {
+   "name": "it sets at heartwood-camp-1",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "the test plan at level 9 (11 pieces, the auto candles) is a whole altar",
+   "pass": true,
+   "info": {
+    "pieces": 11,
+    "candles": [
+     "dripCandles@0",
+     "dripCandles@7",
+     "candlePair@3",
+     "beeswaxTaper@5"
+    ],
+    "problems": []
+   }
+  },
+  {
+   "name": "it sets at heartwood-camp-1",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "the Beeswax taper is a single candle the game stands at levels 9 and 10",
+   "pass": true,
+   "info": {
+    "count": 1
+   }
+  },
+  {
+   "name": "at level 8 the great altar asks for level 9 and the rite",
+   "pass": true,
+   "info": [
+    {
+     "what": "level",
+     "line": "It asks for level 9. 1 holder stands empty."
+    },
+    {
+     "what": "rite",
+     "id": "rings",
+     "line": "Still to do: the Rite of the Rings."
+    }
+   ]
+  },
+  {
+   "name": "at level 9 without the rite it cannot be lit, and its line names the rite",
+   "pass": true,
+   "info": [
+    {
+     "what": "rite",
+     "id": "rings",
+     "line": "Still to do: the Rite of the Rings."
+    }
+   ]
+  },
+  {
+   "name": "the rite's XP is not kept while the bar is stopped",
+   "pass": true,
+   "info": {
+    "before": 1040,
+    "after": 1040
+   }
+  },
+  {
+   "name": "at level 9 with the rite it can be lit (the Knell not asked until step 4)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "lighting it gives level 10 and sets the altar there with level 10 candles (three clusters of 3 and the taper)",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "level": 10,
+    "candles": [
+     "dripCandles@0",
+     "dripCandles@7",
+     "dripCandles@3",
+     "beeswaxTaper@5"
+    ],
+    "pieces": {
+     "pieces": 12,
+     "candles": 10,
+     "fine": true
+    }
+   }
+  },
+  {
+   "name": "after it the bar stops at 10 (the Heartwood gives no level past 10; Northwood's bars come with it)",
+   "pass": true,
+   "info": {
+    "level": 10,
+    "from": null,
+    "to": null,
+    "have": 1040,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "end"
+   }
+  },
+  {
+   "name": "a save and load keeps level, XP, the great altars, the rites and the set altar",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "Rootway is a field rite taught by the Rite of the Rings",
+   "pass": true,
+   "info": {
+    "name": "Rootway",
+    "kind": "field",
+    "field": "rootway",
+    "rite": "rings",
+    "learn": {},
+    "text": "Step into an old tree's roots and come up out of another linked tree. The Rootway trees glow.",
+    "_call": "Eleven Altars' own travelling rite (chapter/heartwood/rootway.js, its words), taught to both witches for good by the Rite of the Rings (index.js). The level plan names no spell for the rite, so Eleven Altars' is used."
+   }
+  },
+  {
+   "name": "the rite gives Rootway only (no candle or piece)",
+   "pass": true,
+   "info": {
+    "_about": "The Rite of the Rings gives Rootway only (as Eleven Altars).",
+    "rings": []
+   }
+  },
+  {
+   "name": "the Acorns and oak leaves teach Rootbound Return",
+   "pass": true,
+   "info": [
+    "rootboundReturn"
+   ]
+  },
+  {
+   "name": "the Acorn Knife grants Rootsnare and Oakheart; the Oakleaf Ring Shepherd; the Bell Bangle Bellringer",
+   "pass": true,
+   "info": {
+    "knife": [
+     "rootsnare",
+     "oakheart"
+    ],
+    "ring": [
+     "shepherd"
+    ],
+    "bangle": [
+     "bellringer"
+    ]
+   }
+  },
+  {
+   "name": "the one spell nothing teaches yet is the one listed as a question (Bramblewhip)",
+   "pass": true,
+   "info": [
+    "bramblewhip"
+   ]
+  },
+  {
+   "name": "every find names gear or a piece the rules have, at a spot the land has",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "the three gear finds go into the bag",
+   "pass": true,
+   "info": [
+    {
+     "id": "acornKnife",
+     "name": "Acorn Knife",
+     "slot": "blade"
+    },
+    {
+     "id": "oakleafRing",
+     "name": "Oakleaf Ring",
+     "slot": "ring"
+    },
+    {
+     "id": "bellBangle",
+     "name": "Bell Bangle",
+     "slot": "bangle"
+    }
+   ]
+  },
+  {
+   "name": "weaving: Leather Bracers and the Bell Bangle make the Chiming Bracers",
+   "pass": true,
+   "info": {
+    "a": "leatherBracers",
+    "b": "bellBangle",
+    "makes": "chimingBracers"
+   }
+  },
+  {
+   "name": "weaving: the Crescent Herb Knife and the Thornwood Staff make the Sapwood Staff",
+   "pass": true,
+   "info": {
+    "a": "crescentKnife",
+    "b": "thornwoodStaff",
+    "makes": "sapwoodStaff",
+    "_call": "The catalog's Herb Boline is joined with the Crescent Herb Knife (1-gear.csv), so the Sapwood Staff is woven from the Crescent Herb Knife and the Thornwood Staff."
+   }
+  },
+  {
+   "name": "both can cast Featherfoot on arriving, and Rootway once the rite is solved",
+   "pass": true,
+   "info": {
+    "before": {
+     "io": [
+      "starbolt",
+      "moonwell",
+      "brambleCradle",
+      "crescentBlades",
+      "lunarMend",
+      "silverleafSalve",
+      "undertow",
+      "featherfoot",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "starfold"
+     ],
+     "kore": [
+      "jestSparks",
+      "mirage",
+      "galeKnot",
+      "undertow",
+      "featherfoot",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "starfold",
+      "threadbridge"
+     ]
+    },
+    "after": {
+     "io": [
+      "starbolt",
+      "moonwell",
+      "brambleCradle",
+      "crescentBlades",
+      "lunarMend",
+      "silverleafSalve",
+      "undertow",
+      "featherfoot",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "rootway",
+      "starfold"
+     ],
+     "kore": [
+      "jestSparks",
+      "mirage",
+      "galeKnot",
+      "undertow",
+      "featherfoot",
+      "lanternSight",
+      "moonstep",
+      "reedbreath",
+      "rootway",
+      "starfold",
+      "threadbridge"
+     ]
+    }
+   }
+  }
+ ]
+}

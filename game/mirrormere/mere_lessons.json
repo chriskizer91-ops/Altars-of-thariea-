@@ -1,100 +1,537 @@
 {
   "_about": "Mirrormere, step 3 stage C (Dec 13, 2026): the lessons on Mirrormere. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/mirrormere/mere_lessons.js, which uses Home Isle's own runner (game/home-isle/isle_lessons.js, not changed): the same card, ring, marker, Skip, one at a time, shown once and saved, and Gear's 'How to play'. Every word can be changed here without touching code. HOW IT IS WRITTEN: each lesson is written as Home Isle's are (read the '_about' of game/home-isle/lessons.json: trigger, needs, doneIf, oldSave, and each step's say, keys, point, point2, where, travel, when, done, back). Two kinds: (1) 'from': a Home Isle lesson brought across: its id, title and every word come from Home Isle's lessons.json itself, unchanged, when the page is built; only what starts it here may differ ('trigger', 'needs', 'doneIf', 'oldSave'), 'only' (which of its steps are used here, counted from 0), 'stepsOver' (a step's 'where' or 'point', never its words) and 'words' (a step whose sentence had to change for this land: listed in docs/mirrormere/step-3c/lessons.md as NEW, a PROPOSAL). A player who did a Home Isle lesson is not taught it again here, because it keeps Home Isle's id. (2) Mirrormere's own lessons (ids starting 'mere:'): every sentence in them is NEW, a PROPOSAL, except where '_words' says it is Home Isle's. MIRRORMERE'S OWN EXTRAS: 'under': true lets the lesson show while a witch is under the water (every other lesson waits until she is back up, so a card never costs her her dive; under-water steps never ask for Got it). 'cut': true lets the lesson come before the one showing (that one comes back after). 'known': a Home Isle lesson that already teaches it (done there means done here). A step's 'skipIf': passed over when this is true ('done:<lesson>' or 'st:<something true>'). {todo} is what the great altar still asks for; {other} is the witch you are not playing; {places} and {candles} what lighting the great altar gives. 'trigger' may hold several, split by '|'.",
   "lessons": [
-    { "from": "move" },
-    { "from": "jump" },
-    { "from": "dash" },
-    { "from": "swap" },
-    { "id": "mere:arrive", "title": "Your altar came with you", "trigger": "after:swap", "doneIf": "st:pearlsSet", "oldSave": "st:anyMereSet",
+    {
+      "from": "move"
+    },
+    {
+      "from": "jump"
+    },
+    {
+      "from": "dash"
+    },
+    {
+      "from": "swap"
+    },
+    {
+      "id": "mere:arrive",
+      "title": "Your altar came with you",
+      "trigger": "after:swap",
+      "doneIf": "st:pearlsSet",
+      "oldSave": "st:anyMereSet",
       "_words": "step 0 is new (from stage A's opening line, which it replaces); steps 1, 6, 7 are Home Isle's (the altar lesson); steps 2, 3, 5 are Home Isle's (the basket lesson); step 4 is the basket lesson's sentence with the Pearls in it (new)",
       "steps": [
-        { "say": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker.", "keys": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.", "point": "w:camp1", "travel": true, "done": "st:atCamp|st:anyRaised" },
-        { "say": "Tap Raise the camp altar.", "point": "#gAct", "where": "atCamp", "done": "st:campRaised|st:pearlsHeld", "skipIf": "done:altar" },
-        { "say": "Tap Gear.", "point": "#bGear", "done": "st:gearOpen|st:altarViewOpen|st:pearlsPlanned", "skipIf": "done:basket" },
-        { "say": "Tap Your altar.", "point": "#gearView .gr-alt", "done": "st:altarViewOpen|st:pearlsPlanned", "skipIf": "done:basket" },
-        { "say": "Tap the Pearls to put them on your altar (if the altar is full, take a piece off first).", "point": "#gv [data-id=pearls]", "done": "st:pearlsPlanned", "skipIf": "done:basket" },
-        { "say": "Tap Back, then close Gear with the cross.", "point": "#gv [data-v=back]|#gearView .gr-x", "done": "st:playScreen", "skipIf": "done:basket" },
-        { "say": "Tap Set my altar.", "point": "#gAct", "where": "atCamp", "done": "st:setting|st:pearlsSet", "skipIf": "done:altar" },
-        { "say": "Tap Done.", "point": "#gb [data-a=done]", "done": "st:notSetting", "skipIf": "done:altar" } ] },
-    { "from": "learning", "trigger": "after:mere:arrive", "needs": "mere:arrive", "oldSave": "st:anyMereSet",
-      "words": { "1": { "say": "Finding places, raising camp altars and solving rites fill this bar with XP." } } },
-    { "from": "chooser", "oldSave": "cast:any" },
-    { "id": "mere:fullForm", "title": "First form and full form", "trigger": "st:bladesFull", "needs": "chooser", "oldSave": "st:anyMereSet",
+        {
+          "say": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker.",
+          "keys": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+          "point": "w:camp1",
+          "travel": true,
+          "done": "st:atCamp|st:anyRaised"
+        },
+        {
+          "say": "Tap Raise the camp altar.",
+          "point": "#gAct",
+          "where": "atCamp",
+          "done": "st:campRaised|st:pearlsHeld",
+          "skipIf": "done:altar"
+        },
+        {
+          "say": "Tap Gear.",
+          "point": "#bGear",
+          "done": "st:gearOpen|st:altarViewOpen|st:pearlsPlanned",
+          "skipIf": "done:basket"
+        },
+        {
+          "say": "Tap Your altar.",
+          "point": "#gearView .gr-alt",
+          "done": "st:altarViewOpen|st:pearlsPlanned",
+          "skipIf": "done:basket"
+        },
+        {
+          "say": "Tap the Pearls to put them on your altar (if the altar is full, take a piece off first).",
+          "point": "#gv [data-id=pearls]",
+          "done": "st:pearlsPlanned",
+          "skipIf": "done:basket"
+        },
+        {
+          "say": "Tap Back, then close Gear with the cross.",
+          "point": "#gv [data-v=back]|#gearView .gr-x",
+          "done": "st:playScreen",
+          "skipIf": "done:basket"
+        },
+        {
+          "say": "Tap Set my altar.",
+          "point": "#gAct",
+          "where": "atCamp",
+          "done": "st:setting|st:pearlsSet",
+          "skipIf": "done:altar"
+        },
+        {
+          "say": "Tap Done.",
+          "point": "#gb [data-a=done]",
+          "done": "st:notSetting",
+          "skipIf": "done:altar"
+        }
+      ]
+    },
+    {
+      "from": "learning",
+      "trigger": "after:mere:arrive",
+      "needs": "mere:arrive",
+      "oldSave": "st:anyMereSet",
+      "words": {
+        "1": {
+          "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+        }
+      }
+    },
+    {
+      "from": "chooser",
+      "oldSave": "cast:any"
+    },
+    {
+      "id": "mere:fullForm",
+      "title": "First form and full form",
+      "trigger": "st:bladesFull",
+      "needs": "chooser",
+      "oldSave": "st:anyMereSet",
       "_words": "step 2 is Home Isle's (the chooser lesson); steps 0 and 1 are new; step 1 follows Home Isle's 'The bridge is Kore's: tap the Io button to play as Kore.'",
       "steps": [
-        { "say": "With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3.", "done": "ok|ev:cast:crescentBlades" },
-        { "say": "Crescent Blades is Io's: tap the Kore button to play as Io.", "point": "#bSwap", "done": "st:isIo", "skipIf": "st:isIo" },
-        { "say": "Pick Crescent Blades beside Cast.", "point": "#spellList [data-sp=crescentBlades]|#bSpell", "done": "st:inHand:crescentBlades|ev:cast:crescentBlades" },
-        { "say": "Tap Cast.", "point": "#bCast", "done": "ev:cast:crescentBlades" } ] },
-    { "from": "take", "trigger": "st:nearFindLand", "oldSave": "st:anyFindTaken" },
-    { "from": "wear", "stepsOver": { "1": { "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]" }, "2": { "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]" } } },
-    { "from": "rest", "needs": "learning" },
-    { "from": "passive", "stepsOver": { "0": { "where": "passiveListed" } } },
-    { "from": "weave", "stepsOver": { "0": { "where": "weaveShown" } } },
-    { "from": "learned" },
-    { "from": "level", "oldSave": "level5" },
-    { "id": "mere:barStop", "title": "The bar stops", "trigger": "ev:barStop", "oldSave": "level5",
-      "_words": "new: Home Isle's barStop sentence with Mirrormere's level and rite",
-      "steps": [ { "say": "On Mirrormere the bar stops at level 5: light the great altar to grow, and it asks for the Rite of the Still Mere.", "done": "ok" } ] },
-    { "id": "mere:wind", "title": "The wind at the edge", "trigger": "ev:windEdge", "oldSave": "st:greatLit",
-      "_words": "new: Home Isle's wind sentence with the ridge and the crater (the page's own line is 'A strong wind off the ridge pushes you back.')",
-      "steps": [ { "say": "A strong wind off the ridge holds the witches in the crater until the great altar is lit.", "done": "ok" } ] },
-    { "from": "fell", "stepsOver": { "0": { "where": "fallingFar" } } },
-    { "id": "mere:swim", "title": "Swimming", "trigger": "st:swimming", "oldSave": "told:island",
-      "steps": [ { "say": "In deep water she swims, and {other} swims along with her.", "done": "ok" } ] },
-    { "from": "rite:moonstep", "trigger": "st:atLakeEdge", "needs": "chooser" },
-    { "id": "mere:moonstep", "title": "Moonstep on the lake", "trigger": "ev:moonstepOnLake", "oldSave": "cast:moonstep",
-      "steps": [ { "say": "Moonstep lasts 22 seconds, then she swims; it bears only her, so {other} swims after.", "done": "ok|ev:moonstepEnd" } ] },
-    { "from": "great", "only": [0], "oldSave": "told:great" },
-    { "id": "mere:stillToDo", "title": "What the great altar asks", "trigger": "ev:greatStand", "doneIf": "st:greatCanLight", "oldSave": "told:great",
+        {
+          "say": "With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3.",
+          "done": "ok|ev:cast:crescentBlades"
+        },
+        {
+          "say": "Crescent Blades is Io's: tap the Kore button to play as Io.",
+          "point": "#bSwap",
+          "done": "st:isIo",
+          "skipIf": "st:isIo"
+        },
+        {
+          "say": "Pick Crescent Blades beside Cast.",
+          "point": "#spellList [data-sp=crescentBlades]|#bSpell",
+          "done": "st:inHand:crescentBlades|ev:cast:crescentBlades"
+        },
+        {
+          "say": "Tap Cast.",
+          "point": "#bCast",
+          "done": "ev:cast:crescentBlades"
+        }
+      ]
+    },
+    {
+      "from": "take",
+      "trigger": "st:nearFindLand",
+      "oldSave": "st:anyFindTaken"
+    },
+    {
+      "from": "wear",
+      "stepsOver": {
+        "1": {
+          "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+        },
+        "2": {
+          "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+        }
+      }
+    },
+    {
+      "from": "rest",
+      "needs": "learning"
+    },
+    {
+      "from": "passive",
+      "stepsOver": {
+        "0": {
+          "where": "passiveListed"
+        }
+      }
+    },
+    {
+      "from": "weave",
+      "stepsOver": {
+        "0": {
+          "where": "weaveShown"
+        }
+      }
+    },
+    {
+      "from": "learned"
+    },
+    {
+      "from": "level",
+      "oldSave": "level5"
+    },
+    {
+      "id": "mere:barStop",
+      "title": "The bar stops",
+      "trigger": "ev:barStop",
+      "oldSave": "level5",
+      "_words": "new: Home Isle's barStop sentence with Mirrormere's level and rite (step 4: and the False Moon)",
       "steps": [
-        { "say": "Its words name what is still to do here: {todo}. Then come back and light it.", "done": "ok" },
-        { "say": "The Rite of the Still Mere waits at the three standing stones on the west shore.", "point": "w:stones", "done": "ok", "skipIf": "st:riteDone" } ] },
-    { "from": "rite:lanternSight", "trigger": "after:mere:stillToDo|ev:pick:lanternSight", "needs": "chooser", "oldSave": "cast:lanternSight" },
-    { "from": "rite:starfold", "trigger": "ev:pick:starfold", "oldSave": "cast:starfold" },
-    { "id": "mere:bridge", "title": "Kore's bridge of thread", "trigger": "ev:pick:threadbridge", "known": "basket", "oldSave": "cast:threadbridge",
+        {
+          "say": "On Mirrormere the bar stops at level 5: light the great altar to grow. It asks for the Rite of the Still Mere, and the False Moon cut loose.",
+          "done": "ok"
+        }
+      ]
+    },
+    {
+      "id": "mere:wind",
+      "title": "The wind at the edge",
+      "trigger": "ev:windEdge",
+      "oldSave": "st:greatLit",
+      "_words": "new: Home Isle's wind sentence with the ridge and the crater (the page's own line is 'A strong wind off the ridge pushes you back.')",
+      "steps": [
+        {
+          "say": "A strong wind off the ridge holds the witches in the crater until the great altar is lit.",
+          "done": "ok"
+        }
+      ]
+    },
+    {
+      "from": "fell",
+      "stepsOver": {
+        "0": {
+          "where": "fallingFar"
+        }
+      }
+    },
+    {
+      "id": "mere:swim",
+      "title": "Swimming",
+      "trigger": "st:swimming",
+      "oldSave": "told:island",
+      "steps": [
+        {
+          "say": "In deep water she swims, and {other} swims along with her.",
+          "done": "ok"
+        }
+      ]
+    },
+    {
+      "from": "rite:moonstep",
+      "trigger": "st:atLakeEdge",
+      "needs": "chooser"
+    },
+    {
+      "id": "mere:moonstep",
+      "title": "Moonstep on the lake",
+      "trigger": "ev:moonstepOnLake",
+      "oldSave": "cast:moonstep",
+      "steps": [
+        {
+          "say": "Moonstep lasts 22 seconds, then she swims; it bears only her, so {other} swims after.",
+          "done": "ok|ev:moonstepEnd"
+        }
+      ]
+    },
+    {
+      "from": "great",
+      "only": [
+        0
+      ],
+      "oldSave": "told:great"
+    },
+    {
+      "id": "mere:stillToDo",
+      "title": "What the great altar asks",
+      "trigger": "ev:greatStand",
+      "doneIf": "st:greatCanLight",
+      "oldSave": "told:great",
+      "steps": [
+        {
+          "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+          "done": "ok"
+        },
+        {
+          "say": "The Rite of the Still Mere waits at the three standing stones on the west shore.",
+          "point": "w:stones",
+          "done": "ok",
+          "skipIf": "st:riteDone"
+        }
+      ]
+    },
+    {
+      "from": "rite:lanternSight",
+      "trigger": "after:mere:stillToDo|ev:pick:lanternSight",
+      "needs": "chooser",
+      "oldSave": "cast:lanternSight"
+    },
+    {
+      "from": "rite:starfold",
+      "trigger": "ev:pick:starfold",
+      "oldSave": "cast:starfold"
+    },
+    {
+      "id": "mere:bridge",
+      "title": "Kore's bridge of thread",
+      "trigger": "ev:pick:threadbridge",
+      "known": "basket",
+      "oldSave": "cast:threadbridge",
       "_words": "Home Isle's: the basket lesson's last two steps, word for word",
       "steps": [
-        { "say": "On flat ground, tap Cast: a bridge spins out ahead of her.", "point": "#bCast", "done": "ev:cast:threadbridge" },
-        { "say": "Walk onto the bridge.", "point": "w:bridge", "done": "st:onBridge", "back": { "if": "st:noBridge", "to": 0 } } ] },
-    { "id": "mere:stones", "title": "The standing stones", "trigger": "ev:stonesPrompt", "doneIf": "st:riteDone", "oldSave": "rite:stillmere",
+        {
+          "say": "On flat ground, tap Cast: a bridge spins out ahead of her.",
+          "point": "#bCast",
+          "done": "ev:cast:threadbridge"
+        },
+        {
+          "say": "Walk onto the bridge.",
+          "point": "w:bridge",
+          "done": "st:onBridge",
+          "back": {
+            "if": "st:noBridge",
+            "to": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mere:stones",
+      "title": "The standing stones",
+      "trigger": "ev:stonesPrompt",
+      "doneIf": "st:riteDone",
+      "oldSave": "rite:stillmere",
       "_words": "step 1 is Home Isle's (the end of its rite lesson's sentence); step 0 is new",
       "steps": [
-        { "say": "In this rite each Turn button turns one stone: turn them until their reflections read the star carved on the dais.", "done": "ok|ev:riteBegin" },
-        { "say": "Tap Begin the rite.", "point": "#gAct", "where": "nearStones", "done": "ev:riteBegin" } ] },
-    { "id": "mere:reedbreath", "title": "Reedbreath", "trigger": "ev:rite:stillmere", "oldSave": "cast:reedbreath",
+        {
+          "say": "In this rite each Turn button turns one stone: turn them until their reflections read the star carved on the dais.",
+          "done": "ok|ev:riteBegin"
+        },
+        {
+          "say": "Tap Begin the rite.",
+          "point": "#gAct",
+          "where": "nearStones",
+          "done": "ev:riteBegin"
+        }
+      ]
+    },
+    {
+      "id": "mere:reedbreath",
+      "title": "Reedbreath",
+      "trigger": "ev:rite:stillmere",
+      "oldSave": "cast:reedbreath",
       "_words": "step 0 follows Home Isle's rite spell lessons ('Moonstep is yours: pick it beside Cast.'); steps 1 and 2 are new",
       "steps": [
-        { "say": "Reedbreath is yours: pick it beside Cast.", "point": "#spellList [data-sp=reedbreath]|#bSpell", "done": "st:inHand:reedbreath|ev:cast:reedbreath" },
-        { "say": "Swim out over deep water first: cast it there, not on the shore.", "point": "w:deep", "travel": true, "done": "st:overDeep|ev:cast:reedbreath" },
-        { "say": "Now tap Cast: she sinks to the lake bed, and {other} with her.", "point": "#bCast", "where": "overDeep", "done": "ev:cast:reedbreath" } ] },
-    { "id": "mere:reedLand", "title": "Reedbreath on the shore", "trigger": "ev:reedbreathOnLand", "cut": true, "oldSave": "cast:reedbreath",
-      "steps": [ { "say": "Reedbreath's breath runs from the moment it is cast: cast it out over deep water, not on the shore.", "done": "ok|ev:sink" } ] },
-    { "id": "mere:dive", "title": "Under the water", "trigger": "ev:bed", "under": true, "oldSave": "cast:reedbreath",
+        {
+          "say": "Reedbreath is yours: pick it beside Cast.",
+          "point": "#spellList [data-sp=reedbreath]|#bSpell",
+          "done": "st:inHand:reedbreath|ev:cast:reedbreath"
+        },
+        {
+          "say": "Swim out over deep water first: cast it there, not on the shore.",
+          "point": "w:deep",
+          "travel": true,
+          "done": "st:overDeep|ev:cast:reedbreath"
+        },
+        {
+          "say": "Now tap Cast: she sinks to the lake bed, and {other} with her.",
+          "point": "#bCast",
+          "where": "overDeep",
+          "done": "ev:cast:reedbreath"
+        }
+      ]
+    },
+    {
+      "id": "mere:reedLand",
+      "title": "Reedbreath on the shore",
+      "trigger": "ev:reedbreathOnLand",
+      "cut": true,
+      "oldSave": "cast:reedbreath",
+      "steps": [
+        {
+          "say": "Reedbreath's breath runs from the moment it is cast: cast it out over deep water, not on the shore.",
+          "done": "ok|ev:sink"
+        }
+      ]
+    },
+    {
+      "id": "mere:dive",
+      "title": "Under the water",
+      "trigger": "ev:bed",
+      "under": true,
+      "oldSave": "cast:reedbreath",
       "_words": "new; steps 0 and 1 show under the water: one short sentence each, no Got it",
       "steps": [
-        { "say": "She has 40 seconds of breath: walk the lake bed.", "done": "ev:moved|ev:breathEnd|ev:surfaced" },
-        { "say": "Hold Jump to rise; let go to sink again.", "point": "#bJump", "done": "ev:jump|ev:breathEnd|ev:surfaced" },
-        { "say": "When her breath runs out, up she comes; Reedbreath gathers again for the next dive.", "where": "notUnder", "done": "ok" } ] },
-    { "id": "mere:village", "title": "The drowned village", "trigger": "st:overVillage", "doneIf": "st:villageFound", "oldSave": "st:villageFound",
-      "steps": [ { "say": "The drowned village lies below: it counts as found once a witch walks down in it.", "done": "ok|ev:villageFound" } ] },
-    { "id": "mere:glint", "title": "Something under the water", "trigger": "ev:glint", "doneIf": "st:hasReed", "oldSave": "rite:stillmere",
+        {
+          "say": "She has 40 seconds of breath: walk the lake bed.",
+          "done": "ev:moved|ev:breathEnd|ev:surfaced"
+        },
+        {
+          "say": "Hold Jump to rise; let go to sink again.",
+          "point": "#bJump",
+          "done": "ev:jump|ev:breathEnd|ev:surfaced"
+        },
+        {
+          "say": "When her breath runs out, up she comes; Reedbreath gathers again for the next dive.",
+          "where": "notUnder",
+          "done": "ok"
+        }
+      ]
+    },
+    {
+      "id": "mere:village",
+      "title": "The drowned village",
+      "trigger": "st:overVillage",
+      "doneIf": "st:villageFound",
+      "oldSave": "st:villageFound",
       "steps": [
-        { "say": "Something lies down on the lake bed: the witches must breathe under the water to reach it.", "done": "ok" },
-        { "say": "Reedbreath, which lets them breathe down there, is learned at the standing stones.", "point": "w:stones", "done": "ok|st:hasReed" } ] },
-    { "id": "mere:glintReed", "title": "Something under the water", "trigger": "ev:glint", "needs": "mere:reedbreath", "doneIf": "st:diving", "oldSave": "st:anyUnderTaken",
+        {
+          "say": "The drowned village lies below: it counts as found once a witch walks down in it.",
+          "done": "ok|ev:villageFound"
+        }
+      ]
+    },
+    {
+      "id": "mere:glint",
+      "title": "Something under the water",
+      "trigger": "ev:glint",
+      "doneIf": "st:hasReed",
+      "oldSave": "rite:stillmere",
       "steps": [
-        { "say": "Reedbreath lets her reach it: pick it beside Cast.", "point": "#spellList [data-sp=reedbreath]|#bSpell", "done": "st:inHand:reedbreath|ev:cast:reedbreath" },
-        { "say": "Then tap Cast here, over the deep water.", "point": "#bCast", "where": "overDeep", "done": "ev:cast:reedbreath" } ] },
-    { "id": "mere:takeUnder", "title": "Taking a find under the water", "trigger": "st:nearFindUnder", "under": true, "oldSave": "st:anyUnderTaken",
+        {
+          "say": "Something lies down on the lake bed: the witches must breathe under the water to reach it.",
+          "done": "ok"
+        },
+        {
+          "say": "Reedbreath, which lets them breathe down there, is learned at the standing stones.",
+          "point": "w:stones",
+          "done": "ok|st:hasReed"
+        }
+      ]
+    },
+    {
+      "id": "mere:glintReed",
+      "title": "Something under the water",
+      "trigger": "ev:glint",
+      "needs": "mere:reedbreath",
+      "doneIf": "st:diving",
+      "oldSave": "st:anyUnderTaken",
+      "steps": [
+        {
+          "say": "Reedbreath lets her reach it: pick it beside Cast.",
+          "point": "#spellList [data-sp=reedbreath]|#bSpell",
+          "done": "st:inHand:reedbreath|ev:cast:reedbreath"
+        },
+        {
+          "say": "Then tap Cast here, over the deep water.",
+          "point": "#bCast",
+          "where": "overDeep",
+          "done": "ev:cast:reedbreath"
+        }
+      ]
+    },
+    {
+      "id": "mere:takeUnder",
+      "title": "Taking a find under the water",
+      "trigger": "st:nearFindUnder",
+      "under": true,
+      "oldSave": "st:anyUnderTaken",
       "_words": "new; shows under the water: one short sentence, no Got it",
-      "steps": [ { "say": "Down here too, tap Take.", "point": "#gAct", "done": "ev:take|ev:breathEnd" } ] },
-    { "id": "mere:greatLit", "title": "The great altar lit", "trigger": "ev:greatLit", "oldSave": "st:greatLit",
+      "steps": [
+        {
+          "say": "Down here too, tap Take.",
+          "point": "#gAct",
+          "done": "ev:take|ev:breathEnd"
+        }
+      ]
+    },
+    {
+      "from": "beast"
+    },
+    {
+      "from": "thanks"
+    },
+    {
+      "from": "blade"
+    },
+    {
+      "from": "hurt"
+    },
+    {
+      "from": "fight"
+    },
+    {
+      "from": "bossPick"
+    },
+    {
+      "id": "mere:pull",
+      "title": "The second moon pulls",
+      "trigger": "ev:moonPull",
+      "oldSave": "st:greatLit",
+      "_words": "new (step 4): what the False Moon's Pull does on the lake, in Eleven Altars' own terms (its chapter's firstPull and mirrorling lines)",
+      "steps": [
+        {
+          "say": "When the second moon on the lake flares, it Pulls: cursed animals on the shore are dragged toward the water, and where one goes in, its reflection can climb out, a mirrorling. Walk up to a mirrorling to fight it.",
+          "done": "ok"
+        }
+      ]
+    },
+    {
+      "id": "mere:gate",
+      "title": "Gate 1",
+      "staged": true,
+      "needs": "",
+      "trigger": "ev:gateStart",
+      "_words": "new (step 4): Gate 1 as agreed on Dec 11",
+      "steps": [
+        {
+          "say": "Gate 1: the heron's mirrorling, the otter's, then the False Moon, one after another. There is no running; between them each witch gets a little light back.",
+          "point": "#ffGate",
+          "done": "ok|ev:fightMenu"
+        }
+      ]
+    },
+    {
+      "id": "mere:moonParts",
+      "title": "The False Moon",
+      "staged": true,
+      "needs": "",
+      "trigger": "ev:moonStage",
+      "_words": "new (step 4): the False Moon's three parts (Eleven Altars' falsemoon.js: rim, spokes, heart) and its Pull in a staged fight",
+      "steps": [
+        {
+          "say": "The False Moon is cut loose in three parts: its rim with Blade, its spokes with spells, its heart only with a great ritual. Its bar says which part is in front.",
+          "point": "#ffFoes",
+          "done": "ok|ev:moonPart|ev:fightEnd"
+        },
+        {
+          "say": "Every fifth turn it Pulls: both witches' bars empty. Keep your light up.",
+          "point": "#ffParty",
+          "done": "ok|ev:moonPull|ev:fightEnd"
+        }
+      ]
+    },
+    {
+      "id": "mere:greatLit",
+      "title": "The great altar lit",
+      "trigger": "ev:greatLit",
+      "oldSave": "st:greatLit",
       "_words": "step 0 is Home Isle's first sentence without its second half (on Mirrormere three candles could already stand together); step 1 is new, from the page's own line 'The wind eases on the crater's east rim, toward Bogmire Fen.'",
       "steps": [
-        { "say": "Your altar has grown to {places} places and {candles} candles.", "done": "ok" },
-        { "say": "The wind has eased on the crater's east rim, toward Bogmire Fen: that is the way on.", "point": "w:wayOut", "done": "ok" } ] },
-    { "id": "mere:wayOut", "title": "The way on", "trigger": "ev:eased", "oldSave": "st:leftOnce",
-      "steps": [ { "say": "The wind has eased here: walk on over the rim to leave Mirrormere.", "point": "w:wayOut", "done": "ok|st:leftOnce" } ] }
+        {
+          "say": "Your altar has grown to {places} places and {candles} candles.",
+          "done": "ok"
+        },
+        {
+          "say": "The wind has eased on the crater's east rim, toward Bogmire Fen: that is the way on.",
+          "point": "w:wayOut",
+          "done": "ok"
+        }
+      ]
+    },
+    {
+      "id": "mere:wayOut",
+      "title": "The way on",
+      "trigger": "ev:eased",
+      "oldSave": "st:leftOnce",
+      "steps": [
+        {
+          "say": "The wind has eased here: walk on over the rim to leave Mirrormere.",
+          "point": "w:wayOut",
+          "done": "ok|st:leftOnce"
+        }
+      ]
+    }
   ]
 }

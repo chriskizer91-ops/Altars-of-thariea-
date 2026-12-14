@@ -1,0 +1,657 @@
+{
+ "when": "2026-12-14T19:50:45.957Z",
+ "layers": {
+  "mirrormere": {
+   "levels": "mere_levels.json",
+   "tables": "mere_tables.json"
+  },
+  "bogmire": {
+   "levels": "bog_levels.json",
+   "tables": "bog_tables.json"
+  },
+  "heartwood": {
+   "levels": "hw_levels.json",
+   "tables": "hw_tables.json"
+  },
+  "northwood": {
+   "levels": "north_levels.json",
+   "tables": "north_tables.json"
+  },
+  "harvest": {
+   "levels": "harvest_levels.json",
+   "tables": "harvest_tables.json"
+  },
+  "stormwall": {
+   "levels": "storm_levels.json",
+   "tables": "storm_tables.json"
+  },
+  "frostcrown": {
+   "levels": "frost_levels.json",
+   "tables": "frost_tables.json"
+  }
+ },
+ "checks": [
+  {
+   "name": "Frostcrown's tables (shared + every earlier land's + its own) point only at things that exist",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "every earlier land's files were laid over in order (Mirrormere to the Stormwall), then Frostcrown's",
+   "pass": true,
+   "got": [
+    "mirrormere",
+    "bogmire",
+    "heartwood",
+    "northwood",
+    "harvest",
+    "stormwall",
+    "frostcrown"
+   ],
+   "want": "in order"
+  },
+  {
+   "name": "the shared files themselves have no Frostcrown entries (laid over only in the bundle)",
+   "pass": true,
+   "got": "shared",
+   "want": "none"
+  },
+  {
+   "name": "every Frostcrown entry is in the bundle: 5 altar pieces, 2 gear, 5 abilities",
+   "pass": true,
+   "got": [
+    [
+     "iceCandles",
+     "ringOfIcicles",
+     "rimeCrystals",
+     "oxSkull",
+     "whiteHeather"
+    ],
+    [
+     "frostScythe",
+     "hoarfrostBell"
+    ],
+    [
+     "rimebite",
+     "toll",
+     "echo",
+     "emberWard",
+     "emberInHand"
+    ]
+   ],
+   "want": "all"
+  },
+  {
+   "name": "the bars from 2 to 14 are set (by a land's own file, or by the stand-ins where none is: listed)",
+   "pass": true,
+   "got": {
+    "bars": {
+     "2": 140,
+     "3": 280,
+     "4": 0,
+     "5": 200,
+     "6": 0,
+     "7": 200,
+     "8": 0,
+     "9": 200,
+     "10": 0,
+     "11": 0,
+     "12": 190,
+     "13": 0,
+     "14": 200,
+     "15": 0,
+     "_about": "XP for each level's bar (to reach that level from the one before). Turn these to change the pace.",
+     "_from": {
+      "2": 60,
+      "3": 120,
+      "_about": "Eleven Altars' own bars, where these came from (the game used them until Dec 11)"
+     },
+     "_dec11": "Step 4, part 5 (Dec 11, the coordinator's decision, a proposal Christopher can overrule; the coordinator had told him on Dec 9 that the bars would need to grow when creatures add XP): 60 -> 140 and 120 -> 280. With the animals (22 cursed, 10 XP each), the snarl fights (8 each) and the Blight Wraith (40) in, level 3 came after a fifth of the island's places (tests/home-isle/pace4.py: 6.4 minutes in); at 140 and 280 it comes after about two thirds of them on the shortest way.",
+     "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280).",
+     "_dec14": "15 is 0: the Stormwall's great altar gives it. Frostcrown has no bar of its own (one level, as Northwood): its XP teaches."
+    },
+    "standInsUsed": []
+   },
+   "want": "2..14"
+  },
+  {
+   "name": "arrives at level 15 with every earlier great altar lit (Home Isle to the Stormwall) and Frostcrown's dark",
+   "pass": true,
+   "got": [
+    15,
+    {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true,
+     "stormwall": true
+    }
+   ],
+   "want": 15
+  },
+  {
+   "name": "the earlier rites done (the Stormwall's Lamp Room among them): Thistledown and Ivyhold both witches' for good",
+   "pass": true,
+   "got": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin",
+    "stillmere",
+    "rushlights",
+    "rings",
+    "owl",
+    "lastSheaf",
+    "lampRoom"
+   ],
+   "want": "lampRoom"
+  },
+  {
+   "name": "the altar set: level 15, 17 pieces, 15 candles",
+   "pass": true,
+   "got": [
+    15,
+    17,
+    15
+   ],
+   "want": [
+    15,
+    17,
+    15
+   ]
+  },
+  {
+   "name": "flames on arriving: Io 34, Kore 34",
+   "pass": true,
+   "got": [
+    34,
+    34
+   ],
+   "want": ">= 15"
+  },
+  {
+   "name": "nothing in the arriving state is unknown to the tables (no problems on load)",
+   "pass": true,
+   "got": [],
+   "want": []
+  },
+  {
+   "name": "the bar is stopped from the start, for THIS land's great altar (\"great\"): XP can raise no level here",
+   "pass": true,
+   "got": {
+    "level": 15,
+    "from": 1410,
+    "to": null,
+    "have": 1410,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "great"
+   },
+   "want": "stopped, great"
+  },
+  {
+   "name": "a place found: 20 XP earned (it teaches), the bar's XP stays at 1410, level 15",
+   "pass": true,
+   "got": [
+    20,
+    1410,
+    15
+   ],
+   "want": [
+    20,
+    1410,
+    15
+   ]
+  },
+  {
+   "name": "the one altar holds 17 and 18 pieces, 15 and 16 candles at levels 15 and 16",
+   "pass": true,
+   "got": [
+    {
+     "pieces": 17,
+     "candles": 15,
+     "fine": true
+    },
+    {
+     "pieces": 18,
+     "candles": 16,
+     "fine": true
+    }
+   ],
+   "want": "17,18 / 15,16"
+  },
+  {
+   "name": "level 15: the game stands 15 candles (frost_levels.json candleAuto) and the plan passes",
+   "pass": true,
+   "got": [
+    15,
+    [
+     {
+      "spot": 0,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 7,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 1,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 2,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 6,
+      "item": "dripCandles"
+     }
+    ],
+    []
+   ],
+   "want": 15
+  },
+  {
+   "name": "level 16: the game stands 16 candles (frost_levels.json candleAuto) and the plan passes",
+   "pass": true,
+   "got": [
+    16,
+    [
+     {
+      "spot": 0,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 7,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 1,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 2,
+      "item": "dripCandles"
+     },
+     {
+      "spot": 6,
+      "item": "candlePair"
+     },
+     {
+      "spot": 3,
+      "item": "candlePair"
+     }
+    ],
+    []
+   ],
+   "want": 16
+  },
+  {
+   "name": "the pieces teach (the catalog, and the report's calls): Ice candles (candles, 3), Ring of icicles (none), Rime crystals: Rimebite, Ox skull: Ember Ward, White heather: Echo",
+   "pass": true,
+   "got": [
+    [
+     "iceCandles",
+     ""
+    ],
+    [
+     "ringOfIcicles",
+     ""
+    ],
+    [
+     "rimeCrystals",
+     "rimebite"
+    ],
+    [
+     "oxSkull",
+     "emberWard"
+    ],
+    [
+     "whiteHeather",
+     "echo"
+    ]
+   ],
+   "want": "as listed"
+  },
+  {
+   "name": "the gear: the Frost Scythe (Kore's blade, no spell), the Hoarfrost Bell (a charm: Toll)",
+   "pass": true,
+   "got": [
+    {
+     "name": "Frost Scythe",
+     "slot": "blade",
+     "for": "kore",
+     "attack": 28,
+     "abilities": [],
+     "offering": {
+      "strength": 2
+     },
+     "text": "A long scythe, its blade white with frost.",
+     "_attack": "A PROPOSAL: above Northwood's Wolf-Tooth Scythe (22) and the Antler Scythe (27), Kore's blade at level 15. Teaches nothing (the catalog: strength only under the group rule; Rimebite is the Rime crystals'). The words are a proposal; his picture is 01-Worn-pieces/06-frost-scythe."
+    },
+    {
+     "name": "Hoarfrost Bell",
+     "slot": "charm",
+     "abilities": [
+      "toll"
+     ],
+     "text": "A small bell under a skin of hoarfrost.",
+     "_where": "The catalog: 'dropped by the Rime Orrery' (step 4). Until step 4 it lies in the ice town under the Orrery's spot (frost_finds.json; a call). For both witches (the catalog). The words are a proposal; his picture is 01-Worn-pieces/09-hoarfrost-bell."
+    }
+   ],
+   "want": "as listed"
+  },
+  {
+   "name": "the Frost Scythe is written as the earlier lands' blades are (slot blade, for Kore, attack 28: above the Antler Scythe's 27 and the Reaper's Scythe's 23; the attack is for the fights, step 4)",
+   "pass": true,
+   "got": {
+    "name": "Frost Scythe",
+    "slot": "blade",
+    "for": "kore",
+    "attack": 28,
+    "abilities": [],
+    "offering": {
+     "strength": 2
+    },
+    "text": "A long scythe, its blade white with frost.",
+    "_attack": "A PROPOSAL: above Northwood's Wolf-Tooth Scythe (22) and the Antler Scythe (27), Kore's blade at level 15. Teaches nothing (the catalog: strength only under the group rule; Rimebite is the Rime crystals'). The words are a proposal; his picture is 01-Worn-pieces/06-frost-scythe."
+   },
+   "want": "blade, kore, 28"
+  },
+  {
+   "name": "level 15: 17 places; the Rime crystals, Ox skull, White heather and Ring of icicles set at camp altar 1",
+   "pass": true,
+   "got": [
+    true,
+    []
+   ],
+   "want": "set"
+  },
+  {
+   "name": "set: Rimebite, Ember Ward and Echo are being taught from the altar",
+   "pass": true,
+   "got": {
+    "io": [
+     "rimebite",
+     "emberWard",
+     "echo"
+    ],
+    "kore": [
+     "rimebite",
+     "emberWard"
+    ]
+   },
+   "want": "all three"
+  },
+  {
+   "name": "Rimebite in the chooser (a first form at once, as the other lands' new spells) with a look in the world (frost_spells.js)",
+   "pass": true,
+   "got": [
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "rimebite",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "rimebite",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   ],
+   "want": "rimebite"
+  },
+  {
+   "name": "Io wears the Hoarfrost Bell: Toll in her chooser, with a look (a ring of frost and the bell's note)",
+   "pass": true,
+   "got": [
+    "starbolt",
+    "moonwell",
+    "brambleCradle",
+    "crescentBlades",
+    "lunarMend",
+    "rimebite",
+    "silverleafSalve",
+    "toll",
+    "undertow",
+    "lanternSight",
+    "moonstep",
+    "reedbreath",
+    "starfold"
+   ],
+   "want": "toll"
+  },
+  {
+   "name": "every spell either witch can cast here has a look in the world",
+   "pass": true,
+   "got": [],
+   "want": "none missing"
+  },
+  {
+   "name": "the great altar: 15 holders, asks level 15 and the Rite of the Frozen Rings, gives level 16 (the Red Mesas' first); its gate boss switch (rimeOrrery) off until step 4",
+   "pass": true,
+   "got": {
+    "asks": {
+     "level": 15,
+     "rites": [
+      "frozenRings"
+     ],
+     "_rites": "The Rite of the Frozen Rings (Eleven Altars' lore: 3-places.md, 'thaw the orrery's three rings in the right order; each one you thaw lets the next turn'). Its id here is 'frozenRings' (Eleven Altars has no code for it, only the rings' model: props/orrery_rings.js).",
+     "shrines": [],
+     "rimeOrrery": false,
+     "_rimeOrrery": "Gate 3 (step 4: two sub-bosses, then the Rime Orrery, 'rings of ice turning slowly in the whiteout over the town': its spot is frost_layout.js P.orrery, over the ice town 40 m up). false: not asked yet; one switch when step 4 brings the fight."
+    },
+    "holders": 15,
+    "gives": {
+     "level": 16
+    }
+   },
+   "want": "as listed"
+  },
+  {
+   "name": "on arriving (level 15) it cannot be lit and its line names the rite: \"Still to do: the Rite of the Frozen Rings.\"",
+   "pass": true,
+   "got": "Still to do: the Rite of the Frozen Rings.",
+   "want": "the rite"
+  },
+  {
+   "name": "the rite's XP is the shared solveRite (30), earned though the bar is stopped",
+   "pass": true,
+   "got": 30,
+   "want": 30
+  },
+  {
+   "name": "Ember-in-Hand both witches' for good: a field gift of the Frozen Rings, cast from the chooser (field: emberInHand)",
+   "pass": true,
+   "got": [
+    {
+     "name": "Ember-in-Hand",
+     "kind": "field",
+     "field": "emberInHand",
+     "rite": "frozenRings",
+     "learn": {},
+     "text": "Warmth held in the palm: it melts ice walls and holds the cold and the whiteout off for a while.",
+     "_lore": "Eleven Altars' lore (3-places.md, Frostcrown: 'Taught: Ember-in-Hand', its words). Taught to both witches for good by the Rite of the Frozen Rings (a call: the lore names no rite for it, and this land's one rite is the Frozen Rings; the lore says its warmth thaws the orrery's rings). Eleven Altars has no rules or look for it; this page's own (frost_cast.js): 45 seconds, 60 to gather again (PROPOSALS)."
+    },
+    [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "emberInHand",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ]
+   ],
+   "want": "field"
+  },
+  {
+   "name": "at level 15 with the rite it can be lit (the Rime Orrery not yet asked: step 4)",
+   "pass": true,
+   "got": {
+    "holders": 15,
+    "standing": 15,
+    "missing": [],
+    "canLight": true,
+    "lit": false,
+    "gives": {
+     "level": 16
+    }
+   },
+   "want": "can light"
+  },
+  {
+   "name": "lit: level 16, the first level of the Red Mesas",
+   "pass": true,
+   "got": [
+    true,
+    16
+   ],
+   "want": 16
+  },
+  {
+   "name": "the altar grows there and then: 16 candles (frost_levels.json candleAuto 16)",
+   "pass": true,
+   "got": 16,
+   "want": 16
+  },
+  {
+   "name": "after it the bar has nowhere to go here (\"end\")",
+   "pass": true,
+   "got": {
+    "level": 16,
+    "from": null,
+    "to": null,
+    "have": 1410,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "end"
+   },
+   "want": "end"
+  },
+  {
+   "name": "saved and loaded: level 16, Frostcrown lit, the rite and Ember-in-Hand come back",
+   "pass": true,
+   "got": [
+    16,
+    true
+   ],
+   "want": "all"
+  },
+  {
+   "name": "every find is a real piece of gear or altar piece; every spot is named",
+   "pass": true,
+   "got": [
+    "frostScythe",
+    "hoarfrostBell",
+    "iceCandles",
+    "rimeCrystals",
+    "whiteHeather",
+    "oxSkull",
+    "ringOfIcicles"
+   ],
+   "want": "all real"
+  },
+  {
+   "name": "every Frostcrown piece and gear is placed (5 pieces, 2 gear)",
+   "pass": true,
+   "got": [
+    "frostScythe",
+    "hoarfrostBell",
+    "iceCandles",
+    "rimeCrystals",
+    "whiteHeather",
+    "oxSkull",
+    "ringOfIcicles"
+   ],
+   "want": "all"
+  },
+  {
+   "name": "every find is for level 15 (the only level here)",
+   "pass": true,
+   "got": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+   ],
+   "want": 15
+  },
+  {
+   "name": "seven places, each with its own line (from the lore)",
+   "pass": true,
+   "got": [
+    "The ice town",
+    "The observatory",
+    "The ice town's well",
+    "Frostmere's frozen shore",
+    "The crevasse bridges",
+    "The hermit's cave",
+    "The summit cairn"
+   ],
+   "want": 7
+  },
+  {
+   "name": "the way on: toward the Red Mesas, 153 degrees",
+   "pass": true,
+   "got": 153.3,
+   "want": 153
+  }
+ ],
+ "standInsUsed": [],
+ "arrive": {
+  "level": 15,
+  "xp": 1410,
+  "great": {
+   "home": true,
+   "mirrormere": true,
+   "bogmire": true,
+   "heartwood": true,
+   "northwood": true,
+   "harvest": true,
+   "stormwall": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere",
+   "rushlights",
+   "rings",
+   "owl",
+   "lastSheaf",
+   "lampRoom"
+  ]
+ },
+ "passed": 37,
+ "of": 37
+}

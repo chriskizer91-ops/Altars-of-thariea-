@@ -1,0 +1,282 @@
+{
+ "_about": "Frostcrown Peaks, step 3 (Dec 14, 2026): the lessons on Frostcrown, in Mirrormere's format (game/mirrormere/mere_lessons.json's _about says every key), run by game/frostcrown/frost_lessons.js on Mirrormere's runner (itself Home Isle's, unchanged); made from the Stormwall's list (game/stormwall/storm_lessons.json, read only). Christopher (Dec 10): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Home Isle's lessons that carry across are brought in word for word ('from'); a player who did them on Home Isle in this browser is not taught them again. Frostcrown's own lessons (ids starting 'frost:') teach what is new here, one sentence a step: every sentence in them is NEW, a PROPOSAL, except where '_words' says it is Home Isle's or Mirrormere's. Left out from the Stormwall's: its causeway, Thistledown, lamp room, Ivyhold, sea stack, puffin ledge, Skylark and wind lessons (the Stormwall's own things).",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "frost:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:candlesSet",
+   "oldSave": "st:anyFrostSet",
+   "_words": "Mirrormere's mere:arrive (by way of the Stormwall's), with the ice candles in place of the Pearls",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the snow near the landing, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the snow near the landing, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:candlesHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:candlesPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:candlesPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "The ice candles are a cluster of candles: tap them to put them on your altar.",
+     "point": "#gv [data-id=iceCandles]",
+     "done": "st:candlesPlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:candlesSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:frost:arrive",
+   "needs": "frost:arrive",
+   "oldSave": "st:anyFrostSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites give XP. Here XP teaches the spells on your altar and what you wear."
+    }
+   }
+  },
+  {
+   "id": "frost:oneLevel",
+   "title": "One level here",
+   "trigger": "after:learning",
+   "oldSave": "st:greatLit|rite:frozenRings",
+   "steps": [
+    {
+     "say": "Frostcrown is one level: the bar stays at 15 until the great altar is lit, and it asks for the Rite of the Frozen Rings.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "id": "frost:whiteout",
+   "title": "The whiteout",
+   "trigger": "ev:whiteout",
+   "oldSave": "st:greatLit",
+   "steps": [
+    {
+     "say": "The whiteout blinds you and drives you back at the edge of the peaks: turn back to where the snow is clear.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "frost:bridges",
+   "title": "The crevasse bridges",
+   "trigger": "st:nearBridge",
+   "oldSave": "told:bridge|rite:frozenRings",
+   "steps": [
+    {
+     "say": "Crevasses cut the snow here: cross on the bridges of packed snow, not over the cracks.",
+     "point": "w:bridge",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "frost:rite",
+   "title": "The Rite of the Frozen Rings",
+   "trigger": "ev:ringsPrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:frozenRings",
+   "steps": [
+    {
+     "say": "In this rite each ring's button thaws it, then turns it: thaw them from the outer ring in, and bring every mark to the top.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearRite",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "frost:ember",
+   "title": "Ember-in-Hand",
+   "trigger": "ev:rite:frozenRings",
+   "oldSave": "rite:frozenRings",
+   "steps": [
+    {
+     "say": "Ember-in-Hand is yours, both of you, for good: choose it and cast it.",
+     "done": "ok|ev:emberCast"
+    },
+    {
+     "say": "While it glows the whiteout is held off, and ice walls near you melt.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "frost:iceWall",
+   "title": "Ice walls",
+   "trigger": "ev:iceWall",
+   "oldSave": "rite:frozenRings",
+   "steps": [
+    {
+     "say": "Walls of old ice block some ways here. Ember-in-Hand, the rite's gift, melts them.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level",
+   "oldSave": "level16"
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "frost:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of the Frozen Rings waits at the orrery's rings, outside the observatory's door.",
+     "point": "w:rings",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:frost:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "id": "frost:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "oldSave": "st:greatLit",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The whiteout has opened at the border to the south-east, toward the Red Mesas: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "frost:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "The whiteout has opened here: walk on over the border to leave Frostcrown Peaks.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

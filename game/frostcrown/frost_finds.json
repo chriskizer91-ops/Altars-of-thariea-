@@ -1,0 +1,172 @@
+{
+ "_about": "Frostcrown Peaks, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json and the Stormwall's). Every spot is worked out from the places' data (frost_layout.js plan, frost_marks.js) and the land's height, never from a model. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or a named spot below. 'level': the level plan's level (docs/catalog/10-level-plan.csv: all 15). 'why': where the spot comes from. The gear's spots are the catalog's and Eleven Altars' lore's (docs/lore/4-things-to-find.md); the altar pieces' spots are proposals: each piece that now teaches a set-aside piece's spell lies where that piece lay (as the Stormwall's builder did).",
+ "spots": {
+  "_about": "How each named spot is found (frost_growth.js spotOf, placeAt): shore: Frostmere's frozen shore, 'in' m out onto the ice from the shore spot; townOrrery: the ice town's middle, under the Rime Orrery's spot (frost_layout.js P.orrery); cave: the hermit's cave, 'in' m toward its rock face from its spot, between its two ice walls; well: 'off' m beside the well; cairn: 'off' m beside the cairn; bridge: on the crevasse bridge nearest the way up (its deck, from the solids). 'off' goes south-east of the spot (0.6, 0.8), as the Stormwall's.",
+  "shore": {
+   "from": "shore",
+   "in": 6
+  },
+  "townOrrery": {
+   "from": "townOrrery"
+  },
+  "cave": {
+   "from": "cave",
+   "in": 2
+  },
+  "well": {
+   "from": "well",
+   "off": 3
+  },
+  "cairn": {
+   "from": "cairn",
+   "off": 2.5
+  },
+  "bridge": {
+   "from": "bridge",
+   "up": 4
+  }
+ },
+ "gear": [
+  {
+   "gear": "frostScythe",
+   "at": "shore",
+   "level": 15,
+   "why": "The catalog and Eleven Altars' lore: 'Frostcrown: Frostmere's frozen shore'"
+  },
+  {
+   "gear": "hoarfrostBell",
+   "at": "townOrrery",
+   "level": 15,
+   "why": "The catalog: 'dropped by the Rime Orrery' (step 4). Until step 4 it lies in the ice town under the Orrery's spot (a call: step 4 makes the Orrery drop it instead)"
+  }
+ ],
+ "pieces": [
+  {
+   "item": "iceCandles",
+   "at": "frostcrown-camp-1",
+   "level": 15,
+   "why": "the land's candles, waiting on the camp altar nearest the landing (as Mirrormere's pearls and the Stormwall's lantern; a proposal)"
+  },
+  {
+   "item": "rimeCrystals",
+   "at": "cave",
+   "level": 15,
+   "why": "in the hermit's cave, where the catalog's set-aside Fur-Trim Hood lay (rime grows in the cold of a cave; a proposal)"
+  },
+  {
+   "item": "whiteHeather",
+   "at": "well",
+   "level": 15,
+   "why": "by the ice town's well, where the catalog's set-aside Snowdrift Robe lay (it taught Echo, as White heather does; a proposal)"
+  },
+  {
+   "item": "oxSkull",
+   "at": "cairn",
+   "level": 15,
+   "why": "by the summit cairn, where the catalog's set-aside Rime Bangle lay (it taught Ember Ward, as the Ox skull does; a proposal)"
+  },
+  {
+   "item": "ringOfIcicles",
+   "at": "bridge",
+   "level": 15,
+   "why": "on the crevasse bridge nearest the way up (icicles hang from the bridges' lips; a proposal)"
+  }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): the lore's landmarks of Frostcrown (3-places.md: 'The ice town (ruin) and its well; the observatory; Frostmere's frozen shore; the crevasse bridges; the hermit's cave; the summit cairn'; the great altar 'in the ruined observatory's dome, open to the sky'). Their lines are proposals, from the lore's own words (Eleven Altars has no Frostcrown chapter code to take them from).",
+  "list": [
+   {
+    "at": "town",
+    "name": "The ice town",
+    "r": 40,
+    "say": "A stone town on a ledge, every roof under ice. It was left when the whiteout came down."
+   },
+   {
+    "at": "observatory",
+    "name": "The observatory",
+    "r": 14,
+    "say": "The ruined observatory. Its dome is open to the sky, and the great altar stands under it."
+   },
+   {
+    "at": "well",
+    "name": "The ice town's well",
+    "r": 8,
+    "say": "The well above the town. Moonlight was kept here for the long nights. It is dry."
+   },
+   {
+    "at": "shore",
+    "name": "Frostmere's frozen shore",
+    "r": 18,
+    "say": "Frostmere, frozen hard from its shore out."
+   },
+   {
+    "at": "bridge",
+    "name": "The crevasse bridges",
+    "r": 14,
+    "say": "Bridges of packed snow over the crevasses. Keep to them."
+   },
+   {
+    "at": "cave",
+    "name": "The hermit's cave",
+    "r": 9,
+    "say": "The hermit's cave, between two walls of old ice. It is empty now."
+   },
+   {
+    "at": "cairn",
+    "name": "The summit cairn",
+    "r": 10,
+    "say": "The summit cairn, the highest stones of the peaks."
+   }
+  ]
+ },
+ "lines": {
+  "_about": "Said once each (proposals). noi: Noi's own line for Frostcrown (Eleven Altars' lore, 6-grey-hat.md), said on arriving.",
+  "noi": "Noi: \"Can't take her into that. I'll be here. Every lamp lit, so you can find your way down.\"",
+  "whiteout": "The whiteout. It blinds and drives you back.",
+  "iceWall": "A wall of old ice. Warmth held in the hand would melt it.",
+  "under": "Something glints here."
+ },
+ "lore": [
+  {
+   "at": "town",
+   "kind": "leaf",
+   "say": "A loose page: \"The snow knows its line.\"",
+   "why": "the catalog's lore to find (7-lore-to-find.csv)"
+  },
+  {
+   "at": "door",
+   "kind": "book",
+   "say": "A book lies open on the observatory's step: The Observatory Notes.",
+   "why": "the catalog's lore to find (its contents are not written yet: only its name is shown)"
+  },
+  {
+   "at": "great",
+   "kind": "leaf",
+   "say": "A loose page under the dome: a star chart with one star crossed out.",
+   "why": "the catalog's lore to find"
+  },
+  {
+   "at": "rings",
+   "kind": "crystal",
+   "after": "frozenRings",
+   "say": "A memory crystal: the orrery turning, warm, people around it.",
+   "why": "the catalog's lore to find; shown once the rings are thawed"
+  }
+ ],
+ "testPlan": {
+  "_about": "Only for testing (?level=16 on the page address, or the test panel): which carried pieces the quickly set altar gets. An empty list: what is on the altar now and every piece held (as the Stormwall's).",
+  "16": {
+   "at": "frostcrown-camp-1",
+   "pieces": []
+  }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (frost_layout.js wayOut): the Red Mesas (atlas 3900, 1528) from Frostcrown (3532, 796) lie at a bearing of 153 degrees from north. Once the great altar is lit the whiteout opens on that side (frost_edge.js open). 'bearing': degrees from north, clockwise, seen from the great altar; 'half', 'leaveAt', 'calm', 'before', 'after' as Mirrormere's.",
+  "bearing": 153.3,
+  "half": 40,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

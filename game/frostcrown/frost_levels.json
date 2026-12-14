@@ -1,0 +1,94 @@
+{
+ "_about": "Frostcrown Peaks, step 3 (Dec 14, 2026): Frostcrown's own numbers for growing, laid over the shared table game/shared/rules/levels.json and the earlier lands' own (tools/frostcrown/rules_plugin.mjs; every key here replaces the same key there, one level deep for objects). Nothing shared is changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). Frostcrown is one level in the level plan (docs/catalog/10-level-plan.csv: level 15, closed by the Rite of the Frozen Rings, Gate 3). The witches arrive at level 15 (the Stormwall's great altar gives it), so the bar is stopped from the start (barStop 15), as Northwood's at its one level: it reads 'light the great altar', and XP here teaches the spells of the altar and the worn gear. 'greatAltars.frostcrown': what the great altar in the observatory asks (level 15: fifteen dark candle holders, his rule 'each level requires a candle'; the Rite of the Frozen Rings; 'rimeOrrery': the gate boss, step 4, false here, one switch) and what lighting it gives (level 16, the Red Mesas' first). 'candleAuto': where the game stands candles at levels 15 and 16.",
+ "land": "frostcrown",
+ "bars": {
+  "15": 0,
+  "_dec14": "15 is 0: the Stormwall's great altar gives it. Frostcrown has no bar of its own (one level, as Northwood): its XP teaches."
+ },
+ "_standIns": {
+  "bars": {
+   "4": 0,
+   "5": 200,
+   "6": 0,
+   "7": 200,
+   "8": 0,
+   "9": 200,
+   "10": 0,
+   "11": 0,
+   "12": 190,
+   "13": 0,
+   "14": 200
+  },
+  "_about": "Used only for a level whose bar no earlier land's file sets when the page is built (the plugin fills only missing keys): the same stand-ins the Stormwall's builder uses, and the Stormwall's own two (13: 0, 14: 200)."
+ },
+ "barStop": 15,
+ "greatAltars": {
+  "frostcrown": {
+   "asks": {
+    "level": 15,
+    "rites": [
+     "frozenRings"
+    ],
+    "_rites": "The Rite of the Frozen Rings (Eleven Altars' lore: 3-places.md, 'thaw the orrery's three rings in the right order; each one you thaw lets the next turn'). Its id here is 'frozenRings' (Eleven Altars has no code for it, only the rings' model: props/orrery_rings.js).",
+    "shrines": [],
+    "rimeOrrery": false,
+    "_rimeOrrery": "Gate 3 (step 4: two sub-bosses, then the Rime Orrery, 'rings of ice turning slowly in the whiteout over the town': its spot is frost_layout.js P.orrery, over the ice town 40 m up). false: not asked yet; one switch when step 4 brings the fight."
+   },
+   "holders": 15,
+   "gives": {
+    "level": 16
+   }
+  }
+ },
+ "candleAuto": {
+  "15": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    7,
+    "dripCandles"
+   ],
+   [
+    1,
+    "dripCandles"
+   ],
+   [
+    2,
+    "dripCandles"
+   ],
+   [
+    6,
+    "dripCandles"
+   ]
+  ],
+  "16": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    7,
+    "dripCandles"
+   ],
+   [
+    1,
+    "dripCandles"
+   ],
+   [
+    2,
+    "dripCandles"
+   ],
+   [
+    6,
+    "candlePair"
+   ],
+   [
+    3,
+    "candlePair"
+   ]
+  ]
+ },
+ "_candleAuto": "15: five clusters of three drip candles (as the Stormwall's 15). 16: four of three and two of two (the Red Mesas' first level)."
+}

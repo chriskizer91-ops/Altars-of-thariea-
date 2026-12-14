@@ -1,0 +1,49 @@
+{
+ "when": "2026-12-14T19:40:27.076Z",
+ "lessons": 26,
+ "steps": 51,
+ "fromHome": 16,
+ "own": 10,
+ "checks": [
+  {
+   "name": "no two lessons share an id",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "every Home Isle lesson brought across exists there",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "'after:', 'needs', 'known' and 'done:' name lessons that exist",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "Home Isle's lessons keep Home Isle's words exactly (the steps in 'words' aside)",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "every 'st:' (trigger, done, doneIf, oldSave, skipIf, where, back) is answered by st()",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "every 'ev:' a lesson waits for is sent somewhere in the page's code",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "every marker 'w:' is placed by point()",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "every ring points at an element the page has or makes",
+   "pass": true,
+   "bad": []
+  }
+ ]
+}

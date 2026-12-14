@@ -1,0 +1,169 @@
+{
+ "_about": "The Heartisle, step 3 (Dec 14, 2026): what the Heartisle adds to the shared rules tables (game/shared/rules/) over Mirrormere's (game/mirrormere/mere_tables.json), laid over them when the Heartisle's page is built (tools/heartisle/rules_plugin.mjs). No shared or Mirrormere file is changed. Everything is from the catalog (docs/catalog/1-gear.csv, 2-altar-items.csv, 3-spells.csv, 11-what-teaches-what.csv, 12-gear-by-level.csv, 10-level-plan.csv) and Eleven Altars' lore (docs/lore/3-places.md: Hearthcall, 'taught, after the end'). XP to learn is the catalog's suggested 230. Numbers the catalog does not give (the two blades' attack, the passives' effects, the blade arts' strength) are PROPOSALS, each marked. Three of the land's six spells (Tenfold, Unseen, Watcher's Grace) have no teaching piece in the catalog ('NEEDS A PIECE'): they are in the table but nothing teaches them yet (a question for Christopher). Models: the First Crescent is Christopher's own (assets/3d/items-01-17/01-Worn-pieces/04-first-crescent.glb); the Hollow Scythe is shown with Cast of Five's Last Act (the catalog: 'Cast of Five's Last Act model can stand for it'); the two altar pieces have no picture yet and are shown with Eleven Altars' own workshop pieces as STAND-INS.",
+ "items": {
+  "tenPointedStar": {
+   "name": "A ten-pointed gold star",
+   "kind": "starCharm",
+   "teaches": [
+    "halfHour"
+   ],
+   "land": "Heartisle",
+   "model": {
+    "ea": "staff",
+    "opts": {
+     "top": "star"
+    }
+   },
+   "standIn": "Eleven Altars' workshop 'Witch staff' with its star top, until Christopher's picture (docs/catalog/9-pictures-needed.csv)",
+   "_kind": "A star charm (the catalog's 'Moon and star charms'; the star is the finer piece, witching +7, from level 4)."
+  },
+  "tenWickCandle": {
+   "name": "The First Coven's ten-wick candle",
+   "kind": "tallCandle",
+   "count": 1,
+   "teaches": [],
+   "land": "Heartisle",
+   "model": {
+    "ea": "candle",
+    "opts": {
+     "height": "pillar",
+     "dish": "brass"
+    }
+   },
+   "groundModel": {
+    "ea": "candle",
+    "opts": {
+     "height": "pillar",
+     "dish": "brass"
+    }
+   },
+   "standIn": "Eleven Altars' workshop 'Candle', pillar height on a brass dish, until Christopher's picture (docs/catalog/9-pictures-needed.csv)",
+   "_kind": "A tall candle (the catalog: 'Candle: flames +2 / Tall candle: flames +3'; it teaches nothing). One candle: it stands in a candle spot in place of one of the game's own."
+  }
+ },
+ "gear": {
+  "firstCrescent": {
+   "name": "First Crescent",
+   "slot": "blade",
+   "for": "io",
+   "attack": 34,
+   "element": "Ember",
+   "abilities": [
+    "heartfireCut"
+   ],
+   "offering": {
+    "magic": 3
+   },
+   "glb": "04-first-crescent",
+   "text": "Io's last blade, found in the hall of hats and veils.",
+   "_attack": "A PROPOSAL: Eleven Altars' last blade before it, the Noon Crescent (level 19), has 31."
+  },
+  "hollowScythe": {
+   "name": "Hollow Scythe",
+   "slot": "blade",
+   "for": "kore",
+   "attack": 36,
+   "element": "Hollow",
+   "abilities": [
+    "finalBow"
+   ],
+   "offering": {
+    "strength": 3
+   },
+   "glb": "last-act",
+   "text": "Kore's last blade, lying by the root under the keep.",
+   "_attack": "A PROPOSAL: the Antler Scythe (Eleven Altars, Kore's) has 27, the Noon Crescent 31.",
+   "_model": "Cast of Five's Last Act (assets/3d/items/weapons/Last-Act.glb), as the catalog says it can stand for it ('Last Act: joined with Hollow Scythe')."
+  }
+ },
+ "abilities": {
+  "heartfireCut": {
+   "name": "Heartfire Cut",
+   "kind": "blade",
+   "mult": 1.9,
+   "element": "Ember",
+   "lightBoth": 4,
+   "learn": {
+    "io": 230
+   },
+   "text": "A cut that also gives both witches a little light.",
+   "_numbers": "A PROPOSAL: mult between Shardstep (2.2) and Thorn Waltz (1.8); 4 light to both on a hit (step 4 uses it in fights)."
+  },
+  "finalBow": {
+   "name": "Final Bow",
+   "kind": "blade",
+   "mult": 2.4,
+   "element": "Hollow",
+   "witchingOnly": true,
+   "allInSight": true,
+   "learn": {
+    "kore": 230
+   },
+   "text": "In the Witching Hour only: her heavy swing reaches every foe in sight.",
+   "_numbers": "A PROPOSAL: mult 2.4, over Shardstep's 2.2 (the last blade art)."
+  },
+  "halfHour": {
+   "name": "Half-Hour",
+   "kind": "passive",
+   "cost": 9,
+   "effect": {
+    "witchingHalf": true
+   },
+   "learn": {
+    "io": 230,
+    "kore": 230
+   },
+   "text": "The Witching Hour can be started at half full, and is shorter."
+  },
+  "tenfold": {
+   "name": "Tenfold",
+   "kind": "passive",
+   "cost": 15,
+   "effect": {
+    "allElements": 10
+   },
+   "learn": {
+    "io": 230,
+    "kore": 230
+   },
+   "text": "Every element she casts is a little stronger.",
+   "_teacher": "NEEDS A PIECE (the catalog: crystals). Nothing teaches it yet."
+  },
+  "unseen": {
+   "name": "Unseen",
+   "kind": "passive",
+   "cost": 6,
+   "effect": {
+    "unseenStill": true
+   },
+   "learn": {
+    "kore": 230
+   },
+   "text": "Standing still, the Gnaw lose track of her.",
+   "_teacher": "NEEDS A PIECE (the catalog: skulls and bones). Nothing teaches it yet."
+  },
+  "watchersGrace": {
+   "name": "Watcher's Grace",
+   "kind": "passive",
+   "cost": 15,
+   "effect": {
+    "resistAll": 10
+   },
+   "learn": {
+    "io": 230,
+    "kore": 230
+   },
+   "text": "Resists every element a little.",
+   "_teacher": "NEEDS A PIECE (the catalog: skulls and bones). Nothing teaches it yet."
+  },
+  "hearthcall": {
+   "name": "Hearthcall",
+   "kind": "field",
+   "field": "hearthcall",
+   "learn": {},
+   "text": "Fly to any lit great altar at once.",
+   "_when": "Eleven Altars' lore: 'Taught, after the end'. The ending (step 4) teaches it; nothing in this wave does, and it has no look yet."
+  }
+ },
+ "recipes": {}
+}

@@ -1,0 +1,108 @@
+{
+ "when": "2026-12-14T19:39:08.285Z",
+ "loadProblemsForAnUnknownPiece": [],
+ "checks": [
+  {
+   "name": "the Red Mesas are Chapter IX, \"The Third Sun\", levels 16 and 17; after Frostcrown, before the Glass Desert",
+   "pass": true,
+   "got": {
+    "id": "mesas",
+    "n": 9,
+    "roman": "IX",
+    "place": "Red Mesas",
+    "title": "The Third Sun",
+    "levels": [
+     16,
+     17
+    ]
+   },
+   "want": "IX The Third Sun"
+  },
+  {
+   "name": "the Red Mesas' page reads what Frostcrown carried",
+   "pass": true,
+   "got": [
+    "frostcrown",
+    "easy"
+   ],
+   "want": [
+    "frostcrown",
+    "easy"
+   ]
+  },
+  {
+   "name": "the lands done now include Frostcrown Peaks (eight)",
+   "pass": true,
+   "got": [
+    "home-isle",
+    "mirrormere",
+    "bogmire",
+    "heartwood",
+    "northwood",
+    "harvest",
+    "stormwall",
+    "frostcrown"
+   ],
+   "want": [
+    "home-isle",
+    "mirrormere",
+    "bogmire",
+    "heartwood",
+    "northwood",
+    "harvest",
+    "stormwall",
+    "frostcrown"
+   ]
+  },
+  {
+   "name": "under the Red Mesas' tables it arrives at level 16 with nothing dropped",
+   "pass": true,
+   "got": [
+    16,
+    []
+   ],
+   "want": [
+    16,
+    []
+   ]
+  },
+  {
+   "name": "another land does not read it",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "a piece from a land whose tables this page lacks is left out and named (it does not stop the arrival)",
+   "pass": true,
+   "got": [
+    [],
+    null
+   ],
+   "want": "left out"
+  },
+  {
+   "name": "a save knows its trip: the same carried save, the same fingerprint; another trip, another",
+   "pass": true,
+   "got": [
+    "k4g67z.2876",
+    "h4jzi.2876"
+   ],
+   "want": "same, then different"
+  },
+  {
+   "name": "in the whole game the Glass Desert opens and reads it from the address: level 18, nine lands done, the cap still Easy",
+   "pass": true,
+   "got": [
+    18,
+    9,
+    "easy"
+   ],
+   "want": [
+    18,
+    9,
+    "easy"
+   ]
+  }
+ ]
+}

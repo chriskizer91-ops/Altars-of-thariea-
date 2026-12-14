@@ -1,0 +1,693 @@
+{
+ "when": "2026-12-14T19:54:01.007Z",
+ "startSeconds": 6.5,
+ "checks": [
+  {
+   "name": "the page starts in node with no errors, at the landing below the snow line",
+   "pass": true,
+   "got": {
+    "errors": 0,
+    "at": [
+     -31.3,
+     432.7
+    ],
+    "landing": [
+     -31.3,
+     432.7
+    ],
+    "seconds": 6.5
+   }
+  },
+  {
+   "name": "arrives at level 15 with every earlier great altar lit and Frostcrown's dark; the bar stopped here for its great altar",
+   "pass": true,
+   "got": {
+    "level": 15,
+    "xp": 1410,
+    "lit": [
+     "home",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall"
+    ],
+    "bar": {
+     "level": 15,
+     "from": 1410,
+     "to": null,
+     "have": 1410,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   }
+  },
+  {
+   "name": "Noi's line is said on arriving (\"Every lamp lit, so you can find your way down\")",
+   "pass": true,
+   "got": [
+    "Frostcrown Peaks.",
+    "Noi: \"Can't take her into that. I'll be here. Every lamp lit, so you can find your way down.\""
+   ]
+  },
+  {
+   "name": "both witches carry Thistledown and Ivyhold from the lands before",
+   "pass": true,
+   "got": {
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "featherfoot",
+     "rootway",
+     "owlsEye",
+     "thistledown",
+     "ivyhold"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "featherfoot",
+     "rootway",
+     "owlsEye",
+     "thistledown",
+     "ivyhold"
+    ]
+   }
+  },
+  {
+   "name": "walking: W carries her on over the snow",
+   "pass": true,
+   "got": {
+    "moved": 21
+   }
+  },
+  {
+   "name": "the way up: on foot (W, steering toward the town) from the landing she reaches the ice town",
+   "pass": true,
+   "got": {
+    "seconds": 113.5,
+    "nearest": 27.9,
+    "climbingSeconds": 22.5,
+    "at": [
+     -103.4,
+     -175.6
+    ]
+   }
+  },
+  {
+   "name": "near the wall the whiteout thickens the haze (stormT) and drives her back inward on foot",
+   "pass": true,
+   "got": {
+    "at": [
+     -31.3,
+     480.7
+    ],
+    "edgeD": [
+     0.951,
+     0.926
+    ],
+    "stormT": 0.5,
+    "footForce": 0
+   }
+  },
+  {
+   "name": "its line is said: \"The whiteout drives you back.\" (or the whiteout lesson's)",
+   "pass": true,
+   "got": [
+    "A stone town on a ledge, every roof under ice. It was left when the whiteout came down. +20 XP",
+    "The whiteout drives you back.",
+    "The whiteout. It blinds and drives you back."
+   ]
+  },
+  {
+   "name": "every place found (7): The ice town, The observatory, The ice town's well, Frostmere's frozen shore, The crevasse bridges, The hermit's cave, The summit cairn",
+   "pass": true,
+   "got": [
+    "The ice town",
+    "The observatory",
+    "The ice town's well",
+    "Frostmere's frozen shore",
+    "The crevasse bridges",
+    "The hermit's cave",
+    "The summit cairn"
+   ]
+  },
+  {
+   "name": "each gives 20 XP, which teaches (as Northwood's); the bar stays stopped at 15 until the great altar",
+   "pass": true,
+   "got": {
+    "xpEarned": 140,
+    "barXp": 0,
+    "level": 15
+   }
+  },
+  {
+   "name": "beside an ice wall, before the rite, its own line is told (the event now; the words when the queue reaches them, checked at the end)",
+   "pass": true,
+   "got": [
+    {
+     "t": 127,
+     "n": "iceWall",
+     "d": null
+    }
+   ]
+  },
+  {
+   "name": "every find taken: frostScythe, hoarfrostBell, iceCandles, rimeCrystals, whiteHeather, oxSkull, ringOfIcicles",
+   "pass": true,
+   "got": {
+    "taken": [
+     "frostScythe",
+     "hoarfrostBell",
+     "rimeCrystals",
+     "whiteHeather",
+     "oxSkull",
+     "ringOfIcicles",
+     "iceCandles"
+    ],
+    "direct": 6
+   }
+  },
+  {
+   "name": "every camp altar raised (7)",
+   "pass": true,
+   "got": [
+    "frostcrown-camp-1",
+    "frostcrown-camp-2",
+    "frostcrown-camp-3",
+    "frostcrown-camp-4",
+    "frostcrown-camp-5",
+    "frostcrown-camp-6",
+    "frostcrown-camp-7"
+   ]
+  },
+  {
+   "name": "the gear is in the bag: the Frost Scythe and the Hoarfrost Bell",
+   "pass": true,
+   "got": {
+    "moonLocket": 1,
+    "rabbitTooth": 1,
+    "sickle": 1,
+    "moonsilverKnife": 1,
+    "reedNecklace": 1,
+    "tideCrescent": 1,
+    "bogOakKnife": 1,
+    "eelSkinCord": 1,
+    "bellmakersSickle": 1,
+    "thornwoodStaff": 1,
+    "acornKnife": 1,
+    "oakleafRing": 1,
+    "bellBangle": 1,
+    "antlerScythe": 1,
+    "reapersScythe": 1,
+    "mothBrooch": 1,
+    "moonpetalStaff": 1,
+    "seaGlassKnife": 1,
+    "gullWingNecklace": 1,
+    "frostScythe": 1,
+    "hoarfrostBell": 1
+   }
+  },
+  {
+   "name": "the altar pieces are held: ice candles, ring of icicles, rime crystals, ox skull, white heather",
+   "pass": true,
+   "got": {
+    "lilacBlossom": 1,
+    "basketOfYarn": 1,
+    "potionBottle": 1,
+    "moonstones": 1,
+    "briarCrowns": 1,
+    "brassCrescents": 1,
+    "galaxyPot": 1,
+    "splinteredShards": 1,
+    "pearls": 1,
+    "waterLilies": 1,
+    "lilyPadJar": 1,
+    "heronSkull": 1,
+    "bogMyrtle": 1,
+    "toadSkull": 1,
+    "acornsOakLeaves": 1,
+    "strawStar": 1,
+    "poppiesCornflowers": 1,
+    "stonewareCrock": 1,
+    "flintBlades": 1,
+    "seaGlassLantern": 1,
+    "conch": 1,
+    "ramSkull": 1,
+    "seaThrift": 1,
+    "seaGlassStar": 1,
+    "rimeCrystals": 1,
+    "whiteHeather": 1,
+    "oxSkull": 1,
+    "ringOfIcicles": 1,
+    "iceCandles": 1
+   }
+  },
+  {
+   "name": "at the great altar before the rite: it asks for its candles to be stood, and cannot be lit",
+   "pass": true,
+   "got": {
+    "label": "Stand your candles",
+    "missing": [
+     {
+      "what": "rite",
+      "id": "frozenRings",
+      "line": "Still to do: the Rite of the Frozen Rings."
+     }
+    ]
+   }
+  },
+  {
+   "name": "its line names the rite still to do (the Rite of the Frozen Rings), and 15 candles stand in its holders",
+   "pass": true,
+   "got": {
+    "line": "The great altar stands dark. Still to do: the Rite of the Frozen Rings.",
+    "stood": 15
+   }
+  },
+  {
+   "name": "at the rings, \"Begin the rite\"",
+   "pass": true,
+   "got": "Begin the rite"
+  },
+  {
+   "name": "the rite's panel opens with its three buttons (Outer ring, Middle ring, Inner ring)",
+   "pass": true,
+   "got": {
+    "open": true
+   }
+  },
+  {
+   "name": "solved in 10 presses: the rite done, Ember-in-Hand both witches' (a field gift, never in the chooser)",
+   "pass": true,
+   "got": {
+    "presses": 10,
+    "way": "outer outer outer outer middle middle middle inner inner inner",
+    "rites": [
+     "lampRoom",
+     "frozenRings"
+    ]
+   }
+  },
+  {
+   "name": "the panel closes and the game goes on; the rings stand thawed and home",
+   "pass": true,
+   "got": {
+    "open": false,
+    "hold": false,
+    "steps": [
+     0,
+     0,
+     0
+    ],
+    "thawed": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "name": "Ember-in-Hand in the chooser and cast: it glows (45 s) and holds the whiteout off (edge.hold)",
+   "pass": true,
+   "got": {
+    "current": "emberInHand",
+    "ember": 43.5,
+    "hold": 1
+   }
+  },
+  {
+   "name": "the ice wall beside her melts (taken from the land's cells: no longer drawn or solid)",
+   "pass": true,
+   "got": {
+    "before": 51,
+    "after": 50,
+    "melted": 1
+   }
+  },
+  {
+   "name": "where the ice wall stood she can now stand (nothing solid pushes her out)",
+   "pass": true,
+   "got": {
+    "moved": 0
+   }
+  },
+  {
+   "name": "at the wall with Ember-in-Hand: no whiteout and no push",
+   "pass": true,
+   "got": {
+    "stormT": 0,
+    "footForce": 0
+   }
+  },
+  {
+   "name": "when it fades the whiteout comes back",
+   "pass": true,
+   "got": {
+    "hold": 0,
+    "stormT": 0.5
+   }
+  },
+  {
+   "name": "the great altar can be lit now (level 15, the rite; the Rime Orrery not asked until step 4)",
+   "pass": true,
+   "got": "Light the great altar"
+  },
+  {
+   "name": "lit: level 16, the great altar of Frostcrown lit, the way on opened (eased)",
+   "pass": true,
+   "got": {
+    "level": 16,
+    "lit": true,
+    "eased": true
+   }
+  },
+  {
+   "name": "the altar grows: 16 candles stood (frost_levels.json candleAuto 16)",
+   "pass": true,
+   "got": {
+    "at": "frostcrown",
+    "level": 16,
+    "pieces": [
+     "lilacBlossom",
+     "basketOfYarn",
+     "potionBottle",
+     "moonstones",
+     "briarCrowns",
+     "brassCrescents",
+     "galaxyPot",
+     "splinteredShards",
+     "pearls",
+     "waterLilies",
+     "lilyPadJar",
+     "heronSkull",
+     "bogMyrtle",
+     "toadSkull",
+     "acornsOakLeaves",
+     "strawStar",
+     "poppiesCornflowers",
+     "dripCandles@0",
+     "dripCandles@7",
+     "dripCandles@1",
+     "dripCandles@2",
+     "candlePair@6",
+     "candlePair@3"
+    ]
+   }
+  },
+  {
+   "name": "the altar's growing view shows after the lighting and closes with Done; the game goes on",
+   "pass": true,
+   "got": {
+    "shown": true,
+    "building": false,
+    "hold": false,
+    "paused": false
+   }
+  },
+  {
+   "name": "on the way on (bearing 153, toward the Red Mesas) near the wall: no whiteout and no push",
+   "pass": true,
+   "got": {
+    "at": [
+     38.3,
+     479.4
+    ],
+    "stormT": 0,
+    "footForce": 0,
+    "edgeD": 0.948
+   }
+  },
+  {
+   "name": "past the wall the end card shows (\"Sail on to the Red Mesas\")",
+   "pass": true,
+   "got": {
+    "left": true
+   }
+  },
+  {
+   "name": "\"Sail on\" hands the carried save (level 16, from Frostcrown) to the journey for the Red Mesas; on this page alone Noi's ship card says where it goes",
+   "pass": true,
+   "got": {
+    "level": 16,
+    "from": "frostcrown",
+    "went": null,
+    "ship": "Red Mesas"
+   }
+  },
+  {
+   "name": "the game is saved under its own key, with level 16, the rite, the places and the rings",
+   "pass": true,
+   "got": {
+    "keys": [
+     "v",
+     "when",
+     "land",
+     "rules",
+     "found",
+     "taken",
+     "kindled",
+     "raised",
+     "greatStood",
+     "eased",
+     "left",
+     "played"
+    ],
+    "level": 16,
+    "found": 7,
+    "rings": {
+     "steps": [
+      0,
+      0,
+      0
+     ],
+     "thawed": [
+      true,
+      true,
+      true
+     ]
+    },
+    "rimeOrrery": false
+   }
+  },
+  {
+   "name": "the ice wall's line was said during the run, or still waits its turn in the line queue (\"A wall of old ice. Warmth held in the hand would melt it.\")",
+   "pass": true,
+   "got": {
+    "said": false,
+    "queued": 46,
+    "queue": [
+     "Io has learned Undertow for good.",
+     "Io has learned Silverleaf Salve for good.",
+     "Io has learned Lamp-Keeper for good.",
+     "Io has learned Tide Ward for good.",
+     "Kore has learned Lamp-Keeper for good.",
+     "Kore has learned Tide Ward for good."
+    ]
+   }
+  },
+  {
+   "name": "Frostcrown's own lessons are reached by what happened (each done, showing or waiting its turn)",
+   "pass": true,
+   "got": {
+    "missing": [],
+    "done": [
+     "move"
+    ],
+    "cur": "jump",
+    "queue": [
+     "frost:whiteout",
+     "take",
+     "great",
+     "learned",
+     "frost:bridges",
+     "frost:iceWall",
+     "wear",
+     "frost:stillToDo",
+     "frost:rite",
+     "frost:ember",
+     "frost:greatLit",
+     "frost:wayOut"
+    ]
+   }
+  },
+  {
+   "name": "no errors anywhere in the run",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "wayUp": {
+  "seconds": 113.5,
+  "nearest": 27.943107040407845,
+  "climbingSeconds": 22.5
+ },
+ "whiteout": {
+  "at": {
+   "x": -31.333333333333258,
+   "z": 480.66666666666674
+  },
+  "stormT": 0.4986036430270373,
+  "footForce": 0
+ },
+ "iceWall": {
+  "x": 67.45173120920697,
+  "z": 376.66265988945565,
+  "n": 51
+ },
+ "leaving": {
+  "wallDist": -24.7,
+  "inWayOut": true,
+  "paused": true,
+  "hold": false,
+  "building": false,
+  "viewing": false,
+  "lighting": false,
+  "at": [
+   63,
+   528.5
+  ]
+ },
+ "lessons": {
+  "done": [
+   "move"
+  ],
+  "cur": "jump",
+  "queue": [
+   "frost:whiteout",
+   "take",
+   "great",
+   "learned",
+   "frost:bridges",
+   "frost:iceWall",
+   "wear",
+   "frost:stillToDo",
+   "frost:rite",
+   "frost:ember",
+   "frost:greatLit",
+   "frost:wayOut"
+  ]
+ },
+ "said": [
+  "Frostcrown Peaks.",
+  "Noi: \"Can't take her into that. I'll be here. Every lamp lit, so you can find your way down.\"",
+  "A stone town on a ledge, every roof under ice. It was left when the whiteout came down. +20 XP",
+  "The whiteout drives you back.",
+  "The whiteout. It blinds and drives you back.",
+  "A loose page: \"The snow knows its line.\"",
+  "The ruined observatory. Its dome is open to the sky, and the great altar stands under it. +20 XP",
+  "A book lies open on the observatory's step: The Observatory Notes.",
+  "A loose page under the dome: a star chart with one star crossed out.",
+  "The great altar stands dark. Still to do: the Rite of the Frozen Rings.",
+  "The well above the town. Moonlight was kept here for the long nights. It is dry. +20 XP",
+  "Kore has learned Last Laugh for good.",
+  "A strong wind off the peaks pushes you back.",
+  "Kore has learned Undertow for good.",
+  "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
+  "Frostmere, frozen hard from its shore out. +20 XP",
+  "Io has learned Crescent Blades for good."
+ ],
+ "events": [
+  "whiteout",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "learned",
+  "iceWall",
+  "take",
+  "takeGear",
+  "take",
+  "takeGear",
+  "take",
+  "take",
+  "take",
+  "take",
+  "learned",
+  "greatStand",
+  "ringsPrompt",
+  "riteBegin",
+  "riteTurn",
+  "ringThawed",
+  "riteTurn",
+  "riteTurn",
+  "riteTurn",
+  "riteTurn",
+  "ringThawed",
+  "riteTurn",
+  "riteTurn",
+  "riteTurn",
+  "ringThawed",
+  "riteTurn",
+  "riteTurn",
+  "riteSolved",
+  "rite:frozenRings",
+  "riteLeave",
+  "iceMelted",
+  "emberCast",
+  "castAny",
+  "cast:emberInHand",
+  "castAir:emberInHand",
+  "firstCast",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "emberEnd",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "windEdge",
+  "greatLit",
+  "eased"
+ ],
+ "seconds": 50,
+ "passed": 37,
+ "of": 37
+}

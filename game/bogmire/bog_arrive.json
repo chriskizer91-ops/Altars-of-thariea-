@@ -1,0 +1,410 @@
+{
+ "_about": "Bogmire Fen, step 3 (Dec 14, 2026): the state Io and Kore arrive in, with nothing saved and nothing carried by Noi's ship. Made by tools/bogmire/arrive.mjs: Mirrormere's own arrival (mere_arrive.json) played on through everything Mirrormere's steps 1 to 3 hold (7 camp altars, 8 places, its 3 gear and 4 pieces, the Rite of the Still Mere, the altar set at level 5 with Mirrormere's own test plan, its great altar lit for level 6), with no page and Mirrormere's own rules (its bar stops at level 5 until its great altar is lit). Mirrormere's creatures and the False Moon (its step 4) are not counted. They wear what they arrived on Mirrormere wearing. 'save' is that game in the shape every land saves it (game/shared/altar_rules.js save()); the page loads it with load(). 'log' is every step and the XP after it. Do not edit by hand: run the tool again.",
+ "summary": {
+  "level": 6,
+  "xp": 620,
+  "greatLit": {
+   "home": true,
+   "mirrormere": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere"
+  ],
+  "altarSet": {
+   "at": "mirrormere",
+   "level": 6,
+   "pieces": [
+    "Brass crescents",
+    "Galaxy pot",
+    "Potion bottle",
+    "Briar crowns",
+    "Splintered shards",
+    "Lilac blossom",
+    "Pearls"
+   ],
+   "candles": [
+    "Drip candles in lilac wax (3) at spot 0",
+    "Drip candles in lilac wax (3) at spot 7"
+   ]
+  },
+  "carried": [
+   "Lilac blossom",
+   "Basket of yarn",
+   "Potion bottle",
+   "Moonstones",
+   "Briar crowns",
+   "Brass crescents",
+   "Galaxy pot",
+   "Splintered shards",
+   "Pearls",
+   "Water lilies",
+   "Lily-pad jar",
+   "Heron skull"
+  ],
+  "gearCarried": [
+   "Moon Locket",
+   "Rabbit's Tooth",
+   "Moon Sickle",
+   "Moonsilver Knife",
+   "Heron-Bill Knife",
+   "Reed Necklace",
+   "Pearl-Shell Bangle"
+  ],
+  "worn": {
+   "io": [
+    "Crescent Herb Knife",
+    "Leather Bracers",
+    "Silver Thimble"
+   ],
+   "kore": [
+    "Briar Sickle"
+   ]
+  },
+  "hersForGood": {
+   "io": [
+    "Lunar Mend",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Eager Hands",
+    "Moonstep",
+    "Bramble Cradle",
+    "Moon's Tithe",
+    "Hearthheart",
+    "Reedbreath"
+   ],
+   "kore": [
+    "Gale Knot",
+    "Threadbridge",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Thorn Waltz",
+    "Moonstep",
+    "Moon's Tithe",
+    "Hearthheart",
+    "Last Laugh",
+    "Reedbreath"
+   ]
+  },
+  "flames": {
+   "io": 16,
+   "kore": 16
+  },
+  "light": {
+   "io": 106,
+   "kore": 146
+  },
+  "steps": 18
+ },
+ "log": [
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-1",
+   "xp": 451,
+   "level": 4,
+   "kept": 15
+  },
+  {
+   "what": "findPlace",
+   "why": "The moon-watchers' lodge",
+   "xp": 471,
+   "level": 4,
+   "kept": 20
+  },
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-2",
+   "xp": 486,
+   "level": 4,
+   "kept": 15
+  },
+  {
+   "what": "findPlace",
+   "why": "The long jetties",
+   "xp": 506,
+   "level": 4,
+   "kept": 20
+  },
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-3",
+   "xp": 521,
+   "level": 4,
+   "kept": 15
+  },
+  {
+   "what": "findPlace",
+   "why": "The Pearl Spring",
+   "xp": 541,
+   "level": 4,
+   "kept": 20
+  },
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-4",
+   "xp": 556,
+   "level": 4,
+   "kept": 15
+  },
+  {
+   "what": "findPlace",
+   "why": "The Heron Queen's nest",
+   "xp": 576,
+   "level": 4,
+   "kept": 20
+  },
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-5",
+   "xp": 591,
+   "level": 4,
+   "kept": 15
+  },
+  {
+   "what": "findPlace",
+   "why": "The west lookout",
+   "xp": 611,
+   "level": 4,
+   "kept": 20
+  },
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-6",
+   "xp": 620,
+   "level": 5,
+   "kept": 9
+  },
+  {
+   "what": "findPlace",
+   "why": "The east lookout",
+   "xp": 620,
+   "level": 5,
+   "kept": 0
+  },
+  {
+   "what": "lightAltar",
+   "why": "mirrormere-camp-7",
+   "xp": 620,
+   "level": 5,
+   "kept": 0
+  },
+  {
+   "what": "findPlace",
+   "why": "The south lookout",
+   "xp": 620,
+   "level": 5,
+   "kept": 0
+  },
+  {
+   "what": "set",
+   "at": "mirrormere-camp-1",
+   "level": 5
+  },
+  {
+   "what": "solveRite",
+   "why": "the Rite of the Still Mere",
+   "xp": 620,
+   "level": 5,
+   "kept": 0
+  },
+  {
+   "what": "findPlace",
+   "why": "The drowned village",
+   "xp": 620,
+   "level": 5,
+   "kept": 0
+  },
+  {
+   "what": "great lit",
+   "level": 6,
+   "xp": 620
+  }
+ ],
+ "save": {
+  "v": 2,
+  "xp": 620,
+  "level": 6,
+  "altars": [
+   {
+    "level": 6,
+    "at": "mirrormere",
+    "pieces": [
+     {
+      "kind": "moonCharm",
+      "item": "brassCrescents"
+     },
+     {
+      "kind": "crystal",
+      "item": "galaxyPot"
+     },
+     {
+      "kind": "jar",
+      "item": "potionBottle"
+     },
+     {
+      "kind": "blade",
+      "item": "briarCrowns"
+     },
+     {
+      "kind": "blade",
+      "item": "splinteredShards"
+     },
+     {
+      "kind": "herb",
+      "item": "lilacBlossom"
+     },
+     {
+      "kind": "crystal",
+      "item": "pearls"
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 0
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 7
+     }
+    ]
+   }
+  ],
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1,
+   "heronBillKnife": 1,
+   "reedNecklace": 1,
+   "pearlShellBangle": 1
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1,
+   "pearls": 1,
+   "waterLilies": 1,
+   "lilyPadJar": 1,
+   "heronSkull": 1
+  },
+  "witches": {
+   "io": {
+    "worn": {
+     "blade": "crescentKnife",
+     "bangle": "leatherBracers",
+     "ring": null,
+     "charm": "silverThimble",
+     "necklace": null
+    },
+    "progress": {
+     "crescentBlades": 50,
+     "undertow": 50
+    },
+    "learned": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 106,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   },
+   "kore": {
+    "worn": {
+     "blade": "briarSickle",
+     "bangle": null,
+     "ring": null,
+     "charm": null,
+     "necklace": null
+    },
+    "progress": {
+     "undertow": 50
+    },
+    "learned": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 146,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   }
+  },
+  "great": {
+   "home": true,
+   "mirrormere": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere"
+  ],
+  "plan": {
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "dripCandles"
+    }
+   ]
+  }
+ }
+}

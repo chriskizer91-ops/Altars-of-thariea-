@@ -1,0 +1,349 @@
+{
+ "when": "2026-12-14T19:33:26.777Z",
+ "passed": 30,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "the land builds",
+   "ok": true,
+   "got": {
+    "ms": 736
+   }
+  },
+  {
+   "name": "heights inside the wall are a wood's, not a mountain's (under 100 m apart)",
+   "ok": true,
+   "got": {
+    "lo": 3.5,
+    "hi": 94.1
+   }
+  },
+  {
+   "name": "start: inside the wall (over 60 m in)",
+   "ok": true,
+   "got": {
+    "x": -262.7,
+    "z": 145.3,
+    "h": 42.6,
+    "wall": 81,
+    "slope": 0.02
+   }
+  },
+  {
+   "name": "start: flat (slope under 0.1)",
+   "ok": true,
+   "got": {
+    "x": -262.7,
+    "z": 145.3,
+    "h": 42.6,
+    "wall": 81,
+    "slope": 0.02
+   }
+  },
+  {
+   "name": "start: high (in the top third of the land: \"the ridge where the trees stop\")",
+   "ok": true,
+   "got": {
+    "x": -262.7,
+    "z": 145.3,
+    "h": 42.6,
+    "wall": 81,
+    "slope": 0.02
+   }
+  },
+  {
+   "name": "start: the spawn is the start",
+   "ok": true,
+   "got": {
+    "x": -262.66666666666663,
+    "z": 145.33333333333337,
+    "yaw": 2.211381991953406
+   }
+  },
+  {
+   "name": "lodge: walkable, well inside the wall",
+   "ok": true,
+   "got": {
+    "x": -78.7,
+    "z": -74.7,
+    "h": 9.5,
+    "wall": 285,
+    "slope": 0.09
+   }
+  },
+  {
+   "name": "town: walkable, well inside the wall",
+   "ok": true,
+   "got": {
+    "x": -130.7,
+    "z": 329.3,
+    "h": 14.5,
+    "wall": 77,
+    "slope": 0.04
+   }
+  },
+  {
+   "name": "sawmill: walkable, well inside the wall",
+   "ok": true,
+   "got": {
+    "x": -155.7,
+    "z": 312.7,
+    "h": 14.9,
+    "wall": 81,
+    "slope": 0.07
+   }
+  },
+  {
+   "name": "great: walkable, well inside the wall",
+   "ok": true,
+   "got": {
+    "x": 241.3,
+    "z": -202.7,
+    "h": 7.8,
+    "wall": 110,
+    "slope": 0.03
+   }
+  },
+  {
+   "name": "perch: walkable, well inside the wall",
+   "ok": true,
+   "got": {
+    "x": 242.1,
+    "z": -195.4,
+    "h": 7.7,
+    "wall": 113,
+    "slope": 0.05
+   }
+  },
+  {
+   "name": "crown: walkable, well inside the wall",
+   "ok": true,
+   "got": {
+    "x": 231.1,
+    "z": -198.6,
+    "h": 7.6,
+    "wall": 120,
+    "slope": 0.05
+   }
+  },
+  {
+   "name": "falls: found, a drop of 5 m or more, inside the wall",
+   "ok": true,
+   "got": {
+    "x": -39.1,
+    "z": -14,
+    "h": 27.1,
+    "wall": 340,
+    "slope": 0.35,
+    "drop": 5.7
+   }
+  },
+  {
+   "name": "seven charcoal clearings, each inside the wall",
+   "ok": true,
+   "got": [
+    {
+     "n": 1,
+     "x": 23.4,
+     "z": 37,
+     "h": 49.5,
+     "wall": 266,
+     "slope": 0.15,
+     "r": 15
+    },
+    {
+     "n": 2,
+     "x": -214.3,
+     "z": -11.5,
+     "h": 15.2,
+     "wall": 195,
+     "slope": 0.09,
+     "r": 18
+    },
+    {
+     "n": 3,
+     "x": 41.7,
+     "z": -102.6,
+     "h": 25,
+     "wall": 287,
+     "slope": 0.09,
+     "r": 20.9
+    },
+    {
+     "n": 4,
+     "x": -52.1,
+     "z": 185.6,
+     "h": 27,
+     "wall": 184,
+     "slope": 0.21,
+     "r": 15.9
+    },
+    {
+     "n": 5,
+     "x": -139.8,
+     "z": -135.1,
+     "h": 7.4,
+     "wall": 215,
+     "slope": 0.07,
+     "r": 18.8
+    },
+    {
+     "n": 6,
+     "x": 55.3,
+     "z": -5.5,
+     "h": 42,
+     "wall": 292,
+     "slope": 0.27,
+     "r": 21.8
+    },
+    {
+     "n": 7,
+     "x": -193.9,
+     "z": 86.6,
+     "h": 30.4,
+     "wall": 169,
+     "slope": 0.23,
+     "r": 16.8
+    }
+   ]
+  },
+  {
+   "name": "the great altar is far from the start (over 400 m: Eldergrove is deep in the wood)",
+   "ok": true,
+   "got": 612
+  },
+  {
+   "name": "the logging town is on the south side of the wood (z > 0 is south)",
+   "ok": true,
+   "got": {
+    "x": -130.7,
+    "z": 329.3,
+    "h": 14.5,
+    "wall": 77,
+    "slope": 0.04
+   }
+  },
+  {
+   "name": "the hunting lodge is near the middle (within 200 m of it)",
+   "ok": true,
+   "got": {
+    "x": -78.7,
+    "z": -74.7,
+    "h": 9.5,
+    "wall": 285,
+    "slope": 0.09,
+    "middle": [
+     -42.7,
+     -18.7
+    ]
+   }
+  },
+  {
+   "name": "the owl perch stands beside the great altar (within 10 m)",
+   "ok": true,
+   "got": 7.3
+  },
+  {
+   "name": "the Bare Crown's spot is in the ring, in front of the altar (within 15 m)",
+   "ok": true,
+   "got": 11
+  },
+  {
+   "name": "seven camp altars",
+   "ok": true,
+   "got": 7
+  },
+  {
+   "name": "the first camp altar is near the start (under 30 m)",
+   "ok": true,
+   "got": 15.2
+  },
+  {
+   "name": "northwood-camp-1: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": -268.7,
+    "z": 131.3,
+    "h": 42.1,
+    "wall": 82,
+    "slope": 0.1
+   }
+  },
+  {
+   "name": "northwood-camp-2: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": 287.3,
+    "z": -224.7,
+    "h": 8.5,
+    "wall": 60,
+    "slope": 0.07
+   }
+  },
+  {
+   "name": "northwood-camp-3: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": -168.7,
+    "z": -284.7,
+    "h": 9.6,
+    "wall": 64,
+    "slope": 0.15
+   }
+  },
+  {
+   "name": "northwood-camp-4: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": 175.3,
+    "z": 167.3,
+    "h": 39.7,
+    "wall": 94,
+    "slope": 0.19
+   }
+  },
+  {
+   "name": "northwood-camp-5: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": -64.7,
+    "z": 359.3,
+    "h": 17.9,
+    "wall": 61,
+    "slope": 0.1
+   }
+  },
+  {
+   "name": "northwood-camp-6: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": 31.3,
+    "z": -80.7,
+    "h": 26.1,
+    "wall": 306,
+    "slope": 0.17
+   }
+  },
+  {
+   "name": "northwood-camp-7: flat, dry, inside the wall",
+   "ok": true,
+   "got": {
+    "x": 371.3,
+    "z": 15.3,
+    "h": 14.2,
+    "wall": 60,
+    "slope": 0.09
+   }
+  },
+  {
+   "name": "the camp altars are spread out (no two within 100 m)",
+   "ok": true,
+   "got": 248
+  },
+  {
+   "name": "the layout is the same every time",
+   "ok": true,
+   "got": null
+  }
+ ]
+}

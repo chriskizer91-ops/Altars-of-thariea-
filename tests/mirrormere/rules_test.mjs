@@ -115,7 +115,7 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
 // ---------------------------------------------------------------- the great altar
 { const st = arrive(), G = D.levels.greatAltars.mirrormere, done = { wraith: true, rites: st.rites };
   ok('Mirrormere\'s great altar: 5 dark holders, asks level 5 (his rule: each level requires a candle), gives level 6', G.holders === 5 && G.asks.level === 5 && G.gives.level === 6, G, '5, 5, 6');
-  ok('its gate boss is one switch, off in stage A (asks.falseMoon false: step 4 turns it on, and mere_growth.js asks "The False Moon must be cut loose first.")', G.asks.falseMoon === false, G.asks, 'falseMoon false');
+  ok('its gate boss is one switch, on since step 4 (asks.falseMoon true: mere_growth.js asks "The False Moon must be cut loose first.")', G.asks.falseMoon === true, G.asks, 'falseMoon true');
   let gs = A.greatState(st, 'mirrormere', done);
   ok('at level 4 it cannot be lit: "It asks for level 5. 1 holder stands empty."', !gs.canLight && gs.standing === 4 && gs.missing[0].line === 'It asks for level 5. 1 holder stands empty.', gs, 'not yet');
   A.gain(st, L5 - st.xp); gs = A.greatState(st, 'mirrormere', done);

@@ -1,0 +1,167 @@
+{
+ "when": "2026-12-14T19:38:28.904Z",
+ "checks": [
+  {
+   "name": "journey.js has the Heartwood as Chapter IV, 'The Tolling', levels 8 and 9, and Northwood after it",
+   "pass": true,
+   "got": {
+    "id": "heartwood",
+    "n": 4,
+    "roman": "IV",
+    "place": "The Heartwood",
+    "title": "The Tolling",
+    "levels": [
+     8,
+     9
+    ]
+   },
+   "want": null
+  },
+  {
+   "name": "the Heartwood comes after Bogmire Fen",
+   "pass": true,
+   "got": {
+    "id": "heartwood",
+    "n": 4,
+    "roman": "IV",
+    "place": "The Heartwood",
+    "title": "The Tolling",
+    "levels": [
+     8,
+     9
+    ]
+   },
+   "want": "heartwood"
+  },
+  {
+   "name": "on Bogmire's own page, leaving keeps the carried save for the wood",
+   "pass": true,
+   "got": false,
+   "want": false
+  },
+  {
+   "name": "the Heartwood's page reads it back from storage",
+   "pass": true,
+   "got": true,
+   "want": true
+  },
+  {
+   "name": "Northwood does not read it (it was meant for the wood)",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "the lands done on arriving: Home Isle, Mirrormere, Bogmire Fen",
+   "pass": true,
+   "got": [
+    "home-isle",
+    "mirrormere",
+    "bogmire"
+   ],
+   "want": [
+    "home-isle",
+    "mirrormere",
+    "bogmire"
+   ]
+  },
+  {
+   "name": "arriving from it under the wood's tables gives the same state as the baked arrival: level 8, 820 XP, the same altar",
+   "pass": true,
+   "got": [
+    8,
+    820
+   ],
+   "want": [
+    8,
+    820
+   ]
+  },
+  {
+   "name": "the trip fingerprint (hw_trip.js) tells two different carried saves apart and the same one alike",
+   "pass": true,
+   "got": "1bermg3.2415",
+   "want": null
+  },
+  {
+   "name": "in the whole game, the wood opens and reads the same carried save from the address alone",
+   "pass": true,
+   "got": [
+    true,
+    "heartwood"
+   ],
+   "want": [
+    true,
+    "heartwood"
+   ]
+  },
+  {
+   "name": "played through without creatures: level 9 and the bar stopped at the great altar",
+   "pass": true,
+   "got": [
+    9,
+    {
+     "level": 9,
+     "from": 1040,
+     "to": null,
+     "have": 1040,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   ],
+   "want": 9
+  },
+  {
+   "name": "then the Rite of the Rings and the great altar lit: level 10",
+   "pass": true,
+   "got": [
+    true,
+    10
+   ],
+   "want": [
+    true,
+    10
+   ]
+  },
+  {
+   "name": "Northwood reads what the wood hands on: level 10, the wood's great altar lit, the Rite of the Rings, four lands done",
+   "pass": true,
+   "got": [
+    10,
+    [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood"
+    ]
+   ],
+   "want": [
+    10,
+    [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood"
+    ]
+   ]
+  },
+  {
+   "name": "the wood no longer reads a carried save once they have gone on",
+   "pass": true,
+   "got": null,
+   "want": null
+  },
+  {
+   "name": "the cap from earlier gate bosses travels on unchanged (the Knell, step 4, would add its own)",
+   "pass": true,
+   "got": {
+    "home-isle": "medium"
+   },
+   "want": {
+    "home-isle": "medium"
+   }
+  }
+ ]
+}

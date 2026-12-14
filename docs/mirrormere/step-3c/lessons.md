@@ -181,7 +181,7 @@ On a phone the card shows the "phone" words; on a laptop the "laptop" words (Hom
 
 | Step | On a phone | On a laptop | What moves it on | Words |
 |---|---|---|---|---|
-| 1 | On Mirrormere the bar stops at level 5: light the great altar to grow, and it asks for the Rite of the Still Mere. | On Mirrormere the bar stops at level 5: light the great altar to grow, and it asks for the Rite of the Still Mere. | "Got it" is tapped | **NEW** (a proposal) |
+| 1 | On Mirrormere the bar stops at level 5: light the great altar to grow. It asks for the Rite of the Still Mere, and the False Moon cut loose. | On Mirrormere the bar stops at level 5: light the great altar to grow. It asks for the Rite of the Still Mere, and the False Moon cut loose. | "Got it" is tapped | **NEW** (a proposal) |
 
 ## 17. The wind at the edge
 
@@ -367,7 +367,93 @@ On a phone the card shows the "phone" words; on a laptop the "laptop" words (Hom
 |---|---|---|---|---|
 | 1 | Down here too, tap Take. | Down here too, tap Take. (key: E) | something is taken or Reedbreath's breath runs out | **NEW** (a proposal) |
 
-## 35. The great altar lit
+## 35. A cursed animal
+
+- **Kind:** Home Isle's lesson, brought across
+- **What starts it:** beastSeen
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it. | A cursed animal: a snarl is gnawing its light. Tap Cast: your spells calm it, they never hurt it. (key: F) | beastHit or calmed | Home Isle's, word for word (its "A cursed animal" lesson, step 1) |
+| 2 | Keep casting until its curse is gone; Kore helps. | Keep casting until its curse is gone; Kore helps. (key: F) | calmed | Home Isle's, word for word (its "A cursed animal" lesson, step 2) |
+
+## 36. Calmed
+
+- **Kind:** Home Isle's lesson, brought across
+- **What starts it:** calmed
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | Calmed: it comes to make its thank-you, then goes back to its wild life. | Calmed: it comes to make its thank-you, then goes back to its wild life. | thanks or "Got it" is tapped | Home Isle's, word for word (its "Calmed" lesson, step 1) |
+
+## 37. Blade
+
+- **Kind:** Home Isle's lesson, brought across
+- **What starts it:** bladeShown
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | Up close, Blade is a gentle strike: it pushes the animal back and calms it a little. | Up close, Blade is a gentle strike: it pushes the animal back and calms it a little. | blade or "Got it" is tapped or bladeGone | Home Isle's, word for word (its "Blade" lesson, step 1) |
+
+## 38. Her light
+
+- **Kind:** Home Isle's lesson, brought across
+- **What starts it:** hurt
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back. | A lunge takes some of her light (the bar at the top); it comes back after a moment, and calming an animal gives some back. | "Got it" is tapped | Home Isle's, word for word (its "Her light" lesson, step 1) |
+
+## 39. A staged fight
+
+- **Kind:** Home Isle's lesson, brought across
+- **What starts it:** fightStart
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up. | A snarl, a small Gnaw: a fight. Each witch has a bar; when hers fills, her spells come up. | fightMenu | Home Isle's, word for word (its "A staged fight" lesson, step 1) |
+| 2 | Pick one of her spells: every spell she has works here. | Pick one of her spells: every spell she has works here. | fightPick | Home Isle's, word for word (its "A staged fight" lesson, step 2) |
+| 3 | Pick which snarl it goes at. | Pick which snarl it goes at. | fightAct or noTargetList | Home Isle's, word for word (its "A staged fight" lesson, step 3) |
+| 4 | Then Kore's bar fills: both witches cast. Cut every snarl loose. | Then Kore's bar fills: both witches cast. Cut every snarl loose. | fightKore or fightEnd or "Got it" is tapped | Home Isle's, word for word (its "A staged fight" lesson, step 4) |
+
+## 40. How hard?
+
+- **Kind:** Home Isle's lesson, brought across
+- **What starts it:** bossPicker
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. | A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder. | "Got it" is tapped or bossPick | Home Isle's, word for word (its "How hard?" lesson, step 1) |
+
+## 41. The second moon pulls
+
+- **Kind:** Mirrormere's own
+- **What starts it:** moonPull
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | When the second moon on the lake flares, it Pulls: cursed animals on the shore are dragged toward the water, and where one goes in, its reflection can climb out, a mirrorling. Walk up to a mirrorling to fight it. | When the second moon on the lake flares, it Pulls: cursed animals on the shore are dragged toward the water, and where one goes in, its reflection can climb out, a mirrorling. Walk up to a mirrorling to fight it. | "Got it" is tapped | **NEW** (a proposal) |
+
+## 42. Gate 1
+
+- **Kind:** Mirrormere's own
+- **What starts it:** gateStart
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | Gate 1: the heron's mirrorling, the otter's, then the False Moon, one after another. There is no running; between them each witch gets a little light back. | Gate 1: the heron's mirrorling, the otter's, then the False Moon, one after another. There is no running; between them each witch gets a little light back. | "Got it" is tapped or fightMenu | **NEW** (a proposal) |
+
+## 43. The False Moon
+
+- **Kind:** Mirrormere's own
+- **What starts it:** moonStage
+
+| Step | On a phone | On a laptop | What moves it on | Words |
+|---|---|---|---|---|
+| 1 | The False Moon is cut loose in three parts: its rim with Blade, its spokes with spells, its heart only with a great ritual. Its bar says which part is in front. | The False Moon is cut loose in three parts: its rim with Blade, its spokes with spells, its heart only with a great ritual. Its bar says which part is in front. | "Got it" is tapped or moonPart or fightEnd | **NEW** (a proposal) |
+| 2 | Every fifth turn it Pulls: both witches' bars empty. Keep your light up. | Every fifth turn it Pulls: both witches' bars empty. Keep your light up. | "Got it" is tapped or moonPull or fightEnd | **NEW** (a proposal) |
+
+## 44. The great altar lit
 
 - **Kind:** Mirrormere's own
 - **What starts it:** the great altar is lit
@@ -377,7 +463,7 @@ On a phone the card shows the "phone" words; on a laptop the "laptop" words (Hom
 | 1 | Your altar has grown to {places} places and {candles} candles. | Your altar has grown to {places} places and {candles} candles. | "Got it" is tapped | **NEW** (a proposal) |
 | 2 | The wind has eased on the crater's east rim, toward Bogmire Fen: that is the way on. | The wind has eased on the crater's east rim, toward Bogmire Fen: that is the way on. | "Got it" is tapped; a marker over the place | **NEW** (a proposal) |
 
-## 36. The way on
+## 45. The way on
 
 - **Kind:** Mirrormere's own
 - **What starts it:** she comes near the rim where the wind has eased
@@ -388,8 +474,8 @@ On a phone the card shows the "phone" words; on a laptop the "laptop" words (Hom
 
 ## Counts
 
-- 36 lessons on the page: 18 brought across from Home Isle, 18 Mirrormere's own.
-- 72 steps: 42 with Home Isle's words (word for word), 30 with NEW words (proposals).
+- 45 lessons on the page: 24 brought across from Home Isle, 21 Mirrormere's own.
+- 86 steps: 52 with Home Isle's words (word for word), 34 with NEW words (proposals).
 
 ## Home Isle's lessons that are not on Mirrormere
 
@@ -406,13 +492,7 @@ On a phone the card shows the "phone" words; on a laptop the "laptop" words (Hom
 - **Vinecall**: Vinecall is not theirs on arriving
 - **The great altar lit**: its second step names Home Isle's north-east edge, and its first speaks of clusters that are not new here; Mirrormere's "The great altar lit" takes its place
 - **The wind at the edge**: it speaks of the sea and the island; Mirrormere's "The wind at the edge" takes its place
-- **A cursed animal**: no animals on Mirrormere until step 4
-- **Calmed**: no animals until step 4
-- **Blade**: no animals until step 4
-- **Her light**: no animals until step 4
-- **A staged fight**: no fights until step 4
 - **The Blight Wraith**: the Blight Wraith is Home Isle's
-- **How hard?**: no gate boss on Mirrormere until step 4
 - **Overwhelmed by the wraith**: the Blight Wraith is Home Isle's
 - **The way out**: it says to glide out over the sea; Mirrormere's "The way on" takes its place
 

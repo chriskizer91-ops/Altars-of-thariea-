@@ -1,0 +1,673 @@
+{
+ "when": "2026-12-14T19:33:48.216Z",
+ "seconds": 21.359,
+ "passed": 73,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "arrive: level 10, the rules' XP, nothing wrong",
+   "ok": true,
+   "got": {
+    "level": 10,
+    "xp": 1020,
+    "problems": []
+   }
+  },
+  {
+   "name": "arrive: the bar is stopped (the great altar must be lit)",
+   "ok": true,
+   "got": {
+    "level": 10,
+    "from": 1020,
+    "to": null,
+    "have": 1020,
+    "k": 1,
+    "stopped": true,
+    "toGo": 0,
+    "last": "great"
+   }
+  },
+  {
+   "name": "seven camp altars and one great altar",
+   "ok": true,
+   "got": {
+    "lesser": 7
+   }
+  },
+  {
+   "name": "two finds (the Wolf's-Tooth Scythe, the Antler Bangle) and twelve places",
+   "ok": true,
+   "got": {
+    "finds": [
+     "wolfToothScythe",
+     "antlerBangle"
+    ],
+    "places": 12
+   }
+  },
+  {
+   "name": "find wolfToothScythe stands on the ground",
+   "ok": true,
+   "got": {
+    "x": -194,
+    "z": 87,
+    "y": 30.37,
+    "h": 30.37,
+    "wall": 169
+   }
+  },
+  {
+   "name": "find antlerBangle stands on the ground",
+   "ok": true,
+   "got": {
+    "x": 231,
+    "z": -199,
+    "y": 7.67,
+    "h": 7.67,
+    "wall": 120
+   }
+  },
+  {
+   "name": "the altar arrives set in an earlier land, so the first camp altar must set it again",
+   "ok": true,
+   "got": "heartwood"
+  },
+  {
+   "name": "at the first camp altar: \"Raise the camp altar\"",
+   "ok": true,
+   "got": "Raise the camp altar"
+  },
+  {
+   "name": "raised: +15 XP taught, the level stays 10",
+   "ok": true,
+   "got": {
+    "raised": true,
+    "xp": 0,
+    "level": 10
+   }
+  },
+  {
+   "name": "the first XP while the bar is stopped says so (event barStop)",
+   "ok": true,
+   "got": [
+    "barStop"
+   ]
+  },
+  {
+   "name": "then: \"Set my altar\"",
+   "ok": true,
+   "got": "Set my altar"
+  },
+  {
+   "name": "the altar is set at the first camp altar",
+   "ok": true,
+   "got": {
+    "at": "northwood-camp-1",
+    "pieces": 16
+   }
+  },
+  {
+   "name": "then: \"Rest\"",
+   "ok": true,
+   "got": "Rest"
+  },
+  {
+   "name": "at the great altar: \"Stand your candles\"",
+   "ok": true,
+   "got": "Stand your candles"
+  },
+  {
+   "name": "its words name the Owl's Rite",
+   "ok": true,
+   "got": "The great altar stands dark. Still to do: the Owl's Rite, at the carved owl perch beside it."
+  },
+  {
+   "name": "ten candles stand in its holders",
+   "ok": true,
+   "got": 10
+  },
+  {
+   "name": "at the perch: \"Begin the rite\"",
+   "ok": true,
+   "got": "Begin the rite"
+  },
+  {
+   "name": "the perch's own line, once",
+   "ok": true,
+   "got": [
+    "barStop",
+    "vigil",
+    "greatStand",
+    "perchPrompt"
+   ]
+  },
+  {
+   "name": "the rite's panel is open, the witches hold still",
+   "ok": true,
+   "got": {
+    "open": true,
+    "hold": true
+   }
+  },
+  {
+   "name": "the owl calls a song of 4 (long and short both in it)",
+   "ok": true,
+   "got": [
+    [
+     "long",
+     "short",
+     "short",
+     "short"
+    ],
+    [
+     "short",
+     "long",
+     "short",
+     "long",
+     "long"
+    ]
+   ]
+  },
+  {
+   "name": "second song: 5 calls",
+   "ok": true,
+   "got": [
+    "short",
+    "long",
+    "short",
+    "long",
+    "long"
+   ]
+  },
+  {
+   "name": "a wrong answer: the owl falls quiet and calls again",
+   "ok": true,
+   "got": {
+    "misses": 1,
+    "busy": true
+   }
+  },
+  {
+   "name": "both songs answered: the rite is solved",
+   "ok": true,
+   "got": {
+    "solved": true,
+    "open": true,
+    "busy": true,
+    "round": 2,
+    "i": 0,
+    "song": null,
+    "answers": 10,
+    "misses": 1,
+    "at": {
+     "x": 242.07611468604156,
+     "z": -195.4245484777616
+    }
+   }
+  },
+  {
+   "name": "the panel closes by itself, the witches move again",
+   "ok": true,
+   "got": {
+    "open": false,
+    "hold": false
+   }
+  },
+  {
+   "name": "Owl's Eye: learned by both for good",
+   "ok": true,
+   "got": {
+    "io": true,
+    "kore": true
+   }
+  },
+  {
+   "name": "the rite's XP was given (taught; the bar is stopped)",
+   "ok": true,
+   "got": [
+    {
+     "t": 1.700000000000002,
+     "what": "solveRite",
+     "xp": 30,
+     "kept": 0,
+     "total": 1020,
+     "level": 10,
+     "why": "The Owl's Rite"
+    }
+   ]
+  },
+  {
+   "name": "the rite is saved as done (rites: owl)",
+   "ok": true,
+   "got": [
+    "loom",
+    "votive",
+    "orrery",
+    "basin",
+    "stillmere",
+    "owl"
+   ]
+  },
+  {
+   "name": "the great altar can now be lit",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "Owl's Eye is in the chooser, and chosen",
+   "ok": true,
+   "got": {
+    "io": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "lunarMend",
+     "silverleafSalve",
+     "undertow",
+     "lanternSight",
+     "moonstep",
+     "owlsEye",
+     "reedbreath",
+     "starfold"
+    ],
+    "chosen": "owlsEye"
+   }
+  },
+  {
+   "name": "cast: Owl's Eye lasts 45 s and the dark lifts",
+   "ok": true,
+   "got": {
+    "cast": "owlsEye",
+    "left": 43,
+    "k": 0.98,
+    "before": 0
+   }
+  },
+  {
+   "name": "threads rise from what is still to be found near (the Antler Bangle by the great altar)",
+   "ok": true,
+   "got": 1
+  },
+  {
+   "name": "cast again at once: it is gathering (60 s)",
+   "ok": true,
+   "got": {
+    "again": null,
+    "cd": 58.000000000000114
+   }
+  },
+  {
+   "name": "after 45 s it fades and the dark comes back",
+   "ok": true,
+   "got": {
+    "left": 0,
+    "k": 0.001
+   }
+  },
+  {
+   "name": "every place is found where it stands (12), each giving XP once",
+   "ok": true,
+   "got": {
+    "found": 12,
+    "before": 1,
+    "names": [
+     "Eldergrove",
+     "The hunting lodge",
+     "The logging town",
+     "The sawmill",
+     "The frozen waterfall",
+     "Charcoal clearing 1",
+     "Charcoal clearing 2",
+     "Charcoal clearing 3",
+     "Charcoal clearing 4",
+     "Charcoal clearing 5",
+     "Charcoal clearing 6",
+     "Charcoal clearing 7"
+    ]
+   }
+  },
+  {
+   "name": "each place gave findPlace XP once (12 in all)",
+   "ok": true,
+   "got": 12
+  },
+  {
+   "name": "place \"The hunting lodge\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -79,
+    "z": -75,
+    "wall": 285,
+    "slope": 0
+   }
+  },
+  {
+   "name": "place \"The logging town\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -131,
+    "z": 329,
+    "wall": 77,
+    "slope": 0.04
+   }
+  },
+  {
+   "name": "place \"The sawmill\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -156,
+    "z": 313,
+    "wall": 81,
+    "slope": 0
+   }
+  },
+  {
+   "name": "place \"The frozen waterfall\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -39,
+    "z": -14,
+    "wall": 340,
+    "slope": 0.35
+   }
+  },
+  {
+   "name": "place \"Eldergrove\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": 241,
+    "z": -203,
+    "wall": 110,
+    "slope": 0
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 1\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": 23,
+    "z": 37,
+    "wall": 266,
+    "slope": 0.15
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 2\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -214,
+    "z": -12,
+    "wall": 195,
+    "slope": 0.09
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 3\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": 42,
+    "z": -103,
+    "wall": 287,
+    "slope": 0.09
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 4\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -52,
+    "z": 186,
+    "wall": 184,
+    "slope": 0.21
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 5\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -140,
+    "z": -135,
+    "wall": 215,
+    "slope": 0.07
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 6\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": 55,
+    "z": -5,
+    "wall": 292,
+    "slope": 0.27
+   }
+  },
+  {
+   "name": "place \"Charcoal clearing 7\" on walkable ground",
+   "ok": true,
+   "got": {
+    "x": -194,
+    "z": 87,
+    "wall": 169,
+    "slope": 0.23
+   }
+  },
+  {
+   "name": "at the Wolf's-Tooth Scythe: \"Take the Wolf's-Tooth Scythe\"",
+   "ok": true,
+   "got": "Take the Wolf's-Tooth Scythe"
+  },
+  {
+   "name": "at the Antler Bangle: \"Take the Antler Bangle\"",
+   "ok": true,
+   "got": "Take the Antler Bangle"
+  },
+  {
+   "name": "both are in the bag",
+   "ok": true,
+   "got": {
+    "moonLocket": 1,
+    "rabbitTooth": 1,
+    "sickle": 1,
+    "moonsilverKnife": 1,
+    "reedNecklace": 1,
+    "tideCrescent": 1,
+    "briarSickle": 1
+   }
+  },
+  {
+   "name": "the weave event for the lesson",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "woven: the Antler Scythe",
+   "ok": true,
+   "got": {
+    "ok": true,
+    "made": "antlerScythe"
+   }
+  },
+  {
+   "name": "Kore wears the Antler Scythe (attack 27)",
+   "ok": true,
+   "got": {
+    "worn": {
+     "blade": "antlerScythe",
+     "bangle": null,
+     "ring": null,
+     "charm": null,
+     "necklace": null
+    },
+    "r": {
+     "ok": true,
+     "gained": []
+    }
+   }
+  },
+  {
+   "name": "at the great altar: \"Light the great altar\"",
+   "ok": true,
+   "got": "Light the great altar"
+  },
+  {
+   "name": "lit: level 11",
+   "ok": true,
+   "got": {
+    "level": 11,
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true
+    }
+   }
+  },
+  {
+   "name": "the altar allows 13 places and 11 candles now",
+   "ok": true,
+   "got": {
+    "pieces": 13,
+    "candles": 11,
+    "fine": true
+   }
+  },
+  {
+   "name": "the wind eases toward Harvest Downs (59 degrees from the great altar)",
+   "ok": true,
+   "got": {
+    "x": 327,
+    "z": -254,
+    "deg": 59
+   }
+  },
+  {
+   "name": "the great altar's lesson event",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "saved under Northwood's own key",
+   "ok": true,
+   "got": {
+    "key": "altars-of-thariea.northwood.3",
+    "size": 3500
+   }
+  },
+  {
+   "name": "loaded again: level 11, the rite done, the great altar lit",
+   "ok": true,
+   "got": {
+    "level": 11,
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "owl"
+    ],
+    "loaded": true
+   }
+  },
+  {
+   "name": "loaded again: places found, finds taken, camp altar raised",
+   "ok": true,
+   "got": {
+    "found": 12,
+    "taken": 2
+   }
+  },
+  {
+   "name": "loaded again: the altar stays set where lighting the great altar set it (the great altar)",
+   "ok": true,
+   "got": {
+    "at": "northwood",
+    "pieces": 16
+   }
+  },
+  {
+   "name": "loaded again: nothing wrong",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "a save with a piece this page does not know: taken off, said in words, the rest kept",
+   "ok": true,
+   "got": [
+    "An altar piece this land does not know was taken off the altar: someBogmirePiece."
+   ]
+  },
+  {
+   "name": "lessons: 25 in the list, every one with a title and steps with words",
+   "ok": true,
+   "got": 25
+  },
+  {
+   "name": "lessons: every condition the list names answers yes or no (26)",
+   "ok": true,
+   "got": {
+    "err": [],
+    "nosuch": []
+   }
+  },
+  {
+   "name": "lessons: every \"after:\" and \"needs\" names a lesson in the list",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "lessons: every marker the list names stands somewhere (joy, look, camp1, perch, wayOut)",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "lessons on: the first lesson (move) shows at the start",
+   "ok": true,
+   "got": "move"
+  },
+  {
+   "name": "lessons on: then \"Your altar came with you\" (north:arrive), its marker on the first camp altar",
+   "ok": true,
+   "got": "north:arrive"
+  },
+  {
+   "name": "lessons on: raising and setting the altar finishes it",
+   "ok": true,
+   "got": {
+    "done": [
+     "move",
+     "jump",
+     "dash",
+     "swap",
+     "north:barStop",
+     "north:arrive"
+    ],
+    "cur": "learning"
+   }
+  },
+  {
+   "name": "lessons on: the stopped bar taught; the dark taught or waiting its turn (one card at a time)",
+   "ok": true,
+   "got": {
+    "seen": [
+     "move",
+     "north:arrive",
+     "north:barStop",
+     "north:arrive",
+     "learning"
+    ],
+    "queue": [
+     "north:dark"
+    ],
+    "cur": "learning"
+   }
+  },
+  {
+   "name": "lessons on: nothing went wrong in 15 s of lessons",
+   "ok": true,
+   "got": 19
+  }
+ ]
+}

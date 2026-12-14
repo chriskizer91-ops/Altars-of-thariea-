@@ -1,0 +1,15 @@
+{
+ "_about": "Northwood, step 3 (Dec 14, 2026): what Northwood adds to the shared rules tables (game/shared/rules/items.json, gear.json, abilities.json, recipes.json), laid over them when Northwood's page is built (tools/northwood/rules_plugin.mjs, after Mirrormere's own tables and any earlier land's that exist, so a save carried in keeps its gear). The shared files are not changed. Gear from the catalog's level plan for level 10 (docs/catalog/10-level-plan.csv, 12-gear-by-level.csv, 1-gear.csv, 6-weaving.csv) with Eleven Altars' own numbers (its rules/data/gear.json): the Wolf's-Tooth Scythe (Reaping Arc), the Antler Bangle (Kindred: the catalog keeps it teaching Kindred, its land having no piece of that group), the Antler Scythe, woven from the two (strength only under the group rule). All three are Christopher's 'Built, tested and modeled' pieces (Eleven Altars' blades/catalog.js 'wolftooth' and 'antler', gear/trinkets.js 'bangle:antler'). Reaping Arc and Kindred are already in the shared abilities. No Northwood altar pieces: the land's three (Antler, Amber with a spark inside, Pine-resin candles) have neither Christopher's pictures nor a look in Eleven Altars (9-pictures-needed.csv; props/altar-looks/looks.js has none for Northwood), so the four spells they would teach (Hollow Ward, Hush, Long Prayer, Thread-Sight) wait for them. Owl's Eye: the Owl's Rite teaches it (Eleven Altars' lore, 3-places.md: 'Taught: Owl's Eye (see in the dark, and see the threads: hidden paths, snarls inside beasts, entities' weak knots)'). Eleven Altars has no code for it; here it is a travelling rite like Lantern Sight (kind 'field'): see in the dark for a while, and the threads show (what is still to be found shines through the pines). Its numbers and look are a PROPOSAL (north_cast.js).",
+ "items": {},
+ "gear": {
+  "wolfToothScythe": { "name": "Wolf's-Tooth Scythe", "slot": "blade", "for": "kore", "attack": 22, "abilities": ["reapingArc"], "offering": { "strength": 2 }, "text": "Charcoal-black and toothed like a wolf's jaw; a shed tooth hangs from it." },
+  "antlerBangle": { "name": "Antler Bangle", "slot": "bangle", "stats": { "strength": 1, "resolve": 1 }, "abilities": ["kindred"], "offering": { "resolve": 1 }, "text": "Cut from the antler the Bare Crown wore, older than the First Coven." },
+  "antlerScythe": { "name": "Antler Scythe", "slot": "blade", "for": "kore", "attack": 27, "abilities": [], "offering": { "strength": 3 }, "text": "Woven from the wolf's-tooth scythe and the antler bangle. A crown of antler points rings its collar.", "_abilities": "The catalog (12-gear-by-level.csv): 'Teaches nothing under the group rule (strength only)'. Eleven Altars' own gave Reaping Arc and Kindred; both are learned from the two pieces it is woven from." }
+ },
+ "abilities": {
+  "owlsEye": { "name": "Owl's Eye", "kind": "field", "field": "owlseye", "rite": "owl", "learn": {}, "text": "For a while you see in the dark, and the threads show: what is still to be found shines through the pines." }
+ },
+ "recipes": {
+  "antler": { "a": "wolfToothScythe", "b": "antlerBangle", "makes": "antlerScythe" }
+ }
+}

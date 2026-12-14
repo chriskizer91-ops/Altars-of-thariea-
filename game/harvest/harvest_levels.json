@@ -1,0 +1,21 @@
+{
+ "_about": "Harvest Downs, step 3 (Dec 14, 2026): Harvest Downs' own numbers for growing, laid over the shared table game/shared/rules/levels.json when its page is built (tools/harvest/rules_plugin.mjs: every key here replaces the same key there, one level deep for objects). The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). Harvest Downs is levels 11 and 12 in the level plan (docs/catalog/10-level-plan.csv), closed by the Rite of the Last Sheaf. The witches arrive at level 11 (Northwood's great altar gives it); the land's one bar is level 11 to 12; the bar stops at 12 until the great altar is lit (barStop 12), which gives level 13, the Stormwall's first. 'greatAltars.harvest': what the great altar in the chalk horse's eye asks (level 12: twelve dark candle holders, Christopher's rule 'each level requires a candle'; the Rite of the Last Sheaf; 'gleaner': the great Gnaw of this land, step 4, false here, one switch) and what lighting it gives (level 13). 'candleAuto': where the game stands candles at levels 11, 12 and 13 (clusters of 3 and 2).",
+ "land": "harvest",
+ "bars": {
+  "4": 0, "5": 200, "6": 0, "7": 200, "8": 0, "9": 200, "10": 0, "11": 0, "12": 190,
+  "_dec14": "4 and 5 are Mirrormere's (game/mirrormere/mere_levels.json). 6 to 10 are STAND-INS for Bogmire Fen's, the Heartwood's and Northwood's own bars, which their builders are setting now in their own files (the same stand-ins Northwood's builder uses: each land's first level is given by the great altar before it, 0; its second is one bar, 200). They matter here only for the XP a fresh arrival is given and the sum the rules make of them: on arriving, the XP is set to the start of level 11's bar (harvest_growth.js arrive). 11 is 0: Northwood's great altar gives it. 12 is Harvest Downs' one bar, 190 (a PROPOSAL, Mirrormere's way: about 65% of the land's XP before creatures: 8 places at 20, 7 camp altars at 15 and the rite at 30 make 295; 65% is 192). When step 4 brings the animals and the fights it should be looked at again."
+ },
+ "barStop": 12,
+ "greatAltars": {
+  "harvest": {
+   "asks": { "level": 12, "rites": ["lastSheaf"], "shrines": [], "gleaner": false, "_gleaner": "The Gleaner, the great Gnaw of Harvest Downs (lore: 3-places.md), stands in the uncut field (harvest_layout.js findUncut). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch." },
+   "holders": 12,
+   "gives": { "level": 13 }
+  }
+ },
+ "candleAuto": {
+  "11": [[0, "dripCandles"], [7, "dripCandles"], [1, "dripCandles"], [2, "candlePair"]],
+  "12": [[0, "dripCandles"], [7, "dripCandles"], [1, "dripCandles"], [2, "dripCandles"]],
+  "13": [[0, "dripCandles"], [7, "dripCandles"], [1, "dripCandles"], [2, "candlePair"], [6, "candlePair"]]
+ }
+}

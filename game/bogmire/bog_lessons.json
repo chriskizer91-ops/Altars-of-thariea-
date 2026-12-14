@@ -1,0 +1,365 @@
+{
+ "_about": "Bogmire Fen, step 3 (Dec 14, 2026): the lessons on Bogmire Fen. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/bogmire/bog_lessons.js on Home Isle's own runner (game/home-isle/isle_lessons.js, not changed), written exactly as Mirrormere's (read game/mirrormere/mere_lessons.json's _about for every field). Three kinds here: (1) 'from': a Home Isle lesson, its words from Home Isle's lessons.json unchanged; (2) 'fromMere': a Mirrormere lesson, its words from Mirrormere's mere_lessons.json unchanged except a step listed in 'words' (a sentence that had to change for the fen: NEW, a PROPOSAL); a player who did it on Mirrormere is not taught it again, because it keeps Mirrormere's id; (3) Bogmire's own (ids starting 'bog:'): every sentence NEW, a PROPOSAL, except where '_words' says whose it is. Arriving fresh from Mirrormere, the lessons done on Home Isle and on Mirrormere in this browser are kept. {todo} is what the great altar still asks for; {other} the witch you are not playing; {places} and {candles} what lighting the great altar gives.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "bog:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:myrtleSet",
+   "_words": "Mirrormere's arrival lesson with the fen's own piece (Bog Myrtle) in place of the Pearls and 'the landing' kept; steps 1, 6, 7 Home Isle's (the altar lesson), 2, 3, 5 Home Isle's (the basket lesson)",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:myrtleHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:myrtlePlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:myrtlePlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap the Bog Myrtle to put it on your altar (if the altar is full, take a piece off first).",
+     "point": "#gv [data-id=bogMyrtle]",
+     "done": "st:myrtlePlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:myrtleSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:bog:arrive",
+   "needs": "bog:arrive",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "from": "chooser"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level"
+  },
+  {
+   "id": "bog:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "_words": "Mirrormere's barStop sentence with the fen's level and rite",
+   "steps": [
+    {
+     "say": "In Bogmire Fen the bar stops at level 7: light the great altar to grow, and it asks for the Rite of the Rush-Lights.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "bog:fenEdge",
+   "title": "The edge of the fen",
+   "trigger": "ev:fenEdge",
+   "doneIf": "st:greatLit",
+   "_words": "new, from Mirrormere's wind lesson",
+   "steps": [
+    {
+     "say": "The black water at the fen's edge runs against the witches until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "fromMere": "mere:swim"
+  },
+  {
+   "from": "rite:moonstep",
+   "trigger": "st:atLakeEdge",
+   "needs": "chooser"
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ]
+  },
+  {
+   "id": "bog:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "_words": "Mirrormere's sentence (step 0) and the fen's ring (step 1, new)",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of the Rush-Lights waits in the ring of seven rush-lights, beside the great altar in the dark heart.",
+     "point": "w:ring",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:bog:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser"
+  },
+  {
+   "from": "rite:starfold",
+   "trigger": "ev:pick:starfold"
+  },
+  {
+   "fromMere": "mere:bridge"
+  },
+  {
+   "id": "bog:thickets",
+   "title": "The drowned thickets",
+   "trigger": "ev:thickets",
+   "doneIf": "st:inHeart",
+   "_words": "new; Eleven Altars' own rule (heart.js): the thickets are passed only 2.8 m or more under the water",
+   "steps": [
+    {
+     "say": "The drowned thickets close the dark heart at the surface, but their tangles hang only a little way down: go under them.",
+     "done": "ok"
+    },
+    {
+     "say": "Pick Reedbreath beside Cast.",
+     "point": "#spellList [data-sp=reedbreath]|#bSpell",
+     "done": "st:inHand:reedbreath|ev:cast:reedbreath|st:inHeart"
+    },
+    {
+     "say": "Swim out into the black water before the thickets, then tap Cast: she sinks, and {other} with her.",
+     "point": "#bCast",
+     "point2": "w:dive",
+     "where": "overDeep",
+     "done": "ev:cast:reedbreath|st:inHeart|ev:intoHeart"
+    }
+   ]
+  },
+  {
+   "fromMere": "mere:reedLand"
+  },
+  {
+   "fromMere": "mere:dive",
+   "words": {
+    "0": {
+     "say": "She has 40 seconds of breath: walk the bottom."
+    }
+   }
+  },
+  {
+   "id": "bog:beneath",
+   "title": "Under the thickets",
+   "trigger": "ev:beneathThickets",
+   "under": true,
+   "_words": "new; shows under the water: one short sentence, no Got it",
+   "steps": [
+    {
+     "say": "Walk on toward the island: she comes up inside the dark heart.",
+     "done": "ev:intoHeart|ev:breathEnd|ev:surfaced"
+    }
+   ]
+  },
+  {
+   "id": "bog:web",
+   "title": "The web over the dark heart",
+   "trigger": "ev:web",
+   "doneIf": "st:greatLit",
+   "_words": "new",
+   "steps": [
+    {
+     "say": "Threads strung over the dark heart stop anyone coming in through the air: the way in is under the water.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "bog:ring",
+   "title": "The ring of rush-lights",
+   "trigger": "ev:ringPrompt",
+   "doneIf": "st:riteDone",
+   "_words": "step 0 new, from Eleven Altars' own words in the rite ('Light one: it and its neighbours change'); step 1 is Home Isle's",
+   "steps": [
+    {
+     "say": "In this rite each button lights or puts out one rush-light and the two beside it: make all seven flames stand.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearRing",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "bog:featherfoot",
+   "title": "Featherfoot",
+   "trigger": "ev:rite:rushlights",
+   "_words": "step 0 follows Home Isle's rite spell lessons; steps 1 and 2 new",
+   "steps": [
+    {
+     "say": "Featherfoot is yours: pick it beside Cast.",
+     "point": "#spellList [data-sp=featherfoot]|#bSpell",
+     "done": "st:inHand:featherfoot|ev:cast:featherfoot"
+    },
+    {
+     "say": "Tap Cast before the black mire: for 40 seconds mud and mire bear her like dry ground, and {other} too.",
+     "point": "#bCast",
+     "done": "ev:cast:featherfoot"
+    }
+   ]
+  },
+  {
+   "id": "bog:mire",
+   "title": "The black mire",
+   "trigger": "ev:mireStuck",
+   "_words": "new, from Eleven Altars' own rule (a third of her pace) and line",
+   "steps": [
+    {
+     "say": "The black mire holds her to a third of her pace.",
+     "done": "ok"
+    },
+    {
+     "say": "Featherfoot, from the Rite of the Rush-Lights, carries her over it.",
+     "point": "w:ring",
+     "done": "ok",
+     "skipIf": "st:hasFeather"
+    }
+   ]
+  },
+  {
+   "fromMere": "mere:glintReed",
+   "needs": "move"
+  },
+  {
+   "fromMere": "mere:takeUnder"
+  },
+  {
+   "id": "bog:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "_words": "step 0 is Mirrormere's; step 1 new",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "bog:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "doneIf": "st:leftOnce",
+   "_words": "Mirrormere's, with the fen's words",
+   "steps": [
+    {
+     "say": "The water has eased here: walk on over the edge to leave Bogmire Fen.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

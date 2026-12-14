@@ -1,0 +1,58 @@
+{
+ "_about": "Bogmire Fen, step 3 (Dec 14, 2026): Bogmire's own numbers for growing, laid over the shared table game/shared/rules/levels.json and then Mirrormere's (game/mirrormere/mere_levels.json) when Bogmire's page is built (tools/bogmire/rules_plugin.mjs): every key here replaces the same key there, one level deep for objects ('bars', 'greatAltars', 'candleAuto' gain these entries and keep their own). The shared file and Mirrormere's are not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': '6' is 0 because level 6 is given by Mirrormere's great altar, not by a bar; '7' is Bogmire's one bar, level 6 to level 7 (a PROPOSAL, '_dec14' below). 'barStop' 7: in the fen the bar stops at level 7 until its great altar in the dark heart is lit. 'greatAltars.bogmire': what the great altar asks (level 7: seven dark candle holders, his rule 'each level requires a candle'; the Rite of the Rush-Lights, the level plan's rite for level 7; 'choir': the gate boss, the Lantern Choir, step 4, false here, one switch) and what lighting it gives (level 8, the first level of the Heartwood). 'candleAuto': the candles the game stands for you at levels 7 and 8 (clusters of 3 and 2: 3+2+2, and 3+3+2).",
+ "land": "bogmire",
+ "bars": {
+  "6": 0,
+  "7": 200,
+  "_dec14": "Bogmire Fen (a PROPOSAL Christopher can overrule; the reasoning Mirrormere's bar used on Dec 13): level 6 is given by Mirrormere's great altar (no bar: 0). Level 7: 200, the same as Mirrormere's one bar. Before creatures the fen holds 275 XP (7 places at 20, 7 camp altars at 15, the Rite of the Rush-Lights 30), so 200 is 73% of it: most of the fen, the rite included or nearly all else. When step 4 brings the fen's creatures (Old Gulp, the animals, the Gnaw, the Lantern Choir) this bar should be looked at again, as Home Isle's were."
+ },
+ "barStop": 7,
+ "greatAltars": {
+  "bogmire": {
+   "asks": {
+    "level": 7,
+    "rites": [
+     "rushlights"
+    ],
+    "_rites": "The level plan's rite for level 7 (10-level-plan.csv: The Rite of the Rush-Lights; Eleven Altars' id 'rushlights'), as Mirrormere's asks for the Rite of the Still Mere.",
+    "shrines": [],
+    "choir": false,
+    "_choir": "Step 4: the Lantern Choir (Eleven Altars' great Gnaw of the fen, the land's great beastie) must be cut loose first. False until step 4 brings it (one switch, as Mirrormere's falseMoon)."
+   },
+   "holders": 7,
+   "gives": {
+    "level": 8
+   }
+  }
+ },
+ "candleAuto": {
+  "7": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    3,
+    "candlePair"
+   ],
+   [
+    4,
+    "candlePair"
+   ]
+  ],
+  "8": [
+   [
+    0,
+    "dripCandles"
+   ],
+   [
+    7,
+    "dripCandles"
+   ],
+   [
+    3,
+    "candlePair"
+   ]
+  ]
+ }
+}

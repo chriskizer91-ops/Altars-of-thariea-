@@ -1,0 +1,413 @@
+{
+ "_about": "Mirrormere, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules) reads. Home Isle's fights.json is the start (its turn rule, timing, Run, thorns and Mirage are kept as they are); what is Mirrormere's own: its foes and its gate. Lore (Eleven Altars: docs/lore/5-encounters.md and 3-places.md, docs/slips/chapter2.md and creatures.md): snarls along the old fishing shore (knots of threads round a stolen fishing float or lure: the creatures session's snarls_mere); mirrorlings rise where a beast looks into the lake and move wrongly, in fits, and when their knot is cut fall back into the water as a splash (the heron's and the otter's: mirrorling_heron, mirrorling_otter); the False Moon, the great Gnaw of Mirrormere, rises over the drowned island, drags every beast toward the shore (its Pull) and is fought in three parts: its rim threads part only to blades, its spokes unweave to spells, its heart is banished by the great rituals (Eleven Altars' chapter/mirrormere/falsemoon.js PHASES: rim 380, blade 1, spell 0.18, great 0.5; spokes 360, spell 1, blade 0.45, great 0.5; heart 300, great 1, anything else 0.03). Gate 1 (Christopher, Dec 11: 'gate ones two sub bosses should make sense what you suggested sounds good'; docs/catalog/10-level-plan.csv level 5 'Gate 1: two sub-bosses, then a boss'): the heron's mirrorling, then the otter's, then the False Moon, one after another, light carried over. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/mirrormere.md).",
+ "gauge": {
+  "io": 3.2,
+  "kore": 3.0,
+  "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
+ },
+ "timing": {
+  "bolt": 2.2,
+  "boltFire": 0.45,
+  "boltFly": 0.35,
+  "boltGap": 0.08,
+  "blade": 1.4,
+  "bladeHit": 0.4,
+  "other": 1.6,
+  "otherAt": 0.5,
+  "slow": {
+   "silverleafSalve": 2.4
+  },
+  "great": 3.2,
+  "greatAt": 1.6,
+  "run": 1.0,
+  "foe": 1.4,
+  "foeAt": 0.7,
+  "biteGap": 0.25,
+  "pull": 2.2,
+  "pullAt": 1.2,
+  "_timing": "Home Isle's (fights.json timing), and Mirrormere's own: a great ritual takes 3.2 s and lands 1.6 s in (Lunara's moonlight, the falling seal); Silverleaf Salve is 'slower to cast' (its card): 2.4 s; a foe's blow 1.4 s, landing 0.7 s in (an otter's mirrorling bites twice, 0.25 s apart); the False Moon's Pull 2.2 s, the witches dragged 1.2 s in"
+ },
+ "base": {
+  "spell": 20,
+  "blade": {
+   "io": 16,
+   "kore": 22
+  },
+  "_base": "Home Isle's: only used if the rules cannot give a number"
+ },
+ "run": 0.5,
+ "thornsTurns": 3,
+ "mirageTurns": 1,
+ "greatEvery": 2,
+ "_greatEvery": "a great ritual (Lunara's Answer for Io, Sealed Fate for Kore: Eleven Altars' own, theirs from the start) is in her menu only against a great Gnaw (a row with 'greats'); after she casts it she takes 2 more turns before it is ready again (its menu line says 'gathering')",
+ "heals": {
+  "silverleafSalve": {
+   "one": true
+  },
+  "_heals": "Silverleaf Salve heals one witch, the one lower in light ('A bigger heal for one'); Lunar Mend and Moonwell heal both (Home Isle's)"
+ },
+ "foes": {
+  "snarlMere": {
+   "rules": "snarlMere",
+   "rule": "plain",
+   "curse": 300,
+   "gauge": 3.6,
+   "hit": 16,
+   "move": "lunge",
+   "xp": "cutSnarl",
+   "_": "a snarl of the old fishing shore: Home Isle's snarl, grown for levels 4 and 5 (its curse 180 -> 380, its blow 16 -> 30: a Starbolt and a Jest Sparks wear about half of it down; one blow takes about a quarter of Io's light)"
+  },
+  "mirrorlingHeron": {
+   "rules": "mirrorlingHeron",
+   "rule": "plain",
+   "curse": 600,
+   "gauge": 3.8,
+   "fits": [
+    0.6,
+    1.6
+   ],
+   "hit": 32,
+   "move": "spear",
+   "xp": "cutSnarl",
+   "_": "a heron's mirrorling, met at the shore: it spears (one heavy blow); its bar fills at a different speed every turn, from 0.6 to 1.6 times (the lore: 'moves wrongly, in fits'), so its next blow can come early"
+  },
+  "mirrorlingOtter": {
+   "rules": "mirrorlingOtter",
+   "rule": "plain",
+   "curse": 400,
+   "gauge": 3.0,
+   "fits": [
+    0.7,
+    1.8
+   ],
+   "hit": 20,
+   "bites": 2,
+   "move": "bite",
+   "xp": "cutSnarl",
+   "_": "an otter's mirrorling: small and quick, two bites in one turn (each half of its blow), in fits"
+  },
+  "falseMoon": {
+   "rules": "falseMoon",
+   "rule": "parts",
+   "gauge": 3.6,
+   "hit": 34,
+   "move": "shards",
+   "sweep": 26,
+   "sweepEvery": 3,
+   "sweepMove": "slam",
+   "pullEvery": 5,
+   "pullTo": 0,
+   "greats": true,
+   "xp": "cutEntity",
+   "xpTimes": 3,
+   "parts": [
+    {
+     "id": "rim",
+     "name": "rim threads",
+     "how": "blade",
+     "curse": 1140,
+     "bite": {
+      "blade": 1,
+      "spell": 0.18,
+      "great": 0.5,
+      "thorns": 0.18
+     }
+    },
+    {
+     "id": "spokes",
+     "name": "spokes",
+     "how": "spell",
+     "curse": 1080,
+     "bite": {
+      "spell": 1,
+      "blade": 0.45,
+      "great": 0.5,
+      "thorns": 1
+     }
+    },
+    {
+     "id": "heart",
+     "name": "heart",
+     "how": "great",
+     "curse": 900,
+     "bite": {
+      "great": 1,
+      "other": 0.03,
+      "thorns": 0.03
+     }
+    }
+   ],
+   "_": "the False Moon: Eleven Altars' three parts in its proportions (380 : 360 : 300), three times its curse for a staged fight at level 5; its blows (falsemoon.js: shards at one witch, a slam on both near it) and its Pull: every fifth turn it does not strike but drags both witches' bars back to empty (falsemoon.js lakePull; its land-wide Pull every 38 to 52 s). Cut loose: 3 times cutEntity (Eleven Altars counts the False Moon as four cut entities; three here, one for each part, a PROPOSAL)"
+  }
+ },
+ "gate": {
+  "order": [
+   "mirrorlingHeron",
+   "mirrorlingOtter",
+   "falseMoon"
+  ],
+  "between": 15,
+  "_between": "between the gate's fights the witches catch their breath: each gets 15% of her light back (a witch who was overwhelmed in a fight they won stands again with that much)",
+  "settings": {
+   "easy": {
+    "mirrorlingHeron": {
+     "curse": 700,
+     "hit": 30,
+     "gauge": 4.0
+    },
+    "mirrorlingOtter": {
+     "curse": 520,
+     "hit": 24,
+     "gauge": 3.4
+    },
+    "falseMoon": {
+     "hit": 18,
+     "sweep": 12,
+     "sweepEvery": 3,
+     "gauge": 3.8,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "medium": {
+    "mirrorlingHeron": {
+     "curse": 800,
+     "hit": 42,
+     "gauge": 3.8
+    },
+    "mirrorlingOtter": {
+     "curse": 600,
+     "hit": 34,
+     "gauge": 3.2
+    },
+    "falseMoon": {
+     "hit": 50,
+     "sweep": 32,
+     "sweepEvery": 3,
+     "gauge": 3.6,
+     "retort": false,
+     "mend": 0
+    }
+   },
+   "hard": {
+    "mirrorlingHeron": {
+     "curse": 900,
+     "hit": 50,
+     "sweep": 30,
+     "sweepEvery": 3,
+     "sweepMove": "sweep",
+     "gauge": 3.6
+    },
+    "mirrorlingOtter": {
+     "curse": 680,
+     "hit": 42,
+     "gauge": 3.0
+    },
+    "falseMoon": {
+     "hit": 62,
+     "sweep": 40,
+     "sweepEvery": 2,
+     "gauge": 3.4,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "crazy": {
+    "mirrorlingHeron": {
+     "curse": 1000,
+     "hit": 58,
+     "sweep": 38,
+     "sweepEvery": 2,
+     "sweepMove": "sweep",
+     "gauge": 3.4
+    },
+    "mirrorlingOtter": {
+     "curse": 760,
+     "hit": 50,
+     "gauge": 2.8
+    },
+    "falseMoon": {
+     "hit": 76,
+     "sweep": 64,
+     "sweepEvery": 2,
+     "gauge": 2.8,
+     "retort": true,
+     "mend": 0
+    }
+   },
+   "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
+  }
+ },
+ "encounter": {
+  "perMetre": 0.004,
+  "calm": 200,
+  "calm0": 300,
+  "_perMetre": "Home Isle's one rate (fights.json encounter, Dec 11): the chance of a fight for each metre walked on open ground, about one every 250 m; none for the next 200 m after a fight and none in the first 300 m.",
+  "notNear": {
+   "campAltar": 30,
+   "greatAltar": 45,
+   "start": 45,
+   "landmark": 20
+  },
+  "_notNear": "none within these metres of a camp altar, the great altar, where Noi's ship set them down, or one of the places (the lodge, the jetties, the stones, the village, the spring, the nest, the cairns); never in the air, swimming, on Moonstep's water, under the water, mid-rite, while a lesson card shows, in Gear or the altar view, or while a cursed animal chases her",
+  "packs": [
+   [
+    1,
+    0.25
+   ],
+   [
+    2,
+    0.5
+   ],
+   [
+    3,
+    0.25
+   ]
+  ],
+  "shore": 14,
+  "mirrorlingShare": 0.4,
+  "mirrorlingOf": [
+   [
+    "mirrorlingHeron",
+    0.6
+   ],
+   [
+    "mirrorlingOtter",
+    0.4
+   ]
+  ],
+  "_shore": "A PROPOSAL (lore: a mirrorling is 'the reflection of a beast that looked too long into the water' and rises out of the lake). Within 14 m of the water's edge, 4 fights in 10 are a mirrorling (a heron's 6 times in 10, an otter's 4); everywhere else, and once the False Moon is cut loose (no more reflections rise), snarls (fishing floats and lures, the things the Gnaw stole from the old fishers).",
+  "stopWhen": "greatLit",
+  "_stopWhen": "once the great altar is lit the curse over the Mere lets go (Eleven Altars' chapter: the beasts come back to themselves, the small Gnaw fall apart): no more fights"
+ },
+ "risen": {
+  "max": 2,
+  "meet": 11,
+  "keep": 120,
+  "scale": 1.0,
+  "_risen": "Eleven Altars' chapter: where the False Moon's Pull drags a cursed beast into the water, its reflection climbs out (a mirrorling). Here it stands in the shallows where it rose (at most 2 at once, gone after 120 s); a witch who comes within 11 m of it meets it in a staged fight, as a snarl is met. While the False Moon is cut loose none rise."
+ },
+ "iris": {
+  "seconds": 0.3
+ },
+ "cam": {
+  "castFor": 0.8
+ },
+ "stage": {
+  "_about": "Home Isle's stage (isle_stage.js, Dec 11 mend), copied: the clearest good ground near where they stood, every shot fitted to the phone screen, trees and rocks in the way put out of sight for the fight. Mirrormere's own: mere_stage.js; the numbers below that are not Home Isle's say why.",
+  "search": 20,
+  "rings": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "spokes": 10,
+  "facings": 12,
+  "reach": 45,
+  "_search": "metres round where they stood, in rings, with 10 spots on each ring and 12 facings at each spot; 'reach': how far round the stage things that could be in the way are looked for",
+  "apart": 1.8,
+  "ahead": 6.5,
+  "spread": 2.4,
+  "witchTall": 2.25,
+  "_layout": "the witches 1.8 m each side of the stage's middle; the snarls 6.5 m ahead, 2.4 m apart; a witch is framed as 2.25 m to the top of her hat and 0.7 m out each side (Kore's cap and its points, her arms as she casts)",
+  "box": {
+   "x": [
+    -0.82,
+    0.82
+   ],
+   "y": [
+    -0.68,
+    0.8
+   ]
+  },
+  "menuBox": {
+   "x": [
+    -0.86,
+    0.86
+   ],
+   "y": [
+    0.16,
+    0.8
+   ]
+  },
+  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "pitchWide": 28,
+  "pitchCast": 12,
+  "castTurn": 28,
+  "_angles": "degrees the camera looks down (wide shot, as she casts, at the wraith); castTurn: as she casts the camera is behind her shoulder on her outer side, 28 degrees off her back, so she and her target are both seen and she is never side-on",
+  "dMin": 2.5,
+  "dMax": 60,
+  "camAbove": 1.2,
+  "groundClear": 0.3,
+  "_camera": "a shot is between 2.5 and 60 m from what it shows, and at least 1.2 m above the ground under it; a hill closer than 0.3 m to a line of sight counts as in the way",
+  "minTall": 1.9,
+  "treeTall": 5,
+  "crownK": 0.9,
+  "crownFrom": 0.35,
+  "standClear": 0.9,
+  "_things": "things at least 1.9 m tall can be in the way (trees, mushroom caps, bushes, rocks, reeds); a tree's crown is 0.9 of its model's widest reach and starts at the lowest point of the model that reaches out more than 0.35 of that (measured from each model: a fir's branches start near the ground, an oak's high up); anything within 0.9 m of where someone stands is in the way too",
+  "dry": 0.25,
+  "edge": 0.97,
+  "steep": 1.6,
+  "landmarkClear": 2.0,
+  "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
+  "cost": {
+   "moved": 0.25,
+   "turn": 1.5,
+   "hidden": 2,
+   "landmark": 1000,
+   "ground": 400,
+   "far": 0.5
+  },
+  "dFar": 14,
+  "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",
+  "witchWide": 0.7,
+  "animalClear": 6,
+  "_animalClear": "Dec 11: no one stands within 6 m of a cursed animal on the chosen stage",
+  "openLandmarks": [
+   "pillars"
+  ],
+  "_openLandmarks": "the broken pillars stand in a ring round the great altar: counted as one landmark the ring's measured round would close the whole drowned island; each pillar is too slim to hide a witch, so the ring is left out of what can be in the way",
+  "wade": 0.8,
+  "_wade": "foes may stand in water up to 0.8 m deep (snarls and mirrorlings live in the shallows: creatures2 catalog 'ground: shallows'); the witches still stand on dry ground",
+  "wall": 60,
+  "_wall": "at least 60 m inside the crater's wall (the land's edge)",
+  "scale": {
+   "snarlMere": 2.4,
+   "mirrorlingHeron": 1.5,
+   "mirrorlingOtter": 2.6,
+   "falseMoon": 1.8
+  },
+  "_scale": "A PROPOSAL, as Home Isle's (its snarls are drawn 0.9 m across where Eleven Altars' are 0.3 to 0.5 m, so a staged foe reads on a phone): in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its float or lure), a heron's mirrorling 1.5 times (1.6 m), an otter's 2.6 times (0.6 m tall, 3 m with its tail); the False Moon at Eleven Altars' own 1.8 (falsemoon.js SCALE). The models are not changed.",
+  "tall": {
+   "snarlMere": 1.3,
+   "mirrorlingHeron": 1.7,
+   "mirrorlingOtter": 0.8,
+   "falseMoon": 14
+  },
+  "wide": {
+   "snarlMere": 0.5,
+   "mirrorlingHeron": 0.6,
+   "mirrorlingOtter": 1.4,
+   "falseMoon": 6.4
+  },
+  "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the False Moon: its middle 7.4 m over the water, as Eleven Altars' falsemoon.js RISE, the disc 5.8 m across each way)",
+  "pitchMoon": 8,
+  "castTurnMoon": 12,
+  "_moon": "against the False Moon the camera looks down 8 degrees and stays 12 degrees off her back, as Home Isle's against the Blight Wraith (it is as big)"
+ },
+ "gateStage": {
+  "fromMiddle": 8,
+  "moonAhead": 18,
+  "dryStep": 1,
+  "rise": 46,
+  "away": 30,
+  "level": 5,
+  "_gateStage": "Gate 1 (agreed Dec 11). The False Moon rises when the witches come within 46 m of the drowned altar (Eleven Altars' falsemoon.js) and only once they are level 5 (a PROPOSAL: the gate stands before the great altar, which asks level 5). Its stage is always the same: the witches on the drowned island, 8 m out from its middle toward where the moon lies (moved back toward the middle a metre at a time until both stand dry), facing it; the moon on the water 18 m in front of them. Lost or left: it sinks back to a reflection, and rises again once they have been more than 46 + 30 m away and come back.",
+  "progress": false,
+  "_progress": "A PROPOSAL: each try at the gate is the whole gate (the two mirrorlings, then the False Moon). Nothing is kept between tries, as the virtual play testers measured it."
+ }
+}

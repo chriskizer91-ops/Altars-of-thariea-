@@ -1,0 +1,550 @@
+{
+ "when": "2026-12-14T19:43:43.583Z",
+ "passed": 50,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "tables: Eleven Altars checkData finds nothing wrong",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "piece strawStar is in the rules (A star of plaited straw), its teaching exists",
+   "ok": true,
+   "got": {
+    "kind": "starCharm",
+    "teaches": [
+     "harvestMoon"
+    ]
+   }
+  },
+  {
+   "name": "piece poppiesCornflowers is in the rules (Poppies and cornflowers), its teaching exists",
+   "ok": true,
+   "got": {
+    "kind": "flower",
+    "teaches": [
+     "moonflowerGarden",
+     "poppySleep"
+    ]
+   }
+  },
+  {
+   "name": "piece stonewareCrock is in the rules (Stoneware crock), its teaching exists",
+   "ok": true,
+   "got": {
+    "kind": "vessel",
+    "teaches": [
+     "galeWard"
+    ]
+   }
+  },
+  {
+   "name": "piece flintBlades is in the rules (Flint blades), its teaching exists",
+   "ok": true,
+   "got": {
+    "kind": "thorn",
+    "teaches": [
+     "jestersLuck"
+    ]
+   }
+  },
+  {
+   "name": "gear reapersScythe is in the rules (Reaper's Scythe), its abilities exist",
+   "ok": true,
+   "got": {
+    "slot": "blade",
+    "abilities": []
+   }
+  },
+  {
+   "name": "gear moonpetalStaff is in the rules (Moonpetal Staff), its abilities exist",
+   "ok": true,
+   "got": {
+    "slot": "blade",
+    "abilities": [
+     "moonsteel"
+    ]
+   }
+  },
+  {
+   "name": "gear mothBrooch is in the rules (Moth Brooch), its abilities exist",
+   "ok": true,
+   "got": {
+    "slot": "charm",
+    "abilities": [
+     "secondWind"
+    ]
+   }
+  },
+  {
+   "name": "ability harvestMoon is in the rules",
+   "ok": true,
+   "got": "action"
+  },
+  {
+   "name": "ability moonsteel is in the rules",
+   "ok": true,
+   "got": "action"
+  },
+  {
+   "name": "ability poppySleep is in the rules",
+   "ok": true,
+   "got": "spell"
+  },
+  {
+   "name": "ability moonflowerGarden is in the rules",
+   "ok": true,
+   "got": "heal"
+  },
+  {
+   "name": "ability jestersLuck is in the rules",
+   "ok": true,
+   "got": "passive"
+  },
+  {
+   "name": "ability galeWard is in the rules",
+   "ok": true,
+   "got": "passive"
+  },
+  {
+   "name": "ability secondWind is in the rules",
+   "ok": true,
+   "got": "passive"
+  },
+  {
+   "name": "ability thistledown is in the rules",
+   "ok": true,
+   "got": "field"
+  },
+  {
+   "name": "the teaching map: Straw Star -> Harvest Moon; poppies -> Moonflower Garden, Poppy Sleep; crock -> Gale Ward; flint -> Jester's Luck",
+   "ok": true,
+   "got": {
+    "strawStar": [
+     "harvestMoon"
+    ],
+    "poppiesCornflowers": [
+     "moonflowerGarden",
+     "poppySleep"
+    ],
+    "stonewareCrock": [
+     "galeWard"
+    ],
+    "flintBlades": [
+     "jestersLuck"
+    ]
+   }
+  },
+  {
+   "name": "Thistledown: a field spell the Rite of the Last Sheaf teaches",
+   "ok": true,
+   "got": {
+    "kind": "field",
+    "rite": "lastSheaf"
+   }
+  },
+  {
+   "name": "the Moonpetal Staff teaches Moonsteel while worn",
+   "ok": true,
+   "got": [
+    "moonsteel"
+   ]
+  },
+  {
+   "name": "XP: level 11 at 1020, 12 at 1210; 13 lies past this land's table (only the great altar gives it; the Stormwall counts on)",
+   "ok": true,
+   "got": [
+    1020,
+    1210,
+    "Infinity"
+   ]
+  },
+  {
+   "name": "arrival: level 11 with the rules' XP, loads with no problems",
+   "ok": true,
+   "got": {
+    "level": 11,
+    "xp": 1020,
+    "problems": []
+   }
+  },
+  {
+   "name": "arrival: the bar is open (190 XP to level 12)",
+   "ok": true,
+   "got": {
+    "level": 11,
+    "from": 1020,
+    "to": 1210,
+    "have": 1020,
+    "k": 0,
+    "stopped": false,
+    "toGo": 190,
+    "last": null
+   }
+  },
+  {
+   "name": "at level 12 the bar stops (the great altar must be lit); XP still counts toward teaching",
+   "ok": true,
+   "got": {
+    "level": 12,
+    "b": {
+     "level": 12,
+     "from": 1210,
+     "to": null,
+     "have": 1210,
+     "k": 1,
+     "stopped": true,
+     "toGo": 0,
+     "last": "great"
+    }
+   }
+  },
+  {
+   "name": "the great altar asks level 12 and the Rite of the Last Sheaf, no shrines",
+   "ok": true,
+   "got": {
+    "level": 12,
+    "rites": [
+     "lastSheaf"
+    ],
+    "shrines": [],
+    "gleaner": false,
+    "_gleaner": "The Gleaner, the great Gnaw of Harvest Downs (lore: 3-places.md), stands in the uncut field (harvest_layout.js findUncut). Step 4 brings the fight; true then: the great altar waits until it is beaten. false here, one switch."
+   }
+  },
+  {
+   "name": "the Gleaner is not asked yet (step 4 sets asks.gleaner)",
+   "ok": true,
+   "got": false
+  },
+  {
+   "name": "the great altar holds 12 candles and gives level 13",
+   "ok": true,
+   "got": {
+    "holders": 12,
+    "gives": {
+     "level": 13
+    }
+   }
+  },
+  {
+   "name": "level 11 allows 13 pieces and 11 candles; 12: 14 and 12; 13: 15 and 13",
+   "ok": true,
+   "got": [
+    {
+     "pieces": 13,
+     "candles": 11,
+     "fine": true
+    },
+    {
+     "pieces": 14,
+     "candles": 12,
+     "fine": true
+    },
+    {
+     "pieces": 15,
+     "candles": 13,
+     "fine": true
+    }
+   ]
+  },
+  {
+   "name": "candle clusters at 11, 12 and 13 name candles the rules know",
+   "ok": true,
+   "got": {
+    "11": [
+     [
+      0,
+      "dripCandles"
+     ],
+     [
+      7,
+      "dripCandles"
+     ],
+     [
+      1,
+      "dripCandles"
+     ],
+     [
+      2,
+      "candlePair"
+     ]
+    ],
+    "12": [
+     [
+      0,
+      "dripCandles"
+     ],
+     [
+      7,
+      "dripCandles"
+     ],
+     [
+      1,
+      "dripCandles"
+     ],
+     [
+      2,
+      "dripCandles"
+     ]
+    ],
+    "13": [
+     [
+      0,
+      "dripCandles"
+     ],
+     [
+      7,
+      "dripCandles"
+     ],
+     [
+      1,
+      "dripCandles"
+     ],
+     [
+      2,
+      "candlePair"
+     ],
+     [
+      6,
+      "candlePair"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the arrival plan is one the rules accept (13 pieces, 11 candles)",
+   "ok": true,
+   "got": {
+    "ok": true,
+    "problems": [],
+    "pieces": 13
+   }
+  },
+  {
+   "name": "at level 12 before the rite the great altar cannot be lit",
+   "ok": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "lastSheaf",
+     "line": "Still to do: lastSheaf."
+    }
+   ]
+  },
+  {
+   "name": "with the rite done it can be lit",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "lighting it gives level 13",
+   "ok": true,
+   "got": {
+    "ok": true,
+    "level": 13
+   }
+  },
+  {
+   "name": "the chooser: Io has Harvest Moon and Moonflower Garden (first form) on arrival; Featherfoot for both",
+   "ok": true,
+   "got": {
+    "io": [
+     "starbolt",
+     "moonwell",
+     "brambleCradle",
+     "crescentBlades",
+     "harvestMoon",
+     "lunarMend",
+     "moonflowerGarden",
+     "silverleafSalve",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold"
+    ],
+    "kore": [
+     "jestSparks",
+     "mirage",
+     "galeKnot",
+     "undertow",
+     "featherfoot",
+     "lanternSight",
+     "moonstep",
+     "reedbreath",
+     "starfold",
+     "threadbridge"
+    ]
+   }
+  },
+  {
+   "name": "the chooser: Rootway, Owl's Eye and Thistledown are never in it here",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "every spell this land teaches that is cast has a look",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "the rite: the sheaf weighs 7 (Eleven Altars' Scales harvest:7), weights 1, 3 and 9",
+   "ok": true,
+   "got": {
+    "harvest": 7,
+    "weights": {
+     "w1": 1,
+     "w3": 3,
+     "w9": 9
+    }
+   }
+  },
+  {
+   "name": "the rite: of the 27 ways the weights can stand, exactly one balances (3 with the sheaf, 1 and 9 against)",
+   "ok": true,
+   "got": [
+    {
+     "w1": "R",
+     "w3": "L",
+     "w9": "R"
+    }
+   ]
+  },
+  {
+   "name": "the rite: a weight moves drum -> left pan -> right pan -> drum",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "the rite: the pans' words",
+   "ok": true,
+   "got": {
+    "left": "Left pan: the sheaf (7) + 3 = 10",
+    "right": "Right pan: 1 + 9 = 10",
+    "L": 10,
+    "R": 10
+   }
+  },
+  {
+   "name": "the rite: at the start nothing balances (7 against 0)",
+   "ok": true,
+   "got": [
+    7,
+    0
+   ]
+  },
+  {
+   "name": "the rite teaches Thistledown",
+   "ok": true,
+   "got": {
+    "id": "lastSheaf",
+    "spell": "thistledown",
+    "reach": 4.5,
+    "title": "The Rite of the Last Sheaf",
+    "name": "the Rite of the Last Sheaf",
+    "intro": "Balance the harvest. The last sheaf lies in the left pan. Weights of one, three and nine may go in either pan.",
+    "spellName": "Thistledown",
+    "scales": "A pair of brass scales on the threshing floor, and the last sheaf of the harvest in one pan.",
+    "learned": "Thistledown: hold Jump to glide, and the breeze carries you much further and slower."
+   }
+  },
+  {
+   "name": "finds: three to wear, four altar pieces, eight places",
+   "ok": true,
+   "got": {
+    "gear": [
+     "reapersScythe",
+     "mothBrooch",
+     "moonpetalStaff"
+    ],
+    "pieces": [
+     "strawStar",
+     "poppiesCornflowers",
+     "stonewareCrock",
+     "flintBlades"
+    ],
+    "places": [
+     "farm:The great barn",
+     "farm:The windmill",
+     "farm:The north farm",
+     "farm:The east farm",
+     "horse",
+     "barrows",
+     "ford",
+     "uncut"
+    ]
+   }
+  },
+  {
+   "name": "finds: every find names gear or a piece the rules know, at a spot named in the file or a camp altar",
+   "ok": true,
+   "got": null
+  },
+  {
+   "name": "finds: gear for levels 11 and 12 (the level plan), pieces only where the rules give a stand-in model",
+   "ok": true,
+   "got": [
+    11,
+    12,
+    12
+   ]
+  },
+  {
+   "name": "the test plan for level 12 starts from the arrival and adds the Straw Star",
+   "ok": true,
+   "got": {
+    "12": {
+     "at": "harvest-camp-1",
+     "pieces": "arrival+strawStar"
+    },
+    "_about": "Only for testing (?level=12 on the page address, or the test panel): which pieces the quickly set altar gets, and at which camp altar. Level 12 holds 14: the arriving altar's thirteen and the Straw Star."
+   }
+  },
+  {
+   "name": "the way out is the ford",
+   "ok": true,
+   "got": {
+    "_about": "Where the way on lies (a PROPOSAL): the next land is the Stormwall (levels 13 and 14). On Eleven Altars' map of Aethermoor its middle (atlas 4312, 1752) lies east and south of Harvest Downs' (1908, 252); the ford is the river's crossing on that side (harvest_layout.js findFord: the river point whose bearing from the vale's middle is nearest the Stormwall's). Once the great altar is lit the wind eases over the ford and the downs beyond it. 'half': degrees either side of the ford's bearing, seen from the vale's middle; 'leaveAt': metres past the wall's line where going out ends the build (the end card); 'calm', 'before', 'after': the plants round there, as Mirrormere's.",
+    "from": "ford",
+    "half": 20,
+    "leaveAt": 4,
+    "calm": 110,
+    "before": 0.6,
+    "after": -0.85
+   }
+  },
+  {
+   "name": "trip fingerprints differ for two different arrivals",
+   "ok": true,
+   "got": [
+    "12qlvkh.7",
+    "12qiq2i.7"
+   ]
+  },
+  {
+   "name": "with the lands between left out the tables still pass checkData (Harvest Downs' own and Mirrormere's stand alone)",
+   "ok": true,
+   "got": []
+  },
+  {
+   "name": "...and a carried save names, in words, what it cannot keep (so leaving them in is what keeps every item)",
+   "ok": true,
+   "got": {
+    "lost": 8,
+    "first": [
+     "Dropped unknown gear \"bogOakKnife\".",
+     "Dropped unknown gear \"eelSkinCord\".",
+     "Dropped unknown gear \"bellmakersSickle\"."
+    ]
+   }
+  },
+  {
+   "name": "nothing in game/shared/ was changed by building the rules (the changes are made in memory)",
+   "ok": true,
+   "got": []
+  }
+ ]
+}

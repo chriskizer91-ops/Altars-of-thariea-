@@ -1,0 +1,194 @@
+{
+ "_about": "The Stormwall, step 3 (Dec 14, 2026): the Stormwall's own entries for the growing tables, laid over the shared tables (game/shared/rules/) and the earlier lands' own (Mirrormere, Bogmire Fen, the Heartwood, Northwood, Harvest Downs: those that are there when the page is built) by tools/stormwall/rules_plugin.mjs. Nothing shared is changed. From the catalog (docs/catalog: 2-altar-items.csv, 1-gear.csv, 3-spells.csv, 10-level-plan.csv, 11-what-teaches-what.csv) and Eleven Altars' lore (docs/lore/3-places.md, 4-things-to-find.md). Every number not in the catalog is a PROPOSAL Christopher can overrule (the report's calls).",
+ "items": {
+  "seaGlassLantern": {
+   "name": "A lantern of sea glass",
+   "kind": "candle",
+   "count": 3,
+   "cluster": 3,
+   "teaches": [],
+   "land": "The Stormwall",
+   "model": {
+    "ea": "lamp"
+   },
+   "groundModel": {
+    "ea": "lamp"
+   },
+   "standIn": "Eleven Altars' 'Oath lamp' (workshop/pieces.js), until Christopher's picture: Eleven Altars has no look of its own for it",
+   "_count": "The catalog's candles of the Stormwall (2-altar-items.csv). A cluster of 3, as Bogmire's rush-lights."
+  },
+  "conch": {
+   "name": "Conch",
+   "kind": "jar",
+   "teaches": [
+    "squall"
+   ],
+   "land": "The Stormwall",
+   "model": {
+    "ea": "ewer"
+   },
+   "standIn": "Eleven Altars' 'Shell ewer on a stand' (workshop/pieces.js), until Christopher's picture",
+   "_teaches": "Squall (a call Christopher can overrule): the catalog leaves Squall 'NEEDS A PIECE' and the Conch teaching nothing; it sets the Storm Cloak (found at the cliff road's shrine) aside and moves its spell 'to an altar item of its land'. The Conch is found at the cliff road's end, as Harvest Downs' builder did with its set-aside pieces. Its group (jars and vessels) is not the catalog's group for a spell (crystals)."
+  },
+  "ramSkull": {
+   "name": "Ram skull",
+   "kind": "skull",
+   "teaches": [
+    "cling"
+   ],
+   "land": "The Stormwall",
+   "model": {
+    "ea": "skull"
+   },
+   "standIn": "Eleven Altars' 'Horned skull' (workshop/pieces.js), until Christopher's picture",
+   "_where": "Found in the sea cave, where the catalog's set-aside Barnacle Bangle (Cling) lay. From a long-dead ram, never Horncliff (the catalog: never from a beast the witches freed)."
+  },
+  "seaThrift": {
+   "name": "Sea thrift",
+   "kind": "herb",
+   "teaches": [
+    "lanternHeart"
+   ],
+   "land": "The Stormwall",
+   "model": {
+    "ea": "flower",
+    "opts": {
+     "kind": "clump",
+     "color": "rose"
+    }
+   },
+   "standIn": "Eleven Altars' 'Pale flowers' in rose (workshop/pieces.js), until Christopher's picture"
+  },
+  "seaGlassStar": {
+   "name": "A star of sea glass",
+   "kind": "moonCharm",
+   "teaches": [
+    "moonlight"
+   ],
+   "land": "The Stormwall",
+   "model": {
+    "ea": "roundel",
+    "opts": {
+     "emblem": "orrery",
+     "size": "small"
+    }
+   },
+   "standIn": "Eleven Altars' 'Enamel roundel' with its star emblem (workshop/pieces.js), until Christopher's picture (as Harvest Downs' straw star)"
+  }
+ },
+ "gear": {
+  "seaGlassKnife": {
+   "name": "Sea-Glass Knife",
+   "slot": "blade",
+   "for": "io",
+   "attack": 26,
+   "abilities": [
+    "spindrift"
+   ],
+   "offering": {
+    "magic": 2
+   },
+   "text": "Green sea glass that glows faintly, on a driftwood grip bound with rope.",
+   "_attack": "A PROPOSAL: between the Heartwood's Sapwood Staff (25) and the Glass Desert's Glass Knife (26) as their builders set them; Io's blade at level 13. The look: Eleven Altars' blades.md ('green glass that glows faintly, driftwood and rope grip'); his picture 03-sea-glass-knife."
+  },
+  "gullWingNecklace": {
+   "name": "Gull-Wing Necklace",
+   "slot": "necklace",
+   "for": "io",
+   "abilities": [
+    "skylark"
+   ],
+   "text": "Two gull feathers and a shell on a cord.",
+   "_name": "The catalog's Gull-Wing Hat, made a necklace (his picture file: 11-gull-wing-necklace). Its words are a proposal, from his picture."
+  }
+ },
+ "abilities": {
+  "skylark": {
+   "name": "Skylark",
+   "kind": "passive",
+   "cost": 3,
+   "effect": {
+    "glideSpeed": 30
+   },
+   "learn": {
+    "io": 160,
+    "kore": 160
+   },
+   "text": "She glides faster.",
+   "_effect": "The catalog: 'glide faster'. A PROPOSAL: a third faster (storm_play.js reads glideSpeed)."
+  },
+  "spindrift": {
+   "name": "Spindrift",
+   "kind": "spell",
+   "element": "Tide",
+   "power": 14,
+   "learn": {
+    "io": 160
+   },
+   "text": "A spray that knocks foes back.",
+   "_power": "A PROPOSAL: above Undertow (10) and Crescent Blades (11) at level 13; step 4 sets the fights."
+  },
+  "squall": {
+   "name": "Squall",
+   "kind": "spell",
+   "element": "Gale",
+   "power": 14,
+   "learn": {
+    "kore": 160
+   },
+   "text": "A burst of wind all round her that pushes foes back.",
+   "_power": "A PROPOSAL, as Spindrift. Taught by the Conch (a call: see items.conch._teaches)."
+  },
+  "cling": {
+   "name": "Cling",
+   "kind": "passive",
+   "cost": 3,
+   "effect": {
+    "immune": [
+     "knockdown"
+    ]
+   },
+   "learn": {
+    "io": 170,
+    "kore": 170
+   },
+   "text": "She can't be knocked down."
+  },
+  "lanternHeart": {
+   "name": "Lantern Heart",
+   "kind": "passive",
+   "cost": 4,
+   "effect": {
+    "healReach": 50
+   },
+   "learn": {
+    "io": 170
+   },
+   "text": "Her heals reach further.",
+   "_effect": "A PROPOSAL: half again as far."
+  },
+  "moonlight": {
+   "name": "Moonlight",
+   "kind": "great",
+   "element": "Moon",
+   "power": 30,
+   "learn": {
+    "io": 170
+   },
+   "text": "Her trance move: three moon blows; ends the trance.",
+   "_kind": "The catalog: Io's trance move (Coven), which Eleven Altars' Witching Hour is (its great rituals' kind, 'great'). Not cast in the world: step 4 brings the fights. Power a PROPOSAL."
+  },
+  "ivyhold": {
+   "name": "Ivyhold",
+   "kind": "field",
+   "field": "ivyhold",
+   "rite": "lampRoom",
+   "learn": {},
+   "always": true,
+   "text": "Climb sheer rock, as ivy does: walk into a cliff and keep going.",
+   "_lore": "Eleven Altars' lore (3-places.md, the Stormwall: 'Taught: Ivyhold (climb sheer rock, as ivy does)'; 2-chapters.md: 'learn to climb sheer rock'). Taught to both witches for good by the Rite of the Lamp Room (a call: the lore names no rite for it, and this land's one rite is the Lamp Room). Always on once learned, no casting (storm_play.js)."
+  }
+ },
+ "recipes": {},
+ "foes": {}
+}

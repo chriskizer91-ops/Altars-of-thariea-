@@ -1,0 +1,377 @@
+{
+ "shaped": {
+  "lighthouse rock": 213,
+  "causeway": 304,
+  "stack": 249,
+  "arch": 10,
+  "hamlet hamletSouth": 464,
+  "hamlet hamletNorth": 462,
+  "cliff road": 520,
+  "sea cave": 50,
+  "puffin ledge": 24,
+  "firstCamp": 60
+ },
+ "checks": [
+  {
+   "name": "start stands on the dry causeway (0.3 to 1.2 m over the water)",
+   "ok": true,
+   "got": {
+    "x": -15.1,
+    "z": 510,
+    "h": 3.7,
+    "over": 0.7
+   }
+  },
+  {
+   "name": "causeway dry but for its break",
+   "ok": true,
+   "got": {
+    "len": 73,
+    "dry": 64,
+    "of": 64
+   }
+  },
+  {
+   "name": "the break is under the water (wade)",
+   "ok": true,
+   "got": {
+    "gapDepth": 0.6
+   }
+  },
+  {
+   "name": "lighthouse footing level (within 0.3 m over its 6.9 m disc) and dry",
+   "ok": true,
+   "got": {
+    "x": -28,
+    "z": 566,
+    "y": 7.5,
+    "spread": 0.2,
+    "top": 29.7
+   }
+  },
+  {
+   "name": "great altar stack top level (dais 4.7 m round and more)",
+   "ok": true,
+   "got": {
+    "x": -79.1,
+    "z": -370.4,
+    "top": 29,
+    "over": 26,
+    "spread": 0
+   }
+  },
+  {
+   "name": "stack stands in the sea (water round most of it 15 m out)",
+   "ok": true,
+   "got": {
+    "wetOf32": 24,
+    "cliffAt": 20.5
+   }
+  },
+  {
+   "name": "the arch is broken next to the stack (its gap well under the top)",
+   "ok": true,
+   "got": {
+    "gapGround": 4.5,
+    "spurGround": 29.3,
+    "top": 29
+   }
+  },
+  {
+   "name": "hamletSouth ground level and dry",
+   "ok": true,
+   "got": {
+    "x": -68,
+    "z": 455,
+    "y": 4.2,
+    "spread": 0
+   }
+  },
+  {
+   "name": "hamletNorth ground level and dry",
+   "ok": true,
+   "got": {
+    "x": -50,
+    "z": -320,
+    "y": 17.8,
+    "spread": 0
+   }
+  },
+  {
+   "name": "wreck spot in the shallows (0.3 to 1.3 m deep)",
+   "ok": true,
+   "got": {
+    "x": -45,
+    "z": 483,
+    "depth": 1.2
+   }
+  },
+  {
+   "name": "sea cave: a cleft (its back low, its sides high)",
+   "ok": true,
+   "got": {
+    "x": -129,
+    "z": 545,
+    "back": 3.4,
+    "side": 41.1
+   }
+  },
+  {
+   "name": "puffin ledge: a level shelf 40 to 70 m up",
+   "ok": true,
+   "got": {
+    "x": 218,
+    "z": 290,
+    "y": 70,
+    "spread": 0
+   }
+  },
+  {
+   "name": "cliff road no steeper than 1 in 2 along it",
+   "ok": true,
+   "got": {
+    "steepest": 0.34,
+    "from": 66,
+    "to": 107.5
+   }
+  },
+  {
+   "name": "Horncliff's ledge (step 4) found",
+   "ok": true,
+   "got": {
+    "x": -86,
+    "z": -640,
+    "y": 253.4
+   }
+  },
+  {
+   "name": "camp altars: 3 to 7, 100 m apart",
+   "ok": true,
+   "got": {
+    "n": 7,
+    "spots": [
+     [
+      "1",
+      -14,
+      467,
+      16.8,
+      364
+     ],
+     [
+      "2",
+      54,
+      -658,
+      247.4,
+      283
+     ],
+     [
+      "3",
+      -350,
+      -178,
+      49.3,
+      265
+     ],
+     [
+      "4",
+      318,
+      278,
+      17.6,
+      332
+     ],
+     [
+      "5",
+      34,
+      106,
+      32.8,
+      332
+     ],
+     [
+      "6",
+      254,
+      -458,
+      81.9,
+      283
+     ],
+     [
+      "7",
+      -202,
+      -398,
+      224.2,
+      265
+     ]
+    ],
+    "first": {
+     "walk": 47.3
+    }
+   }
+  }
+ ],
+ "P": {
+  "start": {
+   "x": -15.124956518593233,
+   "z": 510.0215500808402,
+   "yaw": -0.22606838799388398,
+   "on": "causeway"
+  },
+  "lighthouse": {
+   "x": -28,
+   "z": 566,
+   "y": 7.5,
+   "raised": true,
+   "why": "out in the south cove, 70 m off the hill at its head: its rock raised 4.5 m out of the sea (the islets off the headlands all stand inside the wind's reach of the border)"
+  },
+  "great": {
+   "x": -79.0947846367253,
+   "z": -370.4330231566808,
+   "base": 29
+  },
+  "hamlets": [
+   {
+    "key": "hamletSouth",
+    "x": -68,
+    "z": 455,
+    "y": 4.2,
+    "face": 0
+   },
+   {
+    "key": "hamletNorth",
+    "x": -50,
+    "z": -320,
+    "y": 17.799114447832086,
+    "face": 0
+   }
+  ],
+  "wreck": {
+   "x": -45,
+   "z": 483
+  },
+  "cave": {
+   "x": -129,
+   "z": 545,
+   "yaw": -1.5707963267948966,
+   "deep": 14,
+   "w": 4.5
+  },
+  "ledge": {
+   "x": 218,
+   "z": 290,
+   "y": 69.96756627243577,
+   "face": 0
+  },
+  "horncliff": {
+   "x": -86,
+   "z": -640,
+   "y": 253.3631699638367
+  },
+  "wrecklight": {
+   "x": -28,
+   "z": 566,
+   "y": 29.7,
+   "why": "Eleven Altars: \"the Wrecklight fight at the top of the lighthouse with the beam sweeping\" (step 4)"
+  },
+  "road": {
+   "from": {
+    "x": 110,
+    "z": 205,
+    "h": 66.03265390962358
+   },
+   "to": {
+    "x": 232,
+    "z": 252,
+    "h": 107.50437829286106
+   }
+  }
+ },
+ "camps": [
+  {
+   "id": "stormwall-camp-1",
+   "kind": "lesser",
+   "x": -14.036588656533166,
+   "z": 467.0353260620126,
+   "y": 16.76394143073332,
+   "rot": -3.064063997720204,
+   "fromLanding": 42.99999999999997,
+   "nearest": 364.21699646565196,
+   "slope": 0.1368046663224689,
+   "first": {
+    "x": -14.036588656533166,
+    "z": 467.0353260620126,
+    "walk": 47.319827120015326,
+    "straight": 43,
+    "rough": 2.0108154549952673
+   },
+   "was": {
+    "x": -158,
+    "z": 418,
+    "y": 149.64704583892822,
+    "fromLanding": 169.9448255437466
+   }
+  },
+  {
+   "id": "stormwall-camp-2",
+   "kind": "lesser",
+   "x": 54,
+   "z": -658,
+   "y": 247.3865353499651,
+   "rot": -0.43347244427323134,
+   "fromLanding": 1170.0652123138034,
+   "nearest": 282.842712474619,
+   "slope": 0.09165249857306179
+  },
+  {
+   "id": "stormwall-camp-3",
+   "kind": "lesser",
+   "x": -350,
+   "z": -178,
+   "y": 49.287540459036826,
+   "rot": 2.1884238455612883,
+   "fromLanding": 765.189485109614,
+   "nearest": 265.1490147068248,
+   "slope": 0.0417598245367401
+  },
+  {
+   "id": "stormwall-camp-4",
+   "kind": "lesser",
+   "x": 318,
+   "z": 278,
+   "y": 17.638216351431605,
+   "rot": -2.5921116416490904,
+   "fromLanding": 405.96334361297994,
+   "nearest": 332.02409551115414,
+   "slope": 0.14295488702730186
+  },
+  {
+   "id": "stormwall-camp-5",
+   "kind": "lesser",
+   "x": 34,
+   "z": 106,
+   "y": 32.76875281578303,
+   "rot": -2.9085282099194263,
+   "fromLanding": 406.9971428433848,
+   "nearest": 332.02409551115414,
+   "slope": 0.14223317810148295
+  },
+  {
+   "id": "stormwall-camp-6",
+   "kind": "lesser",
+   "x": 254,
+   "z": -458,
+   "y": 81.87529028102158,
+   "rot": -1.3137240459451245,
+   "fromLanding": 1004.7357680714105,
+   "nearest": 282.842712474619,
+   "slope": 0.14399665469229106
+  },
+  {
+   "id": "stormwall-camp-7",
+   "kind": "lesser",
+   "x": -202,
+   "z": -398,
+   "y": 224.19510875716207,
+   "rot": 1.3501533900444151,
+   "fromLanding": 927.0520035507121,
+   "nearest": 265.1490147068248,
+   "slope": 0.1534050960779112
+  }
+ ]
+}

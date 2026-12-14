@@ -1,0 +1,382 @@
+{
+ "_about": "The Heartisle, step 3 (Dec 14, 2026): the state Io and Kore arrive in with nothing saved. Made by tools/heartisle/arrive.mjs BY HAND from what is built (lands 3 to 10 are not built, so no real run to level 20 can be played): Mirrormere's own arrival, Mirrormere done, level 20 at 620 XP, the altar set for level 20 with every carried piece and the game's twenty candles. A PROPOSAL until those lands are built; 'steps' says each step. 'save' is in the shape every land saves (game/shared/altar_rules.js save()); the page loads it with load(). Do not edit by hand: run the tool again.",
+ "steps": [
+  "Mirrormere done: its pieces carried, its gear in the bag, the Rite of the Still Mere done, its great altar lit, its spells learned",
+  "level 20 at 620 XP (bars of lands 3 to 10 are 0)",
+  "the altar set: 12 pieces of 22, 20 candles"
+ ],
+ "loadProblems": [],
+ "summary": {
+  "level": 20,
+  "xp": 620,
+  "greatLit": {
+   "home": true,
+   "mirrormere": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere"
+  ],
+  "altarSet": {
+   "at": "glassdesert",
+   "level": 20,
+   "pieces": [
+    "Lilac blossom",
+    "Basket of yarn",
+    "Potion bottle",
+    "Moonstones",
+    "Briar crowns",
+    "Brass crescents",
+    "Galaxy pot",
+    "Splintered shards",
+    "Pearls",
+    "Water lilies",
+    "Lily-pad jar",
+    "Heron skull"
+   ],
+   "candles": [
+    "Drip candles in lilac wax (3) at spot 0",
+    "Drip candles in lilac wax (3) at spot 1",
+    "Drip candles in lilac wax (3) at spot 2",
+    "Drip candles in lilac wax (3) at spot 3",
+    "Drip candles in lilac wax (3) at spot 4",
+    "Drip candles in lilac wax (3) at spot 5",
+    "Two candles (2) at spot 6"
+   ]
+  },
+  "carried": [
+   "Lilac blossom",
+   "Basket of yarn",
+   "Potion bottle",
+   "Moonstones",
+   "Briar crowns",
+   "Brass crescents",
+   "Galaxy pot",
+   "Splintered shards",
+   "Pearls",
+   "Water lilies",
+   "Lily-pad jar",
+   "Heron skull"
+  ],
+  "gearCarried": [
+   "Moon Locket",
+   "Rabbit's Tooth",
+   "Moon Sickle",
+   "Moonsilver Knife",
+   "Heron-Bill Knife",
+   "Reed Necklace",
+   "Pearl-Shell Bangle"
+  ],
+  "worn": {
+   "io": [
+    "Crescent Herb Knife",
+    "Leather Bracers",
+    "Silver Thimble"
+   ],
+   "kore": [
+    "Briar Sickle"
+   ]
+  },
+  "hersForGood": {
+   "io": [
+    "Lunar Mend",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Eager Hands",
+    "Moonstep",
+    "Bramble Cradle",
+    "Moon's Tithe",
+    "Hearthheart",
+    "Crescent Blades",
+    "Silverleaf Salve",
+    "Stillwater",
+    "Lamp-Keeper",
+    "Tide Ward",
+    "Reedbreath"
+   ],
+   "kore": [
+    "Gale Knot",
+    "Threadbridge",
+    "Evergreen",
+    "Long Reach",
+    "Lantern Sight",
+    "Starfold",
+    "Thorn Waltz",
+    "Moonstep",
+    "Moon's Tithe",
+    "Hearthheart",
+    "Stillwater",
+    "Lamp-Keeper",
+    "Tide Ward",
+    "Reedbreath"
+   ]
+  },
+  "flames": {
+   "io": 44,
+   "kore": 44
+  },
+  "light": {
+   "io": 112,
+   "kore": 152
+  }
+ },
+ "save": {
+  "v": 2,
+  "xp": 620,
+  "level": 20,
+  "altars": [
+   {
+    "level": 20,
+    "at": "glassdesert",
+    "pieces": [
+     {
+      "kind": "herb",
+      "item": "lilacBlossom"
+     },
+     {
+      "kind": "cloth",
+      "item": "basketOfYarn"
+     },
+     {
+      "kind": "jar",
+      "item": "potionBottle"
+     },
+     {
+      "kind": "crystal",
+      "item": "moonstones"
+     },
+     {
+      "kind": "blade",
+      "item": "briarCrowns"
+     },
+     {
+      "kind": "moonCharm",
+      "item": "brassCrescents"
+     },
+     {
+      "kind": "crystal",
+      "item": "galaxyPot"
+     },
+     {
+      "kind": "blade",
+      "item": "splinteredShards"
+     },
+     {
+      "kind": "crystal",
+      "item": "pearls"
+     },
+     {
+      "kind": "herb",
+      "item": "waterLilies"
+     },
+     {
+      "kind": "jar",
+      "item": "lilyPadJar"
+     },
+     {
+      "kind": "skull",
+      "item": "heronSkull"
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 0
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 1
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 2
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 3
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 4
+     },
+     {
+      "kind": "candle",
+      "item": "dripCandles",
+      "spot": 5
+     },
+     {
+      "kind": "candle",
+      "item": "candlePair",
+      "spot": 6
+     }
+    ]
+   }
+  ],
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1,
+   "heronBillKnife": 1,
+   "reedNecklace": 1,
+   "pearlShellBangle": 1
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1,
+   "pearls": 1,
+   "waterLilies": 1,
+   "lilyPadJar": 1,
+   "heronSkull": 1
+  },
+  "witches": {
+   "io": {
+    "worn": {
+     "blade": "crescentKnife",
+     "bangle": "leatherBracers",
+     "ring": null,
+     "charm": "silverThimble",
+     "necklace": null
+    },
+    "progress": {},
+    "learned": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "crescentBlades",
+     "silverleafSalve",
+     "stillwater",
+     "lampKeeper",
+     "tideWard",
+     "reedbreath"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 112,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   },
+   "kore": {
+    "worn": {
+     "blade": "briarSickle",
+     "bangle": null,
+     "ring": null,
+     "charm": null,
+     "necklace": null
+    },
+    "progress": {
+     "lastLaugh": 16
+    },
+    "learned": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "stillwater",
+     "lampKeeper",
+     "tideWard",
+     "reedbreath"
+    ],
+    "passives": [],
+    "growth": {},
+    "offerings": [],
+    "light": 152,
+    "fainted": false,
+    "status": {},
+    "witching": {
+     "gauge": 0,
+     "active": false
+    }
+   }
+  },
+  "great": {
+   "home": true,
+   "mirrormere": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere"
+  ],
+  "plan": {
+   "pieces": [
+    "lilacBlossom",
+    "basketOfYarn",
+    "potionBottle",
+    "moonstones",
+    "briarCrowns",
+    "brassCrescents",
+    "galaxyPot",
+    "splinteredShards",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 1,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 2,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 3,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 4,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 5,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 6,
+     "item": "candlePair"
+    }
+   ]
+  }
+ }
+}

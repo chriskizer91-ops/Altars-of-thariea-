@@ -1,0 +1,28 @@
+{
+ "_about": "The Heartwood, step 3 (Dec 14, 2026): the Heartwood's own numbers for growing, laid over the shared table game/shared/rules/levels.json and Mirrormere's and Bogmire's own (mere_levels.json, bog_levels.json) when the Heartwood's page is built (tools/heartwood/rules_plugin.mjs), as Mirrormere's and Bogmire's are. Every key here replaces the same key there, one level deep for objects. No other file is changed. The one altar's rules are unchanged (L + 2 pieces, L candles). 'bars': '8' is 0 because level 8 is given by Bogmire's great altar; '9' is the Heartwood's one bar (a PROPOSAL, reasoning in '_dec14'). 'barStop' 9: the bar stops at level 9 until the Heartwood's great altar is lit. 'greatAltars.heartwood': what the great altar under the oak asks (level 9: nine holders; the Rite of the Rings; 'knell': the Knell, the land's great beastie, step 4, false here, one switch as Mirrormere's falseMoon and Bogmire's choir) and what lighting it gives (level 10, the first level of the next land, Northwood). 'candleAuto': where the game stands candles for you at levels 9 and 10, with the Heartwood's single Beeswax taper (hw_tables.json).",
+ "land": "heartwood",
+ "bars": {
+  "8": 0,
+  "9": 220,
+  "_dec14": "The Heartwood (a PROPOSAL Christopher can overrule; the reasoning Mirrormere's and Bogmire's bars used): level 8 is given by Bogmire's great altar (no bar: 0). Level 9: 220. Before creatures the Heartwood holds 335 XP (10 places at 20, 7 camp altars at 15, the Rite of the Rings 30), so 220 is 66%: about two thirds of the land, Home Isle's measure, a little more than Mirrormere's and Bogmire's 200 because the wood has more places. When step 4 brings the Heartwood's creatures (the Knell, the animals, the Gnaw) this bar should be looked at again."
+ },
+ "barStop": 9,
+ "greatAltars": {
+  "heartwood": {
+   "asks": {
+    "level": 9,
+    "rites": ["rings"],
+    "_rites": "The level plan's rite for level 9 (10-level-plan.csv: the Rite of the Rings; Eleven Altars' id 'rings'), as Mirrormere's asks for the Rite of the Still Mere and Bogmire's for the Rite of the Rush-Lights.",
+    "shrines": [],
+    "knell": false,
+    "_knell": "Step 4: the Knell (Eleven Altars' great Gnaw of the wood, hung in the belfry inside the ring of roots) must be cut loose first. False until step 4 brings it (one switch). Where it stands: hw_layout.js S.knellSpot."
+   },
+   "holders": 9,
+   "gives": { "level": 10 }
+  }
+ },
+ "candleAuto": {
+  "9": [[0, "dripCandles"], [7, "dripCandles"], [3, "candlePair"], [5, "beeswaxTaper"]],
+  "10": [[0, "dripCandles"], [7, "dripCandles"], [3, "dripCandles"], [5, "beeswaxTaper"]]
+ }
+}

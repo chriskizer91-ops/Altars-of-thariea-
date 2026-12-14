@@ -1,0 +1,1454 @@
+{
+ "when": "2026-12-14T19:35:02.849Z",
+ "gotIt": [
+  "bog:barStop:0",
+  "bog:mire:0",
+  "bog:mire:1",
+  "bog:thickets:0",
+  "bog:greatLit:0",
+  "bog:greatLit:1",
+  "bog:wayOut:0"
+ ],
+ "lessonLog": [
+  {
+   "t": 0,
+   "what": "from Home Isle",
+   "done": [
+    "move",
+    "jump",
+    "dash",
+    "swap",
+    "altar",
+    "learning",
+    "take",
+    "shrine",
+    "chooser",
+    "castShrine",
+    "rite",
+    "learned",
+    "level",
+    "barStop",
+    "rest",
+    "wear",
+    "passive",
+    "weave",
+    "updraft",
+    "basket",
+    "climb",
+    "fell",
+    "island",
+    "rite:lanternSight",
+    "rite:windcall",
+    "rite:moonstep",
+    "rite:starfold",
+    "rite:vinecall",
+    "great",
+    "greatLit",
+    "wind",
+    "beast",
+    "thanks",
+    "blade",
+    "hurt",
+    "fight",
+    "wraith",
+    "bossPick",
+    "wraithLost",
+    "wayOut"
+   ]
+  },
+  {
+   "t": 0,
+   "what": "from Mirrormere",
+   "done": [
+    "move",
+    "jump",
+    "dash",
+    "swap",
+    "altar",
+    "learning",
+    "take",
+    "shrine",
+    "chooser",
+    "castShrine",
+    "rite",
+    "learned",
+    "level",
+    "barStop",
+    "rest",
+    "wear",
+    "passive",
+    "weave",
+    "updraft",
+    "basket",
+    "climb",
+    "fell",
+    "island",
+    "rite:lanternSight",
+    "rite:windcall",
+    "rite:moonstep",
+    "rite:starfold",
+    "rite:vinecall",
+    "great",
+    "greatLit",
+    "wind",
+    "beast",
+    "thanks",
+    "blade",
+    "hurt",
+    "fight",
+    "wraith",
+    "bossPick",
+    "wraithLost",
+    "wayOut",
+    "mere:arrive",
+    "mere:fullForm",
+    "mere:barStop",
+    "mere:wind",
+    "mere:swim",
+    "mere:moonstep",
+    "mere:stillToDo",
+    "mere:bridge",
+    "mere:stones",
+    "mere:reedbreath",
+    "mere:reedLand",
+    "mere:dive",
+    "mere:village",
+    "mere:glint",
+    "mere:glintReed",
+    "mere:takeUnder",
+    "mere:pull",
+    "mere:gate",
+    "mere:moonParts",
+    "mere:greatLit",
+    "mere:wayOut"
+   ]
+  },
+  {
+   "t": 0,
+   "id": "bog:arrive",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 0,
+   "id": "bog:arrive",
+   "what": "show",
+   "step": 0,
+   "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D."
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 3
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 4
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 5
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 6
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 7
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "step",
+   "step": 8
+  },
+  {
+   "t": 5.6,
+   "id": "bog:arrive",
+   "what": "done"
+  },
+  {
+   "t": 24.2,
+   "id": "bog:barStop",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 24.2,
+   "id": "bog:barStop",
+   "what": "show",
+   "step": 0,
+   "words": "In Bogmire Fen the bar stops at level 7: light the great altar to grow, and it asks for the Rite of the Rush-Lights."
+  },
+  {
+   "t": 25.7,
+   "id": "bog:barStop",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 25.7,
+   "id": "bog:barStop",
+   "what": "done"
+  },
+  {
+   "t": 27.4,
+   "id": "bog:mire",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 27.4,
+   "id": "bog:mire",
+   "what": "show",
+   "step": 0,
+   "words": "The black mire holds her to a third of her pace."
+  },
+  {
+   "t": 28.9,
+   "id": "bog:mire",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 28.9,
+   "id": "bog:mire",
+   "what": "show",
+   "step": 1,
+   "words": "Featherfoot, from the Rite of the Rush-Lights, carries her over it."
+  },
+  {
+   "t": 30.4,
+   "id": "bog:mire",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 30.4,
+   "id": "bog:mire",
+   "what": "done"
+  },
+  {
+   "t": 33.8,
+   "id": "bog:thickets",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 33.8,
+   "id": "bog:thickets",
+   "what": "show",
+   "step": 0,
+   "words": "The drowned thickets close the dark heart at the surface, but their tangles hang only a little way down: go under them."
+  },
+  {
+   "t": 35.4,
+   "id": "bog:thickets",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 44.3,
+   "id": "bog:thickets",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 45.2,
+   "id": "bog:beneath",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 45.2,
+   "id": "bog:beneath",
+   "what": "show",
+   "step": 0,
+   "words": "Walk on toward the island: she comes up inside the dark heart."
+  },
+  {
+   "t": 49.3,
+   "id": "bog:beneath",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 49.3,
+   "id": "bog:beneath",
+   "what": "done"
+  },
+  {
+   "t": 85.3,
+   "id": "bog:thickets",
+   "what": "start",
+   "step": 2
+  },
+  {
+   "t": 85.3,
+   "id": "bog:thickets",
+   "what": "step",
+   "step": 3
+  },
+  {
+   "t": 85.3,
+   "id": "bog:thickets",
+   "what": "done"
+  },
+  {
+   "t": 85.8,
+   "id": "bog:ring",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 85.8,
+   "id": "bog:ring",
+   "what": "show",
+   "step": 0,
+   "words": "In this rite each button lights or puts out one rush-light and the two beside it: make all seven flames stand."
+  },
+  {
+   "t": 86.4,
+   "id": "bog:ring",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 86.7,
+   "id": "bog:featherfoot",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 86.7,
+   "id": "bog:featherfoot",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 87.4,
+   "id": "bog:featherfoot",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 87.4,
+   "id": "bog:featherfoot",
+   "what": "done"
+  },
+  {
+   "t": 222.4,
+   "id": "bog:greatLit",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 222.4,
+   "id": "bog:greatLit",
+   "what": "show",
+   "step": 0,
+   "words": "Your altar has grown to 10 places and 8 candles."
+  },
+  {
+   "t": 224,
+   "id": "bog:greatLit",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 224,
+   "id": "bog:greatLit",
+   "what": "show",
+   "step": 1,
+   "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
+  },
+  {
+   "t": 225.5,
+   "id": "bog:greatLit",
+   "what": "step",
+   "step": 2
+  },
+  {
+   "t": 225.5,
+   "id": "bog:greatLit",
+   "what": "done"
+  },
+  {
+   "t": 227.6,
+   "id": "bog:wayOut",
+   "what": "start",
+   "step": 0
+  },
+  {
+   "t": 227.6,
+   "id": "bog:wayOut",
+   "what": "show",
+   "step": 0,
+   "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
+  },
+  {
+   "t": 229.2,
+   "id": "bog:wayOut",
+   "what": "step",
+   "step": 1
+  },
+  {
+   "t": 229.2,
+   "id": "bog:wayOut",
+   "what": "done"
+  }
+ ],
+ "frames": 7494,
+ "seconds": 249.8,
+ "summary": {
+  "level": 8,
+  "xp": 820,
+  "bar": {
+   "level": 8,
+   "from": null,
+   "to": null,
+   "have": 820,
+   "k": 1,
+   "stopped": true,
+   "toGo": 0,
+   "last": "end"
+  },
+  "held": {
+   "lilacBlossom": 1,
+   "basketOfYarn": 1,
+   "potionBottle": 1,
+   "moonstones": 1,
+   "briarCrowns": 1,
+   "brassCrescents": 1,
+   "galaxyPot": 1,
+   "splinteredShards": 1,
+   "pearls": 1,
+   "waterLilies": 1,
+   "lilyPadJar": 1,
+   "heronSkull": 1,
+   "bogMyrtle": 1,
+   "rushLights": 1,
+   "toadSkull": 1
+  },
+  "bag": {
+   "moonLocket": 1,
+   "rabbitTooth": 1,
+   "sickle": 1,
+   "moonsilverKnife": 1,
+   "heronBillKnife": 1,
+   "reedNecklace": 1,
+   "pearlShellBangle": 1,
+   "bogOakKnife": 1,
+   "eelSkinCord": 1,
+   "bellmakersSickle": 1,
+   "thornwoodStaff": 1
+  },
+  "worn": {
+   "io": {
+    "blade": "crescentKnife",
+    "bangle": "leatherBracers",
+    "ring": null,
+    "charm": "silverThimble",
+    "necklace": null
+   },
+   "kore": {
+    "blade": "briarSickle",
+    "bangle": null,
+    "ring": null,
+    "charm": null,
+    "necklace": null
+   }
+  },
+  "plan": {
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls"
+   ],
+   "candles": [
+    {
+     "spot": 0,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 7,
+     "item": "dripCandles"
+    },
+    {
+     "spot": 3,
+     "item": "candlePair"
+    }
+   ]
+  },
+  "set": {
+   "at": "bogmire",
+   "level": 8,
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "pearls",
+    "dripCandles@0",
+    "dripCandles@7",
+    "candlePair@3"
+   ]
+  },
+  "differs": false,
+  "check": {
+   "ok": true,
+   "problems": [],
+   "gives": {
+    "witching": 4,
+    "magic": 2,
+    "light": 6,
+    "strength": 2,
+    "healing": 4,
+    "flames": 16
+   }
+  },
+  "learned": {
+   "io": [
+    "lunarMend",
+    "evergreen",
+    "longReach",
+    "lanternSight",
+    "starfold",
+    "eagerHands",
+    "moonstep",
+    "brambleCradle",
+    "moonTithe",
+    "hearthheart",
+    "reedbreath",
+    "crescentBlades",
+    "undertow",
+    "featherfoot"
+   ],
+   "kore": [
+    "galeKnot",
+    "threadbridge",
+    "evergreen",
+    "longReach",
+    "lanternSight",
+    "starfold",
+    "thornWaltz",
+    "moonstep",
+    "moonTithe",
+    "hearthheart",
+    "lastLaugh",
+    "reedbreath",
+    "undertow",
+    "featherfoot"
+   ]
+  },
+  "teaching": {
+   "io": [
+    {
+     "id": "brambleCradle",
+     "name": "Bramble Cradle",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "worn"
+    },
+    {
+     "id": "eagerHands",
+     "name": "Eager Hands",
+     "have": 60,
+     "need": 60,
+     "learned": true,
+     "from": "worn"
+    },
+    {
+     "id": "moonTithe",
+     "name": "Moon's Tithe",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "hearthheart",
+     "name": "Hearthheart",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "evergreen",
+     "name": "Evergreen",
+     "have": 100,
+     "need": 100,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "lunarMend",
+     "name": "Lunar Mend",
+     "have": 40,
+     "need": 40,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "crescentBlades",
+     "name": "Crescent Blades",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "undertow",
+     "name": "Undertow",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "altar"
+    }
+   ],
+   "kore": [
+    {
+     "id": "thornWaltz",
+     "name": "Thorn Waltz",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "worn"
+    },
+    {
+     "id": "moonTithe",
+     "name": "Moon's Tithe",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "hearthheart",
+     "name": "Hearthheart",
+     "have": 50,
+     "need": 50,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "evergreen",
+     "name": "Evergreen",
+     "have": 120,
+     "need": 120,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "longReach",
+     "name": "Long Reach",
+     "have": 30,
+     "need": 30,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "lastLaugh",
+     "name": "Last Laugh",
+     "have": 70,
+     "need": 70,
+     "learned": true,
+     "from": "altar"
+    },
+    {
+     "id": "undertow",
+     "name": "Undertow",
+     "have": 60,
+     "need": 60,
+     "learned": true,
+     "from": "altar"
+    }
+   ]
+  },
+  "stats": {
+   "io": {
+    "light": 106,
+    "magic": 6,
+    "strength": 4,
+    "guard": 2,
+    "ward": 3,
+    "resolve": 5,
+    "flames": 20,
+    "witching": 4,
+    "healing": 4
+   },
+   "kore": {
+    "light": 146,
+    "magic": 5,
+    "strength": 6,
+    "guard": 3,
+    "ward": 2,
+    "resolve": 5,
+    "flames": 20,
+    "witching": 4,
+    "healing": 4
+   }
+  },
+  "passives": {
+   "io": [],
+   "kore": []
+  },
+  "firstForms": {
+   "io": [
+    "silverleafSalve"
+   ],
+   "kore": []
+  },
+  "found": [
+   "The dark heart",
+   "The drowned stilt town",
+   "The ferry chain",
+   "The eel weirs",
+   "The bell buoy",
+   "The peat cutters' huts",
+   "The black mire"
+  ],
+  "taken": [
+   "bogMyrtle",
+   "bogOakKnife",
+   "eelSkinCord",
+   "bellmakersSickle",
+   "thornwoodStaff",
+   "toadSkull"
+  ],
+  "raised": [
+   "bogmire-camp-1",
+   "bogmire-camp-2",
+   "bogmire-camp-3",
+   "bogmire-camp-4",
+   "bogmire-camp-5",
+   "bogmire-camp-6",
+   "bogmire-camp-7"
+  ],
+  "shownAt": "bogmire-camp-4",
+  "great": {
+   "holders": 7,
+   "standing": 7,
+   "missing": [],
+   "canLight": false,
+   "lit": true,
+   "gives": {
+    "level": 8
+   },
+   "stood": 7
+  },
+  "greatLit": {
+   "home": true,
+   "mirrormere": true,
+   "bogmire": true
+  },
+  "rites": [
+   "loom",
+   "votive",
+   "orrery",
+   "basin",
+   "stillmere",
+   "rushlights"
+  ],
+  "eased": true,
+  "left": true,
+  "played": 245.033333333322,
+  "saves": 25,
+  "noSave": false,
+  "loaded": null,
+  "arrived": {
+   "level": 6,
+   "xp": 620,
+   "by": "baked"
+  },
+  "edge": {
+   "x": -495.04754556319506,
+   "z": -302.3861743466931,
+   "r": 448,
+   "bearing": 337,
+   "from": {
+    "x": -320,
+    "z": 110
+   },
+   "shore": {
+    "x": -480.98122493758115,
+    "z": -269.24799962240525,
+    "r": 412
+   }
+  }
+ },
+ "lessonsDone": [
+  "move",
+  "jump",
+  "dash",
+  "swap",
+  "altar",
+  "learning",
+  "take",
+  "shrine",
+  "chooser",
+  "castShrine",
+  "rite",
+  "learned",
+  "level",
+  "barStop",
+  "rest",
+  "wear",
+  "passive",
+  "weave",
+  "updraft",
+  "basket",
+  "climb",
+  "fell",
+  "island",
+  "rite:lanternSight",
+  "rite:windcall",
+  "rite:moonstep",
+  "rite:starfold",
+  "rite:vinecall",
+  "great",
+  "greatLit",
+  "wind",
+  "beast",
+  "thanks",
+  "blade",
+  "hurt",
+  "fight",
+  "wraith",
+  "bossPick",
+  "wraithLost",
+  "wayOut",
+  "mere:arrive",
+  "mere:fullForm",
+  "mere:barStop",
+  "mere:wind",
+  "mere:swim",
+  "mere:moonstep",
+  "mere:stillToDo",
+  "mere:bridge",
+  "mere:stones",
+  "mere:reedbreath",
+  "mere:reedLand",
+  "mere:dive",
+  "mere:village",
+  "mere:glint",
+  "mere:glintReed",
+  "mere:takeUnder",
+  "mere:pull",
+  "mere:gate",
+  "mere:moonParts",
+  "mere:greatLit",
+  "mere:wayOut",
+  "bog:arrive",
+  "bog:barStop",
+  "bog:mire",
+  "bog:beneath",
+  "bog:thickets",
+  "bog:featherfoot",
+  "bog:greatLit",
+  "bog:wayOut"
+ ],
+ "said": [
+  "Bogmire Fen. Every dead lamp on every rotten pole leans its cold flame the same way: toward the dark heart.",
+  "The fen has been dark a hundred years. Follow the lamps.",
+  "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing.",
+  "The camp altar rises. On it: Bog myrtle. +15 XP",
+  "Kore has learned Undertow for good.",
+  "Brass crescents: learned. Keep it on your altar for its strength, or make room.",
+  "Galaxy pot: learned. Keep it on your altar for its strength, or make room.",
+  "Potion bottle: learned. Keep it on your altar for its strength, or make room.",
+  "Briar crowns: learned. Keep it on your altar for its strength, or make room.",
+  "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
+  "Lilac blossom: learned. Keep it on your altar for its strength, or make room.",
+  "The camp altar rises. +15 XP",
+  "Io has learned Crescent Blades for good.",
+  "Io has learned Undertow for good.",
+  "Pearls: learned. Keep it on your altar for its strength, or make room.",
+  "You carry Reedbreath from Mirrormere.",
+  "The dark heart of the fen: a low island of black peat, and on it, dark, the great altar. +20 XP",
+  "The dark heart. A low island of black peat, and on it the great altar, dark.",
+  "The great altar stands dark. It asks for level 7. 1 holder stands empty. Still to do: the Rite of the Rush-Lights.",
+  "The drowned stilt town: the houses slid off their rotten stilts into the black water, and the strange light still burns in their windows. +20 XP",
+  "The ferry chain, rusted through, sagging into the channel. The ferry itself lies sunk at the near bank. +20 XP",
+  "The eel weirs: stakes and wattle across the channel, the traps still set. +20 XP",
+  "The bell buoy, rocking on the black water. Its bell still rings now and then, for nobody. +20 XP",
+  "Level 7. One more candle and one more place are yours: set your altar at a camp altar. The bar stops here in Bogmire Fen: the great altar in the dark heart must be lit to grow.",
+  "The peat cutters' huts, across the mire: turf roofs, cut peat stacked to dry a hundred years ago. +20 XP",
+  "Black mire: it sucks at your feet with every step. A rite that made you light would carry you over it.",
+  "Black mire, soft as porridge. It sucks at your feet with every step. +20 XP",
+  "The drowned thickets: too thick to pass at the surface, but their tangles hang only a little way down. Cast Reedbreath and go under.",
+  "Io casts Reedbreath (hers for good). For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.",
+  "Under the black water. The thickets' tangles hang overhead like roots; beneath them the old trunks have rotted away.",
+  "Reedbreath fades. Up you come.",
+  "Seven rush-lights on poles of black bog oak, in a ring on the peat. Some flames stand; some hang dark.",
+  "Featherfoot: mud and mire will bear you for a while. Across the black mire stand the peat cutters' huts.",
+  "You learned Featherfoot, both of you, for good. Choose it beside the Cast button.",
+  "All 7 holders hold a candle. The great altar can be lit.",
+  "Io casts Featherfoot (hers for good). For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.",
+  "Featherfoot: the mire bears you like dry ground.",
+  "Featherfoot fades. The ground is only ground again.",
+  "The Eel-Skin Cord. Wear it from the Gear screen.",
+  "The Bellmaker's Sickle. Wear it from the Gear screen.",
+  "The Thornwood Staff. Wear it from the Gear screen.",
+  "Reedbreath: for 40 seconds the water lets you breathe. Swim out over deep water and you will sink; jump to rise.",
+  "Something glints down under the black water. You would need to breathe down there.",
+  "The Toad skull: an altar piece. Try it on your altar (Gear, then Your altar).",
+  "The great altar of the black fen burns again. Across Bogmire, every lamp stands up straight.",
+  "The fen's edge has eased here. The way on lies through.",
+  "A dead lamp on a rotten pole. Its flame is cold, and it leans away from you, toward the middle of the fen."
+ ],
+ "events": [
+  "learned",
+  "learned",
+  "learned",
+  "heart",
+  "level",
+  "barStop",
+  "mireStuck",
+  "mireStuck",
+  "thickets",
+  "reedbreathCast",
+  "castAny",
+  "cast:reedbreath",
+  "firstCast",
+  "sink",
+  "beneathThickets",
+  "under",
+  "bed",
+  "intoHeart",
+  "breathEnd",
+  "surfaced",
+  "ringPrompt",
+  "riteBegin",
+  "riteTurn",
+  "riteSolved",
+  "rite:rushlights",
+  "riteLeave",
+  "featherfootCast",
+  "castAny",
+  "cast:featherfoot",
+  "mireFeather",
+  "featherEnd",
+  "take",
+  "takeGear",
+  "take",
+  "takeGear",
+  "take",
+  "takeGear",
+  "take",
+  "takeGear",
+  "reedbreathCast",
+  "castAny",
+  "cast:reedbreath",
+  "sink",
+  "bed",
+  "breathEnd",
+  "glint",
+  "surfaced",
+  "reedbreathCast",
+  "castAny",
+  "cast:reedbreath",
+  "sink",
+  "bed",
+  "take",
+  "takeUnder",
+  "breathEnd",
+  "surfaced",
+  "greatLit",
+  "eased"
+ ],
+ "errors": [],
+ "checks": [
+  {
+   "name": "the land, its places and the growing build in node with no error",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "they arrive at level 6 with 620 XP (bog_arrive.json, baked: the test address)",
+   "pass": true,
+   "info": {
+    "level": 6,
+    "xp": 620,
+    "by": {
+     "level": 6,
+     "xp": 620,
+     "by": "baked"
+    }
+   }
+  },
+  {
+   "name": "the fen's opening lines are said (Eleven Altars' 'open')",
+   "pass": true,
+   "info": [
+    "Bogmire Fen. Every dead lamp on every rotten pole leans its cold flame the same way: toward the dark heart.",
+    "The fen has been dark a hundred years. Follow the lamps."
+   ]
+  },
+  {
+   "name": "arriving from Mirrormere, the lessons done on Home Isle and Mirrormere are not taught again",
+   "pass": true,
+   "info": {
+    "fromHome": true,
+    "fromMere": true
+   }
+  },
+  {
+   "name": "seven camp altars stand on the land",
+   "pass": true,
+   "info": [
+    "bogmire-camp-1",
+    "bogmire-camp-2",
+    "bogmire-camp-3",
+    "bogmire-camp-4",
+    "bogmire-camp-5",
+    "bogmire-camp-6",
+    "bogmire-camp-7"
+   ]
+  },
+  {
+   "name": "walking to the first camp altar and pressing Use raises it, and its Bog myrtle is given",
+   "pass": true,
+   "info": {
+    "near": "site",
+    "raised": true,
+    "myrtle": 1
+   }
+  },
+  {
+   "name": "every camp altar is raised (7 x 15 XP)",
+   "pass": true,
+   "info": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "name": "every place is found (7 x 20 XP)",
+   "pass": true,
+   "info": [
+    [
+     "The dark heart",
+     true
+    ],
+    [
+     "The drowned stilt town",
+     true
+    ],
+    [
+     "The ferry chain",
+     true
+    ],
+    [
+     "The eel weirs",
+     true
+    ],
+    [
+     "The bell buoy",
+     true
+    ],
+    [
+     "The peat cutters' huts",
+     true
+    ],
+    [
+     "The black mire",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "in the black mire she goes at about a third of her pace and sinks (Eleven Altars' rule)",
+   "pass": true,
+   "info": {
+    "mPerSec": 2.24,
+    "sink": 0.6
+   }
+  },
+  {
+   "name": "at the surface the drowned thickets hold her outside the band",
+   "pass": true,
+   "info": {
+    "distance": 67.05,
+    "band": [
+     50,
+     67
+    ]
+   }
+  },
+  {
+   "name": "the thickets line is said, and the lesson on them comes",
+   "pass": true,
+   "info": [
+    "thickets"
+   ]
+  },
+  {
+   "name": "Reedbreath cast over the deep water takes both under",
+   "pass": true,
+   "info": {
+    "breath": 37.5,
+    "sink": 5.14,
+    "cast": "reedbreath"
+   }
+  },
+  {
+   "name": "walking on under the water she passes beneath the thickets into the dark heart",
+   "pass": true,
+   "info": {
+    "distance": 44.39,
+    "ev": [
+     "beneathThickets",
+     "intoHeart"
+    ]
+   }
+  },
+  {
+   "name": "at the ring the button offers the rite",
+   "pass": true,
+   "info": "Begin the rite"
+  },
+  {
+   "name": "Begin the rite opens its panel and holds the witches",
+   "pass": true,
+   "info": {
+    "lit": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "solved": false,
+    "open": true,
+    "presses": 0,
+    "at": {
+     "x": -323.4865028413266,
+     "z": 93.361361295544
+    }
+   }
+  },
+  {
+   "name": "the scrambled ring can be solved",
+   "pass": true,
+   "info": {
+    "lit": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "name": "pressing its own buttons solves the Rite of the Rush-Lights: Featherfoot hers and Kore's for good, the Rush-lights given, +30 XP",
+   "pass": true,
+   "info": {
+    "presses": [
+     1
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ],
+    "rush": 1
+   }
+  },
+  {
+   "name": "the panel closes by itself and lets the witches go",
+   "pass": true,
+   "info": {
+    "lit": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "solved": true,
+    "open": false,
+    "presses": 1,
+    "at": {
+     "x": -323.4865028413266,
+     "z": 93.361361295544
+    }
+   }
+  },
+  {
+   "name": "level 7 is reached by now (camp altars, places, the rite), the bar stopped",
+   "pass": true,
+   "info": {
+    "level": 7,
+    "xp": 820
+   }
+  },
+  {
+   "name": "with Featherfoot the mire bears her at her own pace",
+   "pass": true,
+   "info": {
+    "mPerSec": 7,
+    "feather": 38.2,
+    "cast": "featherfoot"
+   }
+  },
+  {
+   "name": "every find is taken where it lies (the toad skull under the water in the drowned town)",
+   "pass": true,
+   "info": {
+    "took": [
+     "bogOakKnife",
+     "eelSkinCord",
+     "bellmakersSickle",
+     "thornwoodStaff",
+     "toadSkull"
+    ],
+    "all": [
+     [
+      "bogOakKnife",
+      "huts",
+      -56.11,
+      58.36,
+      4.24,
+      false
+     ],
+     [
+      "eelSkinCord",
+      "weirs",
+      -82,
+      22,
+      2.47,
+      false
+     ],
+     [
+      "bellmakersSickle",
+      "buoy",
+      -377.5,
+      -262.5,
+      3.6,
+      false
+     ],
+     [
+      "thornwoodStaff",
+      "isle",
+      -318.15,
+      118.81,
+      4,
+      false
+     ],
+     [
+      "toadSkull",
+      "street",
+      -329.5,
+      317,
+      -0.12,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the great altar can be lit now (level 7 and the rite)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "lighting it gives level 8 and sets the altar there",
+   "pass": true,
+   "info": {
+    "level": 8,
+    "at": "bogmire"
+   }
+  },
+  {
+   "name": "the web over the dark heart falls and the lamps warm (Eleven Altars' lit line)",
+   "pass": true,
+   "info": {
+    "web": false,
+    "lit": true
+   }
+  },
+  {
+   "name": "the edge has eased toward the Heartwood and walking out through it ends the land (the end card)",
+   "pass": true,
+   "info": {
+    "eased": true,
+    "left": true,
+    "at": [
+     -502.32,
+     -319.53
+    ],
+    "wall": -4.13
+   }
+  },
+  {
+   "name": "what is carried on to the Heartwood is level 8 with the fen's great altar lit and the rite",
+   "pass": true,
+   "info": {
+    "level": 8,
+    "lands": [
+     "home-isle",
+     "mirrormere"
+    ]
+   }
+  },
+  {
+   "name": "the game is saved in the fen's own place in storage",
+   "pass": true,
+   "info": "altars-of-thariea.bogmire.3"
+  },
+  {
+   "name": "the fen's own lessons met on the way are shown (or found already done) and none is stuck",
+   "pass": true,
+   "info": {
+    "own": [
+     "bog:arrive",
+     "bog:barStop",
+     "bog:mire",
+     "bog:beneath",
+     "bog:thickets",
+     "bog:featherfoot",
+     "bog:greatLit",
+     "bog:wayOut"
+    ],
+    "cur": null,
+    "si": null,
+    "queue": [
+     "bog:ring"
+    ],
+    "log": [
+     {
+      "t": 87.4,
+      "id": "bog:featherfoot",
+      "what": "step",
+      "step": 2
+     },
+     {
+      "t": 87.4,
+      "id": "bog:featherfoot",
+      "what": "done"
+     },
+     {
+      "t": 222.4,
+      "id": "bog:greatLit",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 222.4,
+      "id": "bog:greatLit",
+      "what": "show",
+      "step": 0,
+      "words": "Your altar has grown to 10 places and 8 candles."
+     },
+     {
+      "t": 224,
+      "id": "bog:greatLit",
+      "what": "step",
+      "step": 1
+     },
+     {
+      "t": 224,
+      "id": "bog:greatLit",
+      "what": "show",
+      "step": 1,
+      "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
+     },
+     {
+      "t": 225.5,
+      "id": "bog:greatLit",
+      "what": "step",
+      "step": 2
+     },
+     {
+      "t": 225.5,
+      "id": "bog:greatLit",
+      "what": "done"
+     },
+     {
+      "t": 227.6,
+      "id": "bog:wayOut",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 227.6,
+      "id": "bog:wayOut",
+      "what": "show",
+      "step": 0,
+      "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
+     },
+     {
+      "t": 229.2,
+      "id": "bog:wayOut",
+      "what": "step",
+      "step": 1
+     },
+     {
+      "t": 229.2,
+      "id": "bog:wayOut",
+      "what": "done"
+     }
+    ]
+   }
+  },
+  {
+   "name": "no error in any frame",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

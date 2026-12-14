@@ -1,0 +1,369 @@
+{
+ "_about": "Harvest Downs, step 3 (Dec 14, 2026): the lessons on Harvest Downs. Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/harvest/harvest_lessons.js (made from Northwood's north_lessons.js and Mirrormere's mere_lessons.js), which uses Home Isle's own runner (game/home-isle/isle_lessons.js, not changed). Written as Mirrormere's mere_lessons.json is (read its '_about'): 'from' brings a Home Isle lesson across word for word; lessons with ids starting 'harvest:' are this land's own, and every sentence in them is NEW, a PROPOSAL he can overrule, except where '_words' says whose it is. A lesson done on an earlier land in this browser (Home Isle, Mirrormere, Bogmire Fen, the Heartwood, Northwood) is not taught again ('known' names the earlier land's lesson that already teaches it). {todo} is what the great altar still asks for; {other} the witch you are not playing; {places} and {candles} what lighting the great altar gives.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "harvest:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:anyHarvestSet",
+   "oldSave": "st:anyHarvestSet",
+   "_words": "step 0 is new (it follows Northwood's; Noi lands in a fallow field: Eleven Altars' 5-encounters.md); steps 1, 2, 3 are Home Isle's (the altar lesson: Raise, Set my altar, Done), as Northwood's",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground in this fallow field, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground in this fallow field, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:strawHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:anyHarvestSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:harvest:arrive",
+   "needs": "harvest:arrive",
+   "oldSave": "st:anyHarvestSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "id": "harvest:straw",
+   "title": "The Straw Star",
+   "trigger": "st:strawHeld",
+   "needs": "harvest:arrive",
+   "doneIf": "st:strawSet",
+   "oldSave": "st:strawSet",
+   "_words": "step 0 is new (the Straw Star gives Harvest Moon its full form: harvest_tables.json, a PROPOSAL); steps 1, 2, 4, 5, 6 are Home Isle's (the basket lesson); step 3 is Mirrormere's Pearls sentence with the Straw Star in it",
+   "steps": [
+    {
+     "say": "The camp altar gave you the Straw Star: on your altar it brings Io's Harvest Moon to its full form.",
+     "done": "ok|st:strawPlanned|st:strawSet"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:strawPlanned"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:strawPlanned"
+    },
+    {
+     "say": "Tap the Straw Star to put it on your altar (if the altar is full, take a piece off first).",
+     "point": "#gv [data-id=strawStar]",
+     "done": "st:strawPlanned"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:strawSet"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting"
+    }
+   ]
+  },
+  {
+   "id": "harvest:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "oldSave": "st:greatLit",
+   "_words": "new: Home Isle's barStop sentence with Harvest Downs' level and rite (as Mirrormere's and Northwood's)",
+   "steps": [
+    {
+     "say": "On Harvest Downs the bar stops at level 12: light the great altar to grow, and it asks for the Rite of the Last Sheaf.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level",
+   "oldSave": "st:greatLit"
+  },
+  {
+   "id": "harvest:wind",
+   "title": "The wind at the edge",
+   "trigger": "ev:windEdge",
+   "oldSave": "st:greatLit",
+   "_words": "new: Home Isle's wind sentence with the river (the page's own line is 'A strong wind over the river pushes you back.')",
+   "steps": [
+    {
+     "say": "A strong wind over the river holds the witches on the downs until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "id": "harvest:swim",
+   "title": "Swimming",
+   "trigger": "st:swimming",
+   "known": "mere:swim",
+   "oldSave": "st:greatLit",
+   "_words": "Mirrormere's sentence with the river for the lake",
+   "steps": [
+    {
+     "say": "In the river's deep water she swims, and {other} swims along with her.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "rite:moonstep",
+   "trigger": "st:atRiverEdge",
+   "needs": "chooser"
+  },
+  {
+   "id": "harvest:featherfoot",
+   "title": "Featherfoot",
+   "trigger": "ev:pick:featherfoot",
+   "known": "bog:featherfoot",
+   "oldSave": "cast:featherfoot",
+   "_words": "new, from Bogmire Fen's Featherfoot lesson ('for 40 seconds mud and mire bear her like dry ground'); here there is no mire",
+   "steps": [
+    {
+     "say": "Featherfoot, from the Rite of the Rush-Lights: for 40 seconds she runs light-footed, and {other} too. Tap Cast.",
+     "point": "#bCast",
+     "done": "ev:cast:featherfoot"
+    }
+   ]
+  },
+  {
+   "id": "harvest:harvestMoon",
+   "title": "Harvest Moon",
+   "trigger": "ev:pick:harvestMoon",
+   "oldSave": "cast:harvestMoon",
+   "_words": "new; Coven of the Moon Faire's own Harvest Moon ('for Kore's next three moves')",
+   "steps": [
+    {
+     "say": "Harvest Moon is Io's: tap Cast, and a low gold moon rises while sheaves of light circle Kore (two in its first form, three in full).",
+     "point": "#bCast",
+     "done": "ev:cast:harvestMoon"
+    }
+   ]
+  },
+  {
+   "id": "harvest:poppySleep",
+   "title": "Poppy Sleep",
+   "trigger": "ev:pick:poppySleep",
+   "oldSave": "cast:poppySleep",
+   "_words": "new; taught by the poppies and cornflowers (harvest_tables.json, a PROPOSAL); its sleep on beasts comes with step 4",
+   "steps": [
+    {
+     "say": "Poppy Sleep is Io's while the poppies and cornflowers stand on your altar: tap Cast, and red petals drift down where it lands.",
+     "point": "#bCast",
+     "done": "ev:cast:poppySleep"
+    }
+   ]
+  },
+  {
+   "id": "harvest:garden",
+   "title": "Moonflower Garden",
+   "trigger": "ev:pick:moonflowerGarden",
+   "oldSave": "cast:moonflowerGarden",
+   "_words": "new; Coven of the Moon Faire's Moonflower Garden ('a bigger heal for both'); the poppies and cornflowers give its full form (a PROPOSAL)",
+   "steps": [
+    {
+     "say": "Moonflower Garden heals both witches: tap Cast, and pale flowers open at their feet. With the poppies and cornflowers on your altar it is in its full form.",
+     "point": "#bCast",
+     "done": "ev:cast:moonflowerGarden"
+    }
+   ]
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "harvest:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "_words": "step 0 is Mirrormere's; step 1 is new",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of the Last Sheaf waits at the brass scales in the great barn.",
+     "point": "w:scales",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:harvest:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "id": "harvest:scales",
+   "title": "The brass scales",
+   "trigger": "ev:scalesPrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:lastSheaf",
+   "_words": "step 1 is Home Isle's (the end of its rite lesson's sentence); step 0 is new, from Eleven Altars' own words for the rite ('balance the harvest on a pair of scales with weights of one, three and nine (weights may go in either pan)')",
+   "steps": [
+    {
+     "say": "In this rite the harvest in the left pan weighs seven: put the weights of one, three and nine in either pan until the scales hang level.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearScales",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "harvest:thistledown",
+   "title": "Thistledown",
+   "trigger": "ev:rite:lastSheaf",
+   "oldSave": "rite:lastSheaf",
+   "_words": "new; Thistledown is the rite's spell in Eleven Altars' 3-places.md; how it works here (a longer glide, always on) is a PROPOSAL",
+   "steps": [
+    {
+     "say": "Thistledown is theirs for good: when she glides she drifts down slowly, like thistle seed, and carries much further.",
+     "done": "ok"
+    },
+    {
+     "say": "Jump from a high down and hold Jump to glide.",
+     "done": "ok|ev:thistleGlide"
+    }
+   ]
+  },
+  {
+   "id": "harvest:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "oldSave": "st:greatLit",
+   "_words": "step 0 is Home Isle's first sentence without its second half; step 1 is new, from the page's own line 'The wind eases over the river at the ford, toward the Stormwall.'",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The wind has eased over the river at the ford, toward the Stormwall: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "harvest:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "The wind has eased here: cross the river at the ford to leave Harvest Downs.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

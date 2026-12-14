@@ -1,0 +1,148 @@
+{
+ "_about": "The Glass Desert, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json). Every spot is worked out from the places' data (glass_layout.js placeSpots) and the land's height, never from a model. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below. 'level': the level plan's level for it (docs/catalog/10-level-plan.csv, 12-gear-by-level.csv). The two pieces of gear lie where the catalog puts them (1-gear.csv: the Glass Knife 'Glass Desert: the Old Burn'; the Astrolabe Bangle 'Glass Desert: the dry oasis'). The five altar pieces have no spot in the catalog; each placing is a PROPOSAL (a call Christopher can overrule): the Sun-glass waits for this land at level 18 on the camp altar nearest the start (as Mirrormere's Pearls); the Glass thorns in the glass fields (glass); the astrolabe in the caravan town's square (the town's brass astrolabes, Eleven Altars' touch for the great altar); the Glass flask with the buried caravan (Eleven Altars' lore to find: 'a caravan's water list'); the Desert flowers at the dry oasis, behind the great altar (Eleven Altars' touch: palm wood, sand).",
+ "spots": {
+  "_about": "How each named spot is found: 'from' a place's middle (glass_layout.js placeSpots), then 'out' metres toward ('toward') or away from ('away') another place.",
+  "burnFloor": {
+   "from": "burn",
+   "toward": "town",
+   "out": 9,
+   "why": "on the Old Burn's floor, 9 m from its middle toward the town (the middle is where step 4's Hourglass is marked)"
+  },
+  "oasisBack": {
+   "from": "oasis",
+   "away": "town",
+   "out": 10.5,
+   "why": "behind the great altar, just off its dais of fused glass (7.5 m)"
+  },
+  "oasisSide": {
+   "from": "oasis",
+   "away": "table",
+   "out": 11,
+   "why": "the far side of the great altar from the rite's table"
+  },
+  "townSquare": {
+   "from": "town",
+   "why": "the middle of the caravan town's square"
+  },
+  "fields": {
+   "from": "fields",
+   "why": "the middle of the glass fields"
+  },
+  "buried": {
+   "from": "buried",
+   "toward": "oasis",
+   "out": 6,
+   "why": "beside the buried caravan's roof, on the oasis side"
+  }
+ },
+ "gear": [
+  {
+   "gear": "glassKnife",
+   "at": "burnFloor",
+   "level": 18,
+   "why": "the catalog: 'Glass Desert: the Old Burn' (Eleven Altars: knapped where the first of them burned)"
+  },
+  {
+   "gear": "astrolabeBangle",
+   "at": "oasisBack",
+   "level": 18,
+   "why": "the catalog: 'Glass Desert: the dry oasis'"
+  }
+ ],
+ "pieces": [
+  {
+   "item": "sunGlass",
+   "at": "glass-camp-1",
+   "level": 18,
+   "why": "the one piece that waits for this land at its first level, on the camp altar nearest the start (as Mirrormere's Pearls; a proposal)"
+  },
+  {
+   "item": "glassThorns",
+   "at": "fields",
+   "level": 18,
+   "why": "glass thorns in the glass fields (a proposal)"
+  },
+  {
+   "item": "anAstrolabe",
+   "at": "townSquare",
+   "level": 19,
+   "why": "in the caravan town's square (a proposal)"
+  },
+  {
+   "item": "glassFlask",
+   "at": "buried",
+   "level": 19,
+   "why": "with the buried caravan (Eleven Altars' lore to find: a caravan's water list; a proposal)"
+  },
+  {
+   "item": "desertFlowers",
+   "at": "oasisSide",
+   "level": 19,
+   "why": "at the dry oasis (a proposal)"
+  }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): Eleven Altars' five landmarks of the Glass Desert (docs/lore/3-places.md), their lines in its lore's own words where it has them. 'r': how near counts as reaching it (metres).",
+  "list": [
+   {
+    "at": "town",
+    "name": "The caravan town",
+    "r": 34,
+    "say": "The caravan town: a ruin. A strange light stands in its windows. Caravans stopped coming when the well dried."
+   },
+   {
+    "at": "oasis",
+    "name": "The dry oasis",
+    "r": 22,
+    "say": "The dry oasis. The altar kept it; when it guttered the well dried. The great altar stands on a dais of fused glass."
+   },
+   {
+    "at": "fields",
+    "name": "The glass fields",
+    "r": 40,
+    "say": "The glass fields. Long dunes turned to glass, ringing in the wind."
+   },
+   {
+    "at": "burn",
+    "name": "The Old Burn",
+    "r": 50,
+    "say": "The Old Burn: a crater of black glass, the first war's scar. Here the First Coven burned the first of the Gnaw."
+   },
+   {
+    "at": "buried",
+    "name": "The buried caravan",
+    "r": 22,
+    "say": "The buried caravan: a roof and little else above the sand."
+   }
+  ]
+ },
+ "lines": {
+  "_about": "Said once.",
+  "oasisNear": "The dry oasis ahead: the great altar on its dais of fused glass, and a table with two hourglasses.",
+  "fieldsRing": "The glass rings as the wind crosses it."
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL, as Mirrormere's): the next land in the level plan is the Heartisle (level 20). On Eleven Altars' map of Aethermoor its middle (atlas 2356, 1252) lies 1080 px west and 768 px north of the Glass Desert's (3436, 2020), a bearing of 305 degrees from north. So once the great altar is lit the sandstorm eases that way. 'bearing': degrees from north, clockwise, seen from the great altar; 'half': degrees either side; 'leaveAt': metres past the wind's line where going out ends the land (the end card); 'calm', 'before', 'after': the plants round there, as Home Isle's.",
+  "bearing": 305,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=19 on the page address, or the test panel): which carried pieces the quickly set altar gets, and at which camp altar.",
+  "19": {
+   "at": "glass-camp-1",
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "sunGlass"
+   ]
+  }
+ }
+}

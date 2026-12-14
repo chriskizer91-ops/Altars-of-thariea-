@@ -1,0 +1,306 @@
+{
+ "_about": "The Red Mesas, step 3 (Dec 14, 2026): the lessons on the Red Mesas, written the way Mirrormere's are (game/mirrormere/mere_lessons.json). Christopher (Dec 10, for Home Isle; it rules every land): 'I do think the game should walk a player through with instructions, at least the first time you encounter a new mechanic or a new part of the game.' Run by game/mesas/mesas_lessons.js (Mirrormere's runner, game/mirrormere/mere_lessons.js, itself, which uses Home Isle's own runner (game/home-isle/isle_lessons.js, not changed): the same card, ring, marker, Skip, one at a time, shown once and saved, and Gear's 'How to play'. Every word can be changed here without touching code. HOW IT IS WRITTEN: each lesson is written as Home Isle's are (read the '_about' of game/home-isle/lessons.json: trigger, needs, doneIf, oldSave, and each step's say, keys, point, point2, where, travel, when, done, back). Two kinds: (1) 'from': a Home Isle lesson brought across: its id, title and every word come from Home Isle's lessons.json itself, unchanged, when the page is built; only what starts it here may differ ('trigger', 'needs', 'doneIf', 'oldSave'), 'only' (which of its steps are used here, counted from 0), 'stepsOver' (a step's 'where' or 'point', never its words) and 'words' (a step whose sentence had to change for this land: listed in docs/mirrormere/step-3c/lessons.md as NEW, a PROPOSAL). A player who did a Home Isle lesson is not taught it again here, because it keeps Home Isle's id. (2) the Red Mesas' own lessons (ids starting 'mesas:'): every sentence in them is NEW, a PROPOSAL, except where '_words' says it is Home Isle's. MIRRORMERE'S OWN EXTRAS: 'under': true lets the lesson show while a witch is under the water (every other lesson waits until she is back up, so a card never costs her her dive; under-water steps never ask for Got it). 'cut': true lets the lesson come before the one showing (that one comes back after). 'known': a Home Isle lesson that already teaches it (done there means done here). A step's 'skipIf': passed over when this is true ('done:<lesson>' or 'st:<something true>'). {todo} is what the great altar still asks for; {other} is the witch you are not playing; {places} and {candles} what lighting the great altar gives. 'trigger' may hold several, split by '|'.",
+ "lessons": [
+  {
+   "from": "move"
+  },
+  {
+   "from": "jump"
+  },
+  {
+   "from": "dash"
+  },
+  {
+   "from": "swap"
+  },
+  {
+   "id": "mesas:arrive",
+   "title": "Your altar came with you",
+   "trigger": "after:swap",
+   "doneIf": "st:turquoiseSet",
+   "oldSave": "st:anyMesasSet",
+   "_words": "step 0 is new (it replaces the page's opening line); steps 1, 6, 7 are Home Isle's (the altar lesson); steps 2, 3, 5 are Home Isle's (the basket lesson); step 4 is the basket lesson's sentence with the Turquoise in it (new)",
+   "steps": [
+    {
+     "say": "Your altar came with you: a camp altar sleeps in the ground near where Noi landed, walk to the marker.",
+     "keys": "Your altar came with you: a camp altar sleeps in the ground near where Noi landed, walk to the marker with W, A, S and D.",
+     "point": "w:camp1",
+     "travel": true,
+     "done": "st:atCamp|st:anyRaised"
+    },
+    {
+     "say": "Tap Raise the camp altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:campRaised|st:turquoiseHeld",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Gear.",
+     "point": "#bGear",
+     "done": "st:gearOpen|st:altarViewOpen|st:turquoisePlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Your altar.",
+     "point": "#gearView .gr-alt",
+     "done": "st:altarViewOpen|st:turquoisePlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap the Turquoise to put it on your altar (if the altar is full, take a piece off first).",
+     "point": "#gv [data-id=turquoise]",
+     "done": "st:turquoisePlanned",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Back, then close Gear with the cross.",
+     "point": "#gv [data-v=back]|#gearView .gr-x",
+     "done": "st:playScreen",
+     "skipIf": "done:basket"
+    },
+    {
+     "say": "Tap Set my altar.",
+     "point": "#gAct",
+     "where": "atCamp",
+     "done": "st:setting|st:turquoiseSet",
+     "skipIf": "done:altar"
+    },
+    {
+     "say": "Tap Done.",
+     "point": "#gb [data-a=done]",
+     "done": "st:notSetting",
+     "skipIf": "done:altar"
+    }
+   ]
+  },
+  {
+   "from": "learning",
+   "trigger": "after:mesas:arrive",
+   "needs": "mesas:arrive",
+   "oldSave": "st:anyMesasSet",
+   "words": {
+    "1": {
+     "say": "Finding places, raising camp altars and solving rites fill this bar with XP."
+    }
+   }
+  },
+  {
+   "from": "chooser",
+   "oldSave": "cast:any"
+  },
+  {
+   "from": "take",
+   "trigger": "st:nearFindLand",
+   "oldSave": "st:anyFindTaken"
+  },
+  {
+   "from": "wear",
+   "stepsOver": {
+    "1": {
+     "point": "#gearView [data-act=slot][data-slot={slot}]|#gearView [data-act=slot]"
+    },
+    "2": {
+     "point": "#gearView [data-act=wear]|#gearView [data-act=pick][data-id={gear}]|#gearView [data-act=pick]"
+    }
+   }
+  },
+  {
+   "from": "rest",
+   "needs": "learning"
+  },
+  {
+   "from": "passive",
+   "stepsOver": {
+    "0": {
+     "where": "passiveListed"
+    }
+   }
+  },
+  {
+   "from": "weave",
+   "stepsOver": {
+    "0": {
+     "where": "weaveShown"
+    }
+   }
+  },
+  {
+   "from": "learned"
+  },
+  {
+   "from": "level",
+   "oldSave": "level17"
+  },
+  {
+   "id": "mesas:barStop",
+   "title": "The bar stops",
+   "trigger": "ev:barStop",
+   "oldSave": "level17",
+   "_words": "new: Home Isle's barStop sentence with the Red Mesas' level and rite",
+   "steps": [
+    {
+     "say": "On the Red Mesas the bar stops at level 17: light the great altar to grow, and it asks for the Rite of Echoes.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "mesas:wind",
+   "title": "The wind at the edge",
+   "trigger": "ev:windEdge",
+   "oldSave": "st:greatLit",
+   "_words": "new: Home Isle's wind sentence with the canyon walls (the page's own line is 'A strong wind off the canyon walls pushes you back.')",
+   "steps": [
+    {
+     "say": "A strong wind off the canyon walls holds the witches on the mesas until the great altar is lit.",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "from": "fell",
+   "stepsOver": {
+    "0": {
+     "where": "fallingFar"
+    }
+   }
+  },
+  {
+   "id": "mesas:dwelling",
+   "title": "Up in the canyon wall",
+   "trigger": "st:underDwelling",
+   "doneIf": "st:anyDwellingFound",
+   "oldSave": "st:anyDwellingFound",
+   "_words": "new",
+   "steps": [
+    {
+     "say": "A cliff dwelling stands up in the canyon wall: Moonleap and glide up to it, and it counts as found once she is up there.",
+     "point": "w:dwelling",
+     "done": "ok|st:anyDwellingFound"
+    }
+   ]
+  },
+  {
+   "from": "great",
+   "only": [
+    0
+   ],
+   "oldSave": "told:great"
+  },
+  {
+   "id": "mesas:stillToDo",
+   "title": "What the great altar asks",
+   "trigger": "ev:greatStand",
+   "doneIf": "st:greatCanLight",
+   "oldSave": "told:great",
+   "_words": "step 0 is Mirrormere's; step 1 is new",
+   "steps": [
+    {
+     "say": "Its words name what is still to do here: {todo}. Then come back and light it.",
+     "done": "ok"
+    },
+    {
+     "say": "The Rite of Echoes waits at the three singing stones on the temple mesa's rim.",
+     "point": "w:stones",
+     "done": "ok",
+     "skipIf": "st:riteDone"
+    }
+   ]
+  },
+  {
+   "from": "rite:lanternSight",
+   "trigger": "after:mesas:stillToDo|ev:pick:lanternSight",
+   "needs": "chooser",
+   "oldSave": "cast:lanternSight"
+  },
+  {
+   "id": "mesas:stones",
+   "title": "The singing stones",
+   "trigger": "ev:stonesPrompt",
+   "doneIf": "st:riteDone",
+   "oldSave": "rite:echoes",
+   "_words": "step 1 is Home Isle's (the end of its rite lesson's sentence); step 0 is new",
+   "steps": [
+    {
+     "say": "In this rite you sing: tap the stones for three notes, then listen for the canyon's answer.",
+     "done": "ok|ev:riteBegin"
+    },
+    {
+     "say": "Tap Begin the rite.",
+     "point": "#gAct",
+     "where": "nearStones",
+     "done": "ev:riteBegin"
+    }
+   ]
+  },
+  {
+   "id": "mesas:stonesong",
+   "title": "Stonesong",
+   "trigger": "ev:rite:echoes",
+   "oldSave": "cast:stonesong",
+   "_words": "step 0 follows Home Isle's rite spell lessons ('Moonstep is yours: pick it beside Cast.'); steps 1 and 2 are new",
+   "steps": [
+    {
+     "say": "Stonesong is yours: pick it beside Cast.",
+     "point": "#spellList [data-sp=stonesong]|#bSpell",
+     "done": "st:inHand:stonesong|ev:stonesongCast"
+    },
+    {
+     "say": "Walk up to a wall of rock, face it, and tap Cast: ledges step out of the stone.",
+     "point": "#bCast",
+     "done": "ev:stonesongCast"
+    },
+    {
+     "say": "Jump from ledge to ledge to climb; after 40 seconds they sink back into the rock.",
+     "point": "#bJump",
+     "done": "ok|ev:stonesongStood|ev:stonesongEnd"
+    }
+   ]
+  },
+  {
+   "id": "mesas:noWall",
+   "title": "Stonesong needs rock",
+   "trigger": "ev:stonesongNoWall",
+   "cut": true,
+   "oldSave": "cast:stonesong",
+   "steps": [
+    {
+     "say": "Stonesong sings to rock: stand close to a cliff, face it, and cast again.",
+     "done": "ok|ev:stonesongCast"
+    }
+   ]
+  },
+  {
+   "id": "mesas:greatLit",
+   "title": "The great altar lit",
+   "trigger": "ev:greatLit",
+   "oldSave": "st:greatLit",
+   "_words": "step 0 is Home Isle's first sentence without its second half; step 1 is new, from the page's own line 'The wind eases on the canyon walls to the south-west, toward the Glass Desert.'",
+   "steps": [
+    {
+     "say": "Your altar has grown to {places} places and {candles} candles.",
+     "done": "ok"
+    },
+    {
+     "say": "The wind has eased on the canyon walls to the south-west, toward the Glass Desert: that is the way on.",
+     "point": "w:wayOut",
+     "done": "ok"
+    }
+   ]
+  },
+  {
+   "id": "mesas:wayOut",
+   "title": "The way on",
+   "trigger": "ev:eased",
+   "oldSave": "st:leftOnce",
+   "steps": [
+    {
+     "say": "The wind has eased here: walk on past the canyon wall to leave the Red Mesas.",
+     "point": "w:wayOut",
+     "done": "ok|st:leftOnce"
+    }
+   ]
+  }
+ ]
+}

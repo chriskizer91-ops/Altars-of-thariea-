@@ -1,0 +1,139 @@
+{
+ "_about": "Northwood, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (Mirrormere's mere_finds.json, the same shape). Every spot is worked out from the places' data (north_layout.js placeSpots: the lodge, the town, the sawmill, the great altar, the perch, the Bare Crown's spot, the frozen waterfall, the charcoal clearings) and the land's height, never from a model. 'at': a camp altar's id or one of the named spots below. 'level': the level plan's level (docs/catalog/10-level-plan.csv: 10). The gear's spots are the catalog's own (docs/catalog/1-gear.csv 'Where found', from Eleven Altars' lore). No Northwood altar pieces: none has a model yet (north_tables.json).",
+ "spots": {
+  "_about": "How each named spot is found: charcoal: the middle of the charcoal clearing nearest the start (the catalog: 'Northwood: the charcoal clearing'; Eleven Altars' lore names one clearing, its place file has seven: the first a player comes to is the one chosen, a PROPOSAL); crown: the Bare Crown's spot in the ring of the oldest pines (north_layout.js P.crown).",
+  "charcoal": {
+   "from": "clearing",
+   "nearest": "start"
+  },
+  "crown": {
+   "from": "crown"
+  }
+ },
+ "gear": [
+  {
+   "gear": "wolfToothScythe",
+   "at": "charcoal",
+   "level": 10,
+   "why": "the catalog (1-gear.csv): 'Northwood: the charcoal clearing'"
+  },
+  {
+   "gear": "antlerBangle",
+   "at": "crown",
+   "level": 10,
+   "why": "the catalog: 'Northwood: dropped by the Bare Crown'. The Bare Crown is step 4; until then the bangle lies where it will fall, in the ring of the oldest pines (a PROPOSAL: step 4 should give it when the Crown falls instead)"
+  }
+ ],
+ "pieces": [],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): the landmarks Eleven Altars' lore names for Northwood (3-places.md: the logging town (ruin) and its sawmill, the hunting lodge, the charcoal clearings, the frozen waterfall) and Eldergrove (its great altar's grove). Their lines are plain descriptions in Eleven Altars' own words where it has them ('so tall the arch is lost in their crowns'; 'where the burners worked'), the rest a PROPOSAL. The ridge where the trees stop is the start, so it gives nothing. Each charcoal clearing counts once. Each charcoal clearing has its own name ('Charcoal clearing 1' to '7', numbered as north_layout.js finds them) so each counts once.",
+  "list": [
+   {
+    "at": "lodge",
+    "name": "The hunting lodge",
+    "r": 16,
+    "say": "The hunting lodge, a ruin in the middle of the wood."
+   },
+   {
+    "at": "town",
+    "name": "The logging town",
+    "r": 34,
+    "say": "The logging town, a ruin on the south edge of the wood."
+   },
+   {
+    "at": "sawmill",
+    "name": "The sawmill",
+    "r": 14,
+    "say": "The sawmill, roofless. Its last logs are still stacked beside it."
+   },
+   {
+    "at": "falls",
+    "name": "The frozen waterfall",
+    "r": 16,
+    "say": "The frozen waterfall. The ice has not moved in a long time."
+   },
+   {
+    "at": "great",
+    "name": "Eldergrove",
+    "r": 22,
+    "say": "Eldergrove: a ring of the oldest pines, so tall the arch is lost in their crowns."
+   },
+   {
+    "at": "clearing1",
+    "name": "Charcoal clearing 1",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   },
+   {
+    "at": "clearing2",
+    "name": "Charcoal clearing 2",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   },
+   {
+    "at": "clearing3",
+    "name": "Charcoal clearing 3",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   },
+   {
+    "at": "clearing4",
+    "name": "Charcoal clearing 4",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   },
+   {
+    "at": "clearing5",
+    "name": "Charcoal clearing 5",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   },
+   {
+    "at": "clearing6",
+    "name": "Charcoal clearing 6",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   },
+   {
+    "at": "clearing7",
+    "name": "Charcoal clearing 7",
+    "r": 15,
+    "say": "A charcoal clearing, where the burners worked."
+   }
+  ]
+ },
+ "lines": {
+  "_about": "Eleven Altars' own lines for Northwood, said once: Noi's, from its Grey Hat lore (6-grey-hat.md), when the Vigil first shows through the gap in the ring; and the dark (2-chapters.md: 'so thick that it is night at noon'; the line itself a PROPOSAL, a hint for the dark).",
+  "vigil": "That's the Vigil. Old saying: keep it. Never knew what it meant.",
+  "dark": "Night at noon under these pines. Keep your lights close."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=10 on the page address, or the test panel): which carried pieces the quickly set altar gets, and at which camp altar. Level 10 holds 12: Home Isle's eight and Mirrormere's four.",
+  "10": {
+   "at": "northwood-camp-1",
+   "pieces": [
+    "brassCrescents",
+    "galaxyPot",
+    "potionBottle",
+    "briarCrowns",
+    "splinteredShards",
+    "lilacBlossom",
+    "moonstones",
+    "basketOfYarn",
+    "pearls",
+    "waterLilies",
+    "lilyPadJar",
+    "heronSkull"
+   ]
+  }
+ },
+ "wayOut": {
+  "_about": "Where the way on lies (a PROPOSAL, Mirrormere's rule): the next land in the level plan is Harvest Downs (level 11). On Eleven Altars' map of Aethermoor (tools/regionkit/regions.json 'at') its middle (1900, 244) lies 720 px east and 432 px north of Northwood's (1180, 676), a bearing of 59 degrees from north. Once the great altar is lit the wind eases on the ridges that way. 'bearing': degrees from north, clockwise, seen from the great altar; 'half', 'leaveAt', 'calm', 'before', 'after': Mirrormere's.",
+  "bearing": 59,
+  "half": 25,
+  "leaveAt": 4,
+  "calm": 110,
+  "before": 0.6,
+  "after": -0.85
+ }
+}

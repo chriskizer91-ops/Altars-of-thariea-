@@ -41,6 +41,12 @@ if (!fs.existsSync(path.join(WORK, 'gen', 'meadow_tex.js'))) execFileSync('pytho
 const MTEX = path.join('/home/claude/work/mirrormere-1', 'gen', 'mere_tex.js');
 if (!fs.existsSync(MTEX)) execFileSync('python3', ['-I', path.join(HERE, 'make_tex.py'), MTEX], { stdio: 'inherit' });
 if (!fs.existsSync(path.join(LAND, 'mere_data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'cut_mirrormere.py')], { stdio: 'inherit' });
+// Altars (Mirrormere, step 4): the creatures session's models for Mirrormere's animals, its snarls, mirrorlings and the False
+// Moon. Their pictures are packed smaller once into the work folder (slim_creatures.py; the models are not changed); every
+// other land's creature files stay out of this page (as before: empty)
+const CGEN = '/home/claude/work/mirrormere-4/gen/creatures';
+if (!fs.existsSync(path.join(CGEN, 'common', 'deer.data.js'))) execFileSync('python3', ['-I', path.join(HERE, 'slim_creatures.py'), CGEN], { stdio: 'inherit' });
+const slimOf = (p) => { const m = p.split(path.sep).join('/').match(/creatures2\/(.*\.data\.js)$/); const q = m && path.join(CGEN, m[1]); return q && fs.existsSync(q) ? q : null; };
 
 // Altars (Mirrormere): the far land's reach (edges/farland.js makeMesh), from the options it is given
 const FARLAND_PATCHES = [['const [A, NR] = q, RMAX = 22000;', 'const [A, NR] = q, RMAX = o.rmax || 22000;      // Altars (Mirrormere): the reach may be given (one third: 22 km / 3)']];
@@ -80,7 +86,8 @@ const plugin = {
     b.onLoad({ filter: /[\\/]coven[\\/][^\\/]+\.js$/ }, (a) => (a.path.startsWith(path.join(WORK, 'coven')) ? { contents: patchPanel(path.basename(a.path), patchCoven(path.basename(a.path), mereCloth(path.basename(a.path), patchCloth(path.basename(a.path), fs.readFileSync(a.path, 'utf8'))))), loader: 'text' } : undefined));
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
-    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, () => stub('export default null;'));
+    b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: Mirrormere's own, slim)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4: the M7 creatures, Christopher's home-valley models and other lands' reuses of them, are not on Mirrormere: none of its animals is one)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; Mirrormere's own is chapter/mirrormere/farland_data.js)
   },
 };
@@ -97,4 +104,5 @@ fs.writeFileSync(OUT + '.new', html); fs.renameSync(OUT + '.new', OUT);
 const ins = Object.entries(r.metafile.outputs)[0][1].inputs, big = Object.entries(ins).sort((a, b) => b[1].bytesInOutput - a[1].bytesInOutput).slice(0, 16);
 const GEN = path.join('/home/claude/work/mirrormere-1', 'gen'); fs.mkdirSync(GEN, { recursive: true });
 fs.writeFileSync(path.join(GEN, 'bundle-parts.txt'), big.map(([k, v]) => (v.bytesInOutput / 1048576).toFixed(2) + ' MB  ' + k).join('\n') + '\n');
+fs.writeFileSync(path.join(GEN, 'bundle-parts-all.txt'), Object.entries(ins).sort((a, b) => b[1].bytesInOutput - a[1].bytesInOutput).map(([k, v]) => (v.bytesInOutput / 1048576).toFixed(3) + ' MB  ' + k).join('\n') + '\n');      // (step 4: every part, to keep the page under about 26 MB)
 console.log('built', OUT, (fs.statSync(OUT).size / 1e6).toFixed(1), 'MB');

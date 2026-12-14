@@ -39,6 +39,7 @@ import { candleGroup, tickCandles, setLit as candleLit } from '../shared/candles
 import * as A from '../shared/altar_rules.js';
 import { makeGrowthUI } from '../shared/growth_ui.js';
 import { BOSSES } from '../shared/boss_rules.js';
+import { Journey } from '../shared/journey.js';      // Altars (journey, Dec 14): leaving on Noi's ship carries the witches on to Mirrormere
 import { here, SPOTS, ALTAR_SPOTS, DRIFT_SPOTS, SITE_SPOTS } from './isle_layout.js';
 import FINDS from './finds.json';
 import { fixNormals } from './isle_marks.js';
@@ -474,15 +475,26 @@ export class IsleGrowth {
     d.style.cssText = 'position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(14,8,22,.82);font-family:var(--serif,Georgia,serif);color:#efe6f7;padding:16px';
     const row = (a, b) => `<tr><td style="text-align:left;padding:7px 4px;border-top:1px solid rgba(226,184,110,.18)">${a}</td><td style="text-align:right;padding:7px 4px;border-top:1px solid rgba(226,184,110,.18);color:#ffe0a0;font-weight:700">${b}</td></tr>`;
     d.innerHTML = `<div style="width:min(420px,100%);border-radius:18px;padding:18px 18px 14px;background:rgba(26,12,38,.97);border:1px solid rgba(240,201,122,.5);text-align:center">
-      <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">Home Isle</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">This is as far as the build goes.</div>
+      <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">Home Isle</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">${Journey.inGame() ? 'Noi\'s ship waits where the wind has eased.' : 'This is as far as the build goes.'}</div>
       <table style="width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums">${row('Level', s.level)}${row('Pieces found', `${pieces.filter(f => this.taken.has(f)).length} of ${pieces.length}`)}${row('Shrines kindled', `${P.marks.altars.filter(a => a.kindled).length} of ${P.marks.altars.length}`)}${row('Camp altars raised', `${raised} of ${this.sites.filter(o => o.kind === 'lesser').length}`)}${row('Time played', `${mins} min ${String(secs).padStart(2, '0')} s`)}</table>
-      <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:14px;min-height:50px">Back to the island</button></div>`;
+      <button class="gr-btn" id="gEndSail" style="width:100%;margin-top:14px;min-height:50px">Sail on to Mirrormere</button>
+      <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:8px;min-height:50px">Back to the island</button></div>`;
     document.body.appendChild(d); P.pause(); this.left = true; this.events.push({ t: P.S.t, what: 'left' }); this.save('left');
+    // Altars (journey, Dec 14): Noi's ship takes them on. What they carry (game/shared/journey.js): the rules save, the
+    // setting the Blight Wraith was beaten at (the cap for later gate bosses), the minutes played. In the whole game the
+    // next land opens; on this page alone a card says where the ship goes and the carried save waits for Mirrormere's page.
+    d.querySelector('#gEndSail').onclick = () => { this.events.push({ t: P.S.t, what: 'sail', to: 'mirrormere' }); Journey.leave('mirrormere', this.carried()); };      // (on this page alone the ship's card stands over this one; "Stay here" comes back to it)
     d.querySelector('#gEndBack').onclick = () => {
       d.remove(); const w = P.player(), k = (this.edge.r - 40) / Math.max(1, hypot(w.pos.x, w.pos.z));
       for (const v of [P.player(), P.ally()]) { v.pos.x = this.edge.x * (this.edge.r - 40) / this.edge.r + (v === w ? 0 : 2); v.pos.z = this.edge.z * (this.edge.r - 40) / this.edge.r; v.pos.y = P.world.h(v.pos.x, v.pos.z); v.vy = 0; }
       void k; this.leftAt = P.S.t; P.resume();
     };
+  }
+  // Altars (journey): what the witches carry on to the next land (game/shared/journey.js)
+  carried() {
+    let c = { rules: A.save(this.st), beaten: {}, lands: [], t: Math.round(this.played / 6) / 10, from: 'home-isle' };
+    if (this.bosses && this.bosses.wraith) c = Journey.beat(c, 'home-isle', this.bosses.wraith);
+    return c;
   }
   // ---------------------------------------------------------------- every frame
   watch() { if (this.gearOpen && !this.ui.gear.isOpen() && !this.ui.viewing) { this.gearOpen = false; this.p.resume(); } }

@@ -1,0 +1,454 @@
+{
+ "_about": "Mirrormere's fight targets (Dec 14, PROPOSALS for Christopher to change), Home Isle's kinds of target (docs/balance/home-isle-targets.json) for Mirrormere's fights: the random ones (snarls inland, mirrorlings at the shore) and Gate 1 (the heron's mirrorling, the otter's, then the False Moon, in a row, light carried over: won only if all three are). 'worst' is the two witches' light together at its lowest point in a fight they win, as % down (0 = untouched, 100 = both gone). Kits: A4 (arriving), L5 (the shortest way at level 5), L5best (everything, at level 5). The Crazy aim is bosses.json's crazyGrowth for land 2 (about a quarter of careful best-kit players win). Checked by: node tests/mirrormere/playtest.mjs --check",
+ "targets": [
+  {
+   "id": "snarls-safe-1",
+   "words": "Snarls (levels 4 and 5): the card-follower and the careful player always win; against one snarl they are at worst 2 to 20% down (Home Isle's band).",
+   "fights": [
+    "snarl1"
+   ],
+   "kits": [
+    "A4",
+    "L5"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "snarls-safe",
+   "words": "The same against two snarls: 10 to 35% down.",
+   "fights": [
+    "snarl2"
+   ],
+   "kits": [
+    "A4",
+    "L5"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    10,
+    35
+   ]
+  },
+  {
+   "id": "snarls-safe-3",
+   "words": "The same against three snarls: 20 to 50% down.",
+   "fights": [
+    "snarl3"
+   ],
+   "kits": [
+    "A4",
+    "L5"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    20,
+    50
+   ]
+  },
+  {
+   "id": "shore-safe",
+   "words": "A mirrorling at the shore (a heron's or an otter's): the card-follower and the careful player always win, at worst 5 to 30% down.",
+   "fights": [
+    "heron",
+    "otter"
+   ],
+   "kits": [
+    "A4",
+    "L5"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    5,
+    30
+   ]
+  },
+  {
+   "id": "shore-safe-2",
+   "words": "Two otters' mirrorlings (the hardest random fight): always won, at worst 15 to 55% down.",
+   "fights": [
+    "otter2"
+   ],
+   "kits": [
+    "A4",
+    "L5"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    15,
+    55
+   ]
+  },
+  {
+   "id": "random-best",
+   "words": "Every random fight with the best kit the lake gives: the card-follower and the careful player always win (no band: by then they are meant to be easy, the reward for exploring).",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "heron",
+    "otter",
+    "otter2"
+   ],
+   "kits": [
+    "L5best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.99
+  },
+  {
+   "id": "snarls-masher",
+   "words": "Snarls: the Blade masher wins too (blades are good against snarls on Mirrormere: Kore's blade is her strongest hit, the lore's 'cut with blades'; Home Isle's target that he pays more is dropped here).",
+   "fights": [
+    "snarl2",
+    "snarl3"
+   ],
+   "kits": [
+    "A4"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtLeast": 0.9
+  },
+  {
+   "id": "shore-random",
+   "words": "The random tapper sometimes loses to two otters' mirrorlings at level 4.",
+   "fights": [
+    "otter2"
+   ],
+   "kits": [
+    "A4"
+   ],
+   "testers": [
+    "random"
+   ],
+   "loseSometimes": 0.02
+  },
+  {
+   "id": "winnable",
+   "words": "No random fight is unwinnable on arrival: the careful player wins each at least half the time.",
+   "fights": [
+    "snarl1",
+    "snarl2",
+    "snarl3",
+    "heron",
+    "otter",
+    "otter2"
+   ],
+   "kits": [
+    "A4"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "easy-safe",
+   "words": "Gate 1 on Easy (all three fights in a row): the careful player always wins, at worst about 25 to 55% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    55
+   ]
+  },
+  {
+   "id": "easy-cards",
+   "words": "Gate 1 on Easy: the card-follower always wins, at worst about 25 to 65% down.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.99,
+   "worst": [
+    25,
+    65
+   ]
+  },
+  {
+   "id": "easy-careless",
+   "words": "Gate 1 on Easy: the player who never heals wins most of the time.",
+   "fights": [
+    "gate-easy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtLeast": 0.5
+  },
+  {
+   "id": "medium-safe",
+   "words": "Gate 1 on Medium: the card-follower and the careful player win at least 19 in 20, at worst about 45 to 70% down.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "cards",
+    "careful"
+   ],
+   "winAtLeast": 0.95,
+   "worst": [
+    45,
+    70
+   ]
+  },
+  {
+   "id": "medium-careless",
+   "words": "Gate 1 on Medium: the player who never heals mostly loses.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L5"
+   ],
+   "testers": [
+    "careless"
+   ],
+   "winAtMost": 0.4
+  },
+  {
+   "id": "medium-random",
+   "words": "Gate 1 on Medium: the random tapper wins less than about 1 in 4 with the typical kit.",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L5"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.25
+  },
+  {
+   "id": "medium-random-best",
+   "words": "(with the best kit, under about half: Io's menu on Mirrormere is mostly heals, so a random tap heals often)",
+   "fights": [
+    "gate-medium"
+   ],
+   "kits": [
+    "L5best"
+   ],
+   "testers": [
+    "random"
+   ],
+   "winAtMost": 0.5
+  },
+  {
+   "id": "hard-careful",
+   "words": "Gate 1 on Hard: the careful player wins at least about 2 in 3 with the typical kit.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L5"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.65
+  },
+  {
+   "id": "hard-careful-best",
+   "words": "(the same with the best kit: at least 4 in 5)",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L5best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.8
+  },
+  {
+   "id": "hard-cards",
+   "words": "Gate 1 on Hard: the card-follower wins only about a third to three quarters of the time.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L5"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtLeast": 0.3,
+   "winAtMost": 0.75
+  },
+  {
+   "id": "hard-careless",
+   "words": "Gate 1 on Hard: the player who never heals and the random tapper essentially never win.",
+   "fights": [
+    "gate-hard"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "careless",
+    "random"
+   ],
+   "winAtMost": 0.05
+  },
+  {
+   "id": "crazy-typical",
+   "words": "Gate 1 on Crazy, typical kit: the careful player wins only about 1 in 5 (10 to 30 in 100).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L5"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "winAtLeast": 0.1,
+   "winAtMost": 0.3
+  },
+  {
+   "id": "crazy-best",
+   "words": "Gate 1 on Crazy, best kit: noticeably more wins than with the typical kit, at least 10 in 100 more (exploring matters).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L5best"
+   ],
+   "testers": [
+    "careful"
+   ],
+   "moreThanKit": "L5",
+   "by": 0.1
+  },
+  {
+   "id": "crazy-cards",
+   "words": "Gate 1 on Crazy: the card-follower wins rarely (under about 1 in 3).",
+   "fights": [
+    "gate-crazy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "cards"
+   ],
+   "winAtMost": 0.3
+  },
+  {
+   "id": "gate-blade",
+   "words": "Gate 1, every setting: the Blade masher never wins (the False Moon's spokes and heart barely feel a blade).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "masher"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-onespell",
+   "words": "Gate 1, every setting: the one-spell player never wins (the rim and the heart barely feel her bolt).",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "oneSpell",
+    "runner"
+   ],
+   "winAtMost": 0.02
+  },
+  {
+   "id": "gate-long",
+   "words": "Gate 1, every setting: nobody wins its three fights in fewer than about 24 turns.",
+   "fights": [
+    "gate-easy",
+    "gate-medium",
+    "gate-hard",
+    "gate-crazy"
+   ],
+   "kits": [
+    "L5",
+    "L5best"
+   ],
+   "testers": [
+    "cards",
+    "masher",
+    "oneSpell",
+    "careless",
+    "careful",
+    "random",
+    "runner"
+   ],
+   "minTurns": 24
+  }
+ ]
+}

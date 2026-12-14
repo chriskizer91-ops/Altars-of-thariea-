@@ -1,0 +1,116 @@
+{
+ "_about": "The Heartisle, step 3 (Dec 14, 2026): where things are found and which places give XP, in one small table that is easy to change (as Mirrormere's mere_finds.json). Every spot is worked out from the places' data (heart_layout.js placeSpots: the keep's gate, its towers' feet, the hall of hats and veils, the great hall, the keep tower, the stair, the room under the keep, the shore and the drowned causeway) and the land's height, never from a model. 'at': a camp altar's id (the piece waits on it and is given when it is raised) or one of the named spots below. 'level': the level plan's level (docs/catalog/10-level-plan.csv: 20). The gear's spots are the catalog's own (docs/catalog/1-gear.csv: 'the Heartisle: the hall of hats and veils', 'the Heartisle: the root under the keep'); the two altar pieces have no spot in the catalog or Eleven Altars, so theirs are PROPOSALS.",
+ "spots": {
+  "_about": "How each named spot is found (heart_layout.js placeSpots, world metres; x east, z south). from: a place's name; dx, dz: metres from it; room: on the floor of the room under the keep (only reached by the stair).",
+  "statueHallMid": {
+   "from": "statueHall",
+   "dx": 0,
+   "dz": 0
+  },
+  "roomRoot": {
+   "from": "room",
+   "dx": 2.4,
+   "dz": 1.2,
+   "room": true
+  },
+  "towerFoot0": {
+   "from": "tower0",
+   "dx": 5,
+   "dz": 0
+  },
+  "hallSouth": {
+   "from": "hall",
+   "dx": 0,
+   "dz": 12
+  }
+ },
+ "gear": [
+  {
+   "gear": "firstCrescent",
+   "at": "statueHallMid",
+   "level": 20,
+   "why": "the catalog (1-gear.csv) and Eleven Altars (blades/catalog.js): 'the Heartisle: the hall of hats and veils'"
+  },
+  {
+   "gear": "hollowScythe",
+   "at": "roomRoot",
+   "level": 20,
+   "why": "the catalog (1-gear.csv) and Eleven Altars (blades/catalog.js): 'the Heartisle: the root under the keep'; it lies by the great root in the room under the keep"
+  }
+ ],
+ "pieces": [
+  {
+   "item": "tenPointedStar",
+   "at": "heartisle-camp-1",
+   "level": 20,
+   "why": "the land's named altar piece (it teaches Half-Hour) waits on the camp altar nearest the start, as each land's first piece does (a proposal)"
+  },
+  {
+   "item": "tenWickCandle",
+   "at": "towerFoot0",
+   "level": 20,
+   "why": "at the foot of the first tower (k 0, facing Frostcrown), where the Rite of Ten Roots is worked; the catalog gives it no spot (a proposal). The catalog's 'Watcher's Hat: the first tower' is set aside"
+  }
+ ],
+ "places": {
+  "_about": "The places that give XP the first time they are reached (xp.json findPlace, 20): Eleven Altars' own landmarks of the Heartisle (docs/lore/3-places.md: Hearthstone Keep; the ten towers; the causeway (drowned); the First Coven's hall of hats and veils; the root under the keep) with the great hall and the keep tower (its keep.js). 'say' is said once, in plain words (Eleven Altars has no chapter lines for the Heartisle yet; these are written here and can be changed).",
+  "list": [
+   {
+    "at": "causeway",
+    "name": "The drowned causeway",
+    "r": 12,
+    "say": "The drowned causeway: an old road under a hand of sea, running out from the island."
+   },
+   {
+    "at": "gateOut",
+    "name": "The gate of Hearthstone Keep",
+    "r": 12,
+    "say": "Hearthstone Keep. A ring wall with ten towers, and the gate standing open."
+   },
+   {
+    "at": "statueHall",
+    "name": "The hall of hats and veils",
+    "r": 14,
+    "say": "The hall of hats and veils: the First Coven in stone, hooded and veiled, every face hidden."
+   },
+   {
+    "at": "hall",
+    "name": "The great hall",
+    "r": 16,
+    "say": "The great hall, and in it the greatest altar: ten arches, one toward each land."
+   },
+   {
+    "at": "keepTower",
+    "name": "The keep tower",
+    "r": 12,
+    "say": "The keep tower, the tallest stone on the island."
+   },
+   {
+    "at": "tower5",
+    "name": "The ten towers",
+    "r": 16,
+    "say": "One of the ten towers. Each looks out over the sea toward one of the great altars."
+   },
+   {
+    "at": "room",
+    "name": "The root under the keep",
+    "r": 6,
+    "room": true,
+    "say": "The room under the keep. The island's great root comes down through the stone."
+   }
+  ]
+ },
+ "lines": {
+  "_about": "Lines said once (written here: Eleven Altars has no chapter lines for the Heartisle).",
+  "keepNear": "Hearthstone Keep stands on the high ground ahead: the First Coven's seat, and the eleventh altar inside it.",
+  "stairDown": "A stair goes down under the great hall.",
+  "tip": "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing."
+ },
+ "testPlan": {
+  "_about": "Only for testing (?level=20 or the test panel): which carried pieces the quickly set altar gets, and at which camp altar. Level 20 holds 22.",
+  "20": {
+   "at": "heartisle-camp-1",
+   "pieces": []
+  }
+ }
+}
