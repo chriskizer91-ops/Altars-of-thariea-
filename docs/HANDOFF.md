@@ -9,7 +9,7 @@
 > **stage B** (casting in the world, Moonstep on the lake, the Rite of the Still Mere at the standing stones, Reedbreath
 > and the dive to the drowned village, a view under the water). `build/mirrormere.html` (20.4 MB), `game/mirrormere/`,
 > `tools/mirrormere/`, `tests/mirrormere/`; reports, sheets and the coordinator's checks in `docs/mirrormere/step-1/`,
-> `step-2/`, `look-1/`, `look-2/`, `look-3/`, `step-3a/`, `step-3b/`. Home Isle's page changed once, for the Talk camera
+> `step-2/`, `look-1/`, `look-2/`, `look-3/`, `step-3a/`, `step-3b/`, `look-4/`. Home Isle's page changed once, for the Talk camera
 > on an upright phone (its fingerprint now starts 131a4096444d08f4).
 > **His standing words, Dec 12:** "our main focus is that it runs smoothly and looks great on the laptop" (Laptop
 > first in every check, measure and picture), and, on passes that make something look better, "Always do that going
@@ -17,10 +17,11 @@
 > "It looks good on the laptop and the phone lets continue".
 > **Watch for:** the server behind a session restarts without warning and stops a running helper (four times so far);
 > its files survive and it can be resumed by a message to its id, so helpers must keep NOTES.md after every step.
-> **In hand (Dec 13 night):** look pass 4, the lake bed under the water (light on the bed, weed and stones, the Laptop
-> chooser's height, a shorter first-cast line); its helper's notes are in `/home/claude/work/mirrormere-look4/NOTES.md`
-> and its report will be `docs/mirrormere/look-4/REPORT.md`. **Then:** step 3 stage C (the lessons; the events to hang
-> them on are listed in `docs/mirrormere/step-3b/REPORT.md`), step 4 (creatures and fights; revisit the 200 XP bar),
+> **Look pass 4 (Dec 13 night), built and checked:** the lake bed under the water has moving light, lake weed and
+> stones; the Laptop chooser shows every spell; a shorter first-cast line (`docs/mirrormere/look-4/`). Known and left:
+> she walks through the bed's stones, and the weed vanishes in one frame when a shallow dive ends.
+> **In hand:** step 3 stage C, the lessons (an Opus 5.5 helper; its notes are in
+> `/home/claude/work/mirrormere-3c/NOTES.md`; its report will be `docs/mirrormere/step-3c/REPORT.md`). **Then:** step 4 (creatures and fights; revisit the 200 XP bar),
 > step 5 (one game across two lands). **Waiting on him:** the three questions at the end of stage B's report (should
 > Moonstep bear Kore too; Crescent Cut in the chooser or only in fights; should the great altar's dais show from under
 > the water), whether he wants fish in the drowned village (new models), four pictures for the Pearls, Water lilies,
