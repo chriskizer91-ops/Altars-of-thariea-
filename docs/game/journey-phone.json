@@ -1,0 +1,587 @@
+{
+ "which": "phone",
+ "lands": [
+  {
+   "land": "home-isle",
+   "ready": 25.3,
+   "hash": "#go=home-isle",
+   "drawn": 4,
+   "arrived": {
+    "level": 1,
+    "xp": 0,
+    "by": null,
+    "pieces": 0,
+    "io": 0,
+    "kore": 0,
+    "beaten": null,
+    "lowest": null,
+    "lands": null,
+    "problems": [],
+    "greatLit": null
+   },
+   "finish": {
+    "quick": 3,
+    "forced": [
+     "wraith"
+    ],
+    "lit": true,
+    "missing": [
+     "level: the bar"
+    ],
+    "level": 4,
+    "xp": 420,
+    "bosses": null
+   },
+   "endCard": "Home Isle Noi's ship waits where the wind has eased. Level 4 Pieces found 9 of 11 Shrines kindled 3 of 11 Camp altars raised 2 of 8 Time played 0 min 04 s Sail on to Mirrormere Back to the island",
+   "errors": [],
+   "seconds": 41.9
+  },
+  {
+   "land": "mirrormere",
+   "ready": 16.8,
+   "hash": "#go=mirrormere&j=eyJydWxlcyI6eyJ2IjoyLCJ",
+   "drawn": 4,
+   "arrived": {
+    "level": 4,
+    "xp": 420,
+    "by": "journey",
+    "pieces": 9,
+    "io": 6,
+    "kore": 6,
+    "beaten": {},
+    "lowest": null,
+    "lands": [
+     "home-isle"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true
+    }
+   },
+   "finish": {
+    "quick": 3,
+    "forced": [],
+    "lit": true,
+    "missing": [],
+    "level": 6,
+    "xp": 620,
+    "bosses": {
+     "falseMoon": "medium"
+    }
+   },
+   "endCard": "Mirrormere Noi's ship waits where the wind has eased. Level 6 Pieces found 1 of 4 Places found 0 of 8 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to Bogmire Fen Back to the lake",
+   "errors": [],
+   "seconds": 34.6
+  },
+  {
+   "land": "bogmire",
+   "ready": 17.6,
+   "hash": "#go=bogmire&j=eyJiZWF0ZW4iOnsibWlycm9ybW",
+   "drawn": 4,
+   "arrived": {
+    "level": 6,
+    "xp": 620,
+    "by": "journey",
+    "pieces": 11,
+    "io": 8,
+    "kore": 8,
+    "beaten": {
+     "mirrormere": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true
+    }
+   },
+   "finish": {
+    "quick": 3,
+    "forced": [],
+    "lit": true,
+    "missing": [],
+    "level": 8,
+    "xp": 820,
+    "bosses": {
+     "choir": "medium"
+    }
+   },
+   "endCard": "Bogmire Fen Noi's ship waits where the fen's edge has eased. Level 8 Pieces found 1 of 2 Places found 0 of 7 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to the Heartwood Back to the fen",
+   "errors": [],
+   "seconds": 38.9
+  },
+  {
+   "land": "heartwood",
+   "ready": 18.9,
+   "hash": "#go=heartwood&j=eyJiZWF0ZW4iOnsibWlycm9y",
+   "drawn": 4,
+   "arrived": {
+    "level": 8,
+    "xp": 840,
+    "by": "journey",
+    "pieces": 14,
+    "io": 14,
+    "kore": 12,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    }
+   },
+   "finish": {
+    "quick": 2,
+    "forced": [
+     "knell"
+    ],
+    "lit": true,
+    "missing": [],
+    "level": 10,
+    "xp": 1040,
+    "bosses": {
+     "knell": "medium"
+    }
+   },
+   "endCard": "The Heartwood Noi's ship waits where the wall of trunks has eased. Level 10 Pieces found 1 of 1 Places found 1 of 10 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to Northwood Back to the wood",
+   "errors": [],
+   "seconds": 37.2
+  },
+  {
+   "land": "northwood",
+   "ready": 16.3,
+   "hash": "#go=northwood&j=eyJiZWF0ZW4iOnsibWlycm9y",
+   "drawn": 4,
+   "arrived": {
+    "level": 10,
+    "xp": 1040,
+    "by": "journey",
+    "pieces": 16,
+    "io": 16,
+    "kore": 14,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true
+    }
+   },
+   "finish": {
+    "quick": 1,
+    "forced": [
+     "bareCrown"
+    ],
+    "lit": true,
+    "missing": [],
+    "level": 11,
+    "xp": 1040,
+    "bosses": {
+     "bareCrown": "medium"
+    }
+   },
+   "endCard": "Northwood Noi's ship waits where the wind has eased. Level 11 Pieces found 0 of 0 Places found 0 of 12 Camp altars raised 0 of 7 Time played 0 min 04 s Sail on to Harvest Downs Back to the wood",
+   "errors": [],
+   "seconds": 40.3
+  },
+  {
+   "land": "harvest",
+   "ready": 18.8,
+   "hash": "#go=harvest&j=eyJiZWF0ZW4iOnsibWlycm9ybW",
+   "drawn": 4,
+   "arrived": {
+    "level": 11,
+    "xp": 1040,
+    "by": "journey",
+    "pieces": 16,
+    "io": 17,
+    "kore": 15,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium",
+     "northwood": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true
+    }
+   },
+   "finish": {
+    "quick": 3,
+    "forced": [],
+    "lit": true,
+    "missing": [],
+    "level": 13,
+    "xp": 1230,
+    "bosses": {
+     "gleaner": "medium"
+    }
+   },
+   "endCard": "Harvest Downs Noi's ship waits where the wind has eased. Level 13 Pieces found 1 of 4 Places found 0 of 8 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to the Stormwall Back to the downs",
+   "errors": [],
+   "seconds": 36.6
+  },
+  {
+   "land": "stormwall",
+   "ready": 18.2,
+   "hash": "#go=stormwall&j=eyJiZWF0ZW4iOnsibWlycm9y",
+   "drawn": 4,
+   "arrived": {
+    "level": 13,
+    "xp": 1240,
+    "by": "journey",
+    "pieces": 20,
+    "io": 20,
+    "kore": 17,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium",
+     "northwood": "medium",
+     "harvest": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true
+    }
+   },
+   "finish": {
+    "quick": 1,
+    "forced": [
+     "rite",
+     "wrecklight"
+    ],
+    "lit": true,
+    "missing": [],
+    "level": 15,
+    "xp": 1430,
+    "bosses": {
+     "wrecklight": "medium"
+    }
+   },
+   "endCard": "The Stormwall Noi's ship waits where the wind has eased. Level 15 Pieces found 1 of 5 Places found 0 of 10 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to Frostcrown Peaks Back to the coast",
+   "errors": [],
+   "seconds": 34.6
+  },
+  {
+   "land": "frostcrown",
+   "ready": 19.0,
+   "hash": "#go=frostcrown&j=eyJiZWF0ZW4iOnsibWlycm9",
+   "drawn": 4,
+   "arrived": {
+    "level": 15,
+    "xp": 1430,
+    "by": "journey",
+    "pieces": 21,
+    "io": 24,
+    "kore": 21,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium",
+     "northwood": "medium",
+     "harvest": "medium",
+     "stormwall": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true,
+     "stormwall": true
+    }
+   },
+   "finish": {
+    "quick": 1,
+    "forced": [],
+    "lit": true,
+    "missing": [],
+    "level": 16,
+    "xp": 1430,
+    "bosses": {
+     "rimeOrrery": "medium"
+    }
+   },
+   "endCard": "Frostcrown Peaks Noi's ship waits below the snow line, every lamp lit. Level 16 Pieces found 0 of 5 Places found 0 of 7 Camp altars raised 0 of 7 Time played 0 min 04 s Sail on to the Red Mesas Back to the peaks",
+   "errors": [],
+   "seconds": 35.4
+  },
+  {
+   "land": "mesas",
+   "ready": 18.0,
+   "hash": "#go=mesas&j=eyJiZWF0ZW4iOnsibWlycm9ybWVy",
+   "drawn": 4,
+   "arrived": {
+    "level": 16,
+    "xp": 1430,
+    "by": "journey",
+    "pieces": 21,
+    "io": 25,
+    "kore": 22,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium",
+     "northwood": "medium",
+     "harvest": "medium",
+     "stormwall": "medium",
+     "frostcrown": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall",
+     "frostcrown"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true,
+     "stormwall": true,
+     "frostcrown": true
+    }
+   },
+   "finish": {
+    "quick": 2,
+    "forced": [
+     "thirdSun"
+    ],
+    "lit": true,
+    "missing": [],
+    "level": 18,
+    "xp": 1665,
+    "bosses": {
+     "thirdSun": "medium"
+    }
+   },
+   "endCard": "The Red Mesas Noi's ship waits where the wind has eased. Level 18 Pieces found 2 of 2 Places found 0 of 11 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to the Glass Desert Back to the mesas",
+   "errors": [],
+   "seconds": 33.1
+  },
+  {
+   "land": "glass",
+   "ready": 17.7,
+   "hash": "#go=glass&j=eyJiZWF0ZW4iOnsibWlycm9ybWVy",
+   "drawn": 4,
+   "arrived": {
+    "level": 18,
+    "xp": 1665,
+    "by": "journey",
+    "pieces": 23,
+    "io": 26,
+    "kore": 23,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium",
+     "northwood": "medium",
+     "harvest": "medium",
+     "stormwall": "medium",
+     "frostcrown": "medium",
+     "mesas": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall",
+     "frostcrown",
+     "mesas"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true,
+     "stormwall": true,
+     "frostcrown": true,
+     "mesas": true
+    }
+   },
+   "finish": {
+    "quick": 3,
+    "forced": [],
+    "lit": true,
+    "missing": [],
+    "level": 20,
+    "xp": 1825,
+    "bosses": {
+     "hourglass": "medium"
+    }
+   },
+   "endCard": "Glass Desert Noi's ship waits where the sandstorm has eased. Level 20 Pieces found 1 of 5 Places found 0 of 5 Camp altars raised 1 of 7 Time played 0 min 04 s Sail on to the Heartisle Back to the desert",
+   "errors": [],
+   "seconds": 33.5
+  },
+  {
+   "land": "heartisle",
+   "ready": 17.9,
+   "hash": "#go=heartisle&j=eyJiZWF0ZW4iOnsibWlycm9y",
+   "drawn": 4,
+   "arrived": {
+    "level": 20,
+    "xp": 1825,
+    "by": "journey",
+    "pieces": 24,
+    "io": 28,
+    "kore": 25,
+    "beaten": {
+     "mirrormere": "medium",
+     "bogmire": "medium",
+     "heartwood": "medium",
+     "northwood": "medium",
+     "harvest": "medium",
+     "stormwall": "medium",
+     "frostcrown": "medium",
+     "mesas": "medium",
+     "glass": "medium"
+    },
+    "lowest": "medium",
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest",
+     "stormwall",
+     "frostcrown",
+     "mesas",
+     "glass"
+    ],
+    "problems": [],
+    "greatLit": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true,
+     "northwood": true,
+     "harvest": true,
+     "stormwall": true,
+     "frostcrown": true,
+     "mesas": true,
+     "glass": true
+    }
+   },
+   "finish": {
+    "quick": 1,
+    "forced": [
+     "coldHeart"
+    ],
+    "lit": true,
+    "missing": [],
+    "level": 20,
+    "xp": 1825,
+    "bosses": {
+     "coldHeart": "medium"
+    }
+   },
+   "endingCards": [
+    "The eleventh altar The last altar is lit, and the star shows on the map. Level 20 Towers lit 10 of 10 The Cold Heart beaten on Medium Pieces found here 0 of 2 Camp altars raised 0 of 7 Time on the Heartisle 0 min 4 s The whole journey about 1 min Go on",
+    "From the airship's deck: ten great altars lit across the dark land, each sending a thread of light inward. The threads meet over the island. Noi lowers his spyglass and says nothing. Go on",
+    "The flight home Back on the Home Isle, the island's new watch. A little table, a candle, two figures from behind, looking up. Go on"
+   ],
+   "endCard": "Play againStay on the Heartisle",
+   "errors": [],
+   "seconds": 41.9,
+   "playAgain": [
+    "altarsOfThariea.game.at"
+   ],
+   "homeAgain": {
+    "level": 1,
+    "xp": 0,
+    "by": null
+   }
+  }
+ ],
+ "errors": [],
+ "start": {
+  "buttons": [
+   "Begin / Chapter I \u00b7 Home Isle",
+   "Chapters"
+  ],
+  "cleared": 0
+ },
+ "seconds": 437.8
+}
