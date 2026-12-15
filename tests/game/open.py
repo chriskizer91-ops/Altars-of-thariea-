@@ -17,7 +17,8 @@ with sync_playwright() as p:
     pg.goto('file://' + PAGE + '?preset=' + which, timeout=300000, wait_until='load')
     res['startLoad'] = round(time.time() - t0, 1)
     pg.wait_for_selector('#menu button', timeout=120000)
-    pg.screenshot(path=os.path.join(OUT, which + '-start.jpg'), type='jpeg', quality=80)
+    pg.screenshot(path=os.path.join(OUT, which + '-start.jpg'), type='jpeg', quality=80, timeout=180000)
+    print('start screen', round(time.time()-t0,1), flush=True)
     res['buttons'] = pg.eval_on_selector_all('#start button', 'bs => bs.map(b => b.innerText.replace(/\\n/g, " / "))')
     t1 = time.time()
     if '--click' in sys.argv and land == 'home-isle':
@@ -29,7 +30,7 @@ with sync_playwright() as p:
     res['title'] = pg.title(); res['hash'] = pg.evaluate('location.hash')
     res['inGame'] = pg.evaluate('!!(window.JOURNEY && window.JOURNEY.inGame())')
     time.sleep(2)
-    pg.screenshot(path=os.path.join(OUT, which + '-' + land + '-open.jpg'), type='jpeg', quality=80)
+    pg.screenshot(path=os.path.join(OUT, which + '-' + land + '-open.jpg'), type='jpeg', quality=80, timeout=240000)
     b.close()
 res['errors'] = errs; res['seconds'] = round(time.time() - t0, 1)
 print(json.dumps(res, indent=1))

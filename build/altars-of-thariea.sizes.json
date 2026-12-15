@@ -1,0 +1,64 @@
+{
+ "file": "build/altars-of-thariea.html",
+ "bytes": 99506719,
+ "pieces": 2066,
+ "piecesBytes": 101274252,
+ "eleven pages": 273877631,
+ "lands": {
+  "home-isle": {
+   "page": 19601649,
+   "rest": 2785189,
+   "gz64": 1102152
+  },
+  "mirrormere": {
+   "page": 25098107,
+   "rest": 3031833,
+   "gz64": 1299512
+  },
+  "bogmire": {
+   "page": 25893039,
+   "rest": 3070817,
+   "gz64": 1297268
+  },
+  "heartwood": {
+   "page": 26146105,
+   "rest": 3050304,
+   "gz64": 1298040
+  },
+  "northwood": {
+   "page": 26062750,
+   "rest": 2927687,
+   "gz64": 1244720
+  },
+  "harvest": {
+   "page": 24528276,
+   "rest": 2995437,
+   "gz64": 1279736
+  },
+  "stormwall": {
+   "page": 26057736,
+   "rest": 3066204,
+   "gz64": 1297376
+  },
+  "frostcrown": {
+   "page": 25808716,
+   "rest": 3010931,
+   "gz64": 1286656
+  },
+  "mesas": {
+   "page": 25556911,
+   "rest": 2997906,
+   "gz64": 1266256
+  },
+  "glass": {
+   "page": 22837409,
+   "rest": 2967883,
+   "gz64": 1259992
+  },
+  "heartisle": {
+   "page": 26286933,
+   "rest": 2989995,
+   "gz64": 1266996
+  }
+ }
+}
