@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T00:55:49.622Z",
+ "when": "2026-12-15T01:11:09.247Z",
  "pass": 50,
  "of": 50,
  "checks": [
@@ -105,7 +105,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 17
+    "ms": 28
    }
   },
   {
@@ -122,19 +122,19 @@
    "got": [
     {
      "closed": true,
-     "at": 288.24784
+     "at": 349.508116
     },
     {
      "closed": false,
-     "at": 312.49074
+     "at": 383.573031
     },
     {
      "closed": true,
-     "at": 435.15635
+     "at": 514.306573
     },
     {
      "closed": false,
-     "at": 440.376291
+     "at": 519.57282
     }
    ]
   },
@@ -219,7 +219,7 @@
        "generator": "Object3D.toJSON"
       },
       "object": {
-       "uuid": "71cd89b1-250a-4447-a6ab-d365a6c01471",
+       "uuid": "447159b7-6d16-452b-b07e-53a41fbadf80",
        "type": "Group",
        "name": "",
        "castShadow": false,
@@ -260,7 +260,7 @@
      "light": null
     },
     "state": "cut",
-    "t": 4.502773208778729,
+    "t": 5.7200476210757465,
     "cast": 0,
     "slamUp": 0
    }
@@ -295,13 +295,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.57,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.65,
+      "gauge": 0.62,
       "down": false
      }
     ],
@@ -580,13 +580,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.69,
+      "gauge": 0.51,
       "down": false
      }
     ],
@@ -777,9 +777,53 @@
      "gnaw",
      "flinch",
      "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "gnaw",
+     "flinch",
      "attack",
      "gnaw",
      "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "constrict",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
      "flinch",
      "flinch",
      "attack",
@@ -787,15 +831,40 @@
      "flinch",
      "flinch",
      "gnaw",
+     "gnaw",
      "flinch",
      "flinch",
      "flinch",
      "flinch",
      "flinch",
+     "constrict",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "gnaw",
      "flinch",
      "flinch",
      "flinch",
      "gnaw",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
      "flinch",
      "flinch",
      "flinch",
@@ -809,10 +878,8 @@
      "flinch",
      "flinch",
      "flinch",
-     "gnaw",
      "flinch",
      "flinch",
-     "gnaw",
      "flinch",
      "flinch",
      "flinch",
@@ -821,7 +888,21 @@
      "flinch",
      "flinch",
      "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
      "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
      "gnaw",
      "attack",
      "flinch",
@@ -841,27 +922,12 @@
      "gnaw",
      "flinch",
      "flinch",
+     "gnaw",
      "flinch",
      "flinch",
      "flinch",
      "attack",
      "flinch",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "attack",
-     "flinch",
-     "gnaw",
      "flinch",
      "flinch",
      "flinch",
@@ -872,78 +938,7 @@
      "flinch",
      "flinch",
      "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "constrict",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
      "gnaw",
-     "flinch",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "attack",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "constrict",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "attack",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "constrict",
      "flinch",
      "flinch",
      "door"
@@ -979,7 +974,7 @@
      "spokes",
      "heart"
     ],
-    "turns": 54
+    "turns": 52
    }
   },
   {
@@ -1045,7 +1040,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -1071,7 +1065,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -1097,7 +1090,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -1123,7 +1115,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [

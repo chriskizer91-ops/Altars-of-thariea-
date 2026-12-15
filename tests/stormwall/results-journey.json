@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T21:01:52.077Z",
+ "when": "2026-12-15T01:15:52.535Z",
  "checks": [
   {
    "name": "journey.js knows the Stormwall: Chapter VII, \"Cliffs of the Wrecklight\", levels 13 and 14, after Harvest Downs, before Frostcrown Peaks",
@@ -36,11 +36,11 @@
    "want": null
   },
   {
-   "name": "arriving from it under the Stormwall's tables: level 13, 1210 XP, Harvest Downs' great altar lit, nothing lost in loading",
+   "name": "arriving from it under the Stormwall's tables: level 13, 1230 XP, Harvest Downs' great altar lit, nothing lost in loading",
    "pass": true,
    "got": [
     13,
-    1210,
+    1230,
     []
    ],
    "want": [
@@ -75,7 +75,7 @@
    "name": "a save knows its trip (storm_trip.js): the same carried save gives the same fingerprint, another trip a different one",
    "pass": true,
    "got": [
-    "1vd4cb1.3190"
+    "g8rdev.3190"
    ],
    "want": "same, then different"
   },

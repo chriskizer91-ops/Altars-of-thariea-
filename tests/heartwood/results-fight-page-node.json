@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T00:38:36.009Z",
+ "when": "2026-12-15T01:11:19.606Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 34
+    "ms": 28
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1204.780475
+     "at": 1191.026127
     },
     {
      "closed": false,
-     "at": 1245.991451
+     "at": 1225.591597
     },
     {
      "closed": true,
-     "at": 1373.283521
+     "at": 1344.562441
     },
     {
      "closed": false,
-     "at": 1378.752853
+     "at": 1349.607295
     }
    ]
   },
@@ -118,7 +118,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 997,
+    "frames": 998,
     "taps": 7
    }
   },
@@ -226,6 +226,7 @@
       "kind": "snarls",
       "keys": [
        "snarlHeart",
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -244,15 +245,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 171
+    "near": 187
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 95,
-    "alone": 305
+    "both": 99,
+    "alone": 301
    }
   },
   {
@@ -266,6 +267,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart",
        "snarlHeart"
       ],
@@ -292,6 +294,7 @@
       "kind": "snarls",
       "keys": [
        "snarlHeart",
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -316,6 +319,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart",
        "snarlHeart"
       ],
@@ -471,13 +475,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.54,
+      "gauge": 0.6,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.61,
+      "gauge": 0.7,
       "down": false
      }
     ],
@@ -572,8 +576,8 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:375",
-    "0:280",
+    "0:368",
+    "0:273",
     "0:228",
     "0:152",
     "0:107"

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T00:18:56.093Z",
+ "when": "2026-12-15T01:12:18.338Z",
  "passed": 33,
  "failed": 0,
  "checks": [
@@ -127,8 +127,8 @@
    "name": "arrival: XP is the rules' own for level 10",
    "ok": true,
    "got": {
-    "xp": 1020,
-    "xpFor10": 1020
+    "xp": 1040,
+    "xpFor10": 1040
    }
   },
   {
@@ -152,7 +152,7 @@
     "xp": 20,
     "kept": 0,
     "level": 10,
-    "total": 1020
+    "total": 1040
    }
   },
   {

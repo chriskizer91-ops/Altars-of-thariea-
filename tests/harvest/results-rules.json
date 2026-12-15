@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T23:37:12.299Z",
+ "when": "2026-12-15T01:15:23.548Z",
  "passed": 50,
  "failed": 0,
  "checks": [
@@ -152,11 +152,11 @@
    ]
   },
   {
-   "name": "XP: level 11 at 1020, 12 at 1210; 13 lies past this land's table (only the great altar gives it; the Stormwall counts on)",
+   "name": "XP: level 11 at 1040, 12 at 1230; 13 lies past this land's table (only the great altar gives it; the Stormwall counts on)",
    "ok": true,
    "got": [
-    1020,
-    1210,
+    1040,
+    1230,
     "Infinity"
    ]
   },
@@ -165,7 +165,7 @@
    "ok": true,
    "got": {
     "level": 11,
-    "xp": 1020,
+    "xp": 1040,
     "problems": []
    }
   },
@@ -174,9 +174,9 @@
    "ok": true,
    "got": {
     "level": 11,
-    "from": 1020,
-    "to": 1210,
-    "have": 1020,
+    "from": 1040,
+    "to": 1230,
+    "have": 1040,
     "k": 0,
     "stopped": false,
     "toGo": 190,
@@ -190,9 +190,9 @@
     "level": 12,
     "b": {
      "level": 12,
-     "from": 1210,
+     "from": 1230,
      "to": null,
-     "have": 1210,
+     "have": 1230,
      "k": 1,
      "stopped": true,
      "toGo": 0,

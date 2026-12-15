@@ -1,131 +1,132 @@
 {
- "_about": "The Glass Desert, step 3 (Dec 14, 2026): its own numbers for growing, laid over the shared table game/shared/rules/levels.json when its page is built (tools/glass/rules_plugin.mjs), as Mirrormere's mere_levels.json is. The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': every level from 4 to 19 must have a bar for the shared rules to count XP (altar_rules.js xpFor), so the lands not built yet are filled in here with PLACEHOLDERS (see '_placeholders'): a level given by a great altar has no bar (0); a two-level land's second level is 200, Mirrormere's one bar. '19': the Glass Desert's own bar, level 18 to 19 (a PROPOSAL, '_glass'). 'barStop' 19: here the bar stops at 19 until the great altar at the dry oasis is lit. 'greatAltars.glass': what it asks (level 19: nineteen dark candle holders, Christopher's rule 'each level requires a candle'; the Rite of the Glass; 'hourglass': the great Gnaw, step 4: on since Dec 14, one switch, as Mirrormere's falseMoon) and what lighting it gives (level 20, the Heartisle's level). 'candleAuto': where the game stands candles for you at levels 18, 19 and 20 (clusters of 3, and of 2 where a 3 does not fit the count).",
- "land": "glass",
- "bars": {
-  "4": 0,
-  "5": 200,
-  "6": 0,
-  "7": 200,
-  "8": 0,
-  "9": 200,
-  "10": 0,
-  "11": 0,
-  "12": 200,
-  "13": 0,
-  "14": 200,
-  "15": 0,
-  "16": 0,
-  "17": 200,
-  "18": 0,
-  "19": 160,
-  "_placeholders": "Levels 4 and 5 are Mirrormere's own (mere_levels.json). Levels 6 to 17 belong to lands not built yet (Bogmire Fen to the Red Mesas); each land's builder sets its own. Here: 0 where a great altar gives the level (the level plan: 6, 8, 10, 11, 13, 15, 16, 18), 200 (Mirrormere's bar) for the second level of a two-level land (7, 9, 12, 14, 17). They only decide how much XP a player arriving here has (glass_arrive.json: xpFor(18) = 1620); they change nothing that happens in the desert. When the lands are put together, one table of bars must be agreed for the whole game.",
-  "_glass": "A PROPOSAL Christopher can overrule (Mirrormere's reasoning, Dec 13): before creatures the desert holds 235 XP (5 places at 20, 7 camp altars at 15, the Rite of the Glass 30); 160 is about two thirds of it, Home Isle's 'about two thirds of the places'. When step 4 brings the desert's creatures this bar should be looked at again, as Home Isle's and Mirrormere's were."
- },
- "barStop": 19,
- "greatAltars": {
-  "glass": {
-   "asks": {
-    "level": 19,
-    "rites": [
-     "glass"
+  "_about": "The Glass Desert, step 3 (Dec 14, 2026): its own numbers for growing, laid over the shared table game/shared/rules/levels.json when its page is built (tools/glass/rules_plugin.mjs), as Mirrormere's mere_levels.json is. The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': every level from 4 to 19 must have a bar for the shared rules to count XP (altar_rules.js xpFor), so the lands not built yet are filled in here with PLACEHOLDERS (see '_placeholders'): a level given by a great altar has no bar (0); a two-level land's second level is 200, Mirrormere's one bar. '19': the Glass Desert's own bar, level 18 to 19 (a PROPOSAL, '_glass'). 'barStop' 19: here the bar stops at 19 until the great altar at the dry oasis is lit. 'greatAltars.glass': what it asks (level 19: nineteen dark candle holders, Christopher's rule 'each level requires a candle'; the Rite of the Glass; 'hourglass': the great Gnaw, step 4: on since Dec 14, one switch, as Mirrormere's falseMoon) and what lighting it gives (level 20, the Heartisle's level). 'candleAuto': where the game stands candles for you at levels 18, 19 and 20 (clusters of 3, and of 2 where a 3 does not fit the count).",
+  "land": "glass",
+  "bars": {
+    "4": 0,
+    "5": 200,
+    "6": 0,
+    "7": 200,
+    "8": 0,
+    "9": 220,
+    "10": 0,
+    "11": 0,
+    "12": 190,
+    "13": 0,
+    "14": 200,
+    "15": 0,
+    "16": 0,
+    "17": 235,
+    "18": 0,
+    "19": 160,
+    "_placeholders": "Levels 4 and 5 are Mirrormere's own (mere_levels.json). Levels 6 to 17 belong to lands not built yet (Bogmire Fen to the Red Mesas); each land's builder sets its own. Here: 0 where a great altar gives the level (the level plan: 6, 8, 10, 11, 13, 15, 16, 18), 200 (Mirrormere's bar) for the second level of a two-level land (7, 9, 12, 14, 17). They only decide how much XP a player arriving here has (glass_arrive.json: xpFor(18) = 1620); they change nothing that happens in the desert. When the lands are put together, one table of bars must be agreed for the whole game.",
+    "_glass": "A PROPOSAL Christopher can overrule (Mirrormere's reasoning, Dec 13): before creatures the desert holds 235 XP (5 places at 20, 7 camp altars at 15, the Rite of the Glass 30); 160 is about two thirds of it, Home Isle's 'about two thirds of the places'. When step 4 brings the desert's creatures this bar should be looked at again, as Home Isle's and Mirrormere's were.",
+    "_game": "Dec 15: levels 4 to 19 set from the whole game's one table (tools/game/bars.json)."
+  },
+  "barStop": 19,
+  "greatAltars": {
+    "glass": {
+      "asks": {
+        "level": 19,
+        "rites": [
+          "glass"
+        ],
+        "shrines": [],
+        "hourglass": true,
+        "_rites": "The Rite of the Glass (Eleven Altars' lore: measure exactly nine minutes with a seven-minute and a four-minute glass), as Mirrormere's asks for the Rite of the Still Mere.",
+        "_hourglass": "Step 4 (Dec 14): the Hourglass, the desert's great Gnaw, must be cut loose first (one switch, as Mirrormere's falseMoon): on."
+      },
+      "holders": 19,
+      "gives": {
+        "level": 20
+      }
+    }
+  },
+  "candleAuto": {
+    "18": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "dripCandles"
+      ],
+      [
+        5,
+        "dripCandles"
+      ]
     ],
-    "shrines": [],
-    "hourglass": true,
-    "_rites": "The Rite of the Glass (Eleven Altars' lore: measure exactly nine minutes with a seven-minute and a four-minute glass), as Mirrormere's asks for the Rite of the Still Mere.",
-    "_hourglass": "Step 4 (Dec 14): the Hourglass, the desert's great Gnaw, must be cut loose first (one switch, as Mirrormere's falseMoon): on."
-   },
-   "holders": 19,
-   "gives": {
-    "level": 20
-   }
+    "19": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "dripCandles"
+      ],
+      [
+        5,
+        "candlePair"
+      ],
+      [
+        6,
+        "candlePair"
+      ]
+    ],
+    "20": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "dripCandles"
+      ],
+      [
+        5,
+        "dripCandles"
+      ],
+      [
+        6,
+        "candlePair"
+      ]
+    ]
   }
- },
- "candleAuto": {
-  "18": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "dripCandles"
-   ],
-   [
-    5,
-    "dripCandles"
-   ]
-  ],
-  "19": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "dripCandles"
-   ],
-   [
-    5,
-    "candlePair"
-   ],
-   [
-    6,
-    "candlePair"
-   ]
-  ],
-  "20": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "dripCandles"
-   ],
-   [
-    5,
-    "dripCandles"
-   ],
-   [
-    6,
-    "candlePair"
-   ]
-  ]
- }
 }

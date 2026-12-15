@@ -15,6 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { growthPlugin, REPO, RULES_DATA } from '../home-isle/growth_plugin.mjs';
+import { addEarlier } from '../game/earlier_tables.mjs';      // (Dec 15: a carried save keeps every earlier land's items)
 
 const LAND = path.join(REPO, 'game', 'northwood');
 export const EARLIER = [path.join(REPO, 'game', 'mirrormere', 'mere_tables.json')];
@@ -36,7 +37,7 @@ export function northTable(name) {
   const key = TABLES[name]; if (!key) return base;
   let out = { ...base };
   for (const f of [...EARLIER, path.join(LAND, 'north_tables.json')]) out = lay(out, out, read(f)[key] || {}, null);
-  return out;
+  return addEarlier(name, out, 'northwood');
 }
 export const NORTH_WORDS = [
   ['growth_ui.js', 'The bar stops at level ${s.level} on Home Isle: the great altar must be lit to grow. XP still teaches.', 'The bar stops at level ${s.level} in Northwood: the great altar must be lit to grow. XP still teaches.'],

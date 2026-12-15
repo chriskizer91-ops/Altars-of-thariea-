@@ -30,7 +30,7 @@ const near = () => g.lastNear && g.label(g.lastNear);
 
 // ---- arriving
 check('arrive: level 11, the rules\' XP, nothing wrong', g.st.level === 11 && g.st.xp === A.xpFor(11) && g.arriveProblems.length === 0, { level: g.st.level, xp: g.st.xp, problems: g.arriveProblems });
-{ const b = A.barOf(g.st); check('arrive: the bar is open to level 12 (190 XP to go)', !b.stopped && b.toGo === 190 && A.xpFor(12) === 1210, b); }
+{ const b = A.barOf(g.st); check('arrive: the bar is open to level 12 (190 XP to go)', !b.stopped && b.toGo === 190 && A.xpFor(12) === 1230, b); }
 check('arrive: the five great altars before are lit, and eight rites done', ['home', 'mirrormere', 'bogmire', 'heartwood', 'northwood'].every(k => g.st.great[k]) && (g.st.rites || []).length === 8, { great: g.st.great, rites: g.st.rites });
 const lesser = g.sites.filter(o => o.kind === 'lesser');
 check('seven camp altars and one great altar', lesser.length === 7 && g.sites.filter(o => o.kind === 'great').length === 1, { lesser: lesser.length });
@@ -155,10 +155,10 @@ check('saved under Harvest Downs\' own key', !!saved && key === 'altars-of-thari
   check('what the witches carry on to the Stormwall: the rules save at level 13', !!carried && carried.rules && carried.rules.level === 13, carried && { level: carried.rules && carried.rules.level, keys: Object.keys(carried) }); }
 
 { const AR = JSON.parse(fs.readFileSync(path.join(HERE, '..', '..', 'game', 'harvest', 'harvest_arrive.json'), 'utf8'));
-  const rules = { ...JSON.parse(JSON.stringify(AR.save)), xp: 900 };      // (a save carried from Northwood, counted by an earlier table: under 1020)
+  const rules = { ...JSON.parse(JSON.stringify(AR.save)), xp: 900 };      // (a save carried from Northwood, counted by an earlier table: under 1040 (Dec 15: one bar table for the game))
   const J = await playInNode({ saves: { 'altarsOfThariea.journey': { to: 'harvest', when: 1, carried: { rules, from: 'northwood', lands: ['home-isle', 'mirrormere', 'bogmire', 'heartwood'], t: 3600, beaten: { mirrormere: 'medium' }, lowest: 'medium' } } } }), j = J.growth;
   check('carried in from Northwood by the journey: used instead of the built arrival', j.arrived && j.arrived.by === 'journey' && j.st.level === 11, j.arrived);
-  check('carried XP under this land\'s count for level 11 is lifted to it (900 to 1020), the level kept', j.st.xp === 1020 && j.arrived.xpCarried === 900, { xp: j.st.xp, carried: j.arrived.xpCarried });
+  check('carried XP under this land\'s count for level 11 is lifted to it (900 to 1040), the level kept', j.st.xp === 1040 && j.arrived.xpCarried === 900, { xp: j.st.xp, carried: j.arrived.xpCarried });
   check('what travels on is kept: the lands done, the time, the settings beaten at', j.journey.lands.includes('heartwood') && j.journey.t === 3600 && j.journey.beaten.mirrormere === 'medium' && j.journey.lowest === 'medium', j.journey); }
 
 // ---- the lessons: the list, and every condition it names answers

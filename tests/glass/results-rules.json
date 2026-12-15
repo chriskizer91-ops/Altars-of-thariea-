@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T20:43:55.562Z",
+ "when": "2026-12-15T01:09:40.186Z",
  "pass": 58,
  "of": 58,
  "checks": [
@@ -19,8 +19,8 @@
    "name": "every bar from 2 to 19 is set, so XP for 18 and 19 is finite",
    "pass": true,
    "got": [
-    1620,
-    1780,
+    1665,
+    1825,
     null
    ],
    "want": "finite, finite, Infinity"
@@ -227,13 +227,13 @@
    "got": [
     [],
     18,
-    1620,
+    1665,
     160
    ],
    "want": [
     [],
     18,
-    1620,
+    1665,
     160
    ]
   },
@@ -286,9 +286,9 @@
     ],
     {
      "level": 19,
-     "from": 1780,
+     "from": 1825,
      "to": null,
-     "have": 1780,
+     "have": 1825,
      "k": 1,
      "stopped": true,
      "toGo": 0,
@@ -302,11 +302,11 @@
    "pass": true,
    "got": [
     19,
-    1780
+    1825
    ],
    "want": [
     19,
-    1780
+    1825
    ]
   },
   {
@@ -609,7 +609,7 @@
   {
    "name": "a trip has a fingerprint (glass_trip.js): the same carried save the same, another trip another",
    "pass": true,
-   "got": "3irzey.1928",
+   "got": "1kvvmi3.1928",
    "want": "stable"
   },
   {

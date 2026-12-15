@@ -145,6 +145,9 @@ export class HeartGrowth {
     if (!this.journey.lowest) delete this.journey.lowest;
     this.trip = carried ? tripOf(carried) : null;
     this.events.push({ t: 0, what: 'arrived', level: this.st.level, xp: this.st.xp, by });
+    // Altars (Dec 15, Frostcrown's fix brought to every land): pieces already learned on arriving were told so in the lands
+    // before; without this the first XP here told every one of them again
+    { const al = A.setAltar(this.st); if (al) for (const p of al.pieces) if (!A.isCandle(p.item) && A.pieceLearned(this.st, p.item)) this.told['done:' + p.item] = 1; }
     // the pieces that come already learned (all Mirrormere's and Home Isle's, by the arriving state) are not announced as
     // "learned" one after another at the first XP of the Heartisle: they were learned in the lands before
     for (const id of Object.keys(this.st.held || {})) if (A.pieceLearned(this.st, id)) this.told['done:' + id] = 1;
@@ -492,7 +495,8 @@ export class HeartGrowth {
   playAgain() {
     const keys = []; try { for (let k = 0; k < localStorage.length; k++) { const n = localStorage.key(k); if (/^altars-of-thariea\./.test(n)) keys.push(n); } keys.forEach(n => localStorage.removeItem(n)); } catch (_) { }
     Journey.clear(); this.noSave = 'cleared'; this.events.push({ t: this.p.S.t, what: 'playAgain', cleared: keys.length }); this.ev('playAgain', { cleared: keys.length });
-    if (!TESTING && !QS.has('test')) location.href = new URL('home-isle.html', location.href).toString();
+    // (Dec 15) in the whole game the Home Isle opens in the same file; on this page alone, the Home Isle's own page
+    if (!TESTING && !QS.has('test')) { try { localStorage.removeItem('altarsOfThariea.game.at'); } catch (_) { } if (Journey.inGame()) window.__ALTARS_GAME.go('home-isle', ''); else location.href = new URL('home-isle.html', location.href).toString(); }
     return keys;
   }
   endCard() { this.ending(); }

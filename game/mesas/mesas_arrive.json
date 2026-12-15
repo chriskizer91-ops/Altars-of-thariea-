@@ -2,7 +2,7 @@
  "_about": "The Red Mesas, step 3 (Dec 14, 2026): the state Io and Kore arrive in when nothing is carried. Made by tools/mesas/arrive.mjs from Mirrormere's arriving state (Home Isle's shortest way) plus everything Mirrormere gives; the lands between (Bogmire Fen to Frostcrown) are marked done but carry nothing yet (not built into this page). Level 16, the bar at its start. 'save' is in the shape game/shared/altar_rules.js save() writes; the page loads it with load(). Do not edit by hand: run the tool again.",
  "summary": {
   "level": 16,
-  "xp": 1420,
+  "xp": 1430,
   "greatLit": {
    "home": true,
    "mirrormere": true,
@@ -128,7 +128,7 @@
  },
  "save": {
   "v": 2,
-  "xp": 1420,
+  "xp": 1430,
   "level": 16,
   "altars": [
    {

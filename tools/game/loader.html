@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Altars of Thariea</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 Georgia,serif}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 38%,#2a1f3d 0,#120c1e 55%,#07050c 100%)}
+#start h1{font-weight:normal;font-size:clamp(30px,7vw,54px);letter-spacing:.06em;margin:0 0 6px;color:#f3e3b4;text-shadow:0 2px 18px rgba(240,201,122,.35)}
+#start .sub{opacity:.7;font-size:14px;letter-spacing:.3em;margin-bottom:34px}
+#start button{display:block;width:min(320px,86vw);margin:8px auto;padding:13px 18px;border-radius:26px;border:1px solid #c9b98f;background:rgba(240,201,122,.14);color:#f3ead2;font:inherit;font-size:17px;cursor:pointer}
+#start button.quiet{background:transparent;opacity:.85;font-size:15px}
+#start button small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+#chapters{display:none;margin-top:10px;max-height:52vh;overflow:auto;width:min(360px,90vw)}
+#chapters button{text-align:left;padding:9px 16px;font-size:15px;margin:5px auto;border-radius:14px}
+#chapters button b{display:inline-block;min-width:3.2em;opacity:.7;font-weight:normal}
+#wait{display:none;margin-top:18px;opacity:.85;font-size:15px}
+#err{display:none;margin-top:16px;color:#ffb0a0;font-size:14px;max-width:420px}
+</style>
+</head>
+<body>
+<div id="start">
+  <h1>Altars of Thariea</h1>
+  <div class="sub">ELEVEN ALTARS</div>
+  <div id="menu"></div>
+  <div id="chapters"></div>
+  <div id="wait" style="display:block">Loading the game…</div>
+  <div id="err"></div>
+</div>
+<!--PIECES-->
+<script>
+(function () {
+  var META = /*META*/{};
+  var AT = 'altarsOfThariea.game.at';
+  var NAMES = {
+    'home-isle': ['I', 'Home Isle', 'Curse of the Moonwood'], 'mirrormere': ['II', 'Mirrormere', 'Moonlight in the Mere'],
+    'bogmire': ['III', 'Bogmire Fen', 'Lamps of the Black Fen'], 'heartwood': ['IV', 'The Heartwood', 'The Tolling'],
+    'northwood': ['V', 'Northwood', 'Midnight'], 'harvest': ['VI', 'Harvest Downs', 'The Reaping'],
+    'stormwall': ['VII', 'The Stormwall', 'Cliffs of the Wrecklight'], 'frostcrown': ['VIII', 'Frostcrown Peaks', 'Crown of Frost'],
+    'mesas': ['IX', 'Red Mesas', 'The Third Sun'], 'glass': ['X', 'Glass Desert', 'The Hourglass'], 'heartisle': ['XI', 'The Heartisle', 'The Eleventh Altar']
+  };
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  // Noi's ship (game/shared/journey.js): the next land opens in this same file
+  window.__ALTARS_GAME = {
+    lands: META.lands,
+    go: function (to, j) {
+      put(AT, to);
+      var u = new URL(location.href); u.hash = 'go=' + to + (j ? '&j=' + j : '');
+      history.replaceState(null, '', u.toString()); location.reload();
+    }
+  };
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var $ = function (id) { return document.getElementById(id); };
+  function say(t) { var w = $('wait'); w.style.display = 'block'; w.textContent = t; }
+  function fail(e) { var d = $('err'); d.style.display = 'block'; d.textContent = 'This chapter could not open here: ' + (e && e.message || e) + '. A recent Chrome or Edge is needed.'; }
+  function open(land) {
+    if (!NAMES[land] || !document.getElementById('L-' + land)) return fail('no such chapter');
+    $('menu').style.display = 'none'; $('chapters').style.display = 'none';
+    say('Chapter ' + NAMES[land][0] + ' · ' + NAMES[land][1] + '…');
+    put(AT, land);
+    if (hash.get('go') !== land) { var u = new URL(location.href); u.hash = 'go=' + land; history.replaceState(null, '', u.toString()); }
+    setTimeout(function () {
+      try {
+        var b64 = document.getElementById('L-' + land).textContent, bin = atob(b64), n = bin.length, a = new Uint8Array(n);
+        for (var i = 0; i < n; i++) a[i] = bin.charCodeAt(i);
+        new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(function (t) {
+          // the pieces this land uses; the gzipped ones are unpacked first
+          var need = {}, jobs = [];
+          t.replace(/\x01(\d+)\x01/g, function (m, k) { need[k] = 1; return m; });
+          Object.keys(need).forEach(function (k) {
+            var el = document.getElementById('b' + k);
+            if (!el.hasAttribute('data-z')) { need[k] = el.textContent; return; }
+            jobs.push(unzip64(el.textContent).then(function (s) { need[k] = s; }));
+          });
+          return Promise.all(jobs).then(function () {
+            var html = t.replace(/\x01(\d+)\x01/g, function (m, k) { return need[k]; });
+            t = null; need = null; window.__ALTARS_GAME.land = land;
+            document.open(); document.write(html); document.close();
+          });
+        }).catch(fail);
+      } catch (e) { fail(e); }
+    }, 60);
+  }
+  // base64 of gzip -> the base64 of what it holds
+  function unzip64(b64) {
+    var bin = atob(b64), n = bin.length, a = new Uint8Array(n);
+    for (var i = 0; i < n; i++) a[i] = bin.charCodeAt(i);
+    return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (buf) {
+      var u = new Uint8Array(buf), out = [], CH = 0x8000;
+      for (var i = 0; i < u.length; i += CH) out.push(String.fromCharCode.apply(null, u.subarray(i, i + CH)));
+      return btoa(out.join(''));
+    });
+  }
+  window.__ALTARS_GAME.open = open;
+  // straight in when the address names a land (a trip by Noi's ship, a reload, or a test)
+  if (hash.get('go') && NAMES[hash.get('go')]) { open(hash.get('go')); return; }
+  $('wait').style.display = 'none';
+  var at = get(AT), menu = $('menu'), ch = $('chapters');
+  function btn(parent, html, cls, fn) { var b = document.createElement('button'); b.innerHTML = html; if (cls) b.className = cls; b.onclick = fn; parent.appendChild(b); return b; }
+  if (at && NAMES[at]) {
+    btn(menu, 'Carry on<small>Chapter ' + NAMES[at][0] + ' · ' + NAMES[at][1] + '</small>', '', function () { open(at); });
+  } else {
+    btn(menu, 'Begin<small>Chapter I · Home Isle</small>', '', function () { open('home-isle'); });
+  }
+  btn(menu, 'Chapters', 'quiet', function () { ch.style.display = ch.style.display === 'block' ? 'none' : 'block'; });
+  (META.lands || []).forEach(function (l) { btn(ch, '<b>' + NAMES[l][0] + '</b>' + NAMES[l][1] + ' · ' + NAMES[l][2], 'quiet', function () { open(l); }); });
+})();
+</script>
+</body>
+</html>

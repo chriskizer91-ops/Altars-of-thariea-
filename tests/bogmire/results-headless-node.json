@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T23:13:13.170Z",
+ "when": "2026-12-15T01:09:29.926Z",
  "gotIt": [
   "bog:barStop:0",
   "bog:mire:0",
@@ -359,69 +359,69 @@
    "what": "done"
   },
   {
-   "t": 222.2,
+   "t": 222.4,
    "id": "bog:greatLit",
    "what": "start",
    "step": 0
   },
   {
-   "t": 222.2,
+   "t": 222.4,
    "id": "bog:greatLit",
    "what": "show",
    "step": 0,
    "words": "Your altar has grown to 10 places and 8 candles."
   },
   {
-   "t": 223.8,
+   "t": 224,
    "id": "bog:greatLit",
    "what": "step",
    "step": 1
   },
   {
-   "t": 223.8,
+   "t": 224,
    "id": "bog:greatLit",
    "what": "show",
    "step": 1,
    "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
   },
   {
-   "t": 225.3,
+   "t": 225.5,
    "id": "bog:greatLit",
    "what": "step",
    "step": 2
   },
   {
-   "t": 225.3,
+   "t": 225.5,
    "id": "bog:greatLit",
    "what": "done"
   },
   {
-   "t": 227.4,
+   "t": 227.6,
    "id": "bog:wayOut",
    "what": "start",
    "step": 0
   },
   {
-   "t": 227.4,
+   "t": 227.6,
    "id": "bog:wayOut",
    "what": "show",
    "step": 0,
    "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
   },
   {
-   "t": 229,
+   "t": 229.2,
    "id": "bog:wayOut",
    "what": "step",
    "step": 1
   },
   {
-   "t": 229,
+   "t": 229.2,
    "id": "bog:wayOut",
    "what": "done"
   }
  ],
- "frames": 7488,
- "seconds": 249.6,
+ "frames": 7494,
+ "seconds": 249.8,
  "summary": {
   "level": 8,
   "xp": 820,
@@ -892,12 +892,6 @@
   "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing.",
   "The camp altar rises. On it: Bog myrtle. +15 XP",
   "Kore has learned Undertow for good.",
-  "Brass crescents: learned. Keep it on your altar for its strength, or make room.",
-  "Galaxy pot: learned. Keep it on your altar for its strength, or make room.",
-  "Potion bottle: learned. Keep it on your altar for its strength, or make room.",
-  "Briar crowns: learned. Keep it on your altar for its strength, or make room.",
-  "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
-  "Lilac blossom: learned. Keep it on your altar for its strength, or make room.",
   "The camp altar rises. +15 XP",
   "Io has learned Crescent Blades for good.",
   "Io has learned Undertow for good.",
@@ -1392,63 +1386,63 @@
       "what": "done"
      },
      {
-      "t": 222.2,
+      "t": 222.4,
       "id": "bog:greatLit",
       "what": "start",
       "step": 0
      },
      {
-      "t": 222.2,
+      "t": 222.4,
       "id": "bog:greatLit",
       "what": "show",
       "step": 0,
       "words": "Your altar has grown to 10 places and 8 candles."
      },
      {
-      "t": 223.8,
+      "t": 224,
       "id": "bog:greatLit",
       "what": "step",
       "step": 1
      },
      {
-      "t": 223.8,
+      "t": 224,
       "id": "bog:greatLit",
       "what": "show",
       "step": 1,
       "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
      },
      {
-      "t": 225.3,
+      "t": 225.5,
       "id": "bog:greatLit",
       "what": "step",
       "step": 2
      },
      {
-      "t": 225.3,
+      "t": 225.5,
       "id": "bog:greatLit",
       "what": "done"
      },
      {
-      "t": 227.4,
+      "t": 227.6,
       "id": "bog:wayOut",
       "what": "start",
       "step": 0
      },
      {
-      "t": 227.4,
+      "t": 227.6,
       "id": "bog:wayOut",
       "what": "show",
       "step": 0,
       "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
      },
      {
-      "t": 229,
+      "t": 229.2,
       "id": "bog:wayOut",
       "what": "step",
       "step": 1
      },
      {
-      "t": 229,
+      "t": 229.2,
       "id": "bog:wayOut",
       "what": "done"
      }

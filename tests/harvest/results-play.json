@@ -1,6 +1,6 @@
 {
- "when": "2026-12-14T23:37:38.671Z",
- "seconds": 26.314,
+ "when": "2026-12-15T01:15:52.374Z",
+ "seconds": 28.734,
  "passed": 85,
  "failed": 0,
  "checks": [
@@ -9,7 +9,7 @@
    "ok": true,
    "got": {
     "level": 11,
-    "xp": 1020,
+    "xp": 1040,
     "problems": []
    }
   },
@@ -18,9 +18,9 @@
    "ok": true,
    "got": {
     "level": 11,
-    "from": 1020,
-    "to": 1210,
-    "have": 1020,
+    "from": 1040,
+    "to": 1230,
+    "have": 1040,
     "k": 0,
     "stopped": false,
     "toGo": 190,
@@ -462,9 +462,9 @@
    "ok": true,
    "got": {
     "level": 12,
-    "from": 1210,
+    "from": 1230,
     "to": null,
-    "have": 1210,
+    "have": 1230,
     "k": 1,
     "stopped": true,
     "toGo": 0,
@@ -753,16 +753,16 @@
    "ok": true,
    "got": {
     "level": 11,
-    "xp": 1020,
+    "xp": 1040,
     "by": "journey",
     "xpCarried": 900
    }
   },
   {
-   "name": "carried XP under this land's count for level 11 is lifted to it (900 to 1020), the level kept",
+   "name": "carried XP under this land's count for level 11 is lifted to it (900 to 1040), the level kept",
    "ok": true,
    "got": {
-    "xp": 1020,
+    "xp": 1040,
     "carried": 900
    }
   },

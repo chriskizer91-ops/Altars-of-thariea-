@@ -2,7 +2,7 @@
  "_about": "The Stormwall, step 3 (Dec 14, 2026): the state Io and Kore arrive in, with nothing saved. Made by tools/stormwall/arrive.mjs (from Harvest Downs' tool) from Mirrormere's own arrival (played from Home Isle), everything the lands before give where their finds files are there (summary.lands says which), their rites done and the rite spells learned (Thistledown among them, Harvest Downs'), the six great altars before the Stormwall lit, level 13 and the altar set at level 13. A save carried in on the journey is used instead whenever there is one. Do not edit by hand: run the tool again.",
  "summary": {
   "level": 13,
-  "xp": 1210,
+  "xp": 1230,
   "greatLit": {
    "home": true,
    "mirrormere": true,
@@ -235,7 +235,7 @@
  },
  "save": {
   "v": 2,
-  "xp": 1210,
+  "xp": 1230,
   "level": 13,
   "altars": [
    {

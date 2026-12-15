@@ -43,7 +43,7 @@ const got = Journey.read('stormwall');
 ok("the Stormwall's page reads it back from storage (storm_growth.js: Journey.read('stormwall'))", !!got && JSON.stringify(got.rules) === JSON.stringify(harvestSave), !!got, true);
 ok('another land does not read it (it was meant for the Stormwall)', Journey.read('frostcrown') === null, Journey.read('frostcrown'), null);
 const st = A.load(got.rules).st;
-ok('arriving from it under the Stormwall\'s tables: level 13, 1210 XP, Harvest Downs\' great altar lit, nothing lost in loading', st.level === 13 && st.xp === 1210 && st.great.harvest && A.load(got.rules).problems.length === 0, [st.level, st.xp, A.load(got.rules).problems], [13, 1210]);
+ok('arriving from it under the Stormwall\'s tables: level 13, 1230 XP, Harvest Downs\' great altar lit, nothing lost in loading', st.level === 13 && st.xp === 1230 && st.great.harvest && A.load(got.rules).problems.length === 0, [st.level, st.xp, A.load(got.rules).problems], [13, 1210]);
 // 2. the whole game: the trip travels in the address
 let opened = null; globalThis.__ALTARS_GAME = { go: (to, j) => { opened = { to, j }; } };
 const inGame = Journey.leave('stormwall', c); delete globalThis.__ALTARS_GAME;

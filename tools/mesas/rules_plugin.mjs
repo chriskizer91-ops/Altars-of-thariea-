@@ -15,6 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { growthPlugin, REPO, RULES_DATA } from '../home-isle/growth_plugin.mjs';
+import { addEarlier } from '../game/earlier_tables.mjs';      // (Dec 15: a carried save keeps every earlier land's items)
 
 const LAND = path.join(REPO, 'game', 'mesas'), MERE = path.join(REPO, 'game', 'mirrormere');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -44,7 +45,7 @@ export function mesasTable(name) {
     if (keep) add = Object.fromEntries(Object.entries(add).filter(([k]) => keep.includes(k)));
     lay(out, add, name === 'levels');
   }
-  return out;
+  return addEarlier(name, out, 'mesas');
 }
 export const MESAS_WORDS = [
   ['growth_ui.js', 'The bar stops at level ${s.level} on Home Isle: the great altar must be lit to grow. XP still teaches.', 'The bar stops at level ${s.level} in the Red Mesas: the great altar must be lit to grow. XP still teaches.'],

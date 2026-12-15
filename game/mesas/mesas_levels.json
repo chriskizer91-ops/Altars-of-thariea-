@@ -1,117 +1,118 @@
 {
- "_about": "The Red Mesas, step 3 (Dec 14, 2026): the Red Mesas' own numbers for growing, laid over the shared table game/shared/rules/levels.json when the Red Mesas' page is built (tools/mesas/rules_plugin.mjs). The shared file is not changed. Mirrormere's 'bars' (4: 0, 5: 200) are laid first, then these. 'bars' 6 to 15 are PLACEHOLDERS for the lands not yet built into this page (Bogmire Fen to Frostcrown): 0 where a land's great altar gives the level (6, 8, 10, 11, 13, 15, from docs/catalog/10-level-plan.csv), 200 where a bar earns it (7, 9, 12, 14). They only matter for the number of XP a level starts at; a player who arrives carries their level, and the page puts the bar at the start of it. When those lands are built, their own bars should replace these. '16' is 0: level 16 is given by Frostcrown's great altar. '17' is the Red Mesas' one bar (a PROPOSAL; reasoning in '_dec14'). 'barStop' 17: the bar stops at level 17 until the great altar on the temple mesa is lit. 'greatAltars.mesas': it asks for level 17 (seventeen dark candle holders, Christopher's rule 'each level requires a candle'), the Rite of Echoes, and (step 4) the Third Sun beaten ('thirdSun': true, one switch, as Mirrormere's 'falseMoon'); lighting it gives level 18, the Glass Desert's first. 'candleAuto': the candles the game stands for you at levels 16, 17 and 18 (clusters of 3 and 2).",
- "land": "mesas",
- "bars": {
-  "6": 0,
-  "7": 200,
-  "8": 0,
-  "9": 200,
-  "10": 0,
-  "11": 0,
-  "12": 200,
-  "13": 0,
-  "14": 200,
-  "15": 0,
-  "16": 0,
-  "17": 235,
-  "_dec14": "A PROPOSAL Christopher can overrule, the way Mirrormere's bar was reasoned: about two thirds of the XP the land holds before its creatures (step 4). The Red Mesas hold 355 XP in steps 1 to 3: 11 places to find at 20 (the sun temple, the singing stones, the slot canyon, the dry falls and the seven cliff dwellings), 7 camp altars at 15 and the Rite of Echoes at 30 (tests/mesas/rules_test.mjs counts them from the layout), so 235 is two thirds. When step 4 brings the mesas' animals and fights, this bar should be looked at again."
- },
- "barStop": 17,
- "greatAltars": {
-  "mesas": {
-   "asks": {
-    "level": 17,
-    "rites": [
-     "echoes"
+  "_about": "The Red Mesas, step 3 (Dec 14, 2026): the Red Mesas' own numbers for growing, laid over the shared table game/shared/rules/levels.json when the Red Mesas' page is built (tools/mesas/rules_plugin.mjs). The shared file is not changed. Mirrormere's 'bars' (4: 0, 5: 200) are laid first, then these. 'bars' 6 to 15 are PLACEHOLDERS for the lands not yet built into this page (Bogmire Fen to Frostcrown): 0 where a land's great altar gives the level (6, 8, 10, 11, 13, 15, from docs/catalog/10-level-plan.csv), 200 where a bar earns it (7, 9, 12, 14). They only matter for the number of XP a level starts at; a player who arrives carries their level, and the page puts the bar at the start of it. When those lands are built, their own bars should replace these. '16' is 0: level 16 is given by Frostcrown's great altar. '17' is the Red Mesas' one bar (a PROPOSAL; reasoning in '_dec14'). 'barStop' 17: the bar stops at level 17 until the great altar on the temple mesa is lit. 'greatAltars.mesas': it asks for level 17 (seventeen dark candle holders, Christopher's rule 'each level requires a candle'), the Rite of Echoes, and (step 4) the Third Sun beaten ('thirdSun': true, one switch, as Mirrormere's 'falseMoon'); lighting it gives level 18, the Glass Desert's first. 'candleAuto': the candles the game stands for you at levels 16, 17 and 18 (clusters of 3 and 2).",
+  "land": "mesas",
+  "bars": {
+    "6": 0,
+    "7": 200,
+    "8": 0,
+    "9": 220,
+    "10": 0,
+    "11": 0,
+    "12": 190,
+    "13": 0,
+    "14": 200,
+    "15": 0,
+    "16": 0,
+    "17": 235,
+    "_dec14": "A PROPOSAL Christopher can overrule, the way Mirrormere's bar was reasoned: about two thirds of the XP the land holds before its creatures (step 4). The Red Mesas hold 355 XP in steps 1 to 3: 11 places to find at 20 (the sun temple, the singing stones, the slot canyon, the dry falls and the seven cliff dwellings), 7 camp altars at 15 and the Rite of Echoes at 30 (tests/mesas/rules_test.mjs counts them from the layout), so 235 is two thirds. When step 4 brings the mesas' animals and fights, this bar should be looked at again.",
+    "_game": "Dec 15: levels 6 to 17 set from the whole game's one table (tools/game/bars.json)."
+  },
+  "barStop": 17,
+  "greatAltars": {
+    "mesas": {
+      "asks": {
+        "level": 17,
+        "rites": [
+          "echoes"
+        ],
+        "shrines": [],
+        "thirdSun": true,
+        "_thirdSun": "Step 4 (Dec 14): the Third Sun, the mesas' great beastie (Eleven Altars' lore, 5-encounters.md), must be beaten before the great altar can be lit. true: asked (one switch, as Mirrormere's 'falseMoon'). It hangs over its spot on the temple mesa (mesas_layout.js THIRD_SUN) and is fought there (mesas_fight.js)."
+      },
+      "holders": 17,
+      "gives": {
+        "level": 18
+      }
+    }
+  },
+  "candleAuto": {
+    "16": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "candlePair"
+      ],
+      [
+        5,
+        "candlePair"
+      ]
     ],
-    "shrines": [],
-    "thirdSun": true,
-    "_thirdSun": "Step 4 (Dec 14): the Third Sun, the mesas' great beastie (Eleven Altars' lore, 5-encounters.md), must be beaten before the great altar can be lit. true: asked (one switch, as Mirrormere's 'falseMoon'). It hangs over its spot on the temple mesa (mesas_layout.js THIRD_SUN) and is fought there (mesas_fight.js)."
-   },
-   "holders": 17,
-   "gives": {
-    "level": 18
-   }
+    "17": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "dripCandles"
+      ],
+      [
+        5,
+        "candlePair"
+      ]
+    ],
+    "18": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "dripCandles"
+      ],
+      [
+        5,
+        "dripCandles"
+      ]
+    ]
   }
- },
- "candleAuto": {
-  "16": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "candlePair"
-   ],
-   [
-    5,
-    "candlePair"
-   ]
-  ],
-  "17": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "dripCandles"
-   ],
-   [
-    5,
-    "candlePair"
-   ]
-  ],
-  "18": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "dripCandles"
-   ],
-   [
-    5,
-    "dripCandles"
-   ]
-  ]
- }
 }

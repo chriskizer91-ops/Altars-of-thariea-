@@ -1,69 +1,70 @@
 {
- "_about": "The Heartisle, step 3 (Dec 14, 2026): the Heartisle's own numbers for growing, laid over the shared table game/shared/rules/levels.json and Mirrormere's game/mirrormere/mere_levels.json when the Heartisle's page is built (tools/heartisle/rules_plugin.mjs): a key here replaces the same key there, one level deep for objects. Neither file is changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). The Heartisle is level 20 (docs/catalog/10-level-plan.csv: 22 pieces, 20 candles in clusters of 2 or 3, 'the last gate: easy, medium, hard or crazy, then the final fight'). 'bars' 6 to 20 are 0: lands 3 to 10 are not built, so the XP their bars will ask is not known yet; level 20 is given by the Glass Desert's great altar (as Mirrormere's 4 is given by Home Isle's), so a player arrives at 620 XP (Home Isle's 420 and Mirrormere's 200). A PROPOSAL until those lands are built. 'barStop' 20: the bar stops at level 20 (the last level; XP still teaches). 'greatAltars.heartisle': the greatest altar asks level 20 (twenty dark candle holders in a full ring round the star floor, Christopher's rule 'each level requires a candle'), the Rite of Ten Roots, and 'coldHeart': the final fight (step 4, on since Dec 14: the Gnaw's Cold Heart cut loose under the keep, heart_fight.js). Lighting it gives no level: it is the last altar, and the ending begins there. 'candleAuto' 20: where the game stands the twenty candles for you (six clusters of 3 and one of 2).",
- "land": "heartisle",
- "bars": {
-  "6": 0,
-  "7": 0,
-  "8": 0,
-  "9": 0,
-  "10": 0,
-  "11": 0,
-  "12": 0,
-  "13": 0,
-  "14": 0,
-  "15": 0,
-  "16": 0,
-  "17": 0,
-  "18": 0,
-  "19": 0,
-  "20": 0
- },
- "barStop": 20,
- "greatAltars": {
-  "heartisle": {
-   "asks": {
-    "level": 20,
-    "rites": [
-     "tenroots"
-    ],
-    "shrines": [],
-    "coldHeart": true,
-    "_coldHeart": "Step 4, one switch: true makes the greatest altar wait for the Gnaw's Cold Heart to be cut loose in the room under the keep (Eleven Altars' lore: the final fight). On since Dec 14 (heart_fight.js)."
-   },
-   "holders": 20,
-   "gives": {}
+  "_about": "The Heartisle, step 3 (Dec 14, 2026): the Heartisle's own numbers for growing, laid over the shared table game/shared/rules/levels.json and Mirrormere's game/mirrormere/mere_levels.json when the Heartisle's page is built (tools/heartisle/rules_plugin.mjs): a key here replaces the same key there, one level deep for objects. Neither file is changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). The Heartisle is level 20 (docs/catalog/10-level-plan.csv: 22 pieces, 20 candles in clusters of 2 or 3, 'the last gate: easy, medium, hard or crazy, then the final fight'). 'bars' 6 to 20 are 0: lands 3 to 10 are not built, so the XP their bars will ask is not known yet; level 20 is given by the Glass Desert's great altar (as Mirrormere's 4 is given by Home Isle's), so a player arrives at 620 XP (Home Isle's 420 and Mirrormere's 200). A PROPOSAL until those lands are built. 'barStop' 20: the bar stops at level 20 (the last level; XP still teaches). 'greatAltars.heartisle': the greatest altar asks level 20 (twenty dark candle holders in a full ring round the star floor, Christopher's rule 'each level requires a candle'), the Rite of Ten Roots, and 'coldHeart': the final fight (step 4, on since Dec 14: the Gnaw's Cold Heart cut loose under the keep, heart_fight.js). Lighting it gives no level: it is the last altar, and the ending begins there. 'candleAuto' 20: where the game stands the twenty candles for you (six clusters of 3 and one of 2).",
+  "land": "heartisle",
+  "bars": {
+    "6": 0,
+    "7": 200,
+    "8": 0,
+    "9": 220,
+    "10": 0,
+    "11": 0,
+    "12": 190,
+    "13": 0,
+    "14": 200,
+    "15": 0,
+    "16": 0,
+    "17": 235,
+    "18": 0,
+    "19": 160,
+    "20": 0,
+    "_game": "Dec 15: levels 6 to 20 set from the whole game's one table (tools/game/bars.json)."
+  },
+  "barStop": 20,
+  "greatAltars": {
+    "heartisle": {
+      "asks": {
+        "level": 20,
+        "rites": [
+          "tenroots"
+        ],
+        "shrines": [],
+        "coldHeart": true,
+        "_coldHeart": "Step 4, one switch: true makes the greatest altar wait for the Gnaw's Cold Heart to be cut loose in the room under the keep (Eleven Altars' lore: the final fight). On since Dec 14 (heart_fight.js)."
+      },
+      "holders": 20,
+      "gives": {}
+    }
+  },
+  "candleAuto": {
+    "20": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "dripCandles"
+      ],
+      [
+        3,
+        "dripCandles"
+      ],
+      [
+        4,
+        "dripCandles"
+      ],
+      [
+        5,
+        "dripCandles"
+      ],
+      [
+        6,
+        "candlePair"
+      ]
+    ]
   }
- },
- "candleAuto": {
-  "20": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    1,
-    "dripCandles"
-   ],
-   [
-    2,
-    "dripCandles"
-   ],
-   [
-    3,
-    "dripCandles"
-   ],
-   [
-    4,
-    "dripCandles"
-   ],
-   [
-    5,
-    "dripCandles"
-   ],
-   [
-    6,
-    "candlePair"
-   ]
-  ]
- }
 }

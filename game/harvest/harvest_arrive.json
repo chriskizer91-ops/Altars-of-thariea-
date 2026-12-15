@@ -2,7 +2,7 @@
  "_about": "Harvest Downs, step 3 (Dec 14, 2026): the state Io and Kore arrive in, with nothing saved. Made by tools/harvest/arrive.mjs from Mirrormere's own arrival (played from Home Isle), everything the lands before give where their finds files are there (Mirrormere, Bogmire Fen, the Heartwood, Northwood), their rites done and the rite spells learned, the five great altars before Harvest Downs lit, level 11 and the altar set at level 11. A save carried in on the journey is used instead whenever there is one. Do not edit by hand: run the tool again.",
  "summary": {
   "level": 11,
-  "xp": 1020,
+  "xp": 1040,
   "greatLit": {
    "home": true,
    "mirrormere": true,
@@ -202,7 +202,7 @@
  },
  "save": {
   "v": 2,
-  "xp": 1020,
+  "xp": 1040,
   "level": 11,
   "altars": [
    {

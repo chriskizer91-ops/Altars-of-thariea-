@@ -1,12 +1,12 @@
 {
- "when": "2026-12-14T22:12:39.175Z",
+ "when": "2026-12-15T01:13:50.006Z",
  "pass": 25,
  "of": 25,
  "checks": [
   {
    "name": "lands at the start (on the causeway)",
    "pass": true,
-   "info": "0.0 m from the start, level 13, xp 1210"
+   "info": "0.0 m from the start, level 13, xp 1230"
   },
   {
    "name": "arrives at level 13",
@@ -61,7 +61,7 @@
   {
    "name": "every named place is found by walking in",
    "pass": true,
-   "info": "10 of 10; level 14, xp 1410"
+   "info": "10 of 10; level 14, xp 1430"
   },
   {
    "name": "on the roof the prompt is \"Begin the rite\"",
@@ -91,7 +91,7 @@
   {
    "name": "level 14 reached",
    "pass": true,
-   "info": "level 14, xp 1410"
+   "info": "level 14, xp 1430"
   },
   {
    "name": "step 4: before the Wrecklight is beaten the great altar waits for it",
@@ -198,7 +198,7 @@
   {
    "beforeLevel14": {
     "level": 14,
-    "xp": 1410
+    "xp": 1430
    }
   },
   {
@@ -253,12 +253,12 @@
  "errors": [],
  "summary": {
   "level": 15,
-  "xp": 1410,
+  "xp": 1430,
   "bar": {
    "level": 15,
    "from": null,
    "to": null,
-   "have": 1410,
+   "have": 1430,
    "k": 1,
    "stopped": true,
    "toGo": 0,
@@ -778,7 +778,7 @@
   "loaded": null,
   "arrived": {
    "level": 13,
-   "xp": 1210,
+   "xp": 1230,
    "by": "baked"
   },
   "edge": {

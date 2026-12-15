@@ -1,0 +1,4 @@
+{
+  "_about": "One table of level bars for the whole game (Dec 15, 2026, the coordinator; a PROPOSAL Christopher can overrule). XP to reach each level from the one before. 0 where a land's great altar gives the level. Each number is the one that land's own builder proposed for its own level; the stand-ins other lands used for levels not yet built are replaced by these (tools/game/set_bars.py writes them into every land's levels file).",
+  "2": 140, "3": 280, "4": 0, "5": 200, "6": 0, "7": 200, "8": 0, "9": 220, "10": 0, "11": 0, "12": 190, "13": 0, "14": 200, "15": 0, "16": 0, "17": 235, "18": 0, "19": 160, "20": 0
+}

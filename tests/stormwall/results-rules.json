@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T22:12:07.696Z",
+ "when": "2026-12-15T01:12:22.341Z",
  "layers": {
   "mirrormere": {
    "levels": "mere_levels.json",
@@ -90,7 +90,7 @@
     "6": 0,
     "7": 200,
     "8": 0,
-    "9": 200,
+    "9": 220,
     "10": 0,
     "11": 0,
     "12": 190,
@@ -104,6 +104,7 @@
     },
     "_dec11": "Step 4, part 5 (Dec 11, the coordinator's decision, a proposal Christopher can overrule; the coordinator had told him on Dec 9 that the bars would need to grow when creatures add XP): 60 -> 140 and 120 -> 280. With the animals (22 cursed, 10 XP each), the snarl fights (8 each) and the Blight Wraith (40) in, level 3 came after a fifth of the island's places (tests/home-isle/pace4.py: 6.4 minutes in); at 140 and 280 it comes after about two thirds of them on the shortest way.",
     "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280).",
+    "_game": "Dec 15: levels 13 to 14 set from the whole game's one table (tools/game/bars.json).",
     "_dec14": "13 is 0: Harvest Downs' great altar gives it. 14 is the Stormwall's one bar, 200 (a PROPOSAL, the earlier lands' way: about 60% of the land's XP before creatures: 10 places at 20, 7 camp altars at 15 and the rite at 30 make 335). When step 4 brings the animals and the fights it should be looked at again."
    },
    "want": "2..14"
@@ -169,35 +170,35 @@
    "want": ">= 13"
   },
   {
-   "name": "XP to reach level 14 is 1410 (13's top 1210 plus the Stormwall's bar 200); 15 none here (the great altar gives it)",
+   "name": "XP to reach level 14 is 1430 (13's top 1230 plus the Stormwall's bar 200); 15 none here (the great altar gives it)",
    "pass": true,
    "got": [
-    1210,
-    1410,
+    1230,
+    1430,
     null
    ],
    "want": [
-    1210,
-    1410,
+    1230,
+    1430,
     "Infinity"
    ]
   },
   {
-   "name": "on arriving the bar runs from 1210 to 1410: 200 XP to go",
+   "name": "on arriving the bar runs from 1230 to 1430: 200 XP to go",
    "pass": true,
    "got": {
     "level": 13,
-    "from": 1210,
-    "to": 1410,
-    "have": 1210,
+    "from": 1230,
+    "to": 1430,
+    "have": 1230,
     "k": 0,
     "stopped": false,
     "toGo": 200,
     "last": null
    },
    "want": [
-    1210,
-    1410
+    1230,
+    1430
    ]
   },
   {
@@ -207,7 +208,7 @@
    "want": 13
   },
   {
-   "name": "at 1410 XP: level 14",
+   "name": "at 1430 XP: level 14",
    "pass": true,
    "got": [
     14,
@@ -252,12 +253,12 @@
    "name": "the bar stops at 14 here, for THIS land's great altar (the earlier lands' lit altars do not count: barOf patch)",
    "pass": true,
    "got": [
-    1410,
+    1430,
     {
      "level": 14,
-     "from": 1410,
+     "from": 1430,
      "to": null,
-     "have": 1410,
+     "have": 1430,
      "k": 1,
      "stopped": true,
      "toGo": 0,
@@ -527,7 +528,7 @@
     "level": 15,
     "from": null,
     "to": null,
-    "have": 1410,
+    "have": 1430,
     "k": 1,
     "stopped": true,
     "toGo": 0,
@@ -610,7 +611,7 @@
  ],
  "arrive": {
   "level": 13,
-  "xp": 1210,
+  "xp": 1230,
   "great": {
    "home": true,
    "mirrormere": true,

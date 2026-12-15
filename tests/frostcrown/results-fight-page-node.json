@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T22:49:22.658Z",
+ "when": "2026-12-15T01:09:34.213Z",
  "pass": 37,
  "of": 37,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 15
+    "ms": 22
    }
   },
   {
@@ -48,19 +48,19 @@
     "iris": [
      {
       "closed": true,
-      "at": 255.60536
+      "at": 283.621553
      },
      {
       "closed": false,
-      "at": 277.573181
+      "at": 313.109754
      },
      {
       "closed": true,
-      "at": 389.377721
+      "at": 428.891983
      },
      {
       "closed": false,
-      "at": 395.225076
+      "at": 435.358553
      }
     ]
    }
@@ -178,6 +178,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -202,6 +203,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -226,6 +228,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -250,6 +253,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -364,13 +368,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.58,
+      "gauge": 0.65,
       "down": false
      }
     ],
@@ -471,7 +475,7 @@
   {
    "what": "gate won: Ember-in-Hand was cast in the gate (the rings thaw with it)",
    "ok": true,
-   "got": 6
+   "got": 7
   },
   {
    "what": "gate won: when the Orrery Freezes, its own Freeze move plays (every 6th of its turns on Easy)",

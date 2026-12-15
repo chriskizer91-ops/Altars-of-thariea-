@@ -1,37 +1,72 @@
 {
- "_about": "Northwood, step 3 (Dec 14, 2026): Northwood's own numbers for growing, laid over the shared table game/shared/rules/levels.json when Northwood's page is built (tools/northwood/rules_plugin.mjs: every key here replaces the same key there, one level deep for objects). The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). Northwood is one level in the level plan (docs/catalog/10-level-plan.csv: level 10, closed by the Owl's Rite, Gate 2). The witches arrive at level 10 (the Heartwood's great altar gives it), so the bar is stopped from the start (barStop 10): it reads 'light the great altar', and XP here teaches the spells of the altar and the worn gear (as on Home Isle past its stop: XP past the stop is not kept). 'greatAltars.northwood': what Eldergrove's great altar asks (level 10: ten dark candle holders, Christopher's rule 'each level requires a candle'; the Owl's Rite; 'bareCrown': the gate boss, true since step 4) and what lighting it gives (level 11, the first level of Harvest Downs). 'candleAuto': where the game stands candles at levels 10 and 11 (clusters of 3 and 2).",
- "land": "northwood",
- "bars": {
-  "4": 0,
-  "5": 200,
-  "6": 0,
-  "7": 200,
-  "8": 0,
-  "9": 200,
-  "10": 0,
-  "_dec14": "Bars 4 and 5 are Mirrormere's (game/mirrormere/mere_levels.json). 6 to 9 are STAND-INS for Bogmire Fen's and the Heartwood's own bars, which their builders are setting now in their own files: each land's first level is given by the great altar before it (0), its second is one bar (200, Mirrormere's). They matter here only for the XP a fresh arrival is given (north_arrive.json) and for the sum the rules make of them; a save carried in from the Heartwood keeps its own XP and level (the bar is stopped at 10 either way). 10 is 0: the Heartwood's great altar gives level 10. When Bogmire's and the Heartwood's numbers are settled these four should be copied from them."
- },
- "barStop": 10,
- "greatAltars": {
-  "northwood": {
-   "asks": {
-    "level": 10,
-    "rites": [
-     "owl"
+  "_about": "Northwood, step 3 (Dec 14, 2026): Northwood's own numbers for growing, laid over the shared table game/shared/rules/levels.json when Northwood's page is built (tools/northwood/rules_plugin.mjs: every key here replaces the same key there, one level deep for objects). The shared file is not changed. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3). Northwood is one level in the level plan (docs/catalog/10-level-plan.csv: level 10, closed by the Owl's Rite, Gate 2). The witches arrive at level 10 (the Heartwood's great altar gives it), so the bar is stopped from the start (barStop 10): it reads 'light the great altar', and XP here teaches the spells of the altar and the worn gear (as on Home Isle past its stop: XP past the stop is not kept). 'greatAltars.northwood': what Eldergrove's great altar asks (level 10: ten dark candle holders, Christopher's rule 'each level requires a candle'; the Owl's Rite; 'bareCrown': the gate boss, true since step 4) and what lighting it gives (level 11, the first level of Harvest Downs). 'candleAuto': where the game stands candles at levels 10 and 11 (clusters of 3 and 2).",
+  "land": "northwood",
+  "bars": {
+    "4": 0,
+    "5": 200,
+    "6": 0,
+    "7": 200,
+    "8": 0,
+    "9": 220,
+    "10": 0,
+    "_dec14": "Bars 4 and 5 are Mirrormere's (game/mirrormere/mere_levels.json). 6 to 9 are STAND-INS for Bogmire Fen's and the Heartwood's own bars, which their builders are setting now in their own files: each land's first level is given by the great altar before it (0), its second is one bar (200, Mirrormere's). They matter here only for the XP a fresh arrival is given (north_arrive.json) and for the sum the rules make of them; a save carried in from the Heartwood keeps its own XP and level (the bar is stopped at 10 either way). 10 is 0: the Heartwood's great altar gives level 10. When Bogmire's and the Heartwood's numbers are settled these four should be copied from them.",
+    "_game": "Dec 15: levels 4 to 10 set from the whole game's one table (tools/game/bars.json)."
+  },
+  "barStop": 10,
+  "greatAltars": {
+    "northwood": {
+      "asks": {
+        "level": 10,
+        "rites": [
+          "owl"
+        ],
+        "_rites": "The Owl's Rite (Eleven Altars' lore: 3-places.md 'Rite: The Owl's Rite'; the level plan's rite that closes the land). Its id here is 'owl' (Eleven Altars has no code for it, so no id of its own).",
+        "shrines": [],
+        "bareCrown": true,
+        "_bareCrown": "Gate 2 (step 4: two sub-bosses, the pine wolf pack and the lynx, then the Bare Crown in the ring of the oldest pines). true since step 4 (Dec 14): the great altar asks it first."
+      },
+      "holders": 10,
+      "gives": {
+        "level": 11
+      }
+    }
+  },
+  "candleAuto": {
+    "10": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        7,
+        "dripCandles"
+      ],
+      [
+        1,
+        "candlePair"
+      ],
+      [
+        2,
+        "candlePair"
+      ]
     ],
-    "_rites": "The Owl's Rite (Eleven Altars' lore: 3-places.md 'Rite: The Owl's Rite'; the level plan's rite that closes the land). Its id here is 'owl' (Eleven Altars has no code for it, so no id of its own).",
-    "shrines": [],
-    "bareCrown": true,
-    "_bareCrown": "Gate 2 (step 4: two sub-bosses, the pine wolf pack and the lynx, then the Bare Crown in the ring of the oldest pines). true since step 4 (Dec 14): the great altar asks it first."
-   },
-   "holders": 10,
-   "gives": {
-    "level": 11
-   }
+    "11": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        7,
+        "dripCandles"
+      ],
+      [
+        1,
+        "dripCandles"
+      ],
+      [
+        2,
+        "candlePair"
+      ]
+    ]
   }
- },
- "candleAuto": {
-  "10": [[0, "dripCandles"], [7, "dripCandles"], [1, "candlePair"], [2, "candlePair"]],
-  "11": [[0, "dripCandles"], [7, "dripCandles"], [1, "dripCandles"], [2, "candlePair"]]
- }
 }

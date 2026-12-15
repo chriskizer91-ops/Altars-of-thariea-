@@ -1,49 +1,50 @@
 {
- "_about": "Mirrormere, step 3 stage A (Dec 13, 2026): Mirrormere's own numbers for growing. They are laid over the shared table game/shared/rules/levels.json when Mirrormere's page is built (tools/mirrormere/rules_plugin.mjs): every key here replaces the same key there, one level deep for objects ('bars', 'greatAltars', 'candleAuto' gain these entries and keep their own). The shared file itself is not changed, so Home Isle's page stays byte for byte as it was. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': '4' is 0 because level 4 is given by Home Isle's great altar, not by a bar (so the bar from level 4 starts where Home Isle's stopped, at 420 XP); '5' is Mirrormere's one bar, level 4 to level 5 (a PROPOSAL: the reasoning is in docs/mirrormere/step-3a and in '_dec13' below). 'barStop' 5: on Mirrormere the bar stops at level 5 until its great altar is lit (as Home Isle's stops at 3). 'greatAltars.mirrormere': what Mirrormere's great altar on the drowned island asks (level 5: five dark candle holders, Christopher's rule 'each level requires a candle'; 'falseMoon': the gate boss, step 4 (true since Dec 14: the great altar asks for the False Moon cut loose first), one switch; 'rites': the Rite of the Still Mere, added in stage B), and what lighting it gives (level 6, the first level of the next land). 'candleAuto': where the game stands candles for you at levels 5 and 6 (a cluster of 3 and a cluster of 2; two clusters of 3), as levels.json does for 4.",
- "land": "mirrormere",
- "bars": {
-  "4": 0,
-  "5": 200,
-  "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280)."
- },
- "barStop": 5,
- "greatAltars": {
-  "mirrormere": {
-   "asks": {
-    "level": 5,
-    "rites": [
-     "stillmere"
+  "_about": "Mirrormere, step 3 stage A (Dec 13, 2026): Mirrormere's own numbers for growing. They are laid over the shared table game/shared/rules/levels.json when Mirrormere's page is built (tools/mirrormere/rules_plugin.mjs): every key here replaces the same key there, one level deep for objects ('bars', 'greatAltars', 'candleAuto' gain these entries and keep their own). The shared file itself is not changed, so Home Isle's page stays byte for byte as it was. The one altar's rules are unchanged (L + 2 pieces, L candles, clusters of 2 or 3 from level 4). 'bars': '4' is 0 because level 4 is given by Home Isle's great altar, not by a bar (so the bar from level 4 starts where Home Isle's stopped, at 420 XP); '5' is Mirrormere's one bar, level 4 to level 5 (a PROPOSAL: the reasoning is in docs/mirrormere/step-3a and in '_dec13' below). 'barStop' 5: on Mirrormere the bar stops at level 5 until its great altar is lit (as Home Isle's stops at 3). 'greatAltars.mirrormere': what Mirrormere's great altar on the drowned island asks (level 5: five dark candle holders, Christopher's rule 'each level requires a candle'; 'falseMoon': the gate boss, step 4 (true since Dec 14: the great altar asks for the False Moon cut loose first), one switch; 'rites': the Rite of the Still Mere, added in stage B), and what lighting it gives (level 6, the first level of the next land). 'candleAuto': where the game stands candles for you at levels 5 and 6 (a cluster of 3 and a cluster of 2; two clusters of 3), as levels.json does for 4.",
+  "land": "mirrormere",
+  "bars": {
+    "4": 0,
+    "5": 200,
+    "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280).",
+    "_game": "Dec 15: levels 4 to 5 set from the whole game's one table (tools/game/bars.json)."
+  },
+  "barStop": 5,
+  "greatAltars": {
+    "mirrormere": {
+      "asks": {
+        "level": 5,
+        "rites": [
+          "stillmere"
+        ],
+        "_rites": "Stage B (Dec 13; the coordinator's call from the level plan, Christopher can overrule): the great altar also asks for the Rite of the Still Mere (Eleven Altars' id 'stillmere'), as Home Isle's asks for its three central rites.",
+        "shrines": [],
+        "falseMoon": true
+      },
+      "holders": 5,
+      "gives": {
+        "level": 6
+      }
+    }
+  },
+  "candleAuto": {
+    "5": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        7,
+        "candlePair"
+      ]
     ],
-    "_rites": "Stage B (Dec 13; the coordinator's call from the level plan, Christopher can overrule): the great altar also asks for the Rite of the Still Mere (Eleven Altars' id 'stillmere'), as Home Isle's asks for its three central rites.",
-    "shrines": [],
-    "falseMoon": true
-   },
-   "holders": 5,
-   "gives": {
-    "level": 6
-   }
+    "6": [
+      [
+        0,
+        "dripCandles"
+      ],
+      [
+        7,
+        "dripCandles"
+      ]
+    ]
   }
- },
- "candleAuto": {
-  "5": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    7,
-    "candlePair"
-   ]
-  ],
-  "6": [
-   [
-    0,
-    "dripCandles"
-   ],
-   [
-    7,
-    "dripCandles"
-   ]
-  ]
- }
 }

@@ -141,6 +141,9 @@ export class NorthGrowth {
     if (!this.journey.lowest) delete this.journey.lowest;
     this.trip = carried ? tripOf(carried) : null;
     this.events.push({ t: 0, what: 'arrived', level: this.st.level, xp: this.st.xp, by });
+    // Altars (Dec 15, Frostcrown's fix brought to every land): pieces already learned on arriving were told so in the lands
+    // before; without this the first XP here told every one of them again
+    { const al = A.setAltar(this.st); if (al) for (const p of al.pieces) if (!A.isCandle(p.item) && A.pieceLearned(this.st, p.item)) this.told['done:' + p.item] = 1; }
   }
   // Northwood: a save carried in from a land whose tables this page does not have (Bogmire Fen's, the Heartwood's, until
   // tools/northwood/rules_plugin.mjs EARLIER names them) may hold altar pieces these rules do not know. The rules' load()

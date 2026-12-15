@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T22:40:37.768Z",
+ "when": "2026-12-15T01:11:23.881Z",
  "loadProblemsForAnUnknownPiece": [],
  "checks": [
   {
@@ -85,8 +85,8 @@
    "name": "a save knows its trip: the same carried save, the same fingerprint; another trip, another",
    "pass": true,
    "got": [
-    "k4g67z.2876",
-    "h4jzi.2876"
+    "azbxkg.2876",
+    "9hf6mh.2876"
    ],
    "want": "same, then different"
   },

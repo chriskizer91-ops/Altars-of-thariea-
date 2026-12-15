@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T22:40:41.158Z",
+ "when": "2026-12-15T01:11:23.754Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 14
+    "ms": 16
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2706.656509
+     "at": 2837.435758
     },
     {
      "closed": false,
-     "at": 2725.803273
+     "at": 2860.589481
     },
     {
      "closed": true,
-     "at": 2828.714813
+     "at": 2985.492514
     },
     {
      "closed": false,
-     "at": 2833.501924
+     "at": 2990.700782
     }
    ]
   },
@@ -151,7 +151,7 @@
    "what": "husk: frames and taps (careful, L17)",
    "ok": true,
    "got": {
-    "frames": 708,
+    "frames": 709,
     "taps": 6
    }
   },
@@ -171,7 +171,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa",
        "snarlMesa"
       ],
@@ -211,7 +210,6 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -237,7 +235,6 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -262,7 +259,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa",
        "snarlMesa"
       ],
@@ -314,12 +310,14 @@
      "flinch",
      "flinch",
      "attack",
-     "attack",
-     "flinch",
      "flinch",
      "attack",
      "flinch",
      "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
      "flinch",
      "flinch",
      "flinch",
@@ -410,13 +408,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.73,
+      "gauge": 0.7,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.62,
+      "gauge": 0.59,
       "down": false
      }
     ],
@@ -532,7 +530,7 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 22
+    "turns": 23
    }
   },
   {

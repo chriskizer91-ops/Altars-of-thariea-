@@ -144,6 +144,9 @@ export class MereGrowth {
     if (!this.journey.lowest) delete this.journey.lowest;
     this.trip = carried ? tripOf(carried) : null;
     this.events.push({ t: 0, what: 'arrived', level: this.st.level, xp: this.st.xp, by });
+    // Altars (Dec 15, Frostcrown's fix brought to every land): pieces already learned on arriving were told so in the lands
+    // before; without this the first XP here told every one of them again
+    { const al = A.setAltar(this.st); if (al) for (const p of al.pieces) if (!A.isCandle(p.item) && A.pieceLearned(this.st, p.item)) this.told['done:' + p.item] = 1; }
   }
   // the save's trip (which Noi's-ship arrival it started from), read without loading it
   savedTrip() { try { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return o && o.v === 1 ? (o.trip || null) : undefined; } catch (_) { return undefined; } }

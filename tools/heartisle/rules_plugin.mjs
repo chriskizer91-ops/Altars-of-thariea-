@@ -13,6 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import { growthPlugin, REPO, RULES_DATA } from '../home-isle/growth_plugin.mjs';
+import { addEarlier } from '../game/earlier_tables.mjs';      // (Dec 15: a carried save keeps every earlier land's items)
 
 const MERE = path.join(REPO, 'game', 'mirrormere'), HEART = path.join(REPO, 'game', 'heartisle');
 // each table's layers over the shared one: [folder, file, key in the file (null: the whole file)]
@@ -41,7 +42,7 @@ export function heartTable(name) {
     let add = read(f); if (key) add = add[key] || {};
     out = merge(out, add, key === null, path.basename(dir));
   }
-  return out;
+  return addEarlier(name, out, 'heartisle');
 }
 export const HEART_WORDS = [
   ['growth_ui.js', 'The bar stops at level ${s.level} on Home Isle: the great altar must be lit to grow. XP still teaches.', 'The bar stops at level ${s.level} on the Heartisle: the greatest altar must be lit. XP still teaches.'],

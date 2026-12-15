@@ -1,6 +1,6 @@
 {
- "when": "2026-12-14T20:42:36.074Z",
- "startSeconds": 9.5,
+ "when": "2026-12-15T01:12:30.837Z",
+ "startSeconds": 7.6,
  "checks": [
   {
    "name": "the page starts in node with no errors, at the landing below the snow line",
@@ -15,7 +15,7 @@
      -31.3,
      432.7
     ],
-    "seconds": 9.5
+    "seconds": 7.6
    }
   },
   {
@@ -23,7 +23,7 @@
    "pass": true,
    "got": {
     "level": 15,
-    "xp": 1410,
+    "xp": 1430,
     "lit": [
      "home",
      "mirrormere",
@@ -35,9 +35,9 @@
     ],
     "bar": {
      "level": 15,
-     "from": 1410,
+     "from": 1430,
      "to": null,
-     "have": 1410,
+     "have": 1430,
      "k": 1,
      "stopped": true,
      "toGo": 0,
@@ -695,7 +695,7 @@
   "greatLit",
   "eased"
  ],
- "seconds": 64.3,
+ "seconds": 56.1,
  "passed": 38,
  "of": 38
 }

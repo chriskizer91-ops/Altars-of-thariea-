@@ -537,10 +537,10 @@
   "yaw": 1.4999999999999998,
   "r": 4
  },
- "when": "2026-12-14T22:40:37.431Z",
- "ms": 16687,
+ "when": "2026-12-15T01:11:44.783Z",
+ "ms": 16714,
  "level": 18,
- "xp": 1655,
+ "xp": 1665,
  "lessonsMet": [
   "mesas:arrive",
   "great",
@@ -584,17 +584,6 @@
  ],
  "toasts": [
   "The camp altar rises. On it: Turquoise. +15 XP",
-  "Heron skull: learned. Keep it on your altar for its strength, or make room.",
-  "Lilac blossom: learned. Keep it on your altar for its strength, or make room.",
-  "Basket of yarn: learned. Keep it on your altar for its strength, or make room.",
-  "Potion bottle: learned. Keep it on your altar for its strength, or make room.",
-  "Moonstones: learned. Keep it on your altar for its strength, or make room.",
-  "Briar crowns: learned. Keep it on your altar for its strength, or make room.",
-  "Brass crescents: learned. Keep it on your altar for its strength, or make room.",
-  "Galaxy pot: learned. Keep it on your altar for its strength, or make room.",
-  "Pearls: learned. Keep it on your altar for its strength, or make room.",
-  "Water lilies: learned. Keep it on your altar for its strength, or make room.",
-  "Lily-pad jar: learned. Keep it on your altar for its strength, or make room.",
   "The sun temple. Its great bronze sun disc is gone, and the columns stand round an altar gone dark. +20 XP",
   "On the highest mesa: the sun temple, and the great altar dark in its middle.",
   "The great altar stands dark. It asks for level 17. 1 holder stands empty. Still to do: the Rite of Echoes. The Third Sun must be brought down first.",
@@ -629,7 +618,7 @@
    "t": 0,
    "what": "arrived",
    "level": 16,
-   "xp": 1420,
+   "xp": 1430,
    "by": "baked"
   },
   {
@@ -647,7 +636,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 15,
-   "total": 1435,
+   "total": 1445,
    "level": 16,
    "why": "mesas-camp-1"
   },
@@ -661,7 +650,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1455,
+   "total": 1465,
    "level": 16,
    "why": "temple"
   },
@@ -670,7 +659,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1475,
+   "total": 1485,
    "level": 16,
    "why": "stones"
   },
@@ -679,7 +668,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1495,
+   "total": 1505,
    "level": 16,
    "why": "slot"
   },
@@ -693,7 +682,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1515,
+   "total": 1525,
    "level": 16,
    "why": "falls"
   },
@@ -702,7 +691,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1535,
+   "total": 1545,
    "level": 16,
    "why": "dwelling1"
   },
@@ -711,7 +700,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1555,
+   "total": 1565,
    "level": 16,
    "why": "dwelling2"
   },
@@ -720,7 +709,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1575,
+   "total": 1585,
    "level": 16,
    "why": "dwelling3"
   },
@@ -729,7 +718,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1595,
+   "total": 1605,
    "level": 16,
    "why": "dwelling4"
   },
@@ -738,7 +727,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1615,
+   "total": 1625,
    "level": 16,
    "why": "dwelling5"
   },
@@ -747,7 +736,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1635,
+   "total": 1645,
    "level": 16,
    "why": "dwelling6"
   },
@@ -756,7 +745,7 @@
    "what": "findPlace",
    "xp": 20,
    "kept": 20,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "dwelling7"
   },
@@ -790,7 +779,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "mesas-camp-2"
   },
@@ -809,7 +798,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "mesas-camp-3"
   },
@@ -828,7 +817,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "mesas-camp-4"
   },
@@ -847,7 +836,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "mesas-camp-5"
   },
@@ -866,7 +855,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "mesas-camp-6"
   },
@@ -890,7 +879,7 @@
    "what": "lightAltar",
    "xp": 15,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "mesas-camp-7"
   },
@@ -909,7 +898,7 @@
    "what": "solveRite",
    "xp": 30,
    "kept": 0,
-   "total": 1655,
+   "total": 1665,
    "level": 17,
    "why": "The Rite of Echoes"
   },
@@ -1215,7 +1204,7 @@
     16,
     {
      "level": 16,
-     "xp": 1420,
+     "xp": 1430,
      "by": "baked"
     }
    ],
@@ -1278,9 +1267,9 @@
     17,
     {
      "level": 17,
-     "from": 1655,
+     "from": 1665,
      "to": null,
-     "have": 1655,
+     "have": 1665,
      "k": 1,
      "stopped": true,
      "toGo": 0,
@@ -1351,7 +1340,7 @@
    "pass": true,
    "got": [
     17,
-    1655
+    1665
    ],
    "want": 17
   },

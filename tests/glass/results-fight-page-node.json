@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T22:22:24.572Z",
+ "when": "2026-12-15T01:09:36.423Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 17
+    "ms": 16
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 717.146329
+     "at": 484.677885
     },
     {
      "closed": false,
-     "at": 740.961451
+     "at": 506.629038
     },
     {
      "closed": true,
-     "at": 862.535778
+     "at": 618.395236
     },
     {
      "closed": false,
-     "at": 868.528355
+     "at": 623.63707
     }
    ]
   },
@@ -113,7 +113,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 814,
+    "frames": 813,
     "taps": 6
    }
   },
@@ -216,9 +216,10 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk"
+       "snarlGlass",
+       "snarlGlass"
       ],
       "at": [
        400,
@@ -240,9 +241,10 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk"
+       "snarlGlass",
+       "snarlGlass"
       ],
       "at": [
        400,
@@ -264,9 +266,10 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk"
+       "snarlGlass",
+       "snarlGlass"
       ],
       "at": [
        400,
@@ -283,7 +286,7 @@
    "what": "encounter: about a third are husks (huskShare 0.35); none once the Hourglass is cut loose",
    "ok": true,
    "got": {
-    "husks": 145,
+    "husks": 142,
     "after": 0
    }
   },
@@ -296,9 +299,10 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk"
+       "snarlGlass",
+       "snarlGlass"
       ],
       "at": [
        400,
@@ -419,13 +423,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.66,
+      "gauge": 0.5,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.63,
       "down": false
      }
     ],
@@ -492,8 +496,8 @@
    "ok": true,
    "got": {
     "turns": 3,
-    "sand": 5,
-    "held": 2
+    "sand": 6,
+    "held": 0
    }
   },
   {
@@ -533,7 +537,7 @@
    "got": {
     "result": "won",
     "turns": 3,
-    "sandglass": 5
+    "sandglass": 6
    }
   },
   {

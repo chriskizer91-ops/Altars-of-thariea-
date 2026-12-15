@@ -39,7 +39,7 @@ check('Thistledown: a field spell the Rite of the Last Sheaf teaches', R.D.abili
 check('the Moonpetal Staff teaches Moonsteel while worn', (R.D.gear.moonpetalStaff.abilities || []).includes('moonsteel'), R.D.gear.moonpetalStaff.abilities);
 
 // ---- levels and the bar
-check('XP: level 11 at 1020, 12 at 1210; 13 lies past this land\'s table (only the great altar gives it; the Stormwall counts on)', A.xpFor(11) === 1020 && A.xpFor(12) === 1210 && !Number.isFinite(A.xpFor(13)), [A.xpFor(11), A.xpFor(12), String(A.xpFor(13))]);
+check('XP: level 11 at 1040, 12 at 1230; 13 lies past this land\'s table (only the great altar gives it; the Stormwall counts on)', A.xpFor(11) === 1040 && A.xpFor(12) === 1230 && !Number.isFinite(A.xpFor(13)), [A.xpFor(11), A.xpFor(12), String(A.xpFor(13))]);
 const st0 = A.load(AR.save).st;
 check('arrival: level 11 with the rules\' XP, loads with no problems', st0.level === 11 && st0.xp === A.xpFor(11) && A.load(AR.save).problems.length === 0, { level: st0.level, xp: st0.xp, problems: A.load(AR.save).problems });
 { const b = A.barOf(st0); check('arrival: the bar is open (190 XP to level 12)', !b.stopped && b.toGo === 190, b); }

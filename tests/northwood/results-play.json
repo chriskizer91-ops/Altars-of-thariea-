@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T00:18:55.928Z",
- "seconds": 23.53,
+ "when": "2026-12-15T01:12:18.186Z",
+ "seconds": 22.767,
  "passed": 74,
  "failed": 0,
  "checks": [
@@ -9,7 +9,7 @@
    "ok": true,
    "got": {
     "level": 10,
-    "xp": 1020,
+    "xp": 1040,
     "problems": []
    }
   },
@@ -18,9 +18,9 @@
    "ok": true,
    "got": {
     "level": 10,
-    "from": 1020,
+    "from": 1040,
     "to": null,
-    "have": 1020,
+    "have": 1040,
     "k": 1,
     "stopped": true,
     "toGo": 0,
@@ -154,16 +154,16 @@
    "ok": true,
    "got": [
     [
-     "long",
-     "long",
      "short",
-     "short"
+     "long",
+     "long",
+     "long"
     ],
     [
      "long",
-     "long",
      "short",
-     "long",
+     "short",
+     "short",
      "long"
     ]
    ]
@@ -173,9 +173,9 @@
    "ok": true,
    "got": [
     "long",
-    "long",
     "short",
-    "long",
+    "short",
+    "short",
     "long"
    ]
   },
@@ -230,7 +230,7 @@
      "what": "solveRite",
      "xp": 30,
      "kept": 0,
-     "total": 1020,
+     "total": 1040,
      "level": 10,
      "why": "The Owl's Rite"
     }

@@ -2,13 +2,13 @@
  "_about": "The Heartisle, step 3 (Dec 14, 2026): the state Io and Kore arrive in with nothing saved. Made by tools/heartisle/arrive.mjs BY HAND from what is built (lands 3 to 10 are not built, so no real run to level 20 can be played): Mirrormere's own arrival, Mirrormere done, level 20 at 620 XP, the altar set for level 20 with every carried piece and the game's twenty candles. A PROPOSAL until those lands are built; 'steps' says each step. 'save' is in the shape every land saves (game/shared/altar_rules.js save()); the page loads it with load(). Do not edit by hand: run the tool again.",
  "steps": [
   "Mirrormere done: its pieces carried, its gear in the bag, the Rite of the Still Mere done, its great altar lit, its spells learned",
-  "level 20 at 620 XP (bars of lands 3 to 10 are 0)",
+  "level 20 at 1825 XP (bars of lands 3 to 10 are 0)",
   "the altar set: 12 pieces of 22, 20 candles"
  ],
  "loadProblems": [],
  "summary": {
   "level": 20,
-  "xp": 620,
+  "xp": 1825,
   "greatLit": {
    "home": true,
    "mirrormere": true
@@ -127,7 +127,7 @@
  },
  "save": {
   "v": 2,
-  "xp": 620,
+  "xp": 1825,
   "level": 20,
   "altars": [
    {

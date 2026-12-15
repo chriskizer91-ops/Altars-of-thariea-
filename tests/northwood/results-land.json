@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T00:18:59.285Z",
+ "when": "2026-12-15T01:11:55.339Z",
  "passed": 30,
  "failed": 0,
  "checks": [
@@ -7,7 +7,7 @@
    "name": "the land builds",
    "ok": true,
    "got": {
-    "ms": 978
+    "ms": 898
    }
   },
   {

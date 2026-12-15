@@ -2,7 +2,7 @@
  "_about": "Northwood, step 3 (Dec 14, 2026): the state Io and Kore arrive in, with nothing saved. Made by tools/northwood/arrive.mjs from Mirrormere's own arrival (played from Home Isle), everything Mirrormere gives, the four great altars before Northwood lit, level 10 and the altar set at level 10 (12 pieces, 10 candles). Nothing from Bogmire Fen or the Heartwood (not settled yet). A save carried in on the journey is used instead whenever there is one. Do not edit by hand: run the tool again.",
  "summary": {
   "level": 10,
-  "xp": 1020,
+  "xp": 1040,
   "greatLit": {
    "home": true,
    "mirrormere": true,
@@ -107,7 +107,7 @@
  },
  "save": {
   "v": 2,
-  "xp": 1020,
+  "xp": 1040,
   "level": 10,
   "altars": [
    {

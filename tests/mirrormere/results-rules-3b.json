@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T19:34:45.279Z",
+ "when": "2026-12-15T01:11:49.326Z",
  "checks": [
   {
    "name": "Mirrormere's tables (shared + its own) point only at things that exist",
@@ -23,7 +23,8 @@
       "_about": "Eleven Altars' own bars, where these came from (the game used them until Dec 11)"
      },
      "_dec11": "Step 4, part 5 (Dec 11, the coordinator's decision, a proposal Christopher can overrule; the coordinator had told him on Dec 9 that the bars would need to grow when creatures add XP): 60 -> 140 and 120 -> 280. With the animals (22 cursed, 10 XP each), the snarl fights (8 each) and the Blight Wraith (40) in, level 3 came after a fifth of the island's places (tests/home-isle/pace4.py: 6.4 minutes in); at 140 and 280 it comes after about two thirds of them on the shortest way.",
-     "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280)."
+     "_dec13": "Mirrormere stage A (a PROPOSAL Christopher can overrule; the reasoning Home Isle's bars used on Dec 11): level 4 is given by Home Isle's great altar (no bar: 0). Level 5: 200. Stage A holds 245 XP (7 places at 20, 7 camp altars at 15); a player who goes round nearest first (Home Isle's pace model's way: 7 m/s on land, 4.2 m/s swimming, the same seconds for each thing done) gets level 5 at minute 5.2, after 11 of the 14 things that give XP (7 places, 7 camp altars), with 45 XP to spare (tests/mirrormere/pace.py); with stage B's rite and drowned village (65 XP more) 200 is 65% of the land's XP before creatures, Home Isle's 'about two thirds of the places'. Home Isle's later level (280 XP) took 7.5 minutes of the same model WITH its animals and fights; when step 4 brings Mirrormere's creatures this bar should be looked at again, as Home Isle's were (60/120 to 140/280).",
+     "_game": "Dec 15: levels 4 to 5 set from the whole game's one table (tools/game/bars.json)."
     },
     [
      "_about",
@@ -61,7 +62,8 @@
     "_about",
     "_from",
     "_dec11",
-    "_dec13"
+    "_dec13",
+    "_game"
    ],
    "want": [
     "2",

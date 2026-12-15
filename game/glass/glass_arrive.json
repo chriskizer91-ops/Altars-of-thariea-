@@ -2,12 +2,12 @@
  "_about": "The Glass Desert, step 3 (Dec 14, 2026): the state Io and Kore arrive in when nothing was carried by Noi's ship (a player who comes by the journey brings their own). Made by tools/glass/arrive.mjs: Mirrormere's arrival (a player who left Home Isle by the shortest way, from Home Isle's own pace model) loaded with the desert's rules, at the level the level plan gives here (18) with exactly the XP that level needs (glass_levels.json bars, with placeholders for the lands not built), with the Sun-Bronze Knife from the Red Mesas (for the weaving) and the candles the game plans at 18. The pieces, gear and spells of the lands in between cannot be carried yet (their tables do not exist). Do not edit by hand: run the tool again.",
  "summary": {
   "level": 18,
-  "xp": 1620,
+  "xp": 1665,
   "bar": {
    "level": 18,
-   "from": 1620,
-   "to": 1780,
-   "have": 1620,
+   "from": 1665,
+   "to": 1825,
+   "have": 1665,
    "k": 0,
    "stopped": false,
    "toGo": 160,
@@ -113,7 +113,7 @@
  },
  "save": {
   "v": 2,
-  "xp": 1620,
+  "xp": 1665,
   "level": 18,
   "altars": [
    {
