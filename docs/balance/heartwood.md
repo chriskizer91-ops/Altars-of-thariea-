@@ -2,7 +2,7 @@
 
 To make this report again (about 20 seconds): `node tests/heartwood/playtest.mjs`. The same, as a test that fails when a fight leaves its targets: `node tests/heartwood/playtest.mjs --check`.
 
-Made 2026-12-14 20:27 UTC. 161 kinds of fight (each fight with the kits a player can have when she meets it, x 7 testers), 200 fights each, each with its own luck, played in 42 s through the same rules file the page uses (`game/heartwood/fight_core.js` with the land's table `game/heartwood/hw_fights.json`). **Targets: 142 of 142 met.**
+Made 2026-12-15 00:40 UTC. 161 kinds of fight (each fight with the kits a player can have when she meets it, x 7 testers), 200 fights each, each with its own luck, played in 42 s through the same rules file the page uses (`game/heartwood/fight_core.js` with the land's table `game/heartwood/hw_fights.json`). **Targets: 142 of 142 met.**
 
 ## In plain words
 
@@ -31,11 +31,11 @@ Random fights are played with all three kits; the Knell with L9 and L9best (it w
 
 ## The testers (tests/heartwood/testers.js)
 
-- **Card-follower** (`cards`): A first-time player doing what the lesson cards say: her first spell at the first foe; against the False Moon what the bar says its part takes (Blade for the rim, her first spell for the spokes, her great ritual for the heart, and her first spell while it gathers); Lunar Mend or Silverleaf Salve when a witch is under 45, Bramble Cradle when one is under 70 and no thorns are up (gate fights only).
+- **Card-follower** (`cards`): A first-time player doing what the lesson cards say: her first spell at the first foe; against the Knell what the bar says its part takes (Blade for the roots of thread, her first spell for the wrap round the bell, her great ritual for the heart, and her first spell while it gathers); Lunar Mend or Silverleaf Salve when a witch is under 45, Bramble Cradle when one is under 70 and no thorns are up (gate fights only).
 - **Blade masher** (`masher`): Blade on every turn, at the first foe.
 - **One-spell player** (`oneSpell`): Always her first spell (Io: Starbolt, Kore: Jest Sparks), at the first foe; never anything else.
 - **Never heals, never guards** (`careless`): Her first spell, and what the bar says a part takes, but never a heal, a guard or Mirage.
-- **Careful player** (`careful`): Has learned each foe's rhythm (its sweeps, the False Moon's Pull) and the size of its blows (the numbers she has seen): heals when a witch is under 55, or when the next blow could take one to the ground (Silverleaf Salve for one low witch, Lunar Mend when both are down a lot); before a sweep Io raises Bramble Cradle if its thorns are not up, Kore Mirage if she is under 70; against the False Moon what its part takes, her strongest spell for the spokes, and while her great ritual gathers at the heart she heals, guards or waits with Blade; otherwise her strongest spell at the weakest foe.
+- **Careful player** (`careful`): Has learned each foe's rhythm (its sweeps, the Knell's tolls) and the size of its blows (the numbers she has seen): heals when a witch is under 55, or when the next blow could take one to the ground (Silverleaf Salve for one low witch, Lunar Mend when both are down a lot); before a sweep Io raises Bramble Cradle if its thorns are not up, Kore Mirage if she is under 70; against the Knell what its part takes, her strongest spell for the wrap, and while her great ritual gathers at the heart she heals, guards or waits with Blade; otherwise her strongest spell at the weakest foe.
 - **Random tapper** (`random`): Taps any button that can be tapped, at any foe, by chance.
 - **Runner** (`runner`): Taps Run every time it is there; at the gate (no running) her first spell.
 

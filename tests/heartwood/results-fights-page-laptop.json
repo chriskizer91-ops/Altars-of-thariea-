@@ -52,7 +52,7 @@
     "z": -57,
     "spent": false,
     "staged": false,
-    "tolls": 2
+    "tolls": 1
    }
   },
   {
@@ -69,8 +69,7 @@
    "got": {
     "kind": "warden",
     "foes": [
-     "rotwarden",
-     "snarlHeart"
+     "rotwarden"
     ]
    }
   },
@@ -79,7 +78,7 @@
    "pass": true,
    "got": {
     "result": "won",
-    "taps": 18,
+    "taps": 8,
     "after": [
      89.86581597952426,
      -82.19392236422959
@@ -111,8 +110,8 @@
     "cursed": false,
     "curse": 0,
     "state": "peace",
-    "x": 139,
-    "z": -71
+    "x": 138,
+    "z": -69
    }
   },
   {
@@ -151,17 +150,17 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.85,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 1,
+      "gauge": 0.88,
       "down": false
      }
     ],
-    "menu": "kore",
+    "menu": null,
     "result": null,
     "E": {
      "calm": 200,
@@ -171,8 +170,7 @@
       {
        "kind": "warden",
        "keys": [
-        "rotwarden",
-        "snarlHeart"
+        "rotwarden"
        ],
        "at": [
         90,
@@ -190,7 +188,7 @@
         -60
        ],
        "walked": 0,
-       "t": 92.7999999999973
+       "t": 72.46666666666512
       }
      ]
     },
@@ -214,6 +212,14 @@
      "good": 1,
      "ms": 1
     }
+   }
+  },
+  {
+   "name": "laptop: no wind streaks over the witches while the fight holds the world",
+   "pass": true,
+   "got": {
+    "s": 0.17,
+    "wall": 62.7
    }
   },
   {
@@ -267,8 +273,8 @@
    "got": []
   }
  ],
- "passed": 16,
- "of": 16,
+ "passed": 17,
+ "of": 17,
  "shots": [
   "fight-laptop-1-random.jpg",
   "fight-laptop-1-menu.jpg",
@@ -282,7 +288,7 @@
   "fight-laptop-5-belfry-after.jpg"
  ],
  "load": 17,
- "took": 188,
+ "took": 201,
  "errors": [],
- "when": "2026-12-14 21:29"
+ "when": "2026-12-15 00:32"
 }

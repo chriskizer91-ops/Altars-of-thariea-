@@ -485,7 +485,7 @@ export class HeartGrowth {
     d.innerHTML = `<div style="width:min(420px,100%);border-radius:18px;padding:18px 18px 14px;background:rgba(26,12,38,.97);border:1px solid rgba(240,201,122,.5);text-align:center">
       <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">The Heartwood</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">${Journey.inGame() ? 'Noi\'s ship waits where the wall of trunks has eased.' : 'This is as far as the build goes.'}</div>
       <table style="width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums">${row('Level', s.level)}${row('Pieces found', `${pieces.filter(f => this.taken.has(f)).length} of ${pieces.length}`)}${row('Places found', `${this.found.size} of ${this.places.length}`)}${row('Camp altars raised', `${raised} of ${this.sites.filter(o => o.kind === 'lesser').length}`)}${row('Time played', `${mins} min ${String(secs).padStart(2, '0')} s`)}</table>
-      <button class="gr-btn" id="gEndSail" style="width:100%;margin-top:14px;min-height:50px">Sail on to the Heartwood</button>
+      <button class="gr-btn" id="gEndSail" style="width:100%;margin-top:14px;min-height:50px">Sail on to Northwood</button>
       <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:8px;min-height:50px">Back to the wood</button></div>`;
     document.body.appendChild(d); P.pause(); this.left = true; this.events.push({ t: P.S.t, what: 'left' }); this.save('left');
     // the journey: Noi's ship takes them on to Northwood with what they carry; on this page alone its card says so

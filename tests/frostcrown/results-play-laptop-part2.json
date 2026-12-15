@@ -1,0 +1,49 @@
+{
+ "setting": "laptop",
+ "arrive": {
+  "level": 15,
+  "xp": 1410,
+  "problems": [],
+  "stopped": true
+ },
+ "rite": {
+  "solved": true,
+  "quick": true
+ },
+ "learned": [
+  true,
+  true
+ ],
+ "great_asks_orrery": [
+  "rimeOrrery"
+ ],
+ "great_label_after": "Light the great altar",
+ "lit": {
+  "level": 16,
+  "great": true,
+  "eased": true,
+  "edge": {
+   "x": 45,
+   "z": 493
+  }
+ },
+ "way_on": {
+  "wall": [
+   {
+    "piece": "iceblock",
+    "kind": "",
+    "n": 887,
+    "near": 2502,
+    "far": 422
+   }
+  ],
+  "wallTris": 2219274,
+  "wallDrawn": 55044,
+  "stormT": 0,
+  "foot": 0,
+  "hold": 0
+ },
+ "end_card": true,
+ "errors": [],
+ "pass": true
+}

@@ -58,16 +58,16 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.81,
+      "gauge": 0.97,
       "down": false,
-      "y": 114.72
+      "y": 145.21
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.91,
+      "gauge": 0.95,
       "down": false,
-      "y": 115.73
+      "y": 144.98
      }
     ],
     "menu": null,
@@ -104,14 +104,15 @@
     },
     "beaten": false,
     "stage": {
-     "moved": 0,
-     "turn": 0,
+     "moved": 26,
+     "turn": 30,
      "hidden": 0,
      "landmarks": 0,
      "ground": 0,
-     "tried": 612,
-     "good": 0,
-     "ms": 27,
+     "walls": 0,
+     "tried": 1212,
+     "good": 42,
+     "ms": 29,
      "roofY": null
     }
    }
@@ -146,16 +147,16 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.99,
       "down": false,
-      "y": 90.42
+      "y": 144.66
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.87,
+      "gauge": 0.83,
       "down": false,
-      "y": 89.25
+      "y": 145.8
      }
     ],
     "menu": null,
@@ -189,7 +190,7 @@
         229
        ],
        "walked": 0,
-       "t": 35.900000000000524
+       "t": 36.3000000000005
       }
      ]
     },
@@ -205,13 +206,14 @@
     },
     "beaten": false,
     "stage": {
-     "moved": 0,
+     "moved": 32,
      "turn": 0,
      "hidden": 0,
      "landmarks": 0,
-     "ground": 2,
-     "tried": 612,
-     "good": 1,
+     "ground": 0,
+     "walls": 0,
+     "tried": 1212,
+     "good": 50,
      "ms": 12,
      "roofY": null
     }
@@ -222,7 +224,7 @@
    "pass": true,
    "got": {
     "result": "won",
-    "taps": 12
+    "taps": 13
    }
   },
   {
@@ -287,19 +289,19 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.81,
+      "gauge": 0.79,
       "down": false,
       "y": 29.55
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 1,
+      "gauge": 0.85,
       "down": false,
       "y": 29.55
      }
     ],
-    "menu": "kore",
+    "menu": null,
     "result": null,
     "E": {
      "calm": 200,
@@ -330,7 +332,7 @@
         229
        ],
        "walked": 0,
-       "t": 35.900000000000524,
+       "t": 36.3000000000005,
        "result": "won"
       },
       {
@@ -341,7 +343,7 @@
         566
        ],
        "walked": 0,
-       "t": 87.46666666666427
+       "t": 90.59999999999742
       }
      ]
     },
@@ -362,16 +364,17 @@
      "hidden": 0,
      "landmarks": 0,
      "ground": 0,
+     "walls": null,
      "tried": 1,
      "good": 1,
-     "ms": 0,
+     "ms": 1,
      "roofY": 29.549999999999997
     }
    }
   },
   {
    "name": "laptop: no animal is drawn inside the fight",
-   "pass": false,
+   "pass": true,
    "got": null
   },
   {
@@ -379,7 +382,7 @@
    "pass": true,
    "got": {
     "result": "won",
-    "taps": 50,
+    "taps": 53,
     "beaten": true
    }
   },
@@ -414,11 +417,11 @@
    "got": []
   }
  ],
- "when": "2026-12-14 21:57",
+ "when": "2026-12-14 22:39",
  "setting": "laptop",
  "tris": {
-  "max": 1979323,
-  "n": 61
+  "max": 2358820,
+  "n": 63
  },
  "pictures": [
   "fight-laptop-horncliff.jpg",
@@ -437,7 +440,7 @@
   "fight-laptop-5-light-out.jpg"
  ],
  "errors": [],
- "load": 17.0,
- "pass": false,
- "seconds": 238
+ "load": 16.4,
+ "pass": true,
+ "seconds": 257
 }

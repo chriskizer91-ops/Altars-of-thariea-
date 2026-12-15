@@ -107,6 +107,17 @@ export class NorthFight {
     } catch (e) { console.warn('bare crown', e); }
     if (G.bareCrownCut) this.crownGone();
   }
+  // while "How hard?" shows: a still view of the Bare Crown from inside the ring, to one side of the altar (Dec 14 browser
+  // check: with the camera behind the witches it could stand inside the Crown's 5.9 m of thread)
+  crownView() {
+    const P = this.p, c = this.crownAt, a = this.altarAt; if (!c || !a || !this.crown || this.crown.gone) return;
+    const dx = a.x - c.x, dz = a.z - c.z, l = Math.hypot(dx, dz) || 1, fx = dx / l, fz = dz / l, pl = P.player();
+    const side = ((pl.pos.x - c.x) * -fz + (pl.pos.z - c.z) * fx) < 0 ? -1 : 1;      // (on the witches' side of the line altar to Crown)
+    const wide = innerWidth >= innerHeight, k = wide ? 1 : 1.35;      // (the card sits in the middle: on a wide screen the Crown stands to its left, on a tall one above it)
+    const x = c.x + (fx * 6 - fz * 10 * side) * k, z = c.z + (fz * 6 + fx * 10 * side) * k, gy = P.world.h(c.x, c.z);
+    const vx = c.x - x, vz = c.z - z, vl = Math.hypot(vx, vz) || 1, rx = -vz / vl, rz = vx / vl, sh = wide ? 7.5 : 0;
+    P.S.freeCam = { pos: [x, Math.max(P.world.h(x, z), gy) + 2.4, z], look: [c.x + rx * sh, gy + (wide ? 2.6 : -1.8), c.z + rz * sh] }; P.S.snap = true;
+  }
   crownGone() { if (this.crown) this.crown.hold.visible = false; this.crown && (this.crown.gone = true); }
   playCrown(move) { const c = this.crown; if (!c || c.move === move) return; c.move = move; try { c.model.play(move); } catch (_) { } }
   worldCrown(dt) {
@@ -303,9 +314,10 @@ export class NorthFight {
     el.innerHTML = `<h3>How hard?</h3><div class="who">The Bare Crown · the wolf pack and the lynx first</div>` + ch.map((c, i) => `<button data-b="${c.id}" ${c.ok ? '' : 'disabled'} class="${c.id === def ? 'def' : ''}">${c.name}${P.touch ? '' : `<span class="k">${i + 1}</span>`}<small>${c.ok ? c.line : c.why}</small></button>`).join('') + `<button data-b="" class="not">Not yet<small>it fades back into the dark</small></button>`;
     el.classList.remove('gone'); this.hud(false);
     for (const ev of ['touchstart', 'mousedown']) el.addEventListener(ev, e => e.stopPropagation());
+    this.crownView();
     this.emit('bossPicker', { boss });
     return new Promise(res => {
-      const done = s => { el.classList.add('gone'); removeEventListener('keydown', key); this.picking = false; this.hud(true); P.S.hold = false; this.events.push({ t: P.S.t, what: 'bossPick', boss, setting: s || null }); this.emit('bossPick', { setting: s || null }); res(s || null); };
+      const done = s => { el.classList.add('gone'); removeEventListener('keydown', key); this.picking = false; this.hud(true); P.S.hold = false; P.S.freeCam = null; P.S.snap = true; this.events.push({ t: P.S.t, what: 'bossPick', boss, setting: s || null }); this.emit('bossPick', { setting: s || null }); res(s || null); };
       el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; done(b.dataset.b); };
       const key = e => { const i = '1234'.indexOf(e.key); if (i >= 0 && ch[i] && ch[i].ok) done(ch[i].id); if (e.key === 'Escape') done(''); };
       addEventListener('keydown', key);

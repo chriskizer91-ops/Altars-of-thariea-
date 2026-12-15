@@ -3,7 +3,7 @@
   2. the same with "Laptop" (mouse, 960 x 540), clicking its button
   3. "10M View" by address (?test&preset=ultra): the start view's triangles
 Each: page errors, requests to the internet, what the screen shows, the chapter card.
-NOT RUN YET (no browser where it was written).   python3 -I tests/bogmire/smoke.py   -> tests/bogmire/results-smoke.json"""
+Run in the test browser in wave 2 (Dec 14-15).   python3 -I tests/bogmire/smoke.py   -> tests/bogmire/results-smoke.json"""
 import os, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

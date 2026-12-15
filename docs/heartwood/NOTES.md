@@ -96,3 +96,24 @@
     142 of 142. Browser: tests/heartwood/fights_page.py (new; laptop and phone), growth.py (now cuts the Knell first).
   - NOT done: the Belfry Clapper and the bell's memory crystal as finds after the Knell; heals and Bramble Cradle do not
     reach animals (as in Bogmire); EA's curse glow on the ground (uSpire) not wired.
+- Dec 14 (wave 2, second helper): took over after the server restart. Done before the stop: smoke.py 13 of 13 (laptop and
+  phone); fights_page.py 16 of 16 laptop and phone (run 1); the wind's streaks stopped while a fight holds the world
+  (hw_play.js windFx: they stood as a white bead column over Io in the Knell's fight). Left: fights_page.py laptop again
+  (after that fix), places.py, growth.py laptop and phone (both were cut off by the restart), the pictures, the build.
+- Dec 14 (wave 2, second helper): places.py 6 of 6 at Laptop (every place built, none floating, all on dry ground in the
+  wall, every camp altar and place walked to, the ring holds her out, no errors). Fixed in the test only: the oldest oak
+  stood straight in the way to the chapel (she steps 15 m aside and walks on), and the hollow giant is walked into by its
+  doorway (it faces the land's middle, as Eleven Altars builds it). Browser runs go through work/heartwood/scripts/locked.sh.
+- Dec 15 (wave 2, second helper): growth.py laptop 20 of 20 (camps, places, arch, the rite by its buttons, Rootway in and
+  out, finds, the great altar asking for the Knell, level 10, walking out, the save, the lessons, no errors). Fixed in the
+  test only: walks go as a player goes (drive.py go(): the town by its gate, the hollow giant by its doorway, a step
+  aside at a trunk); the laptop's Begin-the-rite button ends with its key (E); Cast answers a press, not a click (as
+  Bogmire's). Next: fights_page.py laptop again (the wind fix), growth.py phone, the pictures, the build.
+- Dec 15: growth.py phone 20 of 20 (412 x 915, touch). Next: fights_page.py laptop again (after the wind fix), pictures.
+- Dec 15: fights_page.py 17 of 17 at Laptop and at Phone (a new check: no wind streaks over the witches in a fight; the
+  pictures now show none). FIXED a real bug the end-card picture showed: its button said "Sail on to the Heartwood"
+  (Bogmire's words); now "Sail on to Northwood" (hw_growth.js endCard), with a check in page_check.mjs (103 of 103).
+  The testers' words in the report no longer say "the False Moon" (Mirrormere's). Rebuilt: build/heartwood.html 26.1 MB.
+  Node checks re-run: fight_page_test 52/52, page_check 103/103, rules 36/36, lessons 8/8, journey 14/14, land OK,
+  playtest --check 142/142. Pictures kept: docs/heartwood/pictures/ (17 jpg, 3.8 MB). WAVE 2 DONE for this land.
+  Odd, not looked into: on Hard the careful tester wins 200 of 200 with the typical kit but 171 of 200 with the best kit.

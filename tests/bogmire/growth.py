@@ -6,16 +6,18 @@ the black water, walk on under the thickets into the dark heart; Begin the rite 
 buttons ('Light pole 1'..'7'): Featherfoot to both, level 7; Featherfoot over the mire; take every find; light the great
 altar: level 8, the web falls; walk out where the edge eased toward the Heartwood; and the save in the fen's own place in storage.
 The game's clock is stepped by hand (1/30 s a step); the walks are not drawn (S.noDraw), the pictures are.
-NOT RUN YET (no browser where it was written).
+Run in the test browser in wave 2 (Dec 14-15).
   python3 -I tests/bogmire/growth.py laptop     (1280 x 720, mouse)      -> tests/bogmire/results-growth-laptop.json
-  python3 -I tests/bogmire/growth.py phone      (412 x 915, touch)       -> tests/bogmire/results-growth-phone.json"""
+  python3 -I tests/bogmire/growth.py phone      (412 x 915, touch)       -> tests/bogmire/results-growth-phone.json
+  add 'near' (growth.py laptop near) to put her a few metres off each camp and place instead of the long walks (places.py walks them)."""
 import json, os, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive import Fen, Checks, results, WALK
 SET = sys.argv[1] if len(sys.argv) > 1 else 'laptop'
 PHONE = SET == 'phone'
-C = Checks(); R = {'setting': SET, 'walks': []}
+NEAR = 'near' in sys.argv[2:]      # (wave 2: put her a few metres off each camp and place instead of the long walks, which places.py makes; to fit the shared browser's turns)
+C = Checks(); R = {'setting': SET, 'walks': [], 'near': 'near' in sys.argv[2:]}
 LIB = r'''
 window.__B = {
   st() { const G = __M().growth, s = G.summary(); return { level: s.level, xp: s.xp, held: s.held, raised: s.raised, found: s.found, taken: s.taken, rites: s.rites, great: s.greatLit, eased: s.eased, left: s.left, prompt: G.ui.promptLabel,
@@ -57,13 +59,16 @@ with Fen(SET, size, touch=PHONE, mobile=PHONE) as m:
     s = B('() => __B.st()'); C('walking to the first camp altar and pressing its prompt raises it and gives the Bog myrtle', camps[0]['id'] in s['raised'] and s['held'].get('bogMyrtle', 0) >= 1, {'pressed': lab, **s})
     m.shot('growth-%s-02-camp1.jpg' % SET); B('() => __B.close()')
     for c in camps[1:]:
+        if NEAR: B('([x, z]) => __B.put(x, z)', [c['x'] + 5, c['z'] + 5])
         w = B(WALK, [c['x'], c['z'], 240, 4]); w['to'] = c['id']; R['walks'].append(w)
         B('([x, z]) => __B.approach(x, z)', [c['x'], c['z']]); B('() => __B.press()'); B('() => __B.run(1)'); B('() => __B.close()')
     s = B('() => __B.st()'); C('every camp altar is walked to and raised', len(s['raised']) == 7, {'raised': s['raised'], 'walks': [w for w in R['walks'] if not w['reached']]})
     places = B('() => __M().growth.places.map(p => ({ name: p.name, x: p.x, z: p.z, r: p.r }))')
     for p in places:
+        if p['name'] == 'The dark heart': continue      # (wave 2: inside the drowned thickets; reached only under the water, checked after the dive)
+        if NEAR: B('([x, z]) => __B.put(x, z)', [p['x'] + (max(4, p['r'] * 0.6) if p['r'] else 6), p['z']])
         w = B(WALK, [p['x'], p['z'], 240, max(2, (p['r'] or 6) * 0.3)]); w['to'] = p['name']; R['walks'].append(w); B('() => __B.run(1)')
-    s = B('() => __B.st()'); C('every place is found by walking (and swimming) to it', len(s['found']) == len(places), {'found': s['found'], 'of': [p['name'] for p in places]})
+    s = B('() => __B.st()'); C('every place but the dark heart is found by walking (and swimming) to it', len(s['found']) == len(places) - 1, {'found': s['found'], 'of': [p['name'] for p in places]})
     P = B('() => { const P = __M().marks.P; return { mire: P.mire, heart: P.heart, ring: P.ring, band: [50, 67] }; }')
     mi, H = P['mire'], P['heart']
     B('([x, z]) => __B.put(x, z)', [mi['x'] + mi['r'] + 3, mi['z']]); v = B('([x, z]) => __B.pace(x, z, 2)', [mi['x'] - mi['r'], mi['z']])
@@ -84,6 +89,7 @@ with Fen(SET, size, touch=PHONE, mobile=PHONE) as m:
     lab = B('() => __B.press()'); B('() => __B.run(0.3)')
     C('at the ring the prompt reads Begin the rite and opens the rite', lab == 'Begin the rite' and B('() => __M().cast.rite.open'), lab)
     m.shot('growth-%s-05-rite.jpg' % SET)
+    s = B('() => __B.st()'); C('come up out of the water onto the dark heart, it is found too (every place found)', len(s['found']) == len(places), s['found'])
     best = B('() => __B.ringBest()') or []
     for k in best:
         m.pg.click('[aria-label="Light pole %d"]' % (k + 1)); B('() => __B.run(0.1)')

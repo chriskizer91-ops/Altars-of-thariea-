@@ -65,3 +65,14 @@
 - Seen in the pictures, not fixed: page_check's cliff-dwelling picture is badly framed (the camera, parked with the
   dwelling's cliff behind it, rises to the mesa top and looks down through the rim); on Laptop the Third Sun's disc sits
   under the foe bar at the top of the gate's wide shot; Laptop starts at 2.84 M triangles (Phone 1.66 M).
+- Dec 14 (wave 2, second helper, carried on after the server restart): page_check.py's cliff-dwelling picture fixed: the
+  dwelling's rot points INTO its wall (found in node: the ground rises about 30 m that way), so the witches now stand on
+  the canyon floor 26 m out in front and a fixed camera looks at the dwelling (laptop-dwelling.jpg: the dwelling in the
+  red wall, plain). page_check.py takes place names to retake only those pictures (`page_check.py dwelling`, Laptop).
+  The fight camera's free box top is now 0.74 (was 0.8) in mesas_fights.json, so on Laptop the Third Sun sits lower,
+  under the foes' bar and the gate line. Rebuilt: build/mesas.html 25.5 MB. Node: rules 30/30, marks 20/20, play 38/38,
+  lessons 8/8, journey 8/8, fight_page_test 41/41, playtest --check 148/148. Browser (under the lock): page_check
+  dwelling (no errors), fights_page laptop 13/13 (109 s, husk 22 taps, Third Sun Medium won in 23 taps, most triangles
+  2.48 M), phone 13/13 (85 s, 19 and 25 taps, 1.62 M), no page errors. Work for (A) and (B) is finished.
+- Still open (not fixed): Laptop starts at 2.84 M triangles (Phone 1.66 M); on Laptop the Third Sun's top spikes still
+  touch the gate line under the foes' bar (the disc itself is clear).

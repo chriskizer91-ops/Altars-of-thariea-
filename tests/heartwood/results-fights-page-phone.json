@@ -69,7 +69,8 @@
    "got": {
     "kind": "warden",
     "foes": [
-     "rotwarden"
+     "rotwarden",
+     "snarlHeart"
     ]
    }
   },
@@ -78,7 +79,7 @@
    "pass": true,
    "got": {
     "result": "won",
-    "taps": 7,
+    "taps": 18,
     "after": [
      89.86581597952426,
      -82.19392236422959
@@ -110,7 +111,7 @@
     "cursed": false,
     "curse": 0,
     "state": "peace",
-    "x": 139,
+    "x": 141,
     "z": -71
    }
   },
@@ -150,17 +151,17 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.96,
+      "gauge": 0.78,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.89,
+      "gauge": 1,
       "down": false
      }
     ],
-    "menu": null,
+    "menu": "kore",
     "result": null,
     "E": {
      "calm": 200,
@@ -170,7 +171,8 @@
       {
        "kind": "warden",
        "keys": [
-        "rotwarden"
+        "rotwarden",
+        "snarlHeart"
        ],
        "at": [
         90,
@@ -188,7 +190,7 @@
         -60
        ],
        "walked": 0,
-       "t": 71.33333333333185
+       "t": 94.3999999999972
       }
      ]
     },
@@ -210,8 +212,16 @@
      "ground": 0,
      "tried": 1,
      "good": 1,
-     "ms": 1
+     "ms": 0
     }
+   }
+  },
+  {
+   "name": "phone: no wind streaks over the witches while the fight holds the world",
+   "pass": true,
+   "got": {
+    "s": 0.17,
+    "wall": 62.7
    }
   },
   {
@@ -228,7 +238,7 @@
      "tolls": 6
     },
     "cut": true,
-    "taps": 33
+    "taps": 32
    }
   },
   {
@@ -265,8 +275,8 @@
    "got": []
   }
  ],
- "passed": 16,
- "of": 16,
+ "passed": 17,
+ "of": 17,
  "shots": [
   "fight-phone-1-random.jpg",
   "fight-phone-1-menu.jpg",
@@ -279,8 +289,8 @@
   "fight-phone-4-part.jpg",
   "fight-phone-5-belfry-after.jpg"
  ],
- "load": 15,
- "took": 108,
+ "load": 17,
+ "took": 129,
  "errors": [],
- "when": "2026-12-14 22:26"
+ "when": "2026-12-15 00:37"
 }

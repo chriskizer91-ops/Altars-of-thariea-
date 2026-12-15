@@ -1,0 +1,77 @@
+{
+ "places": {
+  "landing": {
+   "name": "Where Noi set down",
+   "ground": 250.62,
+   "standY": 248.83,
+   "standGround": 248.83,
+   "wall": 71
+  },
+  "town": {
+   "name": "The ice town",
+   "ground": 348.97,
+   "standY": 346.22,
+   "standGround": 346.22,
+   "wall": 260
+  },
+  "observatory": {
+   "name": "The observatory",
+   "ground": 364.29,
+   "standY": 360.67,
+   "standGround": 360.67,
+   "wall": 135
+  },
+  "well": {
+   "name": "The ice town's well",
+   "ground": 354.31,
+   "standY": 351.56,
+   "standGround": 351.56,
+   "wall": 264
+  },
+  "shore": {
+   "name": "Frostmere's frozen shore",
+   "ground": 233.89,
+   "standY": 234.69,
+   "standGround": 234.69,
+   "wall": 72
+  },
+  "cave": {
+   "name": "The hermit's cave",
+   "ground": 272.38,
+   "standY": 283.87,
+   "standGround": 283.87,
+   "wall": 160
+  },
+  "cairn": {
+   "name": "The summit cairn",
+   "ground": 432.51,
+   "standY": 416.48,
+   "standGround": 416.48,
+   "wall": 73
+  },
+  "bridges": {
+   "name": "The crevasse bridges",
+   "ground": 231.12,
+   "standY": 249.6,
+   "standGround": 249.6,
+   "wall": 85
+  },
+  "rings": {
+   "name": "The orrery's frozen rings",
+   "ground": 362.25,
+   "standY": 358.48,
+   "standGround": 358.48,
+   "wall": 145
+  }
+ },
+ "orrery": {
+  "state": "up",
+  "x": -107,
+  "y": 390,
+  "z": -203,
+  "spent": false,
+  "notReady": "ember"
+ },
+ "errors": [],
+ "pass": true
+}

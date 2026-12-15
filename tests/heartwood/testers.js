@@ -47,7 +47,7 @@ function forPart(v, f, spellPick) {
 export const TESTERS = {
   cards: {
     name: 'Card-follower',
-    words: 'A first-time player doing what the lesson cards say: her first spell at the first foe; against the False Moon what the bar says its part takes (Blade for the rim, her first spell for the spokes, her great ritual for the heart, and her first spell while it gathers); Lunar Mend or Silverleaf Salve when a witch is under 45, Bramble Cradle when one is under 70 and no thorns are up (gate fights only).',
+    words: 'A first-time player doing what the lesson cards say: her first spell at the first foe; against the Knell what the bar says its part takes (Blade for the roots of thread, her first spell for the wrap round the bell, her great ritual for the heart, and her first spell while it gathers); Lunar Mend or Silverleaf Salve when a witch is under 45, Bramble Cradle when one is under 70 and no thorns are up (gate fights only).',
     choose(v) {
       if (v.boss) {
         if (lowest(v) < 45 && heal(v)) return { id: heal(v) };
@@ -77,7 +77,7 @@ export const TESTERS = {
   },
   careful: {
     name: 'Careful player',
-    words: 'Has learned each foe\'s rhythm (its sweeps, the False Moon\'s Pull) and the size of its blows (the numbers she has seen): heals when a witch is under 55, or when the next blow could take one to the ground (Silverleaf Salve for one low witch, Lunar Mend when both are down a lot); before a sweep Io raises Bramble Cradle if its thorns are not up, Kore Mirage if she is under 70; against the False Moon what its part takes, her strongest spell for the spokes, and while her great ritual gathers at the heart she heals, guards or waits with Blade; otherwise her strongest spell at the weakest foe.',
+    words: 'Has learned each foe\'s rhythm (its sweeps, the Knell\'s tolls) and the size of its blows (the numbers she has seen): heals when a witch is under 55, or when the next blow could take one to the ground (Silverleaf Salve for one low witch, Lunar Mend when both are down a lot); before a sweep Io raises Bramble Cradle if its thorns are not up, Kore Mirage if she is under 70; against the Knell what its part takes, her strongest spell for the wrap, and while her great ritual gathers at the heart she heals, guards or waits with Blade; otherwise her strongest spell at the weakest foe.',
     choose(v) {
       const w = live(v).find(f => f.sweepEvery), every = w ? w.sweepEvery : 0, sweepNext = !!w && w.acted % every === every - 1;
       const big = live(v).length ? Math.max(...v.heroes.map(h => Math.max(v.seen[h.kind].hit, v.seen[h.kind].sweep))) : 0;

@@ -283,9 +283,13 @@ ok('the level card closed: back to playing', !growth.ui.building);
   ok('the way out leads out of the wall', W.wallDist(e.x, e.z) <= 4 || e.r > 100, { r: e.r });
   ok('the wind is calm in the way out once eased', W.windAt(e.x - dx * 10, e.z - dz * 10).s === 0);
   const keepHref = location.href; let left = null; const leave0 = Journey.leave; Journey.leave = (...a) => { left = a; };
+  let endEl = null; const app0 = document.body.appendChild; document.body.appendChild = function (c) { if (c && c.id === 'gEnd') endEl = c; return app0.call(this, c); };
   const trail = []; for (let k = 0; k < 40 && !growth.left; k++) { const r = e.r - 20 + k * 3; both(I.x + dx * r, I.z + dz * r); await run(7); trail.push({ r, inWay: growth.inWayOut(player.pos.x, player.pos.z), wall: +W.wallDist(player.pos.x, player.pos.z).toFixed(1), x: +player.pos.x.toFixed(0), z: +player.pos.z.toFixed(0), paused: S.paused, building: !!growth.ui.building, lighting: !!growth.lighting, eased: growth.eased }); }
   flush(); Journey.leave = leave0; location.href = keepHref;
-  ok('walking out over the eased edge leaves the Heartwood', growth.left || left, { left: growth.left, journey: left && left.slice(0, 2), edge: e, trail: trail.slice(0, 40) }); }
+  ok('walking out over the eased edge leaves the Heartwood', growth.left || left, { left: growth.left, journey: left && left.slice(0, 2), edge: e, trail: trail.slice(0, 40) });
+  document.body.appendChild = app0;
+  { const h = endEl ? endEl.innerHTML : '';      // (wave 2: the card said "Sail on to the Heartwood", Bogmire's words)
+    ok('the end card sails on to Northwood (not the Heartwood again)', /Sail on to Northwood/.test(h) && !/Sail on to the Heartwood/.test(h), h.match(/Sail on to [^<]*/)); } }
 
 // ---------------------------------------------------------------- the save, and the page reloaded from it
 { growth.save('check'); const raw = localStorage.getItem(SAVE_KEY); ok('the game saved', !!raw, raw && raw.length);

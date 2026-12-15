@@ -1,0 +1,532 @@
+{
+ "checks": [
+  {
+   "name": "every place is built (a model with triangles)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "no place floats over its ground (its underside within 0.5 m)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "the start, the camp altars, the great altar and the cut trunk stand on dry ground inside the wall",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "every camp altar and every place outside the ring is reached from the start by walking (and swimming)",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "the ring of the oldest trees holds her outside (walking at the belfry for 20 s)",
+   "pass": true,
+   "got": {
+    "walk": {
+     "reached": false,
+     "left_m": 48.4,
+     "at": [
+      145,
+      -107.7,
+      84.38
+     ],
+     "seconds": 20,
+     "jumps": 19,
+     "swimSeconds": 0,
+     "standing": true
+    },
+    "from_middle": 48.4,
+    "r": 46
+   }
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 6,
+ "of": 6,
+ "places": [
+  {
+   "name": "The ring of the oldest trees",
+   "kind": "ring",
+   "x": 153.3,
+   "z": -60,
+   "ground": 99.77,
+   "water": 3,
+   "low": 92.59,
+   "tris": 766968
+  },
+  {
+   "name": "The oldest oak",
+   "kind": "oak",
+   "x": -2.4,
+   "z": -78.4,
+   "ground": 58.69,
+   "water": -0.7,
+   "low": 51.59,
+   "tris": 11666
+  },
+  {
+   "name": "The fallen belfry",
+   "kind": "belfry",
+   "x": 167.2,
+   "z": -53.5,
+   "ground": 99.71,
+   "water": 3,
+   "low": 99.14,
+   "tris": 1512
+  },
+  {
+   "name": "The town gate",
+   "kind": "gate",
+   "x": 18,
+   "z": -167.6,
+   "ground": 85.25,
+   "water": 7,
+   "low": 80.73,
+   "tris": 5966
+  },
+  {
+   "name": "The hollow giant",
+   "kind": "hollow",
+   "x": -64.7,
+   "z": -0.7,
+   "ground": 15.66,
+   "water": -0.7,
+   "low": 8.18,
+   "tris": 5512
+  },
+  {
+   "name": "The root bridge",
+   "kind": "bridge",
+   "x": -84.7,
+   "z": 55.3,
+   "ground": -1.57,
+   "water": -0.7,
+   "low": -1.12,
+   "tris": 4032
+  },
+  {
+   "name": "A Rootway tree",
+   "kind": "rootway",
+   "x": 99.3,
+   "z": -130,
+   "ground": 85.3,
+   "water": 3,
+   "low": 81.61,
+   "tris": 6814
+  },
+  {
+   "name": "The oldest oak",
+   "kind": "oak",
+   "x": -2.4,
+   "z": -78.4,
+   "ground": 58.69,
+   "water": -0.7,
+   "low": 57.73,
+   "tris": 1088
+  },
+  {
+   "name": "The town gate",
+   "kind": "gate",
+   "x": 14.6,
+   "z": -165.2,
+   "ground": 85.33,
+   "water": 7,
+   "low": 84.71,
+   "tris": 1088
+  },
+  {
+   "name": "A Rootway tree",
+   "kind": "rootway",
+   "x": 185,
+   "z": -79.1,
+   "ground": 99.45,
+   "water": 3,
+   "low": 95.75,
+   "tris": 6814
+  },
+  {
+   "name": "The hollow giant",
+   "kind": "hollow",
+   "x": -64.7,
+   "z": -0.7,
+   "ground": 15.66,
+   "water": -0.7,
+   "low": 9.94,
+   "tris": 1088
+  },
+  {
+   "name": "A Rootway tree",
+   "kind": "rootway",
+   "x": -92.7,
+   "z": -204.7,
+   "ground": 9.67,
+   "water": 7,
+   "low": 5.97,
+   "tris": 6814
+  },
+  {
+   "name": "The chapel's straylight",
+   "kind": "chapel",
+   "x": -33.3,
+   "z": -86.7,
+   "ground": 58.29,
+   "water": -2.7,
+   "low": 58.36,
+   "tris": 38
+  },
+  {
+   "name": "The great altar",
+   "kind": "altar",
+   "x": -16.9,
+   "z": -82.3,
+   "ground": 58.28,
+   "water": -1.73,
+   "low": 57.98,
+   "tris": 72210
+  },
+  {
+   "name": "The cut trunk (the Rite of the Rings)",
+   "kind": "rings",
+   "x": -11.4,
+   "z": -91.2,
+   "ground": 58.3,
+   "water": -1.85,
+   "low": 57.22,
+   "tris": 7836
+  }
+ ],
+ "walks": [
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    145.1,
+    -149.2,
+    39.07
+   ],
+   "seconds": 1.5,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "heartwood-camp-1"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -58.5,
+    305.8,
+    37.55
+   ],
+   "seconds": 83.3,
+   "jumps": 2,
+   "swimSeconds": 29,
+   "standing": true,
+   "to": "heartwood-camp-2"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -138.8,
+    -41.5,
+    12.57
+   ],
+   "seconds": 48.6,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "heartwood-camp-3",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 6,
+   "at": [
+    87.1,
+    97.3,
+    60.6
+   ],
+   "seconds": 42.4,
+   "jumps": 1,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "heartwood-camp-4"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    4,
+    -261.3,
+    21.46
+   ],
+   "seconds": 30.6,
+   "jumps": 2,
+   "swimSeconds": 11.5,
+   "standing": false,
+   "to": "heartwood-camp-5"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    12.9,
+    -50,
+    56.71
+   ],
+   "seconds": 26.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "heartwood-camp-6",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    -76.6,
+    79.2,
+    0.18
+   ],
+   "seconds": 52.1,
+   "jumps": 1,
+   "swimSeconds": 14.4,
+   "standing": true,
+   "to": "heartwood-camp-7"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    43.4,
+    -131.5,
+    85.29
+   ],
+   "seconds": 27.7,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The walled town",
+   "by": "the gate"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    22.7,
+    -171.1,
+    85.26
+   ],
+   "seconds": 21.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The town gate",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -27.4,
+    -86.8,
+    58.29
+   ],
+   "seconds": 174.8,
+   "jumps": 135,
+   "swimSeconds": 0,
+   "standing": true,
+   "detour": 1,
+   "to": "The ruined chapel",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 6,
+   "at": [
+    3.4,
+    -77.1,
+    63.67
+   ],
+   "seconds": 28.1,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The oldest oak",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -120.8,
+    -206.8,
+    9.7
+   ],
+   "seconds": 46.0,
+   "jumps": 3,
+   "swimSeconds": 9.7,
+   "standing": true,
+   "to": "The lakeside houses",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 6,
+   "at": [
+    175.8,
+    -162.7,
+    31.17
+   ],
+   "seconds": 3.4,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The green lakes"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    -79.8,
+    51.9,
+    -1.6
+   ],
+   "seconds": 48.5,
+   "jumps": 1,
+   "swimSeconds": 9.8,
+   "standing": true,
+   "to": "The root bridge",
+   "by": "round the town"
+  },
+  {
+   "reached": true,
+   "left_m": 5.8,
+   "at": [
+    -58.9,
+    -1,
+    16.32
+   ],
+   "seconds": 38.6,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The hollow giant",
+   "by": "the doorway"
+  },
+  {
+   "reached": true,
+   "left_m": 5.9,
+   "at": [
+    116.3,
+    -98.8,
+    87.47
+   ],
+   "seconds": 9.2,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The high root arch"
+  }
+ ],
+ "spots": [
+  {
+   "n": "start",
+   "x": 155.3,
+   "z": -150,
+   "h": 37.57,
+   "wl": 3,
+   "wall": 130
+  },
+  {
+   "n": "heartwood-camp-1",
+   "x": 139.3,
+   "z": -148.7,
+   "h": 39.67,
+   "wl": 3,
+   "wall": 137.6
+  },
+  {
+   "n": "heartwood-camp-2",
+   "x": -60.7,
+   "z": 311.3,
+   "h": 38.66,
+   "wl": -0.7,
+   "wall": 78.7
+  },
+  {
+   "n": "heartwood-camp-3",
+   "x": -144.7,
+   "z": -40.7,
+   "h": 10.83,
+   "wl": -2.7,
+   "wall": 55.7
+  },
+  {
+   "n": "heartwood-camp-4",
+   "x": 87.3,
+   "z": 103.3,
+   "h": 60.97,
+   "wl": -0.7,
+   "wall": 53.6
+  },
+  {
+   "n": "heartwood-camp-5",
+   "x": -0.7,
+   "z": -264.7,
+   "h": 9.66,
+   "wl": 5.2,
+   "wall": 118.2
+  },
+  {
+   "n": "heartwood-camp-6",
+   "x": 7.3,
+   "z": -48.7,
+   "h": 55.46,
+   "wl": -0.7,
+   "wall": 175.7
+  },
+  {
+   "n": "heartwood-camp-7",
+   "x": -80.7,
+   "z": 83.3,
+   "h": 0.68,
+   "wl": -0.7,
+   "wall": 85.6
+  },
+  {
+   "n": "heartwood",
+   "x": -16.9,
+   "z": -82.3,
+   "h": 58.28,
+   "wl": -1.73,
+   "wall": 178.3
+  },
+  {
+   "n": "cut trunk",
+   "x": -11.4,
+   "z": -91.2,
+   "h": 58.3,
+   "wl": -1.85,
+   "wall": 187.9
+  }
+ ],
+ "town": {
+  "x": 46.67,
+  "z": -126.67,
+  "r": 51.99999999999999,
+  "gx": 18.012353886317698,
+  "gz": -167.6424214469068,
+  "ox": -0.5731529222736461,
+  "oz": -0.8194484289381363
+ },
+ "when": "2026-12-14 23:22"
+}

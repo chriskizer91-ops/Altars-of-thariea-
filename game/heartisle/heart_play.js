@@ -606,9 +606,12 @@ function frame(dt) {
   if (fight) fight.update(dt);     // Altars (step 4): staged fights
   if (PANEL) { const t = NOW(); PANEL.mark('growth', t - t1); t1 = t; }
   if (sea) sea.update(camera);              // Altars: the open sea follows the camera out to the horizon (Altars (Mirrormere): no sea)
+  if (ROOM.on && marks && roomClamp(camera.position)) camera.updateMatrixWorld();      // Altars (Heartisle, wave 2): the fight's camera too stays inside the room
   renderer.info.reset();
   const TD0 = PANEL ? NOW() : 0;
+  const bl0 = bloom.enabled; if (ROOM.on) bloom.enabled = false;      // Altars (Heartisle, wave 2): no glow in the room under the keep: on Laptop the Cold Heart's glow turned the whole picture black (the render itself was fine; the Phone setting has no glow and drew it)
   if (!S.noDraw) { if (PANEL) PANEL.draw(); else composer.render(); } else S.skipped = (S.skipped || 0) + 1;     // Altars (step 3): S.noDraw lets a test walk her far without drawing every step. Altars (panel): PANEL.draw is composer.render, or straight to the screen if its switch says so
+  bloom.enabled = bl0;
   if (PANEL) PANEL.end(TD0, NOW());
   S.drawn = (S.drawn || 0) + (S.noDraw ? 0 : 1);
   // frames a second by the clock on the wall (Altars: a test that steps the game by hand reads its real, slow rate)
@@ -665,12 +668,21 @@ function roomWorld() {
   world.h = (x, z) => (ROOM.on ? R().floorY : h0(x, z));
   world.wlAt = (x, z) => (ROOM.on ? R().floorY - 40 : wl0(x, z));
   world.windAt = (x, z) => (ROOM.on ? { x: 0, z: 0, s: 0 } : wa0(x, z));
-  world.holdInside = p => { if (!ROOM.on) return hi0(p); const c = R().centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), r = R().r; if (d > r) { p.x = c.x + dx / d * r; p.z = c.z + dz / d * r; return true; } return false; };
+  world.holdInside = p => { if (!ROOM.on) return hi0(p); const c = R().centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), r = roomInner() - 0.1; if (d > r) { p.x = c.x + dx / d * r; p.z = c.z + dz / d * r; return true; } return false; };
   world.collide = (p, r) => { if (!ROOM.on) return co0(p, r); const c = R().centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), rr = (R().trunkR || 1.6) + r;      // (the great root in its middle; once the Cold Heart is loaded, its coils: heart_fight.js sets trunkR)
     if (d < rr && d > 1e-4) { p.x = c.x + dx / d * rr; p.z = c.z + dz / d * rr; } };
 }
+// the wall's nearest reach: heart_marks.js buildRoom roughens its 22 m circle by up to 8% inward (room.r is 0.6 m inside 22 m)
+const roomInner = () => (marks.room.r + 0.6) * 0.92;
+// any camera (the fight's too) is kept inside the room's wall and under its roof before the room is drawn
+function roomClamp(p) {
+  const Rm = marks.room, c = Rm.centre, dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), r = roomInner() - 0.5; let moved = false;
+  if (d > r) { p.x = c.x + dx / d * r; p.z = c.z + dz / d * r; moved = true; }
+  if (p.y > Rm.top - 0.4) { p.y = Rm.top - 0.4; moved = true; } if (p.y < Rm.floorY + 0.4) { p.y = Rm.floorY + 0.4; moved = true; }
+  return moved;
+}
 function roomCam(want2, tgt) {
-  const Rm = marks.room, c = Rm.centre, dx = want2.x - c.x, dz = want2.z - c.z, d = Math.hypot(dx, dz), r = Rm.r + 0.2;
+  const Rm = marks.room, c = Rm.centre, dx = want2.x - c.x, dz = want2.z - c.z, d = Math.hypot(dx, dz), r = roomInner() - 0.5;      // (inside the wall: its stone is drawn from inside only, so a camera even 0.2 m outside it saw only the wall's back, all dark; wave-2 browser check)
   if (d > r) { want2.x = c.x + dx / d * r; want2.z = c.z + dz / d * r; }
   want2.y = Math.min(want2.y, Rm.top - 0.4); want2.y = Math.max(want2.y, Rm.floorY + 0.5); void tgt;
 }
@@ -682,7 +694,7 @@ async function goRoom(down) {
   f.style.opacity = '1'; await new Promise(r => setTimeout(r, 380));
   ROOM.on = down; marks.inRoom = down;
   const Rm = marks.room, P = marks.P;
-  if (down) { const ft = Rm.foot, c = Rm.centre;
+  if (down) { const c = Rm.centre, f0 = Rm.foot, fl = Math.hypot(f0.x - c.x, f0.z - c.z) || 1, IN = 4.5, ft = { x: f0.x + (c.x - f0.x) / fl * IN, z: f0.z + (c.z - f0.z) / fl * IN };      // (wave 2: 4.5 m in from the stair's foot, so the camera behind them has room inside the wall)
     for (const [w, k] of [[player, 0], [ally, 1]]) { w.pos.set(ft.x - k * 1.4, Rm.floorY, ft.z + k * 0.6); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.yaw = Math.atan2(c.x - w.pos.x, c.z - w.pos.z); } }
   else { const s = P.stair, hc = P.hall, dx = hc.x - s.x, dz = hc.z - s.z, L = Math.hypot(dx, dz) || 1;      // back up: 2 m from the stair's head, toward the hall's middle
     for (const [w, k] of [[player, 0], [ally, 1]]) { const x = s.x + dx / L * (2 + k * 1.2) + (k ? 1.2 : 0), z = s.z + dz / L * (2 + k * 1.2); const fl = solids.floor(x, marks.great.y + 4, z, 0.55, 40); w.pos.set(x, Math.max(world.h(x, z), fl ?? -1e9), z); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.yaw = Math.atan2(dx, dz); } }

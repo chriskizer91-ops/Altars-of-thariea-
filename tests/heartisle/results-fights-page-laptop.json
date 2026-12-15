@@ -49,7 +49,7 @@
     "ground": 0,
     "tried": 612,
     "good": 8,
-    "ms": 34
+    "ms": 24
    }
   },
   {
@@ -57,7 +57,7 @@
    "pass": true,
    "got": {
     "result": "won",
-    "taps": 12,
+    "taps": 11,
     "open": false
    }
   },
@@ -120,7 +120,7 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.95,
+      "gauge": 0.87,
       "down": false
      },
      {
@@ -162,7 +162,7 @@
         -7
        ],
        "walked": 0,
-       "t": 42.400000000000155,
+       "t": 38.80000000000036,
        "tower": 0,
        "result": "won"
       },
@@ -174,7 +174,7 @@
         77
        ],
        "walked": 0,
-       "t": 48.666666666666465,
+       "t": 45.06666666666667,
        "tower": null
       }
      ]
@@ -256,7 +256,7 @@
     ],
     "ready": false,
     "heart": {
-     "move": "idle",
+     "move": "gnaw",
      "cursed": true
     },
     "cut": false,
@@ -268,7 +268,7 @@
      "ground": 0,
      "tried": 1,
      "good": 1,
-     "ms": 0
+     "ms": 1
     }
    }
   },
@@ -277,7 +277,7 @@
    "pass": true,
    "got": {
     "result": "won",
-    "taps": 80,
+    "taps": 74,
     "foes": [],
     "heroes": []
    }
@@ -300,18 +300,18 @@
    "got": []
   }
  ],
- "when": "2026-12-14 22:29",
+ "when": "2026-12-15 00:46",
  "times": {
-  "load": 16.3,
-  "snarls": 40.2,
-  "wraith": 49.4,
-  "gate": 62.5,
-  "final": 175.6,
-  "all": 176.2
+  "load": 17.8,
+  "snarls": 44.7,
+  "wraith": 54.4,
+  "gate": 68.0,
+  "final": 188.7,
+  "all": 189.3
  },
  "gatePlay": {
   "result": "won",
-  "taps": 80,
+  "taps": 74,
   "foes": [],
   "heroes": []
  },

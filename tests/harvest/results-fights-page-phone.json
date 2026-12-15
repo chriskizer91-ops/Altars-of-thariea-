@@ -75,13 +75,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.87,
+      "gauge": 0.84,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.89,
+      "gauge": 0.9,
       "down": false
      }
     ],
@@ -145,11 +145,11 @@
      },
      {
       "i": 3,
-      "x": -38,
+      "x": -37,
       "z": -139,
       "down": false,
       "move": "idle",
-      "crept": 2,
+      "crept": 1,
       "made": true
      }
     ],
@@ -161,7 +161,7 @@
      "ground": 0,
      "tried": 612,
      "good": 612,
-     "ms": 13
+     "ms": 17
     }
    }
   },
@@ -232,13 +232,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.88,
+      "gauge": 0.74,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.86,
+      "gauge": 0.74,
       "down": false
      }
     ],
@@ -271,7 +271,7 @@
         110
        ],
        "walked": 0,
-       "t": 42.400000000000155
+       "t": 40.766666666666914
       }
      ]
     },
@@ -313,11 +313,11 @@
      },
      {
       "i": 3,
-      "x": -38,
+      "x": -37,
       "z": -139,
       "down": false,
       "move": "idle",
-      "crept": 2,
+      "crept": 1,
       "made": true
      }
     ],
@@ -329,7 +329,7 @@
      "ground": 0,
      "tried": 1,
      "good": 1,
-     "ms": 1
+     "ms": 0
     }
    }
   },
@@ -391,11 +391,11 @@
     },
     {
      "i": 3,
-     "x": -38,
+     "x": -37,
      "z": -139,
      "down": true,
      "move": "cutloose",
-     "crept": 2,
+     "crept": 1,
      "made": true
     }
    ]
@@ -406,10 +406,10 @@
    "got": []
   }
  ],
- "when": "2026-12-14 22:08",
+ "when": "2026-12-15 00:03",
  "setting": "phone",
  "tris": {
-  "max": 1879398,
+  "max": 1854547,
   "n": 46
  },
  "pictures": [

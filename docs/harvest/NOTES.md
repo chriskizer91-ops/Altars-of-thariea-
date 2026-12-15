@@ -84,3 +84,21 @@ Write only in game/harvest/, tools/harvest/, tests/harvest/, docs/harvest/, /hom
 - Checks (node): rules_test 50/50, play_test 85/85, land_node 80/80, fight_page_test (new) 43/43, playtest --check
   136/136. Page 24.5 MB. Browser runs queued under the lock: fights_page.py laptop/phone (new), places.py laptop,
   play.py laptop/phone (both now take the setting as an argument; play.py marks the Gleaner beaten before lighting).
+- Wave 2, second helper (carry-on after the restart, 22:38): the first helper's browser runs got this far: smoke.py
+  laptop+phone+ultra pass (20:38); fights_page.py laptop 14/14 (22:21, on the build after the 21:38 fix) and phone 16/16
+  (22:08, earlier build); places.py laptop was cut off at the 11-minute limit; play.py not run yet. Pictures looked at:
+  the random fight, the "How hard?" card and the Gleaner fight read well. The boss's line under its name said "The gate
+  boss" (Mirrormere's words; Harvest has no gate of three): now "The great beastie · Medium". places.py now takes a part
+  ('1/3' = every third spot from the first) so each run stays under ten minutes.
+- 23:51: places.py laptop passes (20 spots, all readable, every witch on the ground; the ford knee deep, -0.43 m) and
+  play.py laptop and phone pass (camp altar set, the rite solved with the real buttons, Thistledown learned, Harvest Moon
+  brightens 85 -> 107, level 12, the great altar asks the Gleaner, lit -> 13, the end card, Sail writes the journey to
+  the Stormwall; no page errors). play.py now steps undrawn between pictures (drive.py Mere.quick, S.noDraw) and lets
+  the real clock run while the great altar lights (its candles wait 0.65 s each), so a run takes about a minute.
+  places.py now settles 7 frames (the prompt refreshes every 6: "Begin the rite" had lingered on the windmill picture).
+  Wrapper for the lock: /home/claude/work/harvest/scripts/locked.sh <seconds needed> <test> <args>.
+- 00:06 (Dec 15): fights_page.py phone 16/16 on the current build (random snarl fight, "How hard?", Medium won, the great
+  altar stops asking, every scarecrow fallen, no page errors). Node checks re-run: rules 50/50, play 85/85, land 80/80,
+  fight page 43/43, play testers 136/136 targets. Page 24.5 MB. Not re-run: places.py at Phone (smoke at Phone passed),
+  fights_page.py laptop on the very last build (only the boss's line changed since its 14/14 at 22:21).
+  Done: wave 2 (A) and (B). Nothing of this helper's is left running.

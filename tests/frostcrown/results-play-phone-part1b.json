@@ -1,0 +1,45 @@
+{
+ "setting": "phone",
+ "arrive": {
+  "level": 15,
+  "xp": 1410,
+  "problems": [],
+  "stopped": true
+ },
+ "rite": {
+  "solved": true,
+  "quick": true
+ },
+ "learned": [
+  true,
+  true
+ ],
+ "ember": {
+  "ember": 43.40000000000009,
+  "hold": 1,
+  "melted": 1
+ },
+ "ember_whiteout": {
+  "wall": [
+   {
+    "piece": "iceblock",
+    "kind": "",
+    "n": 887,
+    "near": 2502,
+    "far": 422
+   }
+  ],
+  "wallTris": 2219274,
+  "wallDrawn": 15012,
+  "stormT": 0,
+  "foot": 0,
+  "hold": 1,
+  "brightness": 121.8,
+  "contrast": 53.8
+ },
+ "great_asks_orrery": [
+  "rimeOrrery"
+ ],
+ "errors": [],
+ "pass": true
+}

@@ -1,0 +1,447 @@
+{
+ "checks": [
+  {
+   "name": "phone: the coast's animals are on the land (gulls, puffins, sea eagles, seals, crabs, cliff goats, Horncliff)",
+   "pass": true,
+   "got": {
+    "gull": 10,
+    "puffin": 2,
+    "seaeagle": 2,
+    "seal": 2,
+    "crab": 4,
+    "cliffgoat": 3,
+    "horncliff": 1
+   }
+  },
+  {
+   "name": "phone: Horncliff is on his ledge, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 900,
+    "x": -86,
+    "z": -628
+   }
+  },
+  {
+   "name": "phone: near him Horncliff is built and drawn",
+   "pass": true,
+   "got": 7
+  },
+  {
+   "name": "phone: a random fight opens: two snarls on the stage",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "snarls",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "snarlStorm",
+      "name": "Snarl 1",
+      "hp": 540,
+      "max": 540,
+      "part": null,
+      "legs": null
+     },
+     {
+      "key": "snarlStorm",
+      "name": "Snarl 2",
+      "hp": 540,
+      "max": 540,
+      "part": null,
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.78,
+      "down": false,
+      "y": 142.78
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.89,
+      "down": false,
+      "y": 143.49
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 300,
+     "walked": 0,
+     "n": 1,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlStorm",
+        "snarlStorm"
+       ],
+       "at": [
+        166,
+        233
+       ],
+       "walked": 0,
+       "t": 1.8000000000000023
+      }
+     ]
+    },
+    "wrecklight": {
+     "x": -28,
+     "z": 566,
+     "y": 29.55,
+     "made": true,
+     "up": false,
+     "fallen": false,
+     "spent": false,
+     "lensHidden": false
+    },
+    "beaten": false,
+    "stage": {
+     "moved": 20,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "walls": 0,
+     "tried": 612,
+     "good": 2,
+     "ms": 13,
+     "roofY": null
+    }
+   }
+  },
+  {
+   "name": "phone: it ends (won, fled or lost) and the world runs again",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 10
+   }
+  },
+  {
+   "name": "phone: on the cliff road: an anchor husk on its four legs of thread",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "husk",
+    "setting": null,
+    "gate": null,
+    "foes": [
+     {
+      "key": "anchorHusk",
+      "name": "Anchor husk",
+      "hp": 1100,
+      "max": 1100,
+      "part": null,
+      "legs": 4
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.96,
+      "down": false,
+      "y": 144.66
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.95,
+      "down": false,
+      "y": 145.8
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlStorm",
+        "snarlStorm"
+       ],
+       "at": [
+        166,
+        233
+       ],
+       "walked": 0,
+       "t": 1.8000000000000023,
+       "result": "won"
+      },
+      {
+       "kind": "husk",
+       "keys": [
+        "anchorHusk"
+       ],
+       "at": [
+        172,
+        229
+       ],
+       "walked": 0,
+       "t": 36.50000000000049
+      }
+     ]
+    },
+    "wrecklight": {
+     "x": -28,
+     "z": 566,
+     "y": 29.55,
+     "made": true,
+     "up": false,
+     "fallen": false,
+     "spent": false,
+     "lensHidden": false
+    },
+    "beaten": false,
+    "stage": {
+     "moved": 32,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "walls": 0,
+     "tried": 1212,
+     "good": 50,
+     "ms": 19,
+     "roofY": null
+    }
+   }
+  },
+  {
+   "name": "phone: the anchor husk fight ends and the world runs again",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 13
+   }
+  },
+  {
+   "name": "phone: at level 14 the great altar asks for the Wrecklight",
+   "pass": true,
+   "got": {
+    "level": 14,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "lampRoom",
+      "line": "Still to do: the Rite of the Lamp Room."
+     },
+     {
+      "what": "wrecklight",
+      "line": "The Wrecklight must be beaten first, at the top of the lighthouse."
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: on the roof the Wrecklight rises (the rite's lens hidden), and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "x": -28,
+    "z": 566,
+    "y": 29.55,
+    "made": true,
+    "up": true,
+    "fallen": false,
+    "spent": false,
+    "lensHidden": true
+   }
+  },
+  {
+   "name": "phone: the card offers Easy, Medium, Hard, Crazy and Not yet, and names the Wrecklight",
+   "pass": true,
+   "got": "How hard?\nThe Wrecklight \u00b7 on the lighthouse roof\nEasy\nA fight you will win if you keep your light up.\nMedium\nA real fight: heal when you are low.\nHard\nHeal and guard before its sweep, or fall.\nCrazy\n"
+  },
+  {
+   "name": "phone: Medium: the Wrecklight fight opens on the roof (the witches on its floor)",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "wrecklight",
+      "name": "The Wrecklight",
+      "hp": 6250,
+      "max": 6250,
+      "part": "tower",
+      "legs": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.84,
+      "down": false,
+      "y": 29.55
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.93,
+      "down": false,
+      "y": 29.55
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 3,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlStorm",
+        "snarlStorm"
+       ],
+       "at": [
+        166,
+        233
+       ],
+       "walked": 0,
+       "t": 1.8000000000000023,
+       "result": "won"
+      },
+      {
+       "kind": "husk",
+       "keys": [
+        "anchorHusk"
+       ],
+       "at": [
+        172,
+        229
+       ],
+       "walked": 0,
+       "t": 36.50000000000049,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        -24,
+        566
+       ],
+       "walked": 0,
+       "t": 93.2333333333306
+      }
+     ]
+    },
+    "wrecklight": {
+     "x": -28,
+     "z": 566,
+     "y": 29.55,
+     "made": true,
+     "up": true,
+     "fallen": false,
+     "spent": false,
+     "lensHidden": true
+    },
+    "beaten": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 0,
+     "landmarks": 0,
+     "ground": 0,
+     "walls": null,
+     "tried": 1,
+     "good": 1,
+     "ms": 1,
+     "roofY": 29.549999999999997
+    }
+   }
+  },
+  {
+   "name": "phone: no animal is drawn inside the fight",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "phone: Medium played by taps: won (the Wrecklight cut loose) or lost (it sinks back)",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 51,
+    "beaten": true
+   }
+  },
+  {
+   "name": "phone: after it, the great altar no longer asks for the Wrecklight; Medium is kept for the journey",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "lampRoom",
+     "line": "Still to do: the Rite of the Lamp Room."
+    }
+   ]
+  },
+  {
+   "name": "phone: its light out, it is gone and the rite's lens is back on the roof",
+   "pass": true,
+   "got": {
+    "x": -28,
+    "z": 566,
+    "y": 29.55,
+    "made": true,
+    "up": false,
+    "fallen": true,
+    "spent": false,
+    "lensHidden": false
+   }
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 23:14",
+ "setting": "phone",
+ "tris": {
+  "max": 1607730,
+  "n": 62
+ },
+ "pictures": [
+  "fight-phone-horncliff.jpg",
+  "fight-phone-1-stage.jpg",
+  "fight-phone-1-menu.jpg",
+  "fight-phone-1-cut.jpg",
+  "fight-phone-2-husk.jpg",
+  "fight-phone-2-menu.jpg",
+  "fight-phone-2-thread.jpg",
+  "fight-phone-3-how-hard.jpg",
+  "fight-phone-4-wrecklight.jpg",
+  "fight-phone-4-menu.jpg",
+  "fight-phone-4-sweep.jpg",
+  "fight-phone-4-part.jpg",
+  "fight-phone-4-cut.jpg",
+  "fight-phone-5-light-out.jpg",
+  "fight-phone-6-lens-back.jpg"
+ ],
+ "errors": [],
+ "load": 16.6,
+ "pass": true,
+ "seconds": 159
+}

@@ -1,0 +1,73 @@
+{
+ "setting": "phone",
+ "arrive": {
+  "level": 15,
+  "xp": 1410,
+  "problems": [],
+  "stopped": true
+ },
+ "camp_label": "Raise the camp altar",
+ "camp_label_after": "Rest",
+ "gear_panel": true,
+ "set_at": "stormwall",
+ "whiteout": {
+  "wall": [
+   {
+    "piece": "iceblock",
+    "kind": "",
+    "n": 887,
+    "near": 2502,
+    "far": 422
+   }
+  ],
+  "wallTris": 2219274,
+  "wallDrawn": 15012,
+  "stormT": 0.326,
+  "foot": 0.05,
+  "hold": 0
+ },
+ "whiteout_pictures": {
+  "out": {
+   "brightness": 126.7,
+   "contrast": 54.8
+  },
+  "back": {
+   "brightness": 149.0,
+   "contrast": 27.4
+  }
+ },
+ "great_label": "Stand your candles",
+ "great_line": "The great altar stands dark. Still to do: the Rite of the Frozen Rings. The Rime Orrery must be cut loose first, in the whiteout over the ice town.",
+ "rings_label": "Begin the rite",
+ "rite": {
+  "steps": [
+   0,
+   0,
+   0
+  ],
+  "thawed": [
+   true,
+   true,
+   true
+  ],
+  "solved": true,
+  "open": true,
+  "presses": 10,
+  "at": {
+   "x": -287.51668826252416,
+   "z": -193.97569967089825,
+   "y": 362.247107312579
+  },
+  "shortest": 0
+ },
+ "learned": [
+  true,
+  true
+ ],
+ "great_asks_orrery": [
+  "rimeOrrery"
+ ],
+ "errors": [],
+ "pass": true,
+ "pass_note": "recomputed after the run: the first run asked the altar set at the first camp, which the game rightly does not do at level 15 (bar stopped); the camp altar rose (its label turned to Rest)"
+}

@@ -260,7 +260,7 @@
    ],
    "y": [
     -0.68,
-    0.8
+    0.74
    ]
   },
   "menuBox": {
@@ -273,7 +273,7 @@
     0.8
    ]
   },
-  "_box": "the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
+  "_box": "(the Red Mesas: top 0.74, not 0.8, so on a wide Laptop screen the Third Sun's glow clears the foes' bar and the gate line) the free part of the phone screen, in screen units (-1 left/bottom to 1 right/top): below the foes' bar and above the witches' bar; while her menu is open, above the menu",
   "pitchWide": 28,
   "pitchCast": 12,
   "castTurn": 28,

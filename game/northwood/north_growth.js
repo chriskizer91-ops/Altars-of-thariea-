@@ -518,7 +518,7 @@ export class NorthGrowth {
       for (const l of this.places) if (!this.found.has(l.name) && hypot(w.pos.x - l.x, w.pos.z - l.z) < l.r && (!l.under || w.pos.y < WL - 1.4)) {
         this.found.add(l.name); this.say(`${l.say} +${R.D.xp.findPlace} XP`, 3800); this.deed('findPlace', l.name); if (l.under) this.ev('villageFound', { name: l.name }); break; }
       for (const f of this.finds) if (f.under && !this.taken.has(f) && !this.canDive() && hypot(w.pos.x - f.x, w.pos.z - f.z) < 6 && (!f.hintT || S.t - f.hintT > 12)) { f.hintT = S.t; this.say(FINDS.lines.under, 3600); this.events.push({ t: S.t, what: 'under', id: f.id }); this.ev('glint', { id: f.id }); }      // (Mirrormere's: never in Northwood)
-      const n = S.talking || (this.fight && this.fight.open) || this.ui.gear.isOpen() || (this.cast && this.cast.rite.open) ? null : this.nearest(); this.lastNear = n;
+      const n = S.talking || (this.fight && (this.fight.open || this.fight.picking)) || this.ui.gear.isOpen() || (this.cast && this.cast.rite.open) ? null : this.nearest(); this.lastNear = n;
       if (n && n.what === 'rite' && !this.ritePrompted) { this.ritePrompted = true; this.ev('perchPrompt'); this.cast.rite.greet(); } else if (!n || n.what !== 'rite') this.ritePrompted = false;      // (once each time she walks up to the perch)
       this.ui.prompt(this.label(n), () => this.act(this.lastNear));
       const g = this.great, dg = hypot(w.pos.x - g.x, w.pos.z - g.z);

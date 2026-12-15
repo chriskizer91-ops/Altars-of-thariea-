@@ -55,13 +55,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.76,
+      "gauge": 0.72,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.89,
+      "gauge": 0.78,
       "down": false
      }
     ],
@@ -103,7 +103,7 @@
      "ground": 0,
      "tried": 612,
      "good": 266,
-     "ms": 21
+     "ms": 17
     }
    }
   },
@@ -182,13 +182,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.82,
+      "gauge": 0.83,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.88,
+      "gauge": 0.91,
       "down": false
      }
     ],
@@ -221,7 +221,7 @@
         -331
        ],
        "walked": 0,
-       "t": 69.73333333333194
+       "t": 70.13333333333192
       }
      ]
     },
@@ -258,7 +258,7 @@
      "spent": false
     },
     "cut": true,
-    "taps": 24
+    "taps": 23
    }
   },
   {
@@ -283,13 +283,13 @@
    "got": []
   }
  ],
- "when": "2026-12-14 22:06",
+ "when": "2026-12-14 22:51",
  "setting": "laptop",
- "load_s": 16.5,
+ "load_s": 14.9,
  "tris": {
-  "max": 2477067,
+  "max": 2476875,
   "n": 22
  },
  "errors": [],
- "seconds": 131
+ "seconds": 109
 }

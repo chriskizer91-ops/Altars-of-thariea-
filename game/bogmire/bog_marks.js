@@ -205,7 +205,7 @@ export class BogMarks {
     const LM = this.lm; if (!LM) return;
     LM.update(dt, cam); LM.grp.visible = !this.off;
     // the thickets and the web (Heart.update keeps the band solid at the surface and the web in the air)
-    this.heartBlocked = this.heart.update(dt, t || 0, witches || [], cam); dimWeb(this.heart);
+    this.heartBlocked = this.heart.update(dt, t || 0, witches || [], cam); dimWeb(this.heart, cam);
     const g = this.great, d = hypot(cam.x - g.x, cam.z - g.z);
     g.model.grp.visible = !this.off && d < this.cullD;
     if (g.model.grp.visible) {

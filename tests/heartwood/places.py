@@ -7,7 +7,8 @@ the game's clock stepped by hand (1/30 s a step), the walks not drawn (S.noDraw)
      it, Jump tapped where she is held, swimming where the way crosses water; into the walled town by its gate)
   5. the ring of the oldest trees: walking at the fallen belfry from outside she is held outside the ring (no way in but
      the arch, closed at the start)
-Run Dec 14 (wave 2) under the browser lock; the walled town is walked into by its gate.   python3 -I tests/heartwood/places.py   -> tests/heartwood/results-places.json"""
+Run Dec 14 (wave 2) under the browser lock; the walled town is walked into by its gate, the hollow giant by its doorway;
+a walk stopped by a trunk or a ruin straight in the way steps 15 m aside and walks on (the oldest oak stood in the way to the chapel).   python3 -I tests/heartwood/places.py   -> tests/heartwood/results-places.json"""
 import math, os, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,8 +50,19 @@ with Wood('laptop', (960, 540)) as m:
         sec = jumps = 0
         for lx, lz, mx in legs:
             w0 = m.js(WALK, [lx, lz, mx, 4]); sec += w0['seconds']; jumps += w0['jumps']
-        w = m.js(WALK, [x, z, 240, 6]); w['to'] = name
-        if legs: w['by'] = 'the gate' if inTown else 'round the town'; w['seconds'] = round(w['seconds'] + sec, 1); w['jumps'] += jumps
+        if 'hollow' in name.lower():      # (the hollow giant: in by its doorway at the foot, which faces the land's middle, as Eleven Altars builds it)
+            dl = math.hypot(x, z) or 1; legs2 = [(x - x / dl * 16, z - z / dl * 16, 150)]
+            for lx, lz, mx in legs2:
+                w0 = m.js(WALK, [lx, lz, mx, 3]); sec += w0['seconds']; jumps += w0['jumps']
+            legs = legs + legs2
+        w = m.js(WALK, [x, z, 150, 6])
+        for side in (1, -1):      # (a trunk or a ruin straight in her way: step 15 m aside and walk on, as a player does)
+            if w['reached']: break
+            ax, az = w['at'][0], w['at'][1]; dx, dz = x - ax, z - az; L = math.hypot(dx, dz) or 1
+            w0 = m.js(WALK, [ax - dz / L * 15 * side - dx / L * 4, az + dx / L * 15 * side - dz / L * 4, 40, 3]); sec += w['seconds'] + w0['seconds']; jumps += w['jumps'] + w0['jumps']
+            w = m.js(WALK, [x, z, 120, 6]); w['detour'] = side; legs = legs or [None]
+        w['to'] = name
+        if legs: w['by'] = 'the gate' if inTown else ('the doorway' if 'hollow' in name.lower() else 'round the town'); w['seconds'] = round(w['seconds'] + sec, 1); w['jumps'] += jumps
         R['walks'].append(w); print(' ', name, w, flush=True)
     C('every camp altar and every place outside the ring is reached from the start by walking (and swimming)', all(w['reached'] for w in R['walks']), [w for w in R['walks'] if not w['reached']])
     Rg = m.js('() => { const S = __M().marks.S; return { x: S.ring.x, z: S.ring.z, r: S.ring.r, a: S.arch.a }; }')

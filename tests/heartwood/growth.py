@@ -7,13 +7,14 @@ oak and pick the belfry's clearing in its chooser: both come up inside the ring 
 again; take every find; light the great altar: level 10, the edge eases toward Northwood; walk out where it eased; the
 save in the Heartwood's own place in storage; the Heartwood's own lessons met on the way.
 The game's clock is stepped by hand (1/30 s a step); the walks are not drawn (S.noDraw), the pictures are.
-NOT RUN YET (no browser where it was written).
+Run Dec 14 (wave 2) under the browser lock; the walks go as a player goes (drive.py go: the town by its gate, the hollow
+giant by its doorway, a step aside where a trunk stands in the way).
   python3 -I tests/heartwood/growth.py laptop     (1280 x 720, mouse)      -> tests/heartwood/results-growth-laptop.json
   python3 -I tests/heartwood/growth.py phone      (412 x 915, touch)       -> tests/heartwood/results-growth-phone.json"""
 import json, math, os, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import Wood, Checks, results, WALK
+from drive import Wood, Checks, results, WALK, go
 SET = sys.argv[1] if len(sys.argv) > 1 else 'laptop'
 PHONE = SET == 'phone'
 C = Checks(); R = {'setting': SET, 'walks': []}
@@ -34,7 +35,7 @@ window.__B = {
     M.input.keys = {}; for (let i = 0; i < 8; i++) M.frame(1 / 30); M.S.noDraw = false; return +Math.hypot(x - p.pos.x, z - p.pos.z).toFixed(2); },
   press() { const b = document.getElementById('gAct'); if (!b || b.classList.contains('gone')) return null; const l = b.textContent; b.click(); return l; },
   close() { for (const sel of ['#gv .gr-x', '#gb .gr-x', '.lv-done', '#gb button[data-a="done"]', '#gv button[data-a="done"]']) { const b = document.querySelector(sel); if (b && b.offsetParent) { b.click(); return sel; } } try { __M().growth.ui.setClose(); } catch (_) { } return 'setClose'; },
-  cast(id) { const M = __M(); M.cast.pick(id); const b = document.getElementById('bCast'); if (b) b.click(); },
+  cast(id) { const M = __M(); M.cast.pick(id); const b = document.getElementById('bCast'); if (b) b.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); },      // (wave 2: the Cast button answers a press (touchstart, mousedown), not a click, as Bogmire's)
   rings() { return __M().marks.rings.rig.steps.slice(); },
   trees() { return __M().marks.S.trees.map(t => ({ id: t.id, name: t.name, x: t.x, z: t.z, r: t.r })); },
   rootButtons() { return [...document.querySelectorAll('#chRoot button')].map(b => b.textContent); },
@@ -61,18 +62,19 @@ with Wood(SET, size, extra='&lessons', touch=PHONE, mobile=PHONE, init=SEED) as 
     camps = sorted([c for c in sites if c['kind'] == 'lesser'], key=lambda c: c['n'])
     C('seven camp altars', len(camps) == 7, [c['id'] for c in camps])
     # the first camp altar, walked from the start
-    w = B(WALK, [camps[0]['x'], camps[0]['z'], 60, 4]); w['to'] = camps[0]['id']; R['walks'].append(w)
+    w = go(m, camps[0]['x'], camps[0]['z'], 4, camps[0]['id'], 60); R['walks'].append(w)
     B('([x, z]) => __B.approach(x, z)', [camps[0]['x'], camps[0]['z']]); lab = B('() => __B.press()'); B('() => __B.run(2)')
     s = B('() => __B.st()'); C('walking to the first camp altar and pressing its prompt raises it and gives the Acorns and oak leaves', camps[0]['id'] in s['raised'] and s['held'].get('acornsOakLeaves', 0) >= 1, {'pressed': lab, **s})
     m.shot('growth-%s-02-camp1.jpg' % SET); B('() => __B.close()')
     for c in camps[1:]:
-        w = B(WALK, [c['x'], c['z'], 240, 4]); w['to'] = c['id']; R['walks'].append(w)
+        w = go(m, c['x'], c['z'], 4, c['id']); R['walks'].append(w)
         B('([x, z]) => __B.approach(x, z)', [c['x'], c['z']]); B('() => __B.press()'); B('() => __B.run(1)'); B('() => __B.close()')
     s = B('() => __B.st()'); C('every camp altar is walked to and raised', len(s['raised']) == 7, {'raised': s['raised'], 'walks': [w for w in R['walks'] if not w['reached']]})
     places = B('() => __M().growth.places.map(p => ({ name: p.name, x: p.x, z: p.z, r: p.r }))')
     outside = [p for p in places if 'belfry' not in p['name'].lower()]
     for p in outside:
-        w = B(WALK, [p['x'], p['z'], 240, max(2, (p['r'] or 6) * 0.3)]); w['to'] = p['name']; R['walks'].append(w); B('() => __B.run(1)')
+        w = go(m, p['x'], p['z'], max(2, (p['r'] or 6) * 0.3), p['name'], 90); R['walks'].append(w); B('() => __B.run(1)')
+        if not w['reached']: print('  not reached', w, flush=True)
     s = B('() => __B.st()'); C('every place outside the ring is found by walking to it', all(p['name'] in s['found'] for p in outside), {'found': s['found'], 'of': [p['name'] for p in outside]})
     Rg = B('() => __B.ring()')
     C('at the high root arch, the line that it is closed (no Vinecall)', s['told'].get('archNoVine') == 1 and not s['arch'], s['told'])
@@ -80,7 +82,7 @@ with Wood(SET, size, extra='&lessons', touch=PHONE, mobile=PHONE, init=SEED) as 
     # the Rite of the Rings at the cut trunk, with its own buttons
     T = Rg['trunk']; B('([x, z]) => __B.put(x + 3, z + 2)', [T['x'], T['z']]); B('([x, z]) => __B.approach(x, z, 2.6)', [T['x'], T['z']])
     lab = B('() => __B.press()'); B('() => __B.run(0.3)')
-    C('at the cut trunk the prompt reads Begin the rite and opens the rite', lab == 'Begin the rite' and B('() => __M().cast.rite.open'), lab)
+    C('at the cut trunk the prompt reads Begin the rite and opens the rite', (lab or '').startswith('Begin the rite') and B('() => __M().cast.rite.open'), lab)
     m.shot('growth-%s-04-rite.jpg' % SET)
     presses = 0
     for i, name in enumerate(RINGS):

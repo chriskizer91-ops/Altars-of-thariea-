@@ -1,0 +1,212 @@
+{
+ "laptop": {
+  "start": {
+   "mean": 84.1,
+   "near_black": 0.017,
+   "tris": 2674020,
+   "calls": 199,
+   "frame_ms_software": 3153,
+   "where": "In a fallow meadow",
+   "over_ground": 0,
+   "over_water": 26.62
+  },
+  "great": {
+   "mean": 99.8,
+   "near_black": 0.008,
+   "tris": 2677758,
+   "calls": 184,
+   "frame_ms_software": 1255,
+   "where": "The chalk horse's eye",
+   "over_ground": 0,
+   "over_water": 18.74
+  },
+  "barrow1": {
+   "mean": 82.7,
+   "near_black": 0.008,
+   "tris": 2594078,
+   "calls": 190,
+   "frame_ms_software": 2093,
+   "where": "A barrow",
+   "over_ground": 0,
+   "over_water": 16.22
+  },
+  "barrow2": {
+   "mean": 88.1,
+   "near_black": 0.01,
+   "tris": 2677612,
+   "calls": 169,
+   "frame_ms_software": 1412,
+   "where": "A barrow",
+   "over_ground": 0,
+   "over_water": 28.26
+  },
+  "barrow3": {
+   "mean": 89.4,
+   "near_black": 0.008,
+   "tris": 2606502,
+   "calls": 163,
+   "frame_ms_software": 1208,
+   "where": "A barrow",
+   "over_ground": 0,
+   "over_water": 29
+  },
+  "ford": {
+   "mean": 112.5,
+   "near_black": 0.002,
+   "tris": 2441064,
+   "calls": 182,
+   "frame_ms_software": 1175,
+   "where": "The river ford",
+   "over_ground": 0,
+   "over_water": -0.43
+  },
+  "uncut": {
+   "mean": 120.8,
+   "near_black": 0.013,
+   "tris": 2833548,
+   "calls": 184,
+   "frame_ms_software": 1384,
+   "where": "The uncut field",
+   "over_ground": 0,
+   "over_water": 26.46
+  },
+  "mare": {
+   "mean": 79.5,
+   "near_black": 0.013,
+   "tris": 2690803,
+   "calls": 188,
+   "frame_ms_software": 1305,
+   "where": "In a fallow meadow",
+   "over_ground": 0,
+   "over_water": 17.49
+  },
+  "scales": {
+   "mean": 75.2,
+   "near_black": 0.023,
+   "tris": 2150588,
+   "calls": 162,
+   "frame_ms_software": 1088,
+   "where": "The great barn",
+   "over_ground": 0,
+   "over_water": 26.72
+  },
+  "farm1": {
+   "mean": 83.0,
+   "near_black": 0.006,
+   "tris": 2460090,
+   "calls": 167,
+   "frame_ms_software": 1174,
+   "where": "The windmill",
+   "over_ground": 0,
+   "over_water": 26.99
+  },
+  "farm2": {
+   "mean": 59.3,
+   "near_black": 0.013,
+   "tris": 2149714,
+   "calls": 200,
+   "frame_ms_software": 1072,
+   "where": "The great barn",
+   "over_ground": 0,
+   "over_water": 26.45
+  },
+  "farm3": {
+   "mean": 87.4,
+   "near_black": 0.014,
+   "tris": 2281538,
+   "calls": 184,
+   "frame_ms_software": 1183,
+   "where": "The north farm",
+   "over_ground": 0,
+   "over_water": 27.49
+  },
+  "farm4": {
+   "mean": 80.7,
+   "near_black": 0.008,
+   "tris": 2391662,
+   "calls": 192,
+   "frame_ms_software": 1038,
+   "where": "The east farm",
+   "over_ground": 0,
+   "over_water": 27.03
+  },
+  "harvest-camp-1": {
+   "mean": 77.0,
+   "near_black": 0.06,
+   "tris": 2719090,
+   "calls": 207,
+   "frame_ms_software": 1198,
+   "where": "In the old corn",
+   "over_ground": 0,
+   "over_water": 26.82
+  },
+  "harvest-camp-2": {
+   "mean": 75.9,
+   "near_black": 0.017,
+   "tris": 2604034,
+   "calls": 192,
+   "frame_ms_software": 1187,
+   "where": "In a fallow meadow",
+   "over_ground": 0,
+   "over_water": 13.73
+  },
+  "harvest-camp-3": {
+   "mean": 95.0,
+   "near_black": 0.044,
+   "tris": 2613272,
+   "calls": 198,
+   "frame_ms_software": 1074,
+   "where": "In the old corn",
+   "over_ground": 0,
+   "over_water": 21.51
+  },
+  "harvest-camp-4": {
+   "mean": 82.1,
+   "near_black": 0.012,
+   "tris": 2718306,
+   "calls": 175,
+   "frame_ms_software": 1212,
+   "where": "In a fallow meadow",
+   "over_ground": 0,
+   "over_water": 8.27
+  },
+  "harvest-camp-5": {
+   "mean": 77.7,
+   "near_black": 0.006,
+   "tris": 2513024,
+   "calls": 170,
+   "frame_ms_software": 1464,
+   "where": "In a fallow meadow",
+   "over_ground": 0,
+   "over_water": 26.51
+  },
+  "harvest-camp-6": {
+   "mean": 96.3,
+   "near_black": 0.056,
+   "tris": 2908529,
+   "calls": 200,
+   "frame_ms_software": 1513,
+   "where": "In the uncut wheat",
+   "over_ground": 0,
+   "over_water": 12.54
+  },
+  "harvest-camp-7": {
+   "mean": 84.7,
+   "near_black": 0.005,
+   "tris": 2554614,
+   "calls": 179,
+   "frame_ms_software": 1057,
+   "where": "In a fallow meadow",
+   "over_ground": 0,
+   "over_water": 26.74
+  },
+  "errors": []
+ },
+ "readable": {
+  "laptop": true
+ },
+ "standing": {
+  "laptop": []
+ },
+ "when": "2026-12-14 23:14"
+}

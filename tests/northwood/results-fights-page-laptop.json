@@ -1,0 +1,302 @@
+{
+ "setting": "laptop",
+ "checks": [
+  {
+   "name": "laptop: Northwood's animals are on the land (pine wolves, lynx, ravens, boar, martens), most of them cursed",
+   "pass": true,
+   "got": {
+    "total": 29,
+    "cursed": 26,
+    "built": 8
+   }
+  },
+  {
+   "name": "laptop: the Nightwing is at the falls, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 900,
+    "x": -43,
+    "z": -22
+   }
+  },
+  {
+   "name": "laptop: walking, a random fight comes (snarls)",
+   "pass": true,
+   "got": {
+    "calm": 0,
+    "walked": 1,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlNorth",
+       "snarlNorth"
+      ],
+      "at": [
+       53,
+       38
+      ],
+      "walked": 1,
+      "t": 0.49999999999999994
+     }
+    ]
+   }
+  },
+  {
+   "name": "laptop: it ends and she is back where she was",
+   "pass": false,
+   "got": {
+    "result": "won",
+    "taps": 9
+   }
+  },
+  {
+   "name": "laptop: at level 10 the great altar asks for the Bare Crown first",
+   "pass": true,
+   "got": {
+    "level": 10,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "owl",
+      "line": "Still to do: the Owl's Rite, at the carved owl perch beside it."
+     },
+     {
+      "what": "bareCrown",
+      "line": "The Bare Crown must be cut loose first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "laptop: near the ring the Bare Crown rises, and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "at": {
+     "x": 231.1200897335955,
+     "z": -198.5813692267715
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": false
+   }
+  },
+  {
+   "name": "laptop: Not yet: it fades back into the dark",
+   "pass": true,
+   "got": {
+    "at": {
+     "x": 231.1200897335955,
+     "z": -198.5813692267715
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": true
+   }
+  },
+  {
+   "name": "laptop: Medium: the gate opens with the wolf pack",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 1",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     },
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 2",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     },
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 3",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.64,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.71,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 1,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlNorth",
+        "snarlNorth"
+       ],
+       "at": [
+        53,
+        38
+       ],
+       "walked": 1,
+       "t": 0.49999999999999994,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        237,
+        -201
+       ],
+       "walked": 1,
+       "t": 32.200000000000735
+      }
+     ]
+    },
+    "crown": {
+     "at": {
+      "x": 231.1200897335955,
+      "z": -198.5813692267715
+     },
+     "move": "idle",
+     "visible": false,
+     "gone": false,
+     "spent": false
+    },
+    "cut": false,
+    "owlsEye": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 7,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "name": "laptop: the gate's stages in order (wolves, lynx, the Bare Crown)",
+   "pass": true,
+   "got": [
+    "pineWolf",
+    "lynx",
+    "bareCrown"
+   ]
+  },
+  {
+   "name": "laptop: Medium won by taps (the Bare Crown cut), or lost and it faded back",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "crown": {
+     "at": {
+      "x": 231.1200897335955,
+      "z": -198.5813692267715
+     },
+     "move": "idle",
+     "visible": false,
+     "gone": true,
+     "spent": false
+    },
+    "cut": true,
+    "stages": [
+     "pineWolf",
+     "lynx",
+     "bareCrown"
+    ]
+   }
+  },
+  {
+   "name": "laptop: after it, the great altar no longer asks for the Bare Crown",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "owl",
+     "line": "Still to do: the Owl's Rite, at the carved owl perch beside it."
+    }
+   ]
+  },
+  {
+   "name": "laptop: Medium is kept for the journey",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "laptop: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-14 23:59",
+ "shots": [
+  "fight-laptop-1-snarls.jpg",
+  "fight-laptop-1-menu-kore.jpg",
+  "fight-laptop-1-hurt.jpg",
+  "fight-laptop-1-cut.jpg",
+  "fight-laptop-2-how-hard.jpg",
+  "fight-laptop-3-gate-wolves.jpg",
+  "fight-laptop-4-lynx.jpg",
+  "fight-laptop-5-bare-crown.jpg",
+  "fight-laptop-gate2-menu-io.jpg",
+  "fight-laptop-gate2-hurt.jpg",
+  "fight-laptop-gate2-part.jpg",
+  "fight-laptop-gate2-fade.jpg",
+  "fight-laptop-gate2-cut.jpg",
+  "fight-laptop-6-after.jpg"
+ ],
+ "load": 17.9,
+ "laptop-beasts": {
+  "total": 29,
+  "cursed": 26,
+  "built": 8,
+  "drawn": 6
+ },
+ "laptop-gate": {
+  "result": "won",
+  "stages": [
+   "pineWolf",
+   "lynx",
+   "bareCrown"
+  ],
+  "cut": true
+ },
+ "laptop-tris": {
+  "max": 2595530,
+  "n": 37
+ },
+ "laptop-errors": [],
+ "seconds": 296
+}

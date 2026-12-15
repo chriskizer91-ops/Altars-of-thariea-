@@ -1,0 +1,80 @@
+{
+ "setting": "laptop",
+ "arrive": {
+  "level": 10,
+  "xp": 1020,
+  "problems": [],
+  "stopped": true
+ },
+ "camp_label": "Raise the camp altar",
+ "camp_label_after": "Set my altar",
+ "set_at": "northwood-camp-1",
+ "great_label": "Stand your candles",
+ "great_line": "The great altar stands dark. Still to do: the Owl's Rite, at the carved owl perch beside it. The Bare Crown must be cut loose first.",
+ "perch_label": "Begin the rite",
+ "perch_open": true,
+ "why_no_prompt": {
+  "talking": false,
+  "fight": false,
+  "gear": false,
+  "rite": true,
+  "near": "rite",
+  "hold": true
+ },
+ "songs": [
+  [
+   "short",
+   "short",
+   "long",
+   "short"
+  ],
+  [
+   "short",
+   "long",
+   "long",
+   "long",
+   "short"
+  ]
+ ],
+ "misses": 1,
+ "rite": {
+  "solved": true,
+  "open": false,
+  "busy": false,
+  "round": 2,
+  "i": 0,
+  "song": null,
+  "answers": 10,
+  "misses": 1,
+  "at": {
+   "x": 242.07611468604156,
+   "z": -195.4245484777616
+  }
+ },
+ "learned": [
+  true,
+  true
+ ],
+ "owlseye": {
+  "brightness_before": 40.6,
+  "brightness_during": 64.8,
+  "cast": {
+   "t": 42.9,
+   "k": 0.99,
+   "casts": 1
+  },
+  "dark": 0.01
+ },
+ "great_label_after": "Light the great altar",
+ "lit": {
+  "level": 11,
+  "great": true,
+  "eased": true,
+  "edge": {
+   "x": 327,
+   "z": -254
+  }
+ },
+ "errors": [],
+ "pass": true
+}

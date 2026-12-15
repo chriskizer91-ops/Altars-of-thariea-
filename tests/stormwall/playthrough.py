@@ -140,6 +140,10 @@ with Storm(SET, (412, 915) if PHONE else (1280, 720), touch=PHONE, mobile=PHONE,
     J('() => { const G = __M().growth; if (G.st.level < 14) G.quickLevel(); }'); check('level 14', J('() => __M().growth.st.level') >= 14, J('() => __M().growth.st.level'))
     g = J('() => { const g = __M().growth.great; return [g.x, g.y, g.z]; }'); J('(a) => __S.stand(a[0] + 3, a[2], a[1], 0)', g); m.run(12)
     if J('() => __S.label()') == 'Stand your candles': act(); m.run(10)
+    # step 4: the great altar waits for the Wrecklight (storm_levels.json asks.wrecklight); beaten here as storm_fight.js's
+    # finish does (this page has no &fights: the fight itself is fights_page.py's)
+    check('step 4: before the Wrecklight is beaten the great altar waits for it', J('() => /The Wrecklight must be beaten first/.test(__M().growth.greatLine()) && !__M().growth.greatState().canLight'), J('() => __M().growth.greatLine()'))
+    J("() => { const G = __M().growth; G.wrecklightBeaten = true; G.bosses = { ...(G.bosses || {}), wrecklight: 'medium' }; }"); m.run(10)
     check('"Light the great altar"', J('() => __S.label()') == 'Light the great altar', J('() => __S.label()'))
     J('() => { __M().growth.fast = false; }'); act()
     for _ in range(120):

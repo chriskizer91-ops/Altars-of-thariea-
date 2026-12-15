@@ -526,9 +526,10 @@ export class HeartFight {
   }
   // ---------------------------------------------------------------- the camera (isle_fight.js); in the room it stays inside
   roomClamp(s) {
-    const Rm = this.p.marks.room, c = Rm.centre, dx = s.pos.x - c.x, dz = s.pos.z - c.z, d = Math.hypot(dx, dz), r = Rm.r - 0.4;
+    const Rm = this.p.marks.room, c = Rm.centre, dx = s.pos.x - c.x, dz = s.pos.z - c.z, d = Math.hypot(dx, dz), r = (Rm.r + 0.6) * 0.92 - 0.5;      // (inside the wall's roughened stone: heart_play.js roomInner)
     if (d > r) { s.pos.x = c.x + dx / d * r; s.pos.z = c.z + dz / d * r; }
-    s.pos.y = Math.min(s.pos.y, Rm.top - 0.6); s.pos.y = Math.max(s.pos.y, Rm.floorY + 0.6);
+    s.pos.y = Math.min(s.pos.y, Rm.top - 0.6); s.pos.y = Math.max(s.pos.y, Rm.floorY + 3.2);
+    if (s.look) s.look.y = Math.max(s.look.y, Rm.floorY + 2.4);      // (wave 2, Laptop: a wide shot pulled in from outside the wall kept a look point under the floor, and saw only the floor)
     return s;
   }
   camera(dt) {

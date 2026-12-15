@@ -25,15 +25,19 @@ STAND = '''() => { const M = __M(), W = M.world, p = M.player.pos; return { wher
 def bright(path):
     im = Image.open(path).convert('L'); st = ImageStat.Stat(im); h = im.histogram(); n = sum(h)
     return {'mean': round(st.mean[0], 1), 'near_black': round(sum(h[:12]) / n, 3)}
-SETS = [x for x in (('laptop', (960, 540), False), ('phone', (412, 915), True)) if len(sys.argv) < 2 or x[0] in sys.argv[1:]]      # (wave 2: one setting a run, so each run stays under ten minutes in the shared browser)
+PART = next((a for a in sys.argv[1:] if '/' in a), None)      # (wave 2: 'k/n' takes every n-th spot from the k-th, so each run stays under ten minutes)
+ARGS = [a for a in sys.argv[1:] if '/' not in a]
+SETS = [x for x in (('laptop', (960, 540), False), ('phone', (412, 915), True)) if not ARGS or x[0] in ARGS]      # (wave 2: one setting a run, so each run stays under ten minutes in the shared browser)
 for name, size, touch in SETS:
     with Mere(name, size, touch=touch, mobile=touch) as m:
         R[name] = {}
-        for s in m.js(SPOTS):
+        spots_all = m.js(SPOTS)
+        if PART: k, n = map(int, PART.split('/')); spots_all = spots_all[k - 1::n]
+        for s in spots_all:
             back = 0 if s['inside'] else 9 if s['k'] in ('great', 'mare') or s['k'].startswith('farm') else 4
             m.park(s['x'] - math.sin(s['yaw']) * back, s['z'] - math.cos(s['yaw']) * back, s['yaw'], dist=3.2 if s['inside'] else None)
             pic = os.path.join(OUT, f'{name}-{s["k"]}.jpg')
-            t0 = time.time(); r = m.shot(pic, settle=4); ms = (time.time() - t0) / 4 * 1000
+            t0 = time.time(); r = m.shot(pic, settle=7); ms = (time.time() - t0) / 7 * 1000
             R[name][s['k']] = {**bright(pic), **r, 'frame_ms_software': round(ms), **m.js(STAND)}
             print(name, s['k'], R[name][s['k']], flush=True)
         R[name]['errors'] = m.errors[:10]
@@ -41,5 +45,5 @@ spots = lambda n: {k: v for k, v in R[n].items() if k != 'errors'}
 R['readable'] = {n: all(v['mean'] > 35 and v['near_black'] < 0.2 for v in spots(n).values()) for n in [x[0] for x in SETS]}
 R['standing'] = {n: [k for k, v in spots(n).items() if abs(v['over_ground']) > 0.6 and v['over_water'] < 0] for n in [x[0] for x in SETS]}
 R['when'] = time.strftime('%Y-%m-%d %H:%M')
-json.dump(R, open(os.path.join(HERE, 'results-places' + ('-' + '-'.join(sys.argv[1:]) if len(sys.argv) > 1 else '') + '.json'), 'w'), indent=1)
+json.dump(R, open(os.path.join(HERE, 'results-places' + ('-' + '-'.join(a.replace('/', 'of') for a in sys.argv[1:]) if len(sys.argv) > 1 else '') + '.json'), 'w'), indent=1)
 print('readable', R['readable'], 'not standing on the ground', R['standing'], flush=True)

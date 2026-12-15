@@ -42,8 +42,8 @@
   },
   {
    "name": "walking straight at a stilt hut for 6 s she ends outside it (or up on its deck)",
-   "pass": false,
-   "got": 0.09999999999995168
+   "pass": true,
+   "got": 2.035440669658229
   },
   {
    "name": "no page errors",
@@ -51,7 +51,7 @@
    "got": []
   }
  ],
- "passed": 6,
+ "passed": 7,
  "of": 7,
  "places": [
   {
@@ -91,7 +91,7 @@
    "z": -262.5,
    "ground": -0.38,
    "water": 3,
-   "low": 2.44,
+   "low": 2.45,
    "tris": 128
   },
   {
@@ -411,5 +411,5 @@
    "wall": 146.3
   }
  ],
- "when": "2026-12-14 21:47"
+ "when": "2026-12-14 23:37"
 }

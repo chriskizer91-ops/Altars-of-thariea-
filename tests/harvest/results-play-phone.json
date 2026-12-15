@@ -1,0 +1,417 @@
+{
+ "setting": "phone",
+ "arrive": {
+  "level": 11,
+  "xp": 1020,
+  "problems": [],
+  "bar": {
+   "level": 11,
+   "from": 1020,
+   "to": 1210,
+   "have": 1020,
+   "k": 0,
+   "stopped": false,
+   "toGo": 190,
+   "last": null
+  }
+ },
+ "camp_label": "Raise the camp altar",
+ "camp_label_after": "Set my altar",
+ "set_at": "harvest-camp-1",
+ "great_label": "Stand your candles",
+ "great_line": "The great altar stands dark. It asks for level 12. 1 holder stands empty. Still to do: the Rite of the Last Sheaf. The Gleaner must be beaten first.",
+ "scales_label": "Begin the rite",
+ "panel_open": true,
+ "buttons": [
+  "Weight of 1: on the drum",
+  "Weight of 3: on the drum",
+  "Weight of 9: on the drum"
+ ],
+ "wrong": {
+  "where": {
+   "w1": "R",
+   "w3": "R",
+   "w9": "R"
+  },
+  "left": 7,
+  "right": 13,
+  "balanced": false,
+  "answers": [
+   {
+    "w1": "R",
+    "w3": "L",
+    "w9": "R"
+   }
+  ],
+  "solved": false,
+  "open": true,
+  "moves": 6,
+  "at": {
+   "x": -154.88955732179187,
+   "z": 12.586737357703601
+  },
+  "status": "The beam tips to the right."
+ },
+ "rite": {
+  "where": {
+   "w1": "R",
+   "w3": "L",
+   "w9": "R"
+  },
+  "left": 10,
+  "right": 10,
+  "balanced": true,
+  "answers": [
+   {
+    "w1": "R",
+    "w3": "L",
+    "w9": "R"
+   }
+  ],
+  "solved": true,
+  "open": false,
+  "moves": 8,
+  "at": {
+   "x": -154.88955732179187,
+   "z": 12.586737357703601
+  }
+ },
+ "learned": [
+  true,
+  true
+ ],
+ "xp_after_rite": 1085,
+ "harvestmoon": {
+  "brightness_before": 89.2,
+  "brightness_during": 111.6,
+  "cast": true,
+  "chosen": "harvestMoon"
+ },
+ "level12": {
+  "level": 12,
+  "bar": {
+   "level": 12,
+   "from": 1210,
+   "to": Infinity,
+   "have": 1210,
+   "k": 1,
+   "stopped": true,
+   "toGo": 0,
+   "last": "great"
+  },
+  "canLight": false,
+  "missing": [
+   {
+    "what": "gleaner",
+    "line": "The Gleaner must be beaten first."
+   }
+  ]
+ },
+ "asks_gleaner": [
+  "gleaner"
+ ],
+ "great_label_after": "Light the great altar",
+ "lit": {
+  "level": 13,
+  "great": true,
+  "eased": true,
+  "edge": {
+   "x": 96,
+   "z": 136
+  }
+ },
+ "end_card": "Harvest Downs\nThis is as far as the build goes.\nLevel\t13\nPieces found\t1 of 4\nPlaces found\t8 of 8\nCamp altars raised\t7 of 7\nTime played\t0 min 12 s\nSail on to the Stormwall Back to the downs",
+ "sailed": {
+  "url": "file:///home/claude/altars-of-thariea-/build/harvest.html?test&preset=phone&fresh",
+  "journey": {
+   "to": "stormwall",
+   "carried": {
+    "beaten": {
+     "harvest": "medium"
+    },
+    "lands": [
+     "home-isle",
+     "mirrormere",
+     "bogmire",
+     "heartwood",
+     "northwood",
+     "harvest"
+    ],
+    "t": 0.2,
+    "told": {},
+    "rules": {
+     "v": 2,
+     "xp": 1210,
+     "level": 13,
+     "altars": [
+      {
+       "level": 13,
+       "at": "harvest",
+       "pieces": [
+        {
+         "kind": "herb",
+         "item": "lilacBlossom"
+        },
+        {
+         "kind": "cloth",
+         "item": "basketOfYarn"
+        },
+        {
+         "kind": "jar",
+         "item": "potionBottle"
+        },
+        {
+         "kind": "crystal",
+         "item": "moonstones"
+        },
+        {
+         "kind": "blade",
+         "item": "briarCrowns"
+        },
+        {
+         "kind": "moonCharm",
+         "item": "brassCrescents"
+        },
+        {
+         "kind": "crystal",
+         "item": "galaxyPot"
+        },
+        {
+         "kind": "blade",
+         "item": "splinteredShards"
+        },
+        {
+         "kind": "crystal",
+         "item": "pearls"
+        },
+        {
+         "kind": "herb",
+         "item": "waterLilies"
+        },
+        {
+         "kind": "jar",
+         "item": "lilyPadJar"
+        },
+        {
+         "kind": "skull",
+         "item": "heronSkull"
+        },
+        {
+         "kind": "herb",
+         "item": "bogMyrtle"
+        },
+        {
+         "kind": "candle",
+         "item": "dripCandles",
+         "spot": 0
+        },
+        {
+         "kind": "candle",
+         "item": "dripCandles",
+         "spot": 7
+        },
+        {
+         "kind": "candle",
+         "item": "dripCandles",
+         "spot": 1
+        },
+        {
+         "kind": "candle",
+         "item": "candlePair",
+         "spot": 2
+        },
+        {
+         "kind": "candle",
+         "item": "candlePair",
+         "spot": 6
+        }
+       ]
+      }
+     ],
+     "bag": {
+      "moonLocket": 1,
+      "rabbitTooth": 1,
+      "sickle": 1,
+      "moonsilverKnife": 1,
+      "reedNecklace": 1,
+      "tideCrescent": 1,
+      "bogOakKnife": 1,
+      "eelSkinCord": 1,
+      "bellmakersSickle": 1,
+      "thornwoodStaff": 1,
+      "acornKnife": 1,
+      "oakleafRing": 1,
+      "bellBangle": 1,
+      "antlerScythe": 1
+     },
+     "held": {
+      "lilacBlossom": 1,
+      "basketOfYarn": 1,
+      "potionBottle": 1,
+      "moonstones": 1,
+      "briarCrowns": 1,
+      "brassCrescents": 1,
+      "galaxyPot": 1,
+      "splinteredShards": 1,
+      "pearls": 1,
+      "waterLilies": 1,
+      "lilyPadJar": 1,
+      "heronSkull": 1,
+      "bogMyrtle": 1,
+      "toadSkull": 1,
+      "acornsOakLeaves": 1,
+      "strawStar": 1
+     },
+     "witches": {
+      "io": {
+       "worn": {
+        "blade": "crescentKnife",
+        "bangle": "leatherBracers",
+        "ring": null,
+        "charm": "silverThimble",
+        "necklace": null
+       },
+       "progress": {},
+       "learned": [
+        "lunarMend",
+        "evergreen",
+        "longReach",
+        "lanternSight",
+        "starfold",
+        "eagerHands",
+        "moonstep",
+        "brambleCradle",
+        "moonTithe",
+        "hearthheart",
+        "reedbreath",
+        "featherfoot",
+        "rootway",
+        "owlsEye",
+        "thistledown",
+        "crescentBlades",
+        "undertow",
+        "silverleafSalve",
+        "lampKeeper",
+        "tideWard"
+       ],
+       "passives": [],
+       "growth": {},
+       "offerings": [],
+       "light": 112,
+       "fainted": false,
+       "status": {},
+       "witching": {
+        "gauge": 0,
+        "active": false
+       }
+      },
+      "kore": {
+       "worn": {
+        "blade": "briarSickle",
+        "bangle": null,
+        "ring": null,
+        "charm": null,
+        "necklace": null
+       },
+       "progress": {},
+       "learned": [
+        "galeKnot",
+        "threadbridge",
+        "evergreen",
+        "longReach",
+        "lanternSight",
+        "starfold",
+        "thornWaltz",
+        "moonstep",
+        "moonTithe",
+        "hearthheart",
+        "reedbreath",
+        "featherfoot",
+        "rootway",
+        "owlsEye",
+        "thistledown",
+        "lastLaugh",
+        "undertow",
+        "lampKeeper",
+        "tideWard"
+       ],
+       "passives": [],
+       "growth": {},
+       "offerings": [],
+       "light": 152,
+       "fainted": false,
+       "status": {},
+       "witching": {
+        "gauge": 0,
+        "active": false
+       }
+      }
+     },
+     "great": {
+      "home": true,
+      "mirrormere": true,
+      "bogmire": true,
+      "heartwood": true,
+      "northwood": true,
+      "harvest": true
+     },
+     "rites": [
+      "loom",
+      "votive",
+      "orrery",
+      "basin",
+      "stillmere",
+      "rushlights",
+      "rings",
+      "owl",
+      "lastSheaf"
+     ],
+     "plan": {
+      "pieces": [
+       "lilacBlossom",
+       "basketOfYarn",
+       "potionBottle",
+       "moonstones",
+       "briarCrowns",
+       "brassCrescents",
+       "galaxyPot",
+       "splinteredShards",
+       "pearls",
+       "waterLilies",
+       "lilyPadJar",
+       "heronSkull",
+       "bogMyrtle"
+      ],
+      "candles": [
+       {
+        "spot": 0,
+        "item": "dripCandles"
+       },
+       {
+        "spot": 7,
+        "item": "dripCandles"
+       },
+       {
+        "spot": 1,
+        "item": "dripCandles"
+       },
+       {
+        "spot": 2,
+        "item": "candlePair"
+       },
+       {
+        "spot": 6,
+        "item": "candlePair"
+       }
+      ]
+     }
+    },
+    "from": "harvest",
+    "lowest": "medium"
+   },
+   "when": 1797292298559
+  }
+ },
+ "errors": [],
+ "pass": true
+}

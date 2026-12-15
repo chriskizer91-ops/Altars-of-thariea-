@@ -1,0 +1,302 @@
+{
+ "setting": "phone",
+ "checks": [
+  {
+   "name": "phone: Northwood's animals are on the land (pine wolves, lynx, ravens, boar, martens), most of them cursed",
+   "pass": true,
+   "got": {
+    "total": 26,
+    "cursed": 23,
+    "built": 5
+   }
+  },
+  {
+   "name": "phone: the Nightwing is at the falls, cursed",
+   "pass": true,
+   "got": {
+    "cursed": true,
+    "curse": 900,
+    "x": -43,
+    "z": -22
+   }
+  },
+  {
+   "name": "phone: walking, a random fight comes (snarls)",
+   "pass": true,
+   "got": {
+    "calm": 0,
+    "walked": 0,
+    "n": 1,
+    "log": [
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlNorth",
+       "snarlNorth"
+      ],
+      "at": [
+       53,
+       37
+      ],
+      "walked": 0,
+      "t": 0.39999999999999997
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: it ends and she is back where she was",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "taps": 10
+   }
+  },
+  {
+   "name": "phone: at level 10 the great altar asks for the Bare Crown first",
+   "pass": true,
+   "got": {
+    "level": 10,
+    "missing": [
+     {
+      "what": "rite",
+      "id": "owl",
+      "line": "Still to do: the Owl's Rite, at the carved owl perch beside it."
+     },
+     {
+      "what": "bareCrown",
+      "line": "The Bare Crown must be cut loose first."
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone: near the ring the Bare Crown rises, and \"How hard?\" shows",
+   "pass": true,
+   "got": {
+    "at": {
+     "x": 231.1200897335955,
+     "z": -198.5813692267715
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": false
+   }
+  },
+  {
+   "name": "phone: Not yet: it fades back into the dark",
+   "pass": true,
+   "got": {
+    "at": {
+     "x": 231.1200897335955,
+     "z": -198.5813692267715
+    },
+    "move": "idle",
+    "visible": true,
+    "gone": false,
+    "spent": true
+   }
+  },
+  {
+   "name": "phone: Medium: the gate opens with the wolf pack",
+   "pass": true,
+   "got": {
+    "open": true,
+    "kind": "gate",
+    "setting": "medium",
+    "gate": {
+     "i": 0,
+     "setting": "medium"
+    },
+    "foes": [
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 1",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     },
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 2",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     },
+     {
+      "key": "pineWolf",
+      "name": "Pine wolf 3",
+      "hp": 260,
+      "max": 260,
+      "faded": false,
+      "part": null
+     }
+    ],
+    "heroes": [
+     {
+      "kind": "io",
+      "light": 100,
+      "gauge": 0.81,
+      "down": false
+     },
+     {
+      "kind": "kore",
+      "light": 100,
+      "gauge": 0.79,
+      "down": false
+     }
+    ],
+    "menu": null,
+    "result": null,
+    "E": {
+     "calm": 200,
+     "walked": 0,
+     "n": 2,
+     "log": [
+      {
+       "kind": "snarls",
+       "keys": [
+        "snarlNorth",
+        "snarlNorth"
+       ],
+       "at": [
+        53,
+        37
+       ],
+       "walked": 0,
+       "t": 0.39999999999999997,
+       "result": "won"
+      },
+      {
+       "kind": "gate",
+       "keys": null,
+       "at": [
+        237,
+        -201
+       ],
+       "walked": 0,
+       "t": 36.56666666666715
+      }
+     ]
+    },
+    "crown": {
+     "at": {
+      "x": 231.1200897335955,
+      "z": -198.5813692267715
+     },
+     "move": "idle",
+     "visible": false,
+     "gone": false,
+     "spent": false
+    },
+    "cut": false,
+    "owlsEye": false,
+    "stage": {
+     "moved": 0,
+     "turn": 0,
+     "hidden": 8,
+     "landmarks": 0,
+     "ground": 0,
+     "tried": 1,
+     "good": 1,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "name": "phone: the gate's stages in order (wolves, lynx, the Bare Crown)",
+   "pass": true,
+   "got": [
+    "pineWolf",
+    "lynx",
+    "bareCrown"
+   ]
+  },
+  {
+   "name": "phone: Medium won by taps (the Bare Crown cut), or lost and it faded back",
+   "pass": true,
+   "got": {
+    "result": "won",
+    "crown": {
+     "at": {
+      "x": 231.1200897335955,
+      "z": -198.5813692267715
+     },
+     "move": "idle",
+     "visible": false,
+     "gone": true,
+     "spent": false
+    },
+    "cut": true,
+    "stages": [
+     "pineWolf",
+     "lynx",
+     "bareCrown"
+    ]
+   }
+  },
+  {
+   "name": "phone: after it, the great altar no longer asks for the Bare Crown",
+   "pass": true,
+   "got": [
+    {
+     "what": "rite",
+     "id": "owl",
+     "line": "Still to do: the Owl's Rite, at the carved owl perch beside it."
+    }
+   ]
+  },
+  {
+   "name": "phone: Medium is kept for the journey",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "phone: no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "when": "2026-12-15 00:15",
+ "shots": [
+  "fight-phone-1-snarls.jpg",
+  "fight-phone-1-menu-kore.jpg",
+  "fight-phone-1-hurt.jpg",
+  "fight-phone-1-cut.jpg",
+  "fight-phone-2-how-hard.jpg",
+  "fight-phone-3-gate-wolves.jpg",
+  "fight-phone-4-lynx.jpg",
+  "fight-phone-5-bare-crown.jpg",
+  "fight-phone-gate2-menu-io.jpg",
+  "fight-phone-gate2-hurt.jpg",
+  "fight-phone-gate2-part.jpg",
+  "fight-phone-gate2-fade.jpg",
+  "fight-phone-gate2-cut.jpg",
+  "fight-phone-6-after.jpg"
+ ],
+ "load": 17.2,
+ "phone-beasts": {
+  "total": 26,
+  "cursed": 23,
+  "built": 5,
+  "drawn": 2
+ },
+ "phone-gate": {
+  "result": "won",
+  "stages": [
+   "pineWolf",
+   "lynx",
+   "bareCrown"
+  ],
+  "cut": true
+ },
+ "phone-tris": {
+  "max": 1622601,
+  "n": 39
+ },
+ "phone-errors": [],
+ "seconds": 178
+}

@@ -93,3 +93,42 @@ WALK = '''([tx, tz, maxS, near = 4]) => { const M = __M(), p = M.player, W = M.w
   M.input.keys = {}; M.input.jump = false; for (let i = 0; i < 20; i++) M.frame(1 / 30); M.S.noDraw = false;
   return { reached: Math.hypot(tx - p.pos.x, tz - p.pos.z) < near + 0.5, left_m: +Math.hypot(tx - p.pos.x, tz - p.pos.z).toFixed(1), at: [+p.pos.x.toFixed(1), +p.pos.z.toFixed(1), +p.pos.y.toFixed(2)],
     seconds: +t.toFixed(1), jumps: hops, swimSeconds: +swam.toFixed(1), standing: p.ground }; }'''
+
+
+# Wave 2: a walk as a player goes (places.py's legs, shared with growth.py): into the walled town by its gate, round its
+# wall when it stands in the way, into the hollow giant by its doorway (it faces the land's middle, as Eleven Altars
+# builds it), and a step 15 m aside when a trunk or a ruin stops her straight on.
+import math as _m
+def go(m, x, z, near=4, name='', maxS=150):
+    T = getattr(m, '_town', None)
+    if T is None:
+        T = m._town = m.js('() => { const S = __M().marks.S, T = S.town, g = S.gate; return { x: T.x, z: T.z, r: Math.hypot(g.x - T.x, g.z - T.z) + 2, gx: g.x, gz: g.z, ox: g.out.x, oz: g.out.z }; }')
+    ax, az = m.js('() => [__M().player.pos.x, __M().player.pos.z]')
+    def crosses(ax, az, bx, bz, cx, cz, r):
+        dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz or 1; t = max(0, min(1, ((cx - ax) * dx + (cz - az) * dz) / L2))
+        return _m.hypot(ax + dx * t - cx, az + dz * t - cz) < r
+    tIn = _m.hypot(x - T['x'], z - T['z']) < T['r'] - 4 and 'gate' not in name.lower()
+    hIn = _m.hypot(ax - T['x'], az - T['z']) < T['r'] - 4
+    legs = []
+    if tIn and not hIn:
+        legs = [(T['gx'] + T['ox'] * 8, T['gz'] + T['oz'] * 8, 150), (T['gx'] - T['ox'] * 8, T['gz'] - T['oz'] * 8, 30)]
+    elif hIn and not tIn:
+        legs = [(T['gx'] - T['ox'] * 8, T['gz'] - T['oz'] * 8, 60), (T['gx'] + T['ox'] * 8, T['gz'] + T['oz'] * 8, 30)]
+    elif not tIn and crosses(ax, az, x, z, T['x'], T['z'], T['r'] + 6):
+        dx, dz = x - ax, z - az; L = _m.hypot(dx, dz) or 1; nx, nz = -dz / L, dx / L
+        side = 1 if (T['x'] - ax) * nx + (T['z'] - az) * nz < 0 else -1
+        legs = [(T['x'] + nx * side * (T['r'] + 22), T['z'] + nz * side * (T['r'] + 22), 150)]
+    if 'hollow' in name.lower():
+        dl = _m.hypot(x, z) or 1; legs.append((x - x / dl * 16, z - z / dl * 16, 150))
+    sec = jumps = 0
+    for lx, lz, mx in legs:
+        w0 = m.js(WALK, [lx, lz, mx, 3]); sec += w0['seconds']; jumps += w0['jumps']
+    w = m.js(WALK, [x, z, maxS, near])
+    for side in (1, -1):
+        if w['reached']: break
+        ax, az = w['at'][0], w['at'][1]; dx, dz = x - ax, z - az; L = _m.hypot(dx, dz) or 1
+        sec += w['seconds']; jumps += w['jumps']
+        w0 = m.js(WALK, [ax - dz / L * 15 * side - dx / L * 4, az + dx / L * 15 * side - dz / L * 4, 40, 3]); sec += w0['seconds']; jumps += w0['jumps']
+        w = m.js(WALK, [x, z, 120, near]); w['detour'] = side
+    w['to'] = name; w['legs'] = len(legs); w['seconds'] = round(w['seconds'] + sec, 1); w['jumps'] += jumps
+    return w

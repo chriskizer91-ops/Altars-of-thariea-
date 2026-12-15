@@ -37,7 +37,7 @@ window.__H = {
 };'''
 
 # the chapter card fades away after about 5 s, often before the page is ready: a watcher notes it when it comes
-SEEN = "new MutationObserver(() => { if (document.getElementById('chapterCard')) window.__chapterSeen = true; }).observe(document.documentElement, { childList: true, subtree: true });"
+SEEN = "new MutationObserver(() => { if (document.getElementById('chapterCard')) window.__chapterSeen = true; }).observe(document, { childList: true, subtree: true });"
 with Heart(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, extra='&fresh&card&lessons=new', init=SEEN) as m:
     res['load_s'] = round(m.load, 1)
     m.js(LIB); T = lambda c, a=None: m.js(c, a)
@@ -88,12 +88,12 @@ with Heart(SET, (412, 915) if PHONE else (960, 540), touch=PHONE, mobile=PHONE, 
     s = T('() => __H.state()'); shot('06-room')
     check('6. the stair down to the room under the keep', p == 'Go down the stair' and s['inRoom'], {'prompt': p, **s})
     check('6. on the room\'s floor', abs(s['y'] - T('() => __M().marks.room.floorY')) < 0.6, s)
-    check('7. the Hollow Scythe can be taken in the room', T("() => { const G = __M().growth; const f = G.finds.find(f => f.id === 'hollowScythe'); if (!f) return false; __H.put(f.x, f.z, 0); return __H.prompt() === 'Take'; }"))
+    check('7. the Hollow Scythe can be taken in the room', T("() => { const G = __M().growth; const f = G.finds.find(f => f.id === 'hollowScythe'); if (!f) return false; __H.put(f.x, f.z, 0); return /^Take /.test(__H.prompt() || ''); }"))
     T('() => __H.act()')
     T('() => { const R = __M().marks.room; __H.put(R.foot.x, R.foot.z, 0); }')
     p = T('() => __H.prompt()'); T('() => __H.act()'); time.sleep(1); T('() => __H.run(20)')
     check('6. back up the stair', p == 'Go up the stair' and not T('() => __H.state().inRoom'), p)
-    check('7. the First Crescent can be taken in the hall of hats and veils', T("() => { const G = __M().growth; const f = G.finds.find(f => f.id === 'firstCrescent'); if (!f) return false; __H.put(f.x, f.z, 0); return __H.prompt() === 'Take'; }"))
+    check('7. the First Crescent can be taken in the hall of hats and veils', T("() => { const G = __M().growth; const f = G.finds.find(f => f.id === 'firstCrescent'); if (!f) return false; __H.put(f.x, f.z, 0); return /^Take /.test(__H.prompt() || ''); }"))
     T('() => { const M = __M(), P = M.marks.P; __H.put(P.site.x, P.site.z - 560, 0); __H.run(120); }')
     d = T('() => { const M = __M(), P = M.marks.P; return Math.hypot(M.player.pos.x - P.site.x, M.player.pos.z - P.site.z); }')
     check('8. the current holds a witch far out', d < 545, round(d, 1))

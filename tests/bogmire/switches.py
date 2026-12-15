@@ -1,7 +1,7 @@
 """switches.py: the test switches on the page address (as Mirrormere's tests/mirrormere/switches.py):
 ?level=7, ?level=8 (the great altar asks for the Rite of the Rush-Lights, so the switch does the rite as solving it would:
 Featherfoot to both), ?xp=800, ?have=all; and that a page opened with a switch is not saved.
-NOT RUN YET (no browser where it was written).   python3 -I tests/bogmire/switches.py   -> tests/bogmire/results-switches.json"""
+Run in the test browser in wave 2 (Dec 14-15).   python3 -I tests/bogmire/switches.py   -> tests/bogmire/results-switches.json"""
 import json, os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

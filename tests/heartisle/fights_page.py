@@ -83,29 +83,30 @@ with sync_playwright() as p:
         check(which + ': ten Blight Wraiths wait at the towers, the last gate not yet ready', len(s['wraiths']) == 10 and all(w['state'] == 'standing' for w in s['wraiths']) and not s['ready'], s['wraiths'][:3])
         T("() => { const M = __M(), b = M.beasts(); if (b && b.C) for (const c of b.C.list) if (c.cursed) b.C.setFree(c, true); }")      # (no animals in the way of the pictures)
         save()
-        # ------------------------------------------------------------ 2. a random fight outside the ring wall
-        spot = T("() => { const M = __M(), W = M.world, S = M.marks.P.hall; for (let r = 260; r < 700; r += 20) for (let a = 0; a < 6.28; a += 0.4) { const x = S.x + Math.cos(a) * r, z = S.z + Math.sin(a) * r; if (W.h(x, z) > W.wlAt(x, z) + 1.5) return [x, z, a]; } return null; }")
-        T("([x, z, a]) => { const M = __M(); M.park(x, z, a); M.ally.pos.set(x + 1.5, M.world.h(x + 1.5, z), z); }", spot); T(RUN, 20)
-        T("() => __M().fight().start('snarls', { pack: 2 })"); time.sleep(1); T(RUN, 30)
-        s = T(SUM)
-        check(which + ': a random fight: two snarls staged where she stood', s['open'] and s['kind'] == 'snarls' and len(s['foes']) == 2, s.get('stage'))
-        shot('1-snarls-stage')
-        s, taps = play(shots='1-snarls', until=time.time() + 150)
-        check(which + ': the snarls fight ends by taps (or time ran out)', not s['open'] or left() < 20, {'result': s['result'], 'taps': taps, 'open': s['open']})
-        if s['open']: T("() => { const F = __M().fight(); for (const u of F.foes) u.hp = 0; F.check(); }")
-        closed()
-        res['times']['snarls'] = round(time.time() - t0, 1); save()
-        # ------------------------------------------------------------ 3. a tower's Blight Wraith
-        if left() > 120:
-            T("() => { const M = __M(), F = M.fight(), w = F.wraiths[0]; M.park(w.x - 30, w.z, Math.PI / 2); }"); T(RUN, 30)
-            T("() => { const F = __M().fight(); F.start('wraith', { wr: F.wraiths[0] }); }"); time.sleep(1); T(RUN, 30)
+        if not os.environ.get('HEART_QUICK'):      # (HEART_QUICK: straight to the last gate, for a short look at the final fight)
+            # ------------------------------------------------------------ 2. a random fight outside the ring wall
+            spot = T("() => { const M = __M(), W = M.world, S = M.marks.P.hall; for (let r = 260; r < 700; r += 20) for (let a = 0; a < 6.28; a += 0.4) { const x = S.x + Math.cos(a) * r, z = S.z + Math.sin(a) * r; if (W.h(x, z) > W.wlAt(x, z) + 1.5) return [x, z, a]; } return null; }")
+            T("([x, z, a]) => { const M = __M(); M.park(x, z, a); M.ally.pos.set(x + 1.5, M.world.h(x + 1.5, z), z); }", spot); T(RUN, 20)
+            T("() => __M().fight().start('snarls', { pack: 2 })"); time.sleep(1); T(RUN, 30)
             s = T(SUM)
-            check(which + ': a tower\'s Blight Wraith: its staged fight at the tower\'s foot', s['open'] and s['kind'] == 'wraith' and s['tower'] == 0, s.get('stage'))
-            shot('2-wraith')
-            T("() => { const F = __M().fight(); for (const u of F.foes) u.hp = 0; F.check(); }"); closed()
-            s = T(SUM)
-            check(which + ': cut loose (for this test), its tower can be lit', 0 in s['cutK'] and T("() => __M().cast.rite.guard(0)"), s['cutK'])
-            res['times']['wraith'] = round(time.time() - t0, 1); save()
+            check(which + ': a random fight: two snarls staged where she stood', s['open'] and s['kind'] == 'snarls' and len(s['foes']) == 2, s.get('stage'))
+            shot('1-snarls-stage')
+            s, taps = play(shots='1-snarls', until=time.time() + 150)
+            check(which + ': the snarls fight ends by taps (or time ran out)', not s['open'] or left() < 20, {'result': s['result'], 'taps': taps, 'open': s['open']})
+            if s['open']: T("() => { const F = __M().fight(); for (const u of F.foes) u.hp = 0; F.check(); }")
+            closed()
+            res['times']['snarls'] = round(time.time() - t0, 1); save()
+            # ------------------------------------------------------------ 3. a tower's Blight Wraith
+            if left() > 120:
+                T("() => { const M = __M(), F = M.fight(), w = F.wraiths[0]; M.park(w.x - 30, w.z, Math.PI / 2); }"); T(RUN, 30)
+                T("() => { const F = __M().fight(); F.start('wraith', { wr: F.wraiths[0] }); }"); time.sleep(1); T(RUN, 30)
+                s = T(SUM)
+                check(which + ': a tower\'s Blight Wraith: its staged fight at the tower\'s foot', s['open'] and s['kind'] == 'wraith' and s['tower'] == 0, s.get('stage'))
+                shot('2-wraith')
+                T("() => { const F = __M().fight(); for (const u of F.foes) u.hp = 0; F.check(); }"); closed()
+                s = T(SUM)
+                check(which + ': cut loose (for this test), its tower can be lit', 0 in s['cutK'] and T("() => __M().cast.rite.guard(0)"), s['cutK'])
+                res['times']['wraith'] = round(time.time() - t0, 1); save()
         # ------------------------------------------------------------ 4. the last gate and the final fight
         closed()
         T("() => { const M = __M(), G = M.growth; G.st.rites = [...(G.st.rites || []), 'tenroots']; for (const w of [M.player, M.ally]) w.light = 100; const s = M.marks.P.stair; M.park(s.x, s.z + 1.5, Math.PI); }"); T(RUN, 30)
@@ -120,6 +121,14 @@ with sync_playwright() as p:
         s = T(SUM)
         check(which + ': Medium: down the stair, the final fight opens round the root (the Cold Heart)', s['open'] and s['gate'] and s['gate']['setting'] == 'medium' and s['foes'] and s['foes'][0]['key'] == 'coldHeart' and T("() => __M().ROOM.on"), s)
         shot('4-cold-heart')
+        if os.environ.get('HEART_DIAG'):      # (wave 2: why the room drew dark on Laptop) where the camera is, and what covers the view
+            print('DIAG', json.dumps(T("""() => { const M = __M(), T3 = window.THREE_FOR_TESTS, r = M.renderer, s = M.scene, c = M.camera, R = M.marks.room;
+              const rt = new T3.WebGLRenderTarget(96, 54), buf = new Uint8Array(96 * 54 * 4);
+              const mean = () => { r.setRenderTarget(rt); r.render(s, c); r.readRenderTargetPixels(rt, 0, 0, 96, 54, buf); r.setRenderTarget(null); let t = 0; for (let i = 0; i < buf.length; i += 4) t += buf[i] + buf[i + 1] + buf[i + 2]; return +(t / (96 * 54 * 3)).toFixed(1); };
+              const res = { base: mean(), cam: c.position.toArray().map(v => +v.toFixed(2)), camD: +Math.hypot(c.position.x - R.centre.x, c.position.z - R.centre.z).toFixed(2), floorY: +R.floorY.toFixed(2), top: +R.top.toFixed(2), free: M.S.freeCam, near: c.near, fov: c.fov, kids: [] };
+              R.grp.children.forEach((o, i) => { const v0 = o.visible; o.visible = false; res.kids.push([i, o.name || o.type, v0, mean()]); o.visible = v0; });
+              return res; }""")), flush=True)
+            if os.environ.get("HEART_QUICK"): shot("4-cold-heart-diag"); raise SystemExit(0)
         res['times']['gate'] = round(time.time() - t0, 1); save()
         s, taps = play(shots='4-cold-heart', until=time.time() + max(30, left() - 90))
         res['gatePlay'] = {'result': s['result'], 'taps': taps, 'foes': s['foes'], 'heroes': s['heroes']}

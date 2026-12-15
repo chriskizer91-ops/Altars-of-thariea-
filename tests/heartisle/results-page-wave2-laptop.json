@@ -7,7 +7,7 @@
    "got": {
     "errors": [],
     "requests": [],
-    "load_s": 14.0
+    "load_s": 17.5
    }
   },
   {
@@ -39,13 +39,34 @@
   },
   {
    "name": "2. the chapter card was shown (Chapter XI)",
-   "pass": false,
+   "pass": true,
    "got": null
   },
   {
    "name": "9. a lesson card shows",
-   "pass": false,
-   "got": null
+   "pass": true,
+   "got": {
+    "showing": "move:0",
+    "log": [
+     {
+      "t": 0,
+      "what": "new player (?lessons=new)"
+     },
+     {
+      "t": 1.5,
+      "id": "move",
+      "what": "start",
+      "step": 0
+     },
+     {
+      "t": 1.5,
+      "id": "move",
+      "what": "show",
+      "step": 0,
+      "words": "Walk with W, A, S and D."
+     }
+    ]
+   }
   },
   {
    "name": "3. at the greatest altar: it stands dark and names the rite",
@@ -172,8 +193,8 @@
   },
   {
    "name": "5. lit: the ending card",
-   "pass": false,
-   "got": null
+   "pass": true,
+   "got": "The eleventh altarThe last altar is lit, and the star shows on the map.\n        Level20Towers lit10 of 10The Cold Heartbeaten on MediumPieces found here0 of 2Camp altars raised0 of 7Time on the Heartisle0 min 25 sGo on"
   },
   {
    "name": "5. the ending's cards end with Stay on the Heartisle, and the game goes on",
@@ -182,9 +203,9 @@
   },
   {
    "name": "6. the stair down to the room under the keep",
-   "pass": false,
+   "pass": true,
    "got": {
-    "prompt": "",
+    "prompt": "Go down the stair",
     "level": 20,
     "xp": 620,
     "rites": [
@@ -197,16 +218,17 @@
     ],
     "great": {
      "home": true,
-     "mirrormere": true
+     "mirrormere": true,
+     "heartisle": true
     },
     "lit": 10,
-    "inRoom": false,
-    "y": 43.64
+    "inRoom": true,
+    "y": 17.59
    }
   },
   {
    "name": "6. on the room's floor",
-   "pass": false,
+   "pass": true,
    "got": {
     "level": 20,
     "xp": 620,
@@ -220,32 +242,33 @@
     ],
     "great": {
      "home": true,
-     "mirrormere": true
+     "mirrormere": true,
+     "heartisle": true
     },
     "lit": 10,
-    "inRoom": false,
-    "y": 43.64
+    "inRoom": true,
+    "y": 17.59
    }
   },
   {
    "name": "7. the Hollow Scythe can be taken in the room",
-   "pass": false,
+   "pass": true,
    "got": null
   },
   {
    "name": "6. back up the stair",
-   "pass": false,
-   "got": ""
+   "pass": true,
+   "got": "Go up the stair"
   },
   {
    "name": "7. the First Crescent can be taken in the hall of hats and veils",
-   "pass": false,
+   "pass": true,
    "got": null
   },
   {
    "name": "8. the current holds a witch far out",
-   "pass": false,
-   "got": 560
+   "pass": true,
+   "got": 503.6
   },
   {
    "name": "the whole run: no page errors",
@@ -255,13 +278,16 @@
  ],
  "shots": [
   "laptop-01-start.jpg",
+  "laptop-01b-lesson.jpg",
   "laptop-02-gate.jpg",
   "laptop-03-hall.jpg",
   "laptop-04-tower-0.jpg",
   "laptop-04-tower-9.jpg",
   "laptop-05-lit.jpg",
+  "laptop-05b-altar-card.jpg",
+  "laptop-05c-ending.jpg",
   "laptop-06-room.jpg"
  ],
- "load_s": 14.0,
- "when": "2026-12-14 21:49"
+ "load_s": 17.5,
+ "when": "2026-12-15 00:41"
 }

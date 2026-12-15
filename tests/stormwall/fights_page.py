@@ -74,7 +74,10 @@ def run(m, name, touch):
         # (Io off to the side, out of the line from the camera to him: the first picture had her standing in front of him)
         T("([x, z]) => { const M = __M(), a = Math.atan2(16, 8), dx = Math.sin(a), dz = Math.cos(a); M.park(x + dx * 2 + dz * 5, z + dz * 2 - dx * 5, a, 0.1, M.ally); }", [hc['x'] - 16, hc['z'] - 8])
         T("() => { const M = __M(); M.park(M.player.pos.x, M.player.pos.z, M.player.yaw, 0.1); }")
-        T(RUN, 40); shot('horncliff', 4)
+        T(RUN, 40)
+        # (the picture from a camera of its own, 9 m from him on the side the witches came from, a little above his ledge)
+        hy = T("([x, z]) => __M().world.h(x, z)", [hc['x'], hc['z']]); d = math.hypot(16, 8)
+        m.free([hc['x'] - 16 / d * 9, hy + 3.2, hc['z'] - 8 / d * 9], [hc['x'], hy + 1.1, hc['z']]); shot('horncliff', 4); m.nofree()
         check(name + ': near him Horncliff is built and drawn', T("() => __M().beasts().summary().drawn") > 0, T("() => __M().beasts().summary()")['built'])
     T("() => { const M = __M(), B = M.beasts(); B.noAllyHelp = true; for (const c of B.C.list) if (c.cursed && !c.great) B.C.setFree(c, true); }")      # (no animals in the way of the fights)
     # ---------------------------------------------------------------- 2. a random fight: two snarls, on the headland
@@ -116,7 +119,7 @@ def run(m, name, touch):
     check(name + ': Medium played by taps: won (the Wrecklight cut loose) or lost (it sinks back)', s['result'] in ('won', 'lost') and (won == (s['result'] == 'won')), {'result': s['result'], 'taps': taps, 'beaten': won})
     if won:
         T(RUN, 30); shot('5-light-out', 2)
-        T(RUN, 120)
+        T(RUN, 120); shot('6-lens-back', 2)
         g1 = T("() => __M().growth.greatState()")
         check(name + ': after it, the great altar no longer asks for the Wrecklight; Medium is kept for the journey', not any(x['what'] == 'wrecklight' for x in g1['missing']) and T("() => __M().growth.bosses.wrecklight") == 'medium', g1['missing'])
         w = T(SUM)['wrecklight']

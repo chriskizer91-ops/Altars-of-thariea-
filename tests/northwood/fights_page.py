@@ -38,11 +38,12 @@ def run(m, name, touch):
         T(QUIET); m.step(2); time.sleep(0.2); p = os.path.join(OUT, 'fight-%s-%s.jpg' % (name, n))
         m.pg.screenshot(path=p, type='jpeg', quality=85, timeout=180000); res['shots'].append(os.path.basename(p))
     tris = []
-    def play(shots=None, limit=1400, want=('hurt', 'cut', 'part', 'fade')):
+    def play(shots=None, limit=1400, want=('hurt', 'cut', 'part', 'fade'), stage=None):
         seen = set(); taps = 0
         for k in range(limit):
             s = T(SUM)
             if not s['open']: return s, taps
+            if stage is not None and s['gate'] and s['gate']['i'] != stage: return s, taps      # (the gate stays open from stage to stage)
             if s['menu'] and T("() => !document.getElementById('ffMenu').classList.contains('gone')"):
                 if T("() => !!document.querySelector('#ffMenu button[data-foe]')"):
                     tap('#ffMenu button[data-foe]'); taps += 1
@@ -71,7 +72,7 @@ def run(m, name, touch):
       for (let r = 30; r < 300; r += 10) for (let a = 0; a < 6.28; a += 0.4) { const x = c.x + Math.cos(a) * r, z = c.z + Math.sin(a) * r;
         if (Math.hypot(x - L.crown.x, z - L.crown.z) > 120 && (!W.slopeAt || W.slopeAt(x, z) < 0.4) && (!W.wlAt || W.h(x, z) > W.wlAt(x, z) + 1)) return [x, z]; } return [c.x + 40, c.z]; }""")
     T("([x, z]) => { const M = __M(), F = M.fight(); F.noRandom = false; F.rateK = 40; F.E.calm = 0; M.park(x, z, 0); }", land)
-    before = None
+    before = T("() => { const p = __M().player.pos; return [p.x, p.y, p.z]; }")
     for k in range(200):
         T("() => { const M = __M(); M.input.keys = { KeyW: true }; M.S.camYaw += 0.01; }"); T(RUN, 6)
         if T("() => __M().fight().open"): break
@@ -103,18 +104,26 @@ def run(m, name, touch):
         T(RUN, 6)
         if T("() => __M().fight().picking"): break
     tap('#bossPick button[data-b="medium"]'); time.sleep(0.6); T(RUN, 20)
-    s = T(SUM)
+    def foes_in(secs=40):      # (a stage's animals are made in real time: wait for them)
+        t = time.time()
+        while time.time() - t < secs:
+            k = T(SUM)
+            if not k['open'] or k['foes']: return k
+            T(RUN, 4); time.sleep(0.3)
+        return T(SUM)
+    s = foes_in()
     check(name + ': Medium: the gate opens with the wolf pack', s['open'] and s['gate'] and s['gate']['setting'] == 'medium' and all(f['key'] == 'pineWolf' for f in s['foes']) and len(s['foes']) == 3, s)
     shot('3-gate-wolves')
     stages = []
     for i in range(3):
-        k = T(SUM)
+        k = foes_in()
         if not k['open']: break
         stages.append(k['foes'][0]['key'] if k['foes'] else None)
         if k['foes'] and k['foes'][0]['key'] == 'lynx': T(RUN, 10); shot('4-lynx')
         if k['foes'] and k['foes'][0]['key'] == 'bareCrown': T(RUN, 10); shot('5-bare-crown')
-        s, taps = play(shots='gate%d' % i if i == 2 else None, limit=1600)
-        T(RUN, 30)
+        s, taps = play(shots='gate%d' % i if i == 2 else None, limit=1600, stage=k['gate']['i'] if k['gate'] else None)
+        if s['open'] and s['gate'] and s['gate']['i'] == (k['gate'] or {}).get('i'): break      # (stuck on a stage: the checks below say so)
+        T(RUN, 10)
     s = T(SUM)
     check(name + ': the gate\'s stages in order (wolves, lynx, the Bare Crown)', stages == ['pineWolf', 'lynx', 'bareCrown'][:len(stages)] and len(stages) >= 1, stages)
     cut = T("() => __M().growth.bareCrownCut")

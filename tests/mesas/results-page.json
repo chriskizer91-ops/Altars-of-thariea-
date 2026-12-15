@@ -9,7 +9,7 @@
    "ground": 231,
    "on_ground": true,
    "facing_temple_deg": 0,
-   "card": true
+   "card": false
   },
   "draw": {
    "tris": 2844305,
@@ -32,12 +32,13 @@
    "calls": 141
   },
   "draw_dwelling": {
-   "tris": 2174896,
-   "calls": 129
+   "tris": 852916,
+   "calls": 49
   },
   "rite_prompt": "Begin the rite",
   "rite_open": true,
-  "errors_end": []
+  "errors_end": [],
+  "errors_only_run": []
  },
  "phone": {
   "load_s": 25.8,

@@ -64,3 +64,22 @@
   Re-run: fight_page_test 41/41, fights_node 13/13, headless 25/25, lessons 9/9, rules 43/43. Page 26.1 MB
   (26,057,543 bytes); frozen copy refreshed; fights_page.py phone, playthrough.py phone and fights_page.py laptop
   (again) queued under the lock.
+- 22:38 WAVE 2 helper 2b started (carry-on after the server restart; nothing of helper 2 was still running).
+  22:43 fights_page.py laptop (again, after the fixes): 16 of 16 (no animal drawn in the roof fight now). Pictures looked
+  at: snarl stage on open grass, husk on the cliff road, "How hard?" on the roof, the Wrecklight fight (its violet beam
+  and seabirds), all fine. The "light out" picture is 1 s after the win (its cutloose, the beam gone gold): by design.
+  fights_page.py: Horncliff's picture now from a camera of its own 9 m off (he was small behind Io); a picture after
+  the win with the lens back (6-lens-back). Next: fights_page.py phone, playthrough.py phone, keep pictures.
+- 23:17 fights_page.py phone: 16 of 16 (load 16.6 s, Medium won in 51 taps, at most 1.61 M triangles, no page errors).
+  Pictures looked at (Horncliff cursed, plain to see; the card; the roof fight; the lens back after the win): fine.
+  Kept: docs/stormwall/pictures/laptop-fight-*.jpg (6) and phone-fight-*.jpg (5). Next: playthrough.py phone.
+- 23:42 playthrough.py phone (first try, in the shared browser): the end card never came: playthrough.py was written
+  before step 4 and never beat the Wrecklight, so the great altar (rightly) waited for it. Fixed in playthrough.py as
+  headless.mjs does (a check that the altar waits, then the Wrecklight marked beaten; the fight itself is
+  fights_page.py's). Re-run of phone and laptop playthrough waiting for the lock.
+- 00:12 helper 2b stopping (time box). Lock tries for the fixed playthrough.py (phone, then laptop) failed for 30 min
+  (the shared browser busy with other lands): NOT re-run. The first phone try got through landing, the Lamp Room panel
+  (picture kept: pictures/phone-lamp-room-panel.jpg) and the rite; it stopped only at the great altar, which waited for
+  the Wrecklight as it should. NEXT for whoever carries on: under the lock, playthrough.py phone and laptop (each about
+  6-8 min), then look at the end-card pictures. Page unchanged: build/stormwall.html 26,057,543 bytes. Nothing of mine
+  is running.

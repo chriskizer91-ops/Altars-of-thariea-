@@ -49,6 +49,9 @@ class Mere:
     def step(self, n=1, dt=1 / 30):
         return self.js('([n, dt]) => { const M = __M(); for (let i = 0; i < n; i++) M.frame(dt); return { tris: M.renderer.info.render.triangles, calls: M.renderer.info.render.calls }; }', [n, dt])
 
+    def quick(self, n=1, dt=1 / 30):      # (wave 2: the game's own steps without drawing them (S.noDraw), so a long walk-through stays under ten minutes)
+        return self.js('([n, dt]) => { const M = __M(); M.S.noDraw = true; try { for (let i = 0; i < n; i++) M.frame(dt); } finally { M.S.noDraw = false; } return M.S.frame; }', [n, dt])
+
     def park(self, x, z, yaw, pitch=0.22, dist=None):
         self.js('([x, z, yaw, pitch, dist]) => { const M = __M(); M.park(x, z, yaw, pitch); const a = M.ally; a.pos.set(x - Math.sin(yaw) * 2.4 + Math.cos(yaw) * 1.6, 0, z - Math.cos(yaw) * 2.4 - Math.sin(yaw) * 1.6); a.pos.y = M.world.h(a.pos.x, a.pos.z); a.ground = true; a.soar = false; a.yaw = yaw; if (dist) M.S.camDist = dist; M.S.snap = true; }', [x, z, yaw, pitch, dist])
 

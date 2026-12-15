@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14T20:43:18.318Z",
+ "when": "2026-12-15T00:38:36.009Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 54
+    "ms": 34
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1908.04162
+     "at": 1204.780475
     },
     {
      "closed": false,
-     "at": 1968.590077
+     "at": 1245.991451
     },
     {
      "closed": true,
-     "at": 2097.066226
+     "at": 1373.283521
     },
     {
      "closed": false,
-     "at": 2101.928019
+     "at": 1378.752853
     }
    ]
   },
@@ -244,15 +244,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 183
+    "near": 171
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 98,
-    "alone": 302
+    "both": 95,
+    "alone": 305
    }
   },
   {
@@ -471,13 +471,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.55,
+      "gauge": 0.54,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.75,
+      "gauge": 0.61,
       "down": false
      }
     ],
@@ -572,11 +572,11 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:368",
-    "0:292",
-    "0:239",
-    "0:144",
-    "0:92"
+    "0:375",
+    "0:280",
+    "0:228",
+    "0:152",
+    "0:107"
    ]
   },
   {

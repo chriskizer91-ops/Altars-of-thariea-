@@ -1,0 +1,1009 @@
+{
+ "checks": [
+  {
+   "name": "they arrive at level 8 with 820 XP (from Bogmire Fen; a place by the landing may add 20)",
+   "pass": true,
+   "got": {
+    "level": 8,
+    "xp": 840,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "toadSkull": 1,
+     "rushLights": 1
+    },
+    "raised": [],
+    "found": [
+     "The green lakes"
+    ],
+    "taken": [],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    },
+    "eased": false,
+    "left": false,
+    "prompt": "",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot"
+    ],
+    "arch": false,
+    "told": {
+     "tip": 1,
+     "done:brassCrescents": 1,
+     "done:galaxyPot": 1,
+     "done:potionBottle": 1,
+     "done:briarCrowns": 1,
+     "done:splinteredShards": 1,
+     "done:lilacBlossom": 1,
+     "done:pearls": 1,
+     "open": 1
+    }
+   }
+  },
+  {
+   "name": "seven camp altars",
+   "pass": true,
+   "got": [
+    "heartwood-camp-1",
+    "heartwood-camp-2",
+    "heartwood-camp-3",
+    "heartwood-camp-4",
+    "heartwood-camp-5",
+    "heartwood-camp-6",
+    "heartwood-camp-7"
+   ]
+  },
+  {
+   "name": "walking to the first camp altar and pressing its prompt raises it and gives the Acorns and oak leaves",
+   "pass": true,
+   "got": {
+    "pressed": "Raise the camp altarE",
+    "level": 8,
+    "xp": 855,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "toadSkull": 1,
+     "rushLights": 1,
+     "acornsOakLeaves": 1
+    },
+    "raised": [
+     "heartwood-camp-1"
+    ],
+    "found": [
+     "The green lakes"
+    ],
+    "taken": [
+     "acornsOakLeaves"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    },
+    "eased": false,
+    "left": false,
+    "prompt": "Rest",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot"
+    ],
+    "arch": false,
+    "told": {
+     "tip": 1,
+     "done:brassCrescents": 1,
+     "done:galaxyPot": 1,
+     "done:potionBottle": 1,
+     "done:briarCrowns": 1,
+     "done:splinteredShards": 1,
+     "done:lilacBlossom": 1,
+     "done:pearls": 1,
+     "open": 1
+    }
+   }
+  },
+  {
+   "name": "every camp altar is walked to and raised",
+   "pass": true,
+   "got": {
+    "raised": [
+     "heartwood-camp-1",
+     "heartwood-camp-2",
+     "heartwood-camp-3",
+     "heartwood-camp-4",
+     "heartwood-camp-5",
+     "heartwood-camp-6",
+     "heartwood-camp-7"
+    ],
+    "walks": []
+   }
+  },
+  {
+   "name": "every place outside the ring is found by walking to it",
+   "pass": true,
+   "got": {
+    "found": [
+     "The green lakes",
+     "The high root arch",
+     "The hollow giant",
+     "The walled town",
+     "The town gate",
+     "The ruined chapel",
+     "The oldest oak",
+     "The root bridge",
+     "The lakeside houses"
+    ],
+    "of": [
+     "The walled town",
+     "The town gate",
+     "The ruined chapel",
+     "The oldest oak",
+     "The lakeside houses",
+     "The green lakes",
+     "The root bridge",
+     "The hollow giant",
+     "The high root arch"
+    ]
+   }
+  },
+  {
+   "name": "at the high root arch, the line that it is closed (no Vinecall)",
+   "pass": true,
+   "got": {
+    "tip": 1,
+    "done:brassCrescents": 1,
+    "done:galaxyPot": 1,
+    "done:potionBottle": 1,
+    "done:briarCrowns": 1,
+    "done:splinteredShards": 1,
+    "done:lilacBlossom": 1,
+    "done:pearls": 1,
+    "open": 1,
+    "belfryNear": 1,
+    "carried": 1,
+    "done:heronSkull": 1,
+    "archNoVine": 1,
+    "great": 1
+   }
+  },
+  {
+   "name": "at the cut trunk the prompt reads Begin the rite and opens the rite",
+   "pass": true,
+   "got": "Begin the riteE"
+  },
+  {
+   "name": "pressing the rite's own buttons from the heart out solves it: Rootway to both, for good",
+   "pass": true,
+   "got": {
+    "presses": 20,
+    "rings": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "level": 9,
+    "xp": 1040,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "toadSkull": 1,
+     "rushLights": 1,
+     "acornsOakLeaves": 1
+    },
+    "raised": [
+     "heartwood-camp-1",
+     "heartwood-camp-2",
+     "heartwood-camp-3",
+     "heartwood-camp-4",
+     "heartwood-camp-5",
+     "heartwood-camp-6",
+     "heartwood-camp-7"
+    ],
+    "found": [
+     "The green lakes",
+     "The high root arch",
+     "The hollow giant",
+     "The walled town",
+     "The town gate",
+     "The ruined chapel",
+     "The oldest oak",
+     "The root bridge",
+     "The lakeside houses"
+    ],
+    "taken": [
+     "acornsOakLeaves"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true
+    },
+    "eased": false,
+    "left": false,
+    "prompt": "",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot",
+     "tideWard",
+     "rootway"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot",
+     "tideWard",
+     "rootway"
+    ],
+    "arch": false,
+    "told": {
+     "tip": 1,
+     "done:brassCrescents": 1,
+     "done:galaxyPot": 1,
+     "done:potionBottle": 1,
+     "done:briarCrowns": 1,
+     "done:splinteredShards": 1,
+     "done:lilacBlossom": 1,
+     "done:pearls": 1,
+     "open": 1,
+     "belfryNear": 1,
+     "carried": 1,
+     "done:heronSkull": 1,
+     "archNoVine": 1,
+     "great": 1
+    }
+   }
+  },
+  {
+   "name": "level 9 by now (camps, places, the rite), and the bar stopped at the great altar",
+   "pass": true,
+   "got": 9
+  },
+  {
+   "name": "Rootway cast at the oldest oak opens its chooser, naming the other trees",
+   "pass": true,
+   "got": [
+    "The green lake, by the landing",
+    "The town gate",
+    "The belfry's clearing",
+    "The hollow giant",
+    "The lakeside houses",
+    "Stay here"
+   ]
+  },
+  {
+   "name": "both come up inside the ring of the oldest trees",
+   "pass": true,
+   "got": 30.984078555302425
+  },
+  {
+   "name": "the fallen belfry found from inside",
+   "pass": true,
+   "got": [
+    "The green lakes",
+    "The high root arch",
+    "The hollow giant",
+    "The walled town",
+    "The town gate",
+    "The ruined chapel",
+    "The oldest oak",
+    "The root bridge",
+    "The lakeside houses",
+    "The fallen belfry"
+   ]
+  },
+  {
+   "name": "Rootway out again: up by the landing's lake, outside the ring",
+   "pass": true,
+   "got": 86.73794663549015
+  },
+  {
+   "name": "every find is taken where it lies",
+   "pass": true,
+   "got": {
+    "took": [
+     "acornKnife",
+     "oakleafRing",
+     "bellBangle",
+     "leaf-bell",
+     "leaf-hymn",
+     "book-chronicle"
+    ],
+    "of": [
+     "acornKnife",
+     "oakleafRing",
+     "bellBangle",
+     "leaf-bell",
+     "leaf-hymn",
+     "book-chronicle"
+    ]
+   }
+  },
+  {
+   "name": "the great altar asks for the Knell first (step 4: asks.knell)",
+   "pass": true,
+   "got": [
+    {
+     "what": "knell",
+     "line": "The Knell must be cut loose from the belfry first."
+    }
+   ]
+  },
+  {
+   "name": "lighting the great altar (the Knell cut loose) gives level 10; the edge eases toward Northwood",
+   "pass": true,
+   "got": {
+    "pressed": "Stand your candlesE",
+    "level": 10,
+    "xp": 1040,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "toadSkull": 1,
+     "rushLights": 1,
+     "acornsOakLeaves": 1
+    },
+    "raised": [
+     "heartwood-camp-1",
+     "heartwood-camp-2",
+     "heartwood-camp-3",
+     "heartwood-camp-4",
+     "heartwood-camp-5",
+     "heartwood-camp-6",
+     "heartwood-camp-7"
+    ],
+    "found": [
+     "The green lakes",
+     "The high root arch",
+     "The hollow giant",
+     "The walled town",
+     "The town gate",
+     "The ruined chapel",
+     "The oldest oak",
+     "The root bridge",
+     "The lakeside houses",
+     "The fallen belfry"
+    ],
+    "taken": [
+     "acornsOakLeaves",
+     "acornKnife",
+     "oakleafRing",
+     "bellBangle",
+     "leaf-bell",
+     "leaf-hymn",
+     "book-chronicle"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true
+    },
+    "eased": true,
+    "left": false,
+    "prompt": "Rest",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot",
+     "tideWard",
+     "rootway"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot",
+     "tideWard",
+     "rootway"
+    ],
+    "arch": false,
+    "told": {
+     "tip": 1,
+     "done:brassCrescents": 1,
+     "done:galaxyPot": 1,
+     "done:potionBottle": 1,
+     "done:briarCrowns": 1,
+     "done:splinteredShards": 1,
+     "done:lilacBlossom": 1,
+     "done:pearls": 1,
+     "open": 1,
+     "belfryNear": 1,
+     "carried": 1,
+     "done:heronSkull": 1,
+     "archNoVine": 1,
+     "great": 1,
+     "inside": 1,
+     "lit": 1
+    }
+   }
+  },
+  {
+   "name": "walking out where the edge eased ends the land (the end card)",
+   "pass": true,
+   "got": {
+    "level": 10,
+    "xp": 1040,
+    "held": {
+     "lilacBlossom": 1,
+     "basketOfYarn": 1,
+     "potionBottle": 1,
+     "moonstones": 1,
+     "briarCrowns": 1,
+     "brassCrescents": 1,
+     "galaxyPot": 1,
+     "splinteredShards": 1,
+     "pearls": 1,
+     "waterLilies": 1,
+     "lilyPadJar": 1,
+     "heronSkull": 1,
+     "bogMyrtle": 1,
+     "toadSkull": 1,
+     "rushLights": 1,
+     "acornsOakLeaves": 1
+    },
+    "raised": [
+     "heartwood-camp-1",
+     "heartwood-camp-2",
+     "heartwood-camp-3",
+     "heartwood-camp-4",
+     "heartwood-camp-5",
+     "heartwood-camp-6",
+     "heartwood-camp-7"
+    ],
+    "found": [
+     "The green lakes",
+     "The high root arch",
+     "The hollow giant",
+     "The walled town",
+     "The town gate",
+     "The ruined chapel",
+     "The oldest oak",
+     "The root bridge",
+     "The lakeside houses",
+     "The fallen belfry"
+    ],
+    "taken": [
+     "acornsOakLeaves",
+     "acornKnife",
+     "oakleafRing",
+     "bellBangle",
+     "leaf-bell",
+     "leaf-hymn",
+     "book-chronicle"
+    ],
+    "rites": [
+     "loom",
+     "votive",
+     "orrery",
+     "basin",
+     "stillmere",
+     "rushlights",
+     "rings"
+    ],
+    "great": {
+     "home": true,
+     "mirrormere": true,
+     "bogmire": true,
+     "heartwood": true
+    },
+    "eased": true,
+    "left": true,
+    "prompt": "",
+    "io": [
+     "lunarMend",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "eagerHands",
+     "moonstep",
+     "brambleCradle",
+     "moonTithe",
+     "hearthheart",
+     "reedbreath",
+     "crescentBlades",
+     "undertow",
+     "featherfoot",
+     "tideWard",
+     "rootway"
+    ],
+    "kore": [
+     "galeKnot",
+     "threadbridge",
+     "evergreen",
+     "longReach",
+     "lanternSight",
+     "starfold",
+     "thornWaltz",
+     "moonstep",
+     "moonTithe",
+     "hearthheart",
+     "lastLaugh",
+     "reedbreath",
+     "undertow",
+     "featherfoot",
+     "tideWard",
+     "rootway"
+    ],
+    "arch": false,
+    "told": {
+     "tip": 1,
+     "done:brassCrescents": 1,
+     "done:galaxyPot": 1,
+     "done:potionBottle": 1,
+     "done:briarCrowns": 1,
+     "done:splinteredShards": 1,
+     "done:lilacBlossom": 1,
+     "done:pearls": 1,
+     "open": 1,
+     "belfryNear": 1,
+     "carried": 1,
+     "done:heronSkull": 1,
+     "archNoVine": 1,
+     "great": 1,
+     "inside": 1,
+     "lit": 1,
+     "eased": 1
+    }
+   }
+  },
+  {
+   "name": "the game is saved in the Heartwood's own place in storage",
+   "pass": true,
+   "got": [
+    "altars-of-thariea.heartwood.3"
+   ]
+  },
+  {
+   "name": "the Heartwood's own lessons met on the way (the arrival, the ring, the arch, the trunk, Rootway, inside, the great altar)",
+   "pass": true,
+   "got": [
+    "hw:arrive",
+    "hw:ring",
+    "hw:arch",
+    "hw:trunk",
+    "hw:barStop",
+    "hw:rootway",
+    "hw:inside",
+    "hw:greatLit",
+    "hw:wayOut"
+   ]
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "got": []
+  }
+ ],
+ "passed": 20,
+ "of": 20,
+ "setting": "phone",
+ "walks": [
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    143.2,
+    -149,
+    39.6
+   ],
+   "seconds": 1.7,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "heartwood-camp-1",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    -59.3,
+    307.7,
+    38.5
+   ],
+   "seconds": 81.6,
+   "jumps": 2,
+   "swimSeconds": 29,
+   "standing": true,
+   "to": "heartwood-camp-2",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 4,
+   "at": [
+    -141.8,
+    -37.9,
+    10.85
+   ],
+   "seconds": 66,
+   "jumps": 1,
+   "swimSeconds": 34.1,
+   "standing": true,
+   "to": "heartwood-camp-3",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    84.1,
+    101.3,
+    60.86
+   ],
+   "seconds": 43.9,
+   "jumps": 1,
+   "swimSeconds": 13.9,
+   "standing": true,
+   "to": "heartwood-camp-4",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 3.8,
+   "at": [
+    -0.3,
+    -260.9,
+    12.25
+   ],
+   "seconds": 186.3,
+   "jumps": 128,
+   "swimSeconds": 0,
+   "standing": false,
+   "to": "heartwood-camp-5",
+   "legs": 1
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    5.5,
+    -52.1,
+    55.51
+   ],
+   "seconds": 32.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "heartwood-camp-6",
+   "legs": 1
+  },
+  {
+   "reached": true,
+   "left_m": 3.9,
+   "at": [
+    -78.6,
+    80,
+    0.65
+   ],
+   "seconds": 27.1,
+   "jumps": 1,
+   "swimSeconds": 11.9,
+   "standing": true,
+   "to": "heartwood-camp-7",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 15.4,
+   "at": [
+    37.8,
+    -139.2,
+    85.36
+   ],
+   "seconds": 47.6,
+   "jumps": 1,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The walled town",
+   "legs": 2
+  },
+  {
+   "reached": true,
+   "left_m": 3.4,
+   "at": [
+    16.1,
+    -170.4,
+    85.28
+   ],
+   "seconds": 5.9,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The town gate",
+   "legs": 2
+  },
+  {
+   "reached": true,
+   "left_m": 7.6,
+   "at": [
+    -31.5,
+    -94.1,
+    58.31
+   ],
+   "seconds": 14.8,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The ruined chapel",
+   "legs": 1
+  },
+  {
+   "reached": true,
+   "left_m": 6,
+   "at": [
+    -7.7,
+    -81.2,
+    58.29
+   ],
+   "seconds": 3.9,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The oldest oak",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 10.2,
+   "at": [
+    -122.8,
+    -197.2,
+    9.68
+   ],
+   "seconds": 23.9,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The lakeside houses",
+   "legs": 0
+  },
+  {
+   "reached": false,
+   "left_m": 279,
+   "at": [
+    -95.3,
+    -205.5,
+    9.69
+   ],
+   "seconds": 523.4,
+   "jumps": 499,
+   "swimSeconds": 0,
+   "standing": true,
+   "detour": -1,
+   "to": "The green lakes",
+   "legs": 1
+  },
+  {
+   "reached": true,
+   "left_m": 4.1,
+   "at": [
+    -84.7,
+    51.2,
+    3.52
+   ],
+   "seconds": 37,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The root bridge",
+   "legs": 0
+  },
+  {
+   "reached": true,
+   "left_m": 4.1,
+   "at": [
+    -60.6,
+    0,
+    16.52
+   ],
+   "seconds": 10.1,
+   "jumps": 0,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The hollow giant",
+   "legs": 1
+  },
+  {
+   "reached": true,
+   "left_m": 4.6,
+   "at": [
+    108.6,
+    -92.1,
+    87.53
+   ],
+   "seconds": 28,
+   "jumps": 1,
+   "swimSeconds": 0,
+   "standing": true,
+   "to": "The high root arch",
+   "legs": 0
+  }
+ ],
+ "errors": [],
+ "when": "2026-12-15 00:23"
+}

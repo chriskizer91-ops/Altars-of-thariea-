@@ -539,7 +539,7 @@ export class HarvestFight {
     const P = this.p; if (!this.heroes || !this.core) return; if (!all && P.S.frame % 3) return;
     const C = this.core;
     this.el.foes.innerHTML = this.foes.map(u => { const p = C.part(u), legs = u.threadsLeft != null && u.hp > 0 ? `<small>${u.threadsLeft} ${u.threadsLeft === 1 ? 'leg' : 'legs'} of thread${u.frayed ? ' · the front one frayed: Blade' : ''}</small>` : ''; return `<div class="ff-foe${u.hp <= 0 ? ' down' : ''}">${u.name}${p ? `<small>its ${p.name} · ${p.id === 'threads' ? 'take' : 'takes'} ${TAKES[p.how] || p.how}</small>` : legs}<i><b style="width:${Math.round((p ? p.hp / p.max : u.hp / u.max) * 100)}%"></b></i></div>`; }).join('');
-    this.el.gate.textContent = this.gate ? `The gate boss · ${BOSSES.names[this.gate.setting] || this.gate.setting}` : '';
+    this.el.gate.textContent = this.gate ? `The great beastie · ${BOSSES.names[this.gate.setting] || this.gate.setting}` : '';
     this.el.party.innerHTML = this.heroes.map(h => `<div class="ff-row${h === this.menuFor ? ' turn' : ''}${h.down ? ' down' : ''}"><span>${NAME[h.kind]}</span><span class="lt"><i><b style="width:${Math.max(0, h.w.light)}%"></b></i></span><span class="gg"><i><b style="width:${Math.round(h.gauge * 100)}%"></b></i></span></div>`).join('');
   }
   say(m, ms = 1500) { const e = this.el.say; e.textContent = m; e.style.opacity = 1; clearTimeout(this._say); this._say = setTimeout(() => { e.style.opacity = 0; }, this.fast ? 50 : ms); }

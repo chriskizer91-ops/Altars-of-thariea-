@@ -131,17 +131,17 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.82,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.97,
+      "gauge": 1,
       "down": false
      }
     ],
-    "menu": null,
+    "menu": "kore",
     "result": null,
     "slowed": false,
     "sandglass": false,
@@ -161,7 +161,7 @@
         140
        ],
        "walked": 0,
-       "t": 1.6000000000000016,
+       "t": 1.6666666666666685,
        "result": "won"
       },
       {
@@ -172,7 +172,7 @@
         -155
        ],
        "walked": 0,
-       "t": 43.73333333333341
+       "t": 44.60000000000003
       }
      ]
     },
@@ -201,37 +201,27 @@
    "pass": true,
    "got": {
     "turn": 4,
-    "slowed": 4,
-    "turnHeld": 0,
-    "sandglass": 3,
-    "part": 2
+    "slowed": 3,
+    "turnHeld": 1,
+    "sandglass": 7,
+    "part": 1
    }
   },
   {
    "name": "Medium played by taps: the Hourglass cut loose, or lost and it sank back",
    "pass": true,
    "got": {
-    "result": "won",
+    "result": "lost",
     "glass": {
-     "state": "cut",
+     "state": "under",
      "x": -233,
      "z": -173,
-     "spent": false,
-     "canRise": false
+     "spent": true,
+     "canRise": true
     },
-    "cut": true,
+    "cut": false,
     "taps": 36
    }
-  },
-  {
-   "name": "after it, the great altar no longer asks for the Hourglass",
-   "pass": true,
-   "got": []
-  },
-  {
-   "name": "Medium is kept for the journey",
-   "pass": true,
-   "got": null
   },
   {
    "name": "no page errors",
@@ -239,26 +229,23 @@
    "got": []
   }
  ],
- "when": "2026-12-14 21:24",
+ "when": "2026-12-14 22:43",
  "setting": "laptop",
- "load": 19,
+ "load": 16,
  "tris": {
-  "0-animal-viper": 1714853,
-  "1-snarls": 2271352,
-  "1-menu": 2273002,
-  "1-hurt": 2271352,
-  "1-cut": 2321816,
-  "2-how-hard": 2305890,
-  "3-hourglass": 2242952,
-  "4-menu": 2257898,
+  "0-animal-viper": 2677029,
+  "1-snarls": 2247878,
+  "1-menu": 2250430,
+  "1-hurt": 2247878,
+  "1-cut": 2295478,
+  "2-how-hard": 2318972,
+  "3-hourglass": 2249738,
+  "4-menu": 2260356,
   "4-hurt": 2242952,
+  "4-sandglass": 2246902,
   "4-turn": 2242952,
-  "4-sandglass": 2242990,
-  "4-part": 2247284,
-  "4-great": 2246872,
-  "4-cut": 2242952,
-  "5-after": 2306078
+  "4-part": 2241584
  },
  "errors": [],
- "seconds": 146
+ "seconds": 135
 }

@@ -96,6 +96,7 @@ export class FrostEdge {
       for (let i = 0; i < K.list.length; i++) {
         const it = K.list[i], dx = it[0] - cam.x, dz = it[2] - cam.z, d2 = dx * dx + dz * dz;
         if (d2 > F2) continue;
+        if (this.open && this.open(it[0], it[2])) continue;      // (wave 2: once the way on is open, no ice blocks stand in it: the browser picture showed one filling the way)
         sph.center.set(it[0], it[1] + K.r * 0.3, it[2]); sph.radius = K.r * it[4];
         if (!frustum.intersectsSphere(sph)) continue;
         if (d2 < N2) { a0.set(K.mats.subarray(i * 16, i * 16 + 16), n0 * 16); n0++; } else { a1.set(K.mats.subarray(i * 16, i * 16 + 16), n1 * 16); n1++; }

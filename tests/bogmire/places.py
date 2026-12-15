@@ -6,7 +6,7 @@ setting, the game's clock stepped by hand (1/30 s a step), the walks not drawn (
   4. each camp altar and each place is walked to from the start by the game's own moving (W held toward it, Jump tapped
      where she is held, swimming where the way crosses water); the dark heart is NOT reached at the surface (the thickets)
   5. walls stop her: walking straight at a stilt hut for 6 s she ends outside it
-NOT RUN YET (no browser where it was written).   python3 -I tests/bogmire/places.py   -> tests/bogmire/results-places.json"""
+Run in the test browser in wave 2 (Dec 14-15).   python3 -I tests/bogmire/places.py   -> tests/bogmire/results-places.json"""
 import os, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

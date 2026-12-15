@@ -41,4 +41,12 @@ export function restyleWeb(heart) {
 }
 
 // after Heart.update (which sets the web's opacity each frame): the same pulse and fall, dimmer
-export function dimWeb(heart) { heart.webMat.opacity *= WEB.dim; }
+// (second wave-2 helper) and fading with the camera's distance: from the landing, a few hundred metres off, the
+// one-pixel threads still read as a violet tent on the skyline; close by (inside about 90 m, the thickets' outer edge is 67 m) they are as before.
+export const WEB_FAR = { near: 90, far: 260, least: 0.15 };
+export function dimWeb(heart, cam) {
+  let k = 1; const C = heart.S.heart;
+  const p = cam && (cam.position || cam);      // (marks.update is given the camera's position)
+  if (p && p.x !== undefined && C) { const d = Math.hypot(p.x - C.x, p.z - C.z); k = Math.max(WEB_FAR.least, Math.min(1, 1 - (d - WEB_FAR.near) / (WEB_FAR.far - WEB_FAR.near) * (1 - WEB_FAR.least))); }
+  heart.webMat.opacity *= WEB.dim * k;
+}

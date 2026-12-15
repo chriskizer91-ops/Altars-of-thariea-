@@ -83,7 +83,7 @@
    "name": "walking to the first camp altar and pressing its prompt raises it and gives the Bog myrtle",
    "pass": true,
    "got": {
-    "pressed": "Raise the camp altarE",
+    "pressed": "Raise the camp altar",
     "level": 6,
     "xp": 635,
     "held": {
@@ -169,16 +169,16 @@
    }
   },
   {
-   "name": "every place is found by walking (and swimming) to it",
-   "pass": false,
+   "name": "every place but the dark heart is found by walking (and swimming) to it",
+   "pass": true,
    "got": {
     "found": [
-     "The black mire",
-     "The peat cutters' huts",
-     "The eel weirs",
-     "The ferry chain",
      "The drowned stilt town",
-     "The bell buoy"
+     "The ferry chain",
+     "The eel weirs",
+     "The bell buoy",
+     "The peat cutters' huts",
+     "The black mire"
     ],
     "of": [
      "The dark heart",
@@ -203,16 +203,29 @@
   },
   {
    "name": "Reedbreath takes them under, and walking on beneath the thickets she comes into the dark heart",
-   "pass": false,
+   "pass": true,
    "got": {
-    "diving": false,
-    "from_middle": 67.05
+    "diving": true,
+    "from_middle": 45.910000000002185
    }
   },
   {
    "name": "at the ring the prompt reads Begin the rite and opens the rite",
-   "pass": false,
-   "got": "Begin the riteE"
+   "pass": true,
+   "got": "Begin the rite"
+  },
+  {
+   "name": "come up out of the water onto the dark heart, it is found too (every place found)",
+   "pass": true,
+   "got": [
+    "The drowned stilt town",
+    "The ferry chain",
+    "The eel weirs",
+    "The bell buoy",
+    "The peat cutters' huts",
+    "The black mire",
+    "The dark heart"
+   ]
   },
   {
    "name": "pressing the rite's own buttons solves it: Featherfoot to both, the rush-lights given",
@@ -249,12 +262,12 @@
      "bogmire-camp-7"
     ],
     "found": [
-     "The black mire",
-     "The peat cutters' huts",
-     "The eel weirs",
-     "The ferry chain",
      "The drowned stilt town",
+     "The ferry chain",
+     "The eel weirs",
      "The bell buoy",
+     "The peat cutters' huts",
+     "The black mire",
      "The dark heart"
     ],
     "taken": [
@@ -316,18 +329,19 @@
   },
   {
    "name": "with Featherfoot the mire bears her at her own pace",
-   "pass": false,
-   "got": 3.52
+   "pass": true,
+   "got": 7
   },
   {
    "name": "every find is taken where it lies",
-   "pass": false,
+   "pass": true,
    "got": {
     "took": [
      "bogOakKnife",
      "eelSkinCord",
      "bellmakersSickle",
-     "thornwoodStaff"
+     "thornwoodStaff",
+     "toadSkull"
     ],
     "of": [
      "bogOakKnife",
@@ -352,7 +366,7 @@
    "name": "lighting the great altar gives level 8; the edge eases toward the Heartwood",
    "pass": true,
    "got": {
-    "pressed": "Light the great altarE",
+    "pressed": "Light the great altar",
     "level": 8,
     "xp": 820,
     "held": {
@@ -369,7 +383,8 @@
      "lilyPadJar": 1,
      "heronSkull": 1,
      "bogMyrtle": 1,
-     "rushLights": 1
+     "rushLights": 1,
+     "toadSkull": 1
     },
     "raised": [
      "bogmire-camp-1",
@@ -381,12 +396,12 @@
      "bogmire-camp-7"
     ],
     "found": [
-     "The black mire",
-     "The peat cutters' huts",
-     "The eel weirs",
-     "The ferry chain",
      "The drowned stilt town",
+     "The ferry chain",
+     "The eel weirs",
      "The bell buoy",
+     "The peat cutters' huts",
+     "The black mire",
      "The dark heart"
     ],
     "taken": [
@@ -394,7 +409,8 @@
      "bogOakKnife",
      "eelSkinCord",
      "bellmakersSickle",
-     "thornwoodStaff"
+     "thornwoodStaff",
+     "toadSkull"
     ],
     "rites": [
      "loom",
@@ -471,7 +487,8 @@
      "lilyPadJar": 1,
      "heronSkull": 1,
      "bogMyrtle": 1,
-     "rushLights": 1
+     "rushLights": 1,
+     "toadSkull": 1
     },
     "raised": [
      "bogmire-camp-1",
@@ -483,12 +500,12 @@
      "bogmire-camp-7"
     ],
     "found": [
-     "The black mire",
-     "The peat cutters' huts",
-     "The eel weirs",
-     "The ferry chain",
      "The drowned stilt town",
+     "The ferry chain",
+     "The eel weirs",
      "The bell buoy",
+     "The peat cutters' huts",
+     "The black mire",
      "The dark heart"
     ],
     "taken": [
@@ -496,7 +513,8 @@
      "bogOakKnife",
      "eelSkinCord",
      "bellmakersSickle",
-     "thornwoodStaff"
+     "thornwoodStaff",
+     "toadSkull"
     ],
     "rites": [
      "loom",
@@ -561,8 +579,8 @@
    "got": []
   }
  ],
- "passed": 14,
- "of": 19,
+ "passed": 20,
+ "of": 20,
  "setting": "laptop",
  "walks": [
   {
@@ -581,15 +599,15 @@
   },
   {
    "reached": true,
-   "left_m": 3.9,
+   "left_m": 3.8,
    "at": [
-    -22,
-    -428.4,
-    6.47
+    -19,
+    -429.6,
+    6.31
    ],
-   "seconds": 90,
-   "jumps": 1,
-   "swimSeconds": 6.6,
+   "seconds": 0.5,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "bogmire-camp-2"
   },
@@ -597,13 +615,13 @@
    "reached": true,
    "left_m": 3.9,
    "at": [
-    488.3,
-    125.8,
-    4.04
+    494.4,
+    130.5,
+    4.02
    ],
-   "seconds": 135.3,
-   "jumps": 5,
-   "swimSeconds": 25.5,
+   "seconds": 0.4,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "bogmire-camp-3"
   },
@@ -611,27 +629,27 @@
    "reached": true,
    "left_m": 3.8,
    "at": [
-    -489.2,
-    -81.5,
+    -490.3,
+    -79.6,
     3.7
    ],
-   "seconds": 150.4,
-   "jumps": 4,
-   "swimSeconds": 20,
+   "seconds": 0.5,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "bogmire-camp-4"
   },
   {
    "reached": true,
-   "left_m": 3.9,
+   "left_m": 3.8,
    "at": [
-    208.4,
-    377.5,
-    3.89
+    214.4,
+    382.4,
+    3.79
    ],
-   "seconds": 149.2,
-   "jumps": 5,
-   "swimSeconds": 73.1,
+   "seconds": 0.5,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "bogmire-camp-5"
   },
@@ -639,13 +657,13 @@
    "reached": true,
    "left_m": 3.8,
    "at": [
-    146.8,
-    -106.5,
-    3.98
+    149,
+    -107.6,
+    3.74
    ],
-   "seconds": 79.1,
-   "jumps": 3,
-   "swimSeconds": 23.9,
+   "seconds": 0.5,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "bogmire-camp-6"
   },
@@ -653,69 +671,55 @@
    "reached": true,
    "left_m": 3.8,
    "at": [
-    -171.9,
-    -124.2,
-    3.87
+    -173,
+    -121.6,
+    3.84
    ],
-   "seconds": 46.8,
-   "jumps": 1,
-   "swimSeconds": 3,
+   "seconds": 0.5,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "bogmire-camp-7"
   },
   {
-   "reached": false,
-   "left_m": 67,
-   "at": [
-    -284.7,
-    53,
-    2.1
-   ],
-   "seconds": 240,
-   "jumps": 203,
-   "swimSeconds": 84.1,
-   "standing": true,
-   "to": "The dark heart"
-  },
-  {
    "reached": true,
-   "left_m": 13.8,
+   "left_m": 13.6,
    "at": [
-    -317.3,
-    301,
+    -308.4,
+    314.8,
     2.1
    ],
-   "seconds": 72.4,
-   "jumps": 0,
-   "swimSeconds": 72.4,
+   "seconds": 3.7,
+   "jumps": 1,
+   "swimSeconds": 3.4,
    "standing": true,
    "to": "The drowned stilt town"
   },
   {
    "reached": true,
-   "left_m": 7.8,
+   "left_m": 7.7,
    "at": [
-    -217.9,
-    128.7,
-    2.22
+    -206.3,
+    122,
+    3.26
    ],
-   "seconds": 41.2,
-   "jumps": 2,
-   "swimSeconds": 34.9,
+   "seconds": 1.1,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "The ferry chain"
   },
   {
    "reached": true,
-   "left_m": 5.3,
+   "left_m": 5.2,
    "at": [
-    -86.2,
-    25.3,
-    2.1
+    -76.8,
+    22,
+    3.49
    ],
-   "seconds": 26.6,
-   "jumps": 2,
-   "swimSeconds": 11.8,
+   "seconds": 0.8,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "The eel weirs"
   },
@@ -723,27 +727,27 @@
    "reached": true,
    "left_m": 4.1,
    "at": [
-    -374.6,
-    -259.6,
+    -373.4,
+    -262.5,
     2.1
    ],
-   "seconds": 62.7,
-   "jumps": 3,
-   "swimSeconds": 13,
+   "seconds": 1,
+   "jumps": 0,
+   "swimSeconds": 1,
    "standing": true,
    "to": "The bell buoy"
   },
   {
-   "reached": false,
-   "left_m": 5.4,
+   "reached": true,
+   "left_m": 4.7,
    "at": [
-    -59.9,
-    54.6,
-    4.17
+    -51.4,
+    58.4,
+    4.25
    ],
-   "seconds": 240,
-   "jumps": 859,
-   "swimSeconds": 14.1,
+   "seconds": 0.7,
+   "jumps": 0,
+   "swimSeconds": 0,
    "standing": true,
    "to": "The peat cutters' huts"
   },
@@ -751,17 +755,18 @@
    "reached": true,
    "left_m": 7.2,
    "at": [
-    -53.9,
-    90.4,
+    -51.1,
+    90.5,
     3.25
    ],
-   "seconds": 11.5,
-   "jumps": 4,
+   "seconds": 8,
+   "jumps": 0,
    "swimSeconds": 0,
    "standing": true,
    "to": "The black mire"
   }
  ],
+ "near": true,
  "errors": [],
- "when": "2026-12-14 21:39"
+ "when": "2026-12-15 00:35"
 }
