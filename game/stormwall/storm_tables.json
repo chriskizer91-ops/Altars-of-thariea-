@@ -21,7 +21,7 @@
    "name": "Conch",
    "kind": "jar",
    "teaches": [
-    "squall"
+    "galeKnot2"
    ],
    "land": "The Stormwall",
    "model": {
@@ -33,9 +33,7 @@
   "ramSkull": {
    "name": "Ram skull",
    "kind": "skull",
-   "teaches": [
-    "cling"
-   ],
+   "teaches": [],
    "land": "The Stormwall",
    "model": {
     "ea": "skull"
@@ -46,9 +44,7 @@
   "seaThrift": {
    "name": "Sea thrift",
    "kind": "herb",
-   "teaches": [
-    "lanternHeart"
-   ],
+   "teaches": [],
    "land": "The Stormwall",
    "model": {
     "ea": "flower",
@@ -63,7 +59,7 @@
    "name": "A star of sea glass",
    "kind": "moonCharm",
    "teaches": [
-    "moonlight"
+    "brambleCradle3"
    ],
    "land": "The Stormwall",
    "model": {
@@ -82,9 +78,7 @@
    "slot": "blade",
    "for": "io",
    "attack": 26,
-   "abilities": [
-    "spindrift"
-   ],
+   "abilities": [],
    "offering": {
     "magic": 2
    },
@@ -103,81 +97,6 @@
   }
  },
  "abilities": {
-  "skylark": {
-   "name": "Skylark",
-   "kind": "passive",
-   "cost": 3,
-   "effect": {
-    "glideSpeed": 30
-   },
-   "learn": {
-    "io": 160,
-    "kore": 160
-   },
-   "text": "She glides faster.",
-   "_effect": "The catalog: 'glide faster'. A PROPOSAL: a third faster (storm_play.js reads glideSpeed)."
-  },
-  "spindrift": {
-   "name": "Spindrift",
-   "kind": "spell",
-   "element": "Tide",
-   "power": 14,
-   "learn": {
-    "io": 160
-   },
-   "text": "A spray that knocks foes back.",
-   "_power": "A PROPOSAL: above Undertow (10) and Crescent Blades (11) at level 13; step 4 sets the fights."
-  },
-  "squall": {
-   "name": "Squall",
-   "kind": "spell",
-   "element": "Gale",
-   "power": 14,
-   "learn": {
-    "kore": 160
-   },
-   "text": "A burst of wind all round her that pushes foes back.",
-   "_power": "A PROPOSAL, as Spindrift. Taught by the Conch (a call: see items.conch._teaches)."
-  },
-  "cling": {
-   "name": "Cling",
-   "kind": "passive",
-   "cost": 3,
-   "effect": {
-    "immune": [
-     "knockdown"
-    ]
-   },
-   "learn": {
-    "io": 170,
-    "kore": 170
-   },
-   "text": "She can't be knocked down."
-  },
-  "lanternHeart": {
-   "name": "Lantern Heart",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "healReach": 50
-   },
-   "learn": {
-    "io": 170
-   },
-   "text": "Her heals reach further.",
-   "_effect": "A PROPOSAL: half again as far."
-  },
-  "moonlight": {
-   "name": "Moonlight",
-   "kind": "great",
-   "element": "Moon",
-   "power": 30,
-   "learn": {
-    "io": 170
-   },
-   "text": "Her trance move: three moon blows; ends the trance.",
-   "_kind": "The catalog: Io's trance move (Coven), which Eleven Altars' Witching Hour is (its great rituals' kind, 'great'). Not cast in the world: step 4 brings the fights. Power a PROPOSAL."
-  },
   "ivyhold": {
    "name": "Ivyhold",
    "kind": "field",

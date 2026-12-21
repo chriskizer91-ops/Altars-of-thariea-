@@ -5,7 +5,7 @@
    "name": "A ten-pointed gold star",
    "kind": "starCharm",
    "teaches": [
-    "halfHour"
+    "jestSparks3"
    ],
    "land": "Heartisle",
    "model": {
@@ -21,7 +21,9 @@
    "name": "The First Coven's ten-wick candle",
    "kind": "tallCandle",
    "count": 1,
-   "teaches": [],
+   "teaches": [
+    "lunaraFullPrayer"
+   ],
    "land": "Heartisle",
    "model": {
     "ea": "candle",
@@ -77,85 +79,6 @@
   }
  },
  "abilities": {
-  "heartfireCut": {
-   "name": "Heartfire Cut",
-   "kind": "blade",
-   "mult": 1.9,
-   "element": "Ember",
-   "lightBoth": 4,
-   "learn": {
-    "io": 230
-   },
-   "text": "A cut that also gives both witches a little light.",
-   "_numbers": "A PROPOSAL: mult between Shardstep (2.2) and Thorn Waltz (1.8); 4 light to both on a hit (step 4 uses it in fights)."
-  },
-  "finalBow": {
-   "name": "Final Bow",
-   "kind": "blade",
-   "mult": 2.4,
-   "element": "Hollow",
-   "witchingOnly": true,
-   "allInSight": true,
-   "learn": {
-    "kore": 230
-   },
-   "text": "In the Witching Hour only: her heavy swing reaches every foe in sight.",
-   "_numbers": "A PROPOSAL: mult 2.4, over Shardstep's 2.2 (the last blade art)."
-  },
-  "halfHour": {
-   "name": "Half-Hour",
-   "kind": "passive",
-   "cost": 9,
-   "effect": {
-    "witchingHalf": true
-   },
-   "learn": {
-    "io": 230,
-    "kore": 230
-   },
-   "text": "The Witching Hour can be started at half full, and is shorter."
-  },
-  "tenfold": {
-   "name": "Tenfold",
-   "kind": "passive",
-   "cost": 15,
-   "effect": {
-    "allElements": 10
-   },
-   "learn": {
-    "io": 230,
-    "kore": 230
-   },
-   "text": "Every element she casts is a little stronger.",
-   "_teacher": "NEEDS A PIECE (the catalog: crystals). Nothing teaches it yet."
-  },
-  "unseen": {
-   "name": "Unseen",
-   "kind": "passive",
-   "cost": 6,
-   "effect": {
-    "unseenStill": true
-   },
-   "learn": {
-    "kore": 230
-   },
-   "text": "Standing still, the Gnaw lose track of her.",
-   "_teacher": "NEEDS A PIECE (the catalog: skulls and bones). Nothing teaches it yet."
-  },
-  "watchersGrace": {
-   "name": "Watcher's Grace",
-   "kind": "passive",
-   "cost": 15,
-   "effect": {
-    "resistAll": 10
-   },
-   "learn": {
-    "io": 230,
-    "kore": 230
-   },
-   "text": "Resists every element a little.",
-   "_teacher": "NEEDS A PIECE (the catalog: skulls and bones). Nothing teaches it yet."
-  },
   "hearthcall": {
    "name": "Hearthcall",
    "kind": "field",

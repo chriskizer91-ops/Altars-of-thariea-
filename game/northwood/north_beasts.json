@@ -15,7 +15,7 @@
  "nightwing": { "off": 9, "xpTimes": 3, "_nightwing": "Nightwing, the great owl, perched at the frozen waterfall ('perched at the frozen waterfall, turning her great head'); calmed in the world, never in a staged fight (as Stillwater on Mirrormere): worth three calmBeast deeds (30 XP). A PROPOSAL." },
  "keepAway": { "start": 60, "crown": 70, "_keepAway": "no cursed animal is set down within 60 m of the start or 70 m of the Bare Crown's spot (its gate is a staged fight)" },
  "awake": { "phone": 5, "laptop": 12, "ultra": 16 },
- "bolt": { "starbolt": 20, "jestSparks": 8, "other": 20 },
+ "bolt": { "crescentBlades": 30, "jestSparks": 8, "galeKnot": 8, "other": 20 },
  "blade": { "io": [16, 16, 24], "kore": [22, 22, 34], "beast": 0.3, "reach": 2.4, "arc": 1.25, "push": 2, "dur": { "io": 0.3, "kore": 0.42 }, "combo": 0.5, "showWithin": 12 },
  "cut": { "reach": 9, "arc": 0.5 },
  "calmLight": 12,

@@ -62,8 +62,9 @@
  },
  "_awake": "how many of the nearest are awake (moving, drawn) at once. Eleven Altars: 16, 28, 34; fewer here so the phone stays under 2.1 million triangles (each M7 animal is 17,000 to 31,000). Only those the camera can see are drawn.",
  "bolt": {
-  "starbolt": 20,
+  "crescentBlades": 30,
   "jestSparks": 8,
+  "galeKnot": 8,
   "other": 20
  },
  "_bolt": "a bolt's calming before the rules (Eleven Altars' main.js: Io's Starbolt 20, Kore's Jest Sparks 8 each); the rules (boltPower) raise it with her Magic, the foe's Ward and its element",

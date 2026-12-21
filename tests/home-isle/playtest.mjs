@@ -33,7 +33,7 @@ fs.mkdirSync(path.join(WORK, 'gen'), { recursive: true });
 fs.writeFileSync(path.join(WORK, 'gen', 'playtest-entry.js'), [
   `export * as A from '${path.join(G, 'shared', 'altar_rules.js')}';`, `export * as R from 'ea/rules/index.js';`,
   `export { FightCore, playerView, seeded } from '${path.join(G, 'home-isle', 'fight_rules.js')}';`,
-  `export { spellList } from '${path.join(G, 'home-isle', 'spell_list.js')}';`, `export { bossSetting, BOSSES } from '${path.join(G, 'shared', 'boss_rules.js')}';`].join('\n'));
+  `export { fightList as spellList } from '${path.join(G, 'home-isle', 'spell_list.js')}';`, `export { bossSetting, BOSSES } from '${path.join(G, 'shared', 'boss_rules.js')}';`].join('\n'));
 const out0 = path.join(WORK, 'gen', 'playtest-rules.mjs');
 await esbuild.build({ entryPoints: [path.join(WORK, 'gen', 'playtest-entry.js')], bundle: true, format: 'esm', platform: 'node', outfile: out0, plugins: [eaPath, growthPlugin(EA)], logLevel: 'warning', loader: { '.json': 'json' } });
 const { A, R, FightCore, playerView, seeded, spellList, bossSetting, BOSSES } = await import(out0 + '?' + Date.now());

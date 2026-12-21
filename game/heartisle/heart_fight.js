@@ -30,6 +30,7 @@ import { buildWraith } from 'ea/entity.js';
 import { candleGroup } from '../shared/candles3d.js';
 import { playMove, stopMove } from '../shared/coven_chars.js';
 import { BOSSES, bossChoices } from '../shared/boss_rules.js';
+import { FightSpells, menuWords, pips } from '../shared/fight_spells.js';
 import F from './heart_fights.json';
 import { chooseStage, towerStage, roomStage, inTheWay, fitShot, Hider } from './heart_stage.js';
 import { wakeAt } from './heart_beasts.js';
@@ -253,6 +254,7 @@ export class HeartFight {
     this.seed = this.core.seed; this.heroes = this.core.heroes; this.foes = this.core.foes; this.anims = [];
     for (const u of this.foes) u.target = { alive: () => u.hp > 0, point: () => this.aimAt(u), radius: u.key === 'coldHeart' ? 3 : u.key === 'wraithHeart' ? 2.2 : 0.8, unit: u };
     this.camFocus = null; this.snapCam = true;
+    this.spells = this.spells || new FightSpells(this, shot => this.hider && this.hider.hide(inTheWay(this.p, this.stage.L, { wide: shot }, this.stage.blk).hit)); this.spells.begin();
     this.ready = true; this.paint(true); document.getElementById('fight').classList.remove('gone');
   }
   // where a bolt flies to: the snarl's knot, the wraith's middle, the Cold Heart's part in front
@@ -290,7 +292,7 @@ export class HeartFight {
     this.events.push({ t: P.S.t, what: 'gateStage', i, key: keys[0], setting: g.setting });
     this.say(SAY.coils, 3600); this.emit('coldHeartStage');
   }
-  clearFoes() { for (const u of this.foes || []) if (u.made) this.p.scene.remove(u.obj); for (const u of this.foes || []) if (u.thing && u.dropped) this.p.scene.remove(u.thing); }
+  clearFoes() { if (this.spells) this.spells.end(); for (const u of this.foes || []) if (u.made) this.p.scene.remove(u.obj); for (const u of this.foes || []) if (u.thing && u.dropped) this.p.scene.remove(u.thing); }
   // ---------------------------------------------------------------- the rules' state, seen through the page
   get act() { return this.core ? this.core.act : null; } set act(v) { if (this.core) this.core.act = v; }
   get menuFor() { return this.core ? this.core.menuFor : null; } set menuFor(v) { if (this.core) this.core.menuFor = v; }
@@ -305,7 +307,8 @@ export class HeartFight {
     this.bolts.update(dt, () => this.foes.filter(u => u.hp > 0).map(u => u.target), () => { }, (x, z) => Math.max(P.world.h(x, z), P.world.wlAt(x, z)));      // (the bolts are only drawn: the rules land each hit)
     for (const u of this.foes) this.poseFoe(u, dt);
     for (const a of this.anims.slice()) { a.t += dt; a.step(a.t); if (a.t >= a.len) { this.anims.splice(this.anims.indexOf(a), 1); if (a.end) a.end(); } }
-    this.camera(dt);
+    if (this.spells) this.spells.update(dt);
+    this.camera(dt); if (this.spells) this.spells.camera(dt);
     this.core.update(dt);
     this.paint();
   }
@@ -348,32 +351,13 @@ export class HeartFight {
   // what the rules say happened, drawn and said
   onEv(e) {
     const P = this.p, G = this.g, C = this.core, foe = e.foe != null ? this.foes[e.foe] : null, hero = e.who ? this.heroes.find(h => h.kind === e.who) : null, T = F.timing;
+    if (this.spells && this.spells.onEv(e)) return;      // (the witches' spells: shared/fight_spells.js, one drawing for every land)
     switch (e.what) {
       case 'menu': this.showMenu(C.menuFor); break;
       case 'act': {
         this.el.menu.classList.add('gone'); this.picked = null;
         this.emit('fightAct', { who: e.who, id: e.id }); if (e.who === 'kore') this.emit('fightKore');
-        const a = this.R.D.abilities[e.id];
-        if (a && a.kind !== 'spell' && a.kind !== 'great' && a.kind !== 'blade') {      // a heal, a guard, Mirage: her ring
-          const w = hero.w; this.camFocus = { w, t: 0, len: T.other, wide: true }; playMove(w.m, e.who === 'io' ? 'e_throw' : 'taunt_heal');
-          P.parts.ring(w.pos.clone().add(V3(0, 0.4, 0)), a.kind === 'heal' ? COL.heal : [0.55, 1.0, 0.45], 90, 0.5, 14, 0.6, 0.9);
-        }
         break; }
-      case 'spell': {
-        const w = hero.w; this.face(w, foe.pos); playMove(w.m, e.who === 'io' ? 'e_throw' : 'ill_omen');
-        this.camFocus = { w, t: 0, len: F.cam.castFor, foe }; let fired = false;
-        this.anim(T.bolt, t => { if (fired || t < T.boltFire) return; fired = true;
-          const from = w.pos.clone().add(V3(0, 1.4, 0)).addScaledVector(V3(Math.sin(w.yaw), 0, Math.cos(w.yaw)), 0.5);
-          for (let k = 0; k < Math.min(e.n, 7); k++) { const d = foe.target.point().sub(from).normalize(); if (e.n > 1) d.applyAxisAngle(V3(0, 1, 0), (k - (Math.min(e.n, 7) - 1) / 2) * 0.3); d.add(V3(0, 0.2, 0)).normalize();
-            this.bolts.fire({ pos: from, dir: d, speed: 26, turn: 8, color: e.who === 'io' ? COL.io : COL.kore, color2: e.who === 'io' ? COL.ioB : COL.koreB, target: foe.target, owner: w, dmg: 0, spell: e.id, life: T.boltFly + 0.3 }); } });
-        break; }
-      case 'great': {      // Lunara's moonlight, or the falling seal: a column of light onto it
-        const w = hero.w; this.face(w, foe.pos); playMove(w.m, e.who === 'io' ? 'e_raise' : 'ill_omen');
-        this.camFocus = { wide: true, t: 0, len: T.great }; let fell = false;
-        this.anim(T.great, t => { const p = foe.target.point();
-          if (t < T.greatAt && Math.random() < 0.6) P.parts.emit(p.x + (Math.random() - 0.5) * 3, p.y + 8 - t * 4, p.z + (Math.random() - 0.5) * 3, 0, -6, 0, e.who === 'io' ? COL.io : COL.kore, 0.7, 1.2, 0.5);
-          if (!fell && t >= T.greatAt) { fell = true; P.parts.burst(p, e.who === 'io' ? COL.ioB : COL.koreB, 220, 12, 0.7, 1.6, 2); P.parts.ring(p, COL.free, 120, 1, 14, 0.6, 1.2); } });
-        this.emit('fightGreat', { id: e.id }); break; }
       case 'blade': {
         const w = hero.w, from = w.pos.clone(), to = foe.pos.clone().addScaledVector(this.stage.dir, foe.key === 'coldHeart' ? -5 : foe.key === 'wraithHeart' ? -2.2 : -1.4); to.y = Math.max(P.world.h(to.x, to.z), from.y);
         this.face(w, foe.pos); this.camFocus = { w, t: 0, len: T.blade, foe, wide: true }; let struck = false;
@@ -396,9 +380,6 @@ export class HeartFight {
         else this.say(`Its candle drops, ordinary again. +${e.xp} XP`, 2200);
         this.emit('cutLoose', { key: foe.key }); break; }
       case 'heal': this.heroes.forEach((u, i) => { if (!u.down && e.got[i] > 0) this.num(u.w.pos.clone().add(V3(0, 2.2, 0)), '+' + Math.round(e.got[i]), '#c8ffc0'); }); break;
-      case 'cradle': this.say(`Bramble Cradle: ${Math.round(e.k * 100)}% of a blow comes back as thorns`, 2000); break;
-      case 'mirage': this.say('Mirage: the next blow at Kore will miss', 1800); break;
-      case 'nothing': this.say(`${this.R.D.abilities[e.id].name}`, 1400); break;
       case 'fled': this.say('You slip away.', 1400); break;
       case 'noWayOut': this.say('No way out!', 1400); break;
       case 'frayed': this.say('A thread frays: snap it with Blade!', 2000); break;
@@ -428,7 +409,6 @@ export class HeartFight {
       case 'hurt': { const w = hero.w; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, foe && (foe.heart || foe.wr) ? 40 : 20, 6, 0.5, 0.8);
         this.num(w.pos.clone().add(V3(0, 2.2, 0)), Math.round(e.pct), '#ff9ad8'); if (this.h.hurtFlash && w === P.player()) this.h.hurtFlash(); break; }
       case 'dodged': this.num(hero.w.pos.clone().add(V3(0, 2.2, 0)), 'miss', '#cdbbe0'); break;
-      case 'thorns': P.parts.burst(foe.target.point(), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); break;
       case 'down': { const w = hero.w; w.m.root.visible = false; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 4, 0.4, 0.8); this.say(`${NAME[e.who]} is overwhelmed`, 1600); break; }
       case 'won': this.say(this.gate ? 'The Cold Heart lets go of the root.' : this.wr ? 'The Blight Wraith is cut loose.' : this.foes.length > 1 ? 'The snarls are cut loose.' : 'The snarl is cut loose.', 2400); break;
       case 'lost': this.say('Overwhelmed…', 1800); break;
@@ -438,12 +418,11 @@ export class HeartFight {
     }
   }
   // ---------------------------------------------------------------- her turn: the menu (every spell she has; a great ritual only at the Cold Heart)
-  spellIds(kind) { return this.c ? this.c.list(kind) : []; }
+  spellIds(kind) { return this.c ? this.c.fightList(kind) : []; }
   showMenu(h) {
     const m = this.el.menu, ch = this.core.choices(this.spellIds(h.kind), h.kind);
     this.camFocus = { menu: true, t: 0, len: 99 }; this.stage.menuShot = null;
-    const from = id => (this.c && this.c.from ? this.c.from(h.kind, id) : '');
-    m.innerHTML = `<div class="h">${NAME[h.kind]}: her turn</div>` + ch.map(s => `<button data-sp="${s.id}" ${s.ok ? '' : 'disabled'} class="${s.kind === 'great' ? 'great' : ''}">${s.name}<small>${!s.ok ? s.why : s.kind === 'great' ? 'a great ritual' : s.id === 'blade' ? 'a strike' : s.id === 'run' ? 'slip away (one try in two)' : from(s.id)}</small></button>`).join('');
+    m.innerHTML = `<div class="h">${NAME[h.kind]}: her turn</div>` + ch.map(s => `<button data-sp="${s.id}" ${s.ok ? '' : 'disabled'} class="${s.kind === 'great' ? 'great' : ''}">${s.name}${pips(s)}<small>${!s.ok ? s.why : menuWords(s)}</small></button>`).join('');
     m.classList.remove('gone'); this.emit('fightMenu', { who: h.kind });
   }
   pick(id) {

@@ -30,6 +30,7 @@ import { playMove, stopMove } from '../shared/coven_chars.js';
 import { BEASTS as WOOD } from 'ea/chapter/heartwood/kinds.js';
 import { RING_R } from './hw_layout.js';
 import B from './hw_beasts.json';
+import { castAid } from '../shared/world_spells.js';
 import F from './hw_fights.json';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -100,22 +101,12 @@ export class HeartBeasts {
   }
   // a bolt struck a cursed animal: its calming through the rules
   hitBy(c, b) {
-    const w = b.owner, id = b.spell || (w.kind === 'io' ? 'starbolt' : 'jestSparks'); if (!c.cursed) return;
+    const w = b.owner, id = b.spell || (w.kind === 'io' ? 'crescentBlades' : 'jestSparks'); if (!c.cursed) return;
     let power = this.power(w, id, c);
-    if (id === 'crescentBlades' && b.share) power *= b.share;      // (one spell shared by its blades, as in a staged fight)
+    power *= (b.k ?? 1) * (this.c && this.c.spells ? this.c.spells.marked(c) : 1);      // (its share of the cast, the step she has reached; Hollowmark)
     this.events.push({ t: this.p.S.t, what: 'bolt', id, who: w.kind, sp: c.sp, power: +power.toFixed(1) });
     this.g.ev('beastHit');
     this.onFree(this.C.hit(c, power, w.target), c, w);
-  }
-  // Crescent Cut's wave in the world: every cursed animal in front of her, within reach
-  cutWave(w, fwd) {
-    if (!this.C) return 0; let n = 0;
-    for (const c of this.targets()) {
-      const dx = c.x - w.pos.x, dz = c.z - w.pos.z, d = Math.hypot(dx, dz); if (d > B.cut.reach + c.radius) continue;
-      const ang = Math.abs(((Math.atan2(dx, dz) - Math.atan2(fwd.x, fwd.z) + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (ang > B.cut.arc && d > 1.5) continue;
-      this.hitBy(c, { owner: w, spell: 'crescentCut' }); n++;
-    }
-    return n;
   }
   onFree(freed, c, w) {
     if (!freed) return;
@@ -134,6 +125,8 @@ export class HeartBeasts {
   // ---------------------------------------------------------------- hurt (through the rules)
   taint(w, dmg, c) {
     const P = this.p, G = this.g;
+    if (this.c && this.c.spells && !(w.invT > 0) && this.c.spells.dodge(w)) return;      // (Mirage: it went for her double)
+    if (this.thornsT > 0 && this.thornsSoft) dmg *= this.thornsSoft;      // (Evergreen Cradle)
     if (w.invT > 0 || w.faint > 0 || this.waking > 0 || P.S.hold) { P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.free, 10, 3, 0.3, 0.4); return; }
     let pct = dmg;
     try { const s = G.st, k = w.kind, mx = this.R.stats(s, k).light; s.witches[k].light = Math.max(1, w.light) / 100 * mx; s.witches[k].fainted = false; const r = this.R.hurt(s, k, dmg); pct = r.taken / mx * 100; } catch (_) { }
@@ -160,20 +153,8 @@ export class HeartBeasts {
     this.events.push({ t: P.S.t, what: 'woke', at: s.name });
   }
   // ---------------------------------------------------------------- spells that are not bolts (no caller yet, as on the fen: the world's heals and Bramble Cradle do not reach it)
-  castOther(id, w) {
-    const G = this.g, A = G.A, a = this.R.D.abilities[id]; if (!a) return;
-    const form = A.formOf(G.st, w.kind, id), k = form === 'first' ? (this.R.D.levels.firstForm ?? 0.6) : 1, P = this.p;
-    if (a.kind === 'heal' && a.forms && a.forms.full.heal) {
-      const heal = a.forms.full.heal * k, one = id === 'silverleafSalve', got = [];
-      const ws = [P.player(), P.ally()].filter(x => x.faint <= 0), to = one ? [ws.sort((x, y) => x.light - y.light)[0]].filter(Boolean) : ws;
-      for (const ww of to) { let mx = 100; try { mx = this.R.stats(G.st, ww.kind).light; } catch (_) { } const before = ww.light; ww.light = Math.min(100, ww.light + heal / mx * 100); got.push(Math.round(ww.light - before)); }
-      this.events.push({ t: P.S.t, what: 'mend', id, form, heal, got, to: to.map(x => x.kind) });
-    }
-    if (id === 'brambleCradle' && a.forms) {
-      this.thornsK = a.forms.full.thorns * k; this.thornsT = B.thorns.seconds;
-      this.events.push({ t: P.S.t, what: 'cradle', form, k: this.thornsK }); G.say(`Bramble Cradle (${form === 'first' ? 'first form' : 'full form'}): a blow sends back ${Math.round(this.thornsK * 100)}% as thorns.`, 3000);
-    }
-  }
+  // ---------------------------------------------------------------- a heal, Bramble Cradle (shared/world_spells.js)
+  castOther(id, w) { castAid(this, id, w); }
   // ---------------------------------------------------------------- Blade (Eleven Altars' light strikes, gentle with animals)
   blade(w) {
     const P = this.p, S = P.S, BL = B.blade;
@@ -189,7 +170,7 @@ export class HeartBeasts {
       const dx = t.x - w.pos.x, dz = t.z - w.pos.z, d = Math.hypot(dx, dz);
       if (d > BL.reach + t.radius + 0.5) continue;
       const ang = Math.abs(((Math.atan2(dx, dz) - w.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (ang > BL.arc && d > 1.2) continue;
-      const amt = BL[w.kind][w.combo] * BL.beast;
+      const amt = BL[w.kind][w.combo] * BL.beast * (this.c && this.c.spells ? this.c.spells.bladeX(w.kind) : 1);
       const freed = this.C.hit(t, amt, w.target); P.parts.burst(t.point(), COL.free, 16, 4, 0.35, 0.5);
       this.events.push({ t: S.t, what: 'blade', who: w.kind, sp: t.sp, power: amt });
       if (!freed && !t.great) { const k = BL.push / Math.max(0.5, d), px = t.x + dx * k, pz = t.z + dz * k; if (this.C.ok(t.S, px, pz)) { t.x = px; t.z = pz; } t.state = t.state === 'attack' || t.state === 'windup' ? 'chase' : t.state; t.cd = Math.max(t.cd || 0, 0.8); }
@@ -205,7 +186,7 @@ export class HeartBeasts {
     const t = this.cursedNear(a.pos, 26); if (!t) return;
     if (Math.hypot(t.x - a.pos.x, t.z - a.pos.z) < 2.6) { this.blade(a); return; }
     const from = a.pos.clone().add(V3(0, 1.35, 0)), d = t.point().sub(from).normalize(); a.yaw = Math.atan2(d.x, d.z); a.m.cast = 1.3;
-    if (a.kind === 'io') this.c.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: COL.io, color2: COL.ioB, target: t, owner: a, spell: 'starbolt' });
+    if (a.kind === 'io') this.c.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: COL.io, color2: COL.ioB, target: t, owner: a, spell: 'crescentBlades' });
     else for (let k = -1; k <= 1; k++) { const b = d.clone().applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize(); this.c.bolts.fire({ pos: from, dir: b, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: t, owner: a, radius: 0.7, spell: 'jestSparks' }); }
     this.events.push({ t: P.S.t, what: 'allyCast', who: a.kind });
   }

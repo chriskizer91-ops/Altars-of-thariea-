@@ -22,8 +22,7 @@
    "name": "Poppies and cornflowers",
    "kind": "flower",
    "teaches": [
-    "moonflowerGarden",
-    "poppySleep"
+    "lunarMend4"
    ],
    "land": "Harvest Downs",
    "model": {
@@ -39,9 +38,7 @@
   "stonewareCrock": {
    "name": "Stoneware crock",
    "kind": "vessel",
-   "teaches": [
-    "galeWard"
-   ],
+   "teaches": [],
    "land": "Harvest Downs",
    "model": {
     "ea": "pot"
@@ -82,9 +79,7 @@
    "for": "io",
    "attack": 19,
    "element": "Moon",
-   "abilities": [
-    "moonsteel"
-   ],
+   "abilities": [],
    "offering": {
     "magic": 2
    },
@@ -109,103 +104,6 @@
   }
  },
  "abilities": {
-  "harvestMoon": {
-   "name": "Harvest Moon",
-   "kind": "action",
-   "learn": {
-    "io": 140
-   },
-   "text": "For Kore's next three moves every blow writes Fate on its foe. (Coven of the Moon Faire)",
-   "forms": {
-    "full": {
-     "moves": 3
-    },
-    "says": "moves:",
-    "source": "Coven of the Moon Faire, game/battle/rules.js: Harvest Moon, harvest 3 (Kore's next three moves)"
-   },
-   "firstForm": true,
-   "_learn": "140 XP (the catalog's suggestion)."
-  },
-  "moonsteel": {
-   "name": "Moonsteel",
-   "kind": "action",
-   "learn": {
-    "io": 150
-   },
-   "text": "Kore's next blow lands with a moon edge. (Coven of the Moon Faire)",
-   "_learn": "150 XP (the catalog's suggestion). Taught by the Moonpetal Staff, worn."
-  },
-  "poppySleep": {
-   "name": "Poppy Sleep",
-   "kind": "spell",
-   "element": "Moon",
-   "power": 6,
-   "learn": {
-    "io": 140
-   },
-   "text": "Small beasts fall asleep and wake calm.",
-   "_power": "A PROPOSAL (Starbolt's 8 is the plain bolt); its sleep on beasts comes with step 4 (the animals)."
-  },
-  "moonflowerGarden": {
-   "name": "Moonflower Garden",
-   "kind": "heal",
-   "power": 9,
-   "learn": {
-    "io": 150
-   },
-   "text": "A bigger heal for both. (Coven of the Moon Faire)",
-   "forms": {
-    "full": {
-     "heal": 380
-    },
-    "says": "heals both",
-    "source": "Coven of the Moon Faire, game/battle/rules.js: Moonflower Garden heal 380, both witches"
-   },
-   "firstForm": true,
-   "_power": "Lunar Mend's 6 for one witch; 9 here for both (a PROPOSAL)."
-  },
-  "jestersLuck": {
-   "name": "Jester's Luck",
-   "kind": "passive",
-   "cost": 5,
-   "effect": {
-    "dodge": 10
-   },
-   "learn": {
-    "kore": 140
-   },
-   "text": "Now and then a hit passes straight through her.",
-   "_effect": "One hit in ten passes through (a PROPOSAL; step 4 reads it in fights)."
-  },
-  "galeWard": {
-   "name": "Gale Ward",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "resist": [
-     "Gale"
-    ]
-   },
-   "learn": {
-    "io": 150,
-    "kore": 150
-   },
-   "text": "Resists Gale."
-  },
-  "secondWind": {
-   "name": "Second Wind",
-   "kind": "passive",
-   "cost": 12,
-   "effect": {
-    "secondWind": 25
-   },
-   "learn": {
-    "io": 150,
-    "kore": 150
-   },
-   "text": "Once a fight, get up from no light with a quarter.",
-   "_effect": "The catalog's words; step 4 reads it in fights."
-  },
   "thistledown": {
    "name": "Thistledown",
    "kind": "field",

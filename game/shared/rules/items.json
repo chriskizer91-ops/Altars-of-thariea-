@@ -75,9 +75,7 @@
   "crystalCluster": {
     "name": "Crystal cluster",
     "kind": "crystal",
-    "teaches": [
-      "emberleaf"
-    ],
+    "teaches": [],
     "model": {
       "ea": "crystal",
       "opts": {
@@ -90,9 +88,7 @@
   "moonstones": {
     "name": "Moonstones",
     "kind": "crystal",
-    "teaches": [
-      "galeKnot"
-    ],
+    "teaches": [],
     "model": {
       "ea": "moonstone"
     },
@@ -101,9 +97,7 @@
   "briarCrowns": {
     "name": "Briar crowns",
     "kind": "blade",
-    "teaches": [
-      "longReach"
-    ],
+    "teaches": [],
     "land": "Home Isle",
     "model": {
       "glb": "15-briar-crowns"
@@ -113,7 +107,7 @@
     "name": "Lilac blossom",
     "kind": "herb",
     "teaches": [
-      "lunarMend"
+      "lunarMend2"
     ],
     "land": "Home Isle",
     "model": {
@@ -123,9 +117,7 @@
   "galaxyPot": {
     "name": "Galaxy pot",
     "kind": "crystal",
-    "teaches": [
-      "hearthheart"
-    ],
+    "teaches": [],
     "model": {
       "ea": "pot"
     },
@@ -134,9 +126,7 @@
   "brassCrescents": {
     "name": "Brass crescents",
     "kind": "moonCharm",
-    "teaches": [
-      "moonTithe"
-    ],
+    "teaches": [],
     "land": "Home Isle",
     "model": {
       "glb": "14-brass-crescents"
@@ -145,9 +135,7 @@
   "bowlOfMoonstones": {
     "name": "Bowl of moonstones",
     "kind": "crystal",
-    "teaches": [
-      "rootsnare"
-    ],
+    "teaches": [],
     "model": {
       "ea": "moonbowl"
     },
@@ -182,9 +170,7 @@
   "galaxyJar": {
     "name": "Galaxy jar",
     "kind": "crystal",
-    "teaches": [
-      "tidewhisper"
-    ],
+    "teaches": [],
     "model": {
       "ea": "jar",
       "opts": {
@@ -196,9 +182,7 @@
   "littleCrescentKnives": {
     "name": "Little crescent knives",
     "kind": "blade",
-    "teaches": [
-      "wakenBlade"
-    ],
+    "teaches": [],
     "land": "Home Isle",
     "model": {
       "glb": "13-little-crescent-knives"
