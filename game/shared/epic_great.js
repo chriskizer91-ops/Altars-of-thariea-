@@ -133,7 +133,8 @@ export function greatStand(model, i) { const p = model.game.stand[i]; return { x
 export function greatSolids(solids, model, x, y, z, rot) {
   const s = model.scale, M = new THREE.Matrix4().makeRotationY(rot).setPosition(x, y, z).scale(new THREE.Vector3(s, s, s));
   for (const q of model.game.solids) { let g;
-    if (q.cyl) { const [cx, cz, r, y0, y1] = q.cyl; g = new THREE.CylinderGeometry(r, r, y1 - y0, max(8, min(28, Math.round(r * 12)))); g.translate(cx, (y0 + y1) / 2, cz); }
+    if (q.cone) { const [cx, cz, rt, rb, y0, y1] = q.cone; g = new THREE.CylinderGeometry(rt, rb, y1 - y0, 40); g.translate(cx, (y0 + y1) / 2, cz); }      // a slope she can walk up
+    else if (q.cyl) { const [cx, cz, r, y0, y1] = q.cyl; g = new THREE.CylinderGeometry(r, r, y1 - y0, max(8, min(28, Math.round(r * 12)))); g.translate(cx, (y0 + y1) / 2, cz); }
     else { const [bx, bz, w, d, y0, y1, a = 0] = q.box; g = new THREE.BoxGeometry(w, y1 - y0, d); g.rotateY(a * DEG); g.translate(bx, (y0 + y1) / 2, bz); }
     solids.add(g.applyMatrix4(M)); }
 }

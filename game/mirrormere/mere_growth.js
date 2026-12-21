@@ -89,7 +89,7 @@ export class MereGrowth {
       o.view = () => this.siteView(o); return o;
     });
     { const I = this.L.island, G = M.great;
-      const g = { id: LAND, kind: 'great', x: I.x, z: I.z, rot: I.face, y: I.base, model: G.model, lit: G.lit, raised: true, rising: null, reach: 7.0, pieces: null };
+      const g = { id: LAND, kind: 'great', x: I.x, z: I.z, rot: I.face, y: G.y, model: G.model, lit: G.lit, raised: true, rising: null, reach: 7.0, pieces: null };
       g.view = () => this.siteView(g); this.sites.push(g); this.great = g; }
     this.holders();
     // ---- the finds (mere_finds.json)
