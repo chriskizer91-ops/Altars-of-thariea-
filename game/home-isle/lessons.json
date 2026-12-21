@@ -41,9 +41,9 @@
         { "say": "The small button beside Cast shows the spell in her hand: tap it.", "point": "#bSpell", "done": "ev:spellList" },
         { "say": "Pick a spell: under each it says where it comes from.", "point": "#spellList button|#bSpell", "done": "ev:pick" },
         { "say": "Tap Cast.", "point": "#bCast", "done": "ev:castAny" } ] },
-    { "id": "castShrine", "title": "Kindling a shrine from afar", "trigger": "st:shrineAhead", "needs": "chooser", "oldSave": "cast:starbolt|cast:jestSparks",
+    { "id": "castShrine", "title": "Kindling a shrine from afar", "trigger": "st:shrineAhead", "needs": "chooser", "oldSave": "cast:crescentBlades|cast:jestSparks",
       "steps": [
-        { "say": "A bolt that strikes a sleeping shrine kindles it: choose Starbolt (for Kore, Jest Sparks).", "point": "#spellList [data-sp=starbolt]|#spellList [data-sp=jestSparks]|#bSpell", "done": "st:boltInHand" },
+        { "say": "A bolt that strikes a sleeping shrine kindles it: choose Crescent Blades (for Kore, Jest Sparks).", "point": "#spellList [data-sp=crescentBlades]|#spellList [data-sp=jestSparks]|#bSpell", "done": "st:boltInHand" },
         { "say": "Face the marked shrine and tap Cast.", "point": "#bCast", "point2": "w:shrine", "where": "shrineAhead", "done": "ev:kindleCast|ev:kindle" } ] },
     { "id": "rite", "title": "Rites", "trigger": "st:nearRite", "oldSave": "st:anyRite",
       "steps": [ { "say": "This shrine holds a rite, a small puzzle: tap Begin the rite.", "point": "#gAct", "done": "ev:riteBegin" } ] },

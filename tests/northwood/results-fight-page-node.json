@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:11:52.547Z",
+ "when": "2026-12-21T23:40:37.558Z",
  "pass": 43,
  "of": 43,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 17
+    "ms": 19
    }
   },
   {
@@ -48,19 +48,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1772.289227
+     "at": 2079.001838
     },
     {
      "closed": false,
-     "at": 1797.627697
+     "at": 2105.528214
     },
     {
      "closed": true,
-     "at": 1909.66862
+     "at": 2222.206696
     },
     {
      "closed": false,
-     "at": 1914.732979
+     "at": 2227.367191
     }
    ]
   },
@@ -109,7 +109,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 997,
+    "frames": 1091,
     "taps": 7
    }
   },
@@ -117,17 +117,10 @@
    "what": "snarl: her menu has Run (not a gate) and no great ritual (only at the Bare Crown)",
    "ok": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
+    "thornwake",
     "lunarMend",
-    "silverleafSalve",
-    "undertow",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold",
+    "brambleCradle",
     "blade",
     "run"
    ]
@@ -148,6 +141,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -172,6 +166,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -196,6 +191,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -220,6 +216,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -401,13 +398,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.65,
+      "gauge": 0.74,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.67,
+      "gauge": 0.77,
       "down": false
      }
     ],

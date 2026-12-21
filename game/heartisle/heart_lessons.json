@@ -392,30 +392,6 @@
    ]
   },
   {
-   "id": "heart:heartfire",
-   "title": "Heartfire Cut",
-   "trigger": "ev:pick:heartfireCut",
-   "oldSave": "cast:heartfireCut",
-   "_words": "new (a PROPOSAL), after the catalog's line for Heartfire Cut; step 1 follows Mirrormere's mere:fullForm step 1",
-   "steps": [
-    {
-     "say": "Heartfire Cut is the First Crescent's: a cut of fire that also gives both witches a little light.",
-     "done": "ok|ev:cast:heartfireCut"
-    },
-    {
-     "say": "Heartfire Cut is Io's: tap the Kore button to play as Io.",
-     "point": "#bSwap",
-     "done": "st:isIo",
-     "skipIf": "st:isIo"
-    },
-    {
-     "say": "Tap Cast.",
-     "point": "#bCast",
-     "done": "ev:cast:heartfireCut"
-    }
-   ]
-  },
-  {
    "id": "heart:scythe",
    "title": "The Hollow Scythe",
    "trigger": "st:scytheHeld",

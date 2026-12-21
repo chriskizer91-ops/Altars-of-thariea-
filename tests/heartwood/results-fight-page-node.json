@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:11:19.606Z",
+ "when": "2026-12-21T23:40:27.914Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 28
+    "ms": 34
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1191.026127
+     "at": 1375.195791
     },
     {
      "closed": false,
-     "at": 1225.591597
+     "at": 1416.455403
     },
     {
      "closed": true,
-     "at": 1344.562441
+     "at": 1533.59345
     },
     {
      "closed": false,
-     "at": 1349.607295
+     "at": 1538.562364
     }
    ]
   },
@@ -118,7 +118,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 998,
+    "frames": 1091,
     "taps": 7
    }
   },
@@ -155,20 +155,10 @@
    "what": "warden: her menu has Run (not a gate) and no great ritual (only at the Knell)",
    "ok": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
+    "thornwake",
     "lunarMend",
-    "rootboundReturn",
-    "rootsnare",
-    "silverleafSalve",
-    "undertow",
-    "featherfoot",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold",
+    "brambleCradle",
     "blade",
     "run"
    ]
@@ -225,8 +215,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -245,15 +233,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 187
+    "near": 177
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 99,
-    "alone": 301
+    "both": 88,
+    "alone": 312
    }
   },
   {
@@ -267,8 +255,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -293,8 +279,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -319,8 +303,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -475,13 +457,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.6,
+      "gauge": 0.77,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.75,
       "down": false
      }
     ],
@@ -576,11 +558,11 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:368",
-    "0:273",
-    "0:228",
-    "0:152",
-    "0:107"
+    "0:344",
+    "0:290",
+    "0:227",
+    "0:132",
+    "0:69"
    ]
   },
   {
@@ -620,8 +602,8 @@
    "ok": true,
    "got": {
     "state": "gone",
-    "tolls": 5,
-    "t0": 5
+    "tolls": 6,
+    "t0": 6
    }
   },
   {

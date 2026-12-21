@@ -1,5 +1,5 @@
 {
- "when": "2026-12-12T02:14:25.645Z",
+ "when": "2026-12-21T23:38:16.588Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -252,32 +252,34 @@
    "name": "a set piece's spell counts as hers at once: Lunar Mend is among what Io can use",
    "pass": true,
    "got": [
-    "starbolt",
-    "moonwell",
+    "crescentBlades",
+    "thornwake",
+    "lunarMend",
+    "brambleCradle",
     "lunara",
     "harvestCrescent",
     "greenHands",
     "hushWard",
-    "brambleCradle",
-    "lunarMend"
+    "brambleCradle2",
+    "lunarMend2"
    ],
-   "want": "lunarMend"
+   "want": "lunarMend2"
   },
   {
    "name": "the learning list says where each comes from: Lunar Mend from the altar, Bramble Cradle from what she wears",
    "pass": true,
    "got": [
     {
-     "id": "brambleCradle",
-     "name": "Bramble Cradle",
+     "id": "brambleCradle2",
+     "name": "Bramble Cradle: full thorns",
      "have": 0,
      "need": 50,
      "learned": false,
      "from": "worn"
     },
     {
-     "id": "lunarMend",
-     "name": "Lunar Mend",
+     "id": "lunarMend2",
+     "name": "Lunar Mend: full moon",
      "have": 0,
      "need": 40,
      "learned": false,
@@ -289,9 +291,7 @@
   {
    "name": "20 XP: Lunar Mend 20 of 40",
    "pass": true,
-   "got": {
-    "emberleaf": 30
-   },
+   "got": {},
    "want": 20
   },
   {
@@ -299,25 +299,21 @@
    "pass": true,
    "got": [
     false,
-    {
-     "emberleaf": 30
-    }
+    {}
    ],
    "want": "kept 20"
   },
   {
-   "name": "put back: learned for good at 40 of 40 (Emberleaf 20 of 40 from the crystal)",
+   "name": "put back: learned for good at 40 of 40 ",
    "pass": true,
    "got": [
     {
      "io": [
-      "lunarMend"
+      "lunarMend2"
      ],
      "kore": []
     },
-    {
-     "emberleaf": 30
-    }
+    {}
    ],
    "want": "lunarMend learned"
   },
@@ -337,15 +333,16 @@
    "name": "learned for good: Lunar Mend stays with the Lilac blossom off the altar",
    "pass": true,
    "got": [
-    "starbolt",
-    "moonwell",
+    "crescentBlades",
+    "thornwake",
+    "lunarMend",
+    "brambleCradle",
     "lunara",
     "harvestCrescent",
     "greenHands",
     "hushWard",
-    "lunarMend",
-    "brambleCradle",
-    "emberleaf"
+    "lunarMend2",
+    "brambleCradle2"
    ],
    "want": "kept"
   },
@@ -359,8 +356,8 @@
    "name": "Bramble Cradle (Io, 50) is learned from the Leather Bracers worn, alongside",
    "pass": true,
    "got": [
-    "lunarMend",
-    "brambleCradle"
+    "lunarMend2",
+    "brambleCradle2"
    ],
    "want": "at 50"
   },
@@ -718,62 +715,37 @@
    ]
   },
   {
-   "name": "Lunar Mend in words: \"first form: heals 228. Full form: heals 380\" (six-tenths of Coven's 380)",
-   "pass": true,
-   "got": {
-    "first": "heals 228",
-    "full": "heals 380",
-    "key": "heal",
-    "k": 0.6
-   },
-   "want": [
-    "heals 228",
-    "heals 380"
-   ]
-  },
-  {
-   "name": "Bramble Cradle: first form sends back 20% as thorns, full 33% (Coven's a third)",
-   "pass": true,
-   "got": {
-    "first": "sends back as thorns 20%",
-    "full": "sends back as thorns 33%",
-    "key": "thorns",
-    "k": 0.6
-   },
-   "want": "20% / 33%"
-  },
-  {
-   "name": "at the start Io has Lunar Mend and Bramble Cradle in first form; Kore has neither (they are Io's)",
+   "name": "at the start Io has Lunar Mend and Bramble Cradle at their first strength; Kore has neither (they are Io's)",
    "pass": true,
    "got": [
-    [
-     "lunarMend",
-     "brambleCradle"
-    ],
-    []
+    1,
+    1
    ],
-   "want": "Io: both"
+   "want": "1, 1"
   },
   {
-   "name": "its teacher set on the altar: the full form at once",
-   "pass": true,
-   "got": "full",
-   "want": "full"
-  },
-  {
-   "name": "taken off at 20 of 40 XP: back to the first form (the 20 XP kept)",
+   "name": "its teacher set on the altar: Lunar Mend is stronger at once, and says so",
    "pass": true,
    "got": [
-    "first",
+    2,
+    "a good heal for both"
+   ],
+   "want": 2
+  },
+  {
+   "name": "taken off at 20 of 40 XP: back to the first strength (the 20 XP kept)",
+   "pass": true,
+   "got": [
+    1,
     {}
    ],
-   "want": "first"
+   "want": 1
   },
   {
-   "name": "set again to 40 of 40: the full form is hers for good, with the piece off",
+   "name": "set again to 40 of 40: the stronger heal is hers for good, with the piece off",
    "pass": true,
-   "got": "full",
-   "want": "full"
+   "got": 2,
+   "want": 2
   },
   {
    "name": "Threadbridge: no rite teaches it; only Kore can learn it (from the Basket of yarn, 60 XP); Io never",
@@ -797,8 +769,10 @@
    "pass": true,
    "got": [
     [
-     "starbolt",
-     "moonwell",
+     "crescentBlades",
+     "thornwake",
+     "lunarMend",
+     "brambleCradle",
      "lunara",
      "harvestCrescent",
      "greenHands",
@@ -806,6 +780,7 @@
     ],
     [
      "jestSparks",
+     "galeKnot",
      "mirage",
      "sealedFate",
      "gildedRebuke",
@@ -861,15 +836,15 @@
      ]
     },
     "progress": {
-     "lunarMend": 20
+     "lunarMend2": 20
     }
    },
    "want": "the same"
   },
   {
-   "name": "a save is small: 821 characters",
+   "name": "a save is small: 834 characters",
    "pass": true,
-   "got": 821,
+   "got": 834,
    "want": "< 4000"
   },
   {
@@ -1376,20 +1351,6 @@
   },
   "flames": 12
  },
- "forms": {
-  "lunarMend": {
-   "first": "heals 228",
-   "full": "heals 380",
-   "key": "heal",
-   "k": 0.6
-  },
-  "brambleCradle": {
-   "first": "sends back as thorns 20%",
-   "full": "sends back as thorns 33%",
-   "key": "thorns",
-   "k": 0.6
-  }
- },
- "saveSize": 821,
- "summary": "77 of 77 checks pass"
+ "saveSize": 834,
+ "summary": "75 of 75 checks pass"
 }

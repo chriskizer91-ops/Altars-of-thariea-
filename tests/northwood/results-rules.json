@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:12:18.338Z",
+ "when": "2026-12-21T23:34:09.222Z",
  "passed": 33,
  "failed": 0,
  "checks": [
@@ -25,7 +25,7 @@
    "got": {
     "slot": "bangle",
     "abilities": [
-     "kindred"
+     "thornwake3"
     ]
    }
   },
@@ -41,12 +41,12 @@
   {
    "name": "gear wolfToothScythe: its ability reapingArc exists",
    "ok": true,
-   "got": "blade"
+   "got": "growth"
   },
   {
-   "name": "gear antlerBangle: its ability kindred exists",
+   "name": "gear antlerBangle: its ability thornwake3 exists",
    "ok": true,
-   "got": "passive"
+   "got": "growth"
   },
   {
    "name": "Owl's Eye: a field spell the Owl's Rite teaches",

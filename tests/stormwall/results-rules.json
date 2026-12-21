@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:12:22.341Z",
+ "when": "2026-12-21T23:35:22.869Z",
  "layers": {
   "mirrormere": {
    "levels": "mere_levels.json",
@@ -53,7 +53,7 @@
    "want": "none"
   },
   {
-   "name": "every Stormwall entry is in the bundle: 5 altar pieces, 2 gear, 7 abilities",
+   "name": "every Stormwall entry is in the bundle: 5 altar pieces, 2 gear, 1 abilities",
    "pass": true,
    "got": [
     [
@@ -68,12 +68,6 @@
      "gullWingNecklace"
     ],
     [
-     "skylark",
-     "spindrift",
-     "squall",
-     "cling",
-     "lanternHeart",
-     "moonlight",
      "ivyhold"
     ]
    ],
@@ -317,27 +311,6 @@
    "want": 15
   },
   {
-   "name": "the pieces teach (the catalog, and the report's calls): Sea-glass lantern (candles), Conch: Squall, Ram skull: Cling, Sea thrift: Lantern-Heart, Sea-glass star: Moonlight",
-   "pass": true,
-   "got": [
-    "seaGlassLantern:",
-    "conch:squall",
-    "ramSkull:cling",
-    "seaThrift:lanternHeart",
-    "seaGlassStar:moonlight"
-   ],
-   "want": "as tables"
-  },
-  {
-   "name": "the gear: the Sea-Glass Knife teaches Spindrift (Io); the Gull-Wing Necklace Skylark (Io)",
-   "pass": true,
-   "got": [
-    "seaGlassKnife:spindrift",
-    "gullWingNecklace:skylark"
-   ],
-   "want": "as tables"
-  },
-  {
    "name": "level 14: 16 places; the Conch and the Ram skull set at camp altar 1",
    "pass": true,
    "got": [
@@ -347,84 +320,24 @@
    "want": "set"
   },
   {
-   "name": "set: Squall (Kore) and Cling are taught at once, from the altar",
-   "pass": true,
-   "got": [
-    [
-     "cling"
-    ],
-    [
-     "squall",
-     "cling"
-    ]
-   ],
-   "want": "squall, cling"
-  },
-  {
-   "name": "Squall in the chooser for Kore (it has a look: storm_spells.js)",
-   "pass": true,
-   "got": [
-    "jestSparks",
-    "mirage",
-    "galeKnot",
-    "squall",
-    "undertow",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold",
-    "threadbridge"
-   ],
-   "want": "squall"
-  },
-  {
    "name": "Io wears the Gull-Wing Necklace: Skylark is hers at once, a passive (not in the chooser)",
    "pass": true,
    "got": [
-    "lampKeeper:altar",
-    "tideWard:altar",
-    "rootWard:altar",
-    "cling:altar"
+    "skylark:worn",
+    "lunarMend2:altar",
+    "evergreen:altar",
+    "crescentBlades2:altar"
    ],
    "want": "skylark:worn"
-  },
-  {
-   "name": "Io wears the Sea-Glass Knife: Spindrift in her chooser (from what she wears)",
-   "pass": true,
-   "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
-    "crescentBlades",
-    "lunarMend",
-    "silverleafSalve",
-    "spindrift",
-    "undertow",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold"
-   ],
-   "want": "spindrift"
-  },
-  {
-   "name": "every spell either witch can cast here has a look in the world",
-   "pass": true,
-   "got": [],
-   "want": "all"
   },
   {
    "name": "the always-on field gifts (Thistledown, Reedbreath, Ivyhold) are never in the chooser",
    "pass": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
+    "thornwake",
     "lunarMend",
-    "silverleafSalve",
-    "spindrift",
-    "undertow",
+    "brambleCradle",
     "lanternSight",
     "moonstep",
     "reedbreath",
@@ -642,6 +555,6 @@
   "bar": 200,
   "share": 0.6
  },
- "passed": 43,
- "of": 43
+ "passed": 37,
+ "of": 37
 }

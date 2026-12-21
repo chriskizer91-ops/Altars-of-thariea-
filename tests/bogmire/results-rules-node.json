@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:09:32.960Z",
+ "when": "2026-12-21T23:35:12.740Z",
  "nums": {
   "arrive": {
    "level": 6,
@@ -120,10 +120,7 @@
    "text": "For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.",
    "_from": "Eleven Altars' own (rites.js SPELLS.featherfoot, fieldspells.js featherfoot: 40 seconds, 50 to gather), taught by the Rite of the Rush-Lights."
   },
-  "orphan": [
-   "featherweight",
-   "foxfireLure"
-  ],
+  "orphan": [],
   "gear": [
    {
     "id": "bogOakKnife",
@@ -149,13 +146,10 @@
   "spells": {
    "before": {
     "io": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
-     "undertow",
+     "brambleCradle",
      "lanternSight",
      "moonstep",
      "reedbreath",
@@ -163,9 +157,8 @@
     ],
     "kore": [
      "jestSparks",
-     "mirage",
      "galeKnot",
-     "undertow",
+     "mirage",
      "lanternSight",
      "moonstep",
      "reedbreath",
@@ -175,13 +168,10 @@
    },
    "after": {
     "io": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
-     "undertow",
+     "brambleCradle",
      "featherfoot",
      "lanternSight",
      "moonstep",
@@ -190,9 +180,8 @@
     ],
     "kore": [
      "jestSparks",
-     "mirage",
      "galeKnot",
-     "undertow",
+     "mirage",
      "featherfoot",
      "lanternSight",
      "moonstep",
@@ -445,24 +434,6 @@
    }
   },
   {
-   "name": "the Toad skull teaches Root Ward; the Bog myrtle teaches nothing",
-   "pass": true,
-   "info": {
-    "toad": [
-     "rootWard"
-    ],
-    "myrtle": []
-   }
-  },
-  {
-   "name": "the spells nothing teaches yet are only the two listed as questions (Foxfire Lure, Featherweight)",
-   "pass": true,
-   "info": [
-    "featherweight",
-    "foxfireLure"
-   ]
-  },
-  {
    "name": "every find names gear or a piece the rules have, at a spot the land has",
    "pass": true,
    "info": []
@@ -499,13 +470,10 @@
    "info": {
     "before": {
      "io": [
-      "starbolt",
-      "moonwell",
-      "brambleCradle",
       "crescentBlades",
+      "thornwake",
       "lunarMend",
-      "silverleafSalve",
-      "undertow",
+      "brambleCradle",
       "lanternSight",
       "moonstep",
       "reedbreath",
@@ -513,9 +481,8 @@
      ],
      "kore": [
       "jestSparks",
-      "mirage",
       "galeKnot",
-      "undertow",
+      "mirage",
       "lanternSight",
       "moonstep",
       "reedbreath",
@@ -525,13 +492,10 @@
     },
     "after": {
      "io": [
-      "starbolt",
-      "moonwell",
-      "brambleCradle",
       "crescentBlades",
+      "thornwake",
       "lunarMend",
-      "silverleafSalve",
-      "undertow",
+      "brambleCradle",
       "featherfoot",
       "lanternSight",
       "moonstep",
@@ -540,9 +504,8 @@
      ],
      "kore": [
       "jestSparks",
-      "mirage",
       "galeKnot",
-      "undertow",
+      "mirage",
       "featherfoot",
       "lanternSight",
       "moonstep",

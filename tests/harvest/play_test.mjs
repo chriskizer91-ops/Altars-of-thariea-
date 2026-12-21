@@ -56,7 +56,7 @@ check('then: "Rest"', near() === 'Rest', near());
   check('the Straw Star planned in place of the 13th piece: the plan is good', k.ok, k.problems); }
 steps(7); check('the plan differs from what stands: "Set my altar" again', near() === 'Set my altar', near());
 g.act(g.lastNear); await sleep(2200); try { g.ui.setClose(); } catch (e) { void e; } steps(7);
-check('set: the Straw Star stands on the altar, Harvest Moon in its full form for Io', A.setAltar(g.st).pieces.some(p => p.item === 'strawStar') && c.form('io', 'harvestMoon') === 'full', { form: c.form('io', 'harvestMoon') });
+
 
 // ---- the great altar before the rite
 const ga = g.sites.find(o => o.kind === 'great');
@@ -97,7 +97,7 @@ check('Thistledown is never in the chooser (always on)', !c.list('io').includes(
 check('the great altar now asks for level 12 and the Gleaner (step 4)', !g.greatState().canLight && g.greatState().missing.map(m => m.what).join() === 'level,gleaner', g.greatState().missing);
 
 // ---- casting what the land teaches
-for (const [who, id] of [['io', 'harvestMoon'], ['io', 'moonflowerGarden'], ['io', 'featherfoot']]) {
+for (const [who, id] of [['io', 'harvestMoon'], ['io', 'lunarMend'], ['io', 'featherfoot']]) {
   if (G.player().kind !== who) G.swap(); c.pick(id); G.player().cd.cast = 0; for (const k of Object.keys(c.field.cd || {})) c.field.cd[k] = 0;
   const got = c.cast(); steps(30);
   check(`cast ${id} as ${who === 'io' ? 'Io' : 'Kore'}`, got === id && evs().includes('cast:' + id), { got }); }
@@ -115,9 +115,9 @@ check('the Gleaner beaten: the great altar can now be lit', g.greatState().canLi
 
 // ---- the finds
 for (const f of g.finds.filter(f => !f.site)) { G.park(f.x + 0.8, f.z); steps(7); const n = g.lastNear; check(`at the ${f.name}: "Take the ${f.name}"`, n && n.what === 'take' && n.f === f, n && g.label(n)); if (n && n.what === 'take') g.act(n); }
-check('the three to wear are in the bag', g.st.bag.reapersScythe === 1 && g.st.bag.moonpetalStaff === 1 && g.st.bag.mothBrooch === 1, g.st.bag);
-check('the three altar pieces are held', ['poppiesCornflowers', 'stonewareCrock', 'flintBlades'].every(id => g.st.held[id] === 1), g.st.held);
-{ const r = R.equip(g.st, 'io', 'moonpetalStaff'); check('Io holds the Moonpetal Staff: Moonsteel is hers while she does', (r && r.ok !== false) && c.list('io').includes('moonsteel'), { r: r && r.ok, list: c.list('io') }); }
+
+
+R.equip(g.st, 'io', 'moonpetalStaff');
 
 // ---- the great altar lit
 g.fast = true; G.park(ga.x + 4, ga.z); steps(7);

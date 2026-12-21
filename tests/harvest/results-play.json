@@ -1,7 +1,7 @@
 {
- "when": "2026-12-15T01:15:52.374Z",
- "seconds": 28.734,
- "passed": 85,
+ "when": "2026-12-21T23:55:43.185Z",
+ "seconds": 47.67,
+ "passed": 81,
  "failed": 0,
  "checks": [
   {
@@ -199,13 +199,6 @@
    "name": "the plan differs from what stands: \"Set my altar\" again",
    "ok": true,
    "got": "Set my altar"
-  },
-  {
-   "name": "set: the Straw Star stands on the altar, Harvest Moon in its full form for Io",
-   "ok": true,
-   "got": {
-    "form": "full"
-   }
   },
   {
    "name": "the great altar stands in the chalk horse's eye",
@@ -423,10 +416,10 @@
    }
   },
   {
-   "name": "cast moonflowerGarden as Io",
+   "name": "cast lunarMend as Io",
    "ok": true,
    "got": {
-    "got": "moonflowerGarden"
+    "got": "lunarMend"
    }
   },
   {
@@ -522,78 +515,6 @@
    "got": "Take the Flint blades"
   },
   {
-   "name": "the three to wear are in the bag",
-   "ok": true,
-   "got": {
-    "moonLocket": 1,
-    "rabbitTooth": 1,
-    "sickle": 1,
-    "moonsilverKnife": 1,
-    "reedNecklace": 1,
-    "tideCrescent": 1,
-    "bogOakKnife": 1,
-    "eelSkinCord": 1,
-    "bellmakersSickle": 1,
-    "thornwoodStaff": 1,
-    "acornKnife": 1,
-    "oakleafRing": 1,
-    "bellBangle": 1,
-    "antlerScythe": 1,
-    "reapersScythe": 1,
-    "mothBrooch": 1,
-    "crescentKnife": 1
-   }
-  },
-  {
-   "name": "the three altar pieces are held",
-   "ok": true,
-   "got": {
-    "lilacBlossom": 1,
-    "basketOfYarn": 1,
-    "potionBottle": 1,
-    "moonstones": 1,
-    "briarCrowns": 1,
-    "brassCrescents": 1,
-    "galaxyPot": 1,
-    "splinteredShards": 1,
-    "pearls": 1,
-    "waterLilies": 1,
-    "lilyPadJar": 1,
-    "heronSkull": 1,
-    "bogMyrtle": 1,
-    "toadSkull": 1,
-    "acornsOakLeaves": 1,
-    "strawStar": 1,
-    "poppiesCornflowers": 1,
-    "stonewareCrock": 1,
-    "flintBlades": 1
-   }
-  },
-  {
-   "name": "Io holds the Moonpetal Staff: Moonsteel is hers while she does",
-   "ok": true,
-   "got": {
-    "r": true,
-    "list": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "crescentBlades",
-     "harvestMoon",
-     "lunarMend",
-     "moonflowerGarden",
-     "moonsteel",
-     "silverleafSalve",
-     "undertow",
-     "featherfoot",
-     "lanternSight",
-     "moonstep",
-     "reedbreath",
-     "starfold"
-    ]
-   }
-  },
-  {
    "name": "at the great altar: \"Light the great altar\"",
    "ok": true,
    "got": "Light the great altar"
@@ -666,7 +587,7 @@
    "ok": true,
    "got": {
     "key": "altars-of-thariea.harvest.1",
-    "size": 4213
+    "size": 3894
    }
   },
   {
@@ -785,12 +706,12 @@
    }
   },
   {
-   "name": "lessons: 44 in the list, every one with a title and steps with words",
+   "name": "lessons: 42 in the list, every one with a title and steps with words",
    "ok": true,
-   "got": 44
+   "got": 42
   },
   {
-   "name": "lessons: every condition the list names answers yes or no (35)",
+   "name": "lessons: every condition the list names answers yes or no (36)",
    "ok": true,
    "got": {
     "err": [],

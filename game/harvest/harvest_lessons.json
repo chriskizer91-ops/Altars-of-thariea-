@@ -71,7 +71,7 @@
    "_words": "step 0 is new (the Straw Star gives Harvest Moon its full form: harvest_tables.json, a PROPOSAL); steps 1, 2, 4, 5, 6 are Home Isle's (the basket lesson); step 3 is Mirrormere's Pearls sentence with the Straw Star in it",
    "steps": [
     {
-     "say": "The camp altar gave you the Straw Star: on your altar it brings Io's Harvest Moon to its full form.",
+     "say": "The camp altar gave you the Straw Star: on your altar it teaches Io a new spell, Harvest Moon.",
      "done": "ok|st:strawPlanned|st:strawSet"
     },
     {
@@ -230,37 +230,22 @@
    "_words": "new; Coven of the Moon Faire's own Harvest Moon ('for Kore's next three moves')",
    "steps": [
     {
-     "say": "Harvest Moon is Io's: tap Cast, and a low gold moon rises while sheaves of light circle Kore (two in its first form, three in full).",
+     "say": "Harvest Moon is Io's: tap Cast, and a low gold moon rises. Kore's next 3 blows hit half again as hard.",
      "point": "#bCast",
      "done": "ev:cast:harvestMoon"
     }
    ]
   },
   {
-   "id": "harvest:poppySleep",
-   "title": "Poppy Sleep",
-   "trigger": "ev:pick:poppySleep",
-   "oldSave": "cast:poppySleep",
-   "_words": "new; taught by the poppies and cornflowers (harvest_tables.json, a PROPOSAL); its sleep on beasts comes with step 4",
-   "steps": [
-    {
-     "say": "Poppy Sleep is Io's while the poppies and cornflowers stand on your altar: tap Cast, and red petals drift down where it lands.",
-     "point": "#bCast",
-     "done": "ev:cast:poppySleep"
-    }
-   ]
-  },
-  {
    "id": "harvest:garden",
    "title": "Moonflower Garden",
-   "trigger": "ev:pick:moonflowerGarden",
-   "oldSave": "cast:moonflowerGarden",
-   "_words": "new; Coven of the Moon Faire's Moonflower Garden ('a bigger heal for both'); the poppies and cornflowers give its full form (a PROPOSAL)",
+   "trigger": "st:gardenGrown",
+   "oldSave": "cast:lunarMend",
+   "_words": "Dec 21: Moonflower Garden is Lunar Mend at its strongest",
    "steps": [
     {
-     "say": "Moonflower Garden heals both witches: tap Cast, and pale flowers open at their feet. With the poppies and cornflowers on your altar it is in its full form.",
-     "point": "#bCast",
-     "done": "ev:cast:moonflowerGarden"
+     "say": "With the poppies and cornflowers on your altar, Lunar Mend has grown into Moonflower Garden: the biggest heal, and pale flowers open at their feet.",
+     "done": "ok|ev:cast:lunarMend"
     }
    ]
   },
@@ -275,19 +260,6 @@
   },
   {
    "from": "hurt"
-  },
-  {
-   "id": "harvest:poppyCalm",
-   "title": "Poppy Sleep on an animal",
-   "trigger": "ev:poppyCalm",
-   "oldSave": "st:greatLit",
-   "_words": "new (step 4): Poppy Sleep's own text ('Small beasts fall asleep and wake calm'), A PROPOSAL",
-   "steps": [
-    {
-     "say": "Poppy Sleep: a small animal, a crow or a swarm of mice, falls asleep and wakes calm at once. On the Chalk Mare it is only a bolt.",
-     "done": "ok"
-    }
-   ]
   },
   {
    "id": "harvest:mare",

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:09:29.926Z",
+ "when": "2026-12-21T23:30:01.591Z",
  "gotIt": [
   "bog:barStop:0",
   "bog:mire:0",
@@ -359,69 +359,69 @@
    "what": "done"
   },
   {
-   "t": 222.4,
+   "t": 222.2,
    "id": "bog:greatLit",
    "what": "start",
    "step": 0
   },
   {
-   "t": 222.4,
+   "t": 222.2,
    "id": "bog:greatLit",
    "what": "show",
    "step": 0,
    "words": "Your altar has grown to 10 places and 8 candles."
   },
   {
-   "t": 224,
+   "t": 223.8,
    "id": "bog:greatLit",
    "what": "step",
    "step": 1
   },
   {
-   "t": 224,
+   "t": 223.8,
    "id": "bog:greatLit",
    "what": "show",
    "step": 1,
    "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
   },
   {
-   "t": 225.5,
+   "t": 225.3,
    "id": "bog:greatLit",
    "what": "step",
    "step": 2
   },
   {
-   "t": 225.5,
+   "t": 225.3,
    "id": "bog:greatLit",
    "what": "done"
   },
   {
-   "t": 227.6,
+   "t": 227.4,
    "id": "bog:wayOut",
    "what": "start",
    "step": 0
   },
   {
-   "t": 227.6,
+   "t": 227.4,
    "id": "bog:wayOut",
    "what": "show",
    "step": 0,
    "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
   },
   {
-   "t": 229.2,
+   "t": 229,
    "id": "bog:wayOut",
    "what": "step",
    "step": 1
   },
   {
-   "t": 229.2,
+   "t": 229,
    "id": "bog:wayOut",
    "what": "done"
   }
  ],
- "frames": 7494,
- "seconds": 249.8,
+ "frames": 7488,
+ "seconds": 249.6,
  "summary": {
   "level": 8,
   "xp": 820,
@@ -537,43 +537,34 @@
   },
   "learned": {
    "io": [
-    "lunarMend",
+    "lunarMend2",
     "evergreen",
-    "longReach",
     "lanternSight",
     "starfold",
     "eagerHands",
     "moonstep",
-    "brambleCradle",
-    "moonTithe",
-    "hearthheart",
+    "brambleCradle2",
     "reedbreath",
-    "crescentBlades",
-    "undertow",
+    "crescentBlades2",
     "featherfoot"
    ],
    "kore": [
-    "galeKnot",
     "threadbridge",
     "evergreen",
-    "longReach",
     "lanternSight",
     "starfold",
     "thornWaltz",
     "moonstep",
-    "moonTithe",
-    "hearthheart",
     "lastLaugh",
     "reedbreath",
-    "undertow",
     "featherfoot"
    ]
   },
   "teaching": {
    "io": [
     {
-     "id": "brambleCradle",
-     "name": "Bramble Cradle",
+     "id": "brambleCradle2",
+     "name": "Bramble Cradle: full thorns",
      "have": 50,
      "need": 50,
      "learned": true,
@@ -588,22 +579,6 @@
      "from": "worn"
     },
     {
-     "id": "moonTithe",
-     "name": "Moon's Tithe",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "hearthheart",
-     "name": "Hearthheart",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
      "id": "evergreen",
      "name": "Evergreen",
      "have": 100,
@@ -612,32 +587,16 @@
      "from": "altar"
     },
     {
-     "id": "longReach",
-     "name": "Long Reach",
-     "have": 30,
-     "need": 30,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "lunarMend",
-     "name": "Lunar Mend",
+     "id": "lunarMend2",
+     "name": "Lunar Mend: full moon",
      "have": 40,
      "need": 40,
      "learned": true,
      "from": "altar"
     },
     {
-     "id": "crescentBlades",
-     "name": "Crescent Blades",
-     "have": 70,
-     "need": 70,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "undertow",
-     "name": "Undertow",
+     "id": "crescentBlades2",
+     "name": "Crescent Blades: five blades",
      "have": 70,
      "need": 70,
      "learned": true,
@@ -647,27 +606,11 @@
    "kore": [
     {
      "id": "thornWaltz",
-     "name": "Thorn Waltz",
+     "name": "Blade: Thorn Waltz",
      "have": 70,
      "need": 70,
      "learned": true,
      "from": "worn"
-    },
-    {
-     "id": "moonTithe",
-     "name": "Moon's Tithe",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "hearthheart",
-     "name": "Hearthheart",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
     },
     {
      "id": "evergreen",
@@ -678,26 +621,10 @@
      "from": "altar"
     },
     {
-     "id": "longReach",
-     "name": "Long Reach",
-     "have": 30,
-     "need": 30,
-     "learned": true,
-     "from": "altar"
-    },
-    {
      "id": "lastLaugh",
      "name": "Last Laugh",
      "have": 70,
      "need": 70,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "undertow",
-     "name": "Undertow",
-     "have": 60,
-     "need": 60,
      "learned": true,
      "from": "altar"
     }
@@ -729,12 +656,6 @@
   },
   "passives": {
    "io": [],
-   "kore": []
-  },
-  "firstForms": {
-   "io": [
-    "silverleafSalve"
-   ],
    "kore": []
   },
   "found": [
@@ -891,10 +812,8 @@
   "The fen has been dark a hundred years. Follow the lamps.",
   "Your altar came with you. Raise a camp altar to set it here: one sleeps in the ground near the landing.",
   "The camp altar rises. On it: Bog myrtle. +15 XP",
-  "Kore has learned Undertow for good.",
   "The camp altar rises. +15 XP",
-  "Io has learned Crescent Blades for good.",
-  "Io has learned Undertow for good.",
+  "Io has learned Crescent Blades: five blades for good.",
   "Pearls: learned. Keep it on your altar for its strength, or make room.",
   "You carry Reedbreath from Mirrormere.",
   "The dark heart of the fen: a low island of black peat, and on it, dark, the great altar. +20 XP",
@@ -930,8 +849,6 @@
   "A dead lamp on a rotten pole. Its flame is cold, and it leans away from you, toward the middle of the fen."
  ],
  "events": [
-  "learned",
-  "learned",
   "learned",
   "heart",
   "level",
@@ -1386,63 +1303,63 @@
       "what": "done"
      },
      {
-      "t": 222.4,
+      "t": 222.2,
       "id": "bog:greatLit",
       "what": "start",
       "step": 0
      },
      {
-      "t": 222.4,
+      "t": 222.2,
       "id": "bog:greatLit",
       "what": "show",
       "step": 0,
       "words": "Your altar has grown to 10 places and 8 candles."
      },
      {
-      "t": 224,
+      "t": 223.8,
       "id": "bog:greatLit",
       "what": "step",
       "step": 1
      },
      {
-      "t": 224,
+      "t": 223.8,
       "id": "bog:greatLit",
       "what": "show",
       "step": 1,
       "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
      },
      {
-      "t": 225.5,
+      "t": 225.3,
       "id": "bog:greatLit",
       "what": "step",
       "step": 2
      },
      {
-      "t": 225.5,
+      "t": 225.3,
       "id": "bog:greatLit",
       "what": "done"
      },
      {
-      "t": 227.6,
+      "t": 227.4,
       "id": "bog:wayOut",
       "what": "start",
       "step": 0
      },
      {
-      "t": 227.6,
+      "t": 227.4,
       "id": "bog:wayOut",
       "what": "show",
       "step": 0,
       "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
      },
      {
-      "t": 229.2,
+      "t": 229,
       "id": "bog:wayOut",
       "what": "step",
       "step": 1
      },
      {
-      "t": 229.2,
+      "t": 229,
       "id": "bog:wayOut",
       "what": "done"
      }

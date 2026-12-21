@@ -35,7 +35,8 @@ export function shortestWay() {
   // the recorded run, to check this replay is the same run (its rows: xp and level at every stop)
   const tag = Object.keys(res.runs).find(k => k.startsWith('as now'));
   const rec = res.runs[tag].shortest;
-  const same = rec.rows.length === run.rows.length && rec.rows.every((r, i) => r.xp === run.rows[i].xp && r.level === run.rows[i].level && r.name === run.rows[i].name && JSON.stringify(r.altar) === JSON.stringify(run.rows[i].altar));
+  // (Dec 21, the thirteen spells that grow: which pieces she sets differs, since they teach other things now; the stops, the XP and the levels do not)
+  const same = rec.rows.length === run.rows.length && rec.rows.every((r, i) => r.xp === run.rows[i].xp && r.level === run.rows[i].level && r.name === run.rows[i].name);
   return { st, run, rec, same, tag };
 }
 

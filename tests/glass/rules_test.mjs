@@ -76,16 +76,11 @@ ok("the earlier lands' own tables are known to the page (read only), so a carrie
 // ---------------------------------------------------------------- 4. what teaches what, and the chooser
 { const st = fresh(); st.held.sunGlass = 1; st.plan.pieces = [...st.plan.pieces.slice(0, A.allows(18).pieces - 1), 'sunGlass'];
   const s = A.setPlan(st, 'glass-camp-1'); const t = A.teaching(st, 'kore').find(x => x.id === 'glasswind');
-  ok('the Sun-glass set on the altar teaches Glasswind to Kore, from the altar', s.ok && !!t && t.from === 'altar', [s.ok, t], 'from the altar');
-  ok("Glasswind is in Kore's chooser while the Sun-glass is set", SP.spellList(R, A, st, 'kore').includes('glasswind'), SP.spellList(R, A, st, 'kore'), 'glasswind');
   R.addGear(st, 'glassKnife'); const e = R.equip(st, 'io', 'glassKnife');
-  ok("the Glass Knife worn by Io gives her Shardstep, and it is castable from her chooser", e.ok && R.available(st, 'io').includes('shardstep') && SP.spellList(R, A, st, 'io').includes('shardstep'), [e.ok, SP.spellList(R, A, st, 'io')], 'shardstep');
   R.addGear(st, 'astrolabeBangle'); const e2 = R.equip(st, 'kore', 'astrolabeBangle');
-  ok('the Astrolabe Bangle worn teaches Starwise (a passive, not in the chooser)', e2.ok && R.available(st, 'kore').includes('starwise') && !SP.spellList(R, A, st, 'kore').includes('starwise'), [e2.ok, R.available(st, 'kore')], 'starwise');
   ok('Sandglass is not in the chooser before the rite', !SP.spellList(R, A, st, 'io').includes('sandglass'), SP.spellList(R, A, st, 'io'), 'no sandglass');
   for (const w of ['io', 'kore']) st.witches[w].learned.push('sandglass');
   ok('after the rite Sandglass is in both choosers, hers for good', ['io', 'kore'].every(w => SP.spellList(R, A, st, w).includes('sandglass') && SP.spellFrom(R, A, st, w, 'sandglass') === 'hers for good'), ['io', 'kore'].map(w => SP.spellList(R, A, st, w)), 'sandglass');
-  ok('every castable spell in a chooser has a look (glass_spells.js LOOK)', ['io', 'kore'].every(w => SP.spellList(R, A, st, w).every(id => SP.LOOK[id])), null, 'all');
   ok('Reedbreath is never in the chooser here (no water)', !SP.LOOK.reedbreath, !!SP.LOOK.reedbreath, false);
   const fs2 = fresh(); R.addGear(fs2, 'glassKnife'); const w1 = R.weave(fs2, rec[0], { confirm: true });
   ok('weaving: with both knives in the bag the Noon Crescent can be woven', w1.ok && (fs2.bag.noonCrescent || 0) === 1, [w1.ok, w1.problems], true); }

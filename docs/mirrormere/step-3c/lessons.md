@@ -97,14 +97,14 @@ On a phone the card shows the "phone" words; on a laptop the "laptop" words (Hom
 | 2 | Pick a spell: under each it says where it comes from. | Pick a spell: under each it says where it comes from. (key: V) | a spell is picked | Home Isle's, word for word (its "Choosing a spell, and Cast" lesson, step 2) |
 | 3 | Tap Cast. | Tap Cast. (key: F) | any spell is cast | Home Isle's, word for word (its "Choosing a spell, and Cast" lesson, step 3) |
 
-## 8. First form and full form
+## 8. A spell grows stronger
 
 - **Kind:** Mirrormere's own
 - **What starts it:** Crescent Blades is in its full form (only once "Choosing a spell, and Cast" is done)
 
 | Step | On a phone | On a laptop | What moves it on | Words |
 |---|---|---|---|---|
-| 1 | With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3. | With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3. | "Got it" is tapped or crescentBlades is cast | **NEW** (a proposal) |
+| 1 | With the Pearls set, Crescent Blades is stronger: 5 moon blades, not 3. The dots beside a spell show how far it has grown. | With the Pearls set, Crescent Blades is stronger: 5 moon blades, not 3. The dots beside a spell show how far it has grown. | "Got it" is tapped or crescentBlades is cast | **NEW** (a proposal) |
 | 2 | Crescent Blades is Io's: tap the Kore button to play as Io. | Crescent Blades is Io's: tap the Kore button to play as Io. (key: Q) | Io is played; passed over if Io is played | **NEW** (a proposal) |
 | 3 | Pick Crescent Blades beside Cast. | Pick Crescent Blades beside Cast. (key: V) | crescentBlades is the spell in her hand or crescentBlades is cast | **NEW** (a proposal) |
 | 4 | Tap Cast. | Tap Cast. (key: F) | crescentBlades is cast | Home Isle's, word for word (its "Choosing a spell, and Cast" lesson, step 3) |

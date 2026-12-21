@@ -80,7 +80,7 @@ export class IsleLessons {
       case 'anyShrineKindled': return P.marks.altars.some(a => a.kindled);
       case 'twoSpells': return C.list(w.kind).length >= 2;
       case 'shrineAhead': return !!this.shrineAhead();
-      case 'boltInHand': return ['starbolt', 'jestSparks'].includes(C.current());
+      case 'boltInHand': return ['crescentBlades', 'jestSparks'].includes(C.current());
       case 'canRest': return G.ui.promptLabel === 'Rest';
       case 'passiveListed': return G.ui.gear.isOpen() && !!document.querySelector('#gearView .gr-sw');
       case 'weaveShown': return G.ui.gear.isOpen() && !!document.querySelector('#gearView [data-act="toWeave"]');

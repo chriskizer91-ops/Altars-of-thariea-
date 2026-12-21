@@ -66,29 +66,22 @@
   },
   "hersForGood": {
    "io": [
-    "Lunar Mend",
+    "Lunar Mend: full moon",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
     "Eager Hands",
     "Moonstep",
-    "Bramble Cradle",
-    "Moon's Tithe",
-    "Hearthheart",
+    "Bramble Cradle: full thorns",
     "Reedbreath"
    ],
    "kore": [
-    "Gale Knot",
     "Threadbridge",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
-    "Thorn Waltz",
+    "Blade: Thorn Waltz",
     "Moonstep",
-    "Moon's Tithe",
-    "Hearthheart",
     "Last Laugh",
     "Reedbreath"
    ]
@@ -310,20 +303,16 @@
      "necklace": null
     },
     "progress": {
-     "crescentBlades": 50,
-     "undertow": 50
+     "crescentBlades2": 50
     },
     "learned": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart",
+     "brambleCradle2",
      "reedbreath"
     ],
     "passives": [],
@@ -345,20 +334,14 @@
      "charm": null,
      "necklace": null
     },
-    "progress": {
-     "undertow": 50
-    },
+    "progress": {},
     "learned": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
      "moonstep",
-     "moonTithe",
-     "hearthheart",
      "lastLaugh",
      "reedbreath"
     ],
@@ -405,6 +388,7 @@
      "item": "dripCandles"
     }
    ]
-  }
+  },
+  "spells": 13
  }
 }

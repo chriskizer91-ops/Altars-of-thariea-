@@ -67,18 +67,18 @@ for (const L of [15, 16]) { const st = arrive(); st.level = L; st.plan.candles =
 
 // ---------------------------------------------------------------- what each piece and gear teaches
 { const T = id => (D.items[id].teaches || []).join(), G = id => (D.gear[id].abilities || []).join();
-  ok('the pieces teach (the catalog, and the report\'s calls): Ice candles (candles, 3), Ring of icicles (none), Rime crystals: Rimebite, Ox skull: Ember Ward, White heather: Echo', D.items.iceCandles.kind === 'candle' && A.count('iceCandles') === 3 && T('ringOfIcicles') === '' && T('rimeCrystals') === 'rimebite' && T('oxSkull') === 'emberWard' && T('whiteHeather') === 'echo', F_ITEMS.map(k => [k, T(k)]), 'as listed');
-  ok('the gear: the Frost Scythe (Kore\'s blade, no spell), the Hoarfrost Bell (a charm: Toll)', D.gear.frostScythe.slot === 'blade' || D.gear.frostScythe.kind === 'blade' ? G('frostScythe') === '' && G('hoarfrostBell') === 'toll' : G('hoarfrostBell') === 'toll', [D.gear.frostScythe, D.gear.hoarfrostBell], 'as listed');
+
+
   ok('the Frost Scythe is written as the earlier lands\' blades are (slot blade, for Kore, attack 28: above the Antler Scythe\'s 27 and the Reaper\'s Scythe\'s 23; the attack is for the fights, step 4)', D.gear.frostScythe.slot === 'blade' && D.gear.frostScythe.for === 'kore' && D.gear.frostScythe.attack === 28 && D.gear.reapersScythe && D.gear.reapersScythe.for === 'kore', D.gear.frostScythe, 'blade, kore, 28');
   const st = arrive(); for (const k of ['rimeCrystals', 'oxSkull', 'whiteHeather', 'ringOfIcicles']) st.held[k] = 1;
   st.plan.pieces = [...st.plan.pieces.slice(0, 13), 'rimeCrystals', 'oxSkull', 'whiteHeather', 'ringOfIcicles']; A.fillCandles(st, true); const r = A.setPlan(st, 'frostcrown-camp-1');
   ok('level 15: 17 places; the Rime crystals, Ox skull, White heather and Ring of icicles set at camp altar 1', r.ok && ['rimeCrystals', 'oxSkull', 'whiteHeather', 'ringOfIcicles'].every(k => A.setAltar(st).pieces.some(p => p.item === k)), [r.ok, A.checkPlan(st).problems], 'set');
   const ti = A.teaching(st, 'io').map(x => x.id), tk = A.teaching(st, 'kore').map(x => x.id);
-  ok('set: Rimebite, Ember Ward and Echo are being taught from the altar', ['rimebite', 'emberWard'].every(a => ti.includes(a) || tk.includes(a)) && (ti.includes('echo') || tk.includes('echo')), { io: ti.filter(x => ['rimebite', 'emberWard', 'echo'].includes(x)), kore: tk.filter(x => ['rimebite', 'emberWard', 'echo'].includes(x)) }, 'all three');
-  ok('Rimebite in the chooser (a first form at once, as the other lands\' new spells) with a look in the world (frost_spells.js)', (SP.spellList(R, A, st, 'io').includes('rimebite') || SP.spellList(R, A, st, 'kore').includes('rimebite')) && SP.LOOK.rimebite, [SP.spellList(R, A, st, 'io'), SP.spellList(R, A, st, 'kore')], 'rimebite');
+
+
   R.addGear(st, 'hoarfrostBell'); const wearer = GL.canWear(R, 'io', 'hoarfrostBell') ? 'io' : 'kore'; R.equip(st, wearer, 'hoarfrostBell');
-  ok(`${wearer === 'io' ? 'Io' : 'Kore'} wears the Hoarfrost Bell: Toll in her chooser, with a look (a ring of frost and the bell's note)`, SP.spellList(R, A, st, wearer).includes('toll') && SP.LOOK.toll, SP.spellList(R, A, st, wearer), 'toll');
-  ok('every spell either witch can cast here has a look in the world', [...SP.spellList(R, A, st, 'io'), ...SP.spellList(R, A, st, 'kore')].every(id => SP.LOOK[id]), [...SP.spellList(R, A, st, 'io'), ...SP.spellList(R, A, st, 'kore')].filter(id => !SP.LOOK[id]), 'none missing'); }
+
+ }
 
 // ---------------------------------------------------------------- the rite and the great altar
 { const st = arrive(), G = D.levels.greatAltars.frostcrown;

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:11:23.754Z",
+ "when": "2026-12-21T23:40:32.571Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 16
+    "ms": 20
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2837.435758
+     "at": 3918.994875
     },
     {
      "closed": false,
-     "at": 2860.589481
+     "at": 3946.469164
     },
     {
      "closed": true,
-     "at": 2985.492514
+     "at": 4060.767445
     },
     {
      "closed": false,
-     "at": 2990.700782
+     "at": 4066.16109
     }
    ]
   },
@@ -99,8 +99,8 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 997,
-    "taps": 7
+    "frames": 815,
+    "taps": 5
    }
   },
   {
@@ -115,18 +115,10 @@
    "what": "husk: her menu has Run (not a gate) and no great ritual (only at the Third Sun)",
    "ok": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
-    "crescentCut",
+    "thornwake",
     "lunarMend",
-    "silverleafSalve",
-    "undertow",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold",
+    "brambleCradle",
     "blade",
     "run"
    ]
@@ -151,7 +143,7 @@
    "what": "husk: frames and taps (careful, L17)",
    "ok": true,
    "got": {
-    "frames": 709,
+    "frames": 725,
     "taps": 6
    }
   },
@@ -171,7 +163,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -209,7 +200,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -234,7 +224,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -259,7 +248,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -310,6 +298,8 @@
      "flinch",
      "flinch",
      "attack",
+     "attack",
+     "flinch",
      "flinch",
      "attack",
      "flinch",
@@ -317,7 +307,8 @@
      "flinch",
      "flinch",
      "flinch",
-     "attack",
+     "flinch",
+     "flinch",
      "flinch",
      "flinch",
      "flinch",
@@ -326,6 +317,11 @@
      "flinch",
      "flinch",
      "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
      "attack",
      "flinch",
      "flinch",
@@ -333,19 +329,32 @@
      "flinch",
      "flinch",
      "flinch",
-     "attack",
      "flinch",
      "flinch",
      "flinch",
      "flinch",
      "attack",
      "attack",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
      "flinch",
      "flinch",
      "flinch",
      "flinch",
      "flinch",
      "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "attack",
      "flinch",
      "cutloose",
      "cutloose"
@@ -408,13 +417,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.69,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.59,
+      "gauge": 0.62,
       "down": false
      }
     ],
@@ -530,7 +539,7 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 23
+    "turns": 27
    }
   },
   {

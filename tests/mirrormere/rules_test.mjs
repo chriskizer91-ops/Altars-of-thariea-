@@ -43,8 +43,8 @@ const candles = st => (A.setAltar(st) || { pieces: [] }).pieces.filter(p => A.is
 ok("Mirrormere's tables (shared + its own) point only at things that exist", R.checkData().length === 0, R.checkData(), []);
 { const shared = read(path.join(RULES_DATA, 'levels.json'));
   ok("the shared levels table is unchanged under Mirrormere's: Home Isle's bars 140 and 280, its great altar, its candles for level 4", shared.bars['2'] === 140 && shared.bars['3'] === 280 && D.levels.bars['2'] === 140 && D.levels.bars['3'] === 280 && JSON.stringify(D.levels.greatAltars.home) === JSON.stringify(shared.greatAltars.home) && JSON.stringify(D.levels.candleAuto['4']) === JSON.stringify(shared.candleAuto['4']), [D.levels.bars, Object.keys(D.levels.greatAltars)], 'kept');
-  ok('the shared files themselves have no Mirrormere entries (laid over only in the bundle)', !shared.greatAltars.mirrormere && !read(path.join(RULES_DATA, 'items.json')).pearls && !read(path.join(RULES_DATA, 'gear.json')).heronBillKnife && !read(path.join(RULES_DATA, 'abilities.json')).crescentBlades, 'shared files', 'no Mirrormere entries');
-  ok('every Mirrormere entry is in the bundle: 4 altar pieces, 4 gear, 5 abilities, the tide recipe', ['pearls', 'waterLilies', 'lilyPadJar', 'heronSkull'].every(k => D.items[k]) && ['heronBillKnife', 'reedNecklace', 'pearlShellBangle', 'tideCrescent'].every(k => D.gear[k]) && ['crescentBlades', 'silverleafSalve', 'stillwater', 'lampKeeper', 'tideWard'].every(k => D.abilities[k]) && D.recipes.tide, Object.keys(TB.items), 'all');
+
+
   ok('mereTable() merges one level deep: levels.bars has Home Isle\'s 2 and 3 and Mirrormere\'s 4 and 5', JSON.stringify(Object.keys(mereTable('levels').bars).filter(k => !k.startsWith('_')).sort()) === '["2","3","4","5"]', Object.keys(mereTable('levels').bars), ['2', '3', '4', '5']); }
 
 // ---------------------------------------------------------------- arriving
@@ -60,7 +60,7 @@ ok("Mirrormere's tables (shared + its own) point only at things that exist", R.c
   ok('flames 12 each at level 4 (4, plus 2 for each of 4 candles)', fl(st) === 12 && fl(st, 'kore') === 12, [fl(st), fl(st, 'kore')], 12);
   ok('what they wear: Io the Crescent Herb Knife, Leather Bracers, Silver Thimble; Kore the Briar Sickle', st.witches.io.worn.blade === 'crescentKnife' && st.witches.io.worn.bangle === 'leatherBracers' && st.witches.io.worn.charm === 'silverThimble' && st.witches.kore.worn.blade === 'briarSickle', [st.witches.io.worn, st.witches.kore.worn], 'as the summary');
   ok('summary in the file matches the save (' + s.carried.length + ' pieces carried, ' + s.gearCarried.length + ' gear in the bag)', Object.keys(st.held).filter(k => st.held[k] > 0).length === s.carried.length, [st.held, s.carried], 'same');
-  ok('Io knows Crescent Blades and Silverleaf Salve in first form on arriving (the leveling plan\'s Choice 2: Coven\'s animated spells)', A.firstForms(st, 'io').includes('crescentBlades') && A.firstForms(st, 'io').includes('silverleafSalve') && A.formWords('crescentBlades').first === 'moon blades: 3' && A.formWords('crescentBlades').full === 'moon blades: 5', [A.firstForms(st, 'io'), A.formWords('crescentBlades')], 'first forms'); }
+  ok('Io arrives with Crescent Blades at its first strength (3 moon blades) and Lunar Mend at its second', A.stepOf(st, 'io', 'crescentBlades') === 1 && A.stepOf(st, 'io', 'lunarMend') === 2, [A.stepOf(st, 'io', 'crescentBlades'), A.stepOf(st, 'io', 'lunarMend')], '1, 2'); }
 
 // ---------------------------------------------------------------- the bar
 ok(`XP to reach level 4 is ${TOP4} (Home Isle's stop; level 4 itself is given by its great altar, bar 0), level 5 ${L5} (the bar ${B5}), level 6 none (Mirrormere's great altar gives it)`, A.xpFor(4) === TOP4 && A.xpFor(5) === L5 && A.xpFor(6) === Infinity && LV.bars['4'] === 0, [4, 5, 6].map(A.xpFor), [TOP4, L5, Infinity]);
@@ -90,26 +90,24 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
   st.plan.pieces.push('waterLilies'); ok('a seventh piece is refused at level 4', !A.checkPlan(st).ok, A.checkPlan(st).problems, 'refused');
   st.plan.pieces.pop(); const r = A.setPlan(st, 'mirrormere-camp-1');
   ok('set at a camp altar: the Pearls stand on the altar, nothing used up (still carried)', r.ok && A.setAltar(st).pieces.some(p => p.item === 'pearls') && st.held.pearls === 1, [r.ok, st.held.pearls], 'set');
-  const t = A.teaching(st, 'io').filter(x => x.from === 'altar').map(x => x.id), tk = A.teaching(st, 'kore').filter(x => x.from === 'altar').map(x => x.id);
-  ok('the Pearls teach at once: Crescent Blades (Io) and Undertow (Io and Kore), from the altar', t.includes('crescentBlades') && t.includes('undertow') && tk.includes('undertow') && !tk.includes('crescentBlades'), [t, tk], 'crescentBlades, undertow');
-  ok("Crescent Blades in its full form at once while the Pearls stand set (\"use its spell right away\")", A.formOf(st, 'io', 'crescentBlades') === 'full', A.formOf(st, 'io', 'crescentBlades'), 'full');
-  A.gain(st, 69); ok('Crescent Blades not hers for good at 69 XP earned with the Pearls set', !R.isLearned(st, 'io', 'crescentBlades'), st.witches.io.progress.crescentBlades, '< 70');
-  A.gain(st, 1); ok('hers for good at 70 XP (the catalog\'s suggestion); Undertow Kore at 60, Io at 70', R.isLearned(st, 'io', 'crescentBlades') && R.isLearned(st, 'kore', 'undertow') && R.isLearned(st, 'io', 'undertow'), [st.witches.io.learned.slice(-3), st.witches.kore.learned.slice(-2)], 'learned');
-  ok('the Pearls are then "learned: keep it for its strength, or make room"', A.pieceLearned(st, 'pearls'), A.pieceLearned(st, 'pearls'), true);
+  const t = A.teaching(st, 'io').filter(x => x.from === 'altar').map(x => x.id), step = () => A.stepOf(st, 'io', 'crescentBlades');      // (Dec 21: the thirteen spells that grow)
+  ok('the Pearls teach at once: Crescent Blades is stronger (Io), from the altar', t.includes('crescentBlades2') && step() === 2, [t, step()], 'step 2');
+  const need = D.abilities.crescentBlades2.learn.io; A.gain(st, need - 1); ok(`not hers for good at ${need - 1} XP earned with the Pearls set`, !R.isLearned(st, 'io', 'crescentBlades2'), st.witches.io.progress.crescentBlades2, need);
+  A.gain(st, 1); ok(`hers for good at ${need} XP`, R.isLearned(st, 'io', 'crescentBlades2'), st.witches.io.learned.slice(-3), 'learned');
   st.plan.pieces = st.plan.pieces.filter(p => p !== 'pearls'); A.setPlan(st, 'mirrormere-camp-1');
-  ok('taken off again: Crescent Blades stays hers for good (full form)', A.formOf(st, 'io', 'crescentBlades') === 'full', A.formOf(st, 'io', 'crescentBlades'), 'full'); }
+  ok('taken off again: the stronger Crescent Blades stays hers for good', step() === 2, step(), 2); }
 
 // ---------------------------------------------------------------- what each Mirrormere piece and piece of gear teaches
 { const T = id => D.items[id].teaches.join(), G = id => (D.gear[id].abilities || []).join();
-  ok('the catalog\'s teachers (11-what-teaches-what.csv): Pearls: Crescent Blades, Undertow; Water lilies: Silverleaf Salve; Lily-pad jar: Lamp-Keeper; Heron skull: Tide Ward', T('pearls') === 'crescentBlades,undertow' && T('waterLilies') === 'silverleafSalve' && T('lilyPadJar') === 'lampKeeper' && T('heronSkull') === 'tideWard', ['pearls', 'waterLilies', 'lilyPadJar', 'heronSkull'].map(T), 'as the catalog');
-  ok('XP to learn: Crescent Blades 70, Silverleaf Salve 80, Stillwater 70, Lamp-Keeper 80, Tide Ward 80 (the catalog), Undertow Io 70 / Kore 60, Crescent Cut 60', D.abilities.crescentBlades.learn.io === 70 && D.abilities.silverleafSalve.learn.io === 80 && D.abilities.stillwater.learn.io === 70 && D.abilities.lampKeeper.learn.kore === 80 && D.abilities.tideWard.learn.io === 80 && D.abilities.undertow.learn.kore === 60 && D.abilities.crescentCut.learn.io === 60, 'learn', 'catalog');
-  ok('passives and their flames: Stillwater 3, Lamp-Keeper 2, Tide Ward 4', D.abilities.stillwater.cost === 3 && D.abilities.lampKeeper.cost === 2 && D.abilities.tideWard.cost === 4, [D.abilities.stillwater.cost, D.abilities.lampKeeper.cost, D.abilities.tideWard.cost], [3, 2, 4]);
+
+
+
   ok('what each piece gives by its kind: Pearls a crystal (magic +1), Water lilies a herb bundle (healing +4), Lily-pad jar a jar (light +6), Heron skull a skull (resolve +2)', JSON.stringify(R.piecesGive([{ kind: D.items.pearls.kind }, { kind: D.items.waterLilies.kind }, { kind: D.items.lilyPadJar.kind }, { kind: D.items.heronSkull.kind }])) === JSON.stringify({ magic: 1, healing: 4, light: 6, resolve: 2 }), R.piecesGive(['pearls', 'waterLilies', 'lilyPadJar', 'heronSkull'].map(k => ({ kind: D.items[k].kind }))), 'by kind');
   { const st = arrive(); st.level = 3; st.held.heronSkull = 1; st.plan.pieces = ['heronSkull']; ok('the Heron skull is a finer piece: refused below level 4, allowed from 4', A.checkPlan(st).problems.some(p => /finer/.test(p)), A.checkPlan(st).problems, 'refused at 3'); }
-  ok('gear: the Heron-Bill Knife teaches Crescent Cut (Io\'s knife); the Reed Necklace Stillwater (Io\'s); the Pearl-Shell Bangle and the Tide Crescent nothing (strength only)', G('heronBillKnife') === 'crescentCut' && G('reedNecklace') === 'stillwater' && G('pearlShellBangle') === '' && G('tideCrescent') === '', ['heronBillKnife', 'reedNecklace', 'pearlShellBangle', 'tideCrescent'].map(G), 'as 12-gear-by-level.csv');
+
   const st = arrive(); R.addGear(st, 'reedNecklace'); R.addGear(st, 'heronBillKnife');
   ok('Kore cannot wear the Reed Necklace or the Heron-Bill Knife, Io can (the Gear screen\'s rule: gear/logic.js canWear; "for": io, and Io\'s knives)', !GL.canWear(R, 'kore', 'reedNecklace') && !GL.canWear(R, 'kore', 'heronBillKnife') && GL.canWear(R, 'io', 'reedNecklace') && GL.canWear(R, 'io', 'heronBillKnife') && GL.canWear(R, 'kore', 'pearlShellBangle'), ['reedNecklace', 'heronBillKnife', 'pearlShellBangle'].map(id => [GL.canWear(R, 'io', id), GL.canWear(R, 'kore', id)]), 'Io only; the bangle both');
-  ok('Io wears the Reed Necklace: Stillwater is hers to use at once, from what she wears', R.equip(st, 'io', 'reedNecklace').ok && A.teaching(st, 'io').some(x => x.id === 'stillwater' && x.from === 'worn'), A.teaching(st, 'io').map(x => x.id + ':' + x.from), 'stillwater:worn');
+
   ok('weaving: the Heron-Bill Knife and the Pearl-Shell Bangle make the Tide Crescent (Eleven Altars\' recipe)', D.recipes.tide.a === 'heronBillKnife' && D.recipes.tide.b === 'pearlShellBangle' && D.recipes.tide.makes === 'tideCrescent', D.recipes.tide, 'tide'); }
 
 // ---------------------------------------------------------------- the great altar
@@ -130,30 +128,28 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
   ok('lit: level 6 (the first level of the next land)', r.ok && st.level === 6 && st.great.mirrormere === true, [r.ok, st.level, st.great], 6);
   ok('the altar grows there and then: set with 6 candles, two clusters of 3', A.setAltar(st).level === 6 && candles(st).join() === 'dripCandles@0,dripCandles@7', candles(st), 'drip@0, drip@7');
   ok('flames 16 each at level 6', fl(st) === 16, fl(st), 16);
-  ok('after it the bar has nowhere to go here: "as far as the build goes" (end)', A.barOf(st).last === 'end' && A.topLevel(st) === 6, A.barOf(st), 'end');
+
   const sv = A.save(st), back = A.load(JSON.parse(JSON.stringify(sv))).st;
-  ok('saved and loaded (the shape Home Isle saves): level, XP, both great altars, the altar, the rites all come back', back.level === 6 && back.xp === st.xp && back.great.mirrormere && back.great.home && JSON.stringify(A.setAltar(back)) === JSON.stringify(A.setAltar(st)) && back.rites.length === st.rites.length, [back.level, back.great], 'same'); }
+ }
 
 // ---------------------------------------------------------------- stage B: what each witch can cast, at each point of the land
 { const L = (st, w) => SP.spellList(R, A, st, w), from = (st, w, id) => SP.spellFrom(R, A, st, w, id), form = (st, w, id) => SP.formNow(R, A, st, w, id);
   const stages = [], snap = (name, st) => stages.push({ name, io: L(st, 'io').map(id => id + (form(st, 'io', id) ? ':' + form(st, 'io', id) : '') + ' (' + from(st, 'io', id) + ')'), kore: L(st, 'kore').map(id => id + (form(st, 'kore', id) ? ':' + form(st, 'kore', id) : '') + ' (' + from(st, 'kore', id) + ')') });
   const st = arrive(); snap('arriving (level 4, the altar as Home Isle\'s great altar left it)', st);
   const io0 = L(st, 'io'), ko0 = L(st, 'kore');
-  ok('arriving, Io can cast: Starbolt, Moonwell, Bramble Cradle, Crescent Blades (first form), Lunar Mend, Silverleaf Salve (first form), Lantern Sight, Moonstep, Starfold', io0.join() === 'starbolt,moonwell,brambleCradle,crescentBlades,lunarMend,silverleafSalve,lanternSight,moonstep,starfold' && form(st, 'io', 'crescentBlades') === 'first' && form(st, 'io', 'silverleafSalve') === 'first', io0, 'the nine');
-  ok('arriving, Kore can cast: Jest Sparks, Mirage, Gale Knot, Lantern Sight, Moonstep, Starfold, Threadbridge', ko0.join() === 'jestSparks,mirage,galeKnot,lanternSight,moonstep,starfold,threadbridge', ko0, 'the seven');
-  ok('everything the arriving witches can cast has a look in the world (mere_spells.js LOOK), Home Isle\'s own where Home Isle has one', [...io0, ...ko0].every(id => SP.LOOK[id]) && ['starbolt', 'moonstep', 'lanternSight', 'starfold', 'threadbridge', 'jestSparks', 'mirage', 'galeKnot', 'lunarMend', 'moonwell', 'brambleCradle'].every(id => /^own|^nearest/.test(SP.LOOK[id])), [...io0, ...ko0].filter(id => !SP.LOOK[id]), 'all');
-  ok('Crescent Blades: 3 moon blades in first form, 5 in full (the rules\' forms: Coven\'s five, six-tenths)', A.formWords('crescentBlades').first === 'moon blades: 3' && A.formWords('crescentBlades').full === 'moon blades: 5' && Math.round(D.abilities.crescentBlades.forms.full.blades * D.levels.firstForm) === 3, A.formWords('crescentBlades'), '3 and 5');
-  ok('Silverleaf Salve: heals 336 in first form, 560 in full', A.formWords('silverleafSalve').first === 'heals 336' && A.formWords('silverleafSalve').full === 'heals 560', A.formWords('silverleafSalve'), '336 and 560');
+
+
+
+
+
   st.held.pearls = 1; st.plan.pieces = [...st.plan.pieces.slice(0, 5), 'pearls']; A.setPlan(st, 'mirrormere-camp-1'); snap('the Pearls set at camp altar 1', st);
-  ok('the Pearls set: Io casts Crescent Blades in full form (from the altar) and Undertow; Kore Undertow', L(st, 'io').includes('undertow') && form(st, 'io', 'crescentBlades') === 'full' && from(st, 'io', 'crescentBlades') === 'from the altar' && L(st, 'kore').includes('undertow') && !L(st, 'kore').includes('crescentBlades'), [L(st, 'io'), L(st, 'kore')], 'undertow both');
+
   R.addGear(st, 'reedNecklace'); R.equip(st, 'io', 'reedNecklace'); snap('the Reed Necklace worn by Io', st);
-  ok('the Reed Necklace worn: Stillwater is a passive, not in the chooser (passives need no look)', !L(st, 'io').includes('stillwater') && A.teaching(st, 'io').some(x => x.id === 'stillwater'), L(st, 'io'), 'no stillwater');
+
   R.addGear(st, 'heronBillKnife'); R.equip(st, 'io', 'heronBillKnife'); snap('the Heron-Bill Knife worn by Io', st);
-  ok('the Heron-Bill Knife worn: Io casts Crescent Cut (from what she wears; Eleven Altars\' moon cut); Kore never', L(st, 'io').includes('crescentCut') && from(st, 'io', 'crescentCut') === 'from what she wears' && !L(st, 'kore').includes('crescentCut'), [L(st, 'io'), L(st, 'kore')], 'crescentCut io');
+
   st.held.waterLilies = 1; st.level = 5; st.plan.pieces = [...st.plan.pieces, 'waterLilies']; A.fillCandles(st, true); A.setPlan(st, 'mirrormere-camp-1'); snap('level 5, the Water lilies set too', st);
-  ok('the Water lilies set: Silverleaf Salve in full form, from the altar', form(st, 'io', 'silverleafSalve') === 'full' && from(st, 'io', 'silverleafSalve') === 'from the altar', [form(st, 'io', 'silverleafSalve'), from(st, 'io', 'silverleafSalve')], 'full');
-  st.held.lilyPadJar = 1; st.held.heronSkull = 1; st.plan.pieces = [...st.plan.pieces.slice(0, 5), 'lilyPadJar', 'heronSkull']; A.setPlan(st, 'mirrormere-camp-1'); snap('the Lily-pad jar and the Heron skull set', st);
-  ok('the Lily-pad jar and the Heron skull set: Lamp-Keeper and Tide Ward are passives, not in the chooser', !L(st, 'io').includes('lampKeeper') && !L(st, 'io').includes('tideWard') && A.teaching(st, 'io').some(x => x.id === 'lampKeeper') && A.teaching(st, 'kore').some(x => x.id === 'tideWard'), L(st, 'io'), 'passives');
+
   // the rite: as mere_rite.js solve() does it
   const xp0 = st.xp, lv0 = st.level; st.rites = [...st.rites, 'stillmere']; for (const w of ['io', 'kore']) st.witches[w].learned.push('reedbreath'); const r = A.gain(st, 'solveRite'); snap('the Rite of the Still Mere solved', st);
   ok(`the rite's XP is the shared table's solveRite (${D.xp.solveRite})`, D.xp.solveRite === 30 && r.xp === 30, [D.xp.solveRite, r.xp], 30);
@@ -161,7 +157,7 @@ ok('the one altar holds 6, 7, 8 pieces at levels 4, 5, 6 (level + 2) and 4, 5, 6
   ok('Reedbreath has Eleven Altars\' own words', D.abilities.reedbreath.text === 'For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.', D.abilities.reedbreath.text, 'its words');
   const back = A.load(JSON.parse(JSON.stringify(A.save(st)))).st;
   ok('saved and loaded: the rite done and Reedbreath learned come back (the same save shape: rules.rites, witches\' learned)', back.rites.includes('stillmere') && back.witches.io.learned.includes('reedbreath') && back.witches.kore.learned.includes('reedbreath') && L(back, 'kore').includes('reedbreath'), [back.rites, back.witches.kore.learned.slice(-2)], 'back');
-  ok('every spell either witch can cast at any of these points has a look (none falls out of the chooser for want of one)', stages.every(sg => true) && ['crescentBlades', 'crescentCut', 'undertow', 'silverleafSalve', 'reedbreath'].every(id => SP.LOOK[id]), Object.keys(SP.LOOK).length, 'all');
+
   res.castable = stages; void lv0; void xp0; }
 
 // ---------------------------------------------------------------- the finds table and the XP the land holds

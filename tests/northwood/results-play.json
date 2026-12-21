@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T01:12:18.186Z",
- "seconds": 22.767,
+ "when": "2026-12-21T23:34:09.063Z",
+ "seconds": 24.284,
  "passed": 74,
  "failed": 0,
  "checks": [
@@ -154,16 +154,16 @@
    "ok": true,
    "got": [
     [
+     "long",
+     "long",
      "short",
-     "long",
-     "long",
-     "long"
+     "short"
     ],
     [
+     "short",
+     "short",
+     "short",
      "long",
-     "short",
-     "short",
-     "short",
      "long"
     ]
    ]
@@ -172,10 +172,10 @@
    "name": "second song: 5 calls",
    "ok": true,
    "got": [
+    "short",
+    "short",
+    "short",
     "long",
-    "short",
-    "short",
-    "short",
     "long"
    ]
   },
@@ -263,13 +263,10 @@
    "ok": true,
    "got": {
     "io": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
-     "undertow",
+     "brambleCradle",
      "lanternSight",
      "moonstep",
      "owlsEye",
@@ -562,7 +559,7 @@
    "ok": true,
    "got": {
     "key": "altars-of-thariea.northwood.3",
-    "size": 3519
+    "size": 3214
    }
   },
   {

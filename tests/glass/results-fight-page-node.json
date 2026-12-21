@@ -1,7 +1,7 @@
 {
- "when": "2026-12-15T01:09:36.423Z",
- "pass": 41,
- "of": 41,
+ "when": "2026-12-21T23:52:20.325Z",
+ "pass": 40,
+ "of": 40,
  "checks": [
   {
    "what": "snarls: the fight opens, the stage is chosen near where she stood",
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 16
+    "ms": 33
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 484.677885
+     "at": 1238.891327
     },
     {
      "closed": false,
-     "at": 506.629038
+     "at": 1280.016834
     },
     {
      "closed": true,
-     "at": 618.395236
+     "at": 1410.702175
     },
     {
      "closed": false,
-     "at": 623.63707
+     "at": 1416.925178
     }
    ]
   },
@@ -60,16 +60,10 @@
    "what": "snarls: without the Rite of the Glass there is no Sandglass on her menu",
    "ok": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
+    "thornwake",
     "lunarMend",
-    "shardstep",
-    "silverleafSalve",
-    "lanternSight",
-    "moonstep",
-    "starfold",
+    "brambleCradle",
     "blade",
     "run"
    ]
@@ -113,7 +107,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 813,
+    "frames": 891,
     "taps": 6
    }
   },
@@ -129,17 +123,11 @@
    "what": "husk: after the Rite of the Glass, Sandglass is on her menu (a time spell), and Run (not a gate)",
    "ok": true,
    "got": [
-    "starbolt:spell",
-    "moonwell:heal",
-    "brambleCradle:action",
     "crescentBlades:spell",
+    "thornwake:spell",
     "lunarMend:heal",
-    "shardstep:blade",
-    "silverleafSalve:heal",
-    "lanternSight:field",
-    "moonstep:field",
+    "brambleCradle:action",
     "sandglass:time",
-    "starfold:field",
     "blade:blade",
     "run:run"
    ]
@@ -153,28 +141,17 @@
    "what": "husk: it Turns on its third turn (turnEvery 3): Turned, or did not live to its third turn",
    "ok": true,
    "got": {
-    "acts": 2,
-    "ev": [
-     "sandglass",
-     "sandglassEnd"
-    ]
+    "acts": 1,
+    "ev": []
    }
-  },
-  {
-   "what": "husk: the careful player cast Sandglass in the fight",
-   "ok": true,
-   "got": [
-    "sandglass",
-    "sandglassEnd"
-   ]
   },
   {
    "what": "husk won: its legs were cut first, then the knot",
    "ok": true,
    "got": [
     {
-     "t": 3.299999999999998,
-     "ct": 3.3,
+     "t": 1.3666666666666676,
+     "ct": 1.3667,
      "what": "part",
      "foe": 0,
      "gone": "legs",
@@ -203,7 +180,7 @@
    "got": {
     "result": "won",
     "turns": 0,
-    "sandglass": 1,
+    "sandglass": 0,
     "held": 0
    }
   },
@@ -216,9 +193,9 @@
     "n": 1,
     "log": [
      {
-      "kind": "snarls",
+      "kind": "husk",
       "keys": [
-       "snarlGlass",
+       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -241,9 +218,9 @@
     "n": 1,
     "log": [
      {
-      "kind": "snarls",
+      "kind": "husk",
       "keys": [
-       "snarlGlass",
+       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -266,9 +243,9 @@
     "n": 1,
     "log": [
      {
-      "kind": "snarls",
+      "kind": "husk",
       "keys": [
-       "snarlGlass",
+       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -286,7 +263,7 @@
    "what": "encounter: about a third are husks (huskShare 0.35); none once the Hourglass is cut loose",
    "ok": true,
    "got": {
-    "husks": 142,
+    "husks": 145,
     "after": 0
    }
   },
@@ -299,9 +276,9 @@
     "n": 1,
     "log": [
      {
-      "kind": "snarls",
+      "kind": "husk",
       "keys": [
-       "snarlGlass",
+       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -423,13 +400,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.5,
+      "gauge": 0.68,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.63,
+      "gauge": 0.78,
       "down": false
      }
     ],
@@ -495,8 +472,8 @@
    "what": "gate: it Turned, and Sandglass answered it (cast, or a Turn held)",
    "ok": true,
    "got": {
-    "turns": 3,
-    "sand": 6,
+    "turns": 2,
+    "sand": 4,
     "held": 0
    }
   },
@@ -536,8 +513,8 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 3,
-    "sandglass": 6
+    "turns": 2,
+    "sandglass": 4
    }
   },
   {

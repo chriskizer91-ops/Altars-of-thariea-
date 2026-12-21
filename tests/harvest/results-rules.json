@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T01:15:23.548Z",
- "passed": 50,
+ "when": "2026-12-21T23:36:26.888Z",
+ "passed": 39,
  "failed": 0,
  "checks": [
   {
@@ -24,8 +24,7 @@
    "got": {
     "kind": "flower",
     "teaches": [
-     "moonflowerGarden",
-     "poppySleep"
+     "lunarMend4"
     ]
    }
   },
@@ -34,9 +33,7 @@
    "ok": true,
    "got": {
     "kind": "vessel",
-    "teaches": [
-     "galeWard"
-    ]
+    "teaches": []
    }
   },
   {
@@ -62,9 +59,7 @@
    "ok": true,
    "got": {
     "slot": "blade",
-    "abilities": [
-     "moonsteel"
-    ]
+    "abilities": []
    }
   },
   {
@@ -78,63 +73,9 @@
    }
   },
   {
-   "name": "ability harvestMoon is in the rules",
-   "ok": true,
-   "got": "action"
-  },
-  {
-   "name": "ability moonsteel is in the rules",
-   "ok": true,
-   "got": "action"
-  },
-  {
-   "name": "ability poppySleep is in the rules",
-   "ok": true,
-   "got": "spell"
-  },
-  {
-   "name": "ability moonflowerGarden is in the rules",
-   "ok": true,
-   "got": "heal"
-  },
-  {
-   "name": "ability jestersLuck is in the rules",
-   "ok": true,
-   "got": "passive"
-  },
-  {
-   "name": "ability galeWard is in the rules",
-   "ok": true,
-   "got": "passive"
-  },
-  {
-   "name": "ability secondWind is in the rules",
-   "ok": true,
-   "got": "passive"
-  },
-  {
    "name": "ability thistledown is in the rules",
    "ok": true,
    "got": "field"
-  },
-  {
-   "name": "the teaching map: Straw Star -> Harvest Moon; poppies -> Moonflower Garden, Poppy Sleep; crock -> Gale Ward; flint -> Jester's Luck",
-   "ok": true,
-   "got": {
-    "strawStar": [
-     "harvestMoon"
-    ],
-    "poppiesCornflowers": [
-     "moonflowerGarden",
-     "poppySleep"
-    ],
-    "stonewareCrock": [
-     "galeWard"
-    ],
-    "flintBlades": [
-     "jestersLuck"
-    ]
-   }
   },
   {
    "name": "Thistledown: a field spell the Rite of the Last Sheaf teaches",
@@ -143,13 +84,6 @@
     "kind": "field",
     "rite": "lastSheaf"
    }
-  },
-  {
-   "name": "the Moonpetal Staff teaches Moonsteel while worn",
-   "ok": true,
-   "got": [
-    "moonsteel"
-   ]
   },
   {
    "name": "XP: level 11 at 1040, 12 at 1230; 13 lies past this land's table (only the great altar gives it; the Stormwall counts on)",
@@ -347,46 +281,7 @@
    }
   },
   {
-   "name": "the chooser: Io has Harvest Moon and Moonflower Garden (first form) on arrival; Featherfoot for both",
-   "ok": true,
-   "got": {
-    "io": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "crescentBlades",
-     "harvestMoon",
-     "lunarMend",
-     "moonflowerGarden",
-     "silverleafSalve",
-     "undertow",
-     "featherfoot",
-     "lanternSight",
-     "moonstep",
-     "reedbreath",
-     "starfold"
-    ],
-    "kore": [
-     "jestSparks",
-     "mirage",
-     "galeKnot",
-     "undertow",
-     "featherfoot",
-     "lanternSight",
-     "moonstep",
-     "reedbreath",
-     "starfold",
-     "threadbridge"
-    ]
-   }
-  },
-  {
    "name": "the chooser: Rootway, Owl's Eye and Thistledown are never in it here",
-   "ok": true,
-   "got": null
-  },
-  {
-   "name": "every spell this land teaches that is cast has a look",
    "ok": true,
    "got": null
   },

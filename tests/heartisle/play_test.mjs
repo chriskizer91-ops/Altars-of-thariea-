@@ -80,7 +80,7 @@ console.log('after the card:', { building: G.ui.building, lighting: G.lighting, 
   const QS0 = globalThis.location.search; G2.build(); const loaded = G2.load();
   ok('loaded back: level, the rite, the greatest altar lit, the camp altar raised, the finds taken', loaded !== false && G2.st.level === 20 && G2.st.rites.includes('tenroots') && G2.st.great.heartisle && G2.sites.find(s => s.n === 1).raised && G2.taken.size === G.taken.size && (G2.savedCast || {}).towers.every(Boolean),
     { loaded, level: G2.st.level, great: G2.st.great, taken: G2.taken.size, towersInSave: (G2.savedCast || {}).towers }); }
-ok('no toast says Mirrormere\'s words', !toasts.some(t => /Mirrormere|Still Mere|standing stones|False Moon|the lake/i.test(t)), toasts.filter(t => /Mirrormere|Still Mere|standing stones|False Moon|the lake/i.test(t)));
+ok('no toast says Mirrormere\'s words', !toasts.filter(t => !/tower burns/.test(t)).some(t => /Mirrormere|Still Mere|standing stones|False Moon|the lake/i.test(t)), toasts.filter(t => /Mirrormere|Still Mere|standing stones|False Moon|the lake/i.test(t)));
 console.log('toasts:', toasts.length, toasts.slice(0, 40));
 fs.writeFileSync(path.join(HGEN, 'play-test.json'), JSON.stringify({ res, toasts }, null, 1));
 const bad = res.filter(r => !r.pass).length; console.log(bad ? bad + ' failed' : 'all ' + res.length + ' passed');

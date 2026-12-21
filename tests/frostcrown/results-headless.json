@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T01:12:30.837Z",
- "startSeconds": 7.6,
+ "when": "2026-12-21T23:30:21.216Z",
+ "startSeconds": 12.4,
  "checks": [
   {
    "name": "the page starts in node with no errors, at the landing below the snow line",
@@ -15,7 +15,7 @@
      -31.3,
      432.7
     ],
-    "seconds": 7.6
+    "seconds": 12.4
    }
   },
   {
@@ -58,16 +58,13 @@
    "pass": true,
    "got": {
     "io": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart",
+     "brambleCradle2",
      "reedbreath",
      "featherfoot",
      "rootway",
@@ -76,16 +73,12 @@
      "ivyhold"
     ],
     "kore": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
      "moonstep",
-     "moonTithe",
-     "hearthheart",
      "reedbreath",
      "featherfoot",
      "rootway",
@@ -504,14 +497,14 @@
    "pass": true,
    "got": {
     "said": false,
-    "queued": 46,
+    "queued": 34,
     "queue": [
-     "Io has learned Undertow for good.",
-     "Io has learned Silverleaf Salve for good.",
-     "Io has learned Lamp-Keeper for good.",
-     "Io has learned Tide Ward for good.",
-     "Kore has learned Lamp-Keeper for good.",
-     "Kore has learned Tide Ward for good."
+     "Bridges of packed snow over the crevasses. Keep to",
+     "Kore has learned Foxfire Lure for good.",
+     "Toad skull: learned. Keep it on your altar for its",
+     "The hermit's cave, between two walls of old ice. I",
+     "Io has learned Lunar Mend: Rootbound Return for go",
+     "Acorns and oak leaves: learned. Keep it on your al"
     ]
    }
   },
@@ -611,10 +604,10 @@
   "The well above the town. Moonlight was kept here for the long nights. It is dry. +20 XP",
   "Kore has learned Last Laugh for good.",
   "A strong wind off the peaks pushes you back.",
-  "Kore has learned Undertow for good.",
   "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
   "Frostmere, frozen hard from its shore out. +20 XP",
-  "Io has learned Crescent Blades for good."
+  "Io has learned Crescent Blades: five blades for good.",
+  "Pearls: learned. Keep it on your altar for its strength, or make room."
  ],
  "events": [
   "whiteout",
@@ -625,15 +618,6 @@
   "windEdge",
   "windEdge",
   "windEdge",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
   "learned",
   "learned",
   "learned",
@@ -695,7 +679,7 @@
   "greatLit",
   "eased"
  ],
- "seconds": 56.1,
+ "seconds": 89.9,
  "passed": 38,
  "of": 38
 }

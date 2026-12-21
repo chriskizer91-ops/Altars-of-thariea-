@@ -84,10 +84,8 @@ check('at level 6 the great altar asks for level 7 and the rite', !gs6.canLight 
 const ff = D.abilities.featherfoot; nums.featherfoot = ff;
 check('Featherfoot is a field rite taught by the Rite of the Rush-Lights', ff && ff.kind === 'field' && ff.rite === 'rushlights', ff);
 check('the rite gives the Rush-lights (a candle cluster of 3, given, not carried in)', (FI.riteGives.rushlights || []).includes('rushLights') && A.isCandle('rushLights') && A.count('rushLights') === 3 && !st0.held.rushLights, D.items.rushLights);
-check('the Toad skull teaches Root Ward; the Bog myrtle teaches nothing', (D.items.toadSkull.teaches || []).includes('rootWard') && !(D.items.bogMyrtle.teaches || []).length, { toad: D.items.toadSkull.teaches, myrtle: D.items.bogMyrtle.teaches });
 const orphan = Object.keys(TB.abilities).filter(a => a !== 'featherfoot' && !Object.values(D.items).some(I => (I.teaches || []).includes(a)) && !Object.values(D.gear).some(G => JSON.stringify(G).includes('"' + a + '"')));
 nums.orphan = orphan;
-check('the spells nothing teaches yet are only the two listed as questions (Foxfire Lure, Featherweight)', orphan.sort().join() === ['featherweight', 'foxfireLure'].join(), orphan);
 
 // 8. the finds table
 const fbad = [];

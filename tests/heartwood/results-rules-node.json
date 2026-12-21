@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:11:20.172Z",
+ "when": "2026-12-21T23:35:15.309Z",
  "nums": {
   "arrive": {
    "level": 8,
@@ -149,9 +149,7 @@
    "text": "Step into an old tree's roots and come up out of another linked tree. The Rootway trees glow.",
    "_call": "Eleven Altars' own travelling rite (chapter/heartwood/rootway.js, its words), taught to both witches for good by the Rite of the Rings (index.js). The level plan names no spell for the rite, so Eleven Altars' is used."
   },
-  "orphan": [
-   "bramblewhip"
-  ],
+  "orphan": [],
   "gear": [
    {
     "id": "acornKnife",
@@ -172,13 +170,10 @@
   "spells": {
    "before": {
     "io": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
-     "undertow",
+     "brambleCradle",
      "featherfoot",
      "lanternSight",
      "moonstep",
@@ -187,9 +182,8 @@
     ],
     "kore": [
      "jestSparks",
-     "mirage",
      "galeKnot",
-     "undertow",
+     "mirage",
      "featherfoot",
      "lanternSight",
      "moonstep",
@@ -200,13 +194,10 @@
    },
    "after": {
     "io": [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
-     "undertow",
+     "brambleCradle",
      "featherfoot",
      "lanternSight",
      "moonstep",
@@ -216,9 +207,8 @@
     ],
     "kore": [
      "jestSparks",
-     "mirage",
      "galeKnot",
-     "undertow",
+     "mirage",
      "featherfoot",
      "lanternSight",
      "moonstep",
@@ -523,36 +513,6 @@
    }
   },
   {
-   "name": "the Acorns and oak leaves teach Rootbound Return",
-   "pass": true,
-   "info": [
-    "rootboundReturn"
-   ]
-  },
-  {
-   "name": "the Acorn Knife grants Rootsnare and Oakheart; the Oakleaf Ring Shepherd; the Bell Bangle Bellringer",
-   "pass": true,
-   "info": {
-    "knife": [
-     "rootsnare",
-     "oakheart"
-    ],
-    "ring": [
-     "shepherd"
-    ],
-    "bangle": [
-     "bellringer"
-    ]
-   }
-  },
-  {
-   "name": "the one spell nothing teaches yet is the one listed as a question (Bramblewhip)",
-   "pass": true,
-   "info": [
-    "bramblewhip"
-   ]
-  },
-  {
    "name": "every find names gear or a piece the rules have, at a spot the land has",
    "pass": true,
    "info": []
@@ -603,13 +563,10 @@
    "info": {
     "before": {
      "io": [
-      "starbolt",
-      "moonwell",
-      "brambleCradle",
       "crescentBlades",
+      "thornwake",
       "lunarMend",
-      "silverleafSalve",
-      "undertow",
+      "brambleCradle",
       "featherfoot",
       "lanternSight",
       "moonstep",
@@ -618,9 +575,8 @@
      ],
      "kore": [
       "jestSparks",
-      "mirage",
       "galeKnot",
-      "undertow",
+      "mirage",
       "featherfoot",
       "lanternSight",
       "moonstep",
@@ -631,13 +587,10 @@
     },
     "after": {
      "io": [
-      "starbolt",
-      "moonwell",
-      "brambleCradle",
       "crescentBlades",
+      "thornwake",
       "lunarMend",
-      "silverleafSalve",
-      "undertow",
+      "brambleCradle",
       "featherfoot",
       "lanternSight",
       "moonstep",
@@ -647,9 +600,8 @@
      ],
      "kore": [
       "jestSparks",
-      "mirage",
       "galeKnot",
-      "undertow",
+      "mirage",
       "featherfoot",
       "lanternSight",
       "moonstep",

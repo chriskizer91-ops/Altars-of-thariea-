@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:11:47.470Z",
+ "when": "2026-12-21T23:35:22.583Z",
  "pool": 355,
  "places": 11,
  "camps": 7,
@@ -17,8 +17,7 @@
     "name": "Turquoise",
     "kind": "crystal",
     "teaches": [
-     "brassFlare",
-     "hollowmark"
+     "crescentBlades3"
     ],
     "land": "Red Mesas",
     "model": {
@@ -39,8 +38,7 @@
     "name": "Cattle skull",
     "kind": "skull",
     "teaches": [
-     "fatesThread",
-     "moonWard"
+     "hollowmark"
     ],
     "land": "Red Mesas",
     "model": {
@@ -53,30 +51,6 @@
     "_kind": "A skull (the catalog's 'Skull: resolve +2', the finer piece of its group), as Mirrormere's Heron skull. A call Christopher can overrule."
    },
    "want": "an item"
-  },
-  {
-   "name": "the Turquoise teaches Brass Flare and Hollowmark (the level plan, level 16)",
-   "pass": true,
-   "got": [
-    "brassFlare",
-    "hollowmark"
-   ],
-   "want": [
-    "brassFlare",
-    "hollowmark"
-   ]
-  },
-  {
-   "name": "the Cattle skull teaches Fate's Thread and Moon Ward (the level plan, level 17)",
-   "pass": true,
-   "got": [
-    "fatesThread",
-    "moonWard"
-   ],
-   "want": [
-    "fatesThread",
-    "moonWard"
-   ]
   },
   {
    "name": "the Sun-Bronze Knife is gear (the level plan, level 16)",

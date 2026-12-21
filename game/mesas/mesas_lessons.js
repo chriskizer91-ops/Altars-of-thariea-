@@ -61,7 +61,7 @@ class MereRunner extends IsleLessons {      // (Mirrormere's MereLessons, copied
       case 'pearlsPlanned': return s.plan.pieces.includes('pearls');
       case 'pearlsSet': { const al = A.setAltar(s); return !!(al && al.pieces.some(p => p.item === 'pearls')) && !A.planDiffers(s); }
       case 'anyMereSet': { const al = A.setAltar(s); return !!(al && G.sites.some(o => o.kind === 'lesser' && o.id === al.at)); }
-      case 'bladesFull': return C.list('io').includes('crescentBlades') && C.form('io', 'crescentBlades') === 'full';
+      case 'bladesFull': return C.list('io').includes('crescentBlades') && C.form('io', 'crescentBlades') >= 2;
       case 'swimming': return w.ground && deep(w.pos.x, w.pos.z) && !(C.field.moon > 0) && !C.diving();
       case 'atLakeEdge': return w.ground && !deep(w.pos.x, w.pos.z) && super.st('nearWater');
       case 'overDeep': return w.ground && deep(w.pos.x, w.pos.z, 2.5) && !(C.field.moon > 0);

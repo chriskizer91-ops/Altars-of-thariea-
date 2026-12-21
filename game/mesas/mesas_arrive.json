@@ -28,12 +28,12 @@
     "Lilac blossom",
     "Basket of yarn",
     "Potion bottle",
+    "Splintered shards",
+    "Pearls",
     "Moonstones",
     "Briar crowns",
     "Brass crescents",
     "Galaxy pot",
-    "Splintered shards",
-    "Pearls",
     "Water lilies",
     "Lily-pad jar"
    ],
@@ -80,40 +80,24 @@
   },
   "hersForGood": {
    "io": [
-    "Lunar Mend",
+    "Lunar Mend: full moon",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
     "Eager Hands",
     "Moonstep",
-    "Bramble Cradle",
-    "Moon's Tithe",
-    "Hearthheart",
-    "Crescent Blades",
-    "Undertow",
-    "Silverleaf Salve",
-    "Lamp-Keeper",
-    "Tide Ward",
-    "Crescent Cut",
-    "Stillwater",
+    "Bramble Cradle: full thorns",
+    "Crescent Blades: five blades",
+    "Blade: Crescent Cut",
     "Reedbreath"
    ],
    "kore": [
-    "Gale Knot",
     "Threadbridge",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
-    "Thorn Waltz",
+    "Blade: Thorn Waltz",
     "Moonstep",
-    "Moon's Tithe",
-    "Hearthheart",
-    "Undertow",
-    "Lamp-Keeper",
-    "Tide Ward",
-    "Stillwater",
     "Reedbreath"
    ]
   },
@@ -152,6 +136,14 @@
       "item": "potionBottle"
      },
      {
+      "kind": "blade",
+      "item": "splinteredShards"
+     },
+     {
+      "kind": "crystal",
+      "item": "pearls"
+     },
+     {
       "kind": "crystal",
       "item": "moonstones"
      },
@@ -166,14 +158,6 @@
      {
       "kind": "crystal",
       "item": "galaxyPot"
-     },
-     {
-      "kind": "blade",
-      "item": "splinteredShards"
-     },
-     {
-      "kind": "crystal",
-      "item": "pearls"
      },
      {
       "kind": "herb",
@@ -248,23 +232,15 @@
     },
     "progress": {},
     "learned": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart",
-     "crescentBlades",
-     "undertow",
-     "silverleafSalve",
-     "lampKeeper",
-     "tideWard",
+     "brambleCradle2",
+     "crescentBlades2",
      "crescentCut",
-     "stillwater",
      "reedbreath"
     ],
     "passives": [],
@@ -290,20 +266,12 @@
      "lastLaugh": 16
     },
     "learned": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
      "moonstep",
-     "moonTithe",
-     "hearthheart",
-     "undertow",
-     "lampKeeper",
-     "tideWard",
-     "stillwater",
      "reedbreath"
     ],
     "passives": [],
@@ -341,12 +309,12 @@
     "lilacBlossom",
     "basketOfYarn",
     "potionBottle",
+    "splinteredShards",
+    "pearls",
     "moonstones",
     "briarCrowns",
     "brassCrescents",
     "galaxyPot",
-    "splinteredShards",
-    "pearls",
     "waterLilies",
     "lilyPadJar"
    ],
@@ -376,6 +344,7 @@
      "item": "candlePair"
     }
    ]
-  }
+  },
+  "spells": 13
  }
 }
