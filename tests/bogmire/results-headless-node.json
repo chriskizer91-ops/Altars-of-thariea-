@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:09:29.926Z",
+ "when": "2026-12-21T23:32:30.412Z",
  "gotIt": [
   "bog:barStop:0",
   "bog:mire:0",
@@ -359,69 +359,69 @@
    "what": "done"
   },
   {
-   "t": 222.4,
+   "t": 221.9,
    "id": "bog:greatLit",
    "what": "start",
    "step": 0
   },
   {
-   "t": 222.4,
+   "t": 221.9,
    "id": "bog:greatLit",
    "what": "show",
    "step": 0,
    "words": "Your altar has grown to 10 places and 8 candles."
   },
   {
-   "t": 224,
+   "t": 223.5,
    "id": "bog:greatLit",
    "what": "step",
    "step": 1
   },
   {
-   "t": 224,
+   "t": 223.5,
    "id": "bog:greatLit",
    "what": "show",
    "step": 1,
    "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
   },
   {
-   "t": 225.5,
+   "t": 225,
    "id": "bog:greatLit",
    "what": "step",
    "step": 2
   },
   {
-   "t": 225.5,
+   "t": 225,
    "id": "bog:greatLit",
    "what": "done"
   },
   {
-   "t": 227.6,
+   "t": 227,
    "id": "bog:wayOut",
    "what": "start",
    "step": 0
   },
   {
-   "t": 227.6,
+   "t": 227,
    "id": "bog:wayOut",
    "what": "show",
    "step": 0,
    "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
   },
   {
-   "t": 229.2,
+   "t": 228.6,
    "id": "bog:wayOut",
    "what": "step",
    "step": 1
   },
   {
-   "t": 229.2,
+   "t": 228.6,
    "id": "bog:wayOut",
    "what": "done"
   }
  ],
- "frames": 7494,
- "seconds": 249.8,
+ "frames": 7482,
+ "seconds": 249.4,
  "summary": {
   "level": 8,
   "xp": 820,
@@ -790,7 +790,7 @@
   ],
   "eased": true,
   "left": true,
-  "played": 245.033333333322,
+  "played": 245.13333333332199,
   "saves": 25,
   "noSave": false,
   "loaded": null,
@@ -1332,10 +1332,10 @@
     "eased": true,
     "left": true,
     "at": [
-     -502.32,
-     -319.53
+     -502.49,
+     -319.91
     ],
-    "wall": -4.13
+    "wall": -4.47
    }
   },
   {
@@ -1386,63 +1386,63 @@
       "what": "done"
      },
      {
-      "t": 222.4,
+      "t": 221.9,
       "id": "bog:greatLit",
       "what": "start",
       "step": 0
      },
      {
-      "t": 222.4,
+      "t": 221.9,
       "id": "bog:greatLit",
       "what": "show",
       "step": 0,
       "words": "Your altar has grown to 10 places and 8 candles."
      },
      {
-      "t": 224,
+      "t": 223.5,
       "id": "bog:greatLit",
       "what": "step",
       "step": 1
      },
      {
-      "t": 224,
+      "t": 223.5,
       "id": "bog:greatLit",
       "what": "show",
       "step": 1,
       "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
      },
      {
-      "t": 225.5,
+      "t": 225,
       "id": "bog:greatLit",
       "what": "step",
       "step": 2
      },
      {
-      "t": 225.5,
+      "t": 225,
       "id": "bog:greatLit",
       "what": "done"
      },
      {
-      "t": 227.6,
+      "t": 227,
       "id": "bog:wayOut",
       "what": "start",
       "step": 0
      },
      {
-      "t": 227.6,
+      "t": 227,
       "id": "bog:wayOut",
       "what": "show",
       "step": 0,
       "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
      },
      {
-      "t": 229.2,
+      "t": 228.6,
       "id": "bog:wayOut",
       "what": "step",
       "step": 1
      },
      {
-      "t": 229.2,
+      "t": 228.6,
       "id": "bog:wayOut",
       "what": "done"
      }

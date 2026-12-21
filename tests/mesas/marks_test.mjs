@@ -43,8 +43,11 @@ ok('the singing stones are made', !!marks.singing && marks.singing.tris > 0, mar
 ok('the cliff dwellings are made solid (their own far model)', marks.dwellingSolids === true, marks.dwellingSolids, true);
 
 // standing: the dais, the stones' ground, a dwelling's floor
-const A = marks.great, fa = solids.floor(A.x + 1, A.y + 2, A.z + 1, 0.3, 4);
-ok('a witch stands on the dais (a little above the ground)', fa != null && fa > A.y - 0.1 && fa < A.y + 0.6, fa != null && r1(fa - A.y), '0 to 0.5 m over the ground');
+// (Dec 21, 2026: the Sun Shrine of the Mesas, his own altar: its lowest step is 0.2 m of its own metres high, 2.76 out from its middle)
+const A = marks.great, Q = A.model.game, k = A.model.scale, c = Math.cos(A.model.grp.rotation.y), n = Math.sin(A.model.grp.rotation.y), at = (x, z) => solids.floor(A.x + (x * c + z * n) * k, A.y + 6, A.z + (z * c - x * n) * k, 0.3, 9);
+const fa = at(0, 2.5), fb = at(0, 1.8);
+ok('a witch stands on its lowest step (a little above the ground)', fa != null && fa > A.y - 0.1 && fa < A.y + 0.6, fa != null && r1(fa - A.y), '0 to 0.5 m over the ground');
+ok('its first tier, where the altar pieces go, is solid', fb != null && Math.abs(fb - A.y - Q.top.y * k) < 0.05, fb != null && r1(fb - A.y), r1(Q.top.y * k));
 const S = P.stones; if (S) { const fy = Math.max(W.h(S.x + Math.sin(S.yaw) * 4, S.z + Math.cos(S.yaw) * 4), solids.floor(S.x + Math.sin(S.yaw) * 4, S.y + 3, S.z + Math.cos(S.yaw) * 4, 0.3, 6) ?? -1e9);
   ok('the ground in front of the stones is within 1 m of their foot', Math.abs(fy - S.y) < 1, r1(fy - S.y), '< 1'); }
 let onDwelling = 0, dwellingRows = [];

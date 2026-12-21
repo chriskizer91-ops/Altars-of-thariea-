@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:11:48.792Z",
+ "when": "2026-12-21T23:33:15.533Z",
  "pass": 38,
  "of": 38,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 17
+    "ms": 23
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 353.858688
+     "at": 497.002281
     },
     {
      "closed": false,
-     "at": 377.308879
+     "at": 526.778339
     },
     {
      "closed": true,
-     "at": 491.775457
+     "at": 647.641742
     },
     {
      "closed": false,
-     "at": 496.695777
+     "at": 652.932924
     }
    ]
   },
@@ -196,13 +196,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.55,
+      "gauge": 0.51,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.59,
+      "gauge": 0.78,
       "down": false
      }
     ],
@@ -244,7 +244,7 @@
      "ground": 0,
      "tried": 612,
      "good": 345,
-     "ms": 16
+     "ms": 20
     }
    }
   },
@@ -395,13 +395,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.63,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.77,
       "down": false
      }
     ],

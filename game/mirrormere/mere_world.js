@@ -261,7 +261,7 @@ export class MereWorld extends RegionWorld {
   mirrorArch(great) {
     this.mirrorCone();      // Altars (Mirrormere, look pass 3): the line's map again, now the places have shaped the ground
     if (!this.mirror || !great) return null;
-    // (Dec 21, 2026) the Celestial Mirror has no arch: its pool and its nine moon-topped columns stand in the water as posts
+    // (Dec 21, 2026) the Moonmere Mirror has no arch: its pool and its nine moon-topped columns stand in the water as posts
     if (great.model.epic) { const A = great.model, M = A.meta, s = A.scale, y = great.y, c = Math.cos(A.grp.rotation.y), n = Math.sin(A.grp.rotation.y), P = this.mirror.uMirPost.value;
       P[0].set(great.x, great.z, M.rimR * s, y + M.rimY * s); M.cols.slice(0, 9).forEach(([x, , z], i) => P[i + 1].set(great.x + (x * c + z * n) * s, great.z + (z * c - x * n) * s, M.colPW * s * 0.62, y + (M.colTop + 0.3) * s));
       this.mirror.uMirArchS.value.set(0, 0, 0, 0); return this.mirrorArchInfo = { posts: 1 + M.cols.length }; }

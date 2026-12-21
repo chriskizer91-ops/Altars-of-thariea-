@@ -58,8 +58,8 @@
   },
   {
    "level": 2,
-   "xpToReach": 60,
-   "bar": 60,
+   "xpToReach": 140,
+   "bar": 140,
    "pieces": 4,
    "candles": 2,
    "flames": 8,
@@ -67,8 +67,8 @@
   },
   {
    "level": 3,
-   "xpToReach": 180,
-   "bar": 120,
+   "xpToReach": 420,
+   "bar": 280,
    "pieces": 5,
    "candles": 3,
    "flames": 10,
@@ -415,10 +415,9 @@
     "n": 6,
     "name": "Thimble Cottage",
     "xp": 70,
-    "level": 2,
+    "level": 1,
     "did": [
-     "found (+20 XP)",
-     "LEVEL 2 (bar filled)"
+     "found (+20 XP)"
     ],
     "set": null,
     "altar": [
@@ -432,7 +431,7 @@
     "n": 7,
     "name": "Potion bottle",
     "xp": 70,
-    "level": 2,
+    "level": 1,
     "did": [
      "took the Potion bottle"
     ],
@@ -448,7 +447,7 @@
     "n": 8,
     "name": "Rabbit's Tooth",
     "xp": 70,
-    "level": 2,
+    "level": 1,
     "did": [
      "took the Rabbit's Tooth"
     ],
@@ -464,7 +463,7 @@
     "n": 9,
     "name": "Hollow Stump",
     "xp": 85,
-    "level": 2,
+    "level": 1,
     "did": [
      "kindled (+15 XP)"
     ],
@@ -480,106 +479,101 @@
     "n": 10,
     "name": "camp altar 7",
     "xp": 85,
-    "level": 2,
+    "level": 1,
     "did": [
      "raised",
      "took the Moonstones"
     ],
     "set": {
-     "changed": 2,
-     "why": "level 2, new Potion bottle, new Moonstones",
-     "because": "both",
-     "line": "SET (2 pieces changed; level 2, new Potion bottle, new Moonstones)"
+     "changed": 3,
+     "why": "new Potion bottle, new Moonstones",
+     "because": "found something to try",
+     "line": "SET (3 pieces changed; new Potion bottle, new Moonstones)"
     },
     "altar": [
-     "Lilac blossom",
+     "Moonstones",
      "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 11,
     "name": "Lantern Mesa",
     "xp": 105,
-    "level": 2,
+    "level": 1,
     "did": [
      "found (+20 XP)",
      "Io learns Emberleaf for good"
     ],
     "set": null,
     "altar": [
-     "Lilac blossom",
+     "Moonstones",
      "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 12,
     "name": "Leather Bracers",
     "xp": 105,
-    "level": 2,
+    "level": 1,
     "did": [
      "took the Leather Bracers",
      "Io wears the Leather Bracers"
     ],
     "set": null,
     "altar": [
-     "Lilac blossom",
+     "Moonstones",
      "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 13,
     "name": "Thornroot",
     "xp": 120,
-    "level": 2,
+    "level": 1,
     "did": [
      "kindled (+15 XP)"
     ],
     "set": null,
     "altar": [
-     "Lilac blossom",
+     "Moonstones",
      "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 14,
     "name": "Briar Sickle",
     "xp": 120,
-    "level": 2,
+    "level": 1,
     "did": [
      "took the Briar Sickle",
      "Kore wears the Briar Sickle"
     ],
     "set": null,
     "altar": [
-     "Lilac blossom",
+     "Moonstones",
      "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 15,
     "name": "camp altar 5",
     "xp": 120,
-    "level": 2,
+    "level": 1,
     "did": [
      "raised",
      "took the Briar crowns"
@@ -591,13 +585,12 @@
      "line": "SET (2 pieces changed; new Briar crowns)"
     },
     "altar": [
+     "Moonstones",
      "Briar crowns",
-     "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 16,
@@ -606,17 +599,17 @@
     "level": 2,
     "did": [
      "found (+20 XP)",
-     "Kore learns Gale Knot for good"
+     "Kore learns Gale Knot for good",
+     "LEVEL 2 (bar filled)"
     ],
     "set": null,
     "altar": [
+     "Moonstones",
      "Briar crowns",
-     "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 17,
@@ -628,13 +621,12 @@
     ],
     "set": null,
     "altar": [
+     "Moonstones",
      "Briar crowns",
-     "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 18,
@@ -649,13 +641,12 @@
     ],
     "set": null,
     "altar": [
+     "Moonstones",
      "Briar crowns",
-     "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 19,
@@ -668,13 +659,12 @@
     ],
     "set": null,
     "altar": [
+     "Moonstones",
      "Briar crowns",
-     "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 20,
@@ -686,13 +676,12 @@
     ],
     "set": null,
     "altar": [
+     "Moonstones",
      "Briar crowns",
-     "Crystal cluster",
-     "Potion bottle",
-     "Moonstones"
+     "Potion bottle"
     ],
-    "candles": 2,
-    "flames": 8
+    "candles": 1,
+    "flames": 6
    },
    {
     "n": 21,
@@ -704,16 +693,16 @@
      "took the Galaxy pot"
     ],
     "set": {
-     "changed": 4,
-     "why": "new Brass crescents, new Galaxy pot",
-     "because": "found something to try",
-     "line": "SET (4 pieces changed; new Brass crescents, new Galaxy pot)"
+     "changed": 3,
+     "why": "level 2, new Brass crescents, new Galaxy pot",
+     "because": "both",
+     "line": "SET (3 pieces changed; level 2, new Brass crescents, new Galaxy pot)"
     },
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Briar crowns",
      "Potion bottle",
-     "Moonstones"
+     "Brass crescents"
     ],
     "candles": 2,
     "flames": 8
@@ -721,20 +710,19 @@
    {
     "n": 22,
     "name": "Wellstair",
-    "xp": 180,
-    "level": 3,
+    "xp": 195,
+    "level": 2,
     "did": [
      "found (+20 XP)",
      "Io learns Evergreen for good",
-     "Kore learns Thorn Waltz for good",
-     "LEVEL 3 (bar filled)"
+     "Kore learns Thorn Waltz for good"
     ],
     "set": null,
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Briar crowns",
      "Potion bottle",
-     "Moonstones"
+     "Brass crescents"
     ],
     "candles": 2,
     "flames": 8
@@ -742,17 +730,17 @@
    {
     "n": 23,
     "name": "Bowl of moonstones",
-    "xp": 180,
-    "level": 3,
+    "xp": 195,
+    "level": 2,
     "did": [
      "took the Bowl of moonstones"
     ],
     "set": null,
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Briar crowns",
      "Potion bottle",
-     "Moonstones"
+     "Brass crescents"
     ],
     "candles": 2,
     "flames": 8
@@ -760,18 +748,18 @@
    {
     "n": 24,
     "name": "Veilfall",
-    "xp": 180,
-    "level": 3,
+    "xp": 215,
+    "level": 2,
     "did": [
      "found (+20 XP)",
      "Kore learns Evergreen for good"
     ],
     "set": null,
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Briar crowns",
      "Potion bottle",
-     "Moonstones"
+     "Brass crescents"
     ],
     "candles": 2,
     "flames": 8
@@ -779,17 +767,17 @@
    {
     "n": 25,
     "name": "Galaxy jar",
-    "xp": 180,
-    "level": 3,
+    "xp": 215,
+    "level": 2,
     "did": [
      "took the Galaxy jar"
     ],
     "set": null,
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Briar crowns",
      "Potion bottle",
-     "Moonstones"
+     "Brass crescents"
     ],
     "candles": 2,
     "flames": 8
@@ -797,78 +785,75 @@
    {
     "n": 26,
     "name": "camp altar 3",
-    "xp": 180,
-    "level": 3,
+    "xp": 215,
+    "level": 2,
     "did": [
      "raised"
     ],
     "set": {
-     "changed": 3,
-     "why": "level 3, new Bowl of moonstones, new Galaxy jar",
-     "because": "both",
-     "line": "SET (3 pieces changed; level 3, new Bowl of moonstones, new Galaxy jar)"
+     "changed": 4,
+     "why": "new Bowl of moonstones, new Galaxy jar",
+     "because": "found something to try",
+     "line": "SET (4 pieces changed; new Bowl of moonstones, new Galaxy jar)"
     },
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 27,
     "name": "Borrowed Flame",
-    "xp": 180,
-    "level": 3,
+    "xp": 260,
+    "level": 2,
     "did": [
      "rite solved: Lantern Sight (+45 XP) [central]",
      "Io learns Eager Hands for good",
-     "Io learns Moon's Tithe for good",
      "Io learns Hearthheart for good",
-     "Kore learns Moon's Tithe for good",
+     "Io learns Moon's Tithe for good",
      "Kore learns Hearthheart for good",
+     "Kore learns Moon's Tithe for good",
      "Io learns Rootsnare for good"
     ],
     "set": null,
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 28,
     "name": "Briar Bell",
-    "xp": 180,
-    "level": 3,
+    "xp": 305,
+    "level": 2,
     "did": [
-     "rite solved: Windcall (+45 XP) [central]",
+     "rite solved: Windcall (+45 XP)",
      "Io learns Tidewhisper for good",
      "Kore learns Rootsnare for good"
     ],
     "set": null,
     "altar": [
-     "Brass crescents",
      "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 29,
     "name": "camp altar 8",
-    "xp": 180,
-    "level": 3,
+    "xp": 305,
+    "level": 2,
     "did": [
      "raised",
      "took the Little crescent knives"
@@ -881,39 +866,37 @@
     },
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 30,
     "name": "Glasswater",
-    "xp": 180,
-    "level": 3,
+    "xp": 350,
+    "level": 2,
     "did": [
-     "rite solved: Moonstep (+45 XP)",
+     "rite solved: Moonstep (+45 XP) [central]",
      "Kore learns Waken the Blade for good"
     ],
     "set": null,
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 31,
     "name": "Windneedle",
-    "xp": 180,
-    "level": 3,
+    "xp": 370,
+    "level": 2,
     "did": [
      "found (+20 XP)",
      "Io learns Waken the Blade for good"
@@ -921,56 +904,54 @@
     "set": null,
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 32,
     "name": "Weaver's",
-    "xp": 180,
-    "level": 3,
+    "xp": 415,
+    "level": 2,
     "did": [
      "rite solved: gives the Basket of yarn (+45 XP)"
     ],
     "set": null,
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 33,
     "name": "Star Orrery",
-    "xp": 180,
+    "xp": 420,
     "level": 3,
     "did": [
-     "rite solved: Starfold (+45 XP) [central]"
+     "rite solved: Starfold (+45 XP) [central]",
+     "LEVEL 3 (bar filled)"
     ],
     "set": null,
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 34,
     "name": "Sky Garden",
-    "xp": 180,
+    "xp": 420,
     "level": 3,
     "did": [
      "found (+20 XP)"
@@ -978,18 +959,17 @@
     "set": null,
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 35,
     "name": "Alderroot",
-    "xp": 180,
+    "xp": 420,
     "level": 3,
     "did": [
      "rite solved: Vinecall (+45 XP)"
@@ -997,34 +977,33 @@
     "set": null,
     "altar": [
      "Little crescent knives",
-     "Galaxy pot",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents"
     ],
-    "candles": 3,
-    "flames": 10
+    "candles": 2,
+    "flames": 8
    },
    {
     "n": 36,
     "name": "camp altar 2",
-    "xp": 180,
+    "xp": 420,
     "level": 3,
     "did": [
      "raised"
     ],
     "set": {
-     "changed": 2,
-     "why": "new Basket of yarn",
-     "because": "found something to try",
-     "line": "SET (2 pieces changed; new Basket of yarn)"
+     "changed": 1,
+     "why": "new Basket of yarn, level 3",
+     "because": "both",
+     "line": "SET (1 piece changed; new Basket of yarn, level 3)"
     },
     "altar": [
-     "Basket of yarn",
-     "Galaxy pot",
+     "Little crescent knives",
+     "Bowl of moonstones",
      "Galaxy jar",
-     "Moonstones",
-     "Bowl of moonstones"
+     "Brass crescents",
+     "Basket of yarn"
     ],
     "candles": 3,
     "flames": 10
@@ -1032,7 +1011,7 @@
    {
     "n": 37,
     "name": "the great altar",
-    "xp": 180,
+    "xp": 420,
     "level": 4,
     "did": [
      "lit: LEVEL 4, the altar grows (6 places, a cluster of 3 and a single)"
@@ -1043,11 +1022,11 @@
      "line": "SET there and then"
     },
     "altar": [
-     "Basket of yarn",
-     "Galaxy pot",
-     "Galaxy jar",
-     "Moonstones",
+     "Little crescent knives",
      "Bowl of moonstones",
+     "Galaxy jar",
+     "Brass crescents",
+     "Basket of yarn",
      "Lilac blossom"
     ],
     "candles": 4,
@@ -1056,18 +1035,18 @@
    {
     "n": 38,
     "name": "out",
-    "xp": 180,
+    "xp": 420,
     "level": 4,
     "did": [
      "out over the eased edge: the end card"
     ],
     "set": null,
     "altar": [
-     "Basket of yarn",
-     "Galaxy pot",
-     "Galaxy jar",
-     "Moonstones",
+     "Little crescent knives",
      "Bowl of moonstones",
+     "Galaxy jar",
+     "Brass crescents",
+     "Basket of yarn",
      "Lilac blossom"
     ],
     "candles": 4,
@@ -1078,7 +1057,7 @@
   "left": [],
   "end": {
    "level": 4,
-   "xp": 180,
+   "xp": 420,
    "flames": 12,
    "hers": {
     "io": [
@@ -1089,8 +1068,8 @@
      "Evergreen",
      "Lantern Sight",
      "Eager Hands",
-     "Moon's Tithe",
      "Hearthheart",
+     "Moon's Tithe",
      "Rootsnare",
      "Windcall",
      "Tidewhisper",
@@ -1105,8 +1084,8 @@
      "Thorn Waltz",
      "Evergreen",
      "Lantern Sight",
-     "Moon's Tithe",
      "Hearthheart",
+     "Moon's Tithe",
      "Windcall",
      "Rootsnare",
      "Moonstep",

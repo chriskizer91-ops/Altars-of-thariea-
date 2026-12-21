@@ -268,7 +268,7 @@ export class MereMarks {
   // set where its chapter sets it (rest.js: on the dais' ground, chapter index.js siteGround: the island's base), turned
   // to face the standing stones. Its kit pieces get Home Isle's cheaper copies
   altar(I) {
-    // (the Celestial Mirror, Dec 21, 2026: a pool on a flat stone ring. The ring lies just out of the water, on two drowned steps)
+    // (the Moonmere Mirror, Dec 21, 2026: a pool on a flat stone ring. The ring lies just out of the water, on two drowned steps)
     const y = WL - 0.02, lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'mirrormere', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(this.world, I.x, y, I.z, I.face) });
     this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(I.x, y, I.z); A.grp.rotation.y = I.face; this.scene.add(A.grp);

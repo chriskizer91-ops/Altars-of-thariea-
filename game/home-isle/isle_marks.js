@@ -190,7 +190,7 @@ export class IsleMarks {
     this.great = this.greatAltar(SITE_SPOTS.find(q => q.kind === 'great'));
     this.tris = this.list.reduce((s, it) => s + it.tris, 0) + this.great.tris;
   }
-  // the great altar (Dec 21, 2026): Christopher's own, the Bower of First Light (shared/epic_great.js), in the place of the
+  // the great altar (Dec 21, 2026): Christopher's own, the Lovers' Bower (shared/epic_great.js), in the place of the
   // arch the lands shared; asleep until it is lit (isle_growth.js). Solid, and with the same three simpler copies as the rest
   greatAltar(S) {
     const W = this.world, y = W.h(S.x, S.z), lit = { value: 0 }, A = epicGreat({ region: 'home', B: BAKED, D: EPIC, lit, mats: materials(lit), ground: groundUnder(W, S.x, y, S.z, S.rot) });

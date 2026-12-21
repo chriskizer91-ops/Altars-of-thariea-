@@ -39,7 +39,7 @@ function lightUp(m, U) {
   m.customProgramCacheKey = () => key + 'Epic1';
 }
 // candle flames burn warm, as in his pictures (Eleven Altars' own are lilac at the edge); an altar can still turn its own
-// another colour (the Frozen Blade's blue: its animate)
+// another colour (the Frostcrown Oracle's blue: its animate)
 function warmFlame(m) { m.fragmentShader = m.fragmentShader.replace(/core=vec3\([^)]*\)/, 'core=vec3(1.,0.86,0.5)').replace(/edge=vec3\([^)]*\)/, 'edge=vec3(1.,0.42,0.08)').replace('c*2.6', 'c*2.0'); }
 
 // ---------------------------------------------------------------- the ground under what stands round it

@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T01:12:18.186Z",
- "seconds": 22.767,
+ "when": "2026-12-21T23:33:46.968Z",
+ "seconds": 26.569,
  "passed": 74,
  "failed": 0,
  "checks": [
@@ -161,9 +161,9 @@
     ],
     [
      "long",
+     "long",
      "short",
-     "short",
-     "short",
+     "long",
      "long"
     ]
    ]
@@ -173,9 +173,9 @@
    "ok": true,
    "got": [
     "long",
+    "long",
     "short",
-    "short",
-    "short",
+    "long",
     "long"
    ]
   },

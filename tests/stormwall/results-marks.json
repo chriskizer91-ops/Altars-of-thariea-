@@ -35,7 +35,7 @@
    "name": "the places' triangles under 1.2 million (laptop, all drawn near)",
    "ok": true,
    "got": {
-    "tris": 115920
+    "tris": 152627
    }
   }
  ],
@@ -81,15 +81,15 @@
    "kind": "altar",
    "x": -79.09,
    "z": -370.43,
-   "w": 14.81,
-   "d": 14.81,
-   "h": 7.92,
-   "bottom": 28.7,
-   "top": 36.62,
-   "tris": 65898
+   "w": 22.06,
+   "d": 22.06,
+   "h": 6.99,
+   "bottom": 26.92,
+   "top": 33.91,
+   "tris": 102605
   }
  ],
- "tris": 115920,
+ "tris": 152627,
  "camps": [
   [
    -14,

@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T00:38:24.183Z",
- "landSeconds": 1.809,
+ "when": "2026-12-21T23:09:24.016Z",
+ "landSeconds": 2.791,
  "checks": 103,
  "failed": 0,
  "fails": [],
@@ -343,18 +343,18 @@
    "kind": "altar",
    "x": -16.91,
    "z": -82.27,
-   "w": 12.1,
-   "d": 13.02,
-   "h": 7.92,
-   "bottom": 57.98,
-   "top": 65.9,
+   "w": 20.58,
+   "d": 20.58,
+   "h": 10.78,
+   "bottom": 57.86,
+   "top": 68.63,
    "box": [
-    -22.54,
-    -88.54,
-    -10.44,
-    -75.51
+    -27.2,
+    -92.56,
+    -6.62,
+    -71.98
    ],
-   "tris": 72210
+   "tris": 184060
   },
   {
    "name": "The cut trunk (the Rite of the Rings)",
@@ -375,16 +375,9 @@
    "tris": 7836
   }
  ],
- "tris": 899446,
+ "tris": 1011296,
  "said": [
   "The green lakes: four of them, each at its own height, green as moss under the trees. +20 XP",
-  "Brass crescents: learned. Keep it on your altar for its strength, or make room.",
-  "Galaxy pot: learned. Keep it on your altar for its strength, or make room.",
-  "Potion bottle: learned. Keep it on your altar for its strength, or make room.",
-  "Briar crowns: learned. Keep it on your altar for its strength, or make room.",
-  "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
-  "Lilac blossom: learned. Keep it on your altar for its strength, or make room.",
-  "Pearls: learned. Keep it on your altar for its strength, or make room.",
   "The Heartwood. The trees grew enormous while its altar burned, and the towns did not. The forest closed over them.",
   "Far off under the trees, a bell is ringing by itself. With every stroke the corruption spreads a little further.",
   "The camp altar rises. On it: Acorns and oak leaves. +15 XP",
