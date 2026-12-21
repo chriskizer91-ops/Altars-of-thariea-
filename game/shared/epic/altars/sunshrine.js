@@ -208,14 +208,14 @@ function swags(A, xs, wall, yaw, sag) {
 // where the game puts things on it (its own metres; degrees from the front, + to the right): game/shared/epic_great.js
 // (a stepped shrine with the fire at the top: the pieces stand along the front edge of its first tier, and on the tier above)
 export const GAME = {
-  scale: 1.35, flat: 4.0,
+  scale: 1.15, flat: 4.4,
   floor: { y: 0.0, r: 4.2 },
   top: { y: 1.0, r: 2.1 },
-  pieces: [{ x0: -0.95, z0: 2.04, x1: -0.32, z1: 2.04, y: 1.004 }, { x0: 0.32, z0: 2.04, x1: 0.92, z1: 2.04, y: 1.004 }, { x0: -0.98, z0: 1.66, x1: -0.34, z1: 1.66, y: 1.004 }, { x0: 0.34, z0: 1.66, x1: 0.86, z1: 1.66, y: 1.004 }, { x0: -0.2, z0: 1.36, x1: 0.4, z1: 1.36, y: 1.704 }],
+  pieces: [{ x0: -1.05, z0: 2.04, x1: -0.28, z1: 2.04, y: 1.004 }, { x0: 0.28, z0: 2.04, x1: 0.98, z1: 2.04, y: 1.004 }, { x0: -1.05, z0: 1.7, x1: -0.3, z1: 1.66, y: 1.004 }, { x0: 0.3, z0: 1.7, x1: 0.9, z1: 1.66, y: 1.004 }, { x0: -0.3, z0: 1.36, x1: 0.42, z1: 1.36, y: 1.704 }],
   holders: [{ r: 4.05, from: 28, to: 332, y: 0 }],
   candles: [[-0.55, 0.2, 2.6], [0.55, 0.2, 2.6], [2.5, 0.2, 1.9], [2.52, 0.2, 0.3], [1.3, 0.2, -2.5], [-1.3, 0.2, -2.5], [-2.52, 0.2, 0.3], [-2.5, 0.2, 1.75]],
-  view: { pos: [1.55, 2.9, 5.6], target: [1.35, 1.25, 0.6], tallPos: [0.1, 3.9, 7.6], tallTarget: [0, 0.35, 0.8] },
-  stand: [[-0.8, 3.35], [0.8, 3.35]],
+  view: { pos: [-0.7, 3.4, 4.5], target: [0.95, 1.0, 0.9], tallPos: [-0.6, 4.7, 4.7], tallTarget: [-0.05, 0.45, 1.1] },      // (from inside the sun temple's ring of pillars)
+  stand: [[-1.75, 3.2], [2.1, 3.1]],
   solids: [
     { box: [0, 0, 5.56, 5.56, -0.2, 0.2, 0] }, { box: [0, 0, 4.36, 4.36, 0, 1.0, 0] }, { box: [0, 0, 2.98, 2.98, 0.9, 1.7, 0] }, { box: [0, 0, 1.74, 1.74, 1.6, 2.3, 0] }, { cyl: [0, -0.05, 0.75, 2.2, 4.4] },
   ],

@@ -184,7 +184,7 @@ export const GAME = {
   holders: [{ r: 3.16, from: 26, to: 104, y: 0.02 }, { r: 3.16, from: -104, to: -26, y: 0.02 }],
   candles: [[-0.62, 0.28, 1.72], [0.62, 0.28, 1.72], [1.55, 0.28, 0.98], [1.55, 0.28, -0.98], [0, 0.28, -1.8], [-1.55, 0.28, -0.98], [-1.55, 0.28, 0.98], [0.0, 0.12, 2.6]],
   view: { pos: [1.05, 2.35, 4.6], target: [0.85, 1.35, 0.2], tallPos: [0.35, 3.0, 6.6], tallTarget: [0, 0.75, 0.4] },
-  stand: [[-0.8, 3.05], [0.8, 3.05]],
+  stand: [[-1.6, 2.95], [1.9, 2.7]],
   solids: [
     { cyl: [0, 0, 2.84, -0.2, 0.12] }, { cyl: [0, 0, 2.54, 0, 0.28] }, { cyl: [0, 0, 1.38, 0.28, 1.03] },
     ...[30, 90, 150, 210, 270, 330].map(a => ({ box: [+(Math.sin(a * Math.PI / 180) * 2).toFixed(3), +(Math.cos(a * Math.PI / 180) * 2).toFixed(3), 0.44, 0.44, 0.28, 3.6, a] })),
@@ -249,15 +249,16 @@ export function dress(A, M) {
   // ---------------------------------------------------------------- roots: old, gnarled, over the platform's foot and the steps
   A.sec('roots');
   const roots = [];
-  for (let k = 0; k < 10; k++) {
-    const a = (k / 10) * TAU + 0.3 + (A.R() - 0.5) * 0.3, r0 = M.bodyR - 0.03, y0 = 0.55 + A.R() * 0.25, out = 2.95 + A.R() * 0.4, side = (A.R() < 0.5 ? -1 : 1) * (0.35 + A.R() * 0.3), wob = () => (A.R() - 0.5) * 0.06;
+  for (let k = 0; k < 18; k++) {
+    const a = (k / 18) * TAU + 0.18 + (A.R() - 0.5) * 0.25, r0 = M.bodyR - 0.2, y0 = 0.42 + A.R() * 0.2, out = 2.95 + A.R() * 0.4, side = (A.R() < 0.5 ? -1 : 1) * (0.35 + A.R() * 0.3), wob = () => (A.R() - 0.5) * 0.06;
     const at_ = (r, y, tw = 0) => V3(sin(a + tw) * r, y, cos(a + tw) * r);
-    roots.push([[at_(r0, y0), at_(r0 + 0.07, 0.43 + wob(), 0.03), at_(1.6, 0.33 + wob(), side * 0.15), at_(1.95, 0.33, side * 0.3), at_(2.3, 0.32 + wob(), side * 0.42), at_(2.5, 0.25, side * 0.5), at_(2.62, 0.14, side * 0.55), at_(2.8, 0.06, side * 0.62), at_(out, 0.0, side * 0.8)], 0.09 + A.R() * 0.035]);
+    if (cos(a) > 0.86) continue;      // (the front is left clear, where the witches stand)
+    roots.push([[at_(r0, y0), at_(r0 + 0.07, 0.43 + wob(), 0.03), at_(1.6, 0.33 + wob(), side * 0.15), at_(1.95, 0.33, side * 0.3), at_(2.3, 0.32 + wob(), side * 0.42), at_(2.5, 0.25, side * 0.5), at_(2.62, 0.14, side * 0.55), at_(2.8, 0.06, side * 0.62), at_(out, 0.0, side * 0.8)], 0.04 + A.R() * A.R() * 0.055]);
   }
   for (let k = 0; k < 6; k++) { if (k === 0 || k === 5) continue; const p = cornerPt(k), a = M.cang[k] + (A.R() - 0.5) * 0.5;
-    roots.push([[V3(p.x * 0.99, 0.64, p.z * 0.99), V3(p.x * 1.08, 0.5, p.z * 1.08), V3(p.x * 1.14, 0.32, p.z * 1.14), V3(sin(a) * 2.55, 0.26, cos(a) * 2.55), V3(sin(a) * 2.75, 0.08, cos(a) * 2.75), V3(sin(a + 0.12) * 3.2, 0.0, cos(a + 0.12) * 3.2)], 0.075]); }
-  const RPAL = ['#2a2024', '#6a5a5a', '#94848a'];
-  roots.forEach(([rp, th], i) => { const g = KIT.bough(A, rp, u => th * 1.35 * (1.1 - 0.75 * u) * (1 + 0.18 * sin(u * 23 + i)), 30 + i * 3, 44, 7, { pal: RPAL, moss: 0.8, ridges: 4, twist: 7 }); if (i % 2 === 0) KIT.mossOn(A, g, 90, 0.028, 7 + i);
+    roots.push([[V3(p.x * 0.99, 0.64, p.z * 0.99), V3(p.x * 1.08, 0.5, p.z * 1.08), V3(p.x * 1.14, 0.32, p.z * 1.14), V3(sin(a) * 2.55, 0.26, cos(a) * 2.55), V3(sin(a) * 2.75, 0.08, cos(a) * 2.75), V3(sin(a + 0.12) * 3.2, 0.0, cos(a + 0.12) * 3.2)], 0.042]); }
+  const RPAL = ['#120c10', '#3a2a2a', '#6e564c'];
+  roots.forEach(([rp, th], i) => { const g = KIT.bough(A, rp, u => th * 1.35 * (1.15 - 0.85 * u) * (1 + 0.2 * sin(u * 23 + i) + 0.12 * sin(u * 51 + i * 2)), 30 + i * 3, 44, 7, { pal: RPAL, moss: 0.35, ridges: 5, twist: 9 }); if (i % 3 === 0) KIT.mossOn(A, g, 70, 0.028, 7 + i);
     // a side rootlet
     const cv = g.userData.curve, m = cv.getPointAt(0.55), d = cv.getTangentAt(0.55), sd = V3(-d.z, 0, d.x).normalize().multiplyScalar(i % 2 ? 1 : -1);
     KIT.bough(A, [m, m.clone().addScaledVector(sd, 0.25).add(V3(0, -0.04, 0)), m.clone().addScaledVector(sd, 0.55).addScaledVector(d, 0.3).setY(0.0)], u => th * 0.45 * (1 - 0.7 * u), 70 + i, 14, 5, { pal: RPAL }); });
@@ -314,5 +315,5 @@ export function dress(A, M) {
   P.lilacBush(A, -3.6, 0, 1.0, 1.1); P.lilacBush(A, 3.7, 0, 0.6, 1.0); P.lilacBush(A, -2.9, 0, -2.4, 1.2); P.lilacBush(A, 3.0, 0, -2.2, 1.1);
   // ---------------------------------------------------------------- the golden shaft: motes drifting down through it, fireflies
   for (let k = 0; k < 170; k++) { const u = A.R(), p = V3(4.6, 7.4, -2.6).lerp(V3(1.6, 1.0, 0.6), u); p.add(V3((A.R() - 0.5) * 1.0 * (0.4 + u), (A.R() - 0.5) * 0.5, (A.R() - 0.5) * 1.0 * (0.4 + u))); A.add(new THREE.OctahedronGeometry(0.008 + A.R() * 0.01, 0), A.R() < 0.7 ? '#ffe0a0' : '#fff0c8', 1.8, [p.x, p.y, p.z]); }
-  for (let k = 0; k < 40; k++) { const a = A.R() * TAU, r = 2.6 + A.R() * 2.6, y = 0.4 + A.R() * 3.4; A.add(new THREE.OctahedronGeometry(0.012 + A.R() * 0.008, 0), A.R() < 0.6 ? '#ffd870' : '#e8c8ff', 2.0, [sin(a) * r, y, cos(a) * r]); }
+  for (let k = 0; k < 40; k++) { const a = A.R() * TAU, r = 2.6 + A.R() * 2.6, y = 0.4 + A.R() * 3.4; A.add(new THREE.OctahedronGeometry(0.006 + A.R() * 0.004, 0), A.R() < 0.6 ? '#ffd870' : '#e8c8ff', 2.0, [sin(a) * r, y, cos(a) * r]); }
 }
