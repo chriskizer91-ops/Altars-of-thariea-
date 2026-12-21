@@ -76,7 +76,7 @@ function mirrorGLSL(deep, M) {
             float yy=q.y-uMirArch.w, ro=uMirArchS.x, ri=uMirArchS.y, op=uMirArchS.z-uMirArch.w, tp=uMirArchS.w-uMirArch.w;
             bool outer=u<ro&&yy<tp-(tp-op)*(u*u)/(ro*ro), inner=u<ri&&yy<op*(1.-0.38*(u*u)/(ri*ri));
             if(yy>0.&&outer&&!inner) mrA=ta; } } }
-        for(int i=0;i<4;i++){ vec4 P=uMirPost[i]; if(P.w<-100.) continue; vec2 rel=P.xy-vW.xz; float L=length(mrD.xz); float s=dot(rel,mrD.xz)/(L*L);
+        for(int i=0;i<10;i++){ vec4 P=uMirPost[i]; if(P.w<-100.) continue; vec2 rel=P.xy-vW.xz; float L=length(mrD.xz); float s=dot(rel,mrD.xz)/(L*L);
           if(s<=0.) continue; vec2 cl=vW.xz+mrD.xz*s; if(distance(cl,P.xy)<P.z&&vW.y+mrD.y*s<P.w&&(mrTH<0.||s<mrTH)&&(mrA<0.||s<mrA)) mrA=s; }
         if(mrTH>0.&&(mrA<0.||mrTH<mrA)){ vec2 hq=(vW+mrD*mrTH).xz; float h0=texture2D(uH,hmUV(hq)).r;
           vec3 ln=normalize(vec3(h0-texture2D(uH,hmUV(hq+vec2(3.,0.))).r,3.,h0-texture2D(uH,hmUV(hq+vec2(0.,3.))).r));
@@ -184,9 +184,9 @@ export class MereWorld extends RegionWorld {
         const mix = /vec3 col=mix\((uDeep|deep),sky,[^;]*\);/g, found = m.fragmentShader.match(mix);
         if (!found || found.length !== 1) throw new Error('Mirrormere look: the water colour line was not found once');
         const deep = /uDeep/.test(found[0]) ? 'uDeep' : 'deep';
-        m.fragmentShader = m.fragmentShader.replace(found[0], () => mirrorGLSL(deep, M)).replace('varying vec3 vW;', 'varying vec3 vW; uniform float uMirTop; uniform vec4 uMirPost[4]; uniform vec4 uMirArch; uniform vec4 uMirArchS; uniform sampler2D uMirCone; uniform vec4 uMirGrid;');
+        m.fragmentShader = m.fragmentShader.replace(found[0], () => mirrorGLSL(deep, M)).replace('varying vec3 vW;', 'varying vec3 vW; uniform float uMirTop; uniform vec4 uMirPost[10]; uniform vec4 uMirArch; uniform vec4 uMirArchS; uniform sampler2D uMirCone; uniform vec4 uMirGrid;');
         m.uniforms.uMirTop = { value: this.mirrorTop() };
-        m.uniforms.uMirPost = { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, -1e3)) };
+        m.uniforms.uMirPost = { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, -1e3)) };
         m.uniforms.uMirArch = { value: new THREE.Vector4(0, 0, 0, 0) }; m.uniforms.uMirArchS = { value: new THREE.Vector4(0, 0, 0, 0) };
         m.uniforms.uMirCone = { value: null }; m.uniforms.uMirGrid = { value: new THREE.Vector4(0, 1, 0, 0) };
         this.mirror = m.uniforms;
@@ -261,6 +261,10 @@ export class MereWorld extends RegionWorld {
   mirrorArch(great) {
     this.mirrorCone();      // Altars (Mirrormere, look pass 3): the line's map again, now the places have shaped the ground
     if (!this.mirror || !great) return null;
+    // (Dec 21, 2026) the Celestial Mirror has no arch: its pool and its nine moon-topped columns stand in the water as posts
+    if (great.model.epic) { const A = great.model, M = A.meta, s = A.scale, y = great.y, c = Math.cos(A.grp.rotation.y), n = Math.sin(A.grp.rotation.y), P = this.mirror.uMirPost.value;
+      P[0].set(great.x, great.z, M.rimR * s, y + M.rimY * s); M.cols.slice(0, 9).forEach(([x, , z], i) => P[i + 1].set(great.x + (x * c + z * n) * s, great.z + (z * c - x * n) * s, M.colPW * s * 0.62, y + (M.colTop + 0.3) * s));
+      this.mirror.uMirArchS.value.set(0, 0, 0, 0); return this.mirrorArchInfo = { posts: 1 + M.cols.length }; }
     // (the stone model holds the dais as well: only stone more than 1.2 m above the dais' foot is the arch)
     const g = great.model.stone.geometry, P = g.attributes.position, grp = great.model.grp; let y0 = 1e9, y1 = -1e9, x1 = 0, zt = 0;
     for (let i = 0; i < P.count; i++) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); }

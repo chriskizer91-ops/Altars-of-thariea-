@@ -22,8 +22,11 @@ import { moonstair, needle, well, island, library, elderhollow, cottage, wellsta
 import { KIT, kitMaterials, pieceGeometry, pieceInstance, animateSpins } from 'ea/altars.js';
 import * as GEO from 'ea/geo.js';
 import { WL, U } from 'ea/world.js';
-import { SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
+import { SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, SITE_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
 import * as EA_LAYOUT from 'ea/layout.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/bower.js';
+import * as EPIC from '../shared/epic/altars/bower.js';
 import FINDS from './finds.json';      // Dec 10: the glow of the Drift's fifth island (finds.json driftGlow)
 
 const { atan2, cos, sin, hypot, PI } = Math;
@@ -184,7 +187,21 @@ export class IsleMarks {
       const b = it.box, rr = Math.max(0.5, Math.min(1.6, Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2 * 0.8)), K = new Col(); K.cyl(rr, rr, Math.max(0.9, b.max.y), [(b.min.x + b.max.x) / 2, 0, (b.min.z + b.max.z) / 2], 12); K.into(this.solids, [a.x, y, a.z], a.rot);
       it.altar = true; it.cullD = 260; this.altars.push(it);           // (Eleven Altars draws each little altar within 260 m)
     }
-    this.tris = this.list.reduce((s, it) => s + it.tris, 0);
+    this.great = this.greatAltar(SITE_SPOTS.find(q => q.kind === 'great'));
+    this.tris = this.list.reduce((s, it) => s + it.tris, 0) + this.great.tris;
+  }
+  // the great altar (Dec 21, 2026): Christopher's own, the Bower of First Light (shared/epic_great.js), in the place of the
+  // arch the lands shared; asleep until it is lit (isle_growth.js). Solid, and with the same three simpler copies as the rest
+  greatAltar(S) {
+    const W = this.world, y = W.h(S.x, S.z), lit = { value: 0 }, A = epicGreat({ region: 'home', B: BAKED, D: EPIC, lit, mats: materials(lit), ground: groundUnder(W, S.x, y, S.z, S.rot) });
+    fixNormals(A.stone.geometry); A.grp.position.set(S.x, y, S.z); A.grp.rotation.y = S.rot; this.scene.add(A.grp); A.update(0, 0);
+    greatSolids(this.solids, A, S.x, y, S.z, S.rot);
+    const levels = [A.props.G]; if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
+    for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own))); for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
+    const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
+    for (const g of sg) fixNormals(g);
+    return { model: A, lit, inst, levels, sg, shown: 0, x: S.x, z: S.z, y, tris: A.tris, lodTris: levels.slice(1).map(L => L.tris) };
   }
   // the wind: how hard a well pushes up at p (0 outside): Eleven Altars' own (landmarks.js updraft)
   updraft(p) {
@@ -204,6 +221,9 @@ export class IsleMarks {
       if (show) sp.push(...it.levels[k].spins);
     }
     animateSpins(sp, dt, 1);
+    const g = this.great; if (g) { const d = hypot(cam.x - g.x, cam.z - g.z), dn = Math.max(0, hypot(d, cam.y - g.y) - 4.7); g.model.grp.visible = !this.off && d < (this.preset === 'phone' ? 260 : 420); let k = 0;
+      if (this.force != null) k = Math.min(this.force, g.levels.length - 1); else while (k < g.levels.length - 1 && dn > this.lodD[k]) k++;
+      if (k !== g.shown) { g.inst.forEach((ins, i) => { ins.grp.visible = i === k; }); g.model.stone.geometry = g.sg[k]; g.shown = k; } }
   }
   // for the tests: each structure built again exactly as Eleven Altars' own Landmarks.build and Altars build it (its own
   // settings, its own spots' ground), so its size can be set beside the one here. Only the tests call this.

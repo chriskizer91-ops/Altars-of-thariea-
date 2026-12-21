@@ -106,6 +106,8 @@ export const LEVEL = [
   // so the full-size observatory (8 m round) and its fallen stones stand on it
   lv(SPOTS.observatory, 15, 19, true),
   ...WELL_SPOTS.map(w => lv(w.at, 4, 9)),
+  // the great altar, the Bower of First Light (Dec 21, 2026): its paving is flat and only a hand high, so the ground under it is too
+  lv(SITE_SPOTS.find(s => s.kind === 'great'), 4.4, 8.5, true),
 ];
 // HOLES: dug ground. The Wellstair's shaft (full size: 6 m across... 12 m deep), and the Hidden Library's cave (full size:
 // its floor 14 m round its middle, Eleven Altars' own way of digging it)

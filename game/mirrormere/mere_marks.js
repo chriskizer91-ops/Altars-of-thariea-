@@ -37,7 +37,9 @@ import { Landmarks } from 'ea/chapter/mirrormere/landmarks.js';
 import { daisSolids, pillars } from 'ea/chapter/mirrormere/island.js';
 import { stonesModel } from 'ea/chapter/mirrormere/stonesmodel.js';
 import { START } from 'ea/chapter/mirrormere/glyphs.js';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/mirror.js';
+import * as EPIC from '../shared/epic/altars/mirror.js';
 import { kitMaterials, pieceInstance } from 'ea/altars.js';
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
@@ -155,7 +157,6 @@ export class MereMarks {
     await progress('The drowned island', 0.92);
     // the drowned island: the dais and centre stone (solid), the broken pillars (solid), the great altar on the dais
     const I = P.island;
-    daisSolids(solids, I, I.face);
     const ring = this.ring = pillars(scene, solids, I, WL);
     this.covenPillars(ring.grp); this.pillarFeet(ring.grp, I);
     this.list.push({ name: 'The broken pillars', kind: 'pillars', x: I.x, z: I.z, grp: ring.grp, tris: ring.tris });
@@ -267,20 +268,22 @@ export class MereMarks {
   // set where its chapter sets it (rest.js: on the dais' ground, chapter index.js siteGround: the island's base), turned
   // to face the standing stones. Its kit pieces get Home Isle's cheaper copies
   altar(I) {
-    const lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: 'mirrormere', lit, mats });
-    this.dropLights(A.grp); gradeStone(A.stone.material); fixNormals(A.stone.geometry);
-    A.grp.position.set(I.x, I.base, I.z); A.grp.rotation.y = I.face; this.scene.add(A.grp);
+    // (the Celestial Mirror, Dec 21, 2026: a pool on a flat stone ring. The ring lies just out of the water, on two drowned steps)
+    const y = WL - 0.02, lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'mirrormere', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(this.world, I.x, y, I.z, I.face) });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
+    A.grp.position.set(I.x, y, I.z); A.grp.rotation.y = I.face; this.scene.add(A.grp);
+    greatSolids(this.solids, A, I.x, y, I.z, I.face);      // its steps, its table and its pillars are solid (epic/altars/mirror.js GAME.solids)
     A.update(0, 0);
     // the kit pieces (lanterns, the brass sky, threads, candles, roots, lilies): Home Isle's simpler copies, swapped by distance
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     // the stone itself: Eleven Altars' baked game model, and Home Isle's simpler copies of it too
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const g of sg) fixNormals(g);
-    this.great = { model: A, lit, inst, levels, sg, shown: 0, x: I.x, z: I.z, y: I.base, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };
+    this.great = { model: A, lit, inst, levels, sg, shown: 0, x: I.x, z: I.z, y, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };
     this.list.push({ name: 'The great altar', kind: 'altar', x: I.x, z: I.z, grp: A.grp, tris: A.tris, great: true });
   }
   // the three standing stones (stonesmodel.js), on the ground at their spot, looking at the island, at the rite's

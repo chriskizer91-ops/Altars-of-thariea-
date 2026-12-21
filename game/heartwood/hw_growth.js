@@ -51,6 +51,7 @@ import { tripOf } from './hw_trip.js';      // (the journey: arriving from Bogmi
 import { fixNormals } from './hw_marks.js';
 import FINDS from './hw_finds.json';
 import ARRIVE from './hw_arrive.json';
+import { greatSlots, greatSpots, greatView, greatStand, greatHolders } from '../shared/epic_great.js';
 
 const { hypot, atan2, sin, cos, PI, min, max } = Math;
 const QS = new URLSearchParams(location.search);
@@ -210,6 +211,7 @@ export class HeartGrowth {
   }
   // ---------------------------------------------------------------- what is shown on an altar (isle_growth.js)
   slots(site, n) {
+    if (site.model.epic) return greatSlots(site.model, n);      // (an epic altar: its own working spots, shared/epic_great.js)
     const top = site.model.top.y + 0.004, out = [], span = min(site.kind === 'great' ? 1.3 : 1.0, 0.26 * (n - 1));
     for (let i = 0; i < n; i++) out.push({ x: n > 1 ? -span / 2 + span * i / (n - 1) : 0, y: top, z: n > 2 ? (i % 2 ? -0.13 : 0.1) : 0 });
     return out;
@@ -239,6 +241,7 @@ export class HeartGrowth {
     return { obj: g, tris };
   }
   candleSpots(site) {
+    if (site && site.model.epic) return greatSpots(site.model, CANDLE_RING.deg);
     const W = this.p.world, r = site && site.kind === 'great' ? site.model.top.r + 1.35 : CANDLE_RING.r;
     return CANDLE_RING.deg.map(d => { const a = d * PI / 180, lx = sin(a) * r, lz = cos(a) * r;
       if (!site) return { x: lx, z: lz, y: 0 };
@@ -298,15 +301,16 @@ export class HeartGrowth {
   siteView(site) {
     const top = site.model.top, tall = innerWidth < innerHeight, k = tall ? 1.6 : 1;
     let loc;
-    if (site.kind === 'great') loc = tall ? { pos: [2.4, top.y + 3.2, 9.5], target: [0, top.y - 0.4, 0] } : { pos: [3.5, top.y + 2.4, 8.5], target: [1.2, top.y, 0] };
+    if (site.model.epic) loc = greatView(site.model, tall);
+    else if (site.kind === 'great') loc = tall ? { pos: [2.4, top.y + 3.2, 9.5], target: [0, top.y - 0.4, 0] } : { pos: [3.5, top.y + 2.4, 8.5], target: [1.2, top.y, 0] };
     else loc = tall ? { pos: [0.55 * k, top.y + 0.95 * k, 1.75 * k], target: [0, top.y - 0.55, -0.05] } : { pos: [1.25, top.y + 0.9, 1.85], target: [0.62, top.y - 0.1, -0.05] };
     const w = (p) => { const c = cos(site.rot), s = sin(site.rot); return [site.x + p[0] * c + p[2] * s, site.y + p[1], site.z - p[0] * s + p[2] * c]; };
     return { pos: w(loc.pos), look: w(loc.target) };
   }
   witchesAt(site) {
     const P = this.p, c = cos(site.rot), s = sin(site.rot), W = P.world, d = site.kind === 'great' ? 3.6 : 1.9, lz = site.kind === 'great' ? 4.2 : -0.3;
-    [[P.player(), -d], [P.ally(), d]].forEach(([w, side]) => {
-      const lx = side, x = site.x + lx * c + lz * s, z = site.z - lx * s + lz * c;
+    [[P.player(), -d], [P.ally(), d]].forEach(([w, side], i) => {
+      const st = site.model.epic ? greatStand(site.model, i) : { x: side, z: lz }, x = site.x + st.x * c + st.z * s, z = site.z - st.x * s + st.z * c;
       const g = site.kind === 'great' ? (P.solids.floor(x, site.y + 2, z, 0.5, 4) ?? max(W.h(x, z), site.y + site.model.floor.y)) : W.h(x, z);
       w.pos.set(x, g, z); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.dashT = 0;
       w.yaw = atan2(site.x - x, site.z - z);
@@ -326,6 +330,7 @@ export class HeartGrowth {
     const G = pieceGeometry(BUILDS.holder, 5); fixNormals(G.solid);
     const n = (R.D.levels.greatAltars[LAND] || {}).holders || 5, fy = g.model.floor.y, r = CANDLE_RING.holderR;
     g.holders = [];
+    if (g.model.epic) { for (const q of greatHolders(g.model, n)) { const inst = pieceInstance(G, g.model.mats); inst.grp.position.set(q.x, q.y, q.z); g.model.grp.add(inst.grp); g.holders.push({ grp: inst.grp, candle: null, a: q.a }); } return; }
     for (let i = 0; i < n; i++) {
       const a = (i - (n - 1) / 2) * CANDLE_RING.holderStep * PI / 180, inst = pieceInstance(G, g.model.mats);
       inst.grp.position.set(sin(a) * r, fy, cos(a) * r); g.model.grp.add(inst.grp);

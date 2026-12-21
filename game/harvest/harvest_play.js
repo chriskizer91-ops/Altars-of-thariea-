@@ -47,6 +47,7 @@ import { HarvestLessons } from './harvest_lessons.js';
 import { HarvestBeasts } from './harvest_beasts.js';      // Altars (Harvest Downs, step 4): the animals, cursed and calmed (crows, harvest mice, the Chalk Mare)
 import { HarvestFight } from './harvest_fight.js';        // Altars (Harvest Downs, step 4): staged fights (snarls, scarecrows) and the Gleaner
 import { Journey } from '../shared/journey.js';      // Altars (the journey): the chapter's title card
+import { safeBloom } from '../shared/safe_bloom.js';
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -172,7 +173,7 @@ async function start(preset) {
   }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
+  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(safeBloom(bloom));
   composer.addPass(new OutputPass());
   mood = new Mood({ U, scene, hemi: hemiL, moon: moonL, bloom, renderer, Q, corrupt: DATA.corrupt });
   parts.mat.uniforms.uScale.value = innerHeight * 0.6; world.ffMat.uniforms.uScale.value = innerHeight;

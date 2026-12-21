@@ -44,6 +44,7 @@ import { MesasLessons } from './mesas_lessons.js';      // Altars (mesas, step 3
 import { MesasBeasts } from './mesas_beasts.js';      // Altars (mesas, step 4): the animals, cursed and calmed
 import { MesasFight } from './mesas_fight.js';      // Altars (mesas, step 4): staged fights and the Third Sun
 import { Journey } from '../shared/journey.js';      // Altars (the journey, Dec 14): the chapter's title card    // Altars (Mirrormere, step 3 stage C): the lessons (Home Isle's runner, with Mirrormere's list)
+import { safeBloom } from '../shared/safe_bloom.js';
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -167,7 +168,7 @@ async function start(preset) {
   if (lessons.on) { growth.told.tip = 1; S.leapHint = S.windHint = true; }      // the lessons teach these instead (the opening line is the first lesson's first step)
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
+  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(safeBloom(bloom));
   composer.addPass(new OutputPass());
   mood = new Mood({ U, scene, hemi: hemiL, moon: moonL, bloom, renderer, Q, corrupt: DATA.corrupt });
   parts.mat.uniforms.uScale.value = innerHeight * 0.6; world.ffMat.uniforms.uScale.value = innerHeight;

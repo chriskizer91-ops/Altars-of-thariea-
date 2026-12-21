@@ -45,6 +45,7 @@ import { HeartBeasts } from './hw_beasts.js';      // Altars (Heartwood, step 4)
 import { HeartFight } from './hw_fight.js';        // Altars (Heartwood, step 4): staged fights (snarls, Rotwardens) and the gate (the Knell)
 import { Journey } from '../shared/journey.js';      // Altars (the journey): the chapter's title card
 import FINDS from './hw_finds.json';
+import { safeBloom } from '../shared/safe_bloom.js';
 const HW_LINES = FINDS.lines;
 
 const $ = s => document.querySelector(s);
@@ -171,7 +172,7 @@ async function start(preset) {
   }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
+  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(safeBloom(bloom));
   composer.addPass(new OutputPass());
   mood = new Mood({ U, scene, hemi: hemiL, moon: moonL, bloom, renderer, Q, corrupt: DATA.corrupt });
   parts.mat.uniforms.uScale.value = innerHeight * 0.6; world.ffMat.uniforms.uScale.value = innerHeight;

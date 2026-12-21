@@ -15,6 +15,18 @@ function picture(b64, srgb) {
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4;
   return t;
 }
+// (Dec 21, 2026) some of the models' points came with no direction at all (0, 0, 0): lit, they turned the whole picture
+// black through the glow pass. Each such point gets the direction of the faces round it (straight up if it has none)
+export function mendNormals(g) {
+  const N = g.attributes.normal, P = g.attributes.position, I = g.index; if (!N || !I) return 0;
+  const bad = new Map(); for (let i = 0; i < N.count; i++) if (Math.hypot(N.getX(i), N.getY(i), N.getZ(i)) < 0.05) bad.set(i, new THREE.Vector3());
+  if (!bad.size) return 0;
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let t = 0; t < I.count; t += 3) { const q = [I.getX(t), I.getX(t + 1), I.getX(t + 2)]; if (!q.some(i => bad.has(i))) continue;
+    a.fromBufferAttribute(P, q[0]); b.fromBufferAttribute(P, q[1]).sub(a); c.fromBufferAttribute(P, q[2]).sub(a); b.cross(c); for (const i of q) if (bad.has(i)) bad.get(i).add(b); }
+  for (const [i, v] of bad) { if (v.lengthSq() < 1e-24) v.set(0, 1, 0); v.normalize(); N.setXYZ(i, v.x, v.y, v.z); }
+  N.needsUpdate = true; return bad.size;
+}
 function make(id) {
   const P = PACKED[id]; if (!P) return null;
   const n = P.count, q = new Uint16Array(bytes(P.pos).buffer), nr = new Int8Array(bytes(P.nrm).buffer), uq = new Uint16Array(bytes(P.uv).buffer);
@@ -25,6 +37,7 @@ function make(id) {
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   const ib = bytes(P.idx); g.setIndex(new THREE.BufferAttribute(P.big ? new Uint32Array(ib.buffer) : new Uint16Array(ib.buffer), 1));
   g.computeBoundingBox(); g.computeBoundingSphere();
+  mendNormals(g);
   const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(P.color[0], P.color[1], P.color[2]), roughness: P.rough, metalness: P.metal, side: P.double ? THREE.DoubleSide : THREE.FrontSide });
   if (P.map) m.map = picture(P.map, true);
   if (P.nmap) { m.normalMap = picture(P.nmap, false); m.normalScale.set(P.nscale, P.nscale); }

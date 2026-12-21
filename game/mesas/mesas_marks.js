@@ -20,7 +20,9 @@
 // Marked, left empty: the Third Sun's spot (step 4's gate fight, behind asks.thirdSun in mesas_levels.json).
 // No lights are added (the great altar's own are left out, as on Home Isle and Mirrormere).
 import * as THREE from 'three';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/sunshrine.js';
+import * as EPIC from '../shared/epic/altars/sunshrine.js';
 import { pieceInstance } from 'ea/altars.js';
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
@@ -122,19 +124,19 @@ export class MesasMarks {
   // ---------------------------------------------------------------- the great altar (Mirrormere's and Northwood's altar(), with the Red Mesas' own)
   altar(G) {
     const W = this.world, y = W.h(G.x, G.z);
-    const lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: REGION, lit, mats });
-    this.dropLights(A.grp); gradeStone(A.stone.material); fixNormals(A.stone.geometry);
+    const lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'redmesas', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(W, G.x, y, G.z, G.face) });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(G.x, y, G.z); A.grp.rotation.y = G.face; this.scene.add(A.grp);
     A.update(0, 0);
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const g of sg) fixNormals(g);
-    // the dais is solid (a low drum 4.7 m round, 0.5 m high, as the witches step onto it)
-    const d = new THREE.CylinderGeometry(4.7, 4.9, 0.5, 24); d.translate(G.x, y + 0.25 - 0.3, G.z); this.solids.add(d);
+    // its steps, its table and its pillars are solid (epic/altars/sunshrine.js GAME.solids)
+    greatSolids(this.solids, A, G.x, y, G.z, G.face);
     G.y = y;
     this.great = { model: A, lit, inst, levels, sg, shown: 0, x: G.x, z: G.z, y, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };
     this.list.push({ name: 'The great altar (the sun temple)', kind: 'altar', x: G.x, z: G.z, grp: A.grp, tris: A.tris, great: true });

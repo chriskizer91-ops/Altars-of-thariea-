@@ -30,7 +30,9 @@ import { Landmarks } from 'ea/chapter/bogmire/landmarks.js';
 import { Heart } from 'ea/chapter/bogmire/heart.js';
 import { restyleWeb, dimWeb } from './bog_web.js';      // (wave 2: the web drawn as threads, not a wire dome)
 import { RushLights } from 'ea/chapter/bogmire/rushlights.js';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/fen.js';
+import * as EPIC from '../shared/epic/altars/fen.js';
 import { kitMaterials, pieceInstance } from 'ea/altars.js';
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
@@ -178,19 +180,19 @@ export class BogMarks {
   // the great altar on the peat island: Eleven Altars' greatAltar, Bogmire's own, asleep; in the island's middle, facing
   // the way in (sites.js altar.rot), on the island's ground. Its kit pieces get Home Isle's cheaper copies (as Mirrormere)
   altar(I) {
-    const W = this.world, y = W.h(I.x, I.z), lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: 'bogmire', lit, mats });
-    this.dropLights(A.grp); gradeStone(A.stone.material); fixNormals(A.stone.geometry);
+    const W = this.world, y = W.h(I.x, I.z), lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'bogmire', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(W, I.x, y, I.z, I.rot) });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(I.x, y, I.z); A.grp.rotation.y = I.rot; this.scene.add(A.grp);
     A.update(0, 0);
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const g of sg) fixNormals(g);
-    // its stone is solid (a witch walks round the altar, not through it): a low drum the size of its foot
-    { const b = new THREE.Box3().setFromObject(A.stone), r = Math.max(1.2, Math.min(3.2, (b.max.x - b.min.x) * 0.3)), g = new THREE.CylinderGeometry(r, r, 1.6, 12); g.translate(I.x, y + 0.8, I.z); this.solids.add(g); this.altarSolidR = +r.toFixed(2); }
+    // its steps, its table and its pillars are solid (epic/altars/fen.js GAME.solids)
+    greatSolids(this.solids, A, I.x, y, I.z, I.rot);
     this.great = { model: A, lit, inst, levels, sg, shown: 0, x: I.x, z: I.z, y, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };
     this.list.push({ name: 'The great altar', kind: 'altar', x: I.x, z: I.z, grp: A.grp, tris: A.tris, great: true });
   }

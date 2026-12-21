@@ -30,7 +30,9 @@
 // show: Mirrormere leaves its ship out too), any extra light (Home Isle's call 9: every light costs every surface on the
 // phone).
 import * as THREE from 'three';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/frost.js';
+import * as EPIC from '../shared/epic/altars/frost.js';
 import { KIT, kitMaterials, pieceGeometry, pieceInstance } from 'ea/altars.js';
 import { tube, lathe, V3 } from 'ea/kit.js';
 import { daisSolids } from 'ea/chapter/mirrormere/island.js';
@@ -221,16 +223,17 @@ export class FrostMarks {
   }
   // the great altar in the observatory's middle, facing the doorway (Frostcrown's own: altars2 region 'frostcrown')
   altar(I) {
-    const lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: 'frostcrown', lit, mats });
-    this.dropLights(A.grp); gradeStone(A.stone.material); fixNormals(A.stone.geometry);
+    const lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'frostcrown', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(this.world, I.x, I.base, I.z, I.face) });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(I.x, I.base, I.z); A.grp.rotation.y = I.face; this.scene.add(A.grp);
-    daisSolids(this.solids, { x: I.x, z: I.z, base: I.base }, I.face);
+    // its steps, its table and its pillars are solid (epic/altars/frost.js GAME.solids)
+    greatSolids(this.solids, A, I.x, I.base, I.z, I.face);
     A.update(0, 0);
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const g of sg) fixNormals(g);
     this.great = { model: A, lit, inst, levels, sg, shown: 0, x: I.x, z: I.z, y: I.base, face: I.face, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };

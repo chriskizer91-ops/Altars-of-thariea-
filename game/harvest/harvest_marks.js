@@ -24,10 +24,12 @@
 //     great altar can be lit, harvest_levels.json asks.gleaner) and the Chalk Mare (the great beast, on her skyline)
 // No lights are added.
 import * as THREE from 'three';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/reaping.js';
+import * as EPIC from '../shared/epic/altars/reaping.js';
 import { pieceInstance, pieceGeometry } from 'ea/altars.js';
 import { BY_ID, builderFor } from 'ea/workshop/pieces.js';
-import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
+import { shapeGround, keepGrassOff, smooth } from 'ea/chapter/mirrormere/places/ground.js';
 import { Scales } from 'ea/props/scales.js';
 import { addPropToSolids } from 'ea/props/baked.js';
 import { U } from 'ea/world.js';
@@ -83,19 +85,20 @@ export class HarvestMarks {
   altar(G) {
     const W = this.world, y = G.base != null ? G.base : W.h(G.x, G.z), mid = W.middle || { x: 0, z: 0 };
     G.face = atan2(mid.x - G.x, mid.z - G.z);
-    const lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: 'harvest', lit, mats });
-    this.dropLights(A.grp); gradeStone(A.stone.material); fixNormals(A.stone.geometry);
+    const lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'harvest', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(W, G.x, y, G.z, G.face) });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(G.x, y, G.z); A.grp.rotation.y = G.face; this.scene.add(A.grp);
+    keepGrassOff(W, U, G.x, G.z, A.floor.r + 1.4, (px, pz) => smooth(A.floor.r - 0.1, A.floor.r + 0.9, hypot(px - G.x, pz - G.z)));      // no grass through its paving
     A.update(0, 0);
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const g of sg) fixNormals(g);
-    // the dais is solid (Northwood's: a low drum 4.7 m round, 0.5 m high, as the witches step onto it)
-    const d = new THREE.CylinderGeometry(4.7, 4.9, 0.5, 24); d.translate(G.x, y + 0.25 - 0.3, G.z); this.solids.add(d);
+    // its steps, its table and its pillars are solid (epic/altars/reaping.js GAME.solids)
+    greatSolids(this.solids, A, G.x, y, G.z, G.face);
     this.great = { model: A, lit, inst, levels, sg, shown: 0, x: G.x, z: G.z, y, face: G.face, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };
     this.list.push({ name: "The great altar (the chalk horse's eye)", kind: 'altar', x: G.x, z: G.z, grp: A.grp, tris: A.tris, great: true });
   }

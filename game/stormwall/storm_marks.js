@@ -13,7 +13,9 @@
 // Left out on purpose: the Wrecklight (step 4: only its spot, P.wrecklight, the lighthouse roof), Horncliff (step 4),
 // the wreck (no model: only its spot, where a find lies, storm_finds.json), the camp altars' models (storm_growth.js).
 import * as THREE from 'three';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/wreck.js';
+import * as EPIC from '../shared/epic/altars/wreck.js';
 import { kitMaterials, pieceInstance } from 'ea/altars.js';
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
@@ -182,15 +184,16 @@ export class StormMarks {
   // the great altar on the stack's top: Eleven Altars' greatAltar, the Stormwall's own, asleep, turned as storm_layout.js gives it (its back to the
   // broken arch's side); its kit pieces get the cheaper copies, as Mirrormere's
   altar(G) {
-    const lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: 'stormwall', lit, mats });
-    this.dropLights(A.grp); if (A.stone) { gradeStone(A.stone.material); fixNormals(A.stone.geometry); }
+    const lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'stormwall', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(this.world, G.x, G.base, G.z, G.face) });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(G.x, G.base, G.z); A.grp.rotation.y = G.face; this.scene.add(A.grp);
+    greatSolids(this.solids, A, G.x, G.base, G.z, G.face);      // its steps, its table and its pillars are solid (epic/altars/wreck.js GAME.solids)
     A.update(0, 0);
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const g of sg) fixNormals(g);
     this.great = { model: A, lit, inst, levels, sg, shown: 0, x: G.x, z: G.z, y: G.base, tris: A.tris, lodTris: levels.slice(1).map((L, k) => L.tris + triCount(sg[k + 1])) };

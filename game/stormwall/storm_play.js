@@ -48,6 +48,7 @@ import { StormLessons } from './storm_lessons.js';    // Altars (the Stormwall, 
 import { Journey } from '../shared/journey.js';      // Altars (the journey, Dec 14): the chapter's title card
 import { StormBeasts } from './storm_beasts.js';      // Altars (the Stormwall, step 4): the animals, cursed and calmed (seabirds, seals, crabs, cliff goats, Horncliff)
 import { StormFight } from './storm_fight.js';        // Altars (the Stormwall, step 4): staged fights (snarls, anchor husks) and the Wrecklight
+import { safeBloom } from '../shared/safe_bloom.js';
 
 // Altars (the Stormwall): the coast's movement rules. PROPOSALS (the report's calls): sheer rock is ground rising more than
 // 1.5 m in 1 m ahead of her (56 degrees; the cliff road is no steeper than 1 in 3); Ivyhold climbs it at 3 m a second.
@@ -182,7 +183,7 @@ async function start(preset) {
   }
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(bloom);
+  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05); bloom.enabled = Q.bloom; composer.addPass(safeBloom(bloom));
   composer.addPass(new OutputPass());
   mood = new Mood({ U, scene, hemi: hemiL, moon: moonL, bloom, renderer, Q, corrupt: DATA.corrupt });
   parts.mat.uniforms.uScale.value = innerHeight * 0.6; world.ffMat.uniforms.uScale.value = innerHeight;

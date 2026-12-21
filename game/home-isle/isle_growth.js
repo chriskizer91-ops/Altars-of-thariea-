@@ -26,7 +26,7 @@
 // ?fresh (forget what was saved). Any test switch starts a fresh game that is not saved. ?candles=old: the code-built candles.
 import * as THREE from 'three';
 import * as R from 'ea/rules/index.js';
-import { lesserAltar, greatAltar } from 'ea/altars2/models.js';
+import { lesserAltar } from 'ea/altars2/models.js';
 import { BY_ID, builderFor } from 'ea/workshop/pieces.js';
 import { pieceGeometry, pieceInstance, KIT } from 'ea/altars.js';
 import { lathe } from 'ea/kit.js';
@@ -43,6 +43,7 @@ import { Journey } from '../shared/journey.js';      // Altars (journey, Dec 14)
 import { here, SPOTS, ALTAR_SPOTS, DRIFT_SPOTS, SITE_SPOTS } from './isle_layout.js';
 import FINDS from './finds.json';
 import { fixNormals } from './isle_marks.js';
+import { greatSlots, greatSpots, greatView, greatStand, greatHolders } from '../shared/epic_great.js';
 
 const { hypot, atan2, sin, cos, PI, min, max } = Math;
 const QS = new URLSearchParams(location.search);
@@ -103,10 +104,11 @@ export class IsleGrowth {
     this.cullD = P.preset === 'phone' ? [140, 200] : [300, 300];
     // ---- the sites: eight camp altars and the great altar
     this.sites = siteList().map(s => {
-      const lit = { value: 0 }, model = s.kind === 'lesser' ? lesserAltar({ region: 'home', lit, raised: 0, seed: s.id.length }) : greatAltar({ region: 'home', lit });
+      const G = s.kind === 'lesser' ? null : P.marks.great;      // (the great altar is built with the places: isle_marks.js)
+      const lit = G ? G.lit : { value: 0 }, model = G ? G.model : lesserAltar({ region: 'home', lit, raised: 0, seed: s.id.length });
       const lights = []; model.grp.traverse(o => { if (o.isLight) lights.push(o); }); for (const l of lights) l.parent.remove(l);
       const gy = h(s.x, s.z);
-      model.grp.position.set(s.x, gy, s.z); model.grp.rotation.y = s.rot; P.scene.add(model.grp);
+      if (!G) { model.grp.position.set(s.x, gy, s.z); model.grp.rotation.y = s.rot; P.scene.add(model.grp); }
       const o = { ...s, y: gy, model, lit, raised: s.kind !== 'lesser', rising: null, reach: s.kind === 'lesser' ? 3.2 : 7.0, pieces: null, lights: lights.length };
       o.view = () => this.siteView(o);
       return o;
@@ -174,6 +176,7 @@ export class IsleGrowth {
   // ---------------------------------------------------------------- what is shown on an altar
   // the pieces stand on the table's top in fixed places, along the runner, every other one a little further back
   slots(site, n) {
+    if (site.model.epic) return greatSlots(site.model, n);      // (an epic altar: its own working spots, shared/epic_great.js)
     const top = site.model.top.y + 0.004, out = [], span = min(site.kind === 'great' ? 1.3 : 1.0, 0.26 * (n - 1));
     for (let i = 0; i < n; i++) out.push({ x: n > 1 ? -span / 2 + span * i / (n - 1) : 0, y: top, z: n > 2 ? (i % 2 ? -0.13 : 0.1) : 0 });
     return out;
@@ -205,6 +208,7 @@ export class IsleGrowth {
   }
   // the candle spots round an altar, in the altar's own space (site null: a flat ground, the menu's view)
   candleSpots(site) {
+    if (site && site.model.epic) return greatSpots(site.model, CANDLE_RING.deg);
     const W = this.p.world, r = site && site.kind === 'great' ? site.model.top.r + 1.35 : CANDLE_RING.r;
     return CANDLE_RING.deg.map(d => { const a = d * PI / 180, lx = sin(a) * r, lz = cos(a) * r;
       if (!site) return { x: lx, z: lz, y: 0 };
@@ -269,7 +273,8 @@ export class IsleGrowth {
   siteView(site) {
     const top = site.model.top, tall = innerWidth < innerHeight, k = tall ? 1.6 : 1;
     let loc;
-    if (site.kind === 'great') loc = tall ? { pos: [2.4, top.y + 3.2, 9.5], target: [0, top.y - 0.4, 0] } : { pos: [3.5, top.y + 2.4, 8.5], target: [1.2, top.y, 0] };
+    if (site.model.epic) loc = greatView(site.model, tall);
+    else if (site.kind === 'great') loc = tall ? { pos: [2.4, top.y + 3.2, 9.5], target: [0, top.y - 0.4, 0] } : { pos: [3.5, top.y + 2.4, 8.5], target: [1.2, top.y, 0] };
     else loc = tall ? { pos: [0.55 * k, top.y + 0.95 * k, 1.75 * k], target: [0, top.y - 0.55, -0.05] } : { pos: [1.25, top.y + 0.9, 1.85], target: [0.62, top.y - 0.1, -0.05] };
     const w = (p) => { const c = cos(site.rot), s = sin(site.rot); return [site.x + p[0] * c + p[2] * s, site.y + p[1], site.z - p[0] * s + p[2] * c]; };
     return { pos: w(loc.pos), look: w(loc.target) };
@@ -277,9 +282,9 @@ export class IsleGrowth {
   // the two witches stand either side of the altar, facing it (outside the candle ring)
   witchesAt(site) {
     const P = this.p, c = cos(site.rot), s = sin(site.rot), W = P.world, d = site.kind === 'great' ? 3.6 : 1.9, lz = site.kind === 'great' ? 4.2 : -0.3;
-    [[P.player(), -d], [P.ally(), d]].forEach(([w, side]) => {
-      const lx = side, x = site.x + lx * c + lz * s, z = site.z - lx * s + lz * c;
-      w.pos.set(x, max(W.h(x, z), site.kind === 'great' ? site.y + site.model.floor.y : -1e9), z); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.dashT = 0;
+    [[P.player(), -d], [P.ally(), d]].forEach(([w, side], i) => {
+      const st = site.model.epic ? greatStand(site.model, i) : { x: side, z: lz }, x = site.x + st.x * c + st.z * s, z = site.z - st.x * s + st.z * c;
+      w.pos.set(x, site.kind === 'great' ? (P.solids.floor(x, site.y + 2, z, 0.5, 4) ?? W.h(x, z)) : W.h(x, z), z); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.dashT = 0;
       w.yaw = atan2(site.x - x, site.z - z);
     });
   }
@@ -298,6 +303,7 @@ export class IsleGrowth {
     const G = pieceGeometry(BUILDS.holder, 5); fixNormals(G.solid);
     const n = (R.D.levels.greatAltars.home || {}).holders || 3, fy = g.model.floor.y, r = 3.0;
     g.holders = [];
+    if (g.model.epic) { for (const q of greatHolders(g.model, n)) { const inst = pieceInstance(G, g.model.mats); inst.grp.position.set(q.x, q.y, q.z); g.model.grp.add(inst.grp); g.holders.push({ grp: inst.grp, candle: null, a: q.a }); } return; }
     for (let i = 0; i < n; i++) {
       const a = (i - (n - 1) / 2) * 30 * PI / 180, inst = pieceInstance(G, g.model.mats);
       inst.grp.position.set(sin(a) * r, fy, cos(a) * r); g.model.grp.add(inst.grp);

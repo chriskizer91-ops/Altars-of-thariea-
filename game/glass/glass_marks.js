@@ -22,7 +22,9 @@
 // spot is marked, glass_layout.js), Noi's airship, extra lights (the window light is a glowing shape, not a light).
 // Coven's look: Home Isle's colour grade, copied from mere_marks.js (step 5 can fold them into game/shared/).
 import * as THREE from 'three';
-import { greatAltar } from 'ea/altars2/models.js';
+import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
+import { BAKED } from '../shared/epic/baked/hourglass.js';
+import * as EPIC from '../shared/epic/altars/hourglass.js';
 import { kitMaterials, pieceInstance } from 'ea/altars.js';
 import { daisSolids } from 'ea/chapter/mirrormere/island.js';
 import { clearProps } from 'ea/chapter/land.js';
@@ -220,11 +222,12 @@ export class GlassMarks {
   // the great altar on its dais at the dry oasis: Eleven Altars' greatAltar, the Glass Desert's own, asleep; turned to face
   // the caravan town; on a disc of dark fused glass; its kit pieces get Home Isle's cheaper copies (copied from mere_marks.js)
   altar(I) {
-    const lit = { value: 0 }, mats = materials(lit), A = greatAltar({ region: 'glassdesert', lit, mats });
-    this.dropLights(A.grp); gradeStone(A.stone.material); fixNormals(A.stone.geometry);
+    const lit = { value: 0 }, mats = materials(lit), A = epicGreat({ region: 'glassdesert', B: BAKED, D: EPIC, lit, mats, ground: groundUnder(this.world, I.x, I.base, I.z, I.face), flat: 4.6 });
+    this.dropLights(A.grp); fixNormals(A.stone.geometry);      // (his altars keep their own colours, as his pictures show them)
     A.grp.position.set(I.x, I.base, I.z); A.grp.rotation.y = I.face; this.scene.add(A.grp);
     A.update(0, 0);
-    daisSolids(this.solids, I, I.face);
+    // its steps, its table and its pillars are solid (epic/altars/hourglass.js GAME.solids)
+    greatSolids(this.solids, A, I.x, I.base, I.z, I.face);
     // the fused glass: a wide low disc round the dais' foot, dark and glossy, a little uneven in colour
     const R = OASIS.dais, g = new THREE.CylinderGeometry(R, R + 0.35, 0.4, 56, 3), n = g.attributes.position.count, col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { const x = g.attributes.position.getX(i), z = g.attributes.position.getZ(i), k = 0.5 + 0.5 * sin(x * 0.9 + z * 0.4) * cos(z * 0.7 - x * 0.2);
@@ -235,8 +238,8 @@ export class GlassMarks {
     const G0 = A.props.G, levels = [G0];
     if (!QS.has('nolod')) LOD.err.forEach((e, k) => levels.push(simplerPiece(levels[levels.length - 1], e, k)));
     for (const L of levels) for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(L[q]);
-    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, mats)));
-    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.grp.add(ins.grp); }
+    const inst = levels.map((L, k) => (k === 0 ? A.props.inst : pieceInstance(L, A.own)));
+    for (const ins of inst.slice(1)) { ins.grp.visible = false; A.body.add(ins.grp); }
     const sg = [A.stone.geometry]; if (!QS.has('nolod')) LOD.err.forEach(e => sg.push(simpler(sg[sg.length - 1], e) || sg[sg.length - 1]));
     for (const gg of sg) fixNormals(gg);
     this.great = { model: A, lit, inst, levels, sg, shown: 0, x: I.x, z: I.z, y: I.base, face: I.face, glass, tris: A.tris };
