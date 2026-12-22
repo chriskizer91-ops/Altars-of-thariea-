@@ -1,5 +1,5 @@
 export const ARRIVED = String.raw`(() => { const G = __M().growth, s = G.summary(), J = G.journey || {};
-  return { level: s.level, xp: s.xp, by: s.arrived && s.arrived.by, pieces: Object.keys(s.held).filter(k => s.held[k] > 0).length,
+  return { level: s.level, xp: s.xp, by: s.arrived && s.arrived.by, pieces: Object.keys(s.held || {}).filter(k => s.held[k] > 0).length,
     io: s.learned.io.length, kore: s.learned.kore.length, beaten: J.beaten || null, lowest: J.lowest || null, lands: J.lands || null,
     problems: (G.arriveProblems || []).slice(0, 6), greatLit: s.greatLit }; })()`;
 export const FINISH = String.raw`(() => { const G = __M().growth, out = { quick: 0, forced: [] };
