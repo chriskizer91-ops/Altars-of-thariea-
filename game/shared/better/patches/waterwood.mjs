@@ -2,9 +2,9 @@
 // hanging moss on cards beside its solid parts, all on the one picture. Pieces without `cut` are drawn exactly as before.
 const F = 'src/edges/bake/baked.js';
 export const PATCHES = [
-  [F, 'T.ready = Promise.all([D.col, D.nx, D.ny, D.ao, D.moss, D.det || D.ao].map(load)).then(([ic, ix, iy, io, im, id]) => {', 'T.ready = Promise.all([D.col, D.nx, D.ny, D.ao, D.moss, D.det || D.ao, D.cut || D.ao].map(load)).then(([ic, ix, iy, io, im, id, iu]) => {'],
-  [F, 'M = px(ms, im), b = ms.g', 'M = px(ms, im), KU = D.cut ? px(ms, iu) : null, b = ms.g'],
-  [F, 'B[i + 1] = M[i]; B[i + 2] = 0;', 'B[i + 1] = M[i]; B[i + 2] = KU ? KU[i] : 0;'],
+  // (after iceglass.mjs: a piece has a `thin` picture or a `cut` one, never both; either goes into the mask's blue plane)
+  [F, 'D.thin || D.ao].map(load))', 'D.thin || D.cut || D.ao].map(load))'],
+  [F, 'Q = D.thin ? px(ms, iq) : null', 'Q = D.thin || D.cut ? px(ms, iq) : null'],
   [F, 'defines: { ...(o.clay ? { CLAY: 1 } : {}),', 'side: D.cut ? THREE.DoubleSide : THREE.FrontSide, defines: { ...(D.cut ? { CUT: 1 } : {}), ...(o.clay ? { CLAY: 1 } : {}),'],
   [F, 'vec3 N=normalize(vN); if(!gl_FrontFacing) N=-N;\n', `
         #ifdef CUT
