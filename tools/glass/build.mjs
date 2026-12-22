@@ -74,7 +74,7 @@ const plugin = {
     const stub = (contents) => ({ contents, loader: 'js' });
     b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: the desert's own, slim)
     b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));      // (step 4, as Mirrormere's: the M7 creatures are not in the desert: none of its animals is one)
-    b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]trees[\\/](oak|fir|birch|thorn)\.json$/ }, () => ({ contents: '{}', loader: 'json' }));      // (step 4, for room: the home valley's trees; the desert has none of them, only OLD_TREES is read from trees.js)
+    b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]trees[\\/](oak|fir|birch|thorn|blossom|tealpine)\.json$/ }, () => ({ contents: '{}', loader: 'json' }));      // (step 4, for room: the home valley's trees; the desert has none of them, only OLD_TREES is read from trees.js)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; the desert's own is edges/farland_glass.js)
   },
 };

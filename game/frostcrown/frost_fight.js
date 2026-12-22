@@ -270,7 +270,7 @@ export class FrostFight {
     const P = this.p, g = this.gate, B = F.gate.between;
     this.clearFoes();
     for (const h of this.heroes) { h.w.light = Math.min(100, Math.max(0, h.w.light) + B); h.w.m.root.visible = true; }
-    const next = F.foes[g.fights[g.i + 1].foes[0]].name || g.fights[g.i + 1].foes[0];
+    const nk = g.fights[g.i + 1].foes[0], next = F.foes[nk].name || (this.R.D.foes[nk] || {}).name || nk;
     this.say(`A breath. ${next} rises.`, 2200); this.emit('gateNext', { i: g.i + 1 });
     await wait(this.fast ? 5 : 900);
     await this.stageGate(g.i + 1);

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:44.825Z",
+ "when": "2026-12-22T09:17:39.520Z",
  "pass": 43,
  "of": 43,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 22
+    "ms": 26
    }
   },
   {
@@ -48,19 +48,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2450.971516
+     "at": 1895.615807
     },
     {
      "closed": false,
-     "at": 2481.30475
+     "at": 1929.216164
     },
     {
      "closed": true,
-     "at": 2608.673188
+     "at": 2063.135641
     },
     {
      "closed": false,
-     "at": 2613.732806
+     "at": 2068.626518
     }
    ]
   },
@@ -141,7 +141,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -166,7 +165,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -191,7 +189,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -216,7 +213,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlNorth",
        "snarlNorth"
       ],
       "at": [
@@ -398,13 +394,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.69,
+      "gauge": 0.52,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.71,
+      "gauge": 0.73,
       "down": false
      }
     ],
@@ -448,7 +444,7 @@
      "ground": 0,
      "tried": 1,
      "good": 1,
-     "ms": 3
+     "ms": 0
     }
    }
   },
@@ -463,7 +459,7 @@
     },
     "foes": [
      {
-      "x": 3.12,
+      "x": 4.68,
       "y": 1,
       "z": 15.5
      },
@@ -473,7 +469,7 @@
       "z": 15.5
      },
      {
-      "x": -3.12,
+      "x": -4.68,
       "y": 1,
       "z": 15.5
      }
@@ -502,7 +498,7 @@
   {
    "what": "gate: the Bare Crown fades into the dark every 4th of its turns (N10: no Owl's Eye, so its hits glance)",
    "ok": true,
-   "got": 4
+   "got": 2
   },
   {
    "what": "gate won: the Bare Crown is cut loose, Medium kept for the journey, the Crown gone from its spot, saved, the bangle line said",

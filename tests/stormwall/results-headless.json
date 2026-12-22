@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15T01:13:50.006Z",
+ "when": "2026-12-22T07:55:03.319Z",
  "pass": 25,
  "of": 25,
  "checks": [
@@ -26,17 +26,17 @@
   {
    "name": "no climbing the sheer rock without Ivyhold",
    "pass": true,
-   "info": "face rises 2.2 m in 1 m; she rose 0.28 m in 2.5 s; climbed flag false"
+   "info": "face rises 1.8 m in 1 m; she rose 0.02 m in 2.5 s; climbed flag false"
   },
   {
    "name": "with Ivyhold she climbs it",
    "pass": true,
-   "info": "she rose 6.84 m in 2.5 s (3 m a second while on the face); climbed flag true"
+   "info": "she rose 9.94 m in 2.5 s (3 m a second while on the face); climbed flag true"
   },
   {
    "name": "the first climb is marked (S.climbed, the 'climb' lesson's trigger)",
    "pass": true,
-   "info": "lesson events since: {\"name\":\"moved\",\"n\":10,\"t\":10.2333333333, {\"name\":\"climb\",\"n\":11,\"t\":10.2999999999"
+   "info": "lesson events since: {\"name\":\"moved\",\"n\":10,\"t\":10.2333333333, {\"name\":\"climb\",\"n\":11,\"t\":10.2666666666, {\"name\":\"moved\",\"n\":12,\"t\":11.3999999999, {\"name\":\"moved\",\"n\":13,\"t\":11.9333333333, {\"name\":\"moved\",\"n\":14,\"t\":12.4666666666"
   },
   {
    "name": "Thistledown: the plain glide sinks slower",
@@ -81,7 +81,7 @@
   {
    "name": "both witches learn Ivyhold from it",
    "pass": true,
-   "info": "{\"io\":[\"lunarMend\",\"evergreen\",\"longReach\",\"lanternSight\",\"starfold\",\"eagerHands\",\"moonstep\",\"brambleCradle\",\"moonTithe\",\"hearthheart\",\"reedbreath\",\"featherfoot\",\"rootway\",\"owlsEye\",\"thistledown\",\"crescentBlades\",\"undertow\",\"silverleafSalve\",\"lampKeeper\",\"tideWard\",\"rootWard\",\"rootboundReturn\",\"ivyhold\"],\"kore\":[\"galeKnot\",\"threadbridge\",\"evergreen\",\"longReach\",\"lanternSight\",\"starfold\",\"thornWaltz\",\"moonstep\",\"moonTithe\",\"hearthheart\",\"reedbreath\",\"featherfoot\",\"rootway\",\"owlsEye\",\"thistledown\",\"lastLaugh\",\"undertow\",\"lampKeeper\",\"tideWard\",\"rootWard\",\"ivyhold\"]}"
+   "info": "{\"io\":[\"lunarMend2\",\"evergreen\",\"lanternSight\",\"starfold\",\"eagerHands\",\"moonstep\",\"brambleCradle2\",\"reedbreath\",\"featherfoot\",\"rootway\",\"owlsEye\",\"thistledown\",\"crescentBlades2\",\"lunarMend3\",\"ivyhold\"],\"kore\":[\"threadbridge\",\"evergreen\",\"lanternSight\",\"starfold\",\"thornWaltz\",\"moonstep\",\"reedbreath\",\"featherfoot\",\"rootway\",\"owlsEye\",\"thistledown\",\"lastLaugh\",\"foxfireLure\",\"ivyhold\"]}"
   },
   {
    "name": "the rite panel closes and play goes on",
@@ -135,11 +135,11 @@
   },
   {
    "sheer": {
-    "x": -103.97523336576272,
-    "z": -362.88562154806476,
-    "h": 43.80754535160014,
-    "yaw": 3.9269908169872414,
-    "rise": 2.205055112404118
+    "x": -110.51190410538373,
+    "z": -357.3887632995869,
+    "h": 4.227568680067234,
+    "yaw": 4.71238898038469,
+    "rise": 1.7523934237832526
    }
   },
   {
@@ -210,7 +210,7 @@
   },
   {
    "wayOut": {
-    "wall": -11.579782309995302,
+    "wall": -11.560616848134304,
     "inWayOut": true,
     "building": false,
     "lighting": false,
@@ -219,8 +219,8 @@
     "hold": false,
     "eased": true,
     "at": [
-     -275.44274664427485,
-     -612.9025631312561
+     -275.44796200754956,
+     -612.8695399745752
     ]
    }
   },
@@ -245,7 +245,8 @@
      "witches",
      "great",
      "rites",
-     "plan"
+     "plan",
+     "spells"
     ]
    }
   }
@@ -410,59 +411,44 @@
   },
   "learned": {
    "io": [
-    "lunarMend",
+    "lunarMend2",
     "evergreen",
-    "longReach",
     "lanternSight",
     "starfold",
     "eagerHands",
     "moonstep",
-    "brambleCradle",
-    "moonTithe",
-    "hearthheart",
+    "brambleCradle2",
     "reedbreath",
     "featherfoot",
     "rootway",
     "owlsEye",
     "thistledown",
-    "crescentBlades",
-    "undertow",
-    "silverleafSalve",
-    "lampKeeper",
-    "tideWard",
-    "rootWard",
-    "rootboundReturn",
+    "crescentBlades2",
+    "lunarMend3",
     "ivyhold"
    ],
    "kore": [
-    "galeKnot",
     "threadbridge",
     "evergreen",
-    "longReach",
     "lanternSight",
     "starfold",
     "thornWaltz",
     "moonstep",
-    "moonTithe",
-    "hearthheart",
     "reedbreath",
     "featherfoot",
     "rootway",
     "owlsEye",
     "thistledown",
     "lastLaugh",
-    "undertow",
-    "lampKeeper",
-    "tideWard",
-    "rootWard",
+    "foxfireLure",
     "ivyhold"
    ]
   },
   "teaching": {
    "io": [
     {
-     "id": "brambleCradle",
-     "name": "Bramble Cradle",
+     "id": "brambleCradle2",
+     "name": "Bramble Cradle: full thorns",
      "have": 50,
      "need": 50,
      "learned": true,
@@ -477,8 +463,8 @@
      "from": "worn"
     },
     {
-     "id": "lunarMend",
-     "name": "Lunar Mend",
+     "id": "lunarMend2",
+     "name": "Lunar Mend: full moon",
      "have": 40,
      "need": 40,
      "learned": true,
@@ -493,80 +479,16 @@
      "from": "altar"
     },
     {
-     "id": "longReach",
-     "name": "Long Reach",
-     "have": 30,
-     "need": 30,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "moonTithe",
-     "name": "Moon's Tithe",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "hearthheart",
-     "name": "Hearthheart",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "crescentBlades",
-     "name": "Crescent Blades",
+     "id": "crescentBlades2",
+     "name": "Crescent Blades: five blades",
      "have": 70,
      "need": 70,
      "learned": true,
      "from": "altar"
     },
     {
-     "id": "undertow",
-     "name": "Undertow",
-     "have": 70,
-     "need": 70,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "silverleafSalve",
-     "name": "Silverleaf Salve",
-     "have": 80,
-     "need": 80,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "lampKeeper",
-     "name": "Lamp-Keeper",
-     "have": 80,
-     "need": 80,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "tideWard",
-     "name": "Tide Ward",
-     "have": 80,
-     "need": 80,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "rootWard",
-     "name": "Root Ward",
-     "have": 100,
-     "need": 100,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "rootboundReturn",
-     "name": "Rootbound Return",
+     "id": "lunarMend3",
+     "name": "Lunar Mend: Rootbound Return",
      "have": 120,
      "need": 120,
      "learned": true,
@@ -576,7 +498,7 @@
    "kore": [
     {
      "id": "thornWaltz",
-     "name": "Thorn Waltz",
+     "name": "Blade: Thorn Waltz",
      "have": 70,
      "need": 70,
      "learned": true,
@@ -599,38 +521,6 @@
      "from": "altar"
     },
     {
-     "id": "galeKnot",
-     "name": "Gale Knot",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "longReach",
-     "name": "Long Reach",
-     "have": 30,
-     "need": 30,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "moonTithe",
-     "name": "Moon's Tithe",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "hearthheart",
-     "name": "Hearthheart",
-     "have": 50,
-     "need": 50,
-     "learned": true,
-     "from": "altar"
-    },
-    {
      "id": "lastLaugh",
      "name": "Last Laugh",
      "have": 70,
@@ -639,34 +529,10 @@
      "from": "altar"
     },
     {
-     "id": "undertow",
-     "name": "Undertow",
-     "have": 60,
-     "need": 60,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "lampKeeper",
-     "name": "Lamp-Keeper",
-     "have": 80,
-     "need": 80,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "tideWard",
-     "name": "Tide Ward",
-     "have": 80,
-     "need": 80,
-     "learned": true,
-     "from": "altar"
-    },
-    {
-     "id": "rootWard",
-     "name": "Root Ward",
-     "have": 100,
-     "need": 100,
+     "id": "foxfireLure",
+     "name": "Foxfire Lure",
+     "have": 90,
+     "need": 90,
      "learned": true,
      "from": "altar"
     }
@@ -698,13 +564,6 @@
   },
   "passives": {
    "io": [],
-   "kore": []
-  },
-  "firstForms": {
-   "io": [
-    "harvestMoon",
-    "moonflowerGarden"
-   ],
    "kore": []
   },
   "found": [
@@ -782,17 +641,17 @@
    "by": "baked"
   },
   "edge": {
-   "x": -262.85633882327795,
-   "z": -597.3596439021162,
+   "x": -262.86155418655267,
+   "z": -597.3266207454353,
    "r": 292,
    "bearing": 321,
    "from": {
-    "x": -79.0947846367253,
-    "z": -370.4330231566808
+    "x": -79.1,
+    "z": -370.4
    },
    "shore": {
-    "x": -260.3390572590786,
-    "z": -594.2510600562883,
+    "x": -260.3442726223533,
+    "z": -594.2180368996076,
     "r": 288
    }
   }

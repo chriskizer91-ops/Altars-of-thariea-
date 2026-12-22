@@ -21,7 +21,7 @@ import MTEX from './storm_tex.js';      // Coven's cliff picture (tools/mirrorme
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
 import { noise, fbm, smooth } from 'ea/noise.js';
 import { WALL } from 'ea/regions/region.js';
-import { mapTerrain } from '../shared/mapland.js';
+import { mapTwin, mapTerrain } from '../shared/mapland.js';
 import { rockLODs } from 'ea/geo.js';
 import { PLACES } from 'ea/edges/places.js';
 
@@ -90,8 +90,8 @@ export function stormPlace(data, Q) {
     // its pines and birches (70 to 30), as Coven's Look A firs and birches
     species(W, x, z, sp, w, sd, R) {
       if (OLD_TREES) return R() < 0.7 ? 'pine' : 'birch';
-      const s = R() < 0.5 ? '0' : '1';
-      return (R() < 0.7 ? 'c_fir' : 'c_birch') + s;
+      const v = R(), s = v < 0.5 ? '0' : '1';
+      return mapTwin((R() < 0.7 ? 'c_fir' : 'c_birch') + s, w, (v * 2) % 1, W, x, z);      // (Dec 22: the map's blossom trees and teal pines among them)
     },
     kinds: (Q2) => [...covenTreeKinds(Q2),
       { name: 'scree', lods: rockLODs(77), dist: [Q2.smallD * 0.6, Q2.smallD * 1.3], h: 2, sink: 0.25 },

@@ -22,6 +22,11 @@ import { moonstair, needle, well, island, library, elderhollow, cottage, wellsta
 import { KIT, kitMaterials, pieceGeometry, pieceInstance, animateSpins } from 'ea/altars.js';
 import * as GEO from 'ea/geo.js';
 import { U } from 'ea/world.js';
+import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
+import PAVILION from 'better-kits/moonpavilion.baked.js';      // (Dec 22: made pieces; tools/models/places/leftovers.py)
+import BENCH from 'better-kits/gardenbench.baked.js';
+import BEACON from 'better-kits/mesabeacon.baked.js';
+const MADE = { pavilion: PAVILION, bench: BENCH, beacon: BEACON };
 import { CAVE, POOL, SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, SITE_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
 import * as EA_LAYOUT from 'ea/layout.js';
 import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
@@ -119,6 +124,17 @@ export class IsleMarks {
     const b = it.box; it.r = Math.max(hypot(b.min.x, b.min.z), hypot(b.max.x, b.max.z), 1);
     it.ms = performance.now() - t0; this.list.push(it); return it;
   }
+  // the made pieces and Christopher's own trees of a landmark, stood where its builder says (landmarks.js o.put): each with its far models
+  made(it, puts) {
+    const c = cos(it.rot), s = sin(it.rot), K = this.world.kinds || {}, old = this.oldTree || (this.oldTree = {});
+    puts.forEach(([name, x, y, z, ry, sz], i) => {
+      const L = new THREE.LOD(), D = MADE[name], T = K['c_' + name + (i % 2)]; if (!D && !T) return;
+      if (D) { [0, 1].forEach(l => L.addLevel(new THREE.Mesh(bakedGeometry(D, l), bakedMaterial(D, {})), l ? (this.preset === 'phone' ? 45 : 80) : 0)); L.scale.setScalar(sz); }
+      else { const h = old[name] || (old[name] = (() => { const g = GEO[name + 'LODs'](this.world.Q.detail, name === 'oak' ? 31 : 47)[0].build(); g.computeBoundingBox(); return g.boundingBox.max.y; })()); T.geos[0].computeBoundingBox();
+        T.geos.slice(0, 3).forEach((g, l) => L.addLevel(new THREE.Mesh(g, T.material(l)), l ? this.Q.treeD ? this.Q.treeD[l - 1] : l * 45 : 0)); L.scale.setScalar(sz * h / T.geos[0].boundingBox.max.y); }
+      L.position.set(it.pos[0] + x * c + z * s, it.pos[1] + y, it.pos[2] - x * s + z * c); L.rotation.y = it.rot + ry; this.scene.add(L); L.updateMatrixWorld(true); (it.extra || (it.extra = [])).push(L);
+    });
+  }
   async build(progress) {
     if (window.MeshoptSimplifier) await window.MeshoptSimplifier.ready;
     const W = this.world, h = (x, z) => W.h(x, z), lite = this.preset === 'phone', S = SPOTS;
@@ -142,20 +158,20 @@ export class IsleMarks {
       this.wells.push({ of: w.of, x: w.at.x, z: w.at.z, y0: gy, top, mesh: col });
     }
     await progress('Lifting the Drift', 0.95);
-    { const D = W.Q.detail, treeGeo = { oak: GEO.oakLODs(D, 31)[0].build(), birch: GEO.birchLODs(D, 47)[0].build() };
+    {
       DRIFT_SPOTS.forEach((d, i) => {
         const trees = d.garden ? [['birch', -12, 6, 0.75, 0.3], ['oak', 10, 10, 0.6, 1.2], ['birch', 13, -7, 0.65, 2.0], ['birch', -6, -14, 0.7, 4.1], ['oak', -15, -4, 0.55, 5.2]]
           : [[i % 2 ? 'oak' : 'birch', d.r * 0.3, -d.r * 0.25, 0.42 + (i % 3) * 0.06, i]];
         const y = d.y + up, rot = PI - i * 0.7;
         // Dec 10 (Christopher: 'three Bridges with a glow'): the fifth island's own glowing veins run wider (no new object)
         const G = FINDS.driftGlow, glow = G && G.i === i;
-        const it = this.place(d.name, island, [d.x, y, d.z], rot, 20 + i, { r: d.r, garden: d.garden, seed: i * 13, trees, treeGeo, veins: glow ? G.veins : undefined });
+        const puts = [], it = this.place(d.name, island, [d.x, y, d.z], rot, 20 + i, { r: d.r, garden: d.garden, seed: i * 13, trees, put: (...a) => puts.push(a), veins: glow ? G.veins : undefined }); this.made(it, puts);
         it.float = true; it.r = d.r;
         if (d.garden) {
           this.garden = { x: d.x, z: d.z, y, r: d.r };
           // the garden's stream spilling off its edge (Eleven Altars' own sheet; set where the garden's own path to the edge runs)
           const a = 0.9, lx = cos(a) * d.r, lz = sin(a) * d.r, ex = d.x + lx * cos(rot) + lz * sin(rot), ez = d.z - lx * sin(rot) + lz * cos(rot), H = 60;
-          const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1.6, H, 2, 40).translate(0, -H / 2, 0), WATERFALL()); sheet.position.set(ex, y, ez); sheet.rotation.y = atan2(ex - d.x, ez - d.z) + PI / 2; sheet.frustumCulled = false; this.scene.add(sheet); it.extra = [sheet];
+          const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1.6, H, 2, 40).translate(0, -H / 2, 0), WATERFALL()); sheet.position.set(ex, y, ez); sheet.rotation.y = atan2(ex - d.x, ez - d.z) + PI / 2; sheet.frustumCulled = false; this.scene.add(sheet); (it.extra || (it.extra = [])).push(sheet);
         }
       }); }
     await progress('Pouring the Veilfall', 0.955);
@@ -179,7 +195,7 @@ export class IsleMarks {
     { const p = S.cottage, gy = h(p.x, p.z); this.place('Thimble Cottage', cottage, [p.x, gy, p.z], p.rot, 62); }
     { const p = S.wellstair, gy = h(p.x, p.z + p.r + 8); this.place('Wellstair', wellstair, [p.x, gy, p.z], 0, 63, { depth: p.depth, a0: atan2(-p.z, -p.x) }); }
     { const p = S.observatory, gy = h(p.x, p.z); this.place('Starfall Observatory', observatory, [p.x, gy, p.z], p.rot, 64); }
-    { const p = S.beacon; this.place('Lantern Mesa beacon', beacon, [p.x, h(p.x, p.z), p.z], 0, 7); }
+    { const p = S.beacon, puts = []; this.made(this.place('Lantern Mesa beacon', beacon, [p.x, h(p.x, p.z), p.z], 0, 7, { put: (...a) => puts.push(a) }), puts); }
     await progress('Setting the little altars', 0.96);
     // the eleven little altars: Eleven Altars' own (altars.js class Altars: each kind's own build, its own seed), asleep
     for (const a of ALTAR_SPOTS) {

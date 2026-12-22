@@ -418,14 +418,14 @@
    "rimeWraithBridge": 6.3,
    "rimeWraith": 6.3,
    "rimeWraithCrown": 7.2,
-   "rimeOrrery": 12.6
+   "rimeOrrery": 9
   },
   "wide": {
    "snarlFrost": 0.9,
    "rimeWraithBridge": 1.8,
    "rimeWraith": 1.8,
    "rimeWraithCrown": 2,
-   "rimeOrrery": 9
+   "rimeOrrery": 4.6
   },
   "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the False Moon: its middle 7.4 m over the water, as Eleven Altars' falsemoon.js RISE, the disc 5.8 m across each way)",
   "pitchMoon": 8,

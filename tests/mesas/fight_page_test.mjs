@@ -197,7 +197,7 @@ const tick = (f, x, n) => { for (let i = 0; i < n; i++) { x.P.S.t += 1 / 30; f.u
   await drive(f, x, 'careful', 2400);
   ok('gate: the Third Sun gnawed the light at least once (every fifth turn: both bars emptied), and its gnaw played', f.events.some(e => e.what === 'pull') && sm.moves.includes('gnaw'), sm.moves.filter(m => m === 'gnaw').length);
   if (f.result === 'won') {
-    ok('gate won: the Third Sun is cut loose, falls on the mesa and lies there tarnished, Medium kept for the journey, saved', x.G.thirdSunCut && x.G.bosses.thirdSun === 'medium' && f.sun.state === 'gone' && f.sun.root.visible && sm.moves[sm.moves.length - 1] === 'cutloose' && x.G.saves >= 1 && x.said.some(s => /The day is warm again/.test(s)), { cut: x.G.thirdSunCut, bosses: x.G.bosses, sun: f.summary().sun });
+    ok('gate won: the Third Sun is cut loose, falls on the mesa and lies there tarnished, Medium kept for the journey, saved', x.G.thirdSunCut && x.G.bosses.thirdSun === 'medium' && f.sun.state === 'gone' && f.sun.root.visible && sm.moves[sm.moves.length - 1] === 'cutloose' && x.G.saves >= 1 && x.said.some(s => /true third sun still shines/.test(s)), { cut: x.G.thirdSunCut, bosses: x.G.bosses, sun: f.summary().sun });
     ok('gate won: its three parts were cut in order (threads, wrap, disc) and it gave cutEntity', JSON.stringify(f.events.filter(e => e.what === 'part').map(e => e.next)) === '["wrap","disc"]' && x.deeds.filter(d => d === 'cutEntity').length >= 1, { parts: f.events.filter(e => e.what === 'part').map(e => e.next), deeds: x.deeds });
     x.io.pos.set(SUN.x - 200, 0, 0); tick(f, x, 1); x.io.pos.set(SUN.x - 30, 40, 0); tick(f, x, 200);
     ok('gate won: it never comes down again', f.sun.state === 'gone' && !f.picking && !f.open, f.sun.state);

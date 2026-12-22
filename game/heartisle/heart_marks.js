@@ -18,6 +18,7 @@ import { U, WL } from 'ea/world.js';
 import { smooth } from 'ea/noise.js';
 import { placeSpots, campSpots, ROOM, RING, HALL, TOWERS } from './heart_layout.js';
 import { KEEP, keepFloor, keepUpdate, roadAt } from './heart_keep.js';
+import { keepReady } from '../../assets/3d/kits/keepstone.js';
 import { materials, fixNormals, triCount } from './heart_look.js';
 export { fixNormals, gradeShader } from './heart_look.js';
 
@@ -37,7 +38,7 @@ export class HeartMarks {
     const s = W.SPAWN; P.start = { x: s.x, z: s.z };
     this.start = { x: s.x, z: s.z, yaw: atan2(P.gateOut.x - s.x, P.gateOut.z - s.z), toGate: hypot(P.gateOut.x - s.x, P.gateOut.z - s.z) };
     W.SPAWN = { ...W.SPAWN, yaw: this.start.yaw };
-    await progress('Hearthstone Keep', 0.9);
+    await progress('Hearthstone Keep', 0.9); await keepReady();      // (Dec 22: its stone's pictures are in before she sees it)
     // the places' list (one entry for each kind of piece, with every stone of it), for the tests and the report
     const by = {}; for (const it of KEEP.items) { const n = NAMES[it.k] || it.k; (by[n] || (by[n] = [])).push(it); }
     const kinds = W.kinds || {};

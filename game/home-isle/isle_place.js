@@ -39,7 +39,7 @@ export function islePlace(data, Q) {
     // round the Glowcap Altar, which is named for them
     species(world, x, z, sp, w, sd, R) {
       if (cap && Math.hypot(x - cap.x, z - cap.z) < 34 && R() < 0.4) return 'cap';
-      return sd < 14 && R() < 0.3 ? 'c_thorn' + (R() < 0.5 ? '0' : '1') : mapSpecies(w, R);
+      return sd < 14 && R() < 0.3 ? 'c_thorn' + (R() < 0.5 ? '0' : '1') : mapSpecies(w, R, world, x, z);
     },
     kinds: (Q2) => covenTreeKinds(Q2),
     // no wall of trees: the sea is the edge; no lilies or reeds on the sea

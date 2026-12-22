@@ -254,6 +254,7 @@ export class MereFight {
     if (key === 'falseMoon') {
       const m = this.moon; pos.y = m.WL; if (m.state === 'reflect') { m.rise(); m.t = 3; }
       m.state = 'fight'; m.pos.copy(pos); m.root.position.copy(pos); m.root.visible = true; try { m.model.play('idle'); } catch (_) { }
+      m.root.traverse(o => { if (o.isMesh && o.renderOrder < 3 && [].concat(o.material).some(q => q.transparent)) o.renderOrder = 3; });      // (Dec 22, 2026: the lake is drawn at 2; from above, the lake was painted over the lower half of the moon's disc)
       return { obj: m.root, model: m.model, moon: m, pos };
     }
     const hold = new THREE.Group(), model = await this.make(MODEL[key]);
@@ -280,7 +281,7 @@ export class MereFight {
     const P = this.p, g = this.gate, B = F.gate.between;
     this.clearFoes();
     for (const h of this.heroes) { h.w.light = Math.min(100, Math.max(0, h.w.light) + B); h.w.m.root.visible = true; }
-    const next = F.foes[g.fights[g.i + 1].foes[0]].name || g.fights[g.i + 1].foes[0];
+    const nk = g.fights[g.i + 1].foes[0], next = F.foes[nk].name || (this.R.D.foes[nk] || {}).name || nk;
     this.say(`A breath. ${next} rises.`, 2200); this.emit('gateNext', { i: g.i + 1 });
     await wait(this.fast ? 5 : 900);
     await this.stageGate(g.i + 1);

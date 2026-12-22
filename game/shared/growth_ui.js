@@ -241,7 +241,7 @@ export function makeGrowthUI(host) {
   async function setAt(site, o = {}) {
     const s = st(), before = { io: R.stats(s, 'io'), kore: R.stats(s, 'kore') }, learningBefore = { io: R.learning(s, 'io').map(x => x.id), kore: R.learning(s, 'kore').map(x => x.id) };
     const res = o.result || A.setPlan(s, site.id);
-    if (!res.ok) { host.toast(res.problems.join(' '), 4200); return false; }
+    if (!res.ok) { host.toast((res.problems || []).join(' '), 4200); if (o.result) { host.freeCam(null); host.hold(false); host.hud(true); } return false; }      // (Dec 22, 2026: a great altar lit while the plan could not be set held the game for good)
     B = { site, res, o };
     host.hold(true); host.hud(false); host.witchesAt(site); host.freeCam(site.view());
     gb.className = ''; gb.innerHTML = '';

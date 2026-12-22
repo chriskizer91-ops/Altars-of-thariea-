@@ -14,6 +14,10 @@ import OAK from './trees/oak.json';
 import FIR from './trees/fir.json';
 import BIRCH from './trees/birch.json';
 import THORN from './trees/thorn.json';
+// (Dec 22) the two trees of Christopher's own Tidemark map that were missing here: its honeysuckle tree in pink and purple
+// blossom, and its tall teal pine (tools/models/places/maptrees.py; which stands where: mapland.js mapTwin)
+import BLOSSOM from './trees/blossom.json';
+import TEALPINE from './trees/tealpine.json';
 
 const QS = new URLSearchParams(location.search);
 // Altars (panel): the test panel's Trees switch reloads the page with its settings after a '#panel:' in the address
@@ -25,6 +29,11 @@ const PILOT = QS.get('leaf') === 'pilot';
 // 55%, thorn 0: it has no leaves) toward the meadow's dusk green at the same brightness
 export const LEAF = { tint: [0.88, 1.12, 0.72], green: PILOT ? 0 : 1, gain: 1.9, dusk: [0.30, 0.42, 0.20] };
 const KINDS = { oak: [OAK, 14, 0.7], fir: [FIR, 15, 0.55], birch: [BIRCH, 14, 0.55], thorn: [THORN, 8, 0.0] };
+// their own colours, untouched (no lean to green, no tint), and four shapes each (the last a few triangles, for the far side).
+// The pine is called c_fir..., so every rule the lands have for firs (their size, the gap kept free for the camera) holds for it
+const MAP_KINDS = { blossom: [BLOSSOM, 12, 0], firteal: [TEALPINE, 17, 0] }, OWN = [1, 1, 1];
+// how far their crowns reach, for the lands' "a tree the camera stands inside is not drawn" (TREE_CROWN): c_oak0's four numbers
+export const MAP_CROWN = { c_blossom0: [6.4, 2.2, 5.0, 11.6], c_blossom1: [5.6, 1.8, 4.6, 9.8], c_firteal0: [3.6, 2.4, 0.4, 17.2], c_firteal1: [3.4, 2.0, 0.4, 14.6] };
 
 function arr(a) {
   const [dt, , b64] = a; const raw = atob(b64), u8 = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
@@ -42,11 +51,11 @@ const texL = new THREE.TextureLoader();
 function tex(uri, repeat) { const t = texL.load(uri); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
 const FINISH = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 
-function material(D, greenK) {
+function material(D, greenK, tint = LEAF.tint) {
   return new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     uniforms: { ...U, uBark: { value: tex(D.tex.bark, true) }, uAtlas: { value: tex(D.tex.atlas) }, uGreenK: { value: greenK * LEAF.green },
-      uTint: { value: new THREE.Vector3(...LEAF.tint) }, uGain: { value: LEAF.gain } },
+      uTint: { value: new THREE.Vector3(...tint) }, uGain: { value: LEAF.gain } },
     vertexShader: GLSL + /* glsl */`attribute vec2 wsway; attribute vec2 bk; attribute float part;
       varying vec3 vN, vW; varying vec2 vUv, vBk; varying float vPart;
       void main(){ mat4 m=modelMatrix;
@@ -90,11 +99,11 @@ function material(D, greenK) {
 export function covenTreeKinds(Q) {
   if (OLD_TREES) return [];
   const out = [];
-  for (const [name, [D, h, greenK]] of Object.entries(KINDS)) {
-    const mat = material(D, greenK);
+  for (const [name, [D, h, greenK, tint]] of [...Object.entries(KINDS), ...Object.entries(MAP_KINDS).map(([n, k]) => [n, [...k, OWN]])]) {
+    const mat = material(D, greenK, tint);
     D.variants.forEach((v, i) => {
       const geos = v.levels.map(geo);
-      out.push({ name: 'c_' + name + i, lods: [...geos, geos[2]].map((g) => ({ build: () => g })),
+      out.push({ name: 'c_' + name + i, lods: [...geos, geos[2]].slice(0, 4).map((g) => ({ build: () => g })),
         dist: [...Q.treeD, Q.treeD[2] * 2.6], solid: D.solid, h, material: () => mat });
     });
   }

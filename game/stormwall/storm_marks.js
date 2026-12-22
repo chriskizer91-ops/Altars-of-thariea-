@@ -25,6 +25,7 @@ import TOWER from 'ea/heartisle/bake/tower.baked.js';
 import RUINHOUSE from 'ea/kits/bake/ruinhouse.baked.js';
 import RUINROOF from 'ea/kits/bake/ruinroof.baked.js';
 import { LensPrisms } from 'ea/props/lens_prisms.js';
+import { PavedRoad, fallen, steps } from '../../assets/3d/kits/causeway.js';      // (Dec 22) the old paved causeway
 import { placeSpots, groundShapes, campSpots, moveFirstCamp, FIRST, SIZE } from './storm_layout.js';
 
 const { atan2, cos, sin, hypot, PI } = Math;
@@ -139,6 +140,7 @@ export class StormMarks {
     this.cleared = clearProps(W, R, Object.keys(W.kinds || {})); W.dirtyKinds = true;
     await progress('Raising the lighthouse', 0.9);
     this.lighthouse(P.lighthouse);
+    this.pavedRoad(P.causeway);
     await progress('The hamlets', 0.92);
     for (const H of P.hamlets) this.hamlet(H);
     await progress('The great altar on its stack', 0.93);
@@ -152,6 +154,16 @@ export class StormMarks {
     this.tris = this.list.reduce((s, it) => s + (it.tris || 0), 0);
   }
   causewayDots(P) { const C = P.causeway, out = []; for (let t = 0; t <= C.len; t += 4) out.push({ x: C.a.x + sin(C.yaw) * t, z: C.a.z + cos(C.yaw) * t, r: C.w / 2 + 2 }); return out; }
+  // (Dec 22) the old paved causeway laid on that ridge: worn slabs, kerbs, pitched sides down into the sea, broken off at the gap, its
+  // fallen stones there. Only to be seen: the ground she walks on is the ridge, as before (no floor and no solid is added)
+  pavedRoad(C) {
+    const W = this.world, ux = sin(C.yaw), uz = cos(C.yaw), at = t => [C.a.x + ux * t, C.a.z + uz * t], g = C.gap, h = g.len / 2, ground = (x, z) => W.h(x, z);
+    const R = this.road = new PavedRoad({ water: WL, tint: [1.16, 1.08, 0.98], seed: 9, farD: this.preset === 'phone' ? 34 : 60 });
+    R.run(...at(-2.5), ...at(g.at - h + 0.3), C.top, { to: 'broken' }).run(...at(g.at + h - 0.3), ...at(C.len + 1.5), C.top, { from: 'broken' });
+    fallen(R, { x: at(g.at)[0], z: at(g.at)[1], yaw: C.yaw, half: h, w: C.w, ground, seed: 11 });
+    steps(R, { x: C.a.x, z: C.a.z, yaw: C.yaw, from: C.len - 6, to: C.len + 1.5, ground });      // up the lighthouse's rock
+    this.scene.add(R.done());
+  }
   // the lighthouse: the keep's whole tower on its rock, its tall window toward the land (+z faces the causeway's land end);
   // the lens and its four prisms on the roof platform, unlit (the Rite of the Lamp Room lights it: storm_rite.js)
   lighthouse(L) {
@@ -202,6 +214,7 @@ export class StormMarks {
   updraft() { return null; }
   update(dt, cam) {
     for (const p of this.pairs) { const d = hypot(cam.x - p.x, cam.z - p.z), far = this.force != null ? this.force > 0 : d > this.farD + p.r; p.g.visible = !this.off; p.near.visible = !far; p.far.visible = far; }
+    if (this.road) this.road.update(cam, this.off);
     if (this.lens) { this.lens.root.visible = !this.off && !this.lensHidden && hypot(cam.x - this.roof.x, cam.z - this.roof.z) < this.cullD; this.lens.update(dt); }
     const g = this.great; if (!g) return; const d = hypot(cam.x - g.x, cam.z - g.z);
     g.model.grp.visible = !this.off && d < this.cullD;

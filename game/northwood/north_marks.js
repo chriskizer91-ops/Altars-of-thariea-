@@ -14,8 +14,8 @@
 //   - the great altar in Eldergrove: Eleven Altars' greatAltar, Northwood's own (altars2/regions.js: its near-black stone,
 //     amber metal, owl feathers), ASLEEP (step 3 lights it), in the ring of the oldest pines (north_place.js)
 //   - the carved owl perch, the Owl's Rite's tool (Eleven Altars' props/owl_perch.js, baked), beside the great altar
-//   - the frozen waterfall: no waterfall model exists. Eleven Altars' ice wall (Frostcrown's kit, kits/bake/icewall: a
-//     glacier's broken edge, 14 m wide, 9 m tall) stands at the foot of the wood's steepest face, its back to the face
+//   - the frozen waterfall: its own model since Dec 22 (assets/3d/kits/frozenfall: a slate crag 15 m wide and 9 m tall with the
+//     falls hung over it and its plunge pool), on the wood's steepest face, its back to the face
 //   - the Bare Crown's spot (step 4): marked only (this.P.crown, in summary()); nothing stands there yet
 //   - the charcoal clearings: Eleven Altars' own, their floors painted black in north_place.js; nothing stands in them
 // The houses' walls are solid as in Eleven Altars (kits/ruins ruinCollide, from its house plan: a witch walks in at the
@@ -31,7 +31,7 @@ import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
 import RUINHOUSE from 'ea/kits/bake/ruinhouse.baked.js';
 import RUINROOF from 'ea/kits/bake/ruinroof.baked.js';
 import RUINWALL from 'ea/edges/bake/ruinwall.baked.js';
-import ICEWALL from 'ea/kits/bake/icewall.baked.js';
+import FROZENFALL from 'better-kits/frozenfall.baked.js';      // (Dec 22: its own model; tools/models/places/leftovers.py)
 import { OwlPerch } from 'ea/props/owl_perch.js';
 import { addPropToSolids } from 'ea/props/baked.js';
 import { U } from 'ea/world.js';
@@ -119,8 +119,10 @@ export class NorthMarks {
   falls(F) {
     const W = this.world, rot = F.yaw + PI, c = cos(rot), s = sin(rot);
     let lo = 1e9; for (let a = -7; a <= 7; a += 1) for (let b = -2; b <= 2; b += 1) lo = min(lo, W.h(F.x + a * c + b * s, F.z - a * s + b * c));
-    const set = this.bakedSet(ICEWALL), r = this.ruin(set, F.x, lo - 0.3, F.z, rot, 1);
+    const set = this.bakedSet(FROZENFALL), r = this.ruin(set, F.x, lo - 0.3, F.z, rot, 1);
     this.ice = r; r.grp.updateMatrixWorld(true);
+    // no grass through the plunge pool's ice (its middle 5 m out from the face, 4.9 by 3.4 m)
+    { const px = F.x + 0.1 * c - 5 * s, pz = F.z - 0.1 * s - 5 * c; keepGrassOff(W, U, px, pz, 7, (x, z) => { const dx = x - px, dz = z - pz; return smooth(0.95, 1.12, hypot((dx * c - dz * s) / 5.2, (dx * s + dz * c) / 3.8)); }); }
     const g = set.far.clone(); g.applyMatrix4(r.grp.matrixWorld); this.solids.add(g);
     this.list.push({ name: 'The frozen waterfall', kind: 'falls', x: F.x, z: F.z, grp: r.grp, tris: set.tris[0] });
   }

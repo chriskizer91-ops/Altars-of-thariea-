@@ -27,12 +27,14 @@ import * as THREE from 'three';
 import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
 import { BAKED } from '../shared/epic/baked/reaping.js';
 import * as EPIC from '../shared/epic/altars/reaping.js';
-import { pieceInstance, pieceGeometry } from 'ea/altars.js';
-import { BY_ID, builderFor } from 'ea/workshop/pieces.js';
+import { pieceInstance } from 'ea/altars.js';
+import { BY_ID } from 'ea/workshop/pieces.js';
 import { shapeGround, keepGrassOff, smooth } from 'ea/chapter/mirrormere/places/ground.js';
 import { Scales } from 'ea/props/scales.js';
 import { addPropToSolids } from 'ea/props/baked.js';
 import { U } from 'ea/world.js';
+import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
+import BARROWDOOR from 'better-kits/barrowdoor.baked.js';      // (Dec 22: the barrows' doors, a model of their own; tools/models/places/leftovers.py)
 import { gradeStone, materials, fixNormals, simpler, simplerPiece, triCount, LOD } from './harvest_look.js';
 
 const { atan2, cos, sin, hypot, PI, max, min } = Math;
@@ -106,17 +108,15 @@ export class HarvestMarks {
   // yaw), set into the mound; each door's slab is solid (a box round its stones)
   doors(list) {
     const def = BY_ID.dolmen; if (!def) { this.noDoors = 'no dolmen piece'; return; }
-    const lit = { value: 0 }, mats = materials(lit), W = this.world;
-    const G = pieceGeometry(builderFor(def), 11, defaultOpts(def), def.secs || null, def.center || null);
-    for (const q of ['solid', 'thin', 'galaxy', 'painted']) fixNormals(G[q]);
+    const W = this.world;
     this.doorList = list.map((b, i) => {
       const r = b.r * DOOR.into, x = b.x + sin(b.yaw) * r, z = b.z + cos(b.yaw) * r, y = W.h(x, z);
-      const inst = pieceInstance(G, mats); inst.grp.position.set(x, y - 0.15, z); inst.grp.rotation.y = b.yaw; inst.grp.scale.setScalar(DOOR.s); this.scene.add(inst.grp);
+      const inst = { grp: new THREE.LOD() }; [0, 1].forEach(l => inst.grp.addLevel(new THREE.Mesh(bakedGeometry(BARROWDOOR, l), bakedMaterial(BARROWDOOR, {})), l ? (this.preset === 'phone' ? 40 : 70) : 0)); inst.grp.position.set(x, y - 0.15, z); inst.grp.rotation.y = b.yaw; this.scene.add(inst.grp);
       inst.grp.updateMatrixWorld(true);
       const half = (def.meta && def.meta.half) || 1.37, top = (def.meta && def.meta.top) || 0.98, box = new THREE.BoxGeometry(half * 2 * DOOR.s, top * DOOR.s, 1.1 * DOOR.s);
       box.translate(0, top * DOOR.s / 2 - 0.15, 0); box.rotateY(b.yaw); box.translate(x, y, z); this.solids.add(box);
       b.door = { x, z, y, out: { x: sin(b.yaw), z: cos(b.yaw) } };
-      this.list.push({ name: `Barrow ${i + 1}'s stone door`, kind: 'door', x, z, grp: inst.grp, tris: G.tris });
+      this.list.push({ name: `Barrow ${i + 1}'s stone door`, kind: 'door', x, z, grp: inst.grp, tris: BARROWDOOR.near.tris });
       return { x, z, y, grp: inst.grp };
     });
   }
@@ -159,4 +159,3 @@ export class HarvestMarks {
     return out;
   }
 }
-function defaultOpts(def) { const o = {}; for (const [k, v] of Object.entries(def.opts || {})) o[k] = v[0]; return o; }

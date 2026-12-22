@@ -249,7 +249,7 @@ export class MereMarks {
   // over the lake bed. The bed is raised under each pillar to its foot (within 0.9 m, eased out by 2.2 m), under water
   pillarFeet(grp, I) {
     const W = this.world, foot = I.base - 0.2 + 0.05; let n = 0;
-    grp.children.forEach(c => { if (c.geometry.type !== 'CylinderGeometry') return; c.geometry.computeBoundingSphere(); const p = c.geometry.boundingSphere.center;
+    grp.children.forEach(c => { const at = c.userData.pillar; if (!at && c.geometry.type !== 'CylinderGeometry') return; c.geometry.computeBoundingSphere(); const p = at || c.geometry.boundingSphere.center;
       n += shapeGround(W, U, p.x, p.z, 2.5, (x, z, h) => { const d = Math.hypot(x - p.x, z - p.z); return d < 2.2 ? Math.max(h, foot + (h - foot) * smooth(0.9, 2.2, d)) : h; }); });
     this.pillarCells = n;
   }
@@ -260,7 +260,8 @@ export class MereMarks {
   covenPillars(grp) {
     if (QS.has('eacolours')) return;
     const m = covenMat({ value: 0 }); m.flatShading = true;
-    grp.traverse(o => { if (!o.isMesh) return; const c = o.material.color, g = o.geometry, n = g.attributes.position.count, col = new Float32Array(n * 3), glow = new Float32Array(n);
+    grp.traverse(o => { if (!o.isMesh) return; if (!o.material.color) { fixNormals(o.geometry); o.material = gradeShader(o.material); return; }      // (Dec 22: made pillars, painted)
+      const c = o.material.color, g = o.geometry, n = g.attributes.position.count, col = new Float32Array(n * 3), glow = new Float32Array(n);
       for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
       g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('glow', new THREE.BufferAttribute(glow, 1)); o.material = m; });
   }

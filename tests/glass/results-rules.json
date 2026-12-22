@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:06.274Z",
+ "when": "2026-12-22T05:17:21.427Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -165,50 +165,50 @@
    "pass": true,
    "got": {
     "mirrormere": {
-     "abilities": 1,
      "gear": 4,
+     "abilities": 1,
      "recipes": 1,
      "items": 4
     },
     "bogmire": {
-     "abilities": 1,
      "gear": 4,
+     "abilities": 1,
      "recipes": 0,
      "items": 3
     },
     "heartwood": {
-     "abilities": 1,
      "gear": 5,
+     "abilities": 1,
      "recipes": 2,
      "items": 2
     },
     "northwood": {
-     "abilities": 1,
      "gear": 3,
+     "abilities": 1,
      "recipes": 1,
      "items": 0
     },
     "harvest": {
-     "abilities": 1,
      "gear": 3,
+     "abilities": 1,
      "recipes": 0,
      "items": 4
     },
     "stormwall": {
-     "abilities": 1,
      "gear": 2,
+     "abilities": 1,
      "recipes": 0,
      "items": 5
     },
     "frostcrown": {
-     "abilities": 1,
      "gear": 2,
+     "abilities": 1,
      "recipes": 0,
      "items": 5
     },
     "mesas": {
-     "abilities": 1,
      "gear": 1,
+     "abilities": 1,
      "recipes": 0,
      "items": 2
     }

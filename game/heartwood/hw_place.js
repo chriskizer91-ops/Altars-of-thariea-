@@ -55,7 +55,7 @@ export function heartPlace(data, Q) {
       // (Mirrormere's): "by the water" in real metres, and only on the bank (under 4 m above the water)
       if (sd < 22 && W.h(x, z) < W.wlAt(x, z) + 4 && R() < 0.55) return 'willow';
       if (w.leafy > 0.5 && noise(X * 0.006 + 200, Z * 0.006 - 50) > 0.7 && R() < 0.35) return 'cap';
-      return mapSpecies(w, R);      // (Dec 21: as the Tidemark map's kinds of ground say)
+      return mapSpecies(w, R, W, x, z);      // (Dec 21: as the Tidemark map's kinds of ground say)
     },
     // Eleven Altars' Heartwood: the trees grew enormous (oaks most of all), by its own numbers, for Coven's trees too
     treeScale(sp, R) { return /oak/.test(sp) ? 1.35 + R() * 0.5 : /fir|pine/.test(sp) ? 1.15 + R() * 0.3 : 1.1 + R() * 0.25; },

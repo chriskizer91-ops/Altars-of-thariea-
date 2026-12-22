@@ -56,7 +56,7 @@ export function merePlace(data, Q) {
       // the bank, under 4 m above the water: at one third 22 m from the water reaches over the low cliffs to their tops.
       if (sd < 22 && W.h(x, z) < W.wlAt(x, z) + 4 && R() < 0.55) return 'willow';
       if (w.leafy > 0.5 && noise(X * 0.006 + 200, Z * 0.006 - 50) > 0.7 && R() < 0.35) return 'cap';
-      return mapSpecies(w, R);      // (Dec 21: as the Tidemark map's kinds of ground say)
+      return mapSpecies(w, R, W, x, z);      // (Dec 21: as the Tidemark map's kinds of ground say)
     },
     // Altars (Mirrormere, look pass): one more kind, 'scree': Eleven Altars' own rock model as small fallen stones at the
     // feet of the rock faces. It is not solid (the witches walk and swim through it, as through ferns), so no way round

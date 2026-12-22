@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:22.067Z",
+ "when": "2026-12-22T09:17:34.395Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 39
+    "ms": 38
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2083.869943
+     "at": 1509.46986
     },
     {
      "closed": false,
-     "at": 2131.142632
+     "at": 1554.515068
     },
     {
      "closed": true,
-     "at": 2263.071726
+     "at": 1677.03182
     },
     {
      "closed": false,
-     "at": 2268.381345
+     "at": 1682.93808
     }
    ]
   },
@@ -215,6 +215,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -233,15 +234,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 166
+    "near": 184
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 95,
-    "alone": 305
+    "both": 96,
+    "alone": 304
    }
   },
   {
@@ -255,6 +256,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -279,6 +281,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -303,6 +306,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -457,13 +461,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.76,
+      "gauge": 0.7,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.67,
+      "gauge": 0.68,
       "down": false
      }
     ],
@@ -558,11 +562,11 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:325",
-    "0:262",
-    "0:186",
-    "0:123",
-    "0:61"
+    "0:344",
+    "0:281",
+    "0:227",
+    "0:132",
+    "0:69"
    ]
   },
   {

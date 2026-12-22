@@ -30,7 +30,7 @@ import { makeWitch, animateWitch as animateWitch0, setCamera, setVeil, talk, sho
 const VEIL_TALK = 0.5;
 const VEIL_WALK = (() => { const v = parseFloat(new URLSearchParams(location.search).get('walkveil')); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.25; })();
 import { makePanel } from '../shared/panel.js';      // Altars (panel): the hidden test panel (tap the corner numbers)
-import { OLD_TREES } from '../shared/trees.js';
+import { OLD_TREES, MAP_CROWN } from '../shared/trees.js';
 import { makePacer } from '../shared/pacer.js';      // Altars: the frame cap (smooth 30 on the phone)
 const AIR0 = { glide: false, vy: 0, speed: 0, dash: false, dive: false };   // Altars (glide): what animateWitch is told when she is on the ground
 import { addUniforms, Mood } from '../shared/look.js';
@@ -220,7 +220,7 @@ function lookHaze() { U.uFogDensity.value *= HAZE; renderer.toneMappingExposure 
 // 1.5 m clear of it. Each crown's shape is measured from the tree models (TREE_CROWN: how far the branches reach at a
 // low height and at a high one, times the tree's size, and half a metre more for the needles' tips). The tree stays
 // solid to walk into (only the drawing leaves it out: the trees' lists are swapped back at once). Computer side only.
-const TREE_CROWN = { c_fir0: [4.8, 0, 0.3, 14.7], c_fir1: [4.4, 0, 0.3, 13.4], c_birch0: [4.5, 1.5, 7.0, 12], c_birch1: [4.5, 1.5, 7.0, 12], c_oak0: [5, 2.5, 5, 12], c_oak1: [5, 2.5, 5, 12], willow: [6.2, 0, 5.6, 7.5], cap: [3, 4, 3, 9], pine: [3.6, 1, 0.3, 14] };      // (pine: Eleven Altars' own, with the panel's old trees)
+const TREE_CROWN = { ...MAP_CROWN, c_fir0: [4.8, 0, 0.3, 14.7], c_fir1: [4.4, 0, 0.3, 13.4], c_birch0: [4.5, 1.5, 7.0, 12], c_birch1: [4.5, 1.5, 7.0, 12], c_oak0: [5, 2.5, 5, 12], c_oak1: [5, 2.5, 5, 12], willow: [6.2, 0, 5.6, 7.5], cap: [3, 4, 3, 9], pine: [3.6, 1, 0.3, 14] };      // (pine: Eleven Altars' own, with the panel's old trees)
 const CAMTREE = { hidden: new Map(), sig: '', n: 0 };
 function camTrees(c) {
   const W = world, K = W.kinds; if (!K) return;

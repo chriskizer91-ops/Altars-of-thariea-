@@ -48,7 +48,7 @@ export function heartPlace(data, Q) {
     treeK: 1,
     // trees as the map has them: a few alone on the open grass, woods where it has woods; none on the road (12 m) or by the keep
     tree(world, x, z, h, sd, R) { const S = keepSite(world); if (S && Math.hypot(x - S.x, z - S.z) < 105 + 12 + 8) return false; return !roadAt(world, x, z, 12) && mapTree(world.weights(x, z), R); },
-    species(world, x, z, sp, w, sd, R) { return sd < 12 && R() < 0.3 ? 'c_thorn' + (R() < 0.5 ? '0' : '1') : mapSpecies(w, R); },
+    species(world, x, z, sp, w, sd, R) { return sd < 12 && R() < 0.3 ? 'c_thorn' + (R() < 0.5 ? '0' : '1') : mapSpecies(w, R, world, x, z); },
     treeScale(sp, R) { return 0.7 + R() * 0.35; },
     lilyK: 0, reedK: 0.12,
     kinds: (Q2) => [...covenTreeKinds(Q2), ...keepKinds(Q2, m => gradeShader(m))],

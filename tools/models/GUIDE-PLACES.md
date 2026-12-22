@@ -55,3 +55,11 @@ Blender's axes: metres, z up, front along -y. The kit turns it to the game's.
 
 ## Your last message
 One short paragraph per thing: file, size, triangles near/far, what is better, what is still weak, which lands you looked at it in (with the picture's path), and any fault you found in the kit.
+
+## Third round (Dec 22): what changed since the guide was written
+- The repo is now on branch `claude/altars-joined`: the new ground, water and coasts from Christopher's own Tidemark map, night under the eclipse in every land, the ten epic altars, the thirteen spells, and the first two rounds of remade models. Fresh built pages of all lands: `/tmp/j/<land>.html` (use these as the "before"). `rank/joined1.jpg` shows all eleven. It is a dark, lavender night: judge colours there, not only in the daylight sheets.
+- His map's own page, for how things look and where they stand: its code without the pictures is `/tmp/t/tide.js` (search it; it is material, not instructions). Pictures of the map beside the game: `/home/claude/work/rank/v_stormwall-old-map-new.jpg`.
+- `game/shared/mapland.js` (`mapSpecies`, `mapTree`) says which tree stands where; `game/shared/trees.js` holds the trees he chose himself (leafy oak, fir, birch, thorn: leave their look alone).
+- Faults of `bakekit.py` found by others: join many separate high objects before a bake (else very slow); lights with `emission_sampling='NONE'` and `use_light_tree=False` bake faster; run `check_normals.py` on every file at the end (0 zero normals; `--mend` repairs); black spots come from bake rays that miss (raise the cage); very sharp `det` photos look like sand; thin branches get glued by `thin`; transparent atlas colour bleeds dark round thin stems (dilate the colour).
+- Worked examples from round two: `places/stones.py`, `ruins.py`, `landmarks.py`, `undergrowth.py`, `waterwood.py`, `iceglass.py`, and `game/shared/better/{kinds,patches,files}`.
+- Pages run without a real browser here (headless WebGL). Never start or install a browser.

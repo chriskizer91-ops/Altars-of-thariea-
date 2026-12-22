@@ -11,6 +11,7 @@
 // Every number: mere_fights.json stage and gateStage.
 import * as THREE from 'three';
 import F from './mere_fights.json';
+import { trodden } from '../shared/stage_clear.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const T = F.stage;
@@ -34,7 +35,7 @@ export function blockersNear(world, marks, cx, cz, R) {
   }
   // Mirrormere: MereMarks' boxes are measured in the world (its list has no r or y)
   for (const it of (marks && marks.list) || []) {
-    if ((T.openLandmarks || []).includes(it.kind) || !it.box) continue;
+    if ((T.openLandmarks || []).includes(it.kind) || !it.box || !Number.isFinite(it.box.min.x)) continue;
     const b = it.box, r = Math.max(1, ...[[b.min.x, b.min.z], [b.max.x, b.min.z], [b.min.x, b.max.z], [b.max.x, b.max.z]].map(([x, z]) => Math.hypot(x - it.x, z - it.z)) ) * 0.7;
     if (Math.hypot(it.x - cx, it.z - cz) < R + r) out.push({ kind: 'landmark', name: it.name, x: it.x, z: it.z, y: b.min.y, top: b.max.y, r, trunk: r, crownY: b.min.y, hideable: false });
   }
@@ -107,7 +108,7 @@ export function layout(P, keys, c0, dir, foeAt0) {
   const W = P.world, perp = V3(dir.z, 0, -dir.x), at = (v) => { v.y = W.h(v.x, v.z); return v; }, atF = (v) => { v.y = standY(W, v); return v; };
   const heroes = [at(c0.clone().addScaledVector(perp, T.apart)), at(c0.clone().addScaledVector(perp, -T.apart))];
   const foeAt = foeAt0 ? foeAt0.clone() : atF(c0.clone().addScaledVector(dir, T.ahead));
-  const n = keys.length, foes = keys.length === 1 && BIG(keys[0]) ? [foeAt] : keys.map((k, i) => atF(foeAt.clone().addScaledVector(perp, (i - (n - 1) / 2) * T.spread * (k === 'mirrorlingOtter' ? 1.4 : 1))));
+  const n = keys.length, foes = keys.length === 1 && BIG(keys[0]) ? [foeAt] : keys.map((k, i) => atF(foeAt.clone().addScaledVector(perp, (i - (n - 1) / 2) * T.spread * (n > 2 ? 1.5 : 1) * (k === 'mirrorlingOtter' ? 1.4 : 1))));
   const big = keys.some(BIG);
   const hp = heroes.map(h => bodyPts('witch', h)), fp = foes.map((f, i) => bodyPts(keys[i], f));
   return { c0, dir, perp, heroes, foes, foeAt, hp, fp, keys, big, fk: big ? 'falseMoon' : keys[0] };
@@ -149,11 +150,11 @@ export function groundOK(P, L, blk, avoid = []) {
 const turnOf = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 // choose the stage for snarls or a mirrorling: the clearest good ground near where they stood (isle_stage.js chooseStage)
-export function chooseStage(P, keys, from, dir0, avoid = []) {
+export function chooseStage(P, keys, from, dir0, avoid = [], far = 0) {
   const W = P.world, box = T.box;
-  const blk = blockersNear(W, P.marks, from.x, from.z, T.search + T.reach);
+  const blk = blockersNear(W, P.marks, from.x, from.z, (far || T.search) + T.reach);
   const cands = [], a0 = Math.atan2(dir0.x, dir0.z);
-  for (const r of T.rings) for (let s = 0; s < (r ? T.spokes : 1); s++) {
+  for (const r of far ? [26, 34, 44, 56] : T.rings) for (let s = 0; s < (r ? T.spokes : 1); s++) {
     const b = s / T.spokes * Math.PI * 2, c0 = V3(from.x + Math.sin(b) * r, 0, from.z + Math.cos(b) * r); c0.y = W.h(c0.x, c0.z);
     for (let k = 0; k < T.facings; k++) { const a = a0 + k / T.facings * Math.PI * 2; cands.push({ c0, dir: V3(Math.sin(a), 0, Math.cos(a)), moved: r, turn: turnOf(a, a0) }); }
   }
@@ -169,8 +170,9 @@ export function chooseStage(P, keys, from, dir0, avoid = []) {
     const cost = cheap + T.cost.hidden * w.hit.length + T.cost.landmark * lm + T.cost.ground * w.ground + T.cost.far * Math.max(0, shots.wide.d - T.dFar);
     if (!best || cost < best.cost) best = { cost, L, shots, hit: w.hit, lm, ground: w.ground, moved: c.moved, turn: c.turn };
   }
+  if (!best && !far) { const b = chooseStage(P, keys, from, dir0, avoid, 56); if (b.good) return b; }      // (Dec 22, 2026: the new ground is steeper; none good near by: the nearest good ground a little further off)
   if (!best) { const L = layout(P, keys, V3(from.x, W.h(from.x, from.z), from.z), dir0); const shots = shotsFor(P, L, box), w = inTheWay(P, L, shots, blk); best = { cost: 1e9, L, shots, hit: w.hit, lm: 0, ground: w.ground, moved: 0, turn: 0 }; }
-  best.tried = tried; best.good = good; best.blk = blk;
+  best.tried = tried; best.good = good; best.blk = blk; best.hit = [...best.hit, ...trodden(W, best.L, best.shots, T)];
   return best;
 }
 
@@ -179,15 +181,19 @@ export function chooseStage(P, keys, from, dir0, avoid = []) {
 export function gateStage(P, keys, middle, moon) {
   const W = P.world, G = F.gateStage, box = T.box;
   const dir = V3(moon.x - middle.x, 0, moon.z - middle.z); if (dir.lengthSq() < 1e-4) dir.set(0, 0, 1); dir.normalize();
-  let d = G.fromMiddle, c0 = null, L = null;
-  for (; d >= 0; d -= G.dryStep) {
-    c0 = V3(middle.x + dir.x * d, 0, middle.z + dir.z * d); c0.y = W.h(c0.x, c0.z);
-    const foeAt = c0.clone().addScaledVector(dir, G.moonAhead); foeAt.y = standY(W, foeAt);
-    L = layout(P, keys, c0, dir, keys.some(BIG) ? foeAt : null);      // (the False Moon where it lay; a mirrorling at the usual distance, in the island's shallows)
-    if (L.heroes.every(q => W.h(q.x, q.z) >= W.wlAt(q.x, q.z) + T.dry)) break;
+  // (Dec 22, 2026) the new map's drowned island lies 0.4 to 0.75 m under the lake, so no spot was dry and the witches ended up in
+  // the island's middle, inside the great altar. They wade (as they do there anyway), and stand to one side, so that neither they
+  // nor the camera behind them have the altar in the way; the moon still lies where it lay, moonAhead metres in front of them.
+  const moonAt = V3(middle.x + dir.x * (G.fromMiddle + G.moonAhead), 0, middle.z + dir.z * (G.fromMiddle + G.moonAhead)); moonAt.y = standY(W, moonAt);
+  let best = null;
+  for (const a of [32, -32, 40, -40, 25, -25, 50, -50]) {
+    const r = a * Math.PI / 180, f = V3(dir.x * Math.cos(r) + dir.z * Math.sin(r), 0, dir.z * Math.cos(r) - dir.x * Math.sin(r)), c = moonAt.clone().addScaledVector(f, -G.moonAhead); c.y = W.h(c.x, c.z);
+    const l = layout(P, keys, c, f, keys.some(BIG) ? moonAt : null), deep = Math.max(...[...l.heroes, c.clone().addScaledVector(f, -3)].map(q => W.wlAt(q.x, q.z) - W.h(q.x, q.z)));      // (the False Moon where it lay; a mirrorling at the usual distance, in the island's shallows)
+    if (!best || deep < best.deep - 0.08) best = { deep, c, l }; if (deep <= -T.dry) break;
   }
+  const c0 = best.c, L = best.l, d = Math.hypot(c0.x - middle.x, c0.z - middle.z);
   const blk = blockersNear(W, P.marks, c0.x, c0.z, T.search + T.reach), shots = shotsFor(P, L, box), w = inTheWay(P, L, shots, blk);
-  return { cost: 0, L, shots, hit: w.hit, lm: w.hit.filter(o => !o.hideable).length, ground: w.ground, moved: Math.hypot(c0.x - middle.x, c0.z - middle.z), turn: 0, tried: 1, good: 1, blk, fromMiddle: d };
+  return { cost: 0, L, shots, hit: [...w.hit, ...trodden(P.world, L, shots, T)], lm: w.hit.filter(o => !o.hideable).length, ground: w.ground, moved: Math.hypot(c0.x - middle.x, c0.z - middle.z), turn: 0, tried: 1, good: 1, blk, fromMiddle: d };
 }
 
 // put things out of sight for the fight, and back after (isle_stage.js Hider, unchanged)

@@ -325,12 +325,12 @@
   "_scale": "the snarl is Home Isle's own (drawn round its candle), the Blight Wraith Eleven Altars' own (entity.js buildWraith), the Cold Heart Eleven Altars' own at its rootScale 3 (the root 14 m tall). No model is changed.",
   "tall": {
    "snarlHeart": 1.3,
-   "wraithHeart": 3.4,
+   "wraithHeart": 8.4,
    "coldHeart": 9
   },
   "wide": {
    "snarlHeart": 0.6,
-   "wraithHeart": 1.2,
+   "wraithHeart": 2.8,
    "coldHeart": 4.5
   },
   "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the Cold Heart: from the floor to its heart and jaws, about 9 m, and its coils about 4.5 m out from the root)",
@@ -346,6 +346,7 @@
  "roomStage": {
   "_about": "the last gate's stage in the room under the keep: the witches stand fromRoot metres from the root, on the side toward the stair's foot; coils: how far from the root's middle they keep (gnaw.js: its coils reach 6.6 m out at rootScale 3)",
   "fromRoot": 15,
+  "fromRootPhone": 11,
   "coils": 6.8
  },
  "snarl": {

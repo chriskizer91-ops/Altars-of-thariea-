@@ -18,7 +18,7 @@
 //     landmark is), so there are fewer of them (a call he can overrule)
 // Altars: everything here is new for Harvest Downs unless it says it is Eleven Altars', Home Isle's or Mirrormere's.
 import * as THREE from 'three';
-import { mapTerrain } from '../shared/mapland.js';
+import { mapTwin, mapTerrain } from '../shared/mapland.js';
 import { mapPictures } from '../shared/map_tex.js';
 import EAH from 'ea/regions/places/harvest.js';
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
@@ -45,16 +45,16 @@ export function harvestPlace(data, Q) {
     ground(world, x, z, h) { return h; },
     // which tree: Eleven Altars' own (willows near the water, oaks, birches), with Coven's Look A oaks and birches
     species(world, x, z, sp, w, sd, R) {
-      const s = EAH.species(world, x, z, sp, w, sd, R), v = () => (R() < 0.5 ? '0' : '1');
+      const s = EAH.species(world, x, z, sp, w, sd, R), v = (n) => { const q = R(); return mapTwin(n + (q < 0.5 ? '0' : '1'), w, (q * 2) % 1, world, x, z); };      // (Dec 22: the map's blossom trees among them)
       if (OLD_TREES) return s;
-      return s === 'oak' ? 'c_oak' + v() : s === 'birch' ? 'c_birch' + v() : s;
+      return s === 'oak' ? v('c_oak') : s === 'birch' ? v('c_birch') : s;
     },
     kinds: (Q2) => [...covenTreeKinds(Q2), ...farmKinds(Q2)],
     scatter(world, K, R, f) {
       EAH.scatter(world, K, R, f);
       // (Dec 21) the Tidemark map has trees standing along the plots' sides and only here and there a hedge: about half of the
       // hedge stretches are an oak or a birch instead, or nothing
-      if (K.hedgerow) { const keepH = []; for (const t of K.hedgerow.items) { if (R() < 0.45) { keepH.push(t); continue; } const n = (R() < 0.6 ? 'c_oak' : 'c_birch') + (R() < 0.5 ? '0' : '1');
+      if (K.hedgerow) { const keepH = []; for (const t of K.hedgerow.items) { if (R() < 0.45) { keepH.push(t); continue; } const n0 = R() < 0.6 ? 'c_oak' : 'c_birch', v = R(), n = mapTwin(n0 + (v < 0.5 ? '0' : '1'), { leafy: 0, grass: 0, farm: 1, fen: 0, pine: 0, rock: 0, mesa: 0, sand: 0 }, (v * 2) % 1);
         if (K[n] && R() < 0.6) { const x = t[0] + (R() - 0.5) * 4, z = t[2] + (R() - 0.5) * 4; if (world.slopeAt(x, z) < 0.6) K[n].items.push([x, world.h(x, z), z, R() * 6.283, 0.8 + R() * 0.5]); } } K.hedgerow.items = keepH; }
       // Home Isle's and Mirrormere's: no rock or bush stuck out of a steep face
       for (const n of ['rock', 'bush', 'crystal']) if (K[n]) K[n].items = K[n].items.filter(t => world.slopeAt(t[0], t[2]) < 1.3);

@@ -16,8 +16,8 @@
 //     astrolabe, the seven-minute and four-minute glasses in their yokes), at the oasis in front of the altar (solid)
 //   - the Old Burn and the glass fields: the land's own (glass_place.js: the crater of black glass, the long flows of
 //     fused dunes and their shards, Eleven Altars' kits/glass); nothing more is built there
-//   - the buried caravan: a STAND-IN (Eleven Altars has no caravan model): the roof of a ruined house sunk to its eaves
-//     in the sand, on open ground (glass_layout.js BURIED). A gap he can fill
+//   - the buried caravan: (since Dec 22) its own model (assets/3d/kits/caravan): a wagon sunk to its arched roof in the sand,
+//     the hoops of another, on open ground (glass_layout.js BURIED)
 // Left out on purpose: anything that lights, grows or is picked up (step 3), the beasts and the Hourglass (step 4: its
 // spot is marked, glass_layout.js), Noi's airship, extra lights (the window light is a glowing shape, not a light).
 // Coven's look: Home Isle's colour grade, copied from mere_marks.js (step 5 can fold them into game/shared/).
@@ -33,6 +33,7 @@ import { Hourglasses } from 'ea/props/hourglasses.js';
 import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
 import RUINHOUSE from 'ea/kits/bake/ruinhouse.baked.js';
 import RUINROOF from 'ea/kits/bake/ruinroof.baked.js';
+import CARAVAN from 'better-kits/caravan.baked.js';      // (Dec 22: tools/models/places/leftovers.py)
 import { WALLS, T as WALL_T } from 'ea/kits/ruins/layout.mjs';
 import { windowGlow } from 'ea/kits/ruins/glow.js';
 import { U } from 'ea/world.js';
@@ -254,12 +255,13 @@ export class GlassMarks {
     this.tableAt = { x: p.x, y, z: p.z, yaw: p.yaw };
     this.list.push({ name: 'The table of the glasses', kind: 'table', x: p.x, z: p.z, grp: H.root, tris: H.tris || 0 });
   }
-  // the buried caravan (a stand-in): a ruined house's roof, sunk in the sand to its eaves, tipped a little
+  // the buried caravan (Dec 22, its own model in place of the ruined house's roof that stood in for it): a wagon sunk to its roof, solid
   buried(p) {
-    const W = this.world, y = W.h(p.x, p.z), g = bakedGeometry(RUINROOF, 0); fixNormals(g);
-    const m = new THREE.Mesh(g, gradeShader(bakedMaterial(RUINROOF))); m.position.set(p.x, y - 4.6, p.z); m.rotation.set(0.06, p.yaw, -0.05); m.frustumCulled = true;
-    this.scene.add(m);
-    this.list.push({ name: NAMES.buried + ' (stand-in)', kind: 'buried', x: p.x, z: p.z, grp: m, tris: triCount(g) });
+    const W = this.world, y = W.h(p.x, p.z), m = new THREE.LOD();
+    [0, 1].forEach(l => { const g = bakedGeometry(CARAVAN, l); fixNormals(g); m.addLevel(new THREE.Mesh(g, gradeShader(bakedMaterial(CARAVAN))), l ? (this.preset === 'phone' ? 45 : 80) : 0); });
+    m.position.set(p.x, y, p.z); m.rotation.y = p.yaw; this.scene.add(m); m.updateMatrixWorld(true);
+    { const g = bakedGeometry(CARAVAN, 1).clone(); g.applyMatrix4(m.matrixWorld); this.solids.add(g); }
+    this.list.push({ name: NAMES.buried, kind: 'buried', x: p.x, z: p.z, grp: m, tris: CARAVAN.near.tris });
   }
   dropLights(root) { const L = []; root.traverse(o => { if (o.isLight) L.push(o); }); for (const l of L) l.parent.remove(l); this.lightsLeftOut = (this.lightsLeftOut || 0) + L.length; }
   grade(root) { root.traverse(o => { if (o.isMesh && o.material && !Array.isArray(o.material)) { fixNormals(o.geometry); o.material = gradeShader(o.material); } }); }

@@ -10,6 +10,7 @@
 // Every number: storm_fights.json stage and gateStage.
 import * as THREE from 'three';
 import F from './storm_fights.json';
+import { trodden } from '../shared/stage_clear.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const T = F.stage;
@@ -37,7 +38,7 @@ export function blockersNear(world, marks, cx, cz, R) {
   }
   // Mirrormere: MereMarks' boxes are measured in the world (its list has no r or y)
   for (const it of (marks && marks.list) || []) {
-    if ((T.openLandmarks || []).includes(it.kind) || !it.box) continue;
+    if ((T.openLandmarks || []).includes(it.kind) || !it.box || !Number.isFinite(it.box.min.x)) continue;
     const b = it.box, r = Math.max(1, ...[[b.min.x, b.min.z], [b.max.x, b.min.z], [b.min.x, b.max.z], [b.max.x, b.max.z]].map(([x, z]) => Math.hypot(x - it.x, z - it.z)) ) * 0.7;
     if (Math.hypot(it.x - cx, it.z - cz) < R + r) out.push({ kind: 'landmark', name: it.name, x: it.x, z: it.z, y: b.min.y, top: b.max.y, r, trunk: r, crownY: b.min.y, hideable: false });
   }
@@ -110,7 +111,7 @@ export function layout(P, keys, c0, dir, foeAt0, roofY = null) {
   const W = P.world, perp = V3(dir.z, 0, -dir.x), at = (v) => { v.y = roofY != null ? roofY : W.h(v.x, v.z); return v; }, atF = (v) => { v.y = roofY != null ? roofY : standY(W, v); return v; };
   const apart = roofY != null ? GS.apart : T.apart, heroes = [at(c0.clone().addScaledVector(perp, apart)), at(c0.clone().addScaledVector(perp, -apart))];
   const foeAt = foeAt0 ? foeAt0.clone() : atF(c0.clone().addScaledVector(dir, T.ahead));
-  const n = keys.length, foes = keys.length === 1 && BIG(keys[0]) ? [foeAt] : keys.map((k, i) => atF(foeAt.clone().addScaledVector(perp, (i - (n - 1) / 2) * T.spread * 1)));
+  const n = keys.length, foes = keys.length === 1 && BIG(keys[0]) ? [foeAt] : keys.map((k, i) => atF(foeAt.clone().addScaledVector(perp, (i - (n - 1) / 2) * T.spread * (n > 2 ? 1.5 : 1) * 1)));
   const big = keys.some(BIG);
   const hp = heroes.map(h => bodyPts('witch', h)), fp = foes.map((f, i) => bodyPts(keys[i], f));
   return { c0, dir, perp, heroes, foes, foeAt, hp, fp, keys, big, fk: big ? 'wrecklight' : keys[0], roofY };
@@ -199,7 +200,7 @@ export function chooseStage(P, keys, from, dir0, avoid = []) {
     if (r2.best && (!best || r2.best.cost < best.cost)) { best = r2.best; blk = blk2; }
   }
   if (!best) { const L = layout(P, keys, V3(from.x, W.h(from.x, from.z), from.z), dir0); const shots = shotsFor(P, L, box), w = inTheWay(P, L, shots, blk); best = { cost: 1e9, L, shots, hit: w.hit, lm: 0, ground: w.ground, walls: wallsOf(P, L), moved: 0, turn: 0 }; }
-  best.tried = tried; best.good = good; best.blk = blk;
+  best.tried = tried; best.good = good; best.blk = blk; best.hit = [...best.hit, ...trodden(W, best.L, best.shots, T)];
   return best;
 }
 
@@ -213,7 +214,7 @@ export function gateStage(P, keys, roof, from) {
   const dir = out.clone().multiplyScalar(-1), foeAt = V3(roof.x, roof.y, roof.z);
   const L = layout(P, keys, c0, dir, foeAt, roof.y);
   const blk = blockersNear(P.world, P.marks, c0.x, c0.z, T.search + T.reach), shots = shotsFor(P, L, box), w = inTheWay(P, L, shots, blk);
-  return { cost: 0, L, shots, hit: w.hit, lm: w.hit.filter(o => !o.hideable).length, ground: w.ground, moved: 0, turn: 0, tried: 1, good: 1, blk, back: GS.back };
+  return { cost: 0, L, shots, hit: [...w.hit, ...trodden(P.world, L, shots, T)], lm: w.hit.filter(o => !o.hideable).length, ground: w.ground, moved: 0, turn: 0, tried: 1, good: 1, blk, back: GS.back };
 }
 
 // put things out of sight for the fight, and back after (isle_stage.js Hider, unchanged)

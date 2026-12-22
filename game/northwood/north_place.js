@@ -16,7 +16,7 @@
 //     sawmill's stacked logs (Eleven Altars' fallen pines)
 // Altars: everything here is new for Northwood unless it says it is Mirrormere's, Home Isle's or Eleven Altars'.
 import * as THREE from 'three';
-import { mapTerrain } from '../shared/mapland.js';
+import { mapTwin, mapTerrain } from '../shared/mapland.js';
 import { mapPictures } from '../shared/map_tex.js';
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
 import { noise, smooth, fbm } from 'ea/noise.js';
@@ -38,7 +38,7 @@ export const RING = { s: [1.9, 0.4] };
 
 export function northPlace(data, Q) {
   const k = data.scale.k;
-  const fir = (R) => (OLD_TREES ? 'pine' : 'c_fir' + (R() < 0.5 ? '0' : '1'));
+  const fir = (R) => { const v = R(); return OLD_TREES ? 'pine' : mapTwin('c_fir' + (v < 0.5 ? '0' : '1'), {}, (v * 2) % 1); };      // (Dec 22: half of them the map's teal pine)
   return {
     // (Dec 21) the ground is the Tidemark map's, in its colours (shared/mapland.js), with the clearings' charcoal: black at the
     // middle, the forest floor coming back toward the edge. The ridges Eleven Altars raised round the border are gone: the map
@@ -53,10 +53,10 @@ export function northPlace(data, Q) {
     treeK: 1.3,
     treeScale(sp, R) { return /fir|pine/.test(sp) ? 1.15 + R() * 0.45 : 1 + R() * 0.2; },
     species(W, x, z, sp, w, sd, R) {
-      const s = () => (R() < 0.5 ? '0' : '1');
       if (OLD_TREES) return R() < 0.95 ? 'pine' : 'birch';
       const lf = w.leafy + w.grass * 0.6;      // (Dec 21: oaks and birches where the map has its leafy patches)
-      return (R() < lf ? (R() < 0.55 ? 'c_oak' : 'c_birch') : R() < 0.95 ? 'c_fir' : 'c_birch') + s();
+      const n = R() < lf ? (R() < 0.55 ? 'c_oak' : 'c_birch') : R() < 0.95 ? 'c_fir' : 'c_birch', v = R();
+      return mapTwin(n + (v < 0.5 ? '0' : '1'), w, (v * 2) % 1, W, x, z);      // (Dec 22: the map's blossom trees and teal pines among them)
     },
     tree(W, x, z) { return !clearing(W, x, z) && Math.hypot(x - W.SPAWN.x, z - W.SPAWN.z) > START.open; },
     grassK: () => 0.55,

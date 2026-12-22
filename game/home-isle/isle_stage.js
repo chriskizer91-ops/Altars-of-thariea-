@@ -10,6 +10,7 @@
 // Every number: fights.json stage.
 import * as THREE from 'three';
 import F from './fights.json';
+import { trodden } from '../shared/stage_clear.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const T = F.stage;
@@ -106,7 +107,7 @@ export function layout(P, kind, c0, dir, nFoes, foeAt0, tall) {
   const W = P.world, perp = V3(dir.z, 0, -dir.x), at = (v) => { v.y = W.h(v.x, v.z); return v; };
   const heroes = [at(c0.clone().addScaledVector(perp, T.apart)), at(c0.clone().addScaledVector(perp, -T.apart))];
   const foeAt = foeAt0 ? foeAt0.clone() : at(c0.clone().addScaledVector(dir, T.ahead));
-  const foes = kind === 'wraith' ? [foeAt] : Array.from({ length: nFoes }, (_, i) => at(foeAt.clone().addScaledVector(perp, (i - (nFoes - 1) / 2) * T.spread)));
+  const foes = kind === 'wraith' ? [foeAt] : Array.from({ length: nFoes }, (_, i) => at(foeAt.clone().addScaledVector(perp, (i - (nFoes - 1) / 2) * T.spread * (nFoes > 2 ? 1.5 : 1))));
   const fk = kind === 'wraith' ? 'wraith' : 'snarl';
   const hp = heroes.map(h => bodyPts('witch', h)), fp = foes.map(f => bodyPts(fk, f, tall));
   return { c0, dir, perp, heroes, foes, foeAt, hp, fp, fk };
@@ -179,8 +180,9 @@ export function chooseStage(P, kind, from, dir0, nFoes, wraith, avoid = []) {
     const cost = cheap + T.cost.hidden * w.hit.length + T.cost.landmark * lm + T.cost.ground * w.ground + T.cost.far * Math.max(0, shots.wide.d - T.dFar);
     if (!best || cost < best.cost) best = { cost, L, shots, hit: w.hit, lm, ground: w.ground, moved: c.moved, turn: c.turn };
   }
+  if (!best && avoid.length) return chooseStage(P, kind, from, dir0, nFoes, wraith, []);      // (Dec 22, 2026: cursed animals all round: rather near one of them than 17 m off on the hillside where she stood)
   if (!best) { const L = layout(P, kind, V3(from.x, W.h(from.x, from.z), from.z), dir0, nFoes, kind === 'wraith' ? V3(wraith.x, W.h(wraith.x, wraith.z), wraith.z) : null, tall); const shots = shotsFor(P, L, box), w = inTheWay(P, L, shots, blk); best = { cost: 1e9, L, shots, hit: w.hit, lm: 0, ground: w.ground, moved: 0, turn: 0 }; }
-  best.tried = tried; best.good = good; best.blk = blk;
+  best.tried = tried; best.good = good; best.blk = blk; best.hit = [...best.hit, ...trodden(W, best.L, best.shots, T)];
   return best;
 }
 

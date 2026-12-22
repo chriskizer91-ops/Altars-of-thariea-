@@ -15,27 +15,16 @@
 //   - the room under the keep (heart_layout.js ROOM): Eleven Altars has none; built here from its own pieces (see room()).
 import * as THREE from 'three';
 import { CAUSE_TOP, RING, TOWERS, WALLS, GATE, HALL, STATUE_HALL, CAUSEWAY, ROAD, COAST, ROOM, keepSite } from './heart_layout.js';
-import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
 import { greatestAltar2, ALTAR_FLOOR } from 'ea/heartisle/altar.js';
 import { Statue } from 'ea/props/statues.js';
 import { Brazier } from 'ea/props/braziers.js';
 import { WL } from 'ea/world.js';
 import { smooth } from 'ea/noise.js';
-import CURTAIN from './keep/curtain.baked.js';
-import CURTAIN_B from './keep/curtain_b.baked.js';
-import CURTAIN_GATE from './keep/curtain_gate.baked.js';
-import TOWER from './keep/tower.baked.js';
-import TOWER_BROKEN from './keep/tower_broken.baked.js';
-import HALLWALL from './keep/hallwall.baked.js';
-import HALLWALL_RUIN from './keep/hallwall_ruin.baked.js';
-import HALLDOOR from './keep/halldoor.baked.js';
-import KEEPTOWER from './keep/keeptower.baked.js';
-import STATUEHALL from './keep/statuehall.baked.js';
-import CAUSEWAY_P from './keep/causeway.baked.js';
+import { keepGeometry, keepMaterial, KEEP_NAMES } from '../../assets/3d/kits/keepstone.js';      // (Dec 22) the keep's ten pieces, built again on the same plan (tools/models/places/keep.py)
+import { PavedRoad } from '../../assets/3d/kits/causeway.js';                                   // (Dec 22) the drowned causeway's paving, in the Stormwall's stones, this island's colour
 
 const DEG = Math.PI / 180, { sin, cos, atan2, hypot, abs, max, min, PI } = Math;
-const PIECES = { curtain: CURTAIN, curtain_b: CURTAIN_B, curtain_gate: CURTAIN_GATE, tower: TOWER, tower_broken: TOWER_BROKEN, hallwall: HALLWALL, hallwall_ruin: HALLWALL_RUIN, halldoor: HALLDOOR, keeptower: KEEPTOWER, statuehall: STATUEHALL, causeway: CAUSEWAY_P };
-export const KEEP = { world: null, altar: null, braziers: [], statues: [], rite: null, site: null, items: [] };
+export const KEEP = { world: null, altar: null, braziers: [], statues: [], rite: null, site: null, items: [], road: null };
 const site = W => keepSite(W);
 
 // Altars: the keep frame (Eleven Altars': +z north) and this world (+z south)
@@ -74,15 +63,14 @@ function plan() {
   for (let i = 0; i < 5; i++) out.push(['statuehall', 0, STATUE_HALL.z0 + 6 + 12 * i, -PI / 2]);
   return out;
 }
-// the drowned causeway's lengths, keep frame (Eleven Altars' causewayItems, on this road)
-function causewayItems() {
-  const P = ROAD.slice(COAST), out = []; let carry = 0;
-  for (let i = 0; i < P.length - 1; i++) {
-    const [ax, az] = P[i], [bx, bz] = P[i + 1], L = hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L;
-    for (let s = 10 - carry; s < L; s += CAUSEWAY.every) out.push(['causeway', ax + dx * s, az + dz * s, atan2(-dz, dx), WL + CAUSE_TOP]);
-    carry = (L - (10 - carry)) % CAUSEWAY.every;
-  }
-  return out;
+// the drowned causeway, from the shore out along the road's own points: its flat at the floor she walks (WL + CAUSE_TOP), half as wide again as the Stormwall's
+function layCauseway(world, S) {
+  const P = ROAD.slice(COAST), R = KEEP.road = new PavedRoad({ water: WL, tint: [1.12, 1.12, 1.08], moss: 0.55, wide: CAUSEWAY.w / 5, seed: 23, farD: 55, chunk: 34 });
+  for (let i = 0; i < P.length - 1; i++) { const [ax, az] = K2W(S, ...P[i]), [bx, bz] = K2W(S, ...P[i + 1]); R.run(ax, az, bx, bz, WL + CAUSE_TOP - 0.02, i === P.length - 2 ? { to: 'broken' } : {}); }
+  let s = 77; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < P.length - 1; i++) { const [ax, az] = K2W(S, ...P[i]), [bx, bz] = K2W(S, ...P[i + 1]), L = hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L;
+    for (let t = 3 + rnd() * 4; t < L; t += 5 + rnd() * 9) { const sd = rnd() < 0.5 ? -1 : 1, o = sd * (CAUSEWAY.w / 2 + 0.5 + rnd() * 1.5), x = ax + ux * t + uz * o, z = az + uz * t - ux * o; R.block([2, 2, 3, 1, 0][Math.floor(rnd() * 5)], x, max(world.h(x, z), WL - 1.1) + 0.05 + rnd() * 0.14, z, [rnd() * 6.28, (rnd() - 0.5) * 0.8, (rnd() - 0.5) * 0.8], 1 + rnd() * 0.45); } }
+  world.scene.add(R.done()); return R;
 }
 
 // ------------------------------------------------------------------ Altars: a baked model mirrored in its own z
@@ -99,24 +87,24 @@ function mirrorZ(g) {
 const triCount = g => (g.index ? g.index.count : g.attributes.position.count) / 3;
 
 // ------------------------------------------------------------------ the region's kinds: every piece, near and far
-const SIZE = { curtain: 14, curtain_b: 14, curtain_gate: 17, tower: 27, tower_broken: 20, hallwall: 18, hallwall_ruin: 13, halldoor: 18, keeptower: 36, statuehall: 10, causeway: 2 };
+const SIZE = { curtain: 14, curtain_b: 14, curtain_gate: 17, tower: 27, tower_broken: 20, hallwall: 18, hallwall_ruin: 13, halldoor: 18, keeptower: 36, statuehall: 10 };
 export function keepKinds(Q, grade = m => m) {
   const near = Q.treeD[0] * 3.2, far = Math.max(1500, Q.treeD[2] * 3.5);
-  return Object.keys(SIZE).filter(k => PIECES[k]).map(k => { const D = PIECES[k];
-    const mk = lod => { const g = mirrorZ(bakedGeometry(D, lod)); g.userData.tris = triCount(g); return g; };
-    return { name: 'keep_' + k, lods: [{ build: () => mk(0) }, { build: () => mk(1) }], dist: [k === 'causeway' ? near * 0.7 : near, k === 'causeway' ? far * 0.5 : far],
-      material: () => grade(bakedMaterial(D)), sink: 0, h: SIZE[k], cap: [40, 60] }; });
+  return Object.keys(SIZE).filter(k => KEEP_NAMES.includes(k)).map(k => {
+    const mk = lod => { const g = mirrorZ(keepGeometry(k, lod)); g.userData.tris = triCount(g); return g; };
+    return { name: 'keep_' + k, lods: [{ build: () => mk(0) }, { build: () => mk(1) }], dist: [near, far], material: () => keepMaterial(), sink: 0, h: SIZE[k], cap: [40, 60] }; });
 }
 // where each piece stands (world), the greatest altar, the statues and the braziers
 export function keepScatter(world, K, o = {}) {
   const S = site(world); KEEP.world = world; KEEP.site = S;
   const y0 = S.h - 0.05;
   KEEP.items = [];
-  for (const [k, x, z, rot, y] of [...plan(), ...causewayItems()]) {
+  for (const [k, x, z, rot, y] of plan()) {
     const kind = K['keep_' + k]; if (!kind) continue;
     const [wx, wz] = K2W(S, x, z), wy = y ?? y0;
     kind.items.push([wx, wy, wz, -rot, 1]); KEEP.items.push({ k, x: wx, y: wy, z: wz, rot: -rot });     // Altars: mirrored model, turned -rot
   }
+  layCauseway(world, S);
   // the greatest altar in the middle of the great hall. Altars: its group mirrored north-south (each arch faces its
   // tower); 'deck' is a plain group at the dais' middle for what this game stands on it (holders, candles, pieces)
   const A = greatestAltar2(); const outer = new THREE.Group(); outer.position.set(S.x, y0, S.z); A.grp.scale.z = -1; outer.add(A.grp);
@@ -130,7 +118,7 @@ export function keepScatter(world, K, o = {}) {
     world.scene.add(st.root); KEEP.statues.push(st);
   }
   // a brazier on every tower: on the roof of the whole ones, on the highest stone toward the keep on the broken ones
-  const bp = bakedGeometry(TOWER_BROKEN, 0).attributes.position;
+  const bp = keepGeometry('tower_broken', 0).attributes.position;
   for (const t of TOWERS) {
     const b = new Brazier(); b.root.scale.setScalar(1.8);
     const rot = t.faces * DEG, toC = atan2(-t.x, -t.z);
@@ -163,7 +151,7 @@ export function keepScatter(world, K, o = {}) {
 export function keepUpdate(world, dt, t, cam, off = false) {
   if (!KEEP.altar) return;
   const S = KEEP.site, dA = hypot(cam.x - S.x, cam.z - S.z);
-  KEEP.altarRoot.visible = !off && dA < 900;
+  KEEP.altarRoot.visible = !off && dA < 900; if (KEEP.road) KEEP.road.update(cam, off);
   KEEP.altar.setFar(dA > 110); KEEP.altar.update(dt, t);
   for (const st of KEEP.statues) st.root.visible = !off && hypot(cam.x - st.root.position.x, cam.z - st.root.position.z) < 120;
   for (const { b } of KEEP.braziers) { const d = hypot(cam.x - b.root.position.x, cam.z - b.root.position.z); b.root.visible = !off && (d < 260 || b.lit > 0); b.update(dt); }
@@ -234,5 +222,5 @@ export function keepWhere(world, p) {
   return null;
 }
 // the road's ground and paint, for heart_place.js (Eleven Altars' places/heartisle.js bowl, ground, paint)
-export function keepPlan(o = {}) { return { plan: plan(), causeway: o.causeway ? causewayItems() : [] }; }
+export function keepPlan(o = {}) { return { plan: plan(), causeway: [] }; }
 export { smooth, GATE };

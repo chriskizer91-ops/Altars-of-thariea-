@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:39.767Z",
+ "when": "2026-12-22T09:17:35.992Z",
  "pass": 38,
  "of": 38,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 32
+    "ms": 18
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 664.818013
+     "at": 569.871295
     },
     {
      "closed": false,
-     "at": 705.281905
+     "at": 595.22534
     },
     {
      "closed": true,
-     "at": 825.291318
+     "at": 706.152076
     },
     {
      "closed": false,
-     "at": 830.470058
+     "at": 712.468274
     }
    ]
   },
@@ -101,7 +101,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 913,
+    "frames": 914,
     "taps": 6
    }
   },
@@ -191,13 +191,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.68,
+      "gauge": 0.55,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.55,
+      "gauge": 0.61,
       "down": false
      }
     ],
@@ -239,7 +239,7 @@
      "ground": 0,
      "tried": 612,
      "good": 345,
-     "ms": 24
+     "ms": 15
     }
    }
   },
@@ -259,8 +259,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMere",
-       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -285,8 +283,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMere",
-       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -311,8 +307,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMere",
-       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -393,13 +387,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.73,
+      "gauge": 0.69,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.67,
+      "gauge": 0.61,
       "down": false
      }
     ],
@@ -432,7 +426,7 @@
     },
     "cut": false,
     "stage": {
-     "moved": 8,
+     "moved": 14.4,
      "turn": 0,
      "hidden": 0,
      "landmarks": 0,
@@ -453,9 +447,9 @@
      "z": 0
     },
     "foe": {
-     "x": 14.5,
+     "x": 16.2474468942011,
      "y": 0.6599999999999999,
-     "z": 0
+     "z": 6.094071538681856
     }
    }
   },

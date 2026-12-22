@@ -145,7 +145,22 @@ export function beachK(sd, slope, x, z) { return sd < 0 ? 1 : (1 - smooth(4 + 4 
 
 // which tree the map has at a spot (w: the ground's kinds there): firs in its pine woods, oaks and birches in its leafy woods and
 // alone on its meadows; and whether one stands there at all (its meadows and fields are nearly open)
-export function mapSpecies(w, R) { const p = w.pine, l = w.leafy + w.grass * 0.6 + w.farm * 0.5 + w.fen * 0.4, s = R() < 0.5 ? '0' : '1'; return (R() * (p + l + 1e-4) < p ? (R() < 0.93 ? 'c_fir' : 'c_birch') : R() < 0.62 ? 'c_oak' : 'c_birch') + s; }
+// (Dec 22) The map's two other trees stand among them. Its rule (Tidemark's plant()): every tree of its pine woods is a teal pine; of its
+// leafy woods 49 in 100 are oak, 26 beech and 25 honeysuckle in blossom; of its meadows' and fields' lone trees 18 in 100 are honeysuckle;
+// none in the fen, on rock or sand; no tree at all where the ground is steeper than 0.69.
+// MAP_PINE: the share of this game's firs that are the map's teal pine (1 = the map to the letter; half, so that the dark firs
+// Christopher chose keep standing among them)
+export const MAP_PINE = 0.5;
+// name: the tree that would stand here ('c_oak', 'c_fir1' ...); u: a random number 0 to 1. One tree for one tree: none is added
+export function mapTwin(name, w, u, W, x, z) {
+  if (/^c_fir\d?$/.test(name)) return u < MAP_PINE ? name.replace('c_fir', 'c_firteal') : name;
+  if (!/^c_(oak|birch)\d?$/.test(name)) return name;
+  const open = w.grass * 0.6 + w.farm * 0.5, k = (0.25 * w.leafy + 0.18 * open) / (w.leafy + open + w.fen * 0.4 + 1e-3) * (w.pine > w.leafy + open ? 0.3 : 1);
+  return u < k && !(W && (W.slopeAt(x, z) > 0.6 || w.rock + w.mesa + w.sand > 0.4)) ? name.replace(/oak|birch/, 'blossom') : name;
+}
+// (v: the draw that picks the first or the second skeleton; what is left of it picks the map's tree, so every other draw, and with
+// them the place of every tree and stone, stays as it was)
+export function mapSpecies(w, R, W, x, z) { const p = w.pine, l = w.leafy + w.grass * 0.6 + w.farm * 0.5 + w.fen * 0.4, v = R(), s = v < 0.5 ? '0' : '1'; return mapTwin((R() * (p + l + 1e-4) < p ? (R() < 0.93 ? 'c_fir' : 'c_birch') : R() < 0.62 ? 'c_oak' : 'c_birch') + s, w, (v * 2) % 1, W, x, z); }
 export function mapTree(w, R) { return R() < Math.min(1, w.pine + w.leafy + 0.14 * w.grass + 0.06 * w.farm + 0.25 * w.fen + 0.05 * (w.rock + w.sand)); }
 
 // ---------------------------------------------------------------- the ground's colours

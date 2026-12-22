@@ -576,7 +576,7 @@ export class StormGrowth {
   quickLevel() {
     const s = this.st, plan0 = FINDS.testPlan[String(s.level + 1)];
     // Altars (the Stormwall): a test plan with no pieces named sets what is on the altar now and every piece held
-    const plan = plan0 && !plan0.pieces.length ? { at: plan0.at, pieces: [...new Set([...((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item)), ...Object.keys(s.held).filter(k => s.held[k] > 0 && R.D.items[k] && !R.D.items[k].always && R.D.items[k].kind !== 'candle')])] } : plan0;
+    const plan = plan0 && !plan0.pieces.length ? { at: plan0.at, pieces: [...new Set([...((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item).filter(k => !A.isCandle(k))), ...Object.keys(s.held).filter(k => s.held[k] > 0 && R.D.items[k] && !R.D.items[k].always && !A.isCandle(k))])] } : plan0;
     if (s.level + 1 > A.topLevel(s)) {
       this.quickRites();      // (stage B: the great altar asks for the Rite of the Still Mere)
       if (!this.wrecklightBeaten && ((R.D.levels.greatAltars[LAND] || {}).asks || {}).wrecklight) { this.wrecklightBeaten = true; this.bosses = { ...(this.bosses || {}), wrecklight: this.bosses && this.bosses.wrecklight || 'medium' }; if (this.fight && this.fight.wrecklightGone) this.fight.wrecklightGone(); }      // (step 4: as beating the Wrecklight would, at Medium; for testing only, as Harvest Downs' Gleaner)
