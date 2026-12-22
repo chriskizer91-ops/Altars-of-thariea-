@@ -64,16 +64,16 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
     if (hash.get('go') !== land) { var u = new URL(location.href); u.hash = 'go=' + land; history.replaceState(null, '', u.toString()); }
     setTimeout(function () {
       try {
-        var b64 = document.getElementById('L-' + land).textContent, bin = atob(b64), n = bin.length, a = new Uint8Array(n);
-        for (var i = 0; i < n; i++) a[i] = bin.charCodeAt(i);
-        new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(function (t) {
+        gunzip(bytes7(document.getElementById('L-' + land))).then(function (u) { return new TextDecoder().decode(u); }).then(function (t) {
           // the pieces this land uses; the gzipped ones are unpacked first
           var need = {}, jobs = [];
           t.replace(/\x01(\d+)\x01/g, function (m, k) { need[k] = 1; return m; });
           Object.keys(need).forEach(function (k) {
             var el = document.getElementById('b' + k);
-            if (!el.hasAttribute('data-z')) { need[k] = el.textContent; return; }
-            jobs.push(unzip64(el.textContent).then(function (s) { need[k] = s; }));
+            if (!el.hasAttribute('data-7')) { need[k] = el.textContent; return; }
+            var z = el.getAttribute('data-z'), u = bytes7(el);
+            if (!z) { need[k] = b64(u); return; }
+            jobs.push(gunzip(u).then(function (v) { z = z.split(','); need[k] = b64(unlay(v, +z[0], +z[1])); }));
           });
           return Promise.all(jobs).then(function () {
             var html = t.replace(/\x01(\d+)\x01/g, function (m, k) { return need[k]; });
@@ -84,15 +84,30 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
       } catch (e) { fail(e); }
     }, 60);
   }
-  // base64 of gzip -> the base64 of what it holds
-  function unzip64(b64) {
-    var bin = atob(b64), n = bin.length, a = new Uint8Array(n);
-    for (var i = 0; i < n; i++) a[i] = bin.charCodeAt(i);
-    return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (buf) {
-      var u = new Uint8Array(buf), out = [], CH = 0x8000;
-      for (var i = 0; i < u.length; i += CH) out.push(String.fromCharCode.apply(null, u.subarray(i, i + CH)));
-      return btoa(out.join(''));
-    });
+  // tools/game/build_game.py packs the pieces; these unpack them again.
+  // text, 7 bits to a letter -> bytes (letters past 191 stand for the three a page would not keep)
+  function bytes7(el) {
+    var t = el.textContent, n = +el.getAttribute('data-7'), u = new Uint8Array(n), acc = 0, bits = 0, j = 0, X = [0, 13, 60];
+    for (var i = 0, m = t.length; i < m && j < n; i++) {
+      var c = t.charCodeAt(i); if (c > 127) c = X[c - 192];
+      acc = (acc << 7 | c) & 0x3fff; bits += 7;
+      if (bits > 7) { bits -= 8; u[j++] = acc >> bits & 255; }
+    }
+    return u;
+  }
+  function gunzip(u) { return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+  // numbers laid out byte by byte, as steps -> as they were
+  function unlay(v, step, delta) {
+    if (step === 1 && !delta) return v;
+    var n = v.length, rows = Math.floor(n / step), u = new Uint8Array(n), p = 0;
+    for (var s = 0; s < step; s++) for (var r = 0, q = s, a = 0; r < rows; r++, q += step) { a = delta ? a + v[p++] & 255 : v[p++]; u[q] = a; }
+    while (p < n) { u[p] = v[p]; p++; }
+    return u;
+  }
+  function b64(u) {
+    var out = [], CH = 0x8000 - 2;      // (a multiple of three, so the parts join)
+    for (var i = 0; i < u.length; i += CH) out.push(btoa(String.fromCharCode.apply(null, u.subarray(i, i + CH))));
+    return out.join('');
   }
   window.__ALTARS_GAME.open = open;
   // straight in when the address names a land (a trip by Noi's ship, a reload, or a test)

@@ -24,6 +24,7 @@ import { U, WL } from 'ea/world.js';
 import { Particles, COL } from 'ea/magic.js';
 import { WIND } from 'ea/regions/region.js';
 import { Solids } from 'ea/solids.js';
+import { stepTo } from '../shared/step.js';
 import { makeWitch, animateWitch as animateWitch0, setCamera, setVeil, talk, showWitch, GLIDE, playMove, stopMove, moveName } from '../shared/coven_chars.js';
 // Altars (Dec 8, 2026): how much of Kore's face shows through her veil. 0 = closed (her face barely shows), 1 = open.
 // Christopher, on seeing her walk on Home Isle: "I think that it should be a little more visible underneath her veil.
@@ -402,7 +403,7 @@ function stepWitch(w, dt, want, jumpHeld) {
         if (ivy && want.lengthSq() > 1 && (want.x * ux + want.z * uz) > 0.5 * want.length()) climb = true;
         if (w === player) S.sheerT = S.t; } } }
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt, sfN = solids.floor(nx, w.pos.y, nz, 0.55, 2.5);
-  if (world.h(nx, nz) > world.wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim || moonF > -1e8 || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
+  if (world.h(nx, nz) > world.wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim || moonF > -1e8 || (sfN !== null && sfN > WL - 0.9)) stepTo(w, nx, nz, solids);
   world.holdInside(w.pos);
   if (edge && w === player) edge.step(w, dt);      // Altars (Frostcrown): the whiteout drives her back on foot (Eleven Altars' footPush; eased by Ember-in-Hand, none on the way on)
   world.collide(w.pos, 0.35);

@@ -1,3 +1,4 @@
+// bump pictures slimmed (tools/models/slim_pictures.py)
 // Real stone for the landmarks that are built in code (Eleven Altars' landmarks.js and Frostcrown's copy of its observatory): Dec 22, 2026.
 // Their boxes and cylinders carried only a colour a point; here each part also says what it is made of (hewn rock, level courses of masonry,
 // paving, basalt columns, bark, boards, plaster) and the material lays the matching seamless picture on it: colour, relief and the shadow in

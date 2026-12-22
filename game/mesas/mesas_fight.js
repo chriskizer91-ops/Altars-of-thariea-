@@ -327,7 +327,7 @@ export class MesasFight {
       case 'frayed': this.say('A leg frays: cut it with Blade!', 2200); this.emit('huskFrayed'); break;      // (a mirror husk's three thread legs: Home Isle's Blight Wraith's words, 'thread' made 'leg')
       case 'hit': foe.hitT = 0.25; this.play(foe, 'flinch'); this.num(foe.target.point(), Math.round(e.dmg), e.glance ? '#cdbbe0' : '#ffe0a0');
         if (e.glance && foe.threads && !foe.frayed && !foe.hinted) { foe.hinted = true; this.say('The leg is still whole: wear it down with spells', 1800); }
-        if (e.part && e.glance && !foe.hinted) { foe.hinted = true; const p = C.part(foe); if (p) this.say(`Its ${p.name} takes ${TAKES[p.how] || p.how}`, 2000); } break;
+        if (e.part && e.glance && !foe.hinted) { foe.hinted = true; const p = C.part(foe); if (p) this.say(`Its ${p.name} ${/s$/.test(p.name) ? 'take' : 'takes'} ${TAKES[p.how] || p.how}`, 2000); } break;
       case 'part': foe.hitT = 0.4; P.parts.ring(foe.target.point(), COL.free, 120, 1, 14, 0.6, 1.2); foe.hinted = false;
         this.say(SAY[e.next] || `Now its ${e.name}: ${TAKES[e.how] || e.how}`, 3200); this.emit('sunPart', { part: e.next }); break;
       case 'cut': {
@@ -459,7 +459,7 @@ export class MesasFight {
   paint(all) {
     const P = this.p; if (!this.heroes || !this.core) return; if (!all && P.S.frame % 3) return;
     const C = this.core;
-    this.el.foes.innerHTML = this.foes.map(u => { const p = C.part(u); return `<div class="ff-foe${u.hp <= 0 ? ' down' : ''}">${u.name}${p ? `<small>its ${p.name} · takes ${TAKES[p.how] || p.how}</small>` : u.threads ? `<small>legs ${u.threadsLeft ?? u.threads}${u.frayed ? ' · frayed: Blade' : ' · spells fray'}</small>` : ''}<i><b style="width:${Math.round((p ? p.hp / p.max : u.hp / u.max) * 100)}%"></b></i></div>`; }).join('');
+    this.el.foes.innerHTML = this.foes.map(u => { const p = C.part(u); return `<div class="ff-foe${u.hp <= 0 ? ' down' : ''}">${u.name}${p ? `<small>its ${p.name} · ${/s$/.test(p.name) ? 'take' : 'takes'} ${TAKES[p.how] || p.how}</small>` : u.threads ? `<small>legs ${u.threadsLeft ?? u.threads}${u.frayed ? ' · frayed: Blade' : ' · spells fray'}</small>` : ''}<i><b style="width:${Math.round((p ? p.hp / p.max : u.hp / u.max) * 100)}%"></b></i></div>`; }).join('');
     this.el.gate.textContent = this.gate ? `Gate ${this.gate.i + 1} of ${this.gate.fights.length} · ${BOSSES.names[this.gate.setting] || this.gate.setting}` : '';
     this.el.party.innerHTML = this.heroes.map(h => `<div class="ff-row${h === this.menuFor ? ' turn' : ''}${h.down ? ' down' : ''}"><span>${NAME[h.kind]}</span><span class="lt"><i><b style="width:${Math.max(0, h.w.light)}%"></b></i></span><span class="gg"><i><b style="width:${Math.round(h.gauge * 100)}%"></b></i></span></div>`).join('');
   }

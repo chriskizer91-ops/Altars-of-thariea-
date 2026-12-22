@@ -14,7 +14,7 @@ import { WL, U } from 'ea/world.js';
 import { noise, fbm, smooth } from 'ea/noise.js';
 import { makeRegion } from 'ea/edges/region.js';
 import { MOODS } from './ea_patches.mjs';
-const NIGHT = MOODS.coven.water * MOODS.coven.light ?? 1;      // (Dec 22) the sea under the eclipse
+const NIGHT = (MOODS.coven.water ?? 1) * (MOODS.coven.light ?? 1);      // (Dec 22) the sea under the eclipse
 
 // the map's own ground colours (Tidemark's "paints", by kind 0 to 12), and its sea, shallow and deep
 export const PAINT = ['#1f6f86', '#6f8f7e', '#6f8f7e', '#2c523d', '#61813f', '#9bad49', '#e4b45d', '#667742', '#e9cc8e', '#e99a47', '#b65632', '#93887f', '#f4f5fa'];
@@ -136,6 +136,7 @@ export const mapWorld = (Base) => class extends Base {
         .replace('col+=(1.-shore)*vec3(0.3,0.35,0.5)*0.15;', `float fm=0.5+0.5*sin(uTime*0.9-d*9.+vnoise(p*0.12)*6.); col=mix(col,vec3(${(0.62 * NIGHT).toFixed(3)},${(0.66 * NIGHT).toFixed(3)},${(0.72 * NIGHT).toFixed(3)}),(1.-smoothstep(0.1,0.55,d))*(0.35+0.5*fm)*(0.4+0.6*vnoise(p*1.3+uTime*0.2)));`);
       // toward the frame's edge the sea turns to the far land's own (makeMesh below), so no line shows where one ends
       M.uniforms.uHalfF = { value: this.HALF };
+      M.fragmentShader = M.fragmentShader.replace('vec3(1.,0.95,1.2)*6.;', 'vec3(1.,0.95,1.2)*1.1;');      // the moonlight's path on the water, soft under the eclipse (it was blown white)
       const end = 'gl_FragColor=vec4(fogIt(col,vW)'; if (M.fragmentShader.includes(end)) M.fragmentShader = M.fragmentShader.replace('void main(){', 'uniform float uHalfF; void main(){').replace(end, 'float fe=smoothstep(uHalfF-120.,uHalfF-8.,max(abs(vW.x),abs(vW.z))); col=mix(col,mix(uDeepC*0.5,uFogColor*1.45,0.06+0.7*fr),fe*smoothstep(0.3,2.,d)); ' + end);
       M.needsUpdate = true; }
   }

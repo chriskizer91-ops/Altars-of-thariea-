@@ -31,14 +31,17 @@ import { loadM7 } from 'ea/m7.js';
 // once (its preload and makeNow take only 'beast' rows). Eleven Altars never placed a pine wolf in its world. So here, in
 // Northwood's own subclass, the wolf is made the way makePineWolf makes it, at once, after the M7 data is loaded; every
 // other kind is Eleven Altars' own build, unchanged. Neither file of Eleven Altars is changed.
+// (Dec 22, 2026) The better models give the wood a wolf of its own, an ordinary 'beast' row (shared/better/patches/northwood.mjs);
+// the lines below are for the older look only (BETTER=old).
+const RECOLOURED = byKey.pinewolf.kind !== 'beast';
 function pineWolfNow(o) {
   const me = makeM7BeastNow({ ...byKey.pinewolf, kind: 'beast' }, null, o, 0), g = thornless(me.inst.mesh.geometry);
   me.inst.mesh.geometry = g; me.info.tris = g.index.count / 3; me.info.kb = 0; return me;
 }
 class WoodBeasts extends Beasts {
-  async load(keys) { await super.load(keys); if (keys.includes('pinewolf')) await loadM7(); }
+  async load(keys) { await super.load(keys); if (keys.includes('pinewolf') && RECOLOURED) await loadM7(); }
   build(c) {
-    if (c.sp !== 'pinewolf') return super.build(c);
+    if (c.sp !== 'pinewolf' || !RECOLOURED) return super.build(c);
     // (chapter/beasts.js build, the same lines, with the wolf made as makePineWolf makes it)
     const m = pineWolfNow({ bright: 1.6 }); c.model = m; c.root = new THREE.Group(); c.root.add(m.root); this.scene.add(c.root);
     c.root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });

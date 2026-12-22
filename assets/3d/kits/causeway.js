@@ -1,3 +1,4 @@
+// bump pictures slimmed (tools/models/slim_pictures.py)
 // The old paved causeway (Dec 22, 2026): the Stormwall's to its lighthouse, and the Heartisle's drowned one, in one set of stones
 // (made by tools/models/places/causeway.py: five whole lengths and a broken end, one picture for all; and the fallen blocks). Nothing here
 // changes where anybody walks: the slabs lie on the ground's own level (1 to 4 cm over it), and nothing is solid.

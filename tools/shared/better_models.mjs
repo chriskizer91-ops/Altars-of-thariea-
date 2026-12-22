@@ -44,7 +44,7 @@ export function better(plugins) {
   return [{ name: 'better-doors', setup(b) {
     b.onResolve({ filter: /^altars-better$/ }, () => ({ path: path.join(REPO, 'game', 'shared', 'better', 'index.js') }));
     b.onResolve({ filter: /^altars-plants$/ }, () => ({ path: path.join(REPO, 'game', 'shared', 'better', 'plants.js') }));
-    b.onResolve({ filter: /^better-(plants|kits)\// }, a => { const [, kind, rel] = a.path.match(/^better-(plants|kits)\/(.+)$/), f = find(kind, rel); return f ? { path: f } : { errors: [{ text: 'better: no ' + a.path }] }; });
+    b.onResolve({ filter: /^better-(plants|kits|creatures)\// }, a => { const [, kind, rel] = a.path.match(/^better-(plants|kits|creatures)\/(.+)$/), f = find(kind, rel); return f ? { path: f } : { errors: [{ text: 'better: no ' + a.path }] }; });
     b.onResolve({ filter: /^better-all-kinds$/ }, () => ({ path: 'all', namespace: 'better-kinds' }));
     b.onLoad({ filter: /.*/, namespace: 'better-kinds' }, () => ({ loader: 'js', resolveDir: REPO, contents: OLD ? 'export default [];' : kinds.map((f, i) => `import { KINDS as K${i} } from ${JSON.stringify(f)};`).join('\n') + `\nexport default [${kinds.map((_, i) => 'K' + i).join(', ')}];` }));
   } }, ...plugins.map(wrap), { name: 'better-rest', setup(b) {      // the files no plugin of the land's own loads

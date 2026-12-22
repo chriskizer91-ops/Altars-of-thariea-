@@ -1,3 +1,4 @@
+// bump pictures slimmed (tools/models/slim_pictures.py)
 // Hearthstone Keep's stone (Dec 22, 2026): its ten pieces (keep_pieces.js, made by tools/models/places/keep.py on Eleven Altars' own plan) and the one
 // material they all wear: four seamless tiles of real masonry (keep_tiles.js) laid by the metre, so a wall 57 m long is as sharp as a doorway. Every point carries
 // how open it is to the sky, how mossy it is, its stone's own shade, and what it is made of (dressed courses, one block, flagstones, rubble core).

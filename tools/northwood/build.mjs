@@ -94,7 +94,7 @@ const plugin = {
     b.onLoad({ filter: /[\\/]game[\\/]shared[\\/]kore_face_veil\.js$/ }, (a) => ({ contents: patchPanel('kore_face_veil.js', fs.readFileSync(a.path, 'utf8')), loader: 'text' }));
     const stub = (contents) => ({ contents, loader: 'js' });
     b.onLoad({ filter: /[\\/]creatures2[\\/].*\.data\.js$/ }, (a) => { const q = slimOf(a.path); return q ? { contents: fs.readFileSync(q, 'utf8'), loader: 'js' } : stub('export default null;'); });      // (step 4: Northwood's own, slim)
-    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => ({ contents: fs.readFileSync(path.join(CGEN, 'm7data.js'), 'utf8'), loader: 'js' }));      // (step 4: only the Thornhound and the Wickstoat, slim)
+    b.onLoad({ filter: /io-and-kore-lighting-the-alters-[\\/]game[\\/]src[\\/]m7data\.js$/ }, () => ({ contents: process.env.BETTER === 'old' ? fs.readFileSync(path.join(CGEN, 'm7data.js'), 'utf8') : 'export default {};', loader: 'js' }));      // (step 4: only the Thornhound and the Wickstoat, slim; Dec 22: the better models' wolf and marten are their own, so none of it)
     b.onResolve({ filter: /^\.\/trees\/(oak|thorn)\.json$/ }, (a) => (a.resolveDir.split(path.sep).join('/').endsWith('game/shared') ? { path: path.join(SHARED, 'trees', 'fir.json') } : undefined));      // (step 4: TREE_SAME)
     b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));      // (the home valley's far land; Mirrormere's own is chapter/mirrormere/farland_data.js)
   },

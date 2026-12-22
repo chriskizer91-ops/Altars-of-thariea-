@@ -1,3 +1,4 @@
+// bump pictures slimmed (tools/models/slim_pictures.py)
 // The red sandstone ledges in the cliffs of the Stormwall and the Red Mesas (Dec 22, 2026; models: tools/models/places/ledges.py).
 // Christopher's map has its red faces broken into level beds and big square blocks; the game's ground is a smooth steep sheet with the beds painted on.
 // These pieces stand IN that sheet: rows of ledges along the painted beds (their tops on a bed's pale cap, their hollows on the dark cut under it),

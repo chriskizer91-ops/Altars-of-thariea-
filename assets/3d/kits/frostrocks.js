@@ -1,3 +1,4 @@
+// bump pictures slimmed (tools/models/slim_pictures.py)
 // Snow-capped boulders in Frostcrown (Dec 22, 2026): the remade ones (boulder_frost, better/kinds/stones.js) stood nowhere, because the land lets none of the
 // valley's stones in (frost_place.js valleyK rock: 0). His map strews stones where its ground is bare rock, fewer on its snow, in drifts of a few together.
 // They are the land's own 'rock' kind: solid, cleared from every place and camp like the rest. Numbers of their own, so nothing else moves.
