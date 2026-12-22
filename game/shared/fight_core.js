@@ -19,7 +19,7 @@
 //
 // Time inside a fight is the fight's own: update(dt) moves it on, and an action's effects land at set moments in it,
 // whatever the page draws meanwhile; so the page and the pretend players (tests/<land>/playtest.mjs) cannot drift apart.
-import { growSpells, growView } from './spell_rules.js';
+import { growSpells, growView, giftBoss } from './spell_rules.js';
 
 // ---------------------------------------------------------------- luck from a seed (mulberry32: small, the same everywhere)
 export function seeded(seed) {
@@ -57,6 +57,7 @@ class Core {
     // Glass Desert: the Turn's slow on the witches ({ k, t }), Sandglass's slow on the foes (seconds left)
     this.slowW = null; this.slowF = 0; this.sgFor = 0;
     this.owlsEye = !!o.owlsEye;      // (Northwood: Owl's Eye sees through a foe's fading)
+    const more = this.boss ? giftBoss(this.D, this.st) : 1, up = n => (more === 1 ? n : Math.round(n * more));      // (a gate boss has a little more curse once a gift has made every spell stronger: spells.json gifts)
     const keys = o.foes || ['snarl'], count = {}, seenK = {};
     for (const k of keys) count[k] = (count[k] || 0) + 1;
     this.foes = keys.map((k, i) => {
@@ -64,10 +65,10 @@ class Core {
       const f = this.D.foes[s.rules] || {}, name = s.name || f.name || k;
       const base = { side: 'foe', key: k, rules: s.rules, spec: s, name: count[k] > 1 ? `${name} ${n}` : name, gauge: (s.gauge0 ?? this.rng() * 0.4), turns: 0, speed: 1 };
       if (s.rule === 'parts') {
-        const parts = s.parts.map(p => ({ id: p.id, name: p.name, bite: p.bite, how: p.how, hp: p.curse, max: p.curse }));
+        const parts = s.parts.map(p => ({ id: p.id, name: p.name, bite: p.bite, how: p.how, hp: up(p.curse), max: up(p.curse) }));
         return Object.assign(u, base, { parts, partI: 0, hp: parts.reduce((a, p) => a + p.hp, 0), max: parts.reduce((a, p) => a + p.max, 0) });
       }
-      const curse = s.curse ?? f.curse ?? 100;
+      const curse = up(s.curse ?? f.curse ?? 100);
       if (s.rule === 'threads') return Object.assign(u, base, { hp: curse, max: curse, threads: s.threads ?? f.threads ?? 4, threadsLeft: s.threads ?? f.threads ?? 4, frayed: false });
       return Object.assign(u, base, { hp: curse, max: curse });
     });

@@ -8,7 +8,7 @@ import { makeFox } from './flame_fox.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2, UP = V3(0, 1, 0);
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), sm = (a, b, x) => { const t = cl((x - a) / (b - a || 1e-6)); return t * t * (3 - 2 * t); }, rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
-export const HUE = { moon: [0.72, 0.84, 1.0], silver: [0.9, 0.95, 1.0], leaf: [0.55, 1.0, 0.45], heal: [0.6, 1.0, 0.75], gold: [1.0, 0.78, 0.32], ember: [1.0, 0.5, 0.16], fox: [0.35, 0.9, 1.0], violet: [0.78, 0.42, 1.0], pink: [1.0, 0.42, 0.85], wind: [0.75, 1.0, 0.95], sand: [1.0, 0.85, 0.58], glass: [0.7, 1.0, 0.95] };
+export const HUE = { moon: [0.72, 0.84, 1.0], silver: [0.9, 0.95, 1.0], leaf: [0.55, 1.0, 0.45], heal: [0.6, 1.0, 0.75], gold: [1.0, 0.78, 0.32], honey: [1.0, 0.66, 0.16], ember: [1.0, 0.5, 0.16], fox: [0.35, 0.9, 1.0], violet: [0.78, 0.42, 1.0], pink: [1.0, 0.42, 0.85], wind: [0.75, 1.0, 0.95], sand: [1.0, 0.85, 0.58], glass: [0.7, 1.0, 0.95] };
 const hex = a => new THREE.Color(a[0], a[1], a[2]);
 
 // ---------------------------------------------------------------- the painted pictures
@@ -72,14 +72,19 @@ export class SpellLooks {
   leave(key) { const f = this.lasting[key]; if (f) { f.leaving = f.leaving || f.t; delete this.lasting[key]; } }
   // how much of a lasting look shows: it grows in over 'a' seconds and, once told to leave, fades over 'b' and ends
   shown(f, t, a = 0.4, b = 0.5) { const k = sm(0, a, t) * (f.leaving == null ? 1 : 1 - sm(0, b, t - f.leaving)); if (f.leaving != null && t - f.leaving >= b) f.stop = true; return k; }
-  sprite(f, tex, color, size, o = {}) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: hex(color), ...add, ...(o.normal ? { blending: THREE.NormalBlending } : {}), depthTest: o.onTop ? false : true })); s.scale.setScalar(size); s.renderOrder = o.order || 7; return this.put(f, s); }
-  emit(p, v, c, size, life, drag = 1) { this.o.parts.emit(p.x, p.y, p.z, v.x, v.y, v.z, c, small(size), life, drag); }
+  sprite(f, tex, color, size, o = {}) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: hex(color), ...add, ...(o.normal ? { blending: THREE.NormalBlending } : {}), depthTest: o.onTop ? false : true })); s.scale.setScalar(size); s.renderOrder = o.order || 7; if (this.gilded() && !o.normal) s.add(this.edge(s, tex, o)); return this.put(f, s); }
+  // Honeysuckle's gift (Dec 22, 2026): once her tower has been visited every spell wears a gold edge: a gold twin a little
+  // larger behind each blade, spark and card, a gold rim round each ring of light, and gold among the motes
+  gilded() { return !!(this.o.gold && this.o.gold()); }
+  edge(s, tex, o = {}) { const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: hex(HUE.honey), ...add, depthTest: !o.onTop })); g.scale.setScalar(1.42); g.renderOrder = (o.order || 7) - 0.5; g.frustumCulled = false;
+    g.onBeforeRender = () => { g.material.rotation = s.material.rotation; g.material.opacity = 0.85 * s.material.opacity; }; return g; }
+  emit(p, v, c, size, life, drag = 1) { if (this.gilded() && Math.random() < 0.3) c = HUE.honey; this.o.parts.emit(p.x, p.y, p.z, v.x, v.y, v.z, c, small(size), life, drag); }
   burst(p, c, n, sp, size = 0.4, life = 0.8) { this.o.parts.burst(p, c, n, sp, small(size), life); }
   ring(p, c, n, r, sp, size = 0.5, life = 0.9) { this.o.parts.ring(p, c, n, r, sp, small(size), life); }
   chime(...a) { if (this.o.chime) this.o.chime(...a); }
   floor(p) { return V3(p.x, this.o.ground(p.x, p.z), p.z); }
   // a flat ring of light on the ground, opening or closing
-  halo(p, c, r0, r1, len, op = 0.8, tex = T.ring()) { const f = this.start(len, t => { const k = t / len; m.scale.setScalar(r0 + (r1 - r0) * (1 - (1 - k) * (1 - k))); m.material.opacity = op * (1 - k) * cl(t * 8); }), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tex, color: hex(c), ...add, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.copy(p).y += 0.06; m.renderOrder = 6; this.put(f, m); return f; }
+  halo(p, c, r0, r1, len, op = 0.8, tex = T.ring(), rim = true) { if (rim && this.gilded()) this.halo(p.clone().add(V3(0, 0.015, 0)), HUE.honey, r0 * 1.12, r1 * 1.12, len, op * 0.7, tex, false); const f = this.start(len, t => { const k = t / len; m.scale.setScalar(r0 + (r1 - r0) * (1 - (1 - k) * (1 - k))); m.material.opacity = op * (1 - k) * cl(t * 8); }), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tex, color: hex(c), ...add, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.copy(p).y += 0.06; m.renderOrder = 6; this.put(f, m); return f; }
   // a shaft of light standing on the ground
   // (a round, soft column: brightest where one looks through its middle, gone at its edges, its top and just above the ground,
   // so it never cuts a hard line across a witch or the grass; its near side is faint, so a witch inside it stays plain to see)

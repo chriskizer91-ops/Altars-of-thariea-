@@ -16,7 +16,7 @@ STEP = 40 / 3; SIZE = 36 * STEP; N = 42; X0 = -(N - 1) / 2 * STEP
 CENTRE = [148.0, 1154.0 - 2.0]                                   # atlas, 10 m a unit
 # out in the sea round the island: where the current turns them back
 R = [(a, 196 if math.sin(math.radians(a)) < 0.6 else 206) for a in range(0, 360, 12)]
-BORDER = [[round(r * math.sin(math.radians(a)) * 1.0, 2), round(-r * math.cos(math.radians(a)) * 0.92, 2)] for a, r in R]
+BORDER = [[round(236 * math.sin(2 * math.pi * i / 32), 2), round(-236 * math.cos(2 * math.pi * i / 32), 2)] for i in range(32)]      # out in the sea on every side, so the current never reaches the landing
 data = {
     'id': 'honeysuckle', 'n': 12, 'name': 'The Honeysuckle Isle', 'wall': 'The sea, with currents too strong to swim',
     'method': "Christopher's Tidemark map at one third size", 'island': True,
