@@ -23,9 +23,9 @@ import { KIT, kitMaterials, pieceGeometry, pieceInstance, animateSpins } from 'e
 import * as GEO from 'ea/geo.js';
 import { U } from 'ea/world.js';
 import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
-import PAVILION from 'better-kits/moonpavilion.baked.js';      // (Dec 22: made pieces; tools/models/places/leftovers.py)
-import BENCH from 'better-kits/gardenbench.baked.js';
-import BEACON from 'better-kits/mesabeacon.baked.js';
+import PAVILION from '../../assets/3d/kits/moonpavilion.baked.js';      // (Dec 22: made pieces; tools/models/places/leftovers.py)
+import BENCH from '../../assets/3d/kits/gardenbench.baked.js';
+import BEACON from '../../assets/3d/kits/mesabeacon.baked.js';
 const MADE = { pavilion: PAVILION, bench: BENCH, beacon: BEACON };
 import { CAVE, POOL, SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, SITE_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
 import * as EA_LAYOUT from 'ea/layout.js';

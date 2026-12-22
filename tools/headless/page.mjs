@@ -6,7 +6,7 @@ export async function openPage(file, { query = '?test&preset=laptop', w = 960, h
   let scripts = []; const held = new Map();
   // the page without its scripts; big text pieces (the whole game's packed lands) are kept aside, found by getElementById
   const strip = html => { scripts = []; let out = '', i = 0; for (;;) { const a = html.indexOf('<script', i); if (a < 0) { out += html.slice(i); break; } const e = html.indexOf('>', a), z = html.indexOf('</script>', e), at = html.slice(a + 7, e), body = html.slice(e + 1, z); out += html.slice(i, a); i = z + 9;
-    const id = /id="([^"]+)"/.exec(at); if (/text\/plain/.test(at) && id) held.set(id[1], { textContent: body, hasAttribute: k => at.includes(k + '='), getAttribute: () => null }); else if (/json|text\/plain/.test(at)) out += html.slice(a, i); else scripts.push({ a: at, b: body }); } return out; };
+    const id = /id="([^"]+)"/.exec(at); if (/text\/plain/.test(at) && id) held.set(id[1], { textContent: body, hasAttribute: k => at.includes(k + '='), getAttribute: k => (new RegExp('(?:^|\\s)' + k + '="([^"]*)"').exec(at) || [])[1] ?? null }); else if (/json|text\/plain/.test(at)) out += html.slice(a, i); else scripts.push({ a: at, b: body }); } return out; };
   const bare = strip(fs.readFileSync(file, 'utf8'));
   const errors = [], dom = new JSDOM(bare, { url: 'https://game.test/index.html' + query + (hash ? '#' + hash : ''), pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
   const win = dom.window, doc = win.document, g = globalThis;

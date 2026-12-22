@@ -34,7 +34,7 @@ import { Scales } from 'ea/props/scales.js';
 import { addPropToSolids } from 'ea/props/baked.js';
 import { U } from 'ea/world.js';
 import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
-import BARROWDOOR from 'better-kits/barrowdoor.baked.js';      // (Dec 22: the barrows' doors, a model of their own; tools/models/places/leftovers.py)
+import BARROWDOOR from '../../assets/3d/kits/barrowdoor.baked.js';      // (Dec 22: the barrows' doors, a model of their own; tools/models/places/leftovers.py)
 import { gradeStone, materials, fixNormals, simpler, simplerPiece, triCount, LOD } from './harvest_look.js';
 
 const { atan2, cos, sin, hypot, PI, max, min } = Math;

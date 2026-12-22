@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T05:17:20.626Z",
+ "when": "2026-12-22T10:01:12.229Z",
  "pass": 44,
  "of": 44,
  "spots": {
@@ -146,11 +146,11 @@
  },
  "checks": [
   {
-   "name": "the land builds in node (3969 ms), 939x939 cells, 1466.6666666666665 m across",
+   "name": "the land builds in node (4021 ms), 939x939 cells, 1466.6666666666665 m across",
    "pass": true,
    "got": [
     1466.6666666666665,
-    3969
+    4021
    ],
    "want": "built"
   },
@@ -620,9 +620,9 @@
    "want": []
   },
   {
-   "name": "the places' models together stay modest: 197172 triangles (town, great altar, table, buried roof)",
+   "name": "the places' models together stay modest: 197596 triangles (town, great altar, table, buried roof)",
    "pass": true,
-   "got": 197172,
+   "got": 197596,
    "want": "< 200k"
   }
  ]

@@ -31,7 +31,7 @@ import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
 import RUINHOUSE from 'ea/kits/bake/ruinhouse.baked.js';
 import RUINROOF from 'ea/kits/bake/ruinroof.baked.js';
 import RUINWALL from 'ea/edges/bake/ruinwall.baked.js';
-import FROZENFALL from 'better-kits/frozenfall.baked.js';      // (Dec 22: its own model; tools/models/places/leftovers.py)
+import FROZENFALL from '../../assets/3d/kits/frozenfall.baked.js';      // (Dec 22: its own model; tools/models/places/leftovers.py)
 import { OwlPerch } from 'ea/props/owl_perch.js';
 import { addPropToSolids } from 'ea/props/baked.js';
 import { U } from 'ea/world.js';

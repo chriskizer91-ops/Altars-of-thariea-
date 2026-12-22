@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:17:46.971Z",
+ "when": "2026-12-22T09:56:08.721Z",
  "pass": 40,
  "of": 40,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 21
+    "ms": 28
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 678.493283
+     "at": 1028.526947
     },
     {
      "closed": false,
-     "at": 707.312518
+     "at": 1064.164803
     },
     {
      "closed": true,
-     "at": 827.654388
+     "at": 1218.022438
     },
     {
      "closed": false,
-     "at": 832.762107
+     "at": 1223.113354
     }
    ]
   },
@@ -263,7 +263,7 @@
    "what": "encounter: about a third are husks (huskShare 0.35); none once the Hourglass is cut loose",
    "ok": true,
    "got": {
-    "husks": 139,
+    "husks": 128,
     "after": 0
    }
   },
@@ -400,13 +400,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.55,
+      "gauge": 0.61,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.73,
+      "gauge": 0.76,
       "down": false
      }
     ],
@@ -473,7 +473,7 @@
    "ok": true,
    "got": {
     "turns": 2,
-    "sand": 5,
+    "sand": 6,
     "held": 0
    }
   },
@@ -514,7 +514,7 @@
    "got": {
     "result": "won",
     "turns": 2,
-    "sandglass": 5
+    "sandglass": 6
    }
   },
   {

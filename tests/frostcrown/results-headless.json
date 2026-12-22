@@ -1,6 +1,6 @@
 {
- "when": "2026-12-22T05:18:41.477Z",
- "startSeconds": 13.1,
+ "when": "2026-12-22T09:55:16.643Z",
+ "startSeconds": 16.3,
  "checks": [
   {
    "name": "the page starts in node with no errors, at the landing below the snow line",
@@ -15,7 +15,7 @@
      -55.3,
      396.7
     ],
-    "seconds": 13.1
+    "seconds": 16.3
    }
   },
   {
@@ -549,7 +549,7 @@
    "x": -55.33333333333326,
    "z": 480.66666666666674
   },
-  "stormT": 0.5014305833109916,
+  "stormT": 0.501430583310986,
   "footForce": 0
  },
  "iceWall": {
@@ -679,7 +679,7 @@
   "greatLit",
   "eased"
  ],
- "seconds": 84.6,
+ "seconds": 101.6,
  "passed": 38,
  "of": 38
 }

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T05:18:20.151Z",
+ "when": "2026-12-22T09:53:19.155Z",
  "gotIt": [
   "bog:barStop:0",
   "bog:mire:0",
@@ -359,39 +359,39 @@
    "what": "done"
   },
   {
-   "t": 228.1,
+   "t": 228,
    "id": "bog:greatLit",
    "what": "start",
    "step": 0
   },
   {
-   "t": 228.1,
+   "t": 228,
    "id": "bog:greatLit",
    "what": "show",
    "step": 0,
    "words": "Your altar has grown to 10 places and 8 candles."
   },
   {
-   "t": 229.6,
+   "t": 229.5,
    "id": "bog:greatLit",
    "what": "step",
    "step": 1
   },
   {
-   "t": 229.6,
+   "t": 229.5,
    "id": "bog:greatLit",
    "what": "show",
    "step": 1,
    "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
   },
   {
-   "t": 231.2,
+   "t": 231.1,
    "id": "bog:greatLit",
    "what": "step",
    "step": 2
   },
   {
-   "t": 231.2,
+   "t": 231.1,
    "id": "bog:greatLit",
    "what": "done"
   },
@@ -711,7 +711,7 @@
   ],
   "eased": true,
   "left": true,
-  "played": 243.93333333332205,
+  "played": 244.03333333332205,
   "saves": 25,
   "noSave": false,
   "loaded": null,
@@ -1248,10 +1248,10 @@
     "eased": true,
     "left": true,
     "at": [
-     -502.43,
-     -319.78
+     -502.71,
+     -320.43
     ],
-    "wall": -4.36
+    "wall": -4.93
    }
   },
   {
@@ -1302,39 +1302,39 @@
       "what": "done"
      },
      {
-      "t": 228.1,
+      "t": 228,
       "id": "bog:greatLit",
       "what": "start",
       "step": 0
      },
      {
-      "t": 228.1,
+      "t": 228,
       "id": "bog:greatLit",
       "what": "show",
       "step": 0,
       "words": "Your altar has grown to 10 places and 8 candles."
      },
      {
-      "t": 229.6,
+      "t": 229.5,
       "id": "bog:greatLit",
       "what": "step",
       "step": 1
      },
      {
-      "t": 229.6,
+      "t": 229.5,
       "id": "bog:greatLit",
       "what": "show",
       "step": 1,
       "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
      },
      {
-      "t": 231.2,
+      "t": 231.1,
       "id": "bog:greatLit",
       "what": "step",
       "step": 2
      },
      {
-      "t": 231.2,
+      "t": 231.1,
       "id": "bog:greatLit",
       "what": "done"
      },

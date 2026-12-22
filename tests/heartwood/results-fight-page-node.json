@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:17:34.395Z",
+ "when": "2026-12-22T09:57:50.638Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 38
+    "ms": 56
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1509.46986
+     "at": 1486.495093
     },
     {
      "closed": false,
-     "at": 1554.515068
+     "at": 1556.841968
     },
     {
      "closed": true,
-     "at": 1677.03182
+     "at": 1715.98273
     },
     {
      "closed": false,
-     "at": 1682.93808
+     "at": 1722.312994
     }
    ]
   },
@@ -118,7 +118,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1091,
+    "frames": 1092,
     "taps": 7
    }
   },
@@ -216,6 +216,7 @@
       "kind": "snarls",
       "keys": [
        "snarlHeart",
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -234,15 +235,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 184
+    "near": 161
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 96,
-    "alone": 304
+    "both": 104,
+    "alone": 296
    }
   },
   {
@@ -256,6 +257,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart",
        "snarlHeart"
       ],
@@ -282,6 +284,7 @@
       "kind": "snarls",
       "keys": [
        "snarlHeart",
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -306,6 +309,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart",
        "snarlHeart"
       ],
@@ -461,13 +465,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.51,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.68,
+      "gauge": 0.58,
       "down": false
      }
     ],
@@ -562,11 +566,11 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:344",
-    "0:281",
-    "0:227",
-    "0:132",
-    "0:69"
+    "0:366",
+    "0:271",
+    "0:208",
+    "0:113",
+    "0:59"
    ]
   },
   {

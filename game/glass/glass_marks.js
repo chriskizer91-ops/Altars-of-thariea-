@@ -33,7 +33,7 @@ import { Hourglasses } from 'ea/props/hourglasses.js';
 import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
 import RUINHOUSE from 'ea/kits/bake/ruinhouse.baked.js';
 import RUINROOF from 'ea/kits/bake/ruinroof.baked.js';
-import CARAVAN from 'better-kits/caravan.baked.js';      // (Dec 22: tools/models/places/leftovers.py)
+import CARAVAN from '../../assets/3d/kits/caravan.baked.js';      // (Dec 22: tools/models/places/leftovers.py)
 import { WALLS, T as WALL_T } from 'ea/kits/ruins/layout.mjs';
 import { windowGlow } from 'ea/kits/ruins/glow.js';
 import { U } from 'ea/world.js';

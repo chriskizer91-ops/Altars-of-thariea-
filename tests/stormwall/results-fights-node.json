@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T07:58:08.132Z",
+ "when": "2026-12-22T10:03:46.355Z",
  "pass": 13,
  "of": 13,
  "checks": [
@@ -144,14 +144,14 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.64,
+      "gauge": 0.58,
       "down": false,
       "y": 29.55
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.72,
       "down": false,
       "y": 29.55
      }
@@ -250,7 +250,7 @@
    "pass": true,
    "info": {
     "result": "won",
-    "taps": 48,
+    "taps": 51,
     "parts": [
      "knot",
      "light"

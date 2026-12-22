@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:17:32.022Z",
+ "when": "2026-12-22T09:53:22.045Z",
  "pass": 37,
  "of": 37,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 23
+    "ms": 50
    }
   },
   {
@@ -48,19 +48,19 @@
     "iris": [
      {
       "closed": true,
-      "at": 397.608929
+      "at": 710.689748
      },
      {
       "closed": false,
-      "at": 428.105324
+      "at": 767.572109
      },
      {
       "closed": true,
-      "at": 550.474505
+      "at": 929.029296
      },
      {
       "closed": false,
-      "at": 555.465834
+      "at": 933.807074
      }
     ]
    }
@@ -105,7 +105,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1091,
+    "frames": 1090,
     "taps": 7
    }
   },
@@ -365,13 +365,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.65,
+      "gauge": 0.76,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.54,
+      "gauge": 0.7,
       "down": false
      }
     ],
