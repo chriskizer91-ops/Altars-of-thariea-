@@ -161,7 +161,10 @@ function observatory(A, K) {
   // the dome's broken ribs, a few green copper plates still clinging
   for (let k = 0; k < 12; k++) { const a = k / 12 * TAU, broken = k % 4 === 1, n = broken ? 5 : 10, pts = []; for (let i = 0; i <= n; i++) { const t = i / 10 * PI / 2; pts.push(V3(cos(a) * R * cos(t), Hw + R * 0.85 * sin(t), sin(a) * R * cos(t))); }
     A.add(tube(pts, 0.13, n * 4, 6), () => mix('#5a4a3a', '#8a7a5a', 0.5), 0); }
-  for (let k = 0; k < 5; k++) { const a = (k + 0.5) / 12 * TAU + 0.1, g = new THREE.SphereGeometry(R, 8, 6, a - 0.25, 0.5, 0.25 + k * 0.08, 0.45); A.addThin(g, v => mix('#3a7a6a', '#7ab8a0', 0.5 + 0.4 * n3(v.x, v.y, v.z)), 0, [0, Hw - 0.2, 0], [0, 0, 0], [1, 0.85, 1]); }
+  for (let k = 0; k < 5; k++) { const a = (k + 0.5) / 12 * TAU + 0.1, g = new THREE.SphereGeometry(R, 26, 22, a - 0.25, 0.5, 0.25 + k * 0.08, 0.45);
+    // old copper, dented, brown where the green has worn, seamed, its edge torn, snow caught on it (as Home Isle's)
+    { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const u = (i % 27) / 26, w = Math.floor(i / 27) / 22, e = Math.min(u, 1 - u, 1 - w), q = 1 + 0.014 * fbm(P.getX(i) * 1.6, P.getY(i) * 1.6, P.getZ(i) * 1.6 + k) + 0.02 * sst(0.1, 0, e) * n3(u * 3, w * 3, k); P.setXYZ(i, P.getX(i) * q, P.getY(i) * q - (1 - sst(0, 0.2, 1 - w)) * (0.28 * n3(u * 4, k, 1) + 0.12 * n3(u * 13, k, 2)), P.getZ(i) * q); } g.computeVertexNormals(); }
+    A.addThin(g, v => { const t = atan2(v.z, v.x) * 12 / TAU * 4, seam = abs(t - Math.round(t)) < 0.06, c = mix('#2f6a62', '#86c2b4', 0.45 + 0.55 * n3(v.x * 3.1, v.y * 1.3, v.z * 3.1)).lerp(C('#4e3524'), 0.75 * sst(0.05, 0.55, fbm(v.x * 1.4, v.y * 1.4, v.z * 1.4 + 9))); if (seam) c.lerp(C('#24392f'), 0.7); return c.lerp(C(SNOW[1]), 0.8 * sst(0.5, 0.9, fbm(v.x * 0.9, v.y * 0.9, v.z * 0.9 + 4) + (v.y / R) * 0.5)); }, 0, [0, Hw - 0.2, 0], [0, 0, 0], [1, 0.85, 1]); }
   // fallen stones round it
   for (let k = 0; k < 14; k++) { const a = Rn() * TAU, r = R + 1 + Rn() * 6; A.add(hewn(0.7 + Rn() * 0.5, 0.5 + Rn() * 0.4, 1.0 + Rn() * 0.4, { seed: 200 + k, chamfer: 0.08, rough: 0.04 }), frostCol(k, 1), 0, [cos(a) * r, 0.2, sin(a) * r], [Rn() * 0.4, Rn() * 3, Rn() * 0.4]); }
 }

@@ -11,9 +11,11 @@
 import * as THREE from 'three';
 import { RegionWorld } from 'ea/regions/region.js';
 import { FARLAND } from './mesas_far.js';                       // the Tidemark map's (tools/map/cut_map.py)
+import { templeTop } from './mesas_place.js';
 import { mapWorld } from '../shared/mapland.js';    // the land as the Tidemark map has it (Dec 21)
 
 export class MesasWorld extends mapWorld(RegionWorld) {
+  h(x, z) { return Math.max(super.h(x, z), templeTop(this, x, z)); }      // (the sun temple's steps, over the ground)
   async chapterLand(progress, quality) {
     // 1. the start (the place's spawn: Eleven Altars' own search, at one third); facing the sun temple
     const T = this.sites.find(t => /temple/i.test(t.name));

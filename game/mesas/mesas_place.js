@@ -22,14 +22,17 @@ export { TEMPLE };
 export const K3 = 1 / 3;                              // Altars: distances across the land, at one third
 const templeSite = world => world.sites && world.sites.find(t => /temple/i.test(t.name));
 
-// Dec 21: the ground is the Tidemark map's (shared/mapland.js); only low swells on the level tops are added, and the sun
-// temple's own steps. The canyon walls Eleven Altars raised round the border are gone: the map has none
+// Dec 21: the ground is the Tidemark map's (shared/mapland.js); only low swells on the level tops are added. The sun
+// temple's steps are not in the ground (its points are 2 to 4 m apart, so the sand came up through the paving in jags):
+// the ground runs on under them, and templeTop says how high they stand (MesasWorld.h). The canyon walls Eleven Altars raised round the border are gone: the map has none
+export function templeTop(world, x, z) {
+  const T = templeSite(world); if (!T || Math.abs(x - T.x) > 16 || Math.abs(z - T.z) > 16) return -1e9;
+  const c = Math.cos(TEMPLE.yaw), s = Math.sin(TEMPLE.yaw), lx = (x - T.x) * c - (z - T.z) * s, lz = (x - T.x) * s + (z - T.z) * c, q = Math.max(Math.abs(lx), Math.abs(lz));
+  return q < 7.8 ? T.h + 1.6 : q < 9.2 ? T.h + 1.1 : q < 10.6 ? T.h + 0.55 : -1e9;
+}
 function ground(world, x, z, h, L, sd, w, slope) {
   const flat = 1 - smooth(0.08, 0.3, slope || 0);
   h += flat * w.mesa * (fbm(x * 0.03, z * 0.03, 3) - 0.5) * 0.9;
-  const T = templeSite(world);
-  if (T) { const c = Math.cos(TEMPLE.yaw), s = Math.sin(TEMPLE.yaw), lx = (x - T.x) * c - (z - T.z) * s, lz = (x - T.x) * s + (z - T.z) * c, q = Math.max(Math.abs(lx), Math.abs(lz));
-    if (q < 11) h = Math.max(h, T.h + (q < 7.8 ? 1.6 : q < 9.2 ? 1.1 : q < 10.6 ? 0.55 : 0) - 0.04); }
   return h;
 }
 
