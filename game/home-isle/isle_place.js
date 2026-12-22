@@ -8,10 +8,11 @@ import * as THREE from 'three';
 import { mapTerrain, mapSpecies, mapTree } from '../shared/mapland.js';
 import { mapPictures } from '../shared/map_tex.js';
 import { covenTreeKinds } from '../shared/trees.js';
-import { KEEP, NOGRASS } from './isle_layout.js';
+import { KEEP, NOGRASS, SPOTS } from './isle_layout.js';
 import { smooth } from 'ea/noise.js';
 
 const TREEISH = (n) => /^c_/.test(n) || ['oak', 'birch', 'willow', 'pine', 'cap', 'rock'].includes(n);
+const mulberry = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export function islePlace(data, Q) {
   // the kept spots: Eleven Altars' landmarks (its KEEPOUT radii) and its eleven little altars, at one third. Nothing that
   // stands (trees, rocks, bushes, ferns, mushrooms) is put on them (place.tree and scatter below); grass still grows there.
@@ -47,6 +48,10 @@ export function islePlace(data, Q) {
       // Altars: no rock or bush stuck on a cliff face (on the map's steepest sea cliffs they stood out from the wall)
       for (const n of ['rock', 'bush', 'crystal']) K[n].items = K[n].items.filter(t => world.slopeAt(t[0], t[2]) < 1.3);
       for (const n in K) if (n !== 'lily') K[n].items = K[n].items.filter(t => !keep.some(s => Math.hypot(t[0] - s.x, t[2] - s.z) < s.r + (TREEISH(n) ? 4 : 1.5)));
+      // the lid of rock over the Hidden Library is a model with no grass of its own: ferns, bushes and small stones grow on it
+      { const L = SPOTS.library, R = mulberry(77), y0 = L.plateauTop; for (let i = 0; i < 520; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * 23.5, x = L.x + Math.cos(a) * r, z = L.z + Math.sin(a) * r;
+        if ((x - L.falls.x) * L.dir.x + (z - L.falls.z) * L.dir.z > -2.5) continue; const n = i < 360 ? 'fern' : i < 500 ? 'bush' : 'rock'; if (!K[n]) continue;
+        K[n].items.push([x, r > 19 ? Math.max(y0 + 0.25, world.h(x, z) + 0.2) : y0 + 0.5, z, R() * 6.283, n === 'fern' ? 0.9 + R() * 0.9 : n === 'bush' ? 0.5 + R() * 0.6 : 0.35 + R() * 0.3]); } }
     },
     // Altars (step 2): no grass or flowers through the landmarks' floors (Eleven Altars' NOGRASS, full size) or the cave's
     paint(world, x, z, h, slope, sd, w, BM, BM2, o) {

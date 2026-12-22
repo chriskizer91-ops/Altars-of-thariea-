@@ -90,9 +90,11 @@ export class HarvestWorld extends mapWorld(RegionWorld) {
       out.ford = shapeGround(this, U, F.x, F.z, FORD.a * 2.2, (x, z, h) => { const t = fordT(F, x, z); if (t > 2) return h;
         const rim = F.wl + FORD.bank, bed = F.bed + 0.06 * fbm(x * 0.7, z * 0.7, 2);
         if (t < 1.25) { const k = sm(0.8, 1.25, t); return bed * (1 - k) + rim * k; } const k = sm(1.25, 2, t); return rim * (1 - k) + h * k; });
-      if (this.water) { const g = new THREE.CircleGeometry(1, 40); g.rotateX(-Math.PI / 2); g.scale(FORD.a * 1.2, 1, FORD.b * 1.2); g.rotateY(atan2(-F.out.x, F.out.z)); g.translate(F.x, 0, F.z);
+      if (this.water) { const g = new THREE.CircleGeometry(1, 40), q = g.attributes.position;      // (laid along the pool's own shape, fordT)
+        for (let i = 0; i < q.count; i++) { const u = q.getX(i) * FORD.a * 1.1, v = q.getY(i) * FORD.b * 1.1; q.setXYZ(i, F.x + u * F.out.z + v * F.out.x, 0, F.z - u * F.out.x + v * F.out.z); g.attributes.normal.setXYZ(i, 0, 1, 0); }
+        { const N = this.N, st = this.STEP, H0 = this.HALF; for (let j = Math.floor((F.z - 12 + H0) / st); j < (F.z + 12 + H0) / st; j++) for (let i = Math.floor((F.x - 12 + H0) / st); i < (F.x + 12 + H0) / st; i++) if (fordT(F, i * st - H0, j * st - H0) < 1.12) { const o = (j * N + i) * 4; this.BM[o] = 0; this.BM[o + 2] = 0; } if (U.uB.value) U.uB.value.needsUpdate = true; }
         const m = this.water.material.clone(); for (const k of Object.keys(m.uniforms)) m.uniforms[k] = this.water.material.uniforms[k]; m.uniforms.uLevel = { value: F.wl };
-        m.fragmentShader = m.fragmentShader.replace('if(texture2D(uB2,uv).b<0.5) discard;', ''); this.pool = new THREE.Mesh(g, m); this.pool.position.y = F.wl; this.pool.renderOrder = 2; this.scene.add(this.pool); } }
+        m.fragmentShader = m.fragmentShader.replace('if(texture2D(uB2,uv).b<0.5) discard;', ''); m.side = THREE.DoubleSide; this.pool = new THREE.Mesh(g, m); this.pool.position.y = F.wl; this.pool.renderOrder = 2; this.scene.add(this.pool); } }
     return out;
   }
 

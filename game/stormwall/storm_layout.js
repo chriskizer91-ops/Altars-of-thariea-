@@ -187,6 +187,7 @@ export function campSpots(W, P) {
   const land = [];
   for (let z = -H + C.scan / 2; z < H; z += C.scan) for (let x = -H + C.scan / 2; x < H; x += C.scan) {
     if (sd(x, z) < C.shore || W.wallDist(x, z) < C.inside || slope(x, z) > C.slope || !dryAll(x, z)) continue;
+    if (W.h(x, z) > 90 && hypot(x - 54, z + 658) > 45) continue;      // (Dec 21) not on the red cliffs' tops, which few can climb to; Horncliff's own camp stays
     land.push({ x, z });
   }
   const keepOff = keepOffList(P);
@@ -194,7 +195,7 @@ export function campSpots(W, P) {
   const near = firstList.reduce((a, b) => (!a || d2(b, P.landing) < d2(a, P.landing) ? b : a), null);
   const pool = land.filter(p => keepOff.every(q => d2(p, q) > C.keep));
   const out = near ? [near] : [];
-  campPins('stormwall', pool, out, C);      // (Dec 21) the map's own spots first
+  campPins('stormwall', pool, out, C, 130);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d2(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const G = P.great;
