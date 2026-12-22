@@ -14,6 +14,7 @@
 //     the altar grows there and then (6 places, 4 candles: a cluster of 3 and a single).
 // Every number is in the data files (game/shared/rules/levels.json, altar-pieces.json, items.json).
 import * as R from 'ea/rules/index.js';
+import * as SR from './spell_rules.js';
 
 const D = R.D;
 const L_ = () => D.levels;
@@ -113,21 +114,13 @@ export function pieceLearned(st, id) {
   return t.every(a => R.WHO.every(w => D.abilities[a].learn?.[w] == null || R.isLearned(st, w, a)));
 }
 
-// ---------------------------------------------------------------- first and full forms (stage B)
-// 'full': learned for good, or its teacher is set or worn now; 'first': a firstForm spell she can learn, not yet; null: not hers
-export function formOf(st, who, id) {
-  const a = D.abilities[id]; if (!a) return null;
-  if (R.isLearned(st, who, id) || R.wornAbilities(st, who).includes(id)) return 'full';
-  return a.firstForm && a.learn && a.learn[who] != null ? 'first' : null;
-}
-// the numbers, in plain words: { first: 'heals 228', full: 'heals 380' }
-export function formWords(id) {
-  const a = D.abilities[id]; if (!a || !a.forms) return null; const k = L_().firstForm ?? 0.6, [key, v] = Object.entries(a.forms.full)[0];
-  const n = x => a.forms.pct ? `${Math.round(x * 100)}%` : `${Math.round(x)}`;
-  return { first: `${a.forms.says} ${n(v * k)}`, full: `${a.forms.says} ${n(v)}`, key, k };
-}
-// what she can cast in first form now (known from the start, weaker)
-export const firstForms = (st, who) => Object.keys(D.abilities).filter(id => formOf(st, who, id) === 'first');
+// ---------------------------------------------------------------- how strong each spell is now (Dec 21: spell_rules.js, spells.json)
+// 1, 2, 3 ... (0: not hers): a step is hers while its teacher is set or worn, and for good once learned
+export const stepOf = (st, who, id) => SR.stepOf(R, st, who, id);
+export const stepWords = (st, who, id) => SR.stepWords(R, st, who, id);      // { step, of, says, all }
+export const bladeStep = (st, who) => SR.bladeStep(R, st, who);
+export const bladeX = (st, who) => SR.bladeX(R, st, who);
+export const spellForm = (st, who, id) => SR.formOf(R, st, who, id);
 
 // ---------------------------------------------------------------- the great altar
 export function greatState(st, id, done = {}) {
@@ -151,8 +144,9 @@ export function lightGreat(st, id, done = {}) {
 }
 
 // ---------------------------------------------------------------- saving (Eleven Altars' save/load, plus this game's own parts)
-export function save(st) { return { ...R.save(st), held: { ...(st.held || {}) }, plan: JSON.parse(JSON.stringify(st.plan)), great: { ...(st.great || {}) }, rites: [...(st.rites || [])] }; }
+export function save(st) { return { ...R.save(st), held: { ...(st.held || {}) }, plan: JSON.parse(JSON.stringify(st.plan)), great: { ...(st.great || {}) }, rites: [...(st.rites || [])], spells: 13 }; }      // (spells: 13: this save knows the spells that grow)
 export function load(obj) {
+  obj = SR.moveSpells(obj, D);      // (an older save's spells, as they are now)
   const r = R.load(obj), st = r.st;
   st.held = {}; for (const [id, n] of Object.entries((obj && obj.held) || {})) if (D.items[id]) st.held[id] = n;
   st.great = { ...((obj && obj.great) || {}) };

@@ -1,182 +1,182 @@
 {
- "when": "2026-12-22T01:02:59.973Z",
- "buildMs": 2367,
+ "when": "2026-12-22T01:07:09.160Z",
+ "buildMs": 5788,
  "spots": {
   "start": {
-   "x": -91.33,
-   "z": 46.67,
-   "h": 3.58,
-   "wl": 3.12,
-   "over": 0.46,
-   "wall": 347.54
+   "x": -95.33,
+   "z": 148.67,
+   "h": 3.57,
+   "wl": 3,
+   "over": 0.57,
+   "wall": 342.48
   },
   "landing": {
-   "x": -91.33,
-   "z": 46.67,
-   "h": 3.58,
-   "wl": 3.12,
-   "over": 0.46,
-   "wall": 347.54
+   "x": -95.33,
+   "z": 148.67,
+   "h": 3.57,
+   "wl": 3,
+   "over": 0.57,
+   "wall": 342.48
   },
   "camp-1": {
-   "x": -77.67,
-   "z": 29.67,
-   "h": 3.26,
-   "wl": 2.8,
-   "over": 0.46,
-   "wall": 328.57
+   "x": -82.33,
+   "z": 165,
+   "h": 3.87,
+   "wl": 3,
+   "over": 0.87,
+   "wall": 334.86
   },
   "camp-2": {
-   "x": -96.33,
-   "z": 165,
-   "h": 3.42,
-   "wl": 2.9,
-   "over": 0.52,
-   "wall": 328.36
+   "x": -21.67,
+   "z": -432.33,
+   "h": 6.47,
+   "wl": 5.36,
+   "over": 1.11,
+   "wall": 80.65
   },
   "camp-3": {
-   "x": -17,
-   "z": -423,
-   "h": 3.6,
-   "wl": 3.14,
-   "over": 0.46,
-   "wall": 89.42
+   "x": 491.67,
+   "z": 127.67,
+   "h": 3.87,
+   "wl": 3,
+   "over": 0.87,
+   "wall": 60
   },
   "camp-4": {
-   "x": 463.67,
-   "z": 113.67,
-   "h": 3.56,
-   "wl": 3.1,
-   "over": 0.46,
-   "wall": 85.99
+   "x": -493,
+   "z": -82.33,
+   "h": 3.74,
+   "wl": 3,
+   "over": 0.74,
+   "wall": 66.13
   },
   "camp-5": {
-   "x": -497.67,
-   "z": -91.67,
-   "h": 3.27,
-   "wl": 2.81,
-   "over": 0.47,
-   "wall": 61.65
-  },
-  "camp-6": {
    "x": 211.67,
    "z": 379.67,
-   "h": 3.47,
-   "wl": 2.98,
-   "over": 0.5,
+   "h": 3.85,
+   "wl": 3,
+   "over": 0.85,
    "wall": 102.88
   },
-  "camp-7": {
+  "camp-6": {
    "x": 146.33,
    "z": -110.33,
-   "h": 3.33,
-   "wl": 2.86,
-   "over": 0.47,
+   "h": 3.77,
+   "wl": 3,
+   "over": 0.77,
    "wall": 79.78
+  },
+  "camp-7": {
+   "x": -175.67,
+   "z": -124.33,
+   "h": 3.83,
+   "wl": 3,
+   "over": 0.83,
+   "wall": 292.17
   },
   "heart": {
    "x": -320,
    "z": 110,
-   "h": 3.8,
-   "wl": 2.8,
+   "h": 4,
+   "wl": 3,
    "over": 1,
    "wall": 151.48
   },
   "greatAltar": {
    "x": -320,
    "z": 110,
-   "h": 3.8,
-   "wl": 2.8,
+   "h": 4,
+   "wl": 3,
    "over": 1,
    "wall": 151.48
   },
   "ring": {
-   "x": -330.25,
-   "z": 96.44,
-   "h": 3.61,
-   "wl": 2.8,
-   "over": 0.81,
-   "wall": 139.73
+   "x": -323.49,
+   "z": 93.36,
+   "h": 3.83,
+   "wl": 3,
+   "over": 0.83,
+   "wall": 146.35
   },
   "dive": {
-   "x": -263.62,
-   "z": 94.39,
-   "h": -3.84,
-   "wl": 3.06,
-   "over": -6.9,
-   "wall": 206.18
+   "x": -262.35,
+   "z": 119.92,
+   "h": -3.27,
+   "wl": 3,
+   "over": -6.27,
+   "wall": 209.93
   },
   "beastie": {
-   "x": -364.33,
-   "z": 122.28,
-   "h": -3.78,
-   "wl": 2.8,
-   "over": -6.58,
-   "wall": 111.22
+   "x": -365.33,
+   "z": 102.2,
+   "h": -3.87,
+   "wl": 3,
+   "over": -6.87,
+   "wall": 105.5
   },
   "gulp": {
-   "x": -317.86,
-   "z": 128.88,
-   "h": 3.67,
-   "wl": 2.8,
-   "over": 0.87,
-   "wall": 157.56
+   "x": -326.11,
+   "z": 127.99,
+   "h": 3.89,
+   "wl": 3,
+   "over": 0.89,
+   "wall": 149.35
   },
   "town": {
    "x": -322,
    "z": 314,
-   "h": -0.25,
-   "wl": 2.8,
-   "over": -3.05,
+   "h": -0.22,
+   "wl": 3,
+   "over": -3.22,
    "wall": 72.93
   },
   "ferry": {
    "x": -214,
-   "z": 118,
-   "h": 1.92,
-   "wl": 2.8,
-   "over": -0.88,
-   "wall": 257.57
+   "z": 122,
+   "h": 1.84,
+   "wl": 3,
+   "over": -1.16,
+   "wall": 258.08
   },
   "weirs": {
-   "x": -50,
-   "z": -14,
-   "h": 2.2,
-   "wl": 2.8,
-   "over": -0.6,
-   "wall": 286.48
+   "x": -82,
+   "z": 22,
+   "h": 2.47,
+   "wl": 3,
+   "over": -0.53,
+   "wall": 330.02
   },
   "buoy": {
-   "x": -352.5,
-   "z": -257.5,
-   "h": 1.32,
-   "wl": 2.8,
-   "over": -1.48,
-   "wall": 118.71
+   "x": -377.5,
+   "z": -262.5,
+   "h": -0.38,
+   "wl": 3,
+   "over": -3.38,
+   "wall": 114.18
   },
   "huts": {
-   "x": -39.59,
-   "z": 70.63,
-   "h": 3.6,
-   "wl": 3.14,
-   "over": 0.46,
-   "wall": 311.79
+   "x": -56.11,
+   "z": 58.36,
+   "h": 4.24,
+   "wl": 3,
+   "over": 1.24,
+   "wall": 320.43
   },
   "mire": {
    "x": -52.5,
-   "z": 102.5,
-   "h": 3.38,
-   "wl": 3.13,
+   "z": 97.5,
+   "h": 3.25,
+   "wl": 3,
    "over": 0.25,
-   "wall": 339.67
+   "wall": 336.91
   },
   "find:isle": {
-   "x": -314.57,
-   "z": 117.18,
-   "h": 3.8,
-   "wl": 2.84,
-   "over": 0.96,
-   "wall": 158.08
+   "x": -318.15,
+   "z": 118.81,
+   "h": 4,
+   "wl": 3,
+   "over": 1,
+   "wall": 154.87
   },
   "wayOut": {
    "bearing": 337,
@@ -192,24 +192,24 @@
    "name": "the start stands on dry ground at a sensible height, inside the wall",
    "pass": true,
    "info": {
-    "x": -91.33,
-    "z": 46.67,
-    "h": 3.58,
-    "wl": 3.12,
-    "over": 0.46,
-    "wall": 347.54
+    "x": -95.33,
+    "z": 148.67,
+    "h": 3.57,
+    "wl": 3,
+    "over": 0.57,
+    "wall": 342.48
    }
   },
   {
    "name": "the landing (where the ship sets down) is dry ground near the start",
    "pass": true,
    "info": {
-    "x": -91.33,
-    "z": 46.67,
-    "h": 3.58,
-    "wl": 3.12,
-    "over": 0.46,
-    "wall": 347.54,
+    "x": -95.33,
+    "z": 148.67,
+    "h": 3.57,
+    "wl": 3,
+    "over": 0.57,
+    "wall": 342.48,
     "toStart": 0
    }
   },
@@ -218,60 +218,60 @@
    "pass": true,
    "info": [
     {
-     "x": -77.67,
-     "z": 29.67,
-     "h": 3.26,
-     "wl": 2.8,
-     "over": 0.46,
-     "wall": 328.57
-    },
-    {
-     "x": -96.33,
+     "x": -82.33,
      "z": 165,
-     "h": 3.42,
-     "wl": 2.9,
-     "over": 0.52,
-     "wall": 328.36
+     "h": 3.87,
+     "wl": 3,
+     "over": 0.87,
+     "wall": 334.86
     },
     {
-     "x": -17,
-     "z": -423,
-     "h": 3.6,
-     "wl": 3.14,
-     "over": 0.46,
-     "wall": 89.42
+     "x": -21.67,
+     "z": -432.33,
+     "h": 6.47,
+     "wl": 5.36,
+     "over": 1.11,
+     "wall": 80.65
     },
     {
-     "x": 463.67,
-     "z": 113.67,
-     "h": 3.56,
-     "wl": 3.1,
-     "over": 0.46,
-     "wall": 85.99
+     "x": 491.67,
+     "z": 127.67,
+     "h": 3.87,
+     "wl": 3,
+     "over": 0.87,
+     "wall": 60
     },
     {
-     "x": -497.67,
-     "z": -91.67,
-     "h": 3.27,
-     "wl": 2.81,
-     "over": 0.47,
-     "wall": 61.65
+     "x": -493,
+     "z": -82.33,
+     "h": 3.74,
+     "wl": 3,
+     "over": 0.74,
+     "wall": 66.13
     },
     {
      "x": 211.67,
      "z": 379.67,
-     "h": 3.47,
-     "wl": 2.98,
-     "over": 0.5,
+     "h": 3.85,
+     "wl": 3,
+     "over": 0.85,
      "wall": 102.88
     },
     {
      "x": 146.33,
      "z": -110.33,
-     "h": 3.33,
-     "wl": 2.86,
-     "over": 0.47,
+     "h": 3.77,
+     "wl": 3,
+     "over": 0.77,
      "wall": 79.78
+    },
+    {
+     "x": -175.67,
+     "z": -124.33,
+     "h": 3.83,
+     "wl": 3,
+     "over": 0.83,
+     "wall": 292.17
     }
    ]
   },
@@ -279,14 +279,14 @@
    "name": "the camp altars stand well apart (at least 100 m: Eleven Altars' 300 m at a third)",
    "pass": true,
    "info": {
-    "closest": 136.61
+    "closest": 304.01
    }
   },
   {
    "name": "the first camp altar is a short walk from the start (under 80 m)",
    "pass": true,
    "info": {
-    "metres": 21.81
+    "metres": 20.88
    }
   },
   {
@@ -300,8 +300,8 @@
    "info": {
     "x": -320,
     "z": 110,
-    "h": 3.8,
-    "wl": 2.8,
+    "h": 4,
+    "wl": 3,
     "over": 1,
     "wall": 151.48,
     "fromMiddle": 0
@@ -311,12 +311,12 @@
    "name": "the ring of rush-lights stands on the island, above the water, clear of the great altar",
    "pass": true,
    "info": {
-    "x": -330.25,
-    "z": 96.44,
-    "h": 3.61,
-    "wl": 2.8,
-    "over": 0.81,
-    "wall": 139.73,
+    "x": -323.49,
+    "z": 93.36,
+    "h": 3.83,
+    "wl": 3,
+    "over": 0.83,
+    "wall": 146.35,
     "fromAltar": 17
    }
   },
@@ -324,7 +324,7 @@
    "name": "all round, the water under the drowned thickets is deep enough to pass beneath them (feet 2.8 m under, Eleven Altars)",
    "pass": true,
    "info": {
-    "least": 6.31,
+    "least": 6.21,
     "most": 6.88
    }
   },
@@ -332,24 +332,24 @@
    "name": "the dive spot is deep water in the band of thickets",
    "pass": true,
    "info": {
-    "x": -263.62,
-    "z": 94.39,
-    "h": -3.84,
-    "wl": 3.06,
-    "over": -6.9,
-    "wall": 206.18
+    "x": -262.35,
+    "z": 119.92,
+    "h": -3.27,
+    "wl": 3,
+    "over": -6.27,
+    "wall": 209.93
    }
   },
   {
    "name": "the great beastie's seat (the Lantern Choir) is over the black water behind the great altar",
    "pass": true,
    "info": {
-    "x": -364.33,
-    "z": 122.28,
-    "h": -3.78,
-    "wl": 2.8,
-    "over": -6.58,
-    "wall": 111.22,
+    "x": -365.33,
+    "z": 102.2,
+    "h": -3.87,
+    "wl": 3,
+    "over": -6.87,
+    "wall": 105.5,
     "fromHeart": 46
    }
   },
@@ -357,24 +357,24 @@
    "name": "Old Gulp's seat is marked by the island (step 4)",
    "pass": true,
    "info": {
-    "x": -317.86,
-    "z": 128.88,
-    "h": 3.67,
-    "wl": 2.8,
-    "over": 0.87,
-    "wall": 157.56
+    "x": -326.11,
+    "z": 127.99,
+    "h": 3.89,
+    "wl": 3,
+    "over": 0.89,
+    "wall": 149.35
    }
   },
   {
    "name": "the peat cutters' huts stand on dry ground",
    "pass": true,
    "info": {
-    "x": -39.59,
-    "z": 70.63,
-    "h": 3.6,
-    "wl": 3.14,
-    "over": 0.46,
-    "wall": 311.79
+    "x": -56.11,
+    "z": 58.36,
+    "h": 4.24,
+    "wl": 3,
+    "over": 1.24,
+    "wall": 320.43
    }
   },
   {
@@ -382,18 +382,18 @@
    "pass": true,
    "info": {
     "x": -52.5,
-    "z": 102.5,
-    "h": 3.38,
-    "wl": 3.13,
+    "z": 97.5,
+    "h": 3.25,
+    "wl": 3,
     "over": 0.25,
-    "wall": 339.67
+    "wall": 336.91
    }
   },
   {
    "name": "the huts stand at the edge of the black mire (Eleven Altars: \"across the mire\")",
    "pass": true,
    "info": {
-    "hutsToMire": 34.39
+    "hutsToMire": 39.3
    }
   },
   {
@@ -402,9 +402,9 @@
    "info": {
     "x": -322,
     "z": 314,
-    "h": -0.25,
-    "wl": 2.8,
-    "over": -3.05,
+    "h": -0.22,
+    "wl": 3,
+    "over": -3.22,
     "wall": 72.93
    }
   },
@@ -412,72 +412,72 @@
    "name": "the bell buoy floats on open water",
    "pass": true,
    "info": {
-    "x": -352.5,
-    "z": -257.5,
-    "h": 1.32,
-    "wl": 2.8,
-    "over": -1.48,
-    "wall": 118.71
+    "x": -377.5,
+    "z": -262.5,
+    "h": -0.38,
+    "wl": 3,
+    "over": -3.38,
+    "wall": 114.18
    }
   },
   {
    "name": "the eel weirs stand at a channel (water within 15 m)",
    "pass": true,
    "info": {
-    "x": -50,
-    "z": -14,
-    "h": 2.2,
-    "wl": 2.8,
-    "over": -0.6,
-    "wall": 286.48
+    "x": -82,
+    "z": 22,
+    "h": 2.47,
+    "wl": 3,
+    "over": -0.53,
+    "wall": 330.02
    }
   },
   {
    "name": "every place is inside the wall",
    "pass": true,
    "info": {
-    "start": 347.54,
-    "landing": 347.54,
-    "camp-1": 328.57,
-    "camp-2": 328.36,
-    "camp-3": 89.42,
-    "camp-4": 85.99,
-    "camp-5": 61.65,
-    "camp-6": 102.88,
-    "camp-7": 79.78,
+    "start": 342.48,
+    "landing": 342.48,
+    "camp-1": 334.86,
+    "camp-2": 80.65,
+    "camp-3": 60,
+    "camp-4": 66.13,
+    "camp-5": 102.88,
+    "camp-6": 79.78,
+    "camp-7": 292.17,
     "heart": 151.48,
     "greatAltar": 151.48,
-    "ring": 139.73,
-    "dive": 206.18,
-    "beastie": 111.22,
-    "gulp": 157.56,
+    "ring": 146.35,
+    "dive": 209.93,
+    "beastie": 105.5,
+    "gulp": 149.35,
     "town": 72.93,
-    "ferry": 257.57,
-    "weirs": 286.48,
-    "buoy": 118.71,
-    "huts": 311.79,
-    "mire": 339.67
+    "ferry": 258.08,
+    "weirs": 330.02,
+    "buoy": 114.18,
+    "huts": 320.43,
+    "mire": 336.91
    }
   },
   {
    "name": "the Thornwood Staff lies on the island, above the water",
    "pass": true,
    "info": {
-    "x": -314.57,
-    "z": 117.18,
-    "h": 3.8,
-    "wl": 2.84,
-    "over": 0.96,
-    "wall": 158.08
+    "x": -318.15,
+    "z": 118.81,
+    "h": 4,
+    "wl": 3,
+    "over": 1,
+    "wall": 154.87
    }
   },
   {
    "name": "the Bellmaker's Sickle floats with the buoy; the knife lies on dry ground at the huts; the cord at the weirs no deeper than wading (0.9 m)",
    "pass": true,
    "info": {
-    "buoy": -1.48,
-    "huts": 0.46,
-    "weirs": -0.6
+    "buoy": -3.38,
+    "huts": 1.24,
+    "weirs": -0.53
    }
   },
   {

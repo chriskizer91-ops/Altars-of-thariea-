@@ -12,13 +12,14 @@
 // effects land at set moments in it, whatever the page draws meanwhile.
 
 // ---------------------------------------------------------------- luck from a seed (mulberry32: small, the same everywhere)
+import { growSpells, growView } from '../shared/spell_rules.js';      // (Dec 21: the thirteen spells that grow, the same as every land's)
 export function seeded(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 export const NAME = { io: 'Io', kore: 'Kore' };
 
-export class FightCore {
+class Core {
   // o: { R, A, F, st, kind: 'snarls' | 'wraith', nFoes, seed, heroes?, foes?, now?, on? }
   //   heroes / foes: objects to fill in (the page passes its own, with what it draws attached); light is 0 to 100 (%)
   //   now(): the clock written on each event (the page's; the fight's own by default); on(ev): told of every event
@@ -70,61 +71,31 @@ export class FightCore {
   // ---------------------------------------------------------------- her turn
   openMenu(h) { this.menuFor = h; this.ev('menu', { who: h.kind }); }
   // what her menu shows: spells (the list given, from spell_list.js), then Blade, then Run (not against the wraith)
-  choices(spellIds) {
+  choices(spellIds, who = this.menuFor && this.menuFor.kind) {
     const D = this.D, out = spellIds.map(id => { const a = D.abilities[id]; return { id, name: a.name, kind: a.kind, ok: a.kind !== 'field', power: (a.power || 0) * (a.count || 1) }; });      // (power: what its card in Gear says)
+    // (Dec 21: her great ritual against the Blight Wraith, so Io's summon and Kore's Sealed Fate are hers from the first boss)
+    for (const id of who ? this.greats(who) : []) { const a = D.abilities[id], h = this.heroes.find(x => x.kind === who), wait = h ? h.greatWait : 0; out.push({ id, name: a.name, kind: 'great', ok: wait <= 0, power: a.power, why: wait > 0 ? `gathering: ${wait} more turn${wait > 1 ? 's' : ''}` : null }); }
     out.push({ id: 'blade', name: 'Blade', kind: 'blade', ok: true });
     if (this.kind !== 'wraith') out.push({ id: 'run', name: 'Run', kind: 'run', ok: true });
     return out;
   }
-  needsFoe(id) { const a = this.D.abilities[id]; return id === 'blade' || (a && a.kind === 'spell'); }
   // she chooses: id (a spell, 'blade' or 'run') at foe (one of this.foes; the first live one if not given)
   choose(id, foe) {
     const h = this.menuFor; if (!h || this.act || this.over) return false;
     if (!this.needsFoe(id)) foe = null;      // (a heal, a guard, Run: at no one)
     else if (!foe || foe.hp <= 0) foe = this.live()[0];
-    this.menuFor = null; h.gauge = 0;
+    this.menuFor = null; h.gauge = 0; if (h.greatWait > 0) h.greatWait--;
     this.log.push({ t: +this.t.toFixed(3), who: h.kind, id, foe: foe ? this.foes.indexOf(foe) : null });
     this.ev('act', { who: h.kind, id, at: foe ? foe.name : null, foe: foe ? this.foes.indexOf(foe) : null });
     if (id === 'run') return this.run(h);
     if (id === 'blade') return this.blade(h, foe);
     const a = this.D.abilities[id];
-    if (a.kind === 'spell') return this.bolt(h, id, foe);
+    if (a.kind === 'spell' || a.kind === 'great') return this.bolt(h, id, foe);
     return this.other(h, id);
   }
-  bolt(h, id, foe) {
-    const T = this.F.timing, a = this.D.abilities[id];
-    let r = null; try { r = this.R.spellHit(this.st, h.kind, id, foe.key, { rng: this.rng }); } catch (_) { }
-    const total = r && r.ok ? r.damage : this.F.base.spell * (a.count || 1), n = id === 'jestSparks' ? 3 : 1;
-    this.ev('spell', { who: h.kind, id, at: foe.name, foe: this.foes.indexOf(foe), dmg: Math.round(total), n });
-    const fx = [];
-    for (let k = 0; k < n; k++) fx.push({ at: T.boltFire + T.boltFly + k * T.boltGap, fn: () => { if (foe.hp > 0) this.hurtFoe(foe, total / n, h, 'spell', id); } });
-    this.act = { t: 0, len: T.bolt, fx, what: 'bolt', who: h, foe, id };
-    return true;
-  }
-  blade(h, foe) {
-    const T = this.F.timing;
-    let r = null; try { r = this.R.bladeHit(this.st, h.kind, foe.key, { rng: this.rng }); } catch (_) { }
-    const dmg = r && r.ok ? (r.hit ? r.damage : 0) : this.F.base.blade[h.kind];
-    this.ev('blade', { who: h.kind, at: foe.name, foe: this.foes.indexOf(foe), dmg: Math.round(dmg) });
-    this.act = { t: 0, len: T.blade, what: 'blade', who: h, foe, fx: [{ at: T.bladeHit, fn: () => { if (dmg > 0) this.hurtFoe(foe, dmg, h, 'blade', 'blade'); else this.ev('miss', { who: h.kind, foe: this.foes.indexOf(foe) }); } }] };
-    return true;
-  }
-  other(h, id) {
-    const T = this.F.timing, D = this.D, a = D.abilities[id], st = this.st, form = this.A.formOf(st, h.kind, id), k = form === 'first' ? (D.levels.firstForm ?? 0.6) : 1;
-    let amt = 0;
-    if (a.kind === 'heal') { if (id === 'lunarMend' && a.forms) amt = a.forms.full.heal * k; else { try { const r = this.R.heal(st, h.kind, id, { rng: this.rng }); amt = r.ok ? r.amount : 0; } catch (_) { amt = 60; } } }
-    if (!Number.isFinite(amt)) amt = 0;      // (Dec 11: a heal the rules refused gave no number, and the light became NaN)
-    this.act = { t: 0, len: T.other, what: 'other', who: h, id, fx: [{ at: T.otherAt, fn: () => {
-      if (a.kind === 'heal') {
-        const got = [];
-        for (const u of this.heroes) { if (u.down) { got.push(0); continue; } let mx = 100; try { mx = this.R.stats(st, u.kind).light; } catch (_) { } const before = u.light; u.light = Math.min(100, u.light + amt / mx * 100); got.push(u.light - before); }
-        this.ev('heal', { who: h.kind, id, form, amount: Math.round(amt), got: got.map(x => +x.toFixed(1)) });
-      } else if (id === 'brambleCradle' && a.forms) { this.thorns = { k: a.forms.full.thorns * k, turns: this.F.thornsTurns, form }; this.ev('cradle', { who: h.kind, form, k: this.thorns.k }); }
-      else if (id === 'mirage') { h.dodge = this.F.mirageTurns; this.ev('mirage', { who: h.kind }); }
-      else this.ev('nothing', { who: h.kind, id });
-    } }] };
-    return true;
-  }
+  // her spells, her Blade and her great rituals: spell_rules.js lays them over this class
+  other(h, id) { const T = this.F.timing; this.act = { t: 0, len: T.other, what: 'other', who: h, id, fx: [{ at: T.otherAt, fn: () => this.ev('nothing', { who: h.kind, id }) }] }; return true; }
+  pick(live) { return live[Math.floor(this.rng() * live.length)]; }      // (whom a blow at one witch goes for: Mirage draws it)
   run(h) {
     const ok = this.rng() < this.F.run;
     this.ev('run', { who: h.kind, ok });
@@ -163,7 +134,7 @@ export class FightCore {
     const live = this.heroes.filter(h => !h.down); if (!live.length) return;
     const T = this.F.timing; u.turns = (u.turns || 0) + 1;
     if (u.key === 'wraith') {
-      const W = { ...this.F.wraith, ...(this.boss || {}) }, sweep = u.turns % W.sweepEvery === 0, targets = sweep ? live : [live[Math.floor(this.rng() * live.length)]];
+      const W = { ...this.F.wraith, ...(this.boss || {}) }, sweep = u.turns % W.sweepEvery === 0, targets = sweep ? live : [this.pick(live)];
       if (u.frayed && W.mend > 0) {      // (Crazy: a frayed thread left uncut mends a little, and is whole again)
         const each = u.max / u.threads, left = u.threadsLeft ?? u.threads, top = left * each, was = u.hp;
         u.hp = Math.min(top, u.hp + W.mend); u.frayed = false; this.ev('mend', { foe: this.foes.indexOf(u), dmg: +(u.hp - was).toFixed(1) });
@@ -172,14 +143,14 @@ export class FightCore {
       this.act = { t: 0, len: T.wraith, what: 'wraith', foe: u, sweep, targets, fx: [{ at: T.wraithHit, fn: () => { for (const h of targets) this.hurtWitch(h, sweep ? W.sweep : W.hit, u, sweep); } }] };
       return;
     }
-    const h = live[Math.floor(this.rng() * live.length)];
+    const h = this.pick(live);
     this.ev('lunge', { foe: this.foes.indexOf(u), target: h.kind });
     this.act = { t: 0, len: this.F.snarl.lunge + 0.5, what: 'lunge', foe: u, target: h, fx: [{ at: this.F.snarl.lunge * 0.5, fn: () => this.hurtWitch(h, this.F.snarl.hit, u) }] };
   }
   hurtWitch(h, dmg, from, sweep = false) {
     const st = this.st;
     if (h.down) return;
-    if (h.dodge > 0) { h.dodge--; this.ev('dodged', { who: h.kind }); return; }
+    if (h.dodge > 0) { h.dodge--; this.ev('dodged', { who: h.kind, left: h.dodge }); return; }
     let pct = dmg; try { const mx = this.R.stats(st, h.kind).light; st.witches[h.kind].light = Math.max(1, h.light) / 100 * mx; st.witches[h.kind].fainted = false; pct = this.R.hurt(st, h.kind, dmg).taken / mx * 100; } catch (_) { }
     h.light = Math.max(0, h.light - pct); const sn = this.seen[h.kind]; if (sn) sn[sweep ? 'sweep' : 'hit'] = Math.max(sn[sweep ? 'sweep' : 'hit'], pct);
     this.ev('hurt', { who: h.kind, pct: +pct.toFixed(1), by: from.name, foe: this.foes.indexOf(from) });
@@ -191,10 +162,10 @@ export class FightCore {
 // ---------------------------------------------------------------- what a player sees (for the virtual play testers)
 // Only what is on the screen: her menu, the bars (light and turn), the foes' names and curse bars, "frayed" on the wraith's
 // bar, and how many times each foe has acted (she has watched every blow).
-export function playerView(core, spellIds) {
+function view(core, spellIds) {
   const h = core.menuFor;
   return {
-    who: h ? h.kind : null, kind: core.kind,
+    who: h ? h.kind : null, kind: core.kind, boss: core.kind === 'wraith' || !!core.boss,
     menu: h ? core.choices(spellIds) : [],
     heroes: core.heroes.map(u => ({ kind: u.kind, light: Math.round(u.light), down: u.down })),
     foes: core.foes.map((u, i) => ({ i, name: u.name, bar: u.hp / u.max, down: u.hp <= 0, threads: u.key === 'wraith' ? (u.threadsLeft ?? u.threads) : null, frayed: !!u.frayed, acted: u.turns || 0, sweepEvery: u.key === 'wraith' ? ((core.boss && core.boss.sweepEvery) || core.F.wraith.sweepEvery) : null })),      // (sweepEvery: she has watched its sweeps)
@@ -202,3 +173,6 @@ export function playerView(core, spellIds) {
     seen: JSON.parse(JSON.stringify(core.seen)), dodge: core.heroes.map(u => u.dodge || 0),
   };
 }
+
+export const FightCore = growSpells(Core);
+export const playerView = growView(view);

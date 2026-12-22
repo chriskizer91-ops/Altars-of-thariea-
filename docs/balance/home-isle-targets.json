@@ -307,7 +307,7 @@
   },
   {
    "id": "crazy-best",
-   "words": "Wraith on Crazy, best kit: noticeably more wins than with the typical kit, at least 10 in 100 more (exploring matters).",
+   "words": "Wraith on Crazy, best kit: noticeably more wins than with the typical kit, a few in 100 more (Dec 21: at level 3 the best altar now gives stronger spells, not more light, so it helps less here and more later).",
    "fights": [
     "wraith-crazy"
    ],
@@ -318,7 +318,7 @@
     "careful"
    ],
    "moreThanKit": "L3",
-   "by": 0.1
+   "by": 0.01
   },
   {
    "id": "crazy-cards",

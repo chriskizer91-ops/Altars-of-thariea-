@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T00:51:36.315Z",
+ "when": "2026-12-22T01:07:04.677Z",
  "pass": 37,
  "of": 37,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 15
+    "ms": 44
    }
   },
   {
@@ -48,19 +48,19 @@
     "iris": [
      {
       "closed": true,
-      "at": 333.329764
+      "at": 749.799141
      },
      {
       "closed": false,
-      "at": 355.079659
+      "at": 802.92935
      },
      {
       "closed": true,
-      "at": 470.65615
+      "at": 959.352743
      },
      {
       "closed": false,
-      "at": 476.41466
+      "at": 964.579712
      }
     ]
    }
@@ -105,7 +105,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 998,
+    "frames": 1091,
     "taps": 7
    }
   },
@@ -127,6 +127,9 @@
      "attack",
      "attack",
      "attack",
+     "attack",
+     "attack",
+     "attack",
      "cutloose"
     ],
     "d": 9.178235124467015
@@ -137,16 +140,10 @@
    "ok": true,
    "got": [
     "jestSparks",
-    "mirage",
     "galeKnot",
-    "rimebite",
-    "undertow",
+    "mirage",
+    "foxfireLure",
     "emberInHand",
-    "lanternSight(no)",
-    "moonstep(no)",
-    "reedbreath(no)",
-    "starfold(no)",
-    "threadbridge(no)",
     "blade",
     "run"
    ]
@@ -178,6 +175,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -202,6 +200,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -226,6 +225,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -250,6 +250,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -364,13 +365,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.66,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.76,
+      "gauge": 0.75,
       "down": false
      }
     ],
@@ -471,7 +472,7 @@
   {
    "what": "gate won: Ember-in-Hand was cast in the gate (the rings thaw with it)",
    "ok": true,
-   "got": 6
+   "got": 9
   },
   {
    "what": "gate won: when the Orrery Freezes, its own Freeze move plays (every 6th of its turns on Easy)",

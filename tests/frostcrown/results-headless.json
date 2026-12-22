@@ -1,6 +1,6 @@
 {
- "when": "2026-12-22T00:50:52.419Z",
- "startSeconds": 8.4,
+ "when": "2026-12-21T23:30:21.216Z",
+ "startSeconds": 12.4,
  "checks": [
   {
    "name": "the page starts in node with no errors, at the landing below the snow line",
@@ -8,14 +8,14 @@
    "got": {
     "errors": 0,
     "at": [
-     -55.3,
-     396.7
+     -31.3,
+     432.7
     ],
     "landing": [
-     -55.3,
-     396.7
+     -31.3,
+     432.7
     ],
-    "seconds": 8.4
+    "seconds": 12.4
    }
   },
   {
@@ -58,16 +58,13 @@
    "pass": true,
    "got": {
     "io": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart",
+     "brambleCradle2",
      "reedbreath",
      "featherfoot",
      "rootway",
@@ -76,16 +73,12 @@
      "ivyhold"
     ],
     "kore": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
      "moonstep",
-     "moonTithe",
-     "hearthheart",
      "reedbreath",
      "featherfoot",
      "rootway",
@@ -106,12 +99,12 @@
    "name": "the way up: on foot (W, steering toward the town) from the landing she reaches the ice town",
    "pass": true,
    "got": {
-    "seconds": 100.5,
-    "nearest": 29.1,
-    "climbingSeconds": 18.5,
+    "seconds": 113.5,
+    "nearest": 27.9,
+    "climbingSeconds": 22.5,
     "at": [
-     -104.2,
-     -174.3
+     -103.4,
+     -175.6
     ]
    }
   },
@@ -120,7 +113,7 @@
    "pass": true,
    "got": {
     "at": [
-     -55.3,
+     -31.3,
      480.7
     ],
     "edgeD": [
@@ -136,7 +129,7 @@
    "pass": true,
    "got": [
     "A stone town on a ledge, every roof under ice. It was left when the whiteout came down. +20 XP",
-    "A strong wind off the peaks pushes you back.",
+    "The whiteout drives you back.",
     "The whiteout. It blinds and drives you back."
    ]
   },
@@ -167,7 +160,7 @@
    "pass": true,
    "got": [
     {
-     "t": 114,
+     "t": 127,
      "n": "iceWall",
      "d": null
     }
@@ -349,8 +342,8 @@
    "name": "the ice wall beside her melts (taken from the land's cells: no longer drawn or solid)",
    "pass": true,
    "got": {
-    "before": 44,
-    "after": 43,
+    "before": 51,
+    "after": 50,
     "melted": 1
    }
   },
@@ -504,14 +497,14 @@
    "pass": true,
    "got": {
     "said": false,
-    "queued": 46,
+    "queued": 34,
     "queue": [
-     "Io has learned Undertow for good.",
-     "Io has learned Silverleaf Salve for good.",
-     "Io has learned Lamp-Keeper for good.",
-     "Io has learned Tide Ward for good.",
-     "Kore has learned Lamp-Keeper for good.",
-     "Kore has learned Tide Ward for good."
+     "Bridges of packed snow over the crevasses. Keep to",
+     "Kore has learned Foxfire Lure for good.",
+     "Toad skull: learned. Keep it on your altar for its",
+     "The hermit's cave, between two walls of old ice. I",
+     "Io has learned Lunar Mend: Rootbound Return for go",
+     "Acorns and oak leaves: learned. Keep it on your al"
     ]
    }
   },
@@ -547,22 +540,22 @@
   }
  ],
  "wayUp": {
-  "seconds": 100.5,
-  "nearest": 29.122218447924386,
-  "climbingSeconds": 18.5
+  "seconds": 113.5,
+  "nearest": 27.943107040407845,
+  "climbingSeconds": 22.5
  },
  "whiteout": {
   "at": {
-   "x": -55.33333333333326,
+   "x": -31.333333333333258,
    "z": 480.66666666666674
   },
-  "stormT": 0.5014305833109916,
+  "stormT": 0.4986036430270373,
   "footForce": 0
  },
  "iceWall": {
-  "x": 85.33647746191033,
-  "z": 327.8494565606094,
-  "n": 44
+  "x": 67.45173120920697,
+  "z": 376.66265988945565,
+  "n": 51
  },
  "leaving": {
   "wallDist": -24.7,
@@ -601,7 +594,7 @@
   "Frostcrown Peaks.",
   "Noi: \"Can't take her into that. I'll be here. Every lamp lit, so you can find your way down.\"",
   "A stone town on a ledge, every roof under ice. It was left when the whiteout came down. +20 XP",
-  "A strong wind off the peaks pushes you back.",
+  "The whiteout drives you back.",
   "The whiteout. It blinds and drives you back.",
   "A loose page: \"The snow knows its line.\"",
   "The ruined observatory. Its dome is open to the sky, and the great altar stands under it. +20 XP",
@@ -611,10 +604,10 @@
   "The well above the town. Moonlight was kept here for the long nights. It is dry. +20 XP",
   "Kore has learned Last Laugh for good.",
   "A strong wind off the peaks pushes you back.",
-  "Kore has learned Undertow for good.",
   "Splintered shards: learned. Keep it on your altar for its strength, or make room.",
   "Frostmere, frozen hard from its shore out. +20 XP",
-  "Io has learned Crescent Blades for good."
+  "Io has learned Crescent Blades: five blades for good.",
+  "Pearls: learned. Keep it on your altar for its strength, or make room."
  ],
  "events": [
   "whiteout",
@@ -625,15 +618,6 @@
   "windEdge",
   "windEdge",
   "windEdge",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
-  "learned",
   "learned",
   "learned",
   "learned",
@@ -695,7 +679,7 @@
   "greatLit",
   "eased"
  ],
- "seconds": 51,
+ "seconds": 89.9,
  "passed": 38,
  "of": 38
 }

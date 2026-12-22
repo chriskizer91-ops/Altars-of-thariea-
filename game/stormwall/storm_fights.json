@@ -174,8 +174,8 @@
       },
       "crazy": {
         "wrecklight": {
-          "hit": 66,
-          "sweep": 50,
+          "hit": 125,
+          "sweep": 95,
           "sweepEvery": 2,
           "gauge": 2.8,
           "retort": true,
@@ -187,7 +187,8 @@
         }
       },
       "_settings": "each setting's numbers laid over the Wrecklight's row (fight_core.js foeSpec), Harvest Downs' Gleaner settings grown a little. The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Crazy turns its beam in fits (its bar fills at 0.7 to 1.35 times its speed, by chance each turn: Mirrormere's mirrorlings' rule), so a careful player cannot count on its rhythm. Hard lashes back when a part goes (retort) and its bar fills a little faster (3.3 s). Easy also makes the Wrecklight's three parts smaller. Tuned with the virtual play testers (docs/balance/stormwall.md)"
-    }
+    },
+    "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: crazy x1.9/1), worked out by the pretend players (tests/stormwall/playtest.mjs) against docs/balance/stormwall-targets.json."
   },
   "encounter": {
     "perMetre": 0.004,
@@ -297,10 +298,22 @@
       "far": 0.5,
       "walls": 6
     },
-    "wallAt": [3, 6],
-    "wallRise": [2.5, 4.5],
+    "wallAt": [
+      3,
+      6
+    ],
+    "wallRise": [
+      2.5,
+      4.5
+    ],
     "wallsOK": 2,
-    "farRings": [26, 32, 40, 48, 56],
+    "farRings": [
+      26,
+      32,
+      40,
+      48,
+      56
+    ],
     "_walls": "the Stormwall's own: a spot round one standing (8 ways, at 3 m and 6 m) where the ground rises over them by more than 2.5 m / 4.5 m is a wall; each costs 6 (as 24 m moved). Where nothing within 20 m has no ground in the shots, no landmark and at most 2 walls, the search goes on out to 56 m: the cliff road runs on ledges and the goats keep to crags",
     "dFar": 14,
     "_cost": "how the stage is chosen: each metre moved costs 0.25, each radian turned 1.5, each thing to be hidden 2, a landmark or hill in the way 1000 or 400 (never, in practice), each metre the wide shot must stand past 14 m 0.5",

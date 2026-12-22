@@ -24,12 +24,12 @@
   ],
   "plan": {
    "pieces": [
-    "Brass crescents",
-    "Galaxy pot",
+    "Lilac blossom",
+    "Basket of yarn",
     "Potion bottle",
-    "Briar crowns",
+    "Moonstones",
     "Splintered shards",
-    "Lilac blossom"
+    "Briar crowns"
    ],
    "candles": [
     "Drip candles in lilac wax (3) at spot 0",
@@ -44,11 +44,10 @@
    "ok": true,
    "problems": [],
    "gives": {
-    "witching": 4,
-    "magic": 1,
-    "light": 6,
-    "strength": 2,
     "healing": 4,
+    "light": 6,
+    "magic": 1,
+    "strength": 2,
     "flames": 36
    }
   },
@@ -81,28 +80,21 @@
   },
   "hersForGood": {
    "io": [
-    "Lunar Mend",
+    "Lunar Mend: full moon",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
     "Eager Hands",
     "Moonstep",
-    "Bramble Cradle",
-    "Moon's Tithe",
-    "Hearthheart"
+    "Bramble Cradle: full thorns"
    ],
    "kore": [
-    "Gale Knot",
     "Threadbridge",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
-    "Thorn Waltz",
-    "Moonstep",
-    "Moon's Tithe",
-    "Hearthheart"
+    "Blade: Thorn Waltz",
+    "Moonstep"
    ]
   },
   "loadProblems": [],
@@ -121,28 +113,28 @@
     "at": "home",
     "pieces": [
      {
-      "kind": "moonCharm",
-      "item": "brassCrescents"
+      "kind": "herb",
+      "item": "lilacBlossom"
      },
      {
-      "kind": "crystal",
-      "item": "galaxyPot"
+      "kind": "cloth",
+      "item": "basketOfYarn"
      },
      {
       "kind": "jar",
       "item": "potionBottle"
      },
      {
-      "kind": "blade",
-      "item": "briarCrowns"
+      "kind": "crystal",
+      "item": "moonstones"
      },
      {
       "kind": "blade",
       "item": "splinteredShards"
      },
      {
-      "kind": "herb",
-      "item": "lilacBlossom"
+      "kind": "blade",
+      "item": "briarCrowns"
      },
      {
       "kind": "candle",
@@ -185,16 +177,13 @@
     },
     "progress": {},
     "learned": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart"
+     "brambleCradle2"
     ],
     "passives": [],
     "growth": {},
@@ -219,16 +208,12 @@
      "lastLaugh": 16
     },
     "learned": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
-     "moonstep",
-     "moonTithe",
-     "hearthheart"
+     "moonstep"
     ],
     "passives": [],
     "growth": {},
@@ -253,12 +238,12 @@
   ],
   "plan": {
    "pieces": [
-    "brassCrescents",
-    "galaxyPot",
+    "lilacBlossom",
+    "basketOfYarn",
     "potionBottle",
-    "briarCrowns",
+    "moonstones",
     "splinteredShards",
-    "lilacBlossom"
+    "briarCrowns"
    ],
    "candles": [
     {
@@ -286,6 +271,7 @@
      "item": "dripCandles"
     }
    ]
-  }
+  },
+  "spells": 13
  }
 }

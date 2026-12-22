@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:02:45.662Z",
+ "when": "2026-12-22T01:07:40.613Z",
  "checks": [
   {
    "name": "Mirrormere's tables (shared + its own) point only at things that exist",
@@ -33,23 +33,6 @@
     ]
    ],
    "want": "kept"
-  },
-  {
-   "name": "the shared files themselves have no Mirrormere entries (laid over only in the bundle)",
-   "pass": true,
-   "got": "shared files",
-   "want": "no Mirrormere entries"
-  },
-  {
-   "name": "every Mirrormere entry is in the bundle: 4 altar pieces, 4 gear, 5 abilities, the tide recipe",
-   "pass": true,
-   "got": [
-    "pearls",
-    "waterLilies",
-    "lilyPadJar",
-    "heronSkull"
-   ],
-   "want": "all"
   },
   {
    "name": "mereTable() merges one level deep: levels.bars has Home Isle's 2 and 3 and Mirrormere's 4 and 5",
@@ -119,12 +102,12 @@
    "got": [
     {
      "pieces": [
-      "brassCrescents",
-      "galaxyPot",
+      "lilacBlossom",
+      "basketOfYarn",
       "potionBottle",
-      "briarCrowns",
+      "moonstones",
       "splinteredShards",
-      "lilacBlossom"
+      "briarCrowns"
      ],
      "candles": [
       {
@@ -202,21 +185,13 @@
    "want": "same"
   },
   {
-   "name": "Io knows Crescent Blades and Silverleaf Salve in first form on arriving (the leveling plan's Choice 2: Coven's animated spells)",
+   "name": "Io arrives with Crescent Blades at its first strength (3 moon blades) and Lunar Mend at its second",
    "pass": true,
    "got": [
-    [
-     "crescentBlades",
-     "silverleafSalve"
-    ],
-    {
-     "first": "moon blades: 3",
-     "full": "moon blades: 5",
-     "key": "blades",
-     "k": 0.6
-    }
+    1,
+    2
    ],
-   "want": "first forms"
+   "want": "1, 2"
   },
   {
    "name": "XP to reach level 4 is 420 (Home Isle's stop; level 4 itself is given by its great altar, bar 0), level 5 620 (the bar 200), level 6 none (Mirrormere's great altar gives it)",
@@ -400,98 +375,39 @@
    "want": "set"
   },
   {
-   "name": "the Pearls teach at once: Crescent Blades (Io) and Undertow (Io and Kore), from the altar",
+   "name": "the Pearls teach at once: Crescent Blades is stronger (Io), from the altar",
    "pass": true,
    "got": [
     [
-     "moonTithe",
-     "hearthheart",
+     "lunarMend2",
      "evergreen",
-     "longReach",
-     "crescentBlades",
-     "undertow"
+     "crescentBlades2"
     ],
-    [
-     "moonTithe",
-     "hearthheart",
-     "evergreen",
-     "longReach",
-     "lastLaugh",
-     "undertow"
-    ]
+    2
    ],
-   "want": "crescentBlades, undertow"
+   "want": "step 2"
   },
   {
-   "name": "Crescent Blades in its full form at once while the Pearls stand set (\"use its spell right away\")",
-   "pass": true,
-   "got": "full",
-   "want": "full"
-  },
-  {
-   "name": "Crescent Blades not hers for good at 69 XP earned with the Pearls set",
+   "name": "not hers for good at 69 XP earned with the Pearls set",
    "pass": true,
    "got": 69,
-   "want": "< 70"
+   "want": 70
   },
   {
-   "name": "hers for good at 70 XP (the catalog's suggestion); Undertow Kore at 60, Io at 70",
+   "name": "hers for good at 70 XP",
    "pass": true,
    "got": [
-    [
-     "hearthheart",
-     "crescentBlades",
-     "undertow"
-    ],
-    [
-     "lastLaugh",
-     "undertow"
-    ]
+    "moonstep",
+    "brambleCradle2",
+    "crescentBlades2"
    ],
    "want": "learned"
   },
   {
-   "name": "the Pearls are then \"learned: keep it for its strength, or make room\"",
+   "name": "taken off again: the stronger Crescent Blades stays hers for good",
    "pass": true,
-   "got": true,
-   "want": true
-  },
-  {
-   "name": "taken off again: Crescent Blades stays hers for good (full form)",
-   "pass": true,
-   "got": "full",
-   "want": "full"
-  },
-  {
-   "name": "the catalog's teachers (11-what-teaches-what.csv): Pearls: Crescent Blades, Undertow; Water lilies: Silverleaf Salve; Lily-pad jar: Lamp-Keeper; Heron skull: Tide Ward",
-   "pass": true,
-   "got": [
-    "crescentBlades,undertow",
-    "silverleafSalve",
-    "lampKeeper",
-    "tideWard"
-   ],
-   "want": "as the catalog"
-  },
-  {
-   "name": "XP to learn: Crescent Blades 70, Silverleaf Salve 80, Stillwater 70, Lamp-Keeper 80, Tide Ward 80 (the catalog), Undertow Io 70 / Kore 60, Crescent Cut 60",
-   "pass": true,
-   "got": "learn",
-   "want": "catalog"
-  },
-  {
-   "name": "passives and their flames: Stillwater 3, Lamp-Keeper 2, Tide Ward 4",
-   "pass": true,
-   "got": [
-    3,
-    2,
-    4
-   ],
-   "want": [
-    3,
-    2,
-    4
-   ]
+   "got": 2,
+   "want": 2
   },
   {
    "name": "what each piece gives by its kind: Pearls a crystal (magic +1), Water lilies a herb bundle (healing +4), Lily-pad jar a jar (light +6), Heron skull a skull (resolve +2)",
@@ -515,17 +431,6 @@
    "want": "refused at 3"
   },
   {
-   "name": "gear: the Heron-Bill Knife teaches Crescent Cut (Io's knife); the Reed Necklace Stillwater (Io's); the Pearl-Shell Bangle and the Tide Crescent nothing (strength only)",
-   "pass": true,
-   "got": [
-    "crescentCut",
-    "stillwater",
-    "",
-    ""
-   ],
-   "want": "as 12-gear-by-level.csv"
-  },
-  {
    "name": "Kore cannot wear the Reed Necklace or the Heron-Bill Knife, Io can (the Gear screen's rule: gear/logic.js canWear; \"for\": io, and Io's knives)",
    "pass": true,
    "got": [
@@ -543,21 +448,6 @@
     ]
    ],
    "want": "Io only; the bangle both"
-  },
-  {
-   "name": "Io wears the Reed Necklace: Stillwater is hers to use at once, from what she wears",
-   "pass": true,
-   "got": [
-    "brambleCradle:worn",
-    "eagerHands:worn",
-    "stillwater:worn",
-    "moonTithe:altar",
-    "hearthheart:altar",
-    "evergreen:altar",
-    "longReach:altar",
-    "lunarMend:altar"
-   ],
-   "want": "stillwater:worn"
   },
   {
    "name": "weaving: the Heron-Bill Knife and the Pearl-Shell Bangle make the Tide Crescent (Eleven Altars' recipe)",
@@ -690,193 +580,6 @@
    "want": 16
   },
   {
-   "name": "after it the bar has nowhere to go here: \"as far as the build goes\" (end)",
-   "pass": true,
-   "got": {
-    "level": 6,
-    "from": null,
-    "to": null,
-    "have": 620,
-    "k": 1,
-    "stopped": true,
-    "toGo": 0,
-    "last": "end"
-   },
-   "want": "end"
-  },
-  {
-   "name": "saved and loaded (the shape Home Isle saves): level, XP, both great altars, the altar, the rites all come back",
-   "pass": true,
-   "got": [
-    6,
-    {
-     "home": true,
-     "mirrormere": true
-    }
-   ],
-   "want": "same"
-  },
-  {
-   "name": "arriving, Io can cast: Starbolt, Moonwell, Bramble Cradle, Crescent Blades (first form), Lunar Mend, Silverleaf Salve (first form), Lantern Sight, Moonstep, Starfold",
-   "pass": true,
-   "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
-    "crescentBlades",
-    "lunarMend",
-    "silverleafSalve",
-    "lanternSight",
-    "moonstep",
-    "starfold"
-   ],
-   "want": "the nine"
-  },
-  {
-   "name": "arriving, Kore can cast: Jest Sparks, Mirage, Gale Knot, Lantern Sight, Moonstep, Starfold, Threadbridge",
-   "pass": true,
-   "got": [
-    "jestSparks",
-    "mirage",
-    "galeKnot",
-    "lanternSight",
-    "moonstep",
-    "starfold",
-    "threadbridge"
-   ],
-   "want": "the seven"
-  },
-  {
-   "name": "everything the arriving witches can cast has a look in the world (mere_spells.js LOOK), Home Isle's own where Home Isle has one",
-   "pass": true,
-   "got": [],
-   "want": "all"
-  },
-  {
-   "name": "Crescent Blades: 3 moon blades in first form, 5 in full (the rules' forms: Coven's five, six-tenths)",
-   "pass": true,
-   "got": {
-    "first": "moon blades: 3",
-    "full": "moon blades: 5",
-    "key": "blades",
-    "k": 0.6
-   },
-   "want": "3 and 5"
-  },
-  {
-   "name": "Silverleaf Salve: heals 336 in first form, 560 in full",
-   "pass": true,
-   "got": {
-    "first": "heals 336",
-    "full": "heals 560",
-    "key": "heal",
-    "k": 0.6
-   },
-   "want": "336 and 560"
-  },
-  {
-   "name": "the Pearls set: Io casts Crescent Blades in full form (from the altar) and Undertow; Kore Undertow",
-   "pass": true,
-   "got": [
-    [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "crescentBlades",
-     "lunarMend",
-     "silverleafSalve",
-     "undertow",
-     "lanternSight",
-     "moonstep",
-     "starfold"
-    ],
-    [
-     "jestSparks",
-     "mirage",
-     "galeKnot",
-     "undertow",
-     "lanternSight",
-     "moonstep",
-     "starfold",
-     "threadbridge"
-    ]
-   ],
-   "want": "undertow both"
-  },
-  {
-   "name": "the Reed Necklace worn: Stillwater is a passive, not in the chooser (passives need no look)",
-   "pass": true,
-   "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
-    "crescentBlades",
-    "lunarMend",
-    "silverleafSalve",
-    "undertow",
-    "lanternSight",
-    "moonstep",
-    "starfold"
-   ],
-   "want": "no stillwater"
-  },
-  {
-   "name": "the Heron-Bill Knife worn: Io casts Crescent Cut (from what she wears; Eleven Altars' moon cut); Kore never",
-   "pass": true,
-   "got": [
-    [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "crescentBlades",
-     "crescentCut",
-     "lunarMend",
-     "silverleafSalve",
-     "undertow",
-     "lanternSight",
-     "moonstep",
-     "starfold"
-    ],
-    [
-     "jestSparks",
-     "mirage",
-     "galeKnot",
-     "undertow",
-     "lanternSight",
-     "moonstep",
-     "starfold",
-     "threadbridge"
-    ]
-   ],
-   "want": "crescentCut io"
-  },
-  {
-   "name": "the Water lilies set: Silverleaf Salve in full form, from the altar",
-   "pass": true,
-   "got": [
-    "full",
-    "from the altar"
-   ],
-   "want": "full"
-  },
-  {
-   "name": "the Lily-pad jar and the Heron skull set: Lamp-Keeper and Tide Ward are passives, not in the chooser",
-   "pass": true,
-   "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
-    "crescentBlades",
-    "crescentCut",
-    "lunarMend",
-    "silverleafSalve",
-    "lanternSight",
-    "moonstep",
-    "starfold"
-   ],
-   "want": "passives"
-  },
-  {
    "name": "the rite's XP is the shared table's solveRite (30)",
    "pass": true,
    "got": [
@@ -890,13 +593,10 @@
    "pass": true,
    "got": [
     [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
-     "crescentCut",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
+     "brambleCradle",
      "lanternSight",
      "moonstep",
      "reedbreath",
@@ -904,8 +604,8 @@
     ],
     [
      "jestSparks",
-     "mirage",
      "galeKnot",
+     "mirage",
      "lanternSight",
      "moonstep",
      "reedbreath",
@@ -933,17 +633,11 @@
      "stillmere"
     ],
     [
-     "hearthheart",
+     "moonstep",
      "reedbreath"
     ]
    ],
    "want": "back"
-  },
-  {
-   "name": "every spell either witch can cast at any of these points has a look (none falls out of the chooser for want of one)",
-   "pass": true,
-   "got": 21,
-   "want": "all"
   },
   {
    "name": "every find is a real piece of gear or altar piece; every spot is named",
@@ -1069,28 +763,28 @@
    "at": "home",
    "pieces": [
     {
-     "kind": "moonCharm",
-     "item": "brassCrescents"
+     "kind": "herb",
+     "item": "lilacBlossom"
     },
     {
-     "kind": "crystal",
-     "item": "galaxyPot"
+     "kind": "cloth",
+     "item": "basketOfYarn"
     },
     {
      "kind": "jar",
      "item": "potionBottle"
     },
     {
-     "kind": "blade",
-     "item": "briarCrowns"
+     "kind": "crystal",
+     "item": "moonstones"
     },
     {
      "kind": "blade",
      "item": "splinteredShards"
     },
     {
-     "kind": "herb",
-     "item": "lilacBlossom"
+     "kind": "blade",
+     "item": "briarCrowns"
     },
     {
      "kind": "candle",
@@ -1125,20 +819,18 @@
   {
    "name": "arriving (level 4, the altar as Home Isle's great altar left it)",
    "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:first (first form)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:first (first form)",
+    "crescentBlades:1 (●○○ 3 moon blades)",
+    "thornwake:1 (●○○ briars hold one foe)",
+    "lunarMend:2 (●●○○ a good heal for both)",
+    "brambleCradle:2 (●●○ a third of a blow comes back)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)"
    ],
    "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
+    "jestSparks:1 (●○○ 3 sparks)",
+    "galeKnot:1 (●○○ a knot of wind at one foe)",
+    "mirage:1 (●○ foes go for her double: 1 blow misses)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)",
@@ -1148,22 +840,18 @@
   {
    "name": "the Pearls set at camp altar 1",
    "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:full (from the altar)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:first (first form)",
-    "undertow (from the altar)",
+    "crescentBlades:2 (●●○ 5 moon blades)",
+    "thornwake:1 (●○○ briars hold one foe)",
+    "lunarMend:2 (●●○○ a good heal for both)",
+    "brambleCradle:2 (●●○ a third of a blow comes back)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)"
    ],
    "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
-    "undertow (from the altar)",
+    "jestSparks:1 (●○○ 3 sparks)",
+    "galeKnot:1 (●○○ a knot of wind at one foe)",
+    "mirage:1 (●○ foes go for her double: 1 blow misses)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)",
@@ -1173,22 +861,18 @@
   {
    "name": "the Reed Necklace worn by Io",
    "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:full (from the altar)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:first (first form)",
-    "undertow (from the altar)",
+    "crescentBlades:2 (●●○ 5 moon blades)",
+    "thornwake:1 (●○○ briars hold one foe)",
+    "lunarMend:2 (●●○○ a good heal for both)",
+    "brambleCradle:2 (●●○ a third of a blow comes back)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)"
    ],
    "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
-    "undertow (from the altar)",
+    "jestSparks:1 (●○○ 3 sparks)",
+    "galeKnot:1 (●○○ a knot of wind at one foe)",
+    "mirage:1 (●○ foes go for her double: 1 blow misses)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)",
@@ -1198,23 +882,18 @@
   {
    "name": "the Heron-Bill Knife worn by Io",
    "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:full (from the altar)",
-    "crescentCut (from what she wears)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:first (first form)",
-    "undertow (from the altar)",
+    "crescentBlades:2 (●●○ 5 moon blades)",
+    "thornwake:1 (●○○ briars hold one foe)",
+    "lunarMend:2 (●●○○ a good heal for both)",
+    "brambleCradle:2 (●●○ a third of a blow comes back)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)"
    ],
    "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
-    "undertow (from the altar)",
+    "jestSparks:1 (●○○ 3 sparks)",
+    "galeKnot:1 (●○○ a knot of wind at one foe)",
+    "mirage:1 (●○ foes go for her double: 1 blow misses)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)",
@@ -1224,47 +903,18 @@
   {
    "name": "level 5, the Water lilies set too",
    "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:full (from the altar)",
-    "crescentCut (from what she wears)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:full (from the altar)",
-    "undertow (from the altar)",
+    "crescentBlades:2 (●●○ 5 moon blades)",
+    "thornwake:1 (●○○ briars hold one foe)",
+    "lunarMend:2 (●●○○ a good heal for both)",
+    "brambleCradle:2 (●●○ a third of a blow comes back)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)"
    ],
    "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
-    "undertow (from the altar)",
-    "lanternSight (hers for good)",
-    "moonstep (hers for good)",
-    "starfold (hers for good)",
-    "threadbridge (hers for good)"
-   ]
-  },
-  {
-   "name": "the Lily-pad jar and the Heron skull set",
-   "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:first (first form)",
-    "crescentCut (from what she wears)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:first (first form)",
-    "lanternSight (hers for good)",
-    "moonstep (hers for good)",
-    "starfold (hers for good)"
-   ],
-   "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
+    "jestSparks:1 (●○○ 3 sparks)",
+    "galeKnot:1 (●○○ a knot of wind at one foe)",
+    "mirage:1 (●○ foes go for her double: 1 blow misses)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "starfold (hers for good)",
@@ -1274,22 +924,19 @@
   {
    "name": "the Rite of the Still Mere solved",
    "io": [
-    "starbolt (hers for good)",
-    "moonwell (hers for good)",
-    "brambleCradle:full (hers for good)",
-    "crescentBlades:first (first form)",
-    "crescentCut (from what she wears)",
-    "lunarMend:full (hers for good)",
-    "silverleafSalve:first (first form)",
+    "crescentBlades:2 (●●○ 5 moon blades)",
+    "thornwake:1 (●○○ briars hold one foe)",
+    "lunarMend:2 (●●○○ a good heal for both)",
+    "brambleCradle:2 (●●○ a third of a blow comes back)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "reedbreath (hers for good)",
     "starfold (hers for good)"
    ],
    "kore": [
-    "jestSparks (hers for good)",
-    "mirage (hers for good)",
-    "galeKnot (hers for good)",
+    "jestSparks:1 (●○○ 3 sparks)",
+    "galeKnot:1 (●○○ a knot of wind at one foe)",
+    "mirage:1 (●○ foes go for her double: 1 blow misses)",
     "lanternSight (hers for good)",
     "moonstep (hers for good)",
     "reedbreath (hers for good)",
@@ -1312,6 +959,6 @@
   "spareB": 95,
   "barShareB": 0.678
  },
- "passed": 81,
- "of": 81
+ "passed": 59,
+ "of": 59
 }

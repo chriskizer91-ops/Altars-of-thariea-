@@ -19,8 +19,8 @@ import * as THREE from 'three';
 import { Bolts, COL } from 'ea/magic.js';
 import { FieldRites, TRAVEL } from 'ea/fieldspells.js';
 import { chime } from 'ea/rites.js';
-import { playMove } from '../shared/coven_chars.js';
-import { spellList, spellFrom, formNow, LOOK } from './glass_spells.js';
+import { spellList, fightList, spellFrom, formNow, LOOK } from './glass_spells.js';
+import { WorldSpells, firstWords } from '../shared/world_spells.js';
 import { GlassRite } from './glass_rite.js';
 export { LOOK };
 
@@ -32,14 +32,7 @@ const LEAF = [0.55, 1.0, 0.45], WIND = [0.8, 1.0, 0.95], MOON = [0.7, 0.85, 1.0]
 const SAND = [1.0, 0.86, 0.6], GOLD = [1.0, 0.82, 0.35], SUN = [1.0, 0.78, 0.4], SHARD = [0.75, 0.95, 0.9];
 // Sandglass (made here): seconds of slow world, with Starwise, how slow, seconds to gather again
 export const SANDGLASS = { secs: 6, starwise: 9, pace: 1 / 3, cd: 30 };
-// Shardstep: the dash (as Kore's Mirage dash, a little longer), the time to cast again
-const SHARDSTEP = { dash: 0.34, cd: 0.9 };
-const ELEMENT = { Moon: [COL.io, COL.ioB], Ember: [COL.io, COL.free], Tide: [MOON, COL.koreB], Root: [LEAF, COL.heal], Gale: [WIND, COL.koreB], Hollow: [COL.kore, COL.koreB] };
 const NAME = { io: 'Io', kore: 'Kore' };
-// Crescent Blades (Coven, battle-fx.js blades/launchBlade): the blades circle 0.78 m round her chest, 0.36 m each, then fly
-const BLADES = { r: 0.78, rz: 0.62, size: 0.5, spin: 3.4, grow: 0.35, hold: 0.75, gap: 0.13, fly: 0.32, reach: 22 };
-// Crescent Cut (Eleven Altars, attacks.js wave 'crescent'): thrown 8 m (11 in a trance) over 0.45 s; here 11 m, 0.5 s
-const CUT = { dist: 11, life: 0.5, size: 1.2, c1: '#a8b8ff', c2: '#ffffff' };
 
 // (isle_cast.js) the two controls' look
 const CSS = `
@@ -54,29 +47,6 @@ const CSS = `
 @media(pointer:coarse){#castKeys{display:none}}
 `;
 
-// Coven's crescent picture for a moon blade (battle-fx.js T.crescent: a disc less a disc, with a soft glow). Altars: Coven
-// cuts the second disc with an even-odd fill, which also fills the part of the second disc outside the first, so with this
-// page's bloom its blade read as a glowing ring; here the second disc is cut away (a true crescent), its glow halved
-let CRESCENT_TEX = null;
-function crescentTex() {
-  if (CRESCENT_TEX) return CRESCENT_TEX;
-  const m = document.createElement('canvas'); m.width = m.height = 128; const a = m.getContext('2d');
-  a.fillStyle = '#fff'; a.beginPath(); a.arc(64, 64, 46, 0, TAU); a.fill();
-  a.globalCompositeOperation = 'destination-out'; a.beginPath(); a.arc(84, 50, 40, 0, TAU); a.fill();
-  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-  x.shadowColor = '#cfe0ff'; x.shadowBlur = 8; x.drawImage(m, 0, 0);
-  CRESCENT_TEX = new THREE.CanvasTexture(c); CRESCENT_TEX.colorSpace = THREE.SRGBColorSpace; return CRESCENT_TEX;
-}
-// Eleven Altars' moon cut (blades/attacks.js crescentWave, copied: it is not exported there): a crescent band of light
-function crescentWave(c1, c2) {
-  const g = new THREE.RingGeometry(0.75, 1.0, 48, 1, -Math.PI * 0.42, Math.PI * 0.84);
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-    uniforms: { uA: { value: 0 }, uC1: { value: new THREE.Color(c1) }, uC2: { value: new THREE.Color(c2) } },
-    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform float uA; uniform vec3 uC1, uC2; varying vec2 vP; void main(){ float r = length(vP), a = atan(vP.y, vP.x); float band = smoothstep(0.75, 0.93, r) * smoothstep(1.0, 0.95, r); float tips = smoothstep(1.32, 0.6, abs(a));
-      gl_FragColor = vec4(mix(uC1, uC2, smoothstep(0.8, 0.98, r)) * band * tips * uA * 2.2, 1.0); }` });
-  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 6; return o;
-}
 
 export class GlassCast {
   // page: as glass_growth's (scene, world, solids, marks, parts, camera, renderer, U, S, input, touch, toast, player(), ally());
@@ -84,9 +54,7 @@ export class GlassCast {
   constructor(page, growth) {
     this.p = page; this.g = growth; this.R = growth.R; this.chosen = { io: null, kore: null }; this.told = {}; this.events = [];
     const P = page, M = P.marks;
-    this.bolts = new Bolts(P.parts);
-    this.fx = [];          // moving looks of this land's own spells (moon blades, the moon cut, the water drawn in)
-    this.watchUndertow = [];
+    this.bolts = new Bolts(P.parts); this.spells = new WorldSpells(this);
     // the Rite of the Glass at the table of the two hourglasses (glass_rite.js)
     this.rite = new GlassRite(page, growth, this);
     // Eleven Altars' field rites, given this land: no wells; Lantern Sight leads to the rite's table while it is unanswered,
@@ -108,6 +76,7 @@ export class GlassCast {
   ev(n, d) { this.g.ev(n, d); }
   // ---------------------------------------------------------------- what she can cast now (glass_spells.js)
   list(who) { return spellList(this.R, this.g.A, this.st(), who); }
+  fightList(who) { return fightList(this.R, this.g.A, this.st(), who); }      // (her menu in a staged fight)
   from(who, id) { return spellFrom(this.R, this.g.A, this.st(), who, id); }
   form(who, id) { return formNow(this.R, this.g.A, this.st(), who, id); }
   current() {
@@ -138,91 +107,16 @@ export class GlassCast {
       if (A.wait != null && this.field.cd[A.field] > A.wait) this.field.cd[A.field] = A.wait;
       if (A.lifts) w.lifted = true;
     }
-    else if (id === 'jestSparks') {      // (isle_cast.js) Kore's own three sparks
-      w.cd.cast = 0.42; const tgt = this.lastTgt = this.target(w, fwd);
-      for (let k = -1; k <= 1; k++) { const base = (tgt ? tgt.point().sub(from).normalize() : fwd.clone()); base.applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize();
-        this.bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: tgt, owner: w, radius: 0.7, spell: id }); }
-    } else if (id === 'crescentBlades') {
-      w.cd.cast = 1.0; this.moonBlades(w, fwd, form === 'first' ? Math.round(A.forms.full.blades * (this.R.D.levels.firstForm ?? 0.6)) : A.forms.full.blades);
-      playMove(w.m, 'e_raise');
-    } else if (id === 'shardstep') {
-      w.cd.cast = SHARDSTEP.cd; this.shardstep(w, fwd); playMove(w.m, 'sickle');
-    } else if (id === 'brassFlare') {      // Io's ring in Ember colours, a burst of sunlight round her (it hits all around her)
-      w.cd.cast = 0.9; const p = w.pos.clone();
-      P.parts.ring(p.clone().add(V3(0, 0.6, 0)), SUN, 110, 0.6, 16, 0.55, 0.9); P.parts.ring(p.clone().add(V3(0, 0.25, 0)), COL.io, 60, 1, 10, 0.5, 1.1);
-      P.parts.burst(p.clone().add(V3(0, 1.1, 0)), SUN, 60, 7, 0.4, 0.8); chime(587, 1.2, 0.05); chime(880, 1.0, 0.035);
-    } else if (id === 'crescentCut') {
-      w.cd.cast = 0.6; this.moonCut(w, fwd); playMove(w.m, 'sickle');
-    } else if (A.kind === 'spell') {      // (isle_cast.js) a bolt in her spell's element
-      w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.lastTgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
-      const d = tgt ? tgt.point().sub(from).normalize() : fwd.clone();
-      this.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: c1, color2: c2, target: tgt, owner: w, spell: id });
-      if (id === 'undertow') this.watchUndertow.push(this.bolts.list[this.bolts.list.length - 1]);
-      if (id === 'glasswind') this.glassSand(w, fwd);
-    } else if (id === 'mirage') {      // (isle_cast.js) Kore's special
-      w.cd.cast = 1.2; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.kore, 60, 6, 0.45, 1); w.dashT = 0.3; w.dashDir = fwd.clone(); w.invT = 0.5;
-    } else {      // (isle_cast.js) heals and Bramble Cradle: Io's special ring (Eleven Altars), in the heal or leaf colour
-      w.cd.cast = 1.0; const p = w.pos.clone(), c = A.kind === 'heal' ? COL.heal : LEAF;
-      P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
-      for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
-      if (id === 'silverleafSalve') this.salve(w, form);
-      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: a heal lifts her light, Bramble Cradle's thorns in the world)
-      chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
-    }
+    else this.spells.cast(id, w, fwd);      // (the thirteen spells that grow, one drawing for every land: shared/world_spells.js)
     if (A.kind !== 'field') w.yaw = S.camYaw;
     this.events.push({ t: S.t, id, who: w.kind, form });
     this.ev('castAny'); this.ev('cast:' + id); if (!w.ground) this.ev('castAir:' + id);
     if (!this.told.first) { this.told.first = 1; this.ev('firstCast', { spell: A.name }); }
     // the first time: what it is and what it does, in one clear line (isle_cast.js), and its form where it has two
     const key = w.kind + ':' + id + (form ? ':' + form : '');
-    if (!this.told[key]) { this.told[key] = 1; this.g.say(this.firstLine(w, id, A, form), 5200); }
+    if (!this.told[key]) { this.told[key] = 1; this.g.say(firstWords(this, w, id, form), 5200); }
     else if (say) this.g.say(say, 3200);
     return id;
-  }
-  // the first time a spell is cast: Home Isle's line (who casts it, where it comes from, the catalog's own text). Look pass 4:
-  // a spell with two forms gets one short line instead, the form it was cast in and its number, with the other form's in
-  // brackets ("Io casts Crescent Blades, first form: 3 moon blades (5 in full form)."); the catalog's text is not shown
-  // there (its "Five moon blades" argued with 3). The catalog is not changed: only what this line shows
-  firstLine(w, id, A, form) {
-    const fw = form && A.forms && this.g.A.formWords(id);
-    if (!fw) return `${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}). ${A.text || ''}`;
-    const v = Object.values(A.forms.full)[0], num = (x) => (A.forms.pct ? `${Math.round(x * 100)}%` : `${Math.round(x)}`);
-    const says = String(A.forms.says || '').trim(), noun = /:$/.test(says);      // "moon blades:" reads "3 moon blades"; "heals" reads "heals 336"
-    const show = (x) => (noun ? `${num(x)} ${says.slice(0, -1)}` : `${says} ${num(x)}`), first = v * fw.k;
-    return form === 'first' ? `${NAME[w.kind]} casts ${A.name}, first form: ${show(first)} (${num(v)} in full form).` : `${NAME[w.kind]} casts ${A.name}, full form: ${show(v)}.`;
-  }
-  // Crescent Blades (Coven's battle-fx.js blades and launchBlade): n moon blades circle her chest, then fly one by one
-  moonBlades(w, fwd, n) {
-    const P = this.p, tex = crescentTex(), list = [];
-    const tgt = this.target(w, fwd), aim = tgt ? tgt.point() : null;
-    for (let i = 0; i < n; i++) {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0xe4edff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-      s.renderOrder = 7; s.scale.setScalar(0.001); s.material.color.multiplyScalar(0.8); P.scene.add(s);
-      list.push({ s, a: i / n * TAU, t: 0, state: 'orbit', launchAt: BLADES.hold + i * BLADES.gap });
-    }
-    // where each flies: at what it aims at, else 22 m ahead at her chest's height, brought down to the ground or water
-    const c0 = w.pos.clone().add(V3(0, 1.3, 0)), W = P.world;
-    const end = aim || (() => { const e = c0.clone().addScaledVector(fwd, BLADES.reach); for (let k = 1; k <= 22; k++) { const q = c0.clone().addScaledVector(fwd, BLADES.reach * k / 22); if (q.y < Math.max(W.h(q.x, q.z), W.wlAt(q.x, q.z)) + 0.2) return q; } return e; })();
-    // step 4: at a cursed animal, the spell is one hit shared by its blades (as in a staged fight), landing with the last blade
-    if (tgt && tgt.sp && this.beasts) setTimeout(() => { if (tgt.cursed) this.beasts.hitBy(tgt, { owner: w, spell: 'crescentBlades', share: 1 }); }, (BLADES.hold + n * BLADES.gap) * 1000);
-    this.fx.push({ kind: 'blades', w, list, t: 0, end, n });
-    chime(784, 1.0, 0.04); chime(988, 1.2, 0.035);
-  }
-  moonCut(w, fwd) {
-    const P = this.p, mesh = crescentWave(CUT.c1, CUT.c2); P.scene.add(mesh);
-    const from = w.pos.clone().add(V3(0, 1.15, 0)).addScaledVector(fwd, 0.8);
-    mesh.position.copy(from); mesh.lookAt(from.clone().add(fwd)); mesh.rotateZ(-0.9);
-    this.fx.push({ kind: 'cut', mesh, from, f: fwd.clone(), t: 0 });
-    if (this.beasts) this.beasts.cutWave(w, fwd);      // (step 4: every cursed animal in front of her, within reach)
-    chime(659, 0.8, 0.04);
-  }
-  // Silverleaf Salve: silver leaves drift down round her; full form: a second, wider ring and twice the leaves
-  salve(w, form) {
-    const P = this.p, p = w.pos, full = form !== 'first';
-    if (full) P.parts.ring(p.clone().add(V3(0, 0.9, 0)), SILVER, 80, 1.1, 6, 0.45, 1.3);
-    for (let k = 0; k < (full ? 70 : 34); k++) { const a = Math.random() * TAU, r = 0.3 + Math.random() * (full ? 1.6 : 1.0);
-      P.parts.emit(p.x + Math.cos(a) * r, p.y + 2.2 + Math.random() * 1.2, p.z + Math.sin(a) * r, Math.cos(a) * 0.3, -0.8 - Math.random() * 0.6, Math.sin(a) * 0.3, Math.random() < 0.6 ? SILVER : COL.heal, 0.32, 2.0, 0.6); }
-    chime(659, 1.8, 0.04);
   }
   // Glasswind: a cone of glass sand blown ahead of her (the bolt carries the spell; this is its storm)
   glassSand(w, fwd) {
@@ -230,14 +124,6 @@ export class GlassCast {
     for (let i = 0; i < 90; i++) { const a = (Math.random() - 0.5) * 0.9, c = Math.cos(a), s = Math.sin(a), dx = fwd.x * c - fwd.z * s, dz = fwd.z * c + fwd.x * s, v = 9 + Math.random() * 8;
       P.parts.emit(p.x, p.y + (Math.random() - 0.5) * 0.6, p.z, dx * v, (Math.random() - 0.3) * 1.5, dz * v, Math.random() < 0.3 ? WIND : SAND, 0.18 + Math.random() * 0.12, 0.7 + Math.random() * 0.4, 0.5); }
     chime(392, 0.9, 0.03); chime(1568, 0.6, 0.02);
-  }
-  // Shardstep: a short dash ahead (as Kore's Mirage), and glass shards spraying where she passes
-  shardstep(w, fwd) {
-    const P = this.p, p = w.pos.clone();
-    w.dashT = SHARDSTEP.dash; w.dashDir = fwd.clone(); w.invT = SHARDSTEP.dash + 0.1;
-    for (let k = 0; k < 60; k++) { const u = Math.random() * 6, x = p.x + fwd.x * u, z = p.z + fwd.z * u;
-      P.parts.emit(x + (Math.random() - 0.5) * 0.8, p.y + 0.4 + Math.random() * 1.2, z + (Math.random() - 0.5) * 0.8, (Math.random() - 0.5) * 4, 1 + Math.random() * 3, (Math.random() - 0.5) * 4, Math.random() < 0.5 ? SHARD : [1, 1, 1], 0.16, 0.6, 0.6, 2); }
-    chime(1318, 0.5, 0.03); chime(1760, 0.4, 0.02);
   }
   // Sandglass: a ring of gold sand falling upward round her; the world runs at a third for a while (worldPace)
   sandglass(w) {
@@ -252,13 +138,6 @@ export class GlassCast {
   // how fast the world runs: a third while Sandglass holds, else 1 (glass_play.js: the wind's push, the storm's sand, the
   // dust and sparks, the hourglasses and the land's own moving shaders)
   worldPace() { return this.slow > 0 ? SANDGLASS.pace : 1; }
-  // Undertow, where its bolt lands: the water (or the ground's dust) drawn in (Eleven Altars' "tide" spray)
-  drawIn(at) {
-    const P = this.p;
-    for (let i = 0; i < 46; i++) { const a = Math.random() * TAU, d = 1.2 + Math.random() * 1.8;
-      P.parts.emit(at.x + Math.cos(a) * d, at.y + 0.2 + Math.random() * 0.4, at.z + Math.sin(a) * d, -Math.cos(a) * d * 2.2, 0.6 + Math.random(), -Math.sin(a) * d * 2.2, Math.random() < 0.25 ? [1, 0.95, 1] : [0.55, 0.82, 1], 0.24, 0.6, 0.4, 2); }
-    P.parts.ring(at.clone().add(V3(0, 0.15, 0)), MOON, 40, 2.6, -3.5, 0.3, 0.6);
-  }
   // (isle_cast.js) is she standing on one of Kore's bridges
   onBridge(w) { return !!this.bridgeUnder(w); }
   bridgeUnder(w) {
@@ -287,10 +166,7 @@ export class GlassCast {
   update(dt) {
     const P = this.p, w = P.player(), W = P.world;
     this.bolts.update(dt, () => this.targets(), (b, t) => this.onHit(b, t), (x, z) => Math.max(W.h(x, z), W.wlAt(x, z) - 0.3));
-    for (const b of this.watchUndertow) if (!this.bolts.list.includes(b)) this.drawIn(b.pos.clone());
-    this.watchUndertow = this.watchUndertow.filter(b => this.bolts.list.includes(b));
-    this.field.update(dt, w);
-    this.stepFx(dt);
+    this.field.update(dt, w); this.spells.update(dt);
     // Sandglass: the slow world running out, and gathering again
     if (this.slow > 0) { this.slow -= dt; if (Math.random() < dt * 20) { const a = Math.random() * TAU; P.parts.emit(w.pos.x + Math.cos(a) * 1.2, w.pos.y + 0.2, w.pos.z + Math.sin(a) * 1.2, 0, 1.1, 0, GOLD, 0.14, 1.6, -0.1); }
       if (this.slow <= 0) { this.slow = 0; this.ev('sandglassEnd'); this.events.push({ t: P.S.t, what: 'sandglass ended' }); } }
@@ -299,36 +175,6 @@ export class GlassCast {
     if (P.S.frame % 3 === 0) this.paint();
   }
   look() { }      // (Mirrormere's view under the water: none here)
-  stepFx(dt) {
-    const P = this.p;
-    for (const f of this.fx) {
-      f.t += dt;
-      if (f.kind === 'blades') {
-        const c = f.w.pos.clone().add(V3(0, 1.3, 0));
-        for (const b of f.list) {
-          if (b.state === 'orbit') {
-            b.a += dt * BLADES.spin; b.t += dt; const k = Math.min(1, b.t / BLADES.grow);
-            b.s.position.set(c.x + Math.cos(b.a) * BLADES.r, c.y + 0.15 + Math.sin(b.a * 2) * 0.09, c.z + Math.sin(b.a) * BLADES.rz);
-            b.s.scale.setScalar(BLADES.size * k); b.s.material.rotation += dt * 10; b.s.material.opacity = k;
-            if (Math.random() < 0.6) P.parts.emit(b.s.position.x, b.s.position.y, b.s.position.z, 0, 0.2, 0, [0.55, 0.68, 1], 0.18, 0.3, 4);
-            if (f.t >= b.launchAt) { b.state = 'fly'; b.from = b.s.position.clone(); b.ft = 0; chime(1046 + Math.random() * 200, 0.4, 0.025); }
-          } else if (b.state === 'fly') {
-            b.ft += dt; const u = Math.min(1, b.ft / BLADES.fly), p = b.from.clone().lerp(f.end, u * u * (3 - 2 * u) * 0.3 + u * 0.7);
-            b.s.position.copy(p); b.s.material.rotation += dt * 22; b.s.scale.setScalar(BLADES.size * 1.15);
-            for (let k = 0; k < 2; k++) P.parts.emit(p.x, p.y, p.z, 0, 0.25, 0, [0.7, 0.8, 1], 0.2, 0.3, 4);
-            if (u >= 1) { b.state = 'done'; P.scene.remove(b.s); b.s.material.dispose(); P.parts.burst(p, [0.7, 0.8, 1], 18, 2.8, 0.3, 0.5); }
-          }
-        }
-        f.done = f.list.every(b => b.state === 'done');
-      } else if (f.kind === 'cut') {
-        const k = Math.min(1, f.t / CUT.life), e = 1 - Math.pow(1 - Math.min(1, k * 1.1), 2), p = f.from.clone().addScaledVector(f.f, CUT.dist * e);
-        f.mesh.position.copy(p); f.mesh.scale.setScalar(CUT.size * (0.7 + k * 0.5)); f.mesh.material.uniforms.uA.value = (1 - k) * (1 - k) + 0.2 * (1 - k);
-        if (Math.random() < 0.8) P.parts.emit(p.x, p.y, p.z, 0, 0.4, 0, [0.85, 0.9, 1], 0.3, 0.4);
-        if (k >= 1) { f.done = true; P.scene.remove(f.mesh); f.mesh.geometry.dispose(); f.mesh.material.dispose(); }
-      }
-    }
-    this.fx = this.fx.filter(f => !f.done);
-  }
   // ---------------------------------------------------------------- the two controls: Cast, and the chooser (isle_cast.js)
   ui() {
     if (!document.getElementById('cast-css')) { const s = document.createElement('style'); s.id = 'cast-css'; s.textContent = CSS; document.head.appendChild(s); }

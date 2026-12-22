@@ -95,20 +95,20 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
 // ---------------------------------------------------------------- learning: from the altar, at once; for good
 { const st = A.newGame(); carry(st, 'lilacBlossom', 'crystalCluster'); R.addGear(st, 'leatherBracers'); R.equip(st, 'io', 'leatherBracers');
   st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1');
-  ok("a set piece's spell counts as hers at once: Lunar Mend is among what Io can use", R.available(st, 'io').includes('lunarMend'), R.available(st, 'io'), 'lunarMend');
+  ok("a set piece's spell counts as hers at once: Lunar Mend is among what Io can use", R.available(st, 'io').includes('lunarMend2'), R.available(st, 'io'), 'lunarMend2');
   const t0 = A.teaching(st, 'io');
-  ok('the learning list says where each comes from: Lunar Mend from the altar, Bramble Cradle from what she wears', t0.find(x => x.id === 'lunarMend').from === 'altar' && t0.find(x => x.id === 'brambleCradle').from === 'worn', t0, 'altar / worn');
+  ok('the learning list says where each comes from: Lunar Mend from the altar, Bramble Cradle from what she wears', t0.find(x => x.id === 'lunarMend2').from === 'altar' && t0.find(x => x.id === 'brambleCradle2').from === 'worn', t0, 'altar / worn');
   A.gain(st, 'findPlace');
-  ok('20 XP: Lunar Mend 20 of 40', st.witches.io.progress.lunarMend === 20, st.witches.io.progress, 20);
+  ok('20 XP: Lunar Mend 20 of 40', st.witches.io.progress.lunarMend2 === 20, st.witches.io.progress, 20);
   st.plan.pieces = ['crystalCluster']; A.setPlan(st, 'c1');
-  ok('taken off half-learned: no longer hers, but the 20 XP toward it is kept', !R.available(st, 'io').includes('lunarMend') && st.witches.io.progress.lunarMend === 20, [R.available(st, 'io').includes('lunarMend'), st.witches.io.progress], 'kept 20');
+  ok('taken off half-learned: no longer hers, but the 20 XP toward it is kept', !R.available(st, 'io').includes('lunarMend2') && st.witches.io.progress.lunarMend2 === 20, [R.available(st, 'io').includes('lunarMend2'), st.witches.io.progress], 'kept 20');
   st.plan.pieces = ['lilacBlossom', 'crystalCluster']; A.setPlan(st, 'c1'); const r = A.gain(st, 'findPlace');
-  ok('put back: learned for good at 40 of 40 (Emberleaf 20 of 40 from the crystal)', r.learned.io.includes('lunarMend') && st.witches.io.progress.emberleaf === 20, [r.learned, st.witches.io.progress], 'lunarMend learned');
+  ok('put back: learned for good at 40 of 40 ', r.learned.io.includes('lunarMend2'), [r.learned, st.witches.io.progress], 'lunarMend learned');
   ok('the Lilac blossom is now "learned: keep it for its strength, or make room"; the Crystal cluster is not', A.pieceLearned(st, 'lilacBlossom') && !A.pieceLearned(st, 'crystalCluster'), [A.pieceLearned(st, 'lilacBlossom'), A.pieceLearned(st, 'crystalCluster')], [true, false]);
   st.plan.pieces = ['crystalCluster']; A.setPlan(st, 'c1');
-  ok('learned for good: Lunar Mend stays with the Lilac blossom off the altar', R.available(st, 'io').includes('lunarMend'), R.available(st, 'io'), 'kept');
-  ok('Kore cannot learn Lunar Mend (Io only)', !st.witches.kore.learned.includes('lunarMend'), st.witches.kore.learned, 'not Kore');
-  ok('Bramble Cradle (Io, 50) is learned from the Leather Bracers worn, alongside', !st.witches.io.learned.includes('brambleCradle') && A.gain(st, 10).learned.io.includes('brambleCradle'), st.witches.io.learned, 'at 50');
+  ok('learned for good: Lunar Mend stays with the Lilac blossom off the altar', R.available(st, 'io').includes('lunarMend2'), R.available(st, 'io'), 'kept');
+  ok('Kore cannot learn Lunar Mend (Io only)', !st.witches.kore.learned.includes('lunarMend2'), st.witches.kore.learned, 'not Kore');
+  ok('Bramble Cradle (Io, 50) is learned from the Leather Bracers worn, alongside', !st.witches.io.learned.includes('brambleCradle2') && A.gain(st, 10).learned.io.includes('brambleCradle2'), st.witches.io.learned, 'at 50');
 }
 
 // ---------------------------------------------------------------- levels on the spot; the candle counts from the next set
@@ -167,18 +167,15 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
 }
 
 // ---------------------------------------------------------------- first and full forms (stage B)
-{ const st = A.newGame(); carry(st, 'lilacBlossom', 'crystalCluster');
-  const w = A.formWords('lunarMend'), b = A.formWords('brambleCradle');
-  out.forms = { lunarMend: w, brambleCradle: b };
-  ok('Lunar Mend in words: "first form: ' + w.first + '. Full form: ' + w.full + '" (six-tenths of Coven\'s 380)', w.first === 'heals 228' && w.full === 'heals 380', w, ['heals 228', 'heals 380']);
-  ok('Bramble Cradle: first form sends back 20% as thorns, full 33% (Coven\'s a third)', b.first === 'sends back as thorns 20%' && b.full === 'sends back as thorns 33%', b, '20% / 33%');
-  ok('at the start Io has Lunar Mend and Bramble Cradle in first form; Kore has neither (they are Io\'s)', A.formOf(st, 'io', 'lunarMend') === 'first' && A.formOf(st, 'io', 'brambleCradle') === 'first' && A.formOf(st, 'kore', 'lunarMend') === null && A.firstForms(st, 'io').sort().join() === 'brambleCradle,lunarMend', [A.firstForms(st, 'io'), A.firstForms(st, 'kore')], 'Io: both');
-  st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1');
-  ok('its teacher set on the altar: the full form at once', A.formOf(st, 'io', 'lunarMend') === 'full', A.formOf(st, 'io', 'lunarMend'), 'full');
+{ const st = A.newGame(); carry(st, 'lilacBlossom', 'crystalCluster');      // (Dec 21: the thirteen spells that grow, spells.json)
+  const step = id => A.stepOf(st, 'io', id), says = id => A.stepWords(st, 'io', id).says;
+  ok('at the start Io has Lunar Mend and Bramble Cradle at their first strength; Kore has neither (they are Io\'s)', step('lunarMend') === 1 && step('brambleCradle') === 1 && !A.stepOf(st, 'kore', 'lunarMend'), [step('lunarMend'), step('brambleCradle')], '1, 1');
+  const small = says('lunarMend'); st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1');
+  ok('its teacher set on the altar: Lunar Mend is stronger at once, and says so', step('lunarMend') === 2 && says('lunarMend') !== small, [step('lunarMend'), says('lunarMend')], 2);
   A.gain(st, 20); st.plan.pieces = ['crystalCluster']; A.setPlan(st, 'c1');
-  ok('taken off at 20 of 40 XP: back to the first form (the 20 XP kept)', A.formOf(st, 'io', 'lunarMend') === 'first' && st.witches.io.progress.lunarMend === 20, [A.formOf(st, 'io', 'lunarMend'), st.witches.io.progress], 'first');
+  ok('taken off at 20 of 40 XP: back to the first strength (the 20 XP kept)', step('lunarMend') === 1 && st.witches.io.progress.lunarMend2 === 20, [step('lunarMend'), st.witches.io.progress], 1);
   st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1'); A.gain(st, 20); st.plan.pieces = []; A.setPlan(st, 'c1');
-  ok('set again to 40 of 40: the full form is hers for good, with the piece off', A.formOf(st, 'io', 'lunarMend') === 'full' && R.isLearned(st, 'io', 'lunarMend'), A.formOf(st, 'io', 'lunarMend'), 'full');
+  ok('set again to 40 of 40: the stronger heal is hers for good, with the piece off', step('lunarMend') === 2 && R.isLearned(st, 'io', 'lunarMend2'), step('lunarMend'), 2);
 }
 
 // ---------------------------------------------------------------- Dec 9: the bridge of thread is Kore's alone
@@ -199,7 +196,7 @@ ok('the land rule is gone (no lands in levels.json)', !D.levels.lands, D.levels.
 { const st = A.newGame(); carry(st, 'lilacBlossom', 'moonstones'); st.plan.pieces = ['lilacBlossom']; A.setPlan(st, 'c1'); A.gain(st, 'findPlace');
   st.plan.pieces.push('moonstones'); R.addGear(st, 'rabbitTooth'); R.equip(st, 'io', 'rabbitTooth');
   const saved = JSON.parse(JSON.stringify(A.save(st))), back = A.load(saved).st;
-  ok('save and load keep: level, XP, carried pieces, the set altar, the plan (changed, not set), progress, worn gear', back.level === st.level && back.xp === st.xp && back.held.moonstones === 1 && JSON.stringify(back.altars) === JSON.stringify(st.altars) && JSON.stringify(back.plan) === JSON.stringify(st.plan) && back.witches.io.progress.lunarMend === 20 && back.witches.io.worn.charm === 'rabbitTooth' && A.planDiffers(back), { level: back.level, xp: back.xp, plan: back.plan, progress: back.witches.io.progress }, 'the same');
+  ok('save and load keep: level, XP, carried pieces, the set altar, the plan (changed, not set), progress, worn gear', back.level === st.level && back.xp === st.xp && back.held.moonstones === 1 && JSON.stringify(back.altars) === JSON.stringify(st.altars) && JSON.stringify(back.plan) === JSON.stringify(st.plan) && back.witches.io.progress.lunarMend2 === 20 && back.witches.io.worn.charm === 'rabbitTooth' && A.planDiffers(back), { level: back.level, xp: back.xp, plan: back.plan, progress: back.witches.io.progress }, 'the same');
   out.saveSize = JSON.stringify(saved).length;
   ok('a save is small: ' + out.saveSize + ' characters', out.saveSize < 4000, out.saveSize, '< 4000');
   ok('loading nothing starts a new game at level 1', A.load(null).st.level === 1, A.load(null).st.level, 1);

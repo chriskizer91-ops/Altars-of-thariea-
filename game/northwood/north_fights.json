@@ -179,12 +179,12 @@
    },
    "medium": {
     "pineWolf": {
-     "curse": 260,
+     "curse": 360,
      "hit": 21,
      "gauge": 3.4
     },
     "lynx": {
-     "curse": 520,
+     "curse": 730,
      "hit": 46,
      "gauge": 3.8
     },
@@ -194,27 +194,49 @@
      "sweepEvery": 3,
      "gauge": 3.6,
      "retort": false,
-     "mend": 0
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 1000
+      },
+      {
+       "curse": 850
+      },
+      {
+       "curse": 1950
+      }
+     ]
     }
    },
    "hard": {
     "pineWolf": {
-     "curse": 300,
-     "hit": 28,
+     "curse": 360,
+     "hit": 35,
      "gauge": 3.2
     },
     "lynx": {
-     "curse": 600,
-     "hit": 60,
+     "curse": 720,
+     "hit": 75,
      "gauge": 3.6
     },
     "bareCrown": {
-     "hit": 60,
-     "sweep": 44,
+     "hit": 75,
+     "sweep": 55,
      "sweepEvery": 2,
      "gauge": 3.4,
      "retort": true,
-     "mend": 0
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 850
+      },
+      {
+       "curse": 700
+      },
+      {
+       "curse": 1700
+      }
+     ]
     }
    },
    "crazy": {
@@ -238,7 +260,8 @@
     }
    },
    "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
-  }
+  },
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: medium x1/1.4, hard x1.25/1.2), worked out by the pretend players (tests/northwood/playtest.mjs) against docs/balance/northwood-targets.json."
  },
  "encounter": {
   "perMetre": 0.004,

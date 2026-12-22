@@ -74,29 +74,22 @@
   },
   "hersForGood": {
    "io": [
-    "Lunar Mend",
+    "Lunar Mend: full moon",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
     "Eager Hands",
     "Moonstep",
-    "Bramble Cradle",
-    "Moon's Tithe",
-    "Hearthheart",
+    "Bramble Cradle: full thorns",
     "Reedbreath"
    ],
    "kore": [
-    "Gale Knot",
     "Threadbridge",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
-    "Thorn Waltz",
+    "Blade: Thorn Waltz",
     "Moonstep",
-    "Moon's Tithe",
-    "Hearthheart",
     "Reedbreath"
    ]
   },
@@ -218,16 +211,13 @@
     },
     "progress": {},
     "learned": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart",
+     "brambleCradle2",
      "reedbreath"
     ],
     "passives": [],
@@ -253,16 +243,12 @@
      "lastLaugh": 16
     },
     "learned": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
      "moonstep",
-     "moonTithe",
-     "hearthheart",
      "reedbreath"
     ],
     "passives": [],
@@ -323,6 +309,7 @@
      "item": "candlePair"
     }
    ]
-  }
+  },
+  "spells": 13
  }
 }

@@ -17,8 +17,10 @@
       "blades": 3
     },
     "knows": [
-      "starbolt",
-      "moonwell",
+      "crescentBlades",
+      "thornwake",
+      "lunarMend",
+      "brambleCradle",
       "lunara",
       "harvestCrescent",
       "greenHands",
@@ -28,9 +30,7 @@
     "witching": {
       "text": "Io's heals also calm, and Lunara becomes a full prayer.",
       "healsCalm": true,
-      "change": {
-        "lunara": "lunaraFullPrayer"
-      }
+      "change": {}
     },
     "starts": {
       "blade": "crescentKnife"
@@ -54,6 +54,7 @@
     },
     "knows": [
       "jestSparks",
+      "galeKnot",
       "mirage",
       "sealedFate",
       "gildedRebuke",
@@ -67,9 +68,7 @@
     "witching": {
       "text": "Kore's Sealed Fate becomes Curtain Call.",
       "healsCalm": false,
-      "change": {
-        "sealedFate": "curtainCall"
-      }
+      "change": {}
     },
     "starts": {
       "blade": "sickle"

@@ -18,13 +18,12 @@
 import * as THREE from 'three';
 import { Bolts, COL } from 'ea/magic.js';
 import { FieldRites } from 'ea/fieldspells.js';
-import { chime } from 'ea/rites.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 // Eleven Altars' own colours (magic.js COL; fieldspells.js LEAF, WIND, MOON)
 const LEAF = [0.55, 1.0, 0.45], WIND = [0.8, 1.0, 0.95], MOON = [0.7, 0.85, 1.0];
-const ELEMENT = { Moon: [COL.io, COL.ioB], Ember: [COL.io, COL.free], Tide: [MOON, COL.koreB], Root: [LEAF, COL.heal], Gale: [WIND, COL.koreB], Hollow: [COL.kore, COL.koreB] };
-import { CASTABLE, LOOK, spellList, spellFrom } from './spell_list.js';
+import { LOOK, spellList, fightList, spellFrom, formNow } from './spell_list.js';
+import { WorldSpells, firstWords } from '../shared/world_spells.js';
 export { LOOK };
 const NAME = { io: 'Io', kore: 'Kore' };
 // (which look each castable spell uses, and the chooser's list: spell_list.js, shared with the virtual play testers)
@@ -45,7 +44,7 @@ export class IsleCast {
   constructor(page, growth) {
     this.p = page; this.g = growth; this.R = growth.R; this.chosen = { io: null, kore: null }; this.told = {}; this.events = [];
     const P = page, M = P.marks;
-    this.bolts = new Bolts(P.parts);
+    this.bolts = new Bolts(P.parts); this.spells = new WorldSpells(this);
     // Eleven Altars' field rites, given this page's world: its wells (Windcall adds one), the shrines and the places
     // (Lantern Sight leads to what is not yet found)
     const self = this;
@@ -59,6 +58,8 @@ export class IsleCast {
   st() { return this.g.st; }
   // ---------------------------------------------------------------- what she can cast now
   list(who) { return spellList(this.R, this.g.A, this.st(), who); }
+  fightList(who) { return fightList(this.R, this.g.A, this.st(), who); }      // (her menu in a staged fight)
+  form(who, id) { return formNow(this.R, this.g.A, this.st(), who, id); }      // her step in it: 1, 2, ...
   from(who, id) { return spellFrom(this.R, this.g.A, this.st(), who, id); }      // where it comes from: for good, from the altar, from what she wears
   current() {
     const w = this.p.player(), L = this.list(w.kind);
@@ -83,29 +84,13 @@ export class IsleCast {
       if (A.wait != null && this.field.cd[A.field] > A.wait) this.field.cd[A.field] = A.wait;      // Dec 9: this game's wait, a proposal (abilities.json)
       if (A.lifts) w.lifted = true;      // Dec 10: carried by her own wind or vine (no bridge until she stands again)
     }
-    else if (id === 'jestSparks') {
-      w.cd.cast = 0.42; const tgt = this.lastTgt = this.target(w, fwd);
-      for (let k = -1; k <= 1; k++) { const base = (tgt ? tgt.point().sub(from).normalize() : fwd.clone()); base.applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize();
-        this.bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: tgt, owner: w, radius: 0.7, spell: id }); }
-    } else if (A.kind === 'spell') {
-      w.cd.cast = w.kind === 'io' ? 0.32 : 0.42; const tgt = this.lastTgt = this.target(w, fwd), [c1, c2] = ELEMENT[A.element] || ELEMENT.Moon;
-      const d = tgt ? tgt.point().sub(from).normalize() : fwd.clone();
-      this.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: c1, color2: c2, target: tgt, owner: w, spell: id });
-    } else if (id === 'mirage') {
-      w.cd.cast = 1.2; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.kore, 60, 6, 0.45, 1); w.dashT = 0.3; w.dashDir = fwd.clone(); w.invT = 0.5;
-    } else {      // heals and Bramble Cradle: Io's special ring (Eleven Altars), in the heal or leaf colour
-      w.cd.cast = 1.0; const p = w.pos.clone(), c = A.kind === 'heal' ? COL.heal : LEAF;
-      P.parts.ring(p.clone().add(V3(0, 0.4, 0)), c, 90, 0.5, 14, 0.6, 0.9); P.parts.ring(p.clone().add(V3(0, 0.2, 0)), COL.free, 60, 1, 9, 0.5, 1.2);
-      for (let k = 0; k < 50; k++) P.parts.emit(p.x + (Math.random() - 0.5), p.y + Math.random() * 2, p.z + (Math.random() - 0.5), 0, 6 + Math.random() * 6, 0, c, 0.5, 1.2, 1);
-      chime(A.kind === 'heal' ? 523 : 392, 1.4, 0.05);
-      if (this.beasts) this.beasts.castOther(id, w);      // (step 4: Lunar Mend's light, Bramble Cradle's thorns, in first or full form)
-    }
+    else this.spells.cast(id, w, fwd);      // (the thirteen spells that grow, one drawing for every land: shared/world_spells.js)
     if (A.kind !== 'field') w.yaw = S.camYaw;
     this.events.push({ t: S.t, id, who: w.kind });
     { const L = this.g.lessons; if (L) { L.emit('castAny'); L.emit('cast:' + id); if (!w.ground) L.emit('castAir:' + id); } }      // (step 3e: for the lessons)
     // the first time: what it is and what it does, in one clear line
-    const key = w.kind + ':' + id;
-    if (!this.told[key]) { this.told[key] = 1; this.g.say(`${NAME[w.kind]} casts ${A.name} (${this.from(w.kind, id)}). ${A.text || ''}${A.kind === 'spell' && this.lastTgt && this.lastTgt.altar ? ' Here it kindles a shrine it strikes.' : ''}`, 5200); }
+    const form = this.form(w.kind, id), key = w.kind + ':' + id + (form ? ':' + form : '');
+    if (!this.told[key]) { this.told[key] = 1; this.g.say(firstWords(this, w, id, form) + (A.kind === 'spell' && this.lastTgt && this.lastTgt.altar ? ' Here it kindles a shrine it strikes.' : ''), 5200); }
     else if (say) this.g.say(say, 3200);
     return id;
   }
@@ -143,7 +128,7 @@ export class IsleCast {
   update(dt) {
     const P = this.p, w = P.player();
     this.bolts.update(dt, () => this.targets(), (b, t) => this.onHit(b, t), (x, z) => Math.max(P.world.h(x, z), P.world.wlAt(x, z) - 0.3));
-    this.field.update(dt, w);
+    this.field.update(dt, w); this.spells.update(dt);
     if (P.S.frame % 3 === 0) this.paint();
   }
   // Moonstep: the water bears her (the floor it gives, or -inf)

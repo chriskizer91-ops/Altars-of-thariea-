@@ -91,14 +91,14 @@
     },
     {
       "id": "mere:fullForm",
-      "title": "First form and full form",
+      "title": "A spell grows stronger",
       "trigger": "st:bladesFull",
       "needs": "chooser",
       "oldSave": "st:anyMereSet",
       "_words": "step 2 is Home Isle's (the chooser lesson); steps 0 and 1 are new; step 1 follows Home Isle's 'The bridge is Kore's: tap the Io button to play as Kore.'",
       "steps": [
         {
-          "say": "With the Pearls set, Crescent Blades is in its full form: 5 moon blades, not 3.",
+          "say": "With the Pearls set, Crescent Blades is stronger: 5 moon blades, not 3. The dots beside a spell show how far it has grown.",
           "done": "ok|ev:cast:crescentBlades"
         },
         {

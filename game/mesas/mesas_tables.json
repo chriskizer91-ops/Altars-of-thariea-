@@ -5,8 +5,7 @@
    "name": "Turquoise",
    "kind": "crystal",
    "teaches": [
-    "brassFlare",
-    "hollowmark"
+    "crescentBlades3"
    ],
    "land": "Red Mesas",
    "model": {
@@ -22,8 +21,7 @@
    "name": "Cattle skull",
    "kind": "skull",
    "teaches": [
-    "fatesThread",
-    "moonWard"
+    "hollowmark"
    ],
    "land": "Red Mesas",
    "model": {
@@ -51,59 +49,6 @@
   }
  },
  "abilities": {
-  "hollowmark": {
-   "name": "Hollowmark",
-   "kind": "spell",
-   "element": "Hollow",
-   "power": 8,
-   "learn": {
-    "kore": 190
-   },
-   "text": "Marks a foe: it can't hide, and Kore's hits on it count double for the Witching Hour.",
-   "_power": "A PROPOSAL: the catalog plans it with no numbers ('planned only'). It does its work in fights (step 4); 8 keeps it below Undertow (10)."
-  },
-  "brightTithe": {
-   "name": "Bright Tithe",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "witchingLong": 25
-   },
-   "learn": {
-    "io": 190,
-    "kore": 190
-   },
-   "text": "The Witching Hour lasts longer.",
-   "_teacher": "No teacher in the Red Mesas: the catalog's 'NEEDS A PIECE' (moon and star charms). A question for Christopher. The effect key is new and does nothing until step 4's fights read it."
-  },
-  "fatesThread": {
-   "name": "Fate's Thread",
-   "kind": "passive",
-   "cost": 6,
-   "effect": {
-    "sharedMark": 25
-   },
-   "learn": {
-    "kore": 200
-   },
-   "text": "The foe she has drawn takes more from Io too.",
-   "_effect": "The catalog's words; the effect key is new and does nothing until step 4's fights read it."
-  },
-  "moonWard": {
-   "name": "Moon Ward",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "resist": [
-     "Moon"
-    ]
-   },
-   "learn": {
-    "io": 200,
-    "kore": 200
-   },
-   "text": "Resists Moon."
-  },
   "stonesong": {
    "name": "Stonesong",
    "kind": "field",

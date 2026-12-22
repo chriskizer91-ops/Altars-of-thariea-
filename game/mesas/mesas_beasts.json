@@ -16,8 +16,8 @@
   "ultra": 16
  },
  "bolt": {
-  "starbolt": 20,
-  "jestSparks": 8,
+  "crescentBlades": 30,
+  "jestSparks": 8, "galeKnot": 8,
   "other": 20,
   "_bolt": "Home Isle's: what a bolt does at the least; the rules' own number (Eleven Altars' boltPower: her Magic, its Ward) when that is more"
  },

@@ -2,7 +2,7 @@
  "_about": "Frostcrown Peaks, step 4 (Dec 14, 2026): the land's staged fights, one table read by fight_core.js (Mirrormere's land-free fight rules, copied unchanged) and frost_fight_core.js (Frostcrown's three additions: Ember-in-Hand in a fight, Rimebite's frost lock, Echo's second heal). Mirrormere's mere_fights.json is the start (turn rule, timing, Run, thorns, Mirage, great rituals kept as they are). Lore (Eleven Altars: docs/lore/3-places.md and 5-encounters.md row 8, creatures2/catalog.js Frostcrown rows): snarls round things stolen from the ice town (a hand of icicles from its eaves, a little house-bell sheathed in ice: snarls_frost); rime wraiths guard the crevasse bridges in the whiteout ('Small spells barely touch it: hold off the cold with Ember-in-Hand, cut the threads that root it, banish it with the great rituals'); the Rime Orrery, the great Gnaw of Frostcrown, turns over the ice town: 'its rings lash and fling icicles; when it Freezes, the rings stop and a ring of frost runs out over the snow. Thaw its rings in the right order with Ember-in-Hand (the Rite of the Frozen Rings, in a fight), cut the threads that bind them, banish it.' Gate 3 (docs/catalog/10-level-plan.csv level 15: 'two sub-bosses, then a boss'): a rime wraith at the bridge, a second one, then the Rime Orrery, one after another, light carried over. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/frostcrown.md).",
  "gauge": {
   "io": 3.2,
-  "kore": 3.0,
+  "kore": 3,
   "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
  },
  "timing": {
@@ -19,7 +19,7 @@
   },
   "great": 3.2,
   "greatAt": 1.6,
-  "run": 1.0,
+  "run": 1,
   "foe": 1.4,
   "foeAt": 0.7,
   "biteGap": 0.25,
@@ -82,7 +82,7 @@
    "rule": "threads",
    "threads": 4,
    "curse": 1100,
-   "gauge": 4.0,
+   "gauge": 4,
    "hit": 28,
    "move": "attack",
    "ember": true,
@@ -94,7 +94,7 @@
    "rule": "threads",
    "threads": 4,
    "curse": 1800,
-   "gauge": 4.0,
+   "gauge": 4,
    "hit": 50,
    "move": "attack",
    "greats": true,
@@ -208,7 +208,7 @@
     "rimeWraith": {
      "curse": 1800,
      "hit": 50,
-     "gauge": 4.0
+     "gauge": 4
     },
     "rimeWraithCrown": {
      "curse": 2000,
@@ -225,26 +225,37 @@
    "hard": {
     "rimeWraith": {
      "curse": 2550,
-     "hit": 72,
+     "hit": 75,
      "gauge": 3.55,
-     "sweep": 46,
+     "sweep": 48,
      "sweepEvery": 3,
      "sweepMove": "attack",
      "retort": true
     },
     "rimeWraithCrown": {
      "curse": 2750,
-     "hit": 68,
-     "sweep": 54,
+     "hit": 71,
+     "sweep": 56,
      "gauge": 3.35,
      "retort": true
     },
     "rimeOrrery": {
-     "hit": 86,
-     "sweep": 66,
+     "hit": 89,
+     "sweep": 69,
      "sweepEvery": 2,
      "gauge": 2.95,
-     "retort": true
+     "retort": true,
+     "parts": [
+      {
+       "curse": 1200
+      },
+      {
+       "curse": 1200
+      },
+      {
+       "curse": 900
+      }
+     ]
     }
    },
    "crazy": {
@@ -274,7 +285,8 @@
     }
    },
    "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec); the settings' meaning is the shared one (game/shared/rules/bosses.json); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
-  }
+  },
+  "_dec21": "Dec 21, 2026: Then hard set to blows x1.04, curse x1 of that, after a finer look."
  },
  "encounter": {
   "perMetre": 0.004,
@@ -373,7 +385,7 @@
   "dry": 0.25,
   "edge": 0.97,
   "steep": 1.6,
-  "landmarkClear": 2.0,
+  "landmarkClear": 2,
   "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
   "cost": {
    "moved": 0.25,
@@ -398,7 +410,7 @@
    "rimeWraithBridge": 0.72,
    "rimeWraith": 0.72,
    "rimeWraithCrown": 0.82,
-   "rimeOrrery": 1.0
+   "rimeOrrery": 1
   },
   "_scale": "A PROPOSAL, as Home Isle's (its snarls are drawn 0.9 m across where Eleven Altars' are 0.3 to 0.5 m, so a staged foe reads on a phone): in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its float or lure), a heron's mirrorling 1.5 times (1.6 m), an otter's 2.6 times (0.6 m tall, 3 m with its tail); the False Moon at Eleven Altars' own 1.8 (falsemoon.js SCALE). The models are not changed.",
   "tall": {
@@ -412,7 +424,7 @@
    "snarlFrost": 0.9,
    "rimeWraithBridge": 1.8,
    "rimeWraith": 1.8,
-   "rimeWraithCrown": 2.0,
+   "rimeWraithCrown": 2,
    "rimeOrrery": 9
   },
   "_tall": "how much of each foe a shot must show: its height and how far it reaches out each side (the False Moon: its middle 7.4 m over the water, as Eleven Altars' falsemoon.js RISE, the disc 5.8 m across each way)",

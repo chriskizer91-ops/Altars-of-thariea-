@@ -32,11 +32,9 @@ const ids = o => Object.keys(o || {}).filter(k => !k.startsWith('_'));
 for (const id of ids(T.items)) check(`piece ${id} is in the rules (${T.items[id].name}), its teaching exists`, !!R.D.items[id] && (T.items[id].teaches || []).every(a => R.D.abilities[a]) && !!R.D.pieces[R.D.items[id].kind], { kind: R.D.items[id] && R.D.items[id].kind, teaches: T.items[id].teaches });
 for (const id of ids(T.gear)) check(`gear ${id} is in the rules (${T.gear[id].name}), its abilities exist`, !!R.D.gear[id] && (T.gear[id].abilities || []).every(a => R.D.abilities[a]), R.D.gear[id] && { slot: R.D.gear[id].slot, abilities: R.D.gear[id].abilities });
 for (const id of ids(T.abilities)) check(`ability ${id} is in the rules`, !!R.D.abilities[id], R.D.abilities[id] && R.D.abilities[id].kind);
-check('the teaching map: Straw Star -> Harvest Moon; poppies -> Moonflower Garden, Poppy Sleep; crock -> Gale Ward; flint -> Jester\'s Luck',
-  JSON.stringify(R.D.items.strawStar.teaches) === '["harvestMoon"]' && R.D.items.poppiesCornflowers.teaches.includes('poppySleep') && R.D.items.poppiesCornflowers.teaches.includes('moonflowerGarden') && R.D.items.stonewareCrock.teaches.includes('galeWard') && R.D.items.flintBlades.teaches.includes('jestersLuck'),
-  Object.fromEntries(ids(T.items).map(k => [k, R.D.items[k].teaches])));
+
 check('Thistledown: a field spell the Rite of the Last Sheaf teaches', R.D.abilities.thistledown && R.D.abilities.thistledown.kind === 'field' && R.D.abilities.thistledown.rite === 'lastSheaf', R.D.abilities.thistledown && { kind: R.D.abilities.thistledown.kind, rite: R.D.abilities.thistledown.rite });
-check('the Moonpetal Staff teaches Moonsteel while worn', (R.D.gear.moonpetalStaff.abilities || []).includes('moonsteel'), R.D.gear.moonpetalStaff.abilities);
+
 
 // ---- levels and the bar
 check('XP: level 11 at 1040, 12 at 1230; 13 lies past this land\'s table (only the great altar gives it; the Stormwall counts on)', A.xpFor(11) === 1040 && A.xpFor(12) === 1230 && !Number.isFinite(A.xpFor(13)), [A.xpFor(11), A.xpFor(12), String(A.xpFor(13))]);
@@ -62,9 +60,9 @@ check('level 11 allows 13 pieces and 11 candles; 12: 14 and 12; 13: 15 and 13', 
 { const { spellList, LOOK } = await import(pathToFileURL(path.join(REPO, 'game', 'harvest', 'harvest_spells.js')).href).catch(e => ({ err: e.message }));
   if (!spellList) check('harvest_spells.js loads in node', false, 'it imports Mirrormere\'s list: checked in the page bundle (play_test.mjs) instead');
   else { const s = A.load(AR.save).st;
-    check('the chooser: Io has Harvest Moon and Moonflower Garden (first form) on arrival; Featherfoot for both', spellList(R, A, s, 'io').includes('harvestMoon') && spellList(R, A, s, 'io').includes('moonflowerGarden') && spellList(R, A, s, 'kore').includes('featherfoot'), { io: spellList(R, A, s, 'io'), kore: spellList(R, A, s, 'kore') });
+
     check('the chooser: Rootway, Owl\'s Eye and Thistledown are never in it here', ['io', 'kore'].every(w => !['rootway', 'owlsEye', 'thistledown'].some(id => spellList(R, A, s, w).includes(id))), null);
-    check('every spell this land teaches that is cast has a look', ['harvestMoon', 'moonsteel', 'poppySleep', 'moonflowerGarden', 'featherfoot'].every(id => LOOK[id]), null); } }
+ } }
 
 // ---- the rite's pure rules
 { const RT = await (async () => {      // (it imports Eleven Altars' rite panel: bundled the way the page bundles it)

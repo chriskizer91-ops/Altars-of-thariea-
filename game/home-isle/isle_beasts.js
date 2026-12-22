@@ -16,6 +16,7 @@ import { SPIRES } from 'ea/world.js';
 import { COL } from 'ea/magic.js';
 import { playMove, stopMove } from '../shared/coven_chars.js';
 import B from './beasts.json';
+import { castAid } from '../shared/world_spells.js';
 import { here } from './isle_layout.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -87,8 +88,9 @@ export class IsleBeasts {
   foeKey(c) { return c.sp; }
   // a bolt struck a cursed animal: its calming through the rules (Eleven Altars' boltPower)
   hitBy(c, b) {
-    const w = b.owner, id = b.spell || (w.kind === 'io' ? 'starbolt' : 'jestSparks'), base = B.bolt[id] ?? B.bolt.other;
+    const w = b.owner, id = b.spell || (w.kind === 'io' ? 'crescentBlades' : 'jestSparks'), base = B.bolt[id] ?? B.bolt.other;
     let power = base; try { power = this.R.boltPower(this.g.st, w.kind, id, this.foeKey(c), base); } catch (_) { }
+    power *= (b.k ?? 1) * (this.c && this.c.spells ? this.c.spells.marked(c) : 1);      // (its share of the cast; Hollowmark)
     this.events.push({ t: this.p.S.t, what: 'bolt', id, who: w.kind, sp: c.sp, power: +power.toFixed(1) });
     if (this.g.lessons) this.g.lessons.emit('beastHit');
     this.onFree(this.C.hit(c, power, w.target), c, w);
@@ -107,6 +109,8 @@ export class IsleBeasts {
   // ---------------------------------------------------------------- hurt (Eleven Altars' taint, through the rules)
   taint(w, dmg, c) {
     const P = this.p, G = this.g;
+    if (this.c && this.c.spells && !(w.invT > 0) && this.c.spells.dodge(w)) return;      // (Mirage: it went for her double)
+    if (this.thornsT > 0 && this.thornsSoft) dmg *= this.thornsSoft;      // (Evergreen Cradle)
     if (w.invT > 0 || w.faint > 0 || this.waking > 0 || P.S.hold) { P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.free, 10, 3, 0.3, 0.4); return; }
     let pct = dmg;
     try { const s = G.st, k = w.kind, mx = this.R.stats(s, k).light; s.witches[k].light = Math.max(1, w.light) / 100 * mx; s.witches[k].fainted = false; const r = this.R.hurt(s, k, dmg); pct = r.taken / mx * 100; } catch (_) { }
@@ -134,18 +138,8 @@ export class IsleBeasts {
     this.events.push({ t: P.S.t, what: 'woke', at: s.name });
   }
   // ---------------------------------------------------------------- spells that are not bolts (IsleCast calls this)
-  castOther(id, w) {
-    const G = this.g, A = G.A, a = this.R.D.abilities[id], form = A.formOf(G.st, w.kind, id), k = form === 'first' ? (this.R.D.levels.firstForm ?? 0.6) : 1;
-    if (id === 'lunarMend' && a.forms) {
-      const P = this.p, heal = a.forms.full.heal * k; let got = [], mxs = [];
-      for (const ww of [P.player(), P.ally()]) { if (ww.faint > 0) continue; let mx = 100; try { mx = this.R.stats(G.st, ww.kind).light; } catch (_) { } mxs.push(mx); const add = heal / mx * 100, before = ww.light; ww.light = Math.min(100, ww.light + add); got.push(Math.round(ww.light - before)); }
-      this.events.push({ t: P.S.t, what: 'mend', form, heal, got, max: mxs }); G.say(`Lunar Mend (${form === 'first' ? 'first form' : 'full form'}): +${Math.round(heal)} light to both.`, 2600);
-    }
-    if (id === 'brambleCradle' && a.forms) {
-      this.thornsK = a.forms.full.thorns * k; this.thornsT = B.thorns.seconds;
-      this.events.push({ t: this.p.S.t, what: 'cradle', form, k: this.thornsK }); G.say(`Bramble Cradle (${form === 'first' ? 'first form' : 'full form'}): a blow sends back ${Math.round(this.thornsK * 100)}% as thorns.`, 3000);
-    }
-  }
+  // ---------------------------------------------------------------- a heal, Bramble Cradle (shared/world_spells.js)
+  castOther(id, w) { castAid(this, id, w); }
   // ---------------------------------------------------------------- Blade (Eleven Altars' light strikes, gentle with beasts)
   blade(w) {
     const P = this.p, S = P.S, BL = B.blade;
@@ -161,7 +155,7 @@ export class IsleBeasts {
       const dx = t.x - w.pos.x, dz = t.z - w.pos.z, d = Math.hypot(dx, dz);
       if (d > BL.reach + t.radius + 0.5) continue;
       const ang = Math.abs(((Math.atan2(dx, dz) - w.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (ang > BL.arc && d > 1.2) continue;
-      let amt = BL[w.kind][w.combo] * BL.beast;
+      let amt = BL[w.kind][w.combo] * BL.beast * (this.c && this.c.spells ? this.c.spells.bladeX(w.kind) : 1);
       const freed = this.C.hit(t, amt, w.target); P.parts.burst(t.point(), COL.free, 16, 4, 0.35, 0.5);
       this.events.push({ t: S.t, what: 'blade', who: w.kind, sp: t.sp, power: amt });
       if (!freed) { const k = BL.push / Math.max(0.5, d), px = t.x + dx * k, pz = t.z + dz * k; if (P.world.h(px, pz) > P.world.wlAt(px, pz) - 0.5) { t.x = px; t.z = pz; } t.state = t.state === 'attack' || t.state === 'windup' ? 'chase' : t.state; t.cd = Math.max(t.cd || 0, 0.8); }
@@ -177,7 +171,7 @@ export class IsleBeasts {
     const t = this.cursedNear(a.pos, 26); if (!t) return;
     if (Math.hypot(t.x - a.pos.x, t.z - a.pos.z) < 2.6) { this.blade(a); return; }
     const from = a.pos.clone().add(V3(0, 1.35, 0)), d = t.point().sub(from).normalize(); a.yaw = Math.atan2(d.x, d.z); a.m.cast = 1.3;
-    if (a.kind === 'io') this.c.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: COL.io, color2: COL.ioB, target: t, owner: a, spell: 'starbolt' });
+    if (a.kind === 'io') this.c.bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, color: COL.io, color2: COL.ioB, target: t, owner: a, spell: 'crescentBlades' });
     else for (let k = -1; k <= 1; k++) { const b = d.clone().applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize(); this.c.bolts.fire({ pos: from, dir: b, speed: 26, turn: 6, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: t, owner: a, radius: 0.7, spell: 'jestSparks' }); }
     this.events.push({ t: P.S.t, what: 'allyCast', who: a.kind });
   }

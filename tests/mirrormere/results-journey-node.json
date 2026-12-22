@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:02:45.302Z",
+ "when": "2026-12-22T01:07:40.045Z",
  "checks": [
   {
    "name": "Home Isle's carried save: the Blight Wraith beaten on Medium sets the cap to Medium",
@@ -101,8 +101,8 @@
    "name": "a save knows its trip: the same carried save gives the same fingerprint, another trip a different one",
    "pass": true,
    "got": [
-    "1afr1x0.1772",
-    "lqoy8k.1770"
+    "fatoyg.1693",
+    "1yc0eyg.1691"
    ],
    "want": "same, then different"
   },

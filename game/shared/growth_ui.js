@@ -116,6 +116,8 @@ export function makeGrowthUI(host) {
     const bl = host.bossLine ? host.bossLine() : '';
     return `<div class="gr-lv"><b>Level ${s.level}</b><span>${s.xp} XP · ${esc(barLine())}</span><i><b style="width:${Math.round(b.k * 100)}%"></b></i>${bl ? `<span class="gr-boss" style="display:block;font-size:13px;color:#b9a9cf;margin-top:3px">${esc(bl)}</span>` : ''}</div>`;
   }
+  // how strong a spell is, as small dots: a filled one for each form she has (two of three: ●●○)
+  const pips = (n, of) => of > 1 ? `<span class="gr-pips" aria-label="form ${n} of ${of}">${'●'.repeat(n)}${'○'.repeat(of - n)}</span>` : '';
   // the one line under "Your altar": set, or not set yet
   function altarLine() {
     const s = st(), al = A.setAltar(s), n = al ? al.pieces.filter(p => !A.isCandle(p.item)).length : 0, c = al ? al.pieces.filter(p => A.isCandle(p.item)).reduce((t, p) => t + A.count(p.item), 0) : 0;
@@ -125,12 +127,17 @@ export function makeGrowthUI(host) {
   const altarButton = () => `<button class="gr-alt" data-gv="open"><span>Your altar${altarLine()}</span><span class="go">›</span></button>`;
   function knows(who) {
     const s = st(), w = s.witches[who], ids = [...new Set([...R.D.witches[who].knows, ...w.learned])];
-    const by = ids.map(a => R.D.abilities[a]).filter(Boolean);
-    let forms = '';
-    for (const id of Object.keys(R.D.abilities)) { const A2 = R.D.abilities[id], f = A.formOf(s, who, id), wd = A.formWords(id); if (!A2.firstForm || !f || !wd) continue;
-      const how = f === 'first' ? `Full form: ${wd.full}, while its teacher is set or worn; hers for good at ${A2.learn[who]} XP (${Math.floor(w.progress[id] || 0)} so far).` : R.isLearned(s, who, id) ? `Full form, hers for good: ${wd.full}.` : `Full form now, from ${A.teaching(s, who).find(x => x.id === id)?.from === 'altar' ? 'the altar' : 'what she wears'}: ${wd.full} (first form ${wd.first}). Hers for good at ${A2.learn[who]} XP (${Math.floor(w.progress[id] || 0)} so far).`;
-      forms += `<p class="gr-knows"><b>${esc(A2.name)}</b>: ${f === 'first' ? `first form, ${esc(wd.first)}. ` : ''}${esc(how)}</p>`; }
-    return `<div class="gr-h">${NAME[who]} knows (for good)</div><p class="gr-knows">${by.map(a => esc(a.name) + (a.kind === 'passive' ? ` <em>passive, ${a.cost} flames</em>` : '')).join(' · ')}</p>${forms ? `<div class="gr-h">First and full forms</div>${forms}` : ''}`;
+    // (Dec 21: thirteen spells that grow) one line for each spell: how strong it is now, what it does, and what makes it
+    // stronger next, if that waits in a land they have reached
+    const teacher = a => { for (const T of [R.D.items, R.D.gear]) for (const [k, I] of Object.entries(T)) if ((I.teaches || I.abilities || []).includes(a)) return I.name; return null; };
+    const row = (name, step, forms) => { const next = forms.slice(step).find(f => f.by), a = next && next.by, A2 = a && R.D.abilities[a], t = a && teacher(a);
+      const more = t ? ` <em>Stronger from ${esc(t)}${w.progress[a] ? ` (${Math.floor(w.progress[a])} of ${A2.learn[who]} XP)` : ''}${next.says ? ': ' + esc(next.says) : ''}.</em>` : '';
+      return `<p class="gr-knows"><b>${esc(name)}</b> ${pips(step, forms.length)}${forms[step - 1].says ? ' ' + esc(forms[step - 1].says) + '.' : ''}${more}</p>`; };
+    let sp = '';
+    for (const [id, S] of Object.entries(R.D.spells.spells)) if (S.who === who && A.stepOf(s, who, id)) sp += row(R.D.abilities[id].name, A.stepOf(s, who, id), S.forms);
+    sp += row('Blade', A.bladeStep(s, who), R.D.spells.blade[who]);
+    const by = ids.map(a => R.D.abilities[a]).filter(a => a && (a.kind === 'passive' || a.kind === 'field'));
+    return `<div class="gr-h">${NAME[who]}'s spells</div>${sp}<div class="gr-h">${NAME[who]} also knows (for good)</div><p class="gr-knows">${by.map(a => esc(a.name) + (a.kind === 'passive' ? ` <em>helper, ${a.cost} flames</em>` : '')).join(' · ')}</p>`;
   }
   function piecesCarried() {
     const s = st(), list = Object.entries(s.held || {}).filter(([, n]) => n > 0), on = new Set((A.setAltar(s) || { pieces: [] }).pieces.map(p => p.item));

@@ -192,20 +192,20 @@
    "hard": {
     "mirrorlingHeron": {
      "curse": 900,
-     "hit": 50,
-     "sweep": 30,
+     "hit": 56,
+     "sweep": 34,
      "sweepEvery": 3,
      "sweepMove": "sweep",
      "gauge": 3.6
     },
     "mirrorlingOtter": {
      "curse": 680,
-     "hit": 42,
+     "hit": 47,
      "gauge": 3.0
     },
     "falseMoon": {
-     "hit": 62,
-     "sweep": 40,
+     "hit": 70,
+     "sweep": 45,
      "sweepEvery": 2,
      "gauge": 3.4,
      "retort": true,
@@ -215,20 +215,20 @@
    "crazy": {
     "mirrorlingHeron": {
      "curse": 1000,
-     "hit": 58,
-     "sweep": 38,
+     "hit": 73,
+     "sweep": 48,
      "sweepEvery": 2,
      "sweepMove": "sweep",
      "gauge": 3.4
     },
     "mirrorlingOtter": {
      "curse": 760,
-     "hit": 50,
+     "hit": 63,
      "gauge": 2.8
     },
     "falseMoon": {
-     "hit": 76,
-     "sweep": 64,
+     "hit": 95,
+     "sweep": 80,
      "sweepEvery": 2,
      "gauge": 2.8,
      "retort": true,
@@ -236,7 +236,8 @@
     }
    },
    "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
-  }
+  },
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: hard x1.13/1, crazy x1.25/1), worked out by the pretend players (tests/mirrormere/playtest.mjs) against docs/balance/mirrormere-targets.json."
  },
  "encounter": {
   "perMetre": 0.004,

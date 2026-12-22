@@ -52,7 +52,7 @@ const RIM = (() => { const M = MOODS.coven, n = Math.hypot(0.25, 0.5, 0.83), f =
 #include <opaque_fragment>`; })();
 const rimLit = (m) => !!(m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial || m.isMeshToonMaterial);
 const addRim = (sh, m) => { if (rimLit(m)) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', RIM); };
-function bridgeMats(root) {
+export function bridgeMats(root) {
   if (!root) return;
   root.traverse((o) => {
     const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
@@ -147,7 +147,7 @@ export function talk(w, on) {
 // Altars (step 3, Dec 8): one of her own moves, played at once (for a cure or a blade strike), and stopped again.
 // Coven's moves are long (1.5 to 3.4 s); the meadow stops them when she runs off (stopMove), so she never slides.
 export function playMove(w, name) {
-  const C = w.coven; if (w.air) return false;
+  const C = w.coven; w.pace = 0; if (w.air) return false;
   try { if (w.phased) { if (C.hasAction && !C.hasAction(name)) return false; return C.play(name, true) !== false; } return C.play(name, true) !== false; } catch (_) { return false; }
 }
 export function stopMove(w) {
@@ -184,6 +184,8 @@ export function animateWitch(w, dt, speed, airborne, t, air) {
     C.walkRun = running;
     C.animate(0, walking ? 1 : 0, t, dt);
   }
+  // Altars (Dec 21): one of her long moves may run faster (w.pace, set by fight_spells.js): more small steps, never longer ones
+  if (w.pace > 1 && C.busy) { let more = dt * (w.pace - 1); while (more > 1e-5 && C.busy) { const d = Math.min(dt, more); if (w.phased) C.animate(w.cphase, w.wb, t, d, w.rb * w.wb); else C.animate(0, 0, t, d); more -= d; } } else if (w.pace && !C.busy) w.pace = 0;
   if ((w.bridgeT = (w.bridgeT || 0) + dt) > 1) { w.bridgeT = 0; bridgeMats(w.coven.root); if (w.fx) bridgeMats(w.fx); }
   w.cast = Math.max(0, w.cast - dt * 2.2);
 }

@@ -41,9 +41,9 @@
         { "say": "The small button beside Cast shows the spell in her hand: tap it.", "point": "#bSpell", "done": "ev:spellList" },
         { "say": "Pick a spell: under each it says where it comes from.", "point": "#spellList button|#bSpell", "done": "ev:pick" },
         { "say": "Tap Cast.", "point": "#bCast", "done": "ev:castAny" } ] },
-    { "id": "castShrine", "title": "Kindling a shrine from afar", "trigger": "st:shrineAhead", "needs": "chooser", "oldSave": "cast:starbolt|cast:jestSparks",
+    { "id": "castShrine", "title": "Kindling a shrine from afar", "trigger": "st:shrineAhead", "needs": "chooser", "oldSave": "cast:crescentBlades|cast:jestSparks",
       "steps": [
-        { "say": "A bolt that strikes a sleeping shrine kindles it: choose Starbolt (for Kore, Jest Sparks).", "point": "#spellList [data-sp=starbolt]|#spellList [data-sp=jestSparks]|#bSpell", "done": "st:boltInHand" },
+        { "say": "A bolt that strikes a sleeping shrine kindles it: choose Crescent Blades (for Kore, Jest Sparks).", "point": "#spellList [data-sp=crescentBlades]|#spellList [data-sp=jestSparks]|#bSpell", "done": "st:boltInHand" },
         { "say": "Face the marked shrine and tap Cast.", "point": "#bCast", "point2": "w:shrine", "where": "shrineAhead", "done": "ev:kindleCast|ev:kindle" } ] },
     { "id": "rite", "title": "Rites", "trigger": "st:nearRite", "oldSave": "st:anyRite",
       "steps": [ { "say": "This shrine holds a rite, a small puzzle: tap Begin the rite.", "point": "#gAct", "done": "ev:riteBegin" } ] },
@@ -151,7 +151,7 @@
     { "id": "wraith", "staged": true, "needs": "", "title": "The Blight Wraith", "trigger": "ev:wraithStart",
       "steps": [
         { "say": "The Blight Wraith: the curse given a body, and a hard fight. Four threads hold it: spells wear the thread in front down until it frays.", "point": "#ffFoes", "done": "ev:fightMenu|ok|ev:fightEnd" },
-        { "say": "Every third turn it sweeps both witches, and faster as it weakens. When light runs low, Lunar Mend; Bramble Cradle sends blows back as thorns. There is no running from it.", "point": "#ffParty", "done": "ev:fightAct|ok|ev:fightEnd" },
+        { "say": "Every third turn it sweeps both witches, and faster as it weakens. Only Io can heal: when either light nears half, Lunar Mend. Bramble Cradle sends blows back as thorns. There is no running from it.", "point": "#ffParty", "done": "ev:fightAct|ok|ev:fightEnd" },
         { "say": "When a thread frays (its bar says so), a Blade cut snaps it. On a whole thread, Blade only glances.", "point": "#ffFoes", "done": "ev:wraithThread|ok|ev:fightEnd" } ] },
     { "id": "bossPick", "staged": true, "needs": "", "title": "How hard?", "trigger": "ev:bossPicker",
       "steps": [ { "say": "A gate boss: pick how hard. Later gate bosses can be set the same or easier than the lowest you beat one on, never harder.", "done": "ok|ev:bossPick" } ] },

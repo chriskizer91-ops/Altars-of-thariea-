@@ -5,7 +5,7 @@
    "name": "Toad skull",
    "kind": "skull",
    "teaches": [
-    "rootWard"
+    "foxfireLure"
    ],
    "land": "Bogmire Fen",
    "model": {
@@ -48,9 +48,7 @@
    "slot": "blade",
    "for": "io",
    "attack": 15,
-   "abilities": [
-    "mothFeint"
-   ],
+   "abilities": [],
    "offering": {
     "magic": 1
    },
@@ -63,9 +61,7 @@
   "eelSkinCord": {
    "name": "Eel-Skin Cord",
    "slot": "bangle",
-   "abilities": [
-    "steadyHands"
-   ],
+   "abilities": [],
    "text": "An eel's shed skin, dried into a cord.",
    "model": {
     "glb": "07-eel-skin-cord"
@@ -78,8 +74,7 @@
    "for": "kore",
    "attack": 18,
    "abilities": [
-    "attackTaunt",
-    "healTaunt"
+    "mirage2"
    ],
    "offering": {
     "strength": 1
@@ -96,7 +91,7 @@
    "for": "io",
    "attack": 18,
    "abilities": [
-    "thornwake"
+    "thornwake2"
    ],
    "offering": {
     "magic": 1
@@ -109,99 +104,6 @@
   }
  },
  "abilities": {
-  "mothFeint": {
-   "name": "Moth Feint",
-   "kind": "blade",
-   "mult": 1.6,
-   "learn": {
-    "io": 90
-   },
-   "text": "A step back and a cut as the foe follows.",
-   "_power": "mult 1.6 a PROPOSAL: between Crescent Cut (1.5) and Reaping Arc (1.7). Learn 90 is the catalog's suggestion."
-  },
-  "steadyHands": {
-   "name": "Steady Hands",
-   "kind": "passive",
-   "cost": 3,
-   "effect": {
-    "castMove": 100
-   },
-   "learn": {
-    "io": 90,
-    "kore": 90
-   },
-   "text": "Full speed while casting.",
-   "_power": "The catalog's: a passive of 3 flames, full speed while casting. 'castMove' 100 (per cent of her speed kept while casting) is the rule's word for it; nothing in the world reads it until step 4's fights."
-  },
-  "foxfireLure": {
-   "name": "Foxfire Lure",
-   "kind": "spell",
-   "element": "Ember",
-   "power": 12,
-   "learn": {
-    "kore": 90
-   },
-   "text": "A small flame that follows one foe and burns it.",
-   "_power": "power 12 a PROPOSAL (Crescent Blades 11, Undertow 10). NOTHING TEACHES IT YET: the catalog says 'NEEDS A PIECE' (a crystal of Bogmire Fen). Eleven Altars' Lamp-Hook Charm taught it, dropped by the Lantern Choir; that charm is set aside (1-gear.csv). A question for Christopher."
-  },
-  "attackTaunt": {
-   "name": "Attack Taunt",
-   "kind": "taunt",
-   "learn": {
-    "kore": 100
-   },
-   "text": "A blow, then she catches the next three blows aimed at the party.",
-   "_open": "Coven of the Moon Faire's move. His open question 10 (docs/catalog/8-open-questions.csv): do Kore's taunts stay? Suggested for staged boss fights only. Not cast in the world."
-  },
-  "healTaunt": {
-   "name": "Heal Taunt",
-   "kind": "taunt",
-   "learn": {
-    "kore": 100
-   },
-   "text": "Heals herself, then catches the next three blows.",
-   "_open": "As Attack Taunt."
-  },
-  "featherweight": {
-   "name": "Featherweight",
-   "kind": "passive",
-   "cost": 2,
-   "effect": {
-    "fallLight": 0
-   },
-   "learn": {
-    "io": 100,
-    "kore": 100
-   },
-   "text": "No light lost from falls.",
-   "_power": "The catalog's: a passive of 2 flames. NOTHING TEACHES IT YET: the catalog says 'NEEDS A PIECE' (a jar or vessel of Bogmire Fen). Eleven Altars' Rush Hat taught it, at the bell buoy; the hat is set aside (1-gear.csv). A question for Christopher."
-  },
-  "rootWard": {
-   "name": "Root Ward",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "resist": [
-     "Root"
-    ]
-   },
-   "learn": {
-    "io": 100,
-    "kore": 100
-   },
-   "text": "Resists Root."
-  },
-  "thornwake": {
-   "name": "Thornwake",
-   "kind": "spell",
-   "element": "Root",
-   "power": 13,
-   "learn": {
-    "io": 100
-   },
-   "text": "Roots burst up round the foe and hold it.",
-   "_power": "power 13 and the element Root: PROPOSALS (the catalog gives neither; its words are roots that hold). Coven of the Moon Faire animates it on the detailed witch."
-  },
   "featherfoot": {
    "name": "Featherfoot",
    "kind": "field",

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:02:48.637Z",
+ "when": "2026-12-22T01:07:22.367Z",
  "checks": [
   {
    "name": "journey.js has the Heartwood as Chapter IV, 'The Tolling', levels 8 and 9, and Northwood after it",
@@ -80,7 +80,7 @@
   {
    "name": "the trip fingerprint (hw_trip.js) tells two different carried saves apart and the same one alike",
    "pass": true,
-   "got": "1bermg3.2415",
+   "got": "11u2xfl.2295",
    "want": null
   },
   {

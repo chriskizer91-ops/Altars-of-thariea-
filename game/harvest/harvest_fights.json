@@ -162,8 +162,8 @@
    },
    "hard": {
     "gleaner": {
-     "hit": 58,
-     "sweep": 42,
+     "hit": 73,
+     "sweep": 53,
      "sweepEvery": 3,
      "gauge": 3.0,
      "retort": true,
@@ -172,16 +172,28 @@
    },
    "crazy": {
     "gleaner": {
-     "hit": 78,
-     "sweep": 60,
+     "hit": 121,
+     "sweep": 93,
      "sweepEvery": 2,
      "gauge": 2.8,
      "retort": true,
-     "mend": 0
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 2500
+      },
+      {
+       "curse": 2400
+      },
+      {
+       "curse": 1900
+      }
+     ]
     }
    },
    "_settings": "each setting's numbers laid over the Gleaner's row (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Easy also makes the Gleaner's three parts smaller (1500, 1400, 1100 in place of 2100, 2000, 1600: a player who never heals should still win it most of the time); Hard reaps every third turn but its bar fills faster (3.0 s) and it lashes back when a part goes; Crazy reaps every other turn. Tuned with the virtual play testers (docs/balance/harvest.md)"
-  }
+  },
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: hard x1.25/1, crazy x1.55/1.2), worked out by the pretend players (tests/harvest/playtest.mjs) against docs/balance/harvest-targets.json."
  },
  "encounter": {
   "perMetre": 0.004,

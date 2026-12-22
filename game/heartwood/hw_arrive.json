@@ -82,35 +82,26 @@
   },
   "hersForGood": {
    "io": [
-    "Lunar Mend",
+    "Lunar Mend: full moon",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
     "Eager Hands",
     "Moonstep",
-    "Bramble Cradle",
-    "Moon's Tithe",
-    "Hearthheart",
+    "Bramble Cradle: full thorns",
     "Reedbreath",
-    "Crescent Blades",
-    "Undertow",
+    "Crescent Blades: five blades",
     "Featherfoot"
    ],
    "kore": [
-    "Gale Knot",
     "Threadbridge",
     "Evergreen",
-    "Long Reach",
     "Lantern Sight",
     "Starfold",
-    "Thorn Waltz",
+    "Blade: Thorn Waltz",
     "Moonstep",
-    "Moon's Tithe",
-    "Hearthheart",
     "Last Laugh",
     "Reedbreath",
-    "Undertow",
     "Featherfoot"
    ]
   },
@@ -343,23 +334,17 @@
      "charm": "silverThimble",
      "necklace": null
     },
-    "progress": {
-     "tideWard": 30
-    },
+    "progress": {},
     "learned": [
-     "lunarMend",
+     "lunarMend2",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "eagerHands",
      "moonstep",
-     "brambleCradle",
-     "moonTithe",
-     "hearthheart",
+     "brambleCradle2",
      "reedbreath",
-     "crescentBlades",
-     "undertow",
+     "crescentBlades2",
      "featherfoot"
     ],
     "passives": [],
@@ -381,23 +366,16 @@
      "charm": null,
      "necklace": null
     },
-    "progress": {
-     "tideWard": 30
-    },
+    "progress": {},
     "learned": [
-     "galeKnot",
      "threadbridge",
      "evergreen",
-     "longReach",
      "lanternSight",
      "starfold",
      "thornWaltz",
      "moonstep",
-     "moonTithe",
-     "hearthheart",
      "lastLaugh",
      "reedbreath",
-     "undertow",
      "featherfoot"
     ],
     "passives": [],
@@ -451,6 +429,7 @@
      "item": "candlePair"
     }
    ]
-  }
+  },
+  "spells": 13
  }
 }

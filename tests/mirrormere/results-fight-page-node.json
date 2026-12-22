@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:02:46.983Z",
+ "when": "2026-12-22T01:07:39.767Z",
  "pass": 38,
  "of": 38,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 13
+    "ms": 32
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 324.463777
+     "at": 664.818013
     },
     {
      "closed": false,
-     "at": 343.349435
+     "at": 705.281905
     },
     {
      "closed": true,
-     "at": 446.833298
+     "at": 825.291318
     },
     {
      "closed": false,
-     "at": 452.631872
+     "at": 830.470058
     }
    ]
   },
@@ -101,8 +101,8 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 998,
-    "taps": 7
+    "frames": 913,
+    "taps": 6
    }
   },
   {
@@ -118,15 +118,10 @@
    "what": "mirrorling: her menu has Run (not a gate) and no great ritual (only at the False Moon)",
    "ok": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
+    "thornwake",
     "lunarMend",
-    "silverleafSalve",
-    "lanternSight",
-    "moonstep",
-    "starfold",
+    "brambleCradle",
     "blade",
     "run"
    ]
@@ -196,13 +191,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.8,
+      "gauge": 0.68,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.71,
+      "gauge": 0.55,
       "down": false
      }
     ],
@@ -244,7 +239,7 @@
      "ground": 0,
      "tried": 612,
      "good": 345,
-     "ms": 12
+     "ms": 24
     }
    }
   },
@@ -398,13 +393,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.71,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.62,
+      "gauge": 0.67,
       "down": false
      }
     ],

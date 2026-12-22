@@ -15,6 +15,7 @@ import { fileURLToPath } from 'url';
 import { kits } from './playtest.mjs';
 import { TESTERS } from './testers.js';
 import { WORK, HGEN, LAND, REPO, plugins } from '../../tools/heartisle/plugin.mjs';
+const FIGHT_SPELLS = `export const pips = s => (s.of > 1 ? '*'.repeat(s.step) : ''); export const menuWords = s => s.says || s.id; export class FightSpells { constructor(f) { this.f = f; this.seen = []; } begin() { this.end(); } end() { this.shots = null; } update() {} camera() {} onEv(e) { this.seen.push(e.what); if (e.what === 'great' && this.f.emit) this.f.emit('fightGreat', { id: e.id }); return ['spell', 'great', 'cast', 'cradle', 'mirage', 'thorns', 'revive', 'echo', 'held', 'burning', 'burn', 'marked', 'markGone', 'harvestMoon', 'moonGone', 'secondWind'].includes(e.what); } }`;      // (the drawing of the spells itself is tried on the real page: tools/pictures)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
@@ -26,13 +27,14 @@ const fakes = {
     const ns = 'fake', mod = {
       creatures: `export const CLOCK = { value: 0 }; export async function make(k, o) { return globalThis.__make(k, o); } export function preload() {}`,
       beasts: `export class Beasts {} export const KINDS = {}; export const CLOCK = { value: 0 };`,
-      coven: `export function playMove(m, k) { (m.moves = m.moves || []).push(k); } export function stopMove() {}`,
+      spells: FIGHT_SPELLS, coven: `export function playMove(m, k) { (m.moves = m.moves || []).push(k); } export function stopMove() {}`,
       threads: `export function makeSnarl(o) { return globalThis.__snarl(o); }`,
       candles: `export function candleGroup() { return globalThis.__candle(); } export function tickCandles() {} export function setLit() {}`,
       entity: `export function buildWraith() { return globalThis.__wraith(); }`,
     };
     b.onResolve({ filter: /^ea\/creatures2\/index\.js$/ }, () => ({ path: 'creatures', namespace: ns }));
     b.onResolve({ filter: /^ea\/chapter\/beasts\.js$/ }, () => ({ path: 'beasts', namespace: ns }));
+    b.onResolve({ filter: /fight_spells\.js$/ }, () => ({ path: 'spells', namespace: ns }));
     b.onResolve({ filter: /coven_chars\.js$/ }, () => ({ path: 'coven', namespace: ns }));
     b.onResolve({ filter: /^ea\/creatures2\/common\/threads\.js$/ }, () => ({ path: 'threads', namespace: ns }));
     b.onResolve({ filter: /candles3d\.js$/ }, () => ({ path: 'candles', namespace: ns }));
@@ -100,7 +102,7 @@ function page(st) {
     ui: { prompt: noop, building: false, gear: { isOpen: () => false } },
     say: (m) => said.push(m), deed: (k) => { deeds.push(k); A.gain(st, k); }, ev: (n) => evs.push(n), save: () => { G.saves++; }, beatenEarlier: () => [] };
   const rite = { open: false, solved: false, lit: Array(10).fill(false), guard: () => true };
-  const cast = { list: who => spellList(R, A, st, who), from: () => 'her own', rite, diving: () => false };
+  const cast = { list: who => spellList(R, A, st, who), fightList: who => spellList(R, A, st, who), from: () => 'her own', rite, diving: () => false };
   const beasts = { C: { list: [] }, wake: () => { beasts.woke = (beasts.woke || 0) + 1; } };
   return { P, G, W, cast, rite, beasts, deeds, said, evs, rooms, io, kore, marks };
 }

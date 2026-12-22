@@ -99,6 +99,7 @@ export const COVEN_PATCHES = [
   ['io_plus.js', "  function softTarget(o, i, c, out) {", "  const BLOW = { k: 0, t: 0, skirt: 0, hair: 0 };       // Altars: (glide) the air on her hair and skirt while she flies\n  function softTarget(o, i, c, out) {"],
   ['io_plus.js', "    return out.normalize().multiplyScalar(o.len[i]).add(c);",
     "    if (BLOW.k > 0.001) { const bw = BLOW.k * (o.hair ? BLOW.hair : BLOW.skirt) * (0.3 + 0.7 * i / Math.max(1, o.b.length - 1)) * (1 + 0.22 * Math.sin(BLOW.t * 2.1 + o.P.x * 9 + i * 0.9)); out.y += 0.15 * bw; out.z -= bw; }       // Altars: (glide)\n    return out.normalize().multiplyScalar(o.len[i]).add(c);"],
+  ['io_plus.js', 'get moveT() { return mv.t; }', 'get moveT() { return mv.t; }, set moveT(v) { mv.t = v; }'],      // Altars (Dec 21): one of her long moves may be joined part way in (fight_spells.js)
   ['io_plus.js', "    debug: { textures: TEXLIST, SK, meshes, cloths: [], headPoint", "    fly: FLYP,       // Altars: (glide) how far into the flying pose she is; set by the host\n    debug: { textures: TEXLIST, SK, meshes, cloths: [], headPoint"],
   // Altars: (slow frames, Dec 7) Chris: "when I jump near a tree ... it dropped to 1.2 frame per second". Kore's model lays ALL
   // her cloth afresh (about 90 cloth steps in one frame, some 15 times the work of a normal frame) whenever she moves more than

@@ -5,8 +5,7 @@
    "name": "Pearls",
    "kind": "crystal",
    "teaches": [
-    "crescentBlades",
-    "undertow"
+    "crescentBlades2"
    ],
    "land": "Mirrormere",
    "model": {
@@ -17,9 +16,7 @@
   "waterLilies": {
    "name": "Water lilies",
    "kind": "herb",
-   "teaches": [
-    "silverleafSalve"
-   ],
+   "teaches": [],
    "land": "Mirrormere",
    "model": {
     "ea": "look_waterlilies"
@@ -29,9 +26,7 @@
   "lilyPadJar": {
    "name": "Lily-pad jar",
    "kind": "jar",
-   "teaches": [
-    "lampKeeper"
-   ],
+   "teaches": [],
    "land": "Mirrormere",
    "model": {
     "ea": "look_lilypadjar"
@@ -41,9 +36,7 @@
   "heronSkull": {
    "name": "Heron skull",
    "kind": "skull",
-   "teaches": [
-    "tideWard"
-   ],
+   "teaches": [],
    "land": "Mirrormere",
    "model": {
     "ea": "look_heronskull"
@@ -69,9 +62,7 @@
    "name": "Reed Necklace",
    "slot": "necklace",
    "for": "io",
-   "abilities": [
-    "stillwater"
-   ],
+   "abilities": [],
    "text": "",
    "_name": "The catalog's Reed Hat, made a necklace (Christopher's choice: hats become charms or bangles; his picture file calls it reed-necklace). No strength numbers in the catalog."
   },
@@ -106,84 +97,6 @@
   }
  },
  "abilities": {
-  "crescentBlades": {
-   "name": "Crescent Blades",
-   "kind": "spell",
-   "element": "Moon",
-   "power": 11,
-   "learn": {
-    "io": 70
-   },
-   "text": "Five moon blades at one foe. (Coven of the Moon Faire)",
-   "forms": {
-    "full": {
-     "blades": 5
-    },
-    "says": "moon blades:",
-    "source": "Coven of the Moon Faire, game/battle/rules.js: Crescent Blades, five hits of 88"
-   },
-   "firstForm": true,
-   "_power": "A PROPOSAL: Coven's five blades of 88 against Starbolt's one; between Undertow (10) and a great ritual."
-  },
-  "silverleafSalve": {
-   "name": "Silverleaf Salve",
-   "kind": "heal",
-   "power": 9,
-   "learn": {
-    "io": 80
-   },
-   "text": "A bigger heal for one, slower to cast. (Coven of the Moon Faire)",
-   "forms": {
-    "full": {
-     "heal": 560
-    },
-    "says": "heals",
-    "source": "Coven of the Moon Faire, game/battle/rules.js: Silverleaf Salve heal 560 (Lunar Mend 380)"
-   },
-   "firstForm": true,
-   "_power": "Lunar Mend's 6 times 560 / 380."
-  },
-  "stillwater": {
-   "name": "Stillwater",
-   "kind": "passive",
-   "cost": 3,
-   "effect": {
-    "calmRate": 20
-   },
-   "learn": {
-    "io": 70,
-    "kore": 70
-   },
-   "text": "Beasts calm a fifth faster."
-  },
-  "lampKeeper": {
-   "name": "Lamp-Keeper",
-   "kind": "passive",
-   "cost": 2,
-   "effect": {
-    "restLight": 25
-   },
-   "learn": {
-    "io": 80,
-    "kore": 80
-   },
-   "text": "Resting at an altar gives back a quarter more light."
-  },
-  "tideWard": {
-   "name": "Tide Ward",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "resist": [
-     "Tide"
-    ]
-   },
-   "learn": {
-    "io": 80,
-    "kore": 80
-   },
-   "text": "Resists Tide."
-  },
   "reedbreath": {
    "name": "Reedbreath",
    "kind": "field",
