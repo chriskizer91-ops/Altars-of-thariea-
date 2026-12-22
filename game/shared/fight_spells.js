@@ -35,7 +35,7 @@ export class FightSpells {
   }
   // a fight begins: the summons she could call are made now, behind the closed iris, so nothing stops when she calls
   begin() { if (this.f.c && this.f.c.spells) this.f.c.spells.clear(); this.end(); this.looks.inFight = true; const C = this.f.core; if (!C || !C.step) return; if (C.step('io', 'lunara') && C.greatsHere) this.summon('lunara'); if (C.step('io', 'envoi')) this.summon('envoi'); }
-  end() { this.shots = null; this.looks.clear(); this.looks.inFight = false; this.settle(); for (const s of Object.values(this.summons)) this.hide(s); }
+  end() { this.shots = null; this.filming = false; this.looks.clear(); this.looks.inFight = false; this.settle(); for (const s of Object.values(this.summons)) this.hide(s); }
   summon(id) {
     if (this.summons[id]) return this.summons[id];
     try { const m = id === 'lunara' ? makeLunara({ detail: 0.7 }) : makeEnvoi({ detail: 0.7 }); this.f.p.scene.add(m.root); if (m.fx && !m.fx.parent) this.f.p.scene.add(m.fx); for (const g of [m.root, m.fx]) if (g) { g.traverse(o => { if (o.isMesh || o.isPoints) { o.frustumCulled = false; o.castShadow = false; } }); bridgeMats(g); } const s = { id, m, on: false }; this.hide(s); return (this.summons[id] = s); } catch (e) { console.warn('summon ' + id + ': ' + e.message); return null; }
@@ -59,11 +59,29 @@ export class FightSpells {
   // ---------------------------------------------------------------- the camera of a spell: she casts, seen from the front; then what it does to the foe, close; then the field again
   // (the land's own camera runs first and sets S.freeCam; while a shot runs it is set again here)
   camera(dt) {
-    const Q = this.shots, S = this.f.p.S; if (!Q) return; Q.t += dt; const s = Q.list.find(x => Q.t >= x.from && Q.t < x.to);
-    if (Q.t >= Q.end) { this.shots = null; this.f.snapCam = true; return; } if (!s) return;
-    const u = (Q.t - s.from) / (s.to - s.from), look = s.look(), pos = s.pos().sub(look).multiplyScalar(1 - (s.push || 0) * u).add(look), W = this.f.p.world; pos.y = Math.max(pos.y, W.h(pos.x, pos.z) + 0.35, W.wlAt ? W.wlAt(pos.x, pos.z) + 0.25 : -1e9);
-    if (!s.seen) { s.seen = true; if (this.clear) try { this.clear({ pos: pos.clone(), look: look.clone() }); } catch (_) { } }
-    S.freeCam = { pos: pos.toArray(), look: look.toArray() };
+    const f = this.f, Q = this.shots, S = f.p.S; if (!Q) return; Q.t += dt; const s = Q.list.find(x => Q.t >= x.from && Q.t < x.to), end = () => { if (this.filming) { this.filming = false; f.snapCam = true; } };
+    if (Q.t >= Q.end) { this.shots = null; end(); return; } if (!s) return end();
+    if (s.k == null) { s.k = this.sees(s); if (s.k && this.clear) { const p = this.place(s, 0); try { this.clear(p); } catch (_) { } } }
+    if (!s.k) return end();      // (a wall or a hill is in the way whichever side it is seen from: the field is shown instead)
+    const p = this.place(s, (Q.t - s.from) / (s.to - s.from)); this.filming = true; S.freeCam = { pos: p.pos.toArray(), look: p.look.toArray() };
+  }
+  // where a shot stands, u (0 to 1) of the way through; s.k: 1, or -1 seen from the other side; s.near: how much of its distance is clear
+  place(s, u) {
+    const look = s.look(), off = s.pos().sub(look), W = this.f.p.world, P = this.f.stage.perp; if (s.k < 0) off.addScaledVector(P, -2 * off.dot(P)); if (s.a) off.applyAxisAngle(V3(0, 1, 0), s.a * (s.k || 1));
+    const pos = off.multiplyScalar((s.near || 1) * (1 - (s.push || 0) * u)).add(look); pos.y = Math.max(pos.y, W.h(pos.x, pos.z) + 0.35, W.wlAt ? W.wlAt(pos.x, pos.z) + 0.25 : -1e9);
+    const out = { pos, look }; if (this.f.stage.room && this.f.roomClamp) this.f.roomClamp(out); return out;
+  }
+  sees(s) {
+    const W = this.f.p.world, So = this.f.p.solids, blk = (this.f.stage.blk || []).filter(o => !o.hideable), q = V3();
+    const foes = this.f.foes.filter(u => u.hp > 0).map(u => ({ c: this.foeAt(u), r: this.size(u) })), seg = V3();
+    for (const a of s.foe ? [0] : [0, 0.75, 1.35]) for (const side of [1, -1]) {      // (she may be seen from further round, where the foe stands close)
+      s.k = side; s.a = a; s.near = 1; const { pos, look } = this.place(s, 0); let ok = true;
+      for (const u of foes) { if (pos.distanceTo(u.c) < u.r * 1.45 + 0.7) ok = false; else if (!s.foe) { seg.subVectors(pos, look); const t = Math.max(0, Math.min(1, u.c.clone().sub(look).dot(seg) / seg.lengthSq())); if (q.copy(look).addScaledVector(seg, t).distanceTo(u.c) < u.r * 1.25) ok = false; } }
+      for (let i = 1; i < 14 && ok; i++) { q.lerpVectors(look, pos, i / 14); if (W.h(q.x, q.z) > q.y - 0.12) ok = false; else for (const o of blk) if (q.y < o.top && Math.hypot(q.x - o.x, q.z - o.z) < (q.y >= o.crownY ? o.r : o.trunk)) { ok = false; break; } }
+      if (ok && So && So.clear) { const c = So.clear(look, pos); if (c < 0.62) ok = false; else if (c < 1) s.near = c; }
+      if (ok) return side;
+    }
+    return 0;
   }
   // how far away a camera must stand to hold this much (half its width and half its height, metres) on this screen
   far(hw, hh) { const c = this.f.p.camera, t = Math.tan((c.fov || 50) * Math.PI / 360); return Math.max(hw / (t * Math.min(c.aspect || 1.6, 2)), hh / t); }
@@ -85,13 +103,13 @@ export class FightSpells {
   // over a shoulder: the summon in front, the foe beyond it
   onBoth(at, U, tall) {
     const S = this.f.stage, side = Math.sign(S.perp.dot(at.clone().sub(S.c0))) || 1, c = U.reduce((a, u) => a.add(this.foeAt(u)), V3()).multiplyScalar(1 / U.length), mid = at.clone().add(V3(0, tall * 0.5, 0)).lerp(c, 0.42), run = at.distanceTo(c), d = this.far(run * 0.62 + 1.6, tall * 0.72);
-    return { look: () => mid.clone(), pos: () => mid.clone().addScaledVector(S.perp, -side * d * 0.78).addScaledVector(S.dir, -d * 0.6).add(V3(0, 0.7, 0)), push: 0.1 };
+    return { look: () => mid.clone(), pos: () => mid.clone().addScaledVector(S.perp, -side * d * 0.78).addScaledVector(S.dir, -d * 0.6).add(V3(0, 0.7, 0)), push: 0.1, foe: true };
   }
   // the foe, or all of them: from the witches' side, near enough to see it land
   onFoes(U, k = 1) {
     const S = this.f.stage, c = () => U.reduce((a, u) => a.add(this.foeAt(u)), V3()).multiplyScalar(1 / U.length), m = c(), r = Math.max(...U.map(u => Math.hypot(this.foeAt(u).x - m.x, this.foeAt(u).z - m.z) + this.size(u) * 1.25)) * k, d = this.far(Math.max(1.5, r * 1.15), Math.max(1.35, r * 1.05));
     const room = S.c0.distanceTo(m) + 5; if (d > room) return null;      // (a great beast already fills the wide shot)
-    return { look: () => c().add(V3(0, 0.15 * r + (k - 1) * 0.9 * r, 0)), pos: () => c().addScaledVector(S.dir, -d * 0.92).addScaledVector(S.perp, d * 0.3).add(V3(0, d * 0.24 + 0.2, 0)), push: 0.1 };
+    return { look: () => c().add(V3(0, 0.15 * r + (k - 1) * 0.9 * r, 0)), pos: () => c().addScaledVector(S.dir, -d * 0.92).addScaledVector(S.perp, d * 0.3).add(V3(0, d * 0.24 + 0.2, 0)), push: 0.1, foe: true };
   }
   // list: [[from, to, shot], ...] seconds after the cast began
   film(list) { const L = list.filter(x => x[2]).map(([from, to, s]) => ({ from, to, ...s })); this.shots = L.length ? { t: 0, list: L, end: Math.max(...L.map(x => x.to)) } : null; }
