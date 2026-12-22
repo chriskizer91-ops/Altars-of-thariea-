@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:33:30.377Z",
+ "when": "2026-12-22T00:32:05.006Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -15,7 +15,7 @@
     "walls": 0,
     "tried": 612,
     "good": 612,
-    "ms": 24
+    "ms": 33
    }
   },
   {
@@ -41,19 +41,19 @@
    "got": [
     {
      "closed": true,
-     "at": 389.925024
+     "at": 1098.43295
     },
     {
      "closed": false,
-     "at": 421.540718
+     "at": 1141.263001
     },
     {
      "closed": true,
-     "at": 538.873345
+     "at": 1272.1185
     },
     {
      "closed": false,
-     "at": 545.252245
+     "at": 1276.994183
     }
    ]
   },
@@ -100,7 +100,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1085,
+    "frames": 1084,
     "taps": 8
    }
   },
@@ -159,22 +159,27 @@
     "deeds": [
      "cutSnarl",
      "cutSnarl",
+     "cutEntity",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
      "cutSnarl",
      "cutEntity",
      "cutSnarl",
      "cutSnarl",
      "cutSnarl",
-     "cutEntity",
-     "cutEntity",
-     "cutEntity",
+     "cutSnarl",
+     "cutSnarl",
+     "cutSnarl",
      "cutSnarl",
      "cutSnarl",
      "cutEntity",
      "cutSnarl",
      "cutSnarl",
      "cutSnarl",
-     "cutEntity",
-     "cutEntity",
+     "cutSnarl",
+     "cutSnarl",
      "cutEntity",
      "cutSnarl",
      "cutSnarl",
@@ -212,35 +217,51 @@
    "what": "husk: on the road both come (anchor husks about half the time, encounter.huskShare), 12 fights",
    "ok": true,
    "got": {
-    "husks": 8,
-    "snarls": 4,
+    "husks": 4,
+    "snarls": 8,
     "seq": [
      "snarlStorm",
      "anchorHusk",
      "snarlStorm",
-     "anchorHusk",
-     "anchorHusk",
-     "anchorHusk",
      "snarlStorm",
      "anchorHusk",
      "snarlStorm",
+     "snarlStorm",
+     "snarlStorm",
      "anchorHusk",
-     "anchorHusk",
+     "snarlStorm",
+     "snarlStorm",
      "anchorHusk"
     ],
     "open": false,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "anchorHusk"
+       "snarlStorm",
+       "snarlStorm",
+       "snarlStorm"
       ],
       "at": [
        380,
        4
       ],
       "walked": 2,
-      "t": 459.10000000014963,
+      "t": 449.96666666680903,
+      "result": "won"
+     },
+     {
+      "kind": "snarls",
+      "keys": [
+       "snarlStorm",
+       "snarlStorm"
+      ],
+      "at": [
+       380,
+       4
+      ],
+      "walked": 2,
+      "t": 506.93333333352103,
       "result": "won"
      },
      {
@@ -253,20 +274,7 @@
        4
       ],
       "walked": 2,
-      "t": 507.8000000001884,
-      "result": "won"
-     },
-     {
-      "kind": "husk",
-      "keys": [
-       "anchorHusk"
-      ],
-      "at": [
-       380,
-       4
-      ],
-      "walked": 2,
-      "t": 565.2333333334766,
+      "t": 538.7333333335007,
       "result": "won"
      }
     ]
@@ -283,6 +291,7 @@
       "kind": "snarls",
       "keys": [
        "snarlStorm",
+       "snarlStorm",
        "snarlStorm"
       ],
       "at": [
@@ -290,7 +299,7 @@
        200
       ],
       "walked": 3,
-      "t": 780.6999999999473,
+      "t": 768.3999999999585,
       "result": "won"
      },
      {
@@ -304,14 +313,12 @@
        200
       ],
       "walked": 3,
-      "t": 816.966666666581,
+      "t": 822.0999999999096,
       "result": "won"
      },
      {
       "kind": "snarls",
       "keys": [
-       "snarlStorm",
-       "snarlStorm",
        "snarlStorm"
       ],
       "at": [
@@ -319,7 +326,7 @@
        200
       ],
       "walked": 3,
-      "t": 852.9333333332149,
+      "t": 855.6999999998791,
       "result": "won"
      }
     ]
@@ -552,14 +559,14 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.72,
+      "gauge": 0.74,
       "down": false,
       "y": 23
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.77,
+      "gauge": 0.7,
       "down": false,
       "y": 23
      }

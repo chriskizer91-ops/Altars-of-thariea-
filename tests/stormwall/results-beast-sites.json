@@ -26,12 +26,12 @@
    "ok": true,
    "got": {
     "at": {
-     "x": -86,
-     "z": -628
+     "x": -74,
+     "z": -630.5
     },
     "ledge": {
-     "x": -86,
-     "z": -640
+     "x": -74,
+     "z": -644
     }
    }
   },
@@ -66,12 +66,12 @@
    "ok": true,
    "got": {
     "at": {
-     "x": -86,
-     "z": -628
+     "x": -74,
+     "z": -630.5
     },
     "ledge": {
-     "x": -86,
-     "z": -640
+     "x": -74,
+     "z": -644
     }
    }
   },
@@ -105,43 +105,43 @@
   },
   {
    "sp": "gull",
-   "x": -67.3,
-   "z": 451.1,
+   "x": -39.3,
+   "z": 457.1,
    "cursed": true,
    "where": "hamletSouth"
   },
   {
    "sp": "gull",
-   "x": -63.1,
-   "z": 460.6,
+   "x": -35.1,
+   "z": 466.6,
    "cursed": true,
    "where": "hamletSouth"
   },
   {
    "sp": "gull",
-   "x": -68.6,
-   "z": 451.2,
+   "x": -40.6,
+   "z": 457.2,
    "cursed": true,
    "where": "hamletSouth"
   },
   {
    "sp": "gull",
-   "x": -42.8,
-   "z": -317.6,
+   "x": -40.8,
+   "z": -319.6,
    "cursed": false,
    "where": "hamletNorth"
   },
   {
    "sp": "gull",
-   "x": -44.1,
-   "z": -323,
+   "x": -42.1,
+   "z": -325,
    "cursed": false,
    "where": "hamletNorth"
   },
   {
    "sp": "gull",
-   "x": -55.7,
-   "z": -323.2,
+   "x": -53.7,
+   "z": -325.2,
    "cursed": false,
    "where": "hamletNorth"
   },
@@ -168,50 +168,50 @@
   },
   {
    "sp": "gull",
-   "x": -7.7,
-   "z": 494.1,
+   "x": -7.1,
+   "z": 491.2,
    "cursed": true,
    "where": "causewayLand"
   },
   {
    "sp": "gull",
-   "x": -6.1,
-   "z": 485,
+   "x": -5.4,
+   "z": 482,
    "cursed": true,
    "where": "causewayLand"
   },
   {
    "sp": "gull",
-   "x": -13,
-   "z": 483.8,
+   "x": -12.3,
+   "z": 480.9,
    "cursed": true,
    "where": "causewayLand"
   },
   {
    "sp": "puffin",
-   "x": 219.6,
-   "z": 290.6,
+   "x": 161.6,
+   "z": 284.6,
    "cursed": true,
    "where": "ledge"
   },
   {
    "sp": "puffin",
-   "x": 216.7,
-   "z": 288.6,
+   "x": 158.7,
+   "z": 282.6,
    "cursed": true,
    "where": "ledge"
   },
   {
    "sp": "puffin",
-   "x": 219.8,
-   "z": 288.7,
+   "x": 161.8,
+   "z": 282.7,
    "cursed": true,
    "where": "ledge"
   },
   {
    "sp": "puffin",
-   "x": 220.2,
-   "z": 291.4,
+   "x": 162.2,
+   "z": 285.4,
    "cursed": true,
    "where": "ledge"
   },
@@ -224,78 +224,78 @@
   },
   {
    "sp": "seaeagle",
-   "x": -129,
+   "x": -167,
    "z": 545,
    "cursed": true,
    "where": "cave"
   },
   {
    "sp": "seal",
-   "x": -44.1,
-   "z": 477.1,
+   "x": -42.9,
+   "z": 479,
    "cursed": true,
    "where": "wreck"
   },
   {
    "sp": "seal",
-   "x": -44.9,
-   "z": 478.7,
+   "x": -38.8,
+   "z": 480.4,
    "cursed": true,
    "where": "wreck"
   },
   {
    "sp": "seal",
-   "x": -50.1,
-   "z": -314.9,
-   "cursed": true,
-   "where": "hamletNorth"
-  },
-  {
-   "sp": "seal",
-   "x": -52.5,
-   "z": -321.3,
-   "cursed": true,
-   "where": "hamletNorth"
-  },
-  {
-   "sp": "crab",
-   "x": -70.6,
-   "z": 455.6,
-   "cursed": true,
-   "where": "hamletSouth"
-  },
-  {
-   "sp": "crab",
-   "x": -66.8,
-   "z": 457.1,
-   "cursed": true,
-   "where": "hamletSouth"
-  },
-  {
-   "sp": "crab",
-   "x": -67.4,
-   "z": 451.8,
-   "cursed": true,
-   "where": "hamletSouth"
-  },
-  {
-   "sp": "crab",
-   "x": -48.5,
-   "z": -318.7,
-   "cursed": true,
-   "where": "hamletNorth"
-  },
-  {
-   "sp": "crab",
-   "x": -53.3,
-   "z": -322.6,
-   "cursed": true,
-   "where": "hamletNorth"
-  },
-  {
-   "sp": "crab",
-   "x": -50.6,
+   "x": -48.1,
    "z": -316.9,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "seal",
+   "x": -50.5,
+   "z": -323.3,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "crab",
+   "x": -42.6,
+   "z": 461.6,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "crab",
+   "x": -38.8,
+   "z": 463.1,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "crab",
+   "x": -39.4,
+   "z": 457.8,
+   "cursed": true,
+   "where": "hamletSouth"
+  },
+  {
+   "sp": "crab",
+   "x": -46.5,
+   "z": -320.7,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "crab",
+   "x": -51.3,
+   "z": -324.6,
+   "cursed": true,
+   "where": "hamletNorth"
+  },
+  {
+   "sp": "crab",
+   "x": -48.6,
+   "z": -318.9,
    "cursed": true,
    "where": "hamletNorth"
   },
@@ -329,22 +329,22 @@
   },
   {
    "sp": "cliffgoat",
-   "x": -66.4,
-   "z": -626.8,
+   "x": -54.4,
+   "z": -630.8,
    "cursed": false,
    "where": "horncliffNear"
   },
   {
    "sp": "cliffgoat",
-   "x": -64.6,
-   "z": -618.1,
+   "x": -52.6,
+   "z": -622.1,
    "cursed": false,
    "where": "horncliffNear"
   },
   {
    "sp": "horncliff",
-   "x": -86,
-   "z": -628,
+   "x": -74,
+   "z": -630.5,
    "cursed": true,
    "where": "his ledge"
   }

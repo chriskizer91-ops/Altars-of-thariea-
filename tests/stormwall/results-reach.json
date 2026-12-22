@@ -18,10 +18,10 @@
    "name": "most dry land is still walkable under the sheer-rock rule",
    "ok": true,
    "got": {
-    "landCells": 501492,
-    "walkableNoRule": 501492,
-    "walkableWithRule": 500075,
-    "share": 0.997
+    "landCells": 461762,
+    "walkableNoRule": 461762,
+    "walkableWithRule": 461286,
+    "share": 0.999
    }
   },
   {
@@ -37,13 +37,13 @@
    "ok": true,
    "got": {
     "from": {
-     "x": -238,
-     "z": 640,
-     "y": 244.9
+     "x": -278,
+     "z": 626,
+     "y": 247.2
     },
-    "dist": 222.7,
-    "spare": 217.9,
-    "without": 201.6
+    "dist": 257.1,
+    "spare": 217.2,
+    "without": 198.4
    }
   },
   {
@@ -51,13 +51,13 @@
    "ok": true,
    "got": {
     "from": {
-     "x": -104,
-     "z": 190,
-     "y": 237
+     "x": -90,
+     "z": 202,
+     "y": 235
     },
-    "dist": 337.2,
-    "spare": 159.9,
-    "without": 135.1
+    "dist": 263.1,
+    "spare": 180.5,
+    "without": 161.2
    }
   },
   {
@@ -78,45 +78,45 @@
    "name": "the spur (the broken arch's cliff end) is walkable",
    "ok": true,
    "got": {
-    "x": -93.6,
-    "z": -355.9
+    "x": -128.6,
+    "z": -370.4
    }
   }
  ],
  "launch": {
   "roof": {
    "thistle": {
-    "dist": 66.1,
+    "dist": 90,
     "from": {
-     "x": -32,
-     "z": 632,
-     "y": 71.2
+     "x": -30,
+     "z": 656,
+     "y": 18.6
     }
    },
    "without": {
-    "dist": 66.1,
+    "dist": 94,
     "from": {
-     "x": -32,
-     "z": 632,
-     "y": 71.2
+     "x": -30,
+     "z": 660,
+     "y": 24.2
     }
    }
   },
   "ledge": {
    "thistle": {
-    "dist": 6,
+    "dist": 4,
     "from": {
-     "x": 218,
-     "z": 284,
-     "y": 120.2
+     "x": 160,
+     "z": 288,
+     "y": 45.9
     }
    },
    "without": {
-    "dist": 6,
+    "dist": 4,
     "from": {
-     "x": 218,
-     "z": 284,
-     "y": 120.2
+     "x": 160,
+     "z": 288,
+     "y": 45.9
     }
    }
   }

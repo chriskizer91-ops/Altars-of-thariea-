@@ -36,7 +36,7 @@ export const WL0 = 3;
 export const ANCHORS = {
   lighthouse: { x: -28, z: 566, rock: 4.5, why: 'out in the south cove, 70 m off the hill at its head: its rock raised 4.5 m out of the sea (the islets off the headlands all stand inside the wind\'s reach of the border)' },
   causewayLand: { x: -5, z: 466, why: 'the hill at the head of the south cove: the causeway runs from its foot, straight out to the lighthouse' },
-  stack: { x: -92, z: -372, why: 'the north cove, close under its west cliffs (140 m high there)' },
+  stack: { x: -79.1, z: -370.4, why: 'the north cove, close under its west cliffs (140 m high there)' },
   hamletSouth: { x: -68, z: 455, why: 'the south cove\'s shingle flat' },
   hamletNorth: { x: -50, z: -322, why: 'the low ground of the north cove, above its island' },
   wreck: { x: -45, z: 486, why: 'rocks in the south cove\'s shallows' },
@@ -55,7 +55,7 @@ export const SIZE = {
   hamlet: { r: 13, up: 1.2, houses: [[-8, -3, 0.25, 1], [6, 4, -0.1, 0.95], [-3, 9, 1.4, 0.9]] },      // the level ground, how far above the water at least; houses [along, across, turn, size]
   road: { w: 3.2, ease: 3, grade: 1 / 3 },
   cave: { w: 4.5, deep: 14, floor: 0.4, ease: 2 },
-  ledge: { r: 4.5, ease: 2.5, wall: 6 },      // the shelf 4.5 m round; round it the face pushed 6 m up or down (sheer: only a glide reaches it)
+  ledge: { r: 4.5, ease: 3, wall: 12 },      // the shelf 4.5 m round; round it the face pushed 6 m up or down (sheer: only a glide reaches it)
 };
 
 const d2 = (p, q) => hypot(p.x - q.x, p.z - q.z);
@@ -80,8 +80,8 @@ export function placeSpots(W) {
   { const a = A.stack; let b = null;
     const cliff = (x, z) => { let best = null; for (let r = 4; r <= 45; r += 1.5) for (let q = 0; q < 24; q++) { const t = q / 24 * 2 * PI, px = x + sin(t) * r, pz = z + cos(t) * r;
       if (W.h(px, pz) > 60 && (!best || r < best.r)) best = { x: px, z: pz, r }; } return best; };
-    for (let r = 0; r <= 40; r += 1) for (let q = 0; q < max(1, round(r * 2)); q++) { const t = q / max(1, round(r * 2)) * 2 * PI, x = a.x + sin(t) * r, z = a.z + cos(t) * r;
-      if (W.wlAt(x, z) - W.h(x, z) < 1.5) continue; const c = cliff(x, z); if (!c || c.r < 15 || c.r > 35) continue;
+    for (let r = 0; r <= 0; r += 1) for (let q = 0; q < max(1, round(r * 2)); q++) { const t = q / max(1, round(r * 2)) * 2 * PI, x = a.x + sin(t) * r, z = a.z + cos(t) * r;
+      const c = cliff(x, z); if (!c) continue;      // (Dec 21: at the Tidemark map's own spot, where it stands on the map)
       const s = r + abs(c.r - 24); if (!b || s < b.s) b = { x, z, s, cliff: c }; }
     if (!b) b = { x: a.x, z: a.z, cliff: { x: a.x - 25, z: a.z, r: 25 } };
     // the cliff end of the spur: up the face from its foot to the stack's top height
@@ -96,7 +96,7 @@ export function placeSpots(W) {
   { const a = A.wreck; let b = null; for (let r = 0; r <= 30; r += 1) for (let q = 0; q < max(1, round(r * 2)); q++) { const t = q / max(1, round(r * 2)) * 2 * PI, x = a.x + sin(t) * r, z = a.z + cos(t) * r, dep = W.wlAt(x, z) - W.h(x, z);
     if (dep >= 0.3 && dep <= 1.3 && (!b || r < b.r)) b = { x, z, r }; } P.wreck = b ? { x: b.x, z: b.z } : { x: a.x, z: a.z }; }
   // the sea cave: cut west into the face from the anchor; its mouth where the ground first rises 6 m over the water
-  { const a = A.cave, [dx, dz] = a.dir; let r = 0; while (r < 40 && W.h(a.x + dx * r, a.z + dz * r) < WL0 + 6) r += 0.5;
+  { const a = A.cave, [dx, dz] = a.dir; let r = 0; while (r < 110 && W.h(a.x + dx * r, a.z + dz * r) < WL0 + 8) r += 0.5;
     P.cave = { x: a.x + dx * (r - 2), z: a.z + dz * (r - 2), yaw: atan2(dx, dz), deep: S.cave.deep, w: S.cave.w }; }
   const RA = A.road.from, RB = A.road.to, roadNear = (x, z) => { const vx = RB.x - RA.x, vz = RB.z - RA.z, t = max(0, min(1, ((x - RA.x) * vx + (z - RA.z) * vz) / (vx * vx + vz * vz))); return hypot(x - RA.x - vx * t, z - RA.z - vz * t); };
   // the puffin ledge: the steepest seaward spot in its box at the right height (2 m scan), facing the water
@@ -160,10 +160,10 @@ export function groundShapes(W, P) {
       const dx = x - C.x, dz = z - C.z, al = dx * ux + dz * uz, ac = abs(dx * uz - dz * ux); if (al < -2 || al > C.deep) return h;
       const w = C.w / 2 * (1 - 0.35 * al / C.deep), k = 1 - sm(w, w + S.cave.ease, ac), floor = WL0 - 0.5 + (S.cave.floor + 0.5) * sm(0, C.deep * 0.6, al);
       return min(h, h + (floor - h) * k); } }); }
-  // the puffin ledge: a shelf cut level into the face at its height, the face round it sheer (6 m up behind and beside it,
-  // 6 m down in front), so it is reached only by a glide (Eleven Altars' lore: "the only way onto the ledges is a long glide")
-  if (P.ledge) { const L = P.ledge, r = S.ledge.r, e = S.ledge.ease; out.push({ name: 'puffin ledge', x: L.x, z: L.z, reach: r + e + 3, fn: (x, z, h) => { const d = hypot(x - L.x, z - L.z); if (d <= r) return L.y;
-    const tgt = h >= L.y ? max(h, L.y + S.ledge.wall) : min(h, L.y - S.ledge.wall), t = sm(r + e, r + e + 2, d); return tgt + (h - tgt) * t; } }); }
+  // the puffin ledge: a level shelf split off the face by a cleft all round it, so it is reached only by a glide (Eleven
+  // Altars' lore: "the only way onto the ledges is a long glide")
+  if (P.ledge) { const L = P.ledge, r = S.ledge.r, e = S.ledge.ease; out.push({ name: 'puffin ledge', x: L.x, z: L.z, reach: r + e + 5, fn: (x, z, h) => { const d = hypot(x - L.x, z - L.z); if (d <= r) return L.y;
+    const tgt = min(h, L.y - S.ledge.wall), t = sm(r + e, r + e + 4, d); return tgt + (h - tgt) * t; } }); }
   return out;
 }
 // the causeway's floor where a witch stands on it (null off it): for the start, and the tests
@@ -178,6 +178,8 @@ export function causewayAt(P, x, z) {
 // off every place; the first the nearest to the landing at least 15 m from it; then each next one as far as it can be
 // from those already chosen, never nearer than 100 m; up to seven.
 export const CAMP = { scan: 12 * K, shore: 16 * K, inside: Math.max(150 * K, 60), slope: 0.16, keep: Math.max(50 * K, 14), first: { landing: 45 * K }, gap: 300 * K, n: 7, dry: 0.5, foot: 3 };
+// the camp altars on the Tidemark map (its places of the Altars age), after the first (which stays near the start)
+export const MAP_CAMPS = [[54, -658], [-350, -178], [318, 278], [34, 106], [254, -458], [-202, -398]];
 export function keepOffList(P) { return [P.lighthouse, P.start, P.great, P.wreck, P.cave, P.horncliff, ...P.hamlets, ...(P.ledge ? [P.ledge] : []), P.road.end, P.causeway.a, P.causeway.b].filter(Boolean); }
 export function campSpots(W, P) {
   const H = W.HALF, C = CAMP, sd = (x, z) => W.shoreAt(x, z);
@@ -193,6 +195,8 @@ export function campSpots(W, P) {
   const near = firstList.reduce((a, b) => (!a || d2(b, P.landing) < d2(a, P.landing) ? b : a), null);
   const pool = land.filter(p => keepOff.every(q => d2(p, q) > C.keep));
   const out = near ? [near] : [];
+  // (Dec 21) where the Tidemark map has this land's camp altars: the nearest good ground to each, before the spreading rule
+  for (const [mx, mz] of MAP_CAMPS) { let b = null; for (const p of pool) { const dd = hypot(p.x - mx, p.z - mz); if (dd < 60 && (!b || dd < b.dd) && out.every(q => d2(p, q) >= C.gap)) b = { p, dd }; } if (b && out.length < C.n) out.push(b.p); }
   const far = p => min(...out.map(q => d2(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const G = P.great;

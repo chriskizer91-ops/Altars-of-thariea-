@@ -11,13 +11,13 @@
 import * as THREE from 'three';
 import { RegionWorld } from 'ea/regions/region.js';
 import { WL, U } from 'ea/world.js';
-import { FarLand } from 'ea/edges/farland.js';
 import { makeRegion } from 'ea/edges/region.js';
-import { FARLAND } from 'ea/edges/farland_stormwall.js';
+import { FARLAND } from './storm_far.js';                       // the Tidemark map's (tools/map/cut_map.py)
+import { mapWorld, MapFarLand } from '../shared/mapland.js';    // the land as the Tidemark map has it
 
 export const FRAME_IN = 24;          // Eleven Altars' region edge: the far land starts 24 m inside the frame (full size)
 
-export class StormWorld extends RegionWorld {
+export class StormWorld extends mapWorld(RegionWorld) {
   // Mirrormere's (mere_world.js coarse), unchanged: a pond cell standing more than 4 m (full size) off the water level is
   // wet fen ground, as in Eleven Altars' own land, measured on the full-size heights
   coarse() {
@@ -44,7 +44,7 @@ export class StormWorld extends RegionWorld {
   async farLand(quality) {
     const k = this.D.scale.k, H = this.HALF - FRAME_IN * k;
     const reg = this.farReg = makeRegion({ id: 'stormwall-frame', dist: (x, z) => Math.max(Math.abs(x), Math.abs(z)) / H, center: [0, 0] });
-    this.far = new StormFarLand({ scene: this.scene, region: reg, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * k });
+    this.far = new MapFarLand({ scene: this.scene, region: reg, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * k });
     await this.far.build();
     this.stats.world += this.far.tris;
   }
@@ -74,20 +74,5 @@ export class StormWorld extends RegionWorld {
         return keep.length === a.length ? a : Int32Array.from(keep); });
     }
     this.dirtyKinds = true; return gone;
-  }
-}
-
-// Eleven Altars' far land (edges/farland.js) as its region edge makes it (RegionFarLand: lifted with the region, no rock
-// band at the seam), at one third as Mirrormere's MereFarLand: the map read three times as far out and the right way round
-// (z south here), heights a third from the sea. The sheet reaches 22 km / 3 (build.mjs lets farland.js take `rmax`).
-export class StormFarLand extends FarLand {
-  dataUV(x, z) { const [AX, AY] = this.o.data.atlas, k = this.o.k; return [AX / 4 + x / k / 40, AY / 4 + z / k / 40]; }
-  mapH(x, z) { return (super.mapH(x, z) + this.o.eaOff - WL) * this.o.k + WL; }
-  ground(x, z) { return Math.max(this.o.sea, this.heightAt(x, z)); }
-  makeMesh() {
-    super.makeMesh();
-    const m = this.mesh.material;
-    m.fragmentShader = m.fragmentShader.replace('c = mix(rockc, c, smoothstep(1.03, 1.2, vD));', '');
-    m.needsUpdate = true;
   }
 }

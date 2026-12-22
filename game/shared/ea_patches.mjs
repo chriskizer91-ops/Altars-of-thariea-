@@ -37,6 +37,12 @@ float gustAt(vec2 p){ if(uGust.z<=0.) return 0.; vec2 d=normalize(uWind.xy); ret
 // more (+) or less (-) the plants there move: hard in the sea wind before it eases, standing easy after; z 0 = none)
 uniform vec4 uEdge;
 float edgeK(vec2 p){ if(uEdge.z<=0.) return 1.; return max(0.,1.+uEdge.w*(1.-smoothstep(uEdge.z*0.45,uEdge.z,distance(p,uEdge.xy)))); }
+// Altars (Dec 21): the Tidemark map's colours over the land (shared/mapland.js): uMapC the ground's own colour, uMapM what it
+// is (r red rock, b dry sand); a grey stone standing on red rock is red, one on sand is sandy
+uniform sampler2D uMapC; uniform sampler2D uMapM; uniform float uMapOn;
+vec3 mapStone(vec3 c,vec2 p){ if(uMapOn<0.5) return c; vec2 u=p/uSize+0.5; vec4 m=texture2D(uMapM,u); float L=dot(c,vec3(0.3,0.5,0.2)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
+  vec3 t=mix(vec3(0.62,0.25,0.11),texture2D(uMapC,u).rgb,0.35)*L*3.4; return mix(c,t,max(m.r,m.b)*(1.-smoothstep(0.05,0.12,s))); }
+vec3 mapGrass(vec3 c,vec2 p){ if(uMapOn<0.5) return c; vec3 g=texture2D(uMapC,p/uSize+0.5).rgb; return mix(c,g*0.42*(0.6+0.8*dot(c,vec3(3.,4.,1.))),0.7); }
 float corrAt(vec2 p){ if(uCorr.z<=0.) return 0.; return 1.-smoothstep(-80.,6.,corrD(p)); }
 // a plant's or a stone's own colour, made natural: leaves and caps toward a dusk green, wood and stone kept, a little warmer
 vec3 covenize(vec3 c){ float L=dot(c,vec3(0.3,0.5,0.2)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
@@ -61,13 +67,13 @@ export const PATCHES = [
   // grass: Coven's natural meadow greens and straw far from the patch; Eleven Altars' greens and lavender near it
   ['world.js', 'tip=mix(tip,vec3(0.05,0.012,0.07),smoothstep(0.,0.6,cu)); root=mix(root,vec3(0.01,0.,0.015),cu);',
     '{ float vv=vivAt(wp); vec3 tipC=mix(vec3(0.06,0.11,0.045),vec3(0.12,0.16,0.065),r1); tipC=mix(tipC,vec3(0.19,0.18,0.10),step(0.86,r2)*0.7); // Altars: Coven\'s meadow grass\n' +
-    '  tip=mix(tipC,tip,vv); root=mix(vec3(0.015,0.025,0.012),root,vv); }\n' +
+    '  tipC=mapGrass(tipC,wp); tip=mix(tipC,tip,vv); root=mix(vec3(0.015,0.025,0.012),root,vv); }\n' +
     '          tip=mix(tip,vec3(0.05,0.012,0.07),smoothstep(0.,0.6,cu)); root=mix(root,vec3(0.01,0.,0.015),cu);'],
   // flowers: Coven's moonpetal, lavender and pale flowers far from the patch
   ['world.js', 'vec3 pc=pal[int(r2*4.99)];', 'vec3 pc=pal[int(r2*4.99)];\n          { vec3 pq[4]; pq[0]=vec3(0.84,0.92,1.); pq[1]=vec3(0.79,0.65,1.); pq[2]=vec3(0.95,0.93,0.8); pq[3]=vec3(0.86,0.72,0.84); pc=mix(pq[int(r2*3.99)]*0.75,pc,vivAt(wp)); } // Altars: Coven\'s herbs'],
   // trees, rocks, bushes, ferns, mushrooms: natural colours far from the patch, their own near it, less glow at dusk
   ['world.js', 'vec3 c=mix(vC,vec3(dot(vC,vec3(0.3,0.4,0.3)))*vec3(0.5,0.25,0.65)*0.5,cu*0.8);',
-    'float vv=vivAt(vW.xz); vec3 bc=mix(covenize(vC),vC,vv); // Altars: Coven\'s natural colours\n        vec3 c=mix(bc,vec3(dot(bc,vec3(0.3,0.4,0.3)))*vec3(0.5,0.25,0.65)*0.5,cu*0.8);'],
+    'float vv=vivAt(vW.xz); vec3 bc=mapStone(mix(covenize(vC),vC,vv),vW.xz); // Altars: Coven\'s natural colours; the map\'s for stones\n        vec3 c=mix(bc,vec3(dot(bc,vec3(0.3,0.4,0.3)))*vec3(0.5,0.25,0.65)*0.5,cu*0.8);'],
   ['world.js', 'vec3 em=vC*vG*1.6; em=mix(em,vec3(1.,0.15,0.85)*vG*1.5,cu);', 'vec3 em=bc*vG*mix(0.3,1.6,vv); em=mix(em,vec3(1.,0.15,0.85)*vG*1.5,cu); // Altars: less glow at dusk'],
   // fireflies: fewer and dimmer at dusk
   ['world.js', 'float d=distance(w,uCam); vA=(0.5+0.5*sin(uTime*(2.+position.z*3.)+position.x*60.))*(1.-smoothstep(45.,70.,d));',
