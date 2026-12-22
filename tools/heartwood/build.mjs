@@ -14,6 +14,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { better } from '../shared/better_models.mjs';      // the remade models (Dec 22, 2026)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P = await import(path.join(HERE, 'plugin.mjs'));
@@ -24,7 +25,7 @@ P.makeGenerated();
 const r = await P.esbuild.build({
   stdin: { contents: "import { boot } from './hw_play.js'; boot();", resolveDir: P.LAND, loader: 'js' },
   nodePaths: [path.join(P.WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [...hwPlugin(P.EA), P.altarsPlugin()], metafile: true, logLevel: 'warning',
+  plugins: better([...hwPlugin(P.EA), P.altarsPlugin()]), metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(P.LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);

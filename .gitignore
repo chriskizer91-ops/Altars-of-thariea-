@@ -1,3 +1,4 @@
 
 # the whole-game file (about 100 MB, right at GitHub's file limit): rebuild it with python3 tools/game/build_game.py
 build/altars-of-thariea.html
+__pycache__/

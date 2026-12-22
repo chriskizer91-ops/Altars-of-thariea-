@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { REPO, LAND, WORK, EA, FGEN, makeGen, frostPlugin } from './plugin.mjs';
 import { frostRulesPlugin, LAYERS_USED } from './rules_plugin.mjs';
+import { better } from '../shared/better_models.mjs';      // the remade models (Dec 22, 2026)
 
 const OUT = process.env.FROST_OUT || path.join(REPO, 'build', 'frostcrown.html');      // (FROST_OUT builds a test copy elsewhere)
 makeGen();
@@ -21,7 +22,7 @@ const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './frost_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [...frostRulesPlugin(EA), frostPlugin], metafile: true, logLevel: 'warning',
+  plugins: better([...frostRulesPlugin(EA), frostPlugin]), metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);
