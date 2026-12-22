@@ -14,13 +14,14 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import { better } from '../shared/better_models.mjs';      // the remade models (Dec 22, 2026)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..');
 const SHARED = path.join(REPO, 'game', 'shared'), LAND = path.join(REPO, 'game', 'home-isle');
 const WORK = process.env.ALTARS_WORK || '/home/claude/work/home-isle/work';
 const EA = process.env.ALTARS_EA || '/home/claude/chriskizer91-ops/io-and-kore-lighting-the-alters-/game/src';
-const OUT = path.join(REPO, 'build', 'home-isle.html');
+const OUT = process.env.HOME_OUT || path.join(REPO, 'build', 'home-isle.html');      // HOME_OUT builds a test copy elsewhere
 const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
 const { PATCHES } = await import(path.join(SHARED, 'ea_patches.mjs'));
 const { patchCoven } = await import(path.join(SHARED, 'glide_patches.mjs'));
@@ -70,7 +71,7 @@ const plugin = {
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './isle_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [growthPlugin(EA), plugin], metafile: true, logLevel: 'warning',
+  plugins: better([growthPlugin(EA), plugin]), metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);

@@ -20,6 +20,7 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { altarsPlugin, REPO, LAND, WORK, EA, HGEN, CGEN } from './plugin.mjs';
 import { harvestPlugin, USED } from './rules_plugin.mjs';
+import { better } from '../shared/better_models.mjs';      // the remade models (Dec 22, 2026)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.HARVEST_OUT || path.join(REPO, 'build', 'harvest.html');      // HARVEST_OUT builds a test copy elsewhere
@@ -35,7 +36,7 @@ if (!fs.existsSync(path.join(LAND, 'harvest_data.js'))) execFileSync('python3', 
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './harvest_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [...harvestPlugin(EA), altarsPlugin()], metafile: true, logLevel: 'warning',
+  plugins: better([...harvestPlugin(EA), altarsPlugin()]), metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);

@@ -23,6 +23,7 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { REPO, LAND, WORK, HGEN, plugins } from './plugin.mjs';
+import { better } from '../shared/better_models.mjs';      // the remade models (Dec 22, 2026)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.HEART_OUT || path.join(REPO, 'build', 'heartisle.html');
@@ -36,7 +37,7 @@ for (const f of ['candles_home.js', 'meadow_tex.js']) if (!fs.existsSync(path.jo
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './heart_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: plugins(), metafile: true, logLevel: 'warning',
+  plugins: better(plugins()), metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);

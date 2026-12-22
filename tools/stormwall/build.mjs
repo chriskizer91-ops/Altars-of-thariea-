@@ -13,6 +13,7 @@ import fs from 'fs';
 import path from 'path';
 import { HERE, REPO, LAND, WORK, EA, SGEN, makeGen, makeCreatures, stormPlugin } from './plugin.mjs';
 import { stormRulesPlugin, LAYERS_USED } from './rules_plugin.mjs';
+import { better } from '../shared/better_models.mjs';      // the remade models (Dec 22, 2026)
 
 const OUT = process.env.STORM_OUT || path.join(REPO, 'build', 'stormwall.html');      // (STORM_OUT builds a test copy elsewhere)
 const esbuild = createRequire(path.join(WORK, 'package.json'))('esbuild');
@@ -21,7 +22,7 @@ makeCreatures();      // step 4: the creatures' slim, lossless files (slim_creat
 const r = await esbuild.build({
   stdin: { contents: "import { boot } from './storm_play.js'; boot();", resolveDir: LAND, loader: 'js' },
   nodePaths: [path.join(WORK, 'node_modules')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
-  plugins: [...stormRulesPlugin(EA), stormPlugin], metafile: true, logLevel: 'warning',
+  plugins: better([...stormRulesPlugin(EA), stormPlugin]), metafile: true, logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync(path.join(LAND, 'page.html'), 'utf8').split('/*BUNDLE*/').join(js);
