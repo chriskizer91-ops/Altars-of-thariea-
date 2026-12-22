@@ -165,7 +165,7 @@ class Core {
 function view(core, spellIds) {
   const h = core.menuFor;
   return {
-    who: h ? h.kind : null, kind: core.kind,
+    who: h ? h.kind : null, kind: core.kind, boss: core.kind === 'wraith' || !!core.boss,
     menu: h ? core.choices(spellIds) : [],
     heroes: core.heroes.map(u => ({ kind: u.kind, light: Math.round(u.light), down: u.down })),
     foes: core.foes.map((u, i) => ({ i, name: u.name, bar: u.hp / u.max, down: u.hp <= 0, threads: u.key === 'wraith' ? (u.threadsLeft ?? u.threads) : null, frayed: !!u.frayed, acted: u.turns || 0, sweepEvery: u.key === 'wraith' ? ((core.boss && core.boss.sweepEvery) || core.F.wraith.sweepEvery) : null })),      // (sweepEvery: she has watched its sweeps)

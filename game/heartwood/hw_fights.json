@@ -2,7 +2,7 @@
  "_about": "The Heartwood, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules, copied from Mirrormere's) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, great rituals, stage and camera are kept as they are); what is the Heartwood's own: its foes, its encounters and its gate. Lore (Eleven Altars: docs/lore/5-encounters.md row 4, 3-places.md 4; chapter/heartwood/kinds.js SMALL, knell.js, index.js): snarls in the chapel's handbells and candlesticks and along the town street (creatures2 'snarls_heart'); Rotwardens, armour from the town walls with nobody in it, walking the ruined town (blades cut the threads that walk it; small spells only scratch it: Eleven Altars' spellK 0.3, bladeK 2.2; 'rotwarden', Chris's Aethermoor M7 model from Coven); the Knell, the great Gnaw of the Heartwood, in its fallen belfry inside the ring of the oldest trees, fought in three parts (knell.js PHASES: its roots of thread 420, cut with blades (blade 1, great 0.4, spell 0.15); the wrap round the bell 380, unwoven with spells (spell 1, great 0.5, blade 0.4); its heart 320, only the great rituals (great 1, anything else 0.03)). It tolls (a ring of corruption) and swings its timbers and flings notes of false sound. The level plan (docs/catalog/10-level-plan.csv) gives the Heartwood no sub-bosses, so its gate is the Knell alone. Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/heartwood.md).",
  "gauge": {
   "io": 3.2,
-  "kore": 3.0,
+  "kore": 3,
   "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
  },
  "timing": {
@@ -19,7 +19,7 @@
   },
   "great": 3.2,
   "greatAt": 1.6,
-  "run": 1.0,
+  "run": 1,
   "foe": 1.4,
   "foeAt": 0.7,
   "biteGap": 0.25,
@@ -170,8 +170,8 @@
    },
    "hard": {
     "knell": {
-     "hit": 55,
-     "sweep": 52,
+     "hit": 69,
+     "sweep": 65,
      "sweepEvery": 2,
      "gauge": 3.3,
      "retort": true,
@@ -180,17 +180,29 @@
    },
    "crazy": {
     "knell": {
-     "hit": 60,
-     "sweep": 60,
+     "hit": 109,
+     "sweep": 109,
      "sweepEvery": 2,
-     "gauge": 3.0,
+     "gauge": 3,
      "retort": true,
-     "mend": 0
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 2300
+      },
+      {
+       "curse": 2100
+      },
+      {
+       "curse": 1750
+      }
+     ]
     }
    }
   },
   "_settings": "each setting's numbers laid over the Knell's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same",
-  "_tuned": "Tuned Dec 14 with the virtual play testers (docs/balance/heartwood.md; node tests/heartwood/playtest.mjs --check: 142 of 142 targets met). Easy: the careful player always wins about 40% down; Medium: careful and card-follower always win, about 55 to 65% down; Hard: careful 100% with the typical kit, card-follower about 6 in 10; Crazy: the careful player about 1 in 4. Note: the testers' results jump at a few points of 'sweep' (a careful player either out-heals the toll or does not), so change these a step at a time and run the check."
+  "_tuned": "Tuned Dec 14 with the virtual play testers (docs/balance/heartwood.md; node tests/heartwood/playtest.mjs --check: 142 of 142 targets met). Easy: the careful player always wins about 40% down; Medium: careful and card-follower always win, about 55 to 65% down; Hard: careful 100% with the typical kit, card-follower about 6 in 10; Crazy: the careful player about 1 in 4. Note: the testers' results jump at a few points of 'sweep' (a careful player either out-heals the toll or does not), so change these a step at a time and run the check.",
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: hard x1.25/1, crazy x1.9/1.4), worked out by the pretend players (tests/heartwood/playtest.mjs) against docs/balance/heartwood-targets.json. Then crazy set to blows x0.96, curse x1.3 of that, after a finer look."
  },
  "encounter": {
   "perMetre": 0.004,
@@ -298,7 +310,7 @@
   "dry": 0.25,
   "edge": 0.97,
   "steep": 1.6,
-  "landmarkClear": 2.0,
+  "landmarkClear": 2,
   "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
   "cost": {
    "moved": 0.25,

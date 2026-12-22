@@ -25,7 +25,7 @@
    "land": "home",
    "_about": "The Blight Wraith (Home Isle). Each setting sets these, over fights.json's wraith: hit (its blow on one witch), sweep (its blow on both), sweepEvery (every how many of its turns it sweeps), gauge (seconds for its bar to fill), retort (when a thread snaps it strikes back at once: its bar is full), mend (a frayed thread left uncut mends this much of its curse each time the wraith acts, and is whole again; tried for Crazy and set to 0: it made fights stall for 90 turns instead of making them harder).",
    "easy": {
-    "hit": 22,
+    "hit": 19,
     "sweep": 14,
     "sweepEvery": 3,
     "gauge": 3.8,
@@ -41,21 +41,22 @@
     "mend": 0
    },
    "hard": {
-    "hit": 48,
+    "hit": 43,
     "sweep": 32,
     "sweepEvery": 2,
-    "gauge": 3.4,
+    "gauge": 3.3,
     "retort": true,
     "mend": 0
    },
    "crazy": {
-    "hit": 60,
-    "sweep": 42,
+    "hit": 62,
+    "sweep": 44,
     "sweepEvery": 2,
     "gauge": 3.0,
     "retort": true,
-    "mend": 0
-   }
+    "mend": 25
+   },
+   "_dec21": "Dec 21, tuned again for the thirteen spells (only Io heals now): easy blow 22 -> 19; hard 48 -> 43, a little quicker; crazy 60/42 -> 62/44, and a frayed thread left uncut mends 25."
   }
  },
  "crazyGrowth": {

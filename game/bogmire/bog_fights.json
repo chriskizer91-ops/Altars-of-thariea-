@@ -152,26 +152,49 @@
    },
    "hard": {
     "choir": {
-     "hit": 70,
-     "sweep": 42,
+     "hit": 109,
+     "sweep": 65,
      "sweepEvery": 2,
      "gauge": 3.4,
      "retort": true,
-     "mend": 0
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 1650
+      },
+      {
+       "curse": 1500
+      },
+      {
+       "curse": 1300
+      }
+     ]
     }
    },
    "crazy": {
     "choir": {
-     "hit": 70,
-     "sweep": 60,
+     "hit": 109,
+     "sweep": 93,
      "sweepEvery": 2,
      "gauge": 2.9,
      "retort": true,
-     "mend": 0
+     "mend": 0,
+     "parts": [
+      {
+       "curse": 1950
+      },
+      {
+       "curse": 1750
+      },
+      {
+       "curse": 1500
+      }
+     ]
     }
    }
   },
-  "_settings": "each setting's numbers laid over the Choir's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Tuned with the virtual play testers."
+  "_settings": "each setting's numbers laid over the Choir's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Tuned with the virtual play testers.",
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: hard x1.55/1.2, crazy x1.55/1.4), worked out by the pretend players (tests/bogmire/playtest.mjs) against docs/balance/bogmire-targets.json."
  },
  "encounter": {
   "perMetre": 0.004,

@@ -161,8 +161,8 @@
    },
    "hard": {
     "thirdSun": {
-     "hit": 64,
-     "sweep": 52,
+     "hit": 99,
+     "sweep": 81,
      "sweepEvery": 2,
      "gauge": 3.2,
      "retort": true,
@@ -171,8 +171,8 @@
    },
    "crazy": {
     "thirdSun": {
-     "hit": 96,
-     "sweep": 80,
+     "hit": 120,
+     "sweep": 100,
      "sweepEvery": 2,
      "gauge": 2.6,
      "retort": true,
@@ -180,7 +180,8 @@
     }
    }
   },
-  "_settings": "each setting's numbers laid over the row above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Crazy is tuned toward bosses.json crazyGrowth's line for land 9 (about 2 careful best-kit players in 100)"
+  "_settings": "each setting's numbers laid over the row above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Crazy is tuned toward bosses.json crazyGrowth's line for land 9 (about 2 careful best-kit players in 100)",
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: hard x1.55/1, crazy x1.25/1), worked out by the pretend players (tests/mesas/playtest.mjs) against docs/balance/mesas-targets.json."
  },
  "encounter": {
   "perMetre": 0.004,

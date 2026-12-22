@@ -143,21 +143,21 @@
      "mend": 0,
      "parts": [
       {
-       "curse": 2000
+       "curse": 2400
       },
       {
-       "curse": 1900
+       "curse": 2300
       },
       {
-       "curse": 1500
+       "curse": 1800
       }
      ]
     }
    },
    "medium": {
     "coldHeart": {
-     "hit": 48,
-     "sweep": 30,
+     "hit": 74,
+     "sweep": 47,
      "sweepEvery": 3,
      "gauge": 3.6,
      "retort": false,
@@ -166,8 +166,8 @@
    },
    "hard": {
     "coldHeart": {
-     "hit": 70,
-     "sweep": 46,
+     "hit": 109,
+     "sweep": 71,
      "sweepEvery": 2,
      "gauge": 3.4,
      "retort": true,
@@ -176,8 +176,8 @@
    },
    "crazy": {
     "coldHeart": {
-     "hit": 108,
-     "sweep": 84,
+     "hit": 135,
+     "sweep": 105,
      "sweepEvery": 2,
      "gauge": 2.6,
      "retort": true,
@@ -196,7 +196,8 @@
     }
    },
    "_settings": "each setting's numbers laid over the Cold Heart's row for the last gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11: 'crazy is the hardest and virtually impossible to beat the final boss'); the cap from earlier gate bosses is the journey's (Journey.ceiling)."
-  }
+  },
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: easy x1/1.2, medium x1.55/1, hard x1.55/1, crazy x1.25/1), worked out by the pretend players (tests/heartisle/playtest.mjs) against docs/balance/heartisle-targets.json."
  },
  "encounter": {
   "perMetre": 0.004,

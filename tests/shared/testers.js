@@ -73,10 +73,10 @@ function careful(v, { sand = true } = {}) {
 export const TESTERS = {
   cards: {
     name: 'Card-follower',
-    words: 'A first-time player doing what the lesson cards say: her first spell at the first foe; against a great beastie what the bar says its part takes (Blade, a spell or her great ritual, and her first spell while it gathers), and Blade when a thread frays; at a gate Lunar Mend when a witch is under 45 or down, Bramble Cradle when one is under 70 and no thorns are up.',
+    words: 'A first-time player doing what the lesson cards say: her first spell at the first foe; against a great beastie what the bar says its part takes (Blade, a spell or her great ritual, and her first spell while it gathers), and Blade when a thread frays; at a gate Lunar Mend when a witch is near half (under 60) or down, Bramble Cradle when one is under 70 and no thorns are up.',
     choose(v) {
       if (v.boss) {
-        if ((lowest(v) < 45 && has(v, 'lunarMend')) || raise(v)) return { id: 'lunarMend' };
+        if ((lowest(v) < 60 && has(v, 'lunarMend')) || raise(v)) return { id: 'lunarMend' };
         if (slowed(v)) return { id: 'sandglass' };
         if (lowest(v) < 70 && !v.thorns && has(v, 'brambleCradle')) return { id: 'brambleCradle' };
       }
