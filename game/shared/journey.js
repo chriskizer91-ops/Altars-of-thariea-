@@ -22,6 +22,10 @@ export const LANDS = [
   { id: 'bogmire', n: 3, roman: 'III', place: 'Bogmire Fen', title: 'Lamps of the Black Fen', levels: [6, 7] },
   { id: 'heartwood', n: 4, roman: 'IV', place: 'The Heartwood', title: 'The Tolling', levels: [8, 9] },
   { id: 'northwood', n: 5, roman: 'V', place: 'Northwood', title: 'Midnight', levels: [10, 10] },
+  // (Dec 22, 2026; Christopher: "Yes, go ahead with the island near Northwood") a visit between two chapters, with no altar and
+  // no great beastie: the Honeysuckle witch's tower, where every spell grows stronger for good (rules/spells.json gifts). To
+  // move it on the journey: move this one line, run tools/honeysuckle/give_gift.py, and set the words of the land before it
+  { id: 'honeysuckle', n: 5.5, roman: null, place: 'Honeysuckle Isle', title: 'The Honeysuckle Tower', levels: [11, 11], visit: true },
   { id: 'harvest', n: 6, roman: 'VI', place: 'Harvest Downs', title: 'The Reaping', levels: [11, 12] },
   { id: 'stormwall', n: 7, roman: 'VII', place: 'The Stormwall', title: 'Cliffs of the Wrecklight', levels: [13, 14] },
   { id: 'frostcrown', n: 8, roman: 'VIII', place: 'Frostcrown Peaks', title: 'Crown of Frost', levels: [15, 15] },
@@ -90,7 +94,7 @@ export const Journey = {
     const d = document.createElement('div');
     d.id = 'chapterCard';
     d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:9998;color:#f3ead2;font-family:Georgia,serif;text-align:center;opacity:0;transition:opacity 1.6s ease;text-shadow:0 2px 12px rgba(0,0,0,.8)';
-    d.innerHTML = '<div><div style="font-size:15px;letter-spacing:.35em;opacity:.8">CHAPTER ' + L.roman + '</div><div style="font-size:30px;margin-top:10px">' + L.title + '</div><div style="font-size:14px;margin-top:8px;opacity:.7">' + L.place + '</div></div>';
+    d.innerHTML = '<div><div style="font-size:15px;letter-spacing:.35em;opacity:.8">' + (L.visit ? 'BETWEEN CHAPTERS' : 'CHAPTER ' + L.roman) + '</div><div style="font-size:30px;margin-top:10px">' + L.title + '</div><div style="font-size:14px;margin-top:8px;opacity:.7">' + L.place + '</div></div>';
     document.body.appendChild(d);
     return new Promise(res => {
       requestAnimationFrame(() => { d.style.opacity = '1'; });

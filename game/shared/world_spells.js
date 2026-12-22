@@ -7,7 +7,7 @@ import { chime } from 'ea/rites.js';
 import { COL } from 'ea/magic.js';
 import { playMove } from './coven_chars.js';
 import { SpellLooks, HUE } from './spell_looks.js';
-import { stepOf } from './spell_rules.js';
+import { stepOf, giftSpells } from './spell_rules.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const NAME = { io: 'Io', kore: 'Kore' };
@@ -17,12 +17,13 @@ const THORNS_S = 12, MARK_S = 8, MISS_S = 10;
 
 // one pair of looks for a page: the staged fights and the open land draw with the same pieces
 export function looksOf(P) {
-  if (!P.spellLooks) { const W = P.world; P.spellLooks = new SpellLooks({ scene: P.scene, parts: P.parts, camera: P.camera, chime, ground: (x, z) => Math.max(W.h(x, z), W.wlAt ? W.wlAt(x, z) : -1e9) }); }
+  if (!P.spellLooks) { const W = P.world; P.spellLooks = new SpellLooks({ gold: () => !!(P.goldEdge && P.goldEdge()), scene: P.scene, parts: P.parts, camera: P.camera, chime, ground: (x, z) => Math.max(W.h(x, z), W.wlAt ? W.wlAt(x, z) : -1e9) }); }
   return P.spellLooks;
 }
 
 export class WorldSpells {
-  constructor(cast) { this.c = cast; this.due = []; this.held = []; this.t = 0; this.moon = 0; this.miss = 0; this.L = looksOf(cast.p); }
+  constructor(cast) { this.c = cast; this.due = []; this.held = []; this.t = 0; this.moon = 0; this.miss = 0; this.L = looksOf(cast.p); cast.p.goldEdge = () => this.gift() > 1; }
+  gift() { return giftSpells(this.c.R.D, this.c.st()); }      // (Honeysuckle's gift: every spell does more, for good)
   step(who, id) { return stepOf(this.c.R, this.c.st(), who, id) || 1; }
   form(who, id) { const F = this.c.R.D.spells.spells[id].forms; return F[Math.min(F.length, this.step(who, id)) - 1]; }
   bladeX(who) { const A = this.c.g.A; return A && A.bladeX ? A.bladeX(this.c.st(), who) : 1; }
@@ -34,11 +35,11 @@ export class WorldSpells {
     if (id === 'lunarMend') { L.mend(this.witches().map(x => x.pos.clone()), step); aid(); return; }
     if (id === 'brambleCradle') { aid(); this.cradleT = THORNS_S; L.cradle([P.player(), P.ally()].map(x => () => x.pos), step); return; }
     if (id === 'harvestMoon') { const k = [P.player(), P.ally()].find(x => x.kind === 'kore'), f = V3(Math.sin(k.yaw), 0, Math.cos(k.yaw)); this.moon = F.moves; this.moonX = F.x; L.harvestMoon(L.floor(w.pos.clone().addScaledVector(fwd, 18)).add(V3(0, 6, 0)), () => k.pos.clone(), 2.6); L.moons(() => k.pos, () => this.moon); void f; return; }
-    if (id === 'mirage') { const side = V3(fwd.z, 0, -fwd.x); this.miss = F.miss; this.missT = MISS_S; w.dashT = 0.3; w.dashDir = fwd.clone(); w.invT = 0.5; P.parts.burst(chest(), COL.kore, 50, 6, 0.4, 0.9); L.doubles(w.m, side, fwd, () => this.miss, () => w.pos.clone()); if (F.mends) w.light = Math.min(100, w.light + F.mends * 0.6); return; }
+    if (id === 'mirage') { const side = V3(fwd.z, 0, -fwd.x); this.miss = F.miss; this.missT = MISS_S; w.dashT = 0.3; w.dashDir = fwd.clone(); w.invT = 0.5; P.parts.burst(chest(), COL.kore, 50, 6, 0.4, 0.9); L.doubles(w.m, side, fwd, () => this.miss, () => w.pos.clone()); if (F.mends) w.light = Math.min(100, w.light + F.mends * 0.6 * this.gift()); return; }
     // the rest strike: at what she aims at, else at the ground ahead
     const t = (c.lastTgt = c.target(w, fwd)), end = t ? null : this.ahead(w, fwd), at = u => (u ? () => u.point().clone() : () => end.clone());
     let foes = [t]; if (t && F.all) { const p = t.point(); foes = [t, ...c.targets().filter(u => u !== t && u.point().distanceTo(p) < 7).slice(0, 4)]; }
-    let k = F.x * count; if (w.kind === 'kore' && this.moon > 0) { this.moon--; k *= this.moonX; if (this.moon <= 0) L.leave('moons'); }
+    let k = F.x * count * this.gift(); if (w.kind === 'kore' && this.moon > 0) { this.moon--; k *= this.moonX; if (this.moon <= 0) L.leave('moons'); }
     const land = (when, u, x, more) => { if (u) this.due.push({ at: this.t + when, u, b: { owner: w, spell: id, k: x }, more }); };
     if (id === 'crescentBlades') { L.blades(chest, foes.map(at), { n: F.n, launch: 0.2, gap: 0.06, fly: 0.28, size: 0.46 }); for (const u of foes) for (let i = 0; i < F.n; i++) land(0.48 + i * 0.06, u, k / F.n); }
     else if (id === 'jestSparks') { L.sparks(chest, at(t), { n: F.n, launch: 0.14, gap: 0.05, fly: 0.32 }); for (let i = 0; i < F.n; i++) land(0.46 + i * 0.05, t, k / F.n); }
@@ -78,7 +79,7 @@ export function firstWords(cast, w, id, step) {
 
 // a mend or a Bramble Cradle on the witches in the open land (each land's beasts: castOther)
 export function castAid(beasts, id, w) {
-  const G = beasts.g, R = beasts.R, P = beasts.p, S = R.D.spells.spells[id]; if (!S) return; const step = stepOf(R, G.st, w.kind, id) || 1, F = S.forms[step - 1], ev = o => beasts.events.push({ t: P.S.t, ...o });
+  const G = beasts.g, R = beasts.R, P = beasts.p, S = R.D.spells.spells[id]; if (!S) return; const step = stepOf(R, G.st, w.kind, id) || 1, more = giftSpells(R.D, G.st), F0 = S.forms[step - 1], F = more > 1 ? { ...F0, ...(F0.heal ? { heal: F0.heal * more } : {}), ...(F0.back ? { back: F0.back * more } : {}) } : F0, ev = o => beasts.events.push({ t: P.S.t, ...o });
   if (F.heal) {
     const got = [], to = [P.player(), P.ally()]; for (const x of to) { if (x.faint > 0) { if (!F.raise) continue; x.faint = 0; x.light = F.raise; x.m.root.visible = true; } let mx = 100; try { mx = R.stats(G.st, x.kind).light; } catch (_) { } const was = x.light; x.light = Math.min(100, x.light + F.heal / mx * 100); got.push(Math.round(x.light - was)); }
     ev({ what: 'mend', id, form: step, heal: F.heal, got, to: to.map(x => x.kind) });

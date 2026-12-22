@@ -1,6 +1,6 @@
 {
- "when": "2026-12-22T09:57:47.290Z",
- "buildSeconds": 3.3,
+ "when": "2026-12-21T23:32:59.394Z",
+ "buildSeconds": 3.4,
  "frame": 933.3333333333333,
  "half": 466.66666666666663,
  "sites": [
@@ -9,39 +9,39 @@
    "x": 46.7,
    "z": -126.7,
    "r": 58,
-   "h": 99.26
+   "h": 85.3
   },
   {
    "name": "The chapel",
    "x": -33.3,
    "z": -86.7,
    "r": 30,
-   "h": 72.32
+   "h": 58.29
   },
   {
    "name": "The fallen belfry",
    "x": 153.3,
    "z": -60,
    "r": 32,
-   "h": 112.81
+   "h": 99.77
   },
   {
    "name": "The lakeside houses",
    "x": -126.7,
    "z": -206.7,
    "r": 34,
-   "h": 23.52
+   "h": 9.71
   }
  ],
  "places": [
   {
    "name": "start (the witches, by the landing)",
-   "x": 277.3,
+   "x": 155.3,
    "z": -150,
-   "h": 4.87,
-   "aboveWater": 1.87,
-   "slope": 0.126,
-   "wallIn": 63.4,
+   "h": 37.57,
+   "aboveWater": 34.57,
+   "slope": 0.137,
+   "wallIn": 130,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -49,12 +49,12 @@
   },
   {
    "name": "landing (Noi's airship)",
-   "x": 277.3,
+   "x": 155.3,
    "z": -150,
-   "h": 4.87,
-   "aboveWater": 1.87,
-   "slope": 0.126,
-   "wallIn": 63.4,
+   "h": 37.57,
+   "aboveWater": 34.57,
+   "slope": 0.137,
+   "wallIn": 130,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -64,8 +64,8 @@
    "name": "great altar",
    "x": -16.9,
    "z": -82.3,
-   "h": 72.31,
-   "aboveWater": 55.43,
+   "h": 58.28,
+   "aboveWater": 60.01,
    "slope": 0.005,
    "wallIn": 178.3,
    "inHouse": false,
@@ -77,9 +77,9 @@
    "name": "the oldest oak",
    "x": -2.4,
    "z": -78.4,
-   "h": 72.72,
-   "aboveWater": 55.84,
-   "slope": 0.341,
+   "h": 58.69,
+   "aboveWater": 59.39,
+   "slope": 0.346,
    "wallIn": 188.2,
    "inHouse": false,
    "ok": true,
@@ -90,8 +90,8 @@
    "name": "the cut trunk (Rite of the Rings)",
    "x": -11.4,
    "z": -91.2,
-   "h": 72.33,
-   "aboveWater": 57.48,
+   "h": 58.3,
+   "aboveWater": 60.14,
    "slope": 0.006,
    "wallIn": 187.9,
    "inHouse": false,
@@ -101,12 +101,12 @@
   },
   {
    "name": "the town gate",
-   "x": 95.7,
-   "z": -136.7,
-   "h": 99.25,
-   "aboveWater": 92.75,
-   "slope": 0.019,
-   "wallIn": 158.2,
+   "x": 18,
+   "z": -167.6,
+   "h": 85.25,
+   "aboveWater": 78.25,
+   "slope": 0.011,
+   "wallIn": 215.7,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -114,12 +114,12 @@
   },
   {
    "name": "the hollow giant",
-   "x": -84.7,
-   "z": 19.3,
-   "h": 19.02,
-   "aboveWater": 2.45,
-   "slope": 0.457,
-   "wallIn": 78.3,
+   "x": -64.7,
+   "z": -0.7,
+   "h": 15.66,
+   "aboveWater": 16.36,
+   "slope": 0.346,
+   "wallIn": 100.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -127,12 +127,12 @@
   },
   {
    "name": "the fallen belfry (the Knell's spot, step 4)",
-   "x": 158.3,
-   "z": -60,
-   "h": 112.66,
-   "aboveWater": 105.12,
+   "x": 157.4,
+   "z": -57,
+   "h": 99.66,
+   "aboveWater": 96.66,
    "slope": 0.019,
-   "wallIn": 59.7,
+   "wallIn": 58.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -140,12 +140,12 @@
   },
   {
    "name": "the root arch (outside foot)",
-   "x": 109.9,
-   "z": -90.4,
-   "h": 102.58,
-   "aboveWater": 96.08,
-   "slope": 0.516,
-   "wallIn": 115.4,
+   "x": 112.7,
+   "z": -94.1,
+   "h": 88.56,
+   "aboveWater": 85.56,
+   "slope": 0.523,
+   "wallIn": 116,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -153,12 +153,12 @@
   },
   {
    "name": "the root arch (inside)",
-   "x": 122.2,
-   "z": -81.8,
-   "h": 111.86,
-   "aboveWater": 105.36,
-   "slope": 0.252,
-   "wallIn": 100.6,
+   "x": 124.2,
+   "z": -84.4,
+   "h": 98.7,
+   "aboveWater": 95.7,
+   "slope": 0.247,
+   "wallIn": 101.1,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -166,12 +166,12 @@
   },
   {
    "name": "root bridge end a",
-   "x": -88.7,
-   "z": 70.3,
-   "h": 16.1,
-   "aboveWater": 1.17,
-   "slope": 0.257,
-   "wallIn": 75,
+   "x": -84.7,
+   "z": 72.3,
+   "h": 1.8,
+   "aboveWater": 2.5,
+   "slope": 0.272,
+   "wallIn": 79.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -179,12 +179,12 @@
   },
   {
    "name": "root bridge end b",
-   "x": -88.7,
-   "z": 34.3,
-   "h": 17.79,
-   "aboveWater": 1.39,
-   "slope": 0.367,
-   "wallIn": 74.3,
+   "x": -84.7,
+   "z": 38.3,
+   "h": 0.93,
+   "aboveWater": 1.63,
+   "slope": 0.32,
+   "wallIn": 78.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -192,12 +192,12 @@
   },
   {
    "name": "Rootway tree 1",
-   "x": 309.3,
-   "z": -158,
-   "h": 4.85,
-   "aboveWater": 1.93,
-   "slope": 0.201,
-   "wallIn": 38.2,
+   "x": 99.3,
+   "z": -130,
+   "h": 85.3,
+   "aboveWater": 82.3,
+   "slope": 0.003,
+   "wallIn": 150.9,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -207,9 +207,9 @@
    "name": "Rootway tree 2",
    "x": -2.4,
    "z": -78.4,
-   "h": 72.72,
-   "aboveWater": 55.84,
-   "slope": 0.341,
+   "h": 58.69,
+   "aboveWater": 59.39,
+   "slope": 0.346,
    "wallIn": 188.2,
    "inHouse": false,
    "ok": true,
@@ -218,12 +218,12 @@
   },
   {
    "name": "Rootway tree 3",
-   "x": 94.8,
-   "z": -140.8,
-   "h": 99.22,
-   "aboveWater": 93.64,
-   "slope": 0.018,
-   "wallIn": 161.7,
+   "x": 14.6,
+   "z": -165.2,
+   "h": 85.33,
+   "aboveWater": 78.33,
+   "slope": 0.011,
+   "wallIn": 216.9,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -231,12 +231,12 @@
   },
   {
    "name": "Rootway tree 4",
-   "x": 183.2,
-   "z": -81.8,
-   "h": 111.35,
-   "aboveWater": 103.81,
-   "slope": 0.422,
-   "wallIn": 57.9,
+   "x": 185,
+   "z": -79.1,
+   "h": 99.45,
+   "aboveWater": 96.45,
+   "slope": 0.128,
+   "wallIn": 54.7,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -244,12 +244,12 @@
   },
   {
    "name": "Rootway tree 5",
-   "x": -84.7,
-   "z": 19.3,
-   "h": 19.02,
-   "aboveWater": 2.45,
-   "slope": 0.457,
-   "wallIn": 78.3,
+   "x": -64.7,
+   "z": -0.7,
+   "h": 15.66,
+   "aboveWater": 16.36,
+   "slope": 0.346,
+   "wallIn": 100.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -257,12 +257,12 @@
   },
   {
    "name": "Rootway tree 6",
-   "x": -80.7,
-   "z": -208.7,
-   "h": 24.39,
-   "aboveWater": 10.77,
-   "slope": 0.237,
-   "wallIn": 140.1,
+   "x": -92.7,
+   "z": -204.7,
+   "h": 9.67,
+   "aboveWater": 2.67,
+   "slope": 0.004,
+   "wallIn": 137.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -270,12 +270,12 @@
   },
   {
    "name": "camp altar 1 (heartwood-camp-1)",
-   "x": 267.3,
-   "z": -140.7,
-   "h": 4.15,
-   "aboveWater": 1.15,
+   "x": 139.3,
+   "z": -148.7,
+   "h": 39.67,
+   "aboveWater": 36.67,
    "slope": 0,
-   "wallIn": 70.3,
+   "wallIn": 137.6,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -283,12 +283,12 @@
   },
   {
    "name": "camp altar 2 (heartwood-camp-2)",
-   "x": 151.3,
-   "z": -176.7,
-   "h": 5.47,
-   "aboveWater": 1.26,
+   "x": -60.7,
+   "z": 311.3,
+   "h": 38.66,
+   "aboveWater": 39.36,
    "slope": 0,
-   "wallIn": 155.4,
+   "wallIn": 78.7,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -296,10 +296,23 @@
   },
   {
    "name": "camp altar 3 (heartwood-camp-3)",
+   "x": -144.7,
+   "z": -40.7,
+   "h": 10.83,
+   "aboveWater": 13.53,
+   "slope": 0,
+   "wallIn": 55.7,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "camp altar 4 (heartwood-camp-4)",
    "x": 87.3,
    "z": 103.3,
-   "h": 74.28,
-   "aboveWater": 59.38,
+   "h": 60.97,
+   "aboveWater": 61.67,
    "slope": 0,
    "wallIn": 53.6,
    "inHouse": false,
@@ -308,26 +321,13 @@
    "gentle": true
   },
   {
-   "name": "camp altar 4 (heartwood-camp-4)",
-   "x": 23.3,
-   "z": -236.7,
-   "h": 4.38,
-   "aboveWater": 1.34,
-   "slope": 0,
-   "wallIn": 147.8,
-   "inHouse": false,
-   "ok": true,
-   "walkable": true,
-   "gentle": true
-  },
-  {
    "name": "camp altar 5 (heartwood-camp-5)",
-   "x": 11.3,
-   "z": -44.7,
-   "h": 68.62,
-   "aboveWater": 53.72,
+   "x": -0.7,
+   "z": -264.7,
+   "h": 9.66,
+   "aboveWater": 4.46,
    "slope": 0,
-   "wallIn": 170.3,
+   "wallIn": 118.2,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -335,12 +335,12 @@
   },
   {
    "name": "camp altar 6 (heartwood-camp-6)",
-   "x": -88.7,
-   "z": 79.3,
-   "h": 16.22,
-   "aboveWater": 1.32,
+   "x": 7.3,
+   "z": -48.7,
+   "h": 55.46,
+   "aboveWater": 56.16,
    "slope": 0,
-   "wallIn": 76.8,
+   "wallIn": 175.7,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -348,12 +348,12 @@
   },
   {
    "name": "camp altar 7 (heartwood-camp-7)",
-   "x": 255.3,
-   "z": -312.7,
-   "h": 4.22,
-   "aboveWater": 1.22,
+   "x": -80.7,
+   "z": 83.3,
+   "h": 0.68,
+   "aboveWater": 1.38,
    "slope": 0,
-   "wallIn": 59.2,
+   "wallIn": 85.6,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -361,12 +361,12 @@
   },
   {
    "name": "beasts: herds 1",
-   "x": -163.7,
-   "z": -211.7,
-   "h": 23.88,
-   "aboveWater": 7.16,
-   "slope": 0.147,
-   "wallIn": 95.7,
+   "x": -157.7,
+   "z": -217.7,
+   "h": 9.75,
+   "aboveWater": 12.45,
+   "slope": 0.026,
+   "wallIn": 93.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -374,12 +374,12 @@
   },
   {
    "name": "beasts: herds 2",
-   "x": -91.7,
-   "z": 22.3,
-   "h": 19.35,
-   "aboveWater": 1.64,
-   "slope": 0.266,
-   "wallIn": 71.3,
+   "x": -97.7,
+   "z": 10.3,
+   "h": 8.23,
+   "aboveWater": 8.93,
+   "slope": 0.119,
+   "wallIn": 66.1,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -387,12 +387,12 @@
   },
   {
    "name": "beasts: herds 3",
-   "x": 52.3,
-   "z": -163.7,
-   "h": 99.33,
-   "aboveWater": 96.33,
-   "slope": 0.007,
-   "wallIn": 207.9,
+   "x": 4.3,
+   "z": -223.7,
+   "h": 28.54,
+   "aboveWater": 21.54,
+   "slope": 0.189,
+   "wallIn": 158.6,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -400,12 +400,12 @@
   },
   {
    "name": "beasts: herds 4",
-   "x": 196.3,
-   "z": -307.7,
-   "h": 4.22,
-   "aboveWater": 1.22,
-   "slope": 0.171,
-   "wallIn": 66.8,
+   "x": -61.7,
+   "z": -97.7,
+   "h": 58.25,
+   "aboveWater": 60.95,
+   "slope": 0.052,
+   "wallIn": 154.8,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -413,12 +413,12 @@
   },
   {
    "name": "beasts: owls 1",
-   "x": -64.2,
-   "z": 285.8,
-   "h": 27.87,
-   "aboveWater": 6.78,
-   "slope": 0.413,
-   "wallIn": 94.6,
+   "x": 80.8,
+   "z": 160.8,
+   "h": 63.08,
+   "aboveWater": 63.78,
+   "slope": 0.372,
+   "wallIn": 48.4,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -426,12 +426,12 @@
   },
   {
    "name": "beasts: owls 2",
-   "x": 85.8,
-   "z": 135.8,
-   "h": 75.25,
-   "aboveWater": 60.35,
-   "slope": 0.197,
-   "wallIn": 49.4,
+   "x": -114.2,
+   "z": 220.8,
+   "h": 8.31,
+   "aboveWater": 9.01,
+   "slope": 0.199,
+   "wallIn": 86,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -439,12 +439,12 @@
   },
   {
    "name": "beasts: owls 3",
-   "x": 105.8,
-   "z": -19.2,
-   "h": 95.17,
-   "aboveWater": 80.27,
-   "slope": 0.335,
-   "wallIn": 74.4,
+   "x": 65.8,
+   "z": 0.8,
+   "h": 62.57,
+   "aboveWater": 63.27,
+   "slope": 0.343,
+   "wallIn": 101.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -452,12 +452,12 @@
   },
   {
    "name": "beasts: owls 4",
-   "x": -159.2,
-   "z": 160.8,
-   "h": 38.83,
-   "aboveWater": 23.93,
-   "slope": 0.369,
-   "wallIn": 51.3,
+   "x": 145.8,
+   "z": -309.2,
+   "h": 38,
+   "aboveWater": 35,
+   "slope": 0.479,
+   "wallIn": 77,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -465,12 +465,12 @@
   },
   {
    "name": "beasts: owls 5",
-   "x": 25.8,
-   "z": -309.2,
-   "h": 6.75,
-   "aboveWater": 3.75,
-   "slope": 0.431,
-   "wallIn": 75.3,
+   "x": 285.8,
+   "z": -104.2,
+   "h": 103.43,
+   "aboveWater": 100.43,
+   "slope": 0.331,
+   "wallIn": 46.8,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -478,12 +478,12 @@
   },
   {
    "name": "beasts: owls 6",
-   "x": -59.2,
-   "z": -104.2,
-   "h": 72.27,
-   "aboveWater": 59.37,
-   "slope": 0.07,
-   "wallIn": 161.1,
+   "x": -279.2,
+   "z": -164.2,
+   "h": 25.95,
+   "aboveWater": 28.65,
+   "slope": 0.3,
+   "wallIn": 64.4,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -491,12 +491,12 @@
   },
   {
    "name": "beasts: owls 7",
-   "x": -89.2,
-   "z": -294.2,
-   "h": 42.95,
-   "aboveWater": 29.33,
-   "slope": 0.372,
-   "wallIn": 59.9,
+   "x": -169.2,
+   "z": 125.8,
+   "h": 28.42,
+   "aboveWater": 29.12,
+   "slope": 0.322,
+   "wallIn": 47.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -504,12 +504,12 @@
   },
   {
    "name": "beasts: owls 8",
-   "x": 5.8,
-   "z": -24.2,
-   "h": 59.08,
-   "aboveWater": 44.18,
-   "slope": 0.4,
-   "wallIn": 166.1,
+   "x": 45.8,
+   "z": -109.2,
+   "h": 85.29,
+   "aboveWater": 82.21,
+   "slope": 0.016,
+   "wallIn": 174.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -517,12 +517,12 @@
   },
   {
    "name": "beasts: badgers 1",
-   "x": 205.8,
-   "z": -314.2,
-   "h": 7.37,
-   "aboveWater": 4.37,
-   "slope": 0.388,
-   "wallIn": 59.4,
+   "x": -104.2,
+   "z": -214.2,
+   "h": 9.67,
+   "aboveWater": 2.67,
+   "slope": 0.005,
+   "wallIn": 123.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -530,12 +530,12 @@
   },
   {
    "name": "beasts: badgers 2",
-   "x": 80.8,
-   "z": -169.2,
-   "h": 99.24,
-   "aboveWater": 96.24,
-   "slope": 0.005,
-   "wallIn": 191.7,
+   "x": -114.2,
+   "z": -39.2,
+   "h": 23.06,
+   "aboveWater": 25.76,
+   "slope": 0.35,
+   "wallIn": 76.3,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -543,12 +543,12 @@
   },
   {
    "name": "beasts: badgers 3",
-   "x": -114.2,
-   "z": 15.8,
-   "h": 27.15,
-   "aboveWater": 6.99,
-   "slope": 0.394,
-   "wallIn": 49.1,
+   "x": 10.8,
+   "z": -229.2,
+   "h": 28.46,
+   "aboveWater": 22.71,
+   "slope": 0.17,
+   "wallIn": 154.7,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -556,12 +556,12 @@
   },
   {
    "name": "beasts: badgers 4",
-   "x": -139.2,
-   "z": -189.2,
-   "h": 23.49,
-   "aboveWater": 9.17,
-   "slope": 0.01,
-   "wallIn": 127.4,
+   "x": -54.2,
+   "z": -124.2,
+   "h": 57.77,
+   "aboveWater": 60.47,
+   "slope": 0.252,
+   "wallIn": 178.8,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -569,12 +569,12 @@
   },
   {
    "name": "beasts: badgers 5",
-   "x": -19.2,
-   "z": -234.2,
-   "h": 13.05,
-   "aboveWater": 4.03,
-   "slope": 0.437,
-   "wallIn": 140.5,
+   "x": -84.2,
+   "z": 75.8,
+   "h": 1.94,
+   "aboveWater": 2.64,
+   "slope": 0.265,
+   "wallIn": 80.4,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -582,12 +582,12 @@
   },
   {
    "name": "beasts: badgers 6",
-   "x": 25.8,
-   "z": -104.2,
-   "h": 99.27,
-   "aboveWater": 92.68,
-   "slope": 0.007,
-   "wallIn": 186.7,
+   "x": 10.8,
+   "z": 105.8,
+   "h": 16.5,
+   "aboveWater": 17.2,
+   "slope": 0.346,
+   "wallIn": 128.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -595,12 +595,12 @@
   },
   {
    "name": "beasts: boars 1",
-   "x": -64.2,
-   "z": 285.8,
-   "h": 27.87,
-   "aboveWater": 6.78,
-   "slope": 0.413,
-   "wallIn": 94.6,
+   "x": 145.8,
+   "z": -309.2,
+   "h": 38,
+   "aboveWater": 35,
+   "slope": 0.479,
+   "wallIn": 77,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -608,37 +608,11 @@
   },
   {
    "name": "beasts: boars 2",
-   "x": 85.8,
-   "z": 135.8,
-   "h": 75.25,
-   "aboveWater": 60.35,
-   "slope": 0.197,
-   "wallIn": 49.4,
-   "inHouse": false,
-   "ok": true,
-   "walkable": true,
-   "gentle": true
-  },
-  {
-   "name": "beasts: boars 3",
-   "x": -159.2,
-   "z": 165.8,
-   "h": 39.41,
-   "aboveWater": 24.51,
-   "slope": 0.333,
-   "wallIn": 49.9,
-   "inHouse": false,
-   "ok": true,
-   "walkable": true,
-   "gentle": true
-  },
-  {
-   "name": "beasts: boars 4",
-   "x": 125.8,
-   "z": -4.2,
-   "h": 98.97,
-   "aboveWater": 84.07,
-   "slope": 0.316,
+   "x": 120.8,
+   "z": 5.8,
+   "h": 82.99,
+   "aboveWater": 83.69,
+   "slope": 0.361,
    "wallIn": 49.8,
    "inHouse": false,
    "ok": true,
@@ -646,13 +620,39 @@
    "gentle": true
   },
   {
+   "name": "beasts: boars 3",
+   "x": -114.2,
+   "z": 220.8,
+   "h": 8.31,
+   "aboveWater": 9.01,
+   "slope": 0.199,
+   "wallIn": 86,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: boars 4",
+   "x": 285.8,
+   "z": -104.2,
+   "h": 103.43,
+   "aboveWater": 100.43,
+   "slope": 0.331,
+   "wallIn": 46.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
    "name": "beasts: boars 5",
-   "x": -134.2,
-   "z": -84.2,
-   "h": 27.99,
-   "aboveWater": 15.09,
-   "slope": 0.155,
-   "wallIn": 94.5,
+   "x": -279.2,
+   "z": -164.2,
+   "h": 25.95,
+   "aboveWater": 28.65,
+   "slope": 0.3,
+   "wallIn": 64.4,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -660,12 +660,12 @@
   },
   {
    "name": "beasts: sapwights 1",
-   "x": -79.2,
-   "z": -294.2,
-   "h": 40.49,
-   "aboveWater": 26.87,
-   "slope": 0.465,
-   "wallIn": 63.4,
+   "x": -279.2,
+   "z": -164.2,
+   "h": 25.95,
+   "aboveWater": 28.65,
+   "slope": 0.3,
+   "wallIn": 64.4,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -673,12 +673,12 @@
   },
   {
    "name": "beasts: sapwights 2",
-   "x": -64.2,
-   "z": 285.8,
-   "h": 27.87,
-   "aboveWater": 6.78,
-   "slope": 0.413,
-   "wallIn": 94.6,
+   "x": -114.2,
+   "z": 220.8,
+   "h": 8.31,
+   "aboveWater": 9.01,
+   "slope": 0.199,
+   "wallIn": 86,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -686,24 +686,11 @@
   },
   {
    "name": "beasts: sapwights 3",
-   "x": 135.8,
-   "z": -309.2,
-   "h": 7.75,
-   "aboveWater": 4.75,
-   "slope": 0.368,
-   "wallIn": 76.8,
-   "inHouse": false,
-   "ok": true,
-   "walkable": true,
-   "gentle": true
-  },
-  {
-   "name": "beasts: sapwights 4",
-   "x": 125.8,
-   "z": 0.8,
-   "h": 98.09,
-   "aboveWater": 83.19,
-   "slope": 0.288,
+   "x": 85.8,
+   "z": 145.8,
+   "h": 63.16,
+   "aboveWater": 63.86,
+   "slope": 0.334,
    "wallIn": 47.6,
    "inHouse": false,
    "ok": true,
@@ -711,13 +698,26 @@
    "gentle": true
   },
   {
+   "name": "beasts: sapwights 4",
+   "x": -84.2,
+   "z": -189.2,
+   "h": 12.76,
+   "aboveWater": 5.76,
+   "slope": 0.384,
+   "wallIn": 155.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
    "name": "beasts: calm 1",
-   "x": 301.1,
-   "z": -163.7,
-   "h": 3.93,
-   "aboveWater": 0.99,
-   "slope": 0.114,
-   "wallIn": 48.1,
+   "x": 162.8,
+   "z": -184.7,
+   "h": 5.99,
+   "aboveWater": 2.99,
+   "slope": 0.009,
+   "wallIn": 157.5,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -725,12 +725,38 @@
   },
   {
    "name": "beasts: calm 2",
-   "x": 241.1,
-   "z": -131.7,
-   "h": 4.29,
-   "aboveWater": 1.29,
-   "slope": 0.242,
-   "wallIn": 81.4,
+   "x": 94.8,
+   "z": -152.7,
+   "h": 85.26,
+   "aboveWater": 82.26,
+   "slope": 0.015,
+   "wallIn": 170.2,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: calm 3",
+   "x": 98.8,
+   "z": -140.7,
+   "h": 85.22,
+   "aboveWater": 82.22,
+   "slope": 0.008,
+   "wallIn": 158.8,
+   "inHouse": false,
+   "ok": true,
+   "walkable": true,
+   "gentle": true
+  },
+  {
+   "name": "beasts: calm 4",
+   "x": 102.8,
+   "z": -132.7,
+   "h": 85.3,
+   "aboveWater": 82.3,
+   "slope": 0.015,
+   "wallIn": 150.4,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -738,12 +764,12 @@
   },
   {
    "name": "beasts: the old grey badger",
-   "x": 44.7,
+   "x": 48.7,
    "z": -96.7,
-   "h": 99.29,
-   "aboveWater": 92.79,
-   "slope": 0.015,
-   "wallIn": 167.2,
+   "h": 85.29,
+   "aboveWater": 83.07,
+   "slope": 0.009,
+   "wallIn": 164.1,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -751,12 +777,12 @@
   },
   {
    "name": "beasts: the Elder Hart (inside the ring)",
-   "x": 138.5,
-   "z": -72,
-   "h": 112.64,
-   "aboveWater": 104.86,
-   "slope": 0.012,
-   "wallIn": 82.2,
+   "x": 139.1,
+   "z": -72.1,
+   "h": 99.6,
+   "aboveWater": 96.6,
+   "slope": 0.005,
+   "wallIn": 81.8,
    "inHouse": false,
    "ok": true,
    "walkable": true,
@@ -780,46 +806,48 @@
  ],
  "fails": [],
  "lesserCount": 7,
- "landPool": 108,
+ "landPool": 70,
  "beasts": {
   "herds": 4,
   "owls": 8,
   "badgers": 6,
   "boars": 5,
   "sapwights": 4,
-  "calm": 2
+  "calm": 4
  },
  "walk": {
-  "cells": 16644,
-  "reached": 16644,
+  "cells": 16805,
+  "reached": 16805,
   "share": 1,
   "gentle": {
-   "cells": 14484,
-   "reached": 14453,
-   "share": 0.998
+   "cells": 14506,
+   "reached": 14234,
+   "share": 0.981
   }
  },
  "ok": true,
  "ruins": {
   "houses": 13,
-  "walls": 18
+  "walls": 21
  },
- "wall": {},
+ "wall": {
+  "tris": 14108042
+ },
  "knell": {
-  "x": 158.32995563261176,
-  "z": -59.97893647906642,
-  "yaw": -1.5750090434421031,
+  "x": 157.35963402983884,
+  "z": -57.03992405746661,
+  "yaw": -2.2043533389265786,
   "note": "the Knell, the great beastie, in the fallen belfry's clearing (step 4)"
  },
  "S": {
   "landing": {
-   "x": 277.33,
+   "x": 155.33,
    "z": -150,
-   "s": -7.85,
-   "yaw": 2.46,
+   "s": -7.42,
+   "yaw": 0.55,
    "out": {
-    "x": 0.78,
-    "z": 0.63
+    "x": -0.85,
+    "z": 0.53
    }
   },
   "great": {
@@ -838,22 +866,22 @@
    "z": -78.39
   },
   "gate": {
-   "x": 95.66,
-   "z": -136.67,
-   "yaw": 1.77,
+   "x": 18.01,
+   "z": -167.64,
+   "yaw": 3.75,
    "out": {
-    "x": 0.98,
-    "z": -0.2
+    "x": -0.57,
+    "z": -0.82
    },
    "trunk": {
-    "x": 94.82,
-    "z": -140.79
+    "x": 14.57,
+    "z": -165.24
    }
   },
   "hollow": {
-   "x": -84.67,
-   "z": 19.33,
-   "s": -2.2
+   "x": -64.67,
+   "z": -0.67,
+   "s": 0.51
   },
   "ring": {
    "x": 153.33,
@@ -861,29 +889,29 @@
    "r": 46
   },
   "arch": {
-   "a": 3.75,
-   "x": 115.65,
-   "z": -86.38,
+   "a": 3.84,
+   "x": 118.09,
+   "z": -89.57,
    "foot": {
-    "x": 109.91,
-    "z": -90.4
+    "x": 112.73,
+    "z": -94.07
    },
    "inner": {
-    "x": 122.2,
-    "z": -81.8
+    "x": 124.22,
+    "z": -84.43
    },
-   "yaw": -2.18
+   "yaw": -2.27
   },
   "trees": [
    {
     "id": "lake",
     "name": "the green lake, by the landing",
-    "x": 309.33,
-    "z": -158,
+    "x": 99.33,
+    "z": -130,
     "r": 3.4,
     "exit": {
-     "x": 303.51,
-     "z": -156.54
+     "x": 104.98,
+     "z": -132.01
     }
    },
    {
@@ -901,48 +929,48 @@
    {
     "id": "gate",
     "name": "the town gate",
-    "x": 94.82,
-    "z": -140.79,
+    "x": 14.57,
+    "z": -165.24,
     "r": 4.8,
     "big": true,
     "exit": {
-     "x": 87.72,
-     "z": -138.7
+     "x": 19.3,
+     "z": -159.55
     }
    },
    {
     "id": "belfry",
     "name": "the belfry's clearing",
-    "x": 183.21,
-    "z": -81.82,
+    "x": 185,
+    "z": -79.13,
     "r": 3.4,
     "inRing": true,
     "exit": {
-     "x": 178.7,
-     "z": -77.86
+     "x": 180.31,
+     "z": -75.39
     }
    },
    {
     "id": "hollow",
     "name": "the hollow giant",
-    "x": -84.67,
-    "z": 19.33,
+    "x": -64.67,
+    "z": -0.67,
     "r": 8,
     "big": true,
     "exit": {
-     "x": -74.07,
-     "z": 19.33
+     "x": -54.07,
+     "z": -0.67
     }
    },
    {
     "id": "lakeside",
     "name": "the lakeside houses",
-    "x": -80.67,
-    "z": -208.67,
+    "x": -92.67,
+    "z": -204.67,
     "r": 3.4,
     "exit": {
-     "x": -86.66,
-     "z": -208.41
+     "x": -98.66,
+     "z": -205.02
     }
    }
   ],
@@ -950,245 +978,255 @@
    {
     "id": "heartwood-camp-1",
     "kind": "lesser",
-    "x": 267.33,
-    "z": -140.67,
-    "rot": -1.37,
-    "y": 4.15
+    "x": 139.33,
+    "z": -148.67,
+    "rot": -1.17,
+    "y": 39.67
    },
    {
     "id": "heartwood-camp-2",
     "kind": "lesser",
-    "x": 151.33,
-    "z": -176.67,
-    "rot": -1.06,
-    "y": 5.47
+    "x": -60.67,
+    "z": 311.33,
+    "rot": 3.03,
+    "y": 38.66
    },
    {
     "id": "heartwood-camp-3",
     "kind": "lesser",
-    "x": 87.33,
-    "z": 103.33,
-    "rot": -2.63,
-    "y": 74.28
+    "x": -144.67,
+    "z": -40.67,
+    "rot": 1.89,
+    "y": 10.83
    },
    {
     "id": "heartwood-camp-4",
     "kind": "lesser",
-    "x": 23.33,
-    "z": -236.67,
-    "rot": -0.25,
-    "y": 4.38
+    "x": 87.33,
+    "z": 103.33,
+    "rot": -2.63,
+    "y": 60.97
    },
    {
     "id": "heartwood-camp-5",
     "kind": "lesser",
-    "x": 11.33,
-    "z": -44.67,
-    "rot": -2.5,
-    "y": 68.62
+    "x": -0.67,
+    "z": -264.67,
+    "rot": -0.09,
+    "y": 9.66
    },
    {
     "id": "heartwood-camp-6",
     "kind": "lesser",
-    "x": -88.67,
-    "z": 79.33,
-    "rot": 2.72,
-    "y": 16.22
+    "x": 7.33,
+    "z": -48.67,
+    "rot": -2.52,
+    "y": 55.46
    },
    {
     "id": "heartwood-camp-7",
     "kind": "lesser",
-    "x": 255.33,
-    "z": -312.67,
-    "rot": -0.87,
-    "y": 4.22
+    "x": -80.67,
+    "z": 83.33,
+    "rot": 2.77,
+    "y": 0.68
    }
   ],
   "bridge": {
-   "s": -9.99,
+   "s": -9.07,
    "a": {
-    "x": -88.67,
-    "z": 70.33
+    "x": -84.67,
+    "z": 72.33
    },
    "b": {
-    "x": -88.67,
-    "z": 34.33
+    "x": -84.67,
+    "z": 38.33
    },
-   "wl": 15.31,
+   "wl": -0.7,
    "mid": {
-    "x": -88.67,
-    "z": 52.33
+    "x": -84.67,
+    "z": 55.33
    }
   },
   "knell": {
-   "x": 158.33,
-   "z": -59.98,
-   "yaw": -1.58,
+   "x": 157.36,
+   "z": -57.04,
+   "yaw": -2.2,
    "note": "the Knell, the great beastie, in the fallen belfry's clearing (step 4)"
   },
   "hart": {
-   "x": 138.46,
-   "z": -71.98
+   "x": 139.13,
+   "z": -72.1
   },
   "herds": [
    {
-    "x": -163.67,
-    "z": -211.67,
+    "x": -157.67,
+    "z": -217.67,
     "s": 1
    },
    {
-    "x": -91.67,
-    "z": 22.33,
+    "x": -97.67,
+    "z": 10.33,
     "s": 1
    },
    {
-    "x": 52.33,
-    "z": -163.67,
+    "x": 4.33,
+    "z": -223.67,
     "s": 1
    },
    {
-    "x": 196.33,
-    "z": -307.67,
+    "x": -61.67,
+    "z": -97.67,
     "s": 1
    }
   ],
   "owls": [
    {
-    "x": -64.17,
-    "z": 285.83,
-    "s": 1
-   },
-   {
-    "x": 85.83,
-    "z": 135.83,
-    "s": 1
-   },
-   {
-    "x": 105.83,
-    "z": -19.17,
-    "s": 1
-   },
-   {
-    "x": -159.17,
+    "x": 80.83,
     "z": 160.83,
     "s": 1
    },
    {
-    "x": 25.83,
+    "x": -114.17,
+    "z": 220.83,
+    "s": 1
+   },
+   {
+    "x": 65.83,
+    "z": 0.83,
+    "s": 1
+   },
+   {
+    "x": 145.83,
     "z": -309.17,
     "s": 1
    },
    {
-    "x": -59.17,
+    "x": 285.83,
     "z": -104.17,
     "s": 1
    },
    {
-    "x": -89.17,
-    "z": -294.17,
+    "x": -279.17,
+    "z": -164.17,
     "s": 1
    },
    {
-    "x": 5.83,
-    "z": -24.17,
+    "x": -169.17,
+    "z": 125.83,
+    "s": 1
+   },
+   {
+    "x": 45.83,
+    "z": -109.17,
     "s": 1
    }
   ],
   "badgers": [
    {
-    "x": 205.83,
-    "z": -314.17,
-    "s": 1
-   },
-   {
-    "x": 80.83,
-    "z": -169.17,
+    "x": -104.17,
+    "z": -214.17,
     "s": 1
    },
    {
     "x": -114.17,
-    "z": 15.83,
+    "z": -39.17,
     "s": 1
    },
    {
-    "x": -139.17,
-    "z": -189.17,
+    "x": 10.83,
+    "z": -229.17,
     "s": 1
    },
    {
-    "x": -19.17,
-    "z": -234.17,
+    "x": -54.17,
+    "z": -124.17,
     "s": 1
    },
    {
-    "x": 25.83,
-    "z": -104.17,
+    "x": -84.17,
+    "z": 75.83,
+    "s": 1
+   },
+   {
+    "x": 10.83,
+    "z": 105.83,
     "s": 1
    }
   ],
   "boars": [
    {
-    "x": -64.17,
-    "z": 285.83,
+    "x": 145.83,
+    "z": -309.17,
     "s": 1
    },
    {
-    "x": 85.83,
-    "z": 135.83,
+    "x": 120.83,
+    "z": 5.83,
     "s": 1
    },
    {
-    "x": -159.17,
-    "z": 165.83,
+    "x": -114.17,
+    "z": 220.83,
     "s": 1
    },
    {
-    "x": 125.83,
-    "z": -4.17,
+    "x": 285.83,
+    "z": -104.17,
     "s": 1
    },
    {
-    "x": -134.17,
-    "z": -84.17,
+    "x": -279.17,
+    "z": -164.17,
     "s": 1
    }
   ],
   "sapwights": [
    {
-    "x": -79.17,
-    "z": -294.17,
+    "x": -279.17,
+    "z": -164.17,
     "s": 1
    },
    {
-    "x": -64.17,
-    "z": 285.83,
+    "x": -114.17,
+    "z": 220.83,
     "s": 1
    },
    {
-    "x": 135.83,
-    "z": -309.17,
+    "x": 85.83,
+    "z": 145.83,
     "s": 1
    },
    {
-    "x": 125.83,
-    "z": 0.83,
+    "x": -84.17,
+    "z": -189.17,
     "s": 1
    }
   ],
   "oldBadger": {
-   "x": 44.67,
+   "x": 48.67,
    "z": -96.67,
    "s": -0.07
   },
   "calm": [
    {
-    "x": 301.12,
-    "z": -163.73,
+    "x": 162.83,
+    "z": -184.73,
     "s": 1
    },
    {
-    "x": 241.12,
-    "z": -131.73,
+    "x": 94.83,
+    "z": -152.73,
+    "s": 1
+   },
+   {
+    "x": 98.83,
+    "z": -140.73,
+    "s": 1
+   },
+   {
+    "x": 102.83,
+    "z": -132.73,
     "s": 1
    }
   ]

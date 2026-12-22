@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:53:29.476Z",
+ "when": "2026-12-22T01:07:16.400Z",
  "pass": 43,
  "of": 43,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 49
+    "ms": 37
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 6184.970376
+     "at": 8984.999309
     },
     {
      "closed": false,
-     "at": 6243.05926
+     "at": 9031.253038
     },
     {
      "closed": true,
-     "at": 6378.665118
+     "at": 9205.951445
     },
     {
      "closed": false,
-     "at": 6383.632448
+     "at": 9212.213174
     }
    ]
   },
@@ -99,7 +99,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1091,
+    "frames": 1092,
     "taps": 7
    }
   },
@@ -234,7 +234,7 @@
      "x": -776.1474455408752,
      "z": -867.204885205254
     },
-    "yaw": 5.004053967580216,
+    "yaw": 2.734725042690332,
     "move": "still",
     "down": false,
     "field": -16018,
@@ -248,7 +248,7 @@
        "generator": "Object3D.toJSON"
       },
       "object": {
-       "uuid": "056b9a38-a374-47a1-8841-885dceca0f9b",
+       "uuid": "603e8b6a-a937-4ed0-b7d5-a6016b631d67",
        "type": "Group",
        "name": "",
        "castShadow": false,
@@ -284,7 +284,7 @@
        ],
        "children": [
         {
-         "uuid": "808ac886-ad1f-49ca-956c-4967900620e5",
+         "uuid": "5696f24d-259f-41b8-8c43-a0730481de49",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -320,7 +320,7 @@
          ],
          "children": [
           {
-           "uuid": "61658232-d562-47bc-96ae-c58580f1a9f9",
+           "uuid": "1cce5534-c9d5-4698-b2c0-409558f9b5a1",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -356,7 +356,7 @@
            ]
           },
           {
-           "uuid": "60371ecc-ad2f-4ee3-81f8-636e77022bb1",
+           "uuid": "cf65f3dc-08a5-4df9-a131-87955cf28242",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -392,7 +392,7 @@
            ]
           },
           {
-           "uuid": "a2cd1d0e-6572-448c-9bb6-13cce38efb31",
+           "uuid": "6cae7de1-6213-4a12-9b60-e7bd4469f80d",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -428,7 +428,7 @@
            ]
           },
           {
-           "uuid": "e9f42c89-7330-4d81-9caa-2d26abefc472",
+           "uuid": "c4c0afd2-f5a5-4325-81b5-c477abd3a487",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -475,7 +475,7 @@
        "generator": "Object3D.toJSON"
       },
       "object": {
-       "uuid": "808ac886-ad1f-49ca-956c-4967900620e5",
+       "uuid": "5696f24d-259f-41b8-8c43-a0730481de49",
        "type": "Group",
        "name": "",
        "castShadow": false,
@@ -511,7 +511,7 @@
        ],
        "children": [
         {
-         "uuid": "61658232-d562-47bc-96ae-c58580f1a9f9",
+         "uuid": "1cce5534-c9d5-4698-b2c0-409558f9b5a1",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -547,7 +547,7 @@
          ]
         },
         {
-         "uuid": "60371ecc-ad2f-4ee3-81f8-636e77022bb1",
+         "uuid": "cf65f3dc-08a5-4df9-a131-87955cf28242",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -583,7 +583,7 @@
          ]
         },
         {
-         "uuid": "a2cd1d0e-6572-448c-9bb6-13cce38efb31",
+         "uuid": "6cae7de1-6213-4a12-9b60-e7bd4469f80d",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -619,7 +619,7 @@
          ]
         },
         {
-         "uuid": "e9f42c89-7330-4d81-9caa-2d26abefc472",
+         "uuid": "c4c0afd2-f5a5-4325-81b5-c477abd3a487",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -671,7 +671,7 @@
       "generator": "Object3D.toJSON"
      },
      "object": {
-      "uuid": "7399e5ee-1026-4f94-b117-0a83ec772ce1",
+      "uuid": "fd2bdb0e-03fc-4e8b-ba7b-c038b79292ef",
       "type": "Group",
       "name": "",
       "castShadow": false,
@@ -707,7 +707,7 @@
       ],
       "children": [
        {
-        "uuid": "056b9a38-a374-47a1-8841-885dceca0f9b",
+        "uuid": "603e8b6a-a937-4ed0-b7d5-a6016b631d67",
         "type": "Group",
         "name": "",
         "castShadow": false,
@@ -743,7 +743,7 @@
         ],
         "children": [
          {
-          "uuid": "808ac886-ad1f-49ca-956c-4967900620e5",
+          "uuid": "5696f24d-259f-41b8-8c43-a0730481de49",
           "type": "Group",
           "name": "",
           "castShadow": false,
@@ -779,7 +779,7 @@
           ],
           "children": [
            {
-            "uuid": "61658232-d562-47bc-96ae-c58580f1a9f9",
+            "uuid": "1cce5534-c9d5-4698-b2c0-409558f9b5a1",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -815,7 +815,7 @@
             ]
            },
            {
-            "uuid": "60371ecc-ad2f-4ee3-81f8-636e77022bb1",
+            "uuid": "cf65f3dc-08a5-4df9-a131-87955cf28242",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -851,7 +851,7 @@
             ]
            },
            {
-            "uuid": "a2cd1d0e-6572-448c-9bb6-13cce38efb31",
+            "uuid": "6cae7de1-6213-4a12-9b60-e7bd4469f80d",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -887,7 +887,7 @@
             ]
            },
            {
-            "uuid": "e9f42c89-7330-4d81-9caa-2d26abefc472",
+            "uuid": "c4c0afd2-f5a5-4325-81b5-c477abd3a487",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -953,13 +953,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.71,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.72,
+      "gauge": 0.61,
       "down": false
      }
     ],
@@ -1057,7 +1057,7 @@
      "ground": 0,
      "tried": 612,
      "good": 612,
-     "ms": 16
+     "ms": 12
     }
    }
   },
@@ -1366,7 +1366,7 @@
      "ground": 0,
      "tried": 612,
      "good": 612,
-     "ms": 40
+     "ms": 27
     }
    }
   },
@@ -1471,13 +1471,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.66,
+      "gauge": 0.75,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.71,
+      "gauge": 0.79,
       "down": false
      }
     ],
@@ -1741,7 +1741,7 @@
    "got": {
     "result": "won",
     "secondWind": 0,
-    "luck": 2
+    "luck": 0
    }
   },
   {

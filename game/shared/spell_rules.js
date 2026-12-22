@@ -21,6 +21,11 @@ export function stepOf(R, st, who, id) {
 }
 export const formOf = (R, st, who, id) => { const n = stepOf(R, st, who, id); return n ? R.D.spells.spells[id].forms[n - 1] : null; };
 export function bladeStep(R, st, who) { let n = 1; R.D.spells.blade[who].forEach((f, i) => { if (f.by && can(R, st, who, f.by)) n = i + 1; }); return n; }
+// what a visit has given for good (spells.json gifts; altar_rules.js keeps them): how much more every spell does, and how much
+// more curse a gate boss has (both 1 while nothing is held)
+const held = (D, st) => Object.entries((st && st.gifts) || {}).filter(([k, v]) => v && D.spells && D.spells.gifts && D.spells.gifts[k]).map(([k]) => D.spells.gifts[k]);
+export const giftSpells = (D, st) => held(D, st).reduce((a, g) => a * (g.spells || 1), 1);
+export const giftBoss = (D, st) => held(D, st).reduce((a, g) => a * (g.boss || 1), 1);
 export const bladeX = (R, st, who) => R.D.spells.blade[who][bladeStep(R, st, who) - 1].x;
 // her spells for a fight, in the table's order; her great rituals are added by the fight itself where there is a great
 // beastie; 'field': the travel spells that do something in this land's fights (Ember-in-Hand, Sandglass), if she has them
@@ -49,7 +54,7 @@ export function growSpells(Core) {
   return class FightCore extends Core {
     constructor(o) {
       super(o);
-      this.S = this.D.spells; this.casts = {};            // (how often each has been cast in this fight: the first time is shown longer)
+      this.S = this.D.spells; this.gift = giftSpells(this.D, this.st); this.casts = {};            // (how often each has been cast in this fight: the first time is shown longer)
       this.moon = null;                                   // Harvest Moon: { left, x } of Kore's blows
       this.envoiUsed = false;
       for (const h of this.heroes) { h.greatWait = h.greatWait || 0; h.draws = 0; }
@@ -73,7 +78,7 @@ export function growSpells(Core) {
       const b = out.find(c => c.id === 'blade'); if (b && who) { b.step = bladeStep(this.R, this.st, who); b.of = this.S.blade[who].length; }
       return out;
     }
-    powerOf(id, who) { const a = this.D.abilities[id], S = this.S.spells[id], f = S ? S.forms[Math.max(0, this.step(who || S.who, id) - 1)] : null; return a ? Math.round((a.power || 0) * (a.count || 1) * (f && f.x ? f.x : 1)) : 0; }
+    powerOf(id, who) { const a = this.D.abilities[id], S = this.S.spells[id], f = S ? S.forms[Math.max(0, this.step(who || S.who, id) - 1)] : null; return a ? Math.round((a.power || 0) * (a.count || 1) * (f && f.x ? f.x : 1) * this.gift) : 0; }
     needsFoe(id) { const a = this.D.abilities[id]; return id === 'blade' || !!(a && (a.kind === 'spell' || a.kind === 'great')); }
     // how long it is on screen and when it lands ([length, moment]): longer the first time in a fight
     showOf(id, form) { const w = (form && form.show) || this.S.spells[id].show, first = !this.casts[id]; this.casts[id] = (this.casts[id] || 0) + 1; const [len, at] = first ? w.first : w.again; return { len, at, first, gap: (this.S.spells[id].show || {}).gap || 0.1 }; }
@@ -86,7 +91,7 @@ export function growSpells(Core) {
       const at = f.all ? this.live() : [foe], share = f.all && !great && at.length > 1 ? this.S.split : 1, fx = [], dmgs = [];
       const hold = (f.hold || 0) * (this.boss || this.kind === 'wraith' ? this.S.bossHold : 1);
       for (const u of at) {
-        const r = this.hitOf(h.kind, id, this.ruleOf(u)), total = (r && r.ok ? r.damage : this.F.base.spell * (a.count || 1)) * (f.x || 1) * share; dmgs.push(Math.round(total));
+        const r = this.hitOf(h.kind, id, this.ruleOf(u)), total = (r && r.ok ? r.damage : this.F.base.spell * (a.count || 1)) * (f.x || 1) * this.gift * share; dmgs.push(Math.round(total));
         for (let k = 0; k < n; k++) fx.push({ at: W.at + k * W.gap, fn: () => { if (u.hp > 0) this.hurtFoe(u, total / n, h, great ? 'great' : 'spell', id); } });
         fx.push({ at: W.at + (n - 1) * W.gap + 0.04, fn: () => {
           if (u.hp <= 0) return;
@@ -113,9 +118,9 @@ export function growSpells(Core) {
       const step = this.step(h.kind, id) || 1, f = S.forms[step - 1], W = this.showOf(id, f), fx = [];
       const add = (at, fn) => fx.push({ at, fn });
       if (id === 'lunarMend') add(W.at, () => this.mendBoth(h, f, step, W, fx));
-      else if (id === 'brambleCradle') add(W.at, () => { this.thorns = { k: f.back, soft: f.soft || 1, turns: S.turns ?? this.F.thornsTurns, step }; this.ev('cradle', { who: h.kind, step, k: f.back, soft: f.soft || null }); });
+      else if (id === 'brambleCradle') add(W.at, () => { this.thorns = { k: f.back * this.gift, soft: f.soft || 1, turns: S.turns ?? this.F.thornsTurns, step }; this.ev('cradle', { who: h.kind, step, k: f.back, soft: f.soft || null }); });
       else if (id === 'mirage') add(W.at, () => {
-        h.dodge = f.miss; h.draws = 1; let got = 0; if (f.mends) { const was = h.light; h.light = Math.min(100, h.light + f.mends); got = +(h.light - was).toFixed(1); }
+        h.dodge = f.miss; h.draws = 1; let got = 0; if (f.mends) { const was = h.light; h.light = Math.min(100, h.light + f.mends * this.gift); got = +(h.light - was).toFixed(1); }
         this.ev('mirage', { who: h.kind, step, n: f.miss, got });
       });
       else if (id === 'harvestMoon') add(W.at, () => { this.moon = { left: f.moves, x: f.x }; this.ev('harvestMoon', { who: h.kind, moves: f.moves, x: f.x }); });
@@ -128,7 +133,7 @@ export function growSpells(Core) {
     // a heal for both; from its third form a fallen witch gets up; Green Hands makes it more; Echo sends half again, a moment later
     mendBoth(h, f, step, W, fx) {
       let up = 0; try { up = this.R.stats(this.st, h.kind).healing || 0; } catch (_) { }
-      const amt = f.heal * (1 + up / 100), fallen = f.raise ? this.heroes.filter(u => u.down) : [];
+      const amt = f.heal * this.gift * (1 + up / 100), fallen = f.raise ? this.heroes.filter(u => u.down) : [];
       const give = k => this.heroes.map(u => { if (u.down || fallen.includes(u)) return 0; let mx = 100; try { mx = this.R.stats(this.st, u.kind).light; } catch (_) { } const was = u.light; u.light = Math.min(100, u.light + amt * k / mx * 100); return +(u.light - was).toFixed(1); });
       const got = give(1);
       for (const u of fallen) { u.down = false; u.light = Math.max(u.light, f.raise); u.gauge = 0; }

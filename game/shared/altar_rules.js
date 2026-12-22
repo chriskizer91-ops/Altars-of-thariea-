@@ -41,7 +41,7 @@ export const allows = L => ({ pieces: L + L_().piecesPlus, candles: L * (L_().ca
 // ---------------------------------------------------------------- the game's state
 export function newGame() {
   const st = R.newGame();
-  st.level = L_().startLevel ?? 1; st.altars = []; st.great = {};
+  st.level = L_().startLevel ?? 1; st.altars = []; st.great = {}; st.gifts = {};
   st.plan = { pieces: [], candles: [] };     // candles: [{ spot, item }]
   fillCandles(st);
   return st;
@@ -144,12 +144,13 @@ export function lightGreat(st, id, done = {}) {
 }
 
 // ---------------------------------------------------------------- saving (Eleven Altars' save/load, plus this game's own parts)
-export function save(st) { return { ...R.save(st), held: { ...(st.held || {}) }, plan: JSON.parse(JSON.stringify(st.plan)), great: { ...(st.great || {}) }, rites: [...(st.rites || [])], spells: 13 }; }      // (spells: 13: this save knows the spells that grow)
+export function save(st) { return { ...R.save(st), held: { ...(st.held || {}) }, plan: JSON.parse(JSON.stringify(st.plan)), great: { ...(st.great || {}) }, rites: [...(st.rites || [])], gifts: { ...(st.gifts || {}) }, spells: 13 }; }      // (spells: 13: this save knows the spells that grow)
 export function load(obj) {
   obj = SR.moveSpells(obj, D);      // (an older save's spells, as they are now)
   const r = R.load(obj), st = r.st;
   st.held = {}; for (const [id, n] of Object.entries((obj && obj.held) || {})) if (D.items[id]) st.held[id] = n;
   st.great = { ...((obj && obj.great) || {}) };
+  st.gifts = {}; for (const [k, v] of Object.entries((obj && obj.gifts) || {})) if (v === true || v === 1) st.gifts[k] = true;      // (what a visit gave for good: the Honeysuckle tower's; a save from before has none)
   st.rites = ((obj && obj.rites) || []).filter(r => typeof r === 'string');      // stage B (a stage A save has none)
   st.plan = obj && obj.plan ? { pieces: (obj.plan.pieces || []).filter(id => D.items[id]), candles: (obj.plan.candles || []).filter(c => D.items[c.item]) } : planOf(st.altars[0]);
   st.altars = st.altars.slice(0, 1);

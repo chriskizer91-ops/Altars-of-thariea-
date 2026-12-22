@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:57:50.653Z",
+ "when": "2026-12-22T01:07:29.314Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 25
+    "ms": 40
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 4067.308271
+     "at": 5161.924565
     },
     {
      "closed": false,
-     "at": 4099.586002
+     "at": 5210.164008
     },
     {
      "closed": true,
-     "at": 4250.537923
+     "at": 5345.836812
     },
     {
      "closed": false,
-     "at": 4256.65158
+     "at": 5350.754207
     }
    ]
   },
@@ -99,7 +99,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 816,
+    "frames": 815,
     "taps": 5
    }
   },
@@ -164,7 +164,6 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -203,7 +202,6 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -229,7 +227,6 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
-       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -254,7 +251,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMesa",
        "snarlMesa",
        "snarlMesa"
       ],
@@ -306,9 +302,8 @@
      "flinch",
      "flinch",
      "attack",
-     "flinch",
-     "flinch",
      "attack",
+     "flinch",
      "flinch",
      "attack",
      "flinch",
@@ -359,8 +354,6 @@
      "flinch",
      "flinch",
      "flinch",
-     "flinch",
-     "attack",
      "flinch",
      "attack",
      "flinch",
@@ -426,13 +419,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.79,
+      "gauge": 0.63,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.54,
+      "gauge": 0.63,
       "down": false
      }
     ],
@@ -548,7 +541,7 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 28
+    "turns": 24
    }
   },
   {

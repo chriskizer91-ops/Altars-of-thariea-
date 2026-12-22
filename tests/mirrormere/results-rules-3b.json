@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:59:36.085Z",
+ "when": "2026-12-22T01:07:40.613Z",
  "checks": [
   {
    "name": "Mirrormere's tables (shared + its own) point only at things that exist",

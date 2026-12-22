@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T09:57:50.638Z",
+ "when": "2026-12-22T01:07:22.067Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 56
+    "ms": 39
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1486.495093
+     "at": 2083.869943
     },
     {
      "closed": false,
-     "at": 1556.841968
+     "at": 2131.142632
     },
     {
      "closed": true,
-     "at": 1715.98273
+     "at": 2263.071726
     },
     {
      "closed": false,
-     "at": 1722.312994
+     "at": 2268.381345
     }
    ]
   },
@@ -118,7 +118,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1092,
+    "frames": 1091,
     "taps": 7
    }
   },
@@ -215,8 +215,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -235,15 +233,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 161
+    "near": 166
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 104,
-    "alone": 296
+    "both": 95,
+    "alone": 305
    }
   },
   {
@@ -257,8 +255,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -283,8 +279,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -309,8 +303,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlHeart",
-       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -465,13 +457,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.51,
+      "gauge": 0.76,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.58,
+      "gauge": 0.67,
       "down": false
      }
     ],
@@ -566,11 +558,11 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:366",
-    "0:271",
-    "0:208",
-    "0:113",
-    "0:59"
+    "0:325",
+    "0:262",
+    "0:186",
+    "0:123",
+    "0:61"
    ]
   },
   {

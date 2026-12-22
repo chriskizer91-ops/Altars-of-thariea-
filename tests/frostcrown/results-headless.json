@@ -1,6 +1,6 @@
 {
- "when": "2026-12-22T09:55:16.643Z",
- "startSeconds": 16.3,
+ "when": "2026-12-21T23:30:21.216Z",
+ "startSeconds": 12.4,
  "checks": [
   {
    "name": "the page starts in node with no errors, at the landing below the snow line",
@@ -8,14 +8,14 @@
    "got": {
     "errors": 0,
     "at": [
-     -55.3,
-     396.7
+     -31.3,
+     432.7
     ],
     "landing": [
-     -55.3,
-     396.7
+     -31.3,
+     432.7
     ],
-    "seconds": 16.3
+    "seconds": 12.4
    }
   },
   {
@@ -99,12 +99,12 @@
    "name": "the way up: on foot (W, steering toward the town) from the landing she reaches the ice town",
    "pass": true,
    "got": {
-    "seconds": 100.5,
-    "nearest": 29.1,
-    "climbingSeconds": 18.5,
+    "seconds": 113.5,
+    "nearest": 27.9,
+    "climbingSeconds": 22.5,
     "at": [
-     -104.2,
-     -174.3
+     -103.4,
+     -175.6
     ]
    }
   },
@@ -113,7 +113,7 @@
    "pass": true,
    "got": {
     "at": [
-     -55.3,
+     -31.3,
      480.7
     ],
     "edgeD": [
@@ -129,7 +129,7 @@
    "pass": true,
    "got": [
     "A stone town on a ledge, every roof under ice. It was left when the whiteout came down. +20 XP",
-    "A strong wind off the peaks pushes you back.",
+    "The whiteout drives you back.",
     "The whiteout. It blinds and drives you back."
    ]
   },
@@ -160,7 +160,7 @@
    "pass": true,
    "got": [
     {
-     "t": 114,
+     "t": 127,
      "n": "iceWall",
      "d": null
     }
@@ -342,8 +342,8 @@
    "name": "the ice wall beside her melts (taken from the land's cells: no longer drawn or solid)",
    "pass": true,
    "got": {
-    "before": 44,
-    "after": 43,
+    "before": 51,
+    "after": 50,
     "melted": 1
    }
   },
@@ -540,22 +540,22 @@
   }
  ],
  "wayUp": {
-  "seconds": 100.5,
-  "nearest": 29.122218447924386,
-  "climbingSeconds": 18.5
+  "seconds": 113.5,
+  "nearest": 27.943107040407845,
+  "climbingSeconds": 22.5
  },
  "whiteout": {
   "at": {
-   "x": -55.33333333333326,
+   "x": -31.333333333333258,
    "z": 480.66666666666674
   },
-  "stormT": 0.501430583310986,
+  "stormT": 0.4986036430270373,
   "footForce": 0
  },
  "iceWall": {
-  "x": 85.33647746191033,
-  "z": 327.8494565606094,
-  "n": 44
+  "x": 67.45173120920697,
+  "z": 376.66265988945565,
+  "n": 51
  },
  "leaving": {
   "wallDist": -24.7,
@@ -594,7 +594,7 @@
   "Frostcrown Peaks.",
   "Noi: \"Can't take her into that. I'll be here. Every lamp lit, so you can find your way down.\"",
   "A stone town on a ledge, every roof under ice. It was left when the whiteout came down. +20 XP",
-  "A strong wind off the peaks pushes you back.",
+  "The whiteout drives you back.",
   "The whiteout. It blinds and drives you back.",
   "A loose page: \"The snow knows its line.\"",
   "The ruined observatory. Its dome is open to the sky, and the great altar stands under it. +20 XP",
@@ -679,7 +679,7 @@
   "greatLit",
   "eased"
  ],
- "seconds": 101.6,
+ "seconds": 89.9,
  "passed": 38,
  "of": 38
 }

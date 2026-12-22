@@ -259,6 +259,7 @@
   }
  },
  "save": {
+  "gifts": {"honeysuckle": true},
   "v": 2,
   "xp": 1430,
   "level": 15,
