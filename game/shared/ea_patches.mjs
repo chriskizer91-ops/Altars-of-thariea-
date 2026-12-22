@@ -7,6 +7,8 @@ export const MOODS = {
   // moon's eclipse. A clear blue night under Auros, a dark moon with the sun's light all round its edge (eclipse() below),
   // light enough that the Tidemark map's own ground colours still show. (Until then: Coven's lavender dusk.)
   coven: {
+    light: 1.0,                                    // THE NIGHT'S ONE KNOB: how light the land is in all eleven lands (0.7 darker, 1.3 lighter); sky, stars and candles keep
+    rim: 0.42, rimC: [1.0, 0.92, 0.80],            // the soft edge of sunlight on Io and Kore, from the ring round Auros (coven_chars.js): strength, colour
     fog: [0.042, 0.054, 0.105], fogK: 0.6,         // haze colour; haze thickness against the setting's own
     hemiLo: [0.021, 0.026, 0.038], hemiHi: [0.056, 0.079, 0.153], moon: [0.20, 0.255, 0.40],
     water: 0.34,                                   // how much light the open water gives back, against the dusk's

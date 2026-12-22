@@ -22,6 +22,7 @@ import SRC_J_LOD from 'coven/lod.js';
 import SRC_LEVELS from 'coven/witch_levels.js';
 import SRC_MOON_IO from 'coven/moon-io.js';
 import SRC_BRIM from 'coven/io_brim.js';
+import { MOODS } from './ea_patches.mjs';
 import SRC_VEIL from './kore_face_veil.js';      // Altars (Dec 7): the veil that stays over her face when she moves (this folder's own copy; see the note at its top)
 
 // ---------------------------------------------------------------- the r128 -> r187 bridge (as experiment 1)
@@ -38,6 +39,19 @@ import SRC_VEIL from './kore_face_veil.js';      // Altars (Dec 7): the veil tha
   for (const s of [SRC_MESHOPT, SRC_PALETTE, SRC_IO_TEX, SRC_IO, SRC_J_TEX, SRC_J, SRC_J_LOD, SRC_LEVELS, SRC_MOON_IO, SRC_BRIM, SRC_VEIL]) run(s);
 }
 const BASE_OBC = THREE.Material.prototype.onBeforeCompile;
+// Altars (Dec 22): under the eclipse the witches carry a soft edge of light, as from the ring of sunlight round Auros, so
+// they stand out from the ground behind them. Light only: added to what the surface gives back, strongest on the side
+// toward Auros; their colours, cloth and models are not changed. Strength: MOODS.coven.rim (ea_patches.mjs).
+const RIM = (() => { const M = MOODS.coven, n = Math.hypot(0.25, 0.5, 0.83), f = (v) => v.toFixed(4); return `{
+  float rimF = 1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0);
+  float rimS = 0.5 + 0.5 * dot(normalize(normal), normalize((viewMatrix * vec4(${f(0.25 / n)}, ${f(0.5 / n)}, ${f(0.83 / n)}, 0.0)).xyz));
+  // (in the surface's own colour, with only a breath of white: thin things seen edge on, her hat's brim and her braids, stay their colour)
+  vec3 rimC = diffuseColor.rgb / (1.0 + 4.0 * max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)));      // (pale and bright cloth takes less of it)
+  outgoingLight += vec3(${M.rimC.map(f).join(', ')}) * ${f(M.rim)} * (rimF * rimF * (0.35 + 0.65 * rimS) * (rimC * 6.5 + 0.05) + rimC * 1.4);
+}
+#include <opaque_fragment>`; })();
+const rimLit = (m) => !!(m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial || m.isMeshToonMaterial);
+const addRim = (sh, m) => { if (rimLit(m)) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', RIM); };
 function bridgeMats(root) {
   if (!root) return;
   root.traverse((o) => {
@@ -46,10 +60,10 @@ function bridgeMats(root) {
       if (!m || m.__cv || m.isShaderMaterial || m.isRawShaderMaterial) continue;
       m.__cv = true;
       const ob = m.onBeforeCompile;
-      if (typeof ob !== 'function' || ob === BASE_OBC) continue;
+      if (typeof ob !== 'function' || ob === BASE_OBC) { if (rimLit(m)) { m.onBeforeCompile = function (sh) { addRim(sh, this); }; m.needsUpdate = true; } continue; }
       m.onBeforeCompile = function (sh, r) {
         ob.call(this, sh, r);
-        sh.fragmentShader = '#define mapTexelToLinear(x) (x)\n' + sh.fragmentShader.replace(/\bvUv\b/g, 'vMapUv');
+        sh.fragmentShader = '#define mapTexelToLinear(x) (x)\n' + sh.fragmentShader.replace(/\bvUv\b/g, 'vMapUv'); addRim(sh, this);
       };
       m.needsUpdate = true;
     }

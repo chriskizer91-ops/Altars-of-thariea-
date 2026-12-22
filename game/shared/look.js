@@ -42,14 +42,15 @@ export class Mood {
   apply(k) {
     const A = MOODS.coven, B = MOODS.ea, U = this.U;
     lerp3(U.uHemiLo.value, A.hemiLo, B.hemiLo, k); lerp3(U.uHemiHi.value, A.hemiHi, B.hemiHi, k); lerp3(U.uMoonC.value, A.moon, B.moon, k); U.uMood.value = k;
+    const L = A.light + (1 - A.light) * k; for (const u of [U.uHemiLo, U.uHemiHi, U.uMoonC]) u.value.multiplyScalar(L);      // (the night's one knob: ea_patches.mjs MOODS.coven.light)
     lerp3(this.tmp, A.fog, B.fog, k); U.uFogColor.value.setRGB(this.tmp.x, this.tmp.y, this.tmp.z, THREE.LinearSRGBColorSpace);
     U.uFogDensity.value = this.Q.fog * (A.fogK + (B.fogK - A.fogK) * k);
     if (this.scene.fog) { this.scene.fog.color.copy(U.uFogColor.value); this.scene.fog.density = U.uFogDensity.value * 0.9; }
     this.hemi.color.lerpColors(this.c1.set(A.sceneHemi[0]), this.c2.set(B.sceneHemi[0]), k);
     this.hemi.groundColor.lerpColors(this.c1.set(A.sceneHemi[1]), this.c2.set(B.sceneHemi[1]), k);
-    this.hemi.intensity = A.sceneHemi[2] + (B.sceneHemi[2] - A.sceneHemi[2]) * k;
+    this.hemi.intensity = A.sceneHemi[2] + (B.sceneHemi[2] - A.sceneHemi[2]) * k; this.hemi.intensity *= L;
     this.moon.color.lerpColors(this.c1.set(A.sceneMoon[0]), this.c2.set(B.sceneMoon[0]), k);
-    this.moon.intensity = A.sceneMoon[1] + (B.sceneMoon[1] - A.sceneMoon[1]) * k;
+    this.moon.intensity = A.sceneMoon[1] + (B.sceneMoon[1] - A.sceneMoon[1]) * k; this.moon.intensity *= L;
     if (this.bloom) this.bloom.strength = A.bloom + (B.bloom - A.bloom) * k;
     this.renderer.toneMappingExposure = A.exposure + (B.exposure - A.exposure) * k;
   }

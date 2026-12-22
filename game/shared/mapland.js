@@ -14,7 +14,7 @@ import { WL, U } from 'ea/world.js';
 import { noise, fbm, smooth } from 'ea/noise.js';
 import { makeRegion } from 'ea/edges/region.js';
 import { MOODS } from './ea_patches.mjs';
-const NIGHT = MOODS.coven.water ?? 1;      // (Dec 22) the sea under the eclipse
+const NIGHT = MOODS.coven.water * MOODS.coven.light ?? 1;      // (Dec 22) the sea under the eclipse
 
 // the map's own ground colours (Tidemark's "paints", by kind 0 to 12), and its sea, shallow and deep
 export const PAINT = ['#1f6f86', '#6f8f7e', '#6f8f7e', '#2c523d', '#61813f', '#9bad49', '#e4b45d', '#667742', '#e9cc8e', '#e99a47', '#b65632', '#93887f', '#f4f5fa'];
