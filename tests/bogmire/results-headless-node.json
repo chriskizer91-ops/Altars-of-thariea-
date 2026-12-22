@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:32:30.412Z",
+ "when": "2026-12-22T01:03:07.994Z",
  "gotIt": [
   "bog:barStop:0",
   "bog:mire:0",
@@ -137,291 +137,291 @@
    "words": "Your altar came with you: a camp altar sleeps in the ground near the landing, walk to the marker with W, A, S and D."
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 1
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 2
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 3
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 4
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 5
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 6
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 7
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "step",
    "step": 8
   },
   {
-   "t": 5.6,
+   "t": 5.8,
    "id": "bog:arrive",
    "what": "done"
   },
   {
-   "t": 24.2,
+   "t": 24.4,
    "id": "bog:barStop",
    "what": "start",
    "step": 0
   },
   {
-   "t": 24.2,
+   "t": 24.4,
    "id": "bog:barStop",
    "what": "show",
    "step": 0,
    "words": "In Bogmire Fen the bar stops at level 7: light the great altar to grow, and it asks for the Rite of the Rush-Lights."
   },
   {
-   "t": 25.7,
+   "t": 25.9,
    "id": "bog:barStop",
    "what": "step",
    "step": 1
   },
   {
-   "t": 25.7,
+   "t": 25.9,
    "id": "bog:barStop",
    "what": "done"
   },
   {
-   "t": 27.4,
+   "t": 33,
    "id": "bog:mire",
    "what": "start",
    "step": 0
   },
   {
-   "t": 27.4,
+   "t": 33,
    "id": "bog:mire",
    "what": "show",
    "step": 0,
    "words": "The black mire holds her to a third of her pace."
   },
   {
-   "t": 28.9,
+   "t": 34.6,
    "id": "bog:mire",
    "what": "step",
    "step": 1
   },
   {
-   "t": 28.9,
+   "t": 34.6,
    "id": "bog:mire",
    "what": "show",
    "step": 1,
    "words": "Featherfoot, from the Rite of the Rush-Lights, carries her over it."
   },
   {
-   "t": 30.4,
+   "t": 36.2,
    "id": "bog:mire",
    "what": "step",
    "step": 2
   },
   {
-   "t": 30.4,
+   "t": 36.2,
    "id": "bog:mire",
    "what": "done"
   },
   {
-   "t": 33.8,
+   "t": 39.6,
    "id": "bog:thickets",
    "what": "start",
    "step": 0
   },
   {
-   "t": 33.8,
+   "t": 39.6,
    "id": "bog:thickets",
    "what": "show",
    "step": 0,
    "words": "The drowned thickets close the dark heart at the surface, but their tangles hang only a little way down: go under them."
   },
   {
-   "t": 35.4,
+   "t": 41.2,
    "id": "bog:thickets",
    "what": "step",
    "step": 1
   },
   {
-   "t": 44.3,
+   "t": 50,
    "id": "bog:thickets",
    "what": "step",
    "step": 2
   },
   {
-   "t": 45.2,
+   "t": 51,
    "id": "bog:beneath",
    "what": "start",
    "step": 0
   },
   {
-   "t": 45.2,
+   "t": 51,
    "id": "bog:beneath",
    "what": "show",
    "step": 0,
    "words": "Walk on toward the island: she comes up inside the dark heart."
   },
   {
-   "t": 49.3,
+   "t": 55.1,
    "id": "bog:beneath",
    "what": "step",
    "step": 1
   },
   {
-   "t": 49.3,
+   "t": 55.1,
    "id": "bog:beneath",
    "what": "done"
   },
   {
-   "t": 85.3,
+   "t": 91.1,
    "id": "bog:thickets",
    "what": "start",
    "step": 2
   },
   {
-   "t": 85.3,
+   "t": 91.1,
    "id": "bog:thickets",
    "what": "step",
    "step": 3
   },
   {
-   "t": 85.3,
+   "t": 91.1,
    "id": "bog:thickets",
    "what": "done"
   },
   {
-   "t": 85.8,
+   "t": 91.4,
    "id": "bog:ring",
    "what": "start",
    "step": 0
   },
   {
-   "t": 85.8,
+   "t": 91.4,
    "id": "bog:ring",
    "what": "show",
    "step": 0,
    "words": "In this rite each button lights or puts out one rush-light and the two beside it: make all seven flames stand."
   },
   {
-   "t": 86.4,
+   "t": 92.1,
    "id": "bog:ring",
    "what": "step",
    "step": 1
   },
   {
-   "t": 86.7,
+   "t": 92.4,
    "id": "bog:featherfoot",
    "what": "start",
    "step": 0
   },
   {
-   "t": 86.7,
+   "t": 92.4,
    "id": "bog:featherfoot",
    "what": "step",
    "step": 1
   },
   {
-   "t": 87.4,
+   "t": 93.1,
    "id": "bog:featherfoot",
    "what": "step",
    "step": 2
   },
   {
-   "t": 87.4,
+   "t": 93.1,
    "id": "bog:featherfoot",
    "what": "done"
   },
   {
-   "t": 221.9,
+   "t": 228.2,
    "id": "bog:greatLit",
    "what": "start",
    "step": 0
   },
   {
-   "t": 221.9,
+   "t": 228.2,
    "id": "bog:greatLit",
    "what": "show",
    "step": 0,
    "words": "Your altar has grown to 10 places and 8 candles."
   },
   {
-   "t": 223.5,
+   "t": 229.7,
    "id": "bog:greatLit",
    "what": "step",
    "step": 1
   },
   {
-   "t": 223.5,
+   "t": 229.7,
    "id": "bog:greatLit",
    "what": "show",
    "step": 1,
    "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
   },
   {
-   "t": 225,
+   "t": 231.3,
    "id": "bog:greatLit",
    "what": "step",
    "step": 2
   },
   {
-   "t": 225,
+   "t": 231.3,
    "id": "bog:greatLit",
    "what": "done"
   },
   {
-   "t": 227,
+   "t": 233.4,
    "id": "bog:wayOut",
    "what": "start",
    "step": 0
   },
   {
-   "t": 227,
+   "t": 233.4,
    "id": "bog:wayOut",
    "what": "show",
    "step": 0,
    "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
   },
   {
-   "t": 228.6,
+   "t": 235,
    "id": "bog:wayOut",
    "what": "step",
    "step": 1
   },
   {
-   "t": 228.6,
+   "t": 235,
    "id": "bog:wayOut",
    "what": "done"
   }
  ],
- "frames": 7482,
- "seconds": 249.4,
+ "frames": 7464,
+ "seconds": 248.8,
  "summary": {
   "level": 8,
   "xp": 820,
@@ -763,7 +763,7 @@
    "bogmire-camp-6",
    "bogmire-camp-7"
   ],
-  "shownAt": "bogmire-camp-4",
+  "shownAt": "bogmire-camp-5",
   "great": {
    "holders": 7,
    "standing": 7,
@@ -790,7 +790,7 @@
   ],
   "eased": true,
   "left": true,
-  "played": 245.13333333332199,
+  "played": 244.03333333332205,
   "saves": 25,
   "noSave": false,
   "loaded": null,
@@ -809,9 +809,9 @@
     "z": 110
    },
    "shore": {
-    "x": -480.98122493758115,
-    "z": -269.24799962240525,
-    "r": 412
+    "x": -493.48462104923794,
+    "z": -298.70415493288334,
+    "r": 444
    }
   }
  },
@@ -909,7 +909,6 @@
   "Black mire: it sucks at your feet with every step. A rite that made you light would carry you over it.",
   "Black mire, soft as porridge. It sucks at your feet with every step. +20 XP",
   "The drowned thickets: too thick to pass at the surface, but their tangles hang only a little way down. Cast Reedbreath and go under.",
-  "Io casts Reedbreath (hers for good). For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.",
   "Under the black water. The thickets' tangles hang overhead like roots; beneath them the old trunks have rotted away.",
   "Reedbreath fades. Up you come.",
   "Seven rush-lights on poles of black bog oak, in a ring on the peat. Some flames stand; some hang dark.",
@@ -1125,7 +1124,7 @@
    "pass": true,
    "info": {
     "breath": 37.5,
-    "sink": 5.14,
+    "sink": 5.4,
     "cast": "reedbreath"
    }
   },
@@ -1162,8 +1161,8 @@
     "open": true,
     "presses": 0,
     "at": {
-     "x": -323.4865028413266,
-     "z": 93.361361295544
+     "x": -330.2500448333871,
+     "z": 96.43767789375455
     }
    }
   },
@@ -1217,8 +1216,8 @@
     "open": false,
     "presses": 1,
     "at": {
-     "x": -323.4865028413266,
-     "z": 93.361361295544
+     "x": -330.2500448333871,
+     "z": 96.43767789375455
     }
    }
   },
@@ -1254,33 +1253,33 @@
      [
       "bogOakKnife",
       "huts",
-      -56.11,
-      58.36,
-      4.24,
+      -39.59,
+      70.63,
+      3.6,
       false
      ],
      [
       "eelSkinCord",
       "weirs",
-      -82,
-      22,
-      2.47,
+      -50,
+      -14,
+      2.2,
       false
      ],
      [
       "bellmakersSickle",
       "buoy",
-      -377.5,
-      -262.5,
-      3.6,
+      -352.5,
+      -257.5,
+      3.4,
       false
      ],
      [
       "thornwoodStaff",
       "isle",
-      -318.15,
-      118.81,
-      4,
+      -314.57,
+      117.18,
+      3.8,
       false
      ],
      [
@@ -1288,7 +1287,7 @@
       "street",
       -329.5,
       317,
-      -0.12,
+      -0.32,
       true
      ]
     ]
@@ -1332,10 +1331,10 @@
     "eased": true,
     "left": true,
     "at": [
-     -502.49,
-     -319.91
+     -502.71,
+     -320.43
     ],
-    "wall": -4.47
+    "wall": -4.93
    }
   },
   {
@@ -1375,74 +1374,74 @@
     ],
     "log": [
      {
-      "t": 87.4,
+      "t": 93.1,
       "id": "bog:featherfoot",
       "what": "step",
       "step": 2
      },
      {
-      "t": 87.4,
+      "t": 93.1,
       "id": "bog:featherfoot",
       "what": "done"
      },
      {
-      "t": 221.9,
+      "t": 228.2,
       "id": "bog:greatLit",
       "what": "start",
       "step": 0
      },
      {
-      "t": 221.9,
+      "t": 228.2,
       "id": "bog:greatLit",
       "what": "show",
       "step": 0,
       "words": "Your altar has grown to 10 places and 8 candles."
      },
      {
-      "t": 223.5,
+      "t": 229.7,
       "id": "bog:greatLit",
       "what": "step",
       "step": 1
      },
      {
-      "t": 223.5,
+      "t": 229.7,
       "id": "bog:greatLit",
       "what": "show",
       "step": 1,
       "words": "The black water has eased at the fen's north-west edge, toward the Heartwood: that is the way on."
      },
      {
-      "t": 225,
+      "t": 231.3,
       "id": "bog:greatLit",
       "what": "step",
       "step": 2
      },
      {
-      "t": 225,
+      "t": 231.3,
       "id": "bog:greatLit",
       "what": "done"
      },
      {
-      "t": 227,
+      "t": 233.4,
       "id": "bog:wayOut",
       "what": "start",
       "step": 0
      },
      {
-      "t": 227,
+      "t": 233.4,
       "id": "bog:wayOut",
       "what": "show",
       "step": 0,
       "words": "The water has eased here: walk on over the edge to leave Bogmire Fen."
      },
      {
-      "t": 228.6,
+      "t": 235,
       "id": "bog:wayOut",
       "what": "step",
       "step": 1
      },
      {
-      "t": 228.6,
+      "t": 235,
       "id": "bog:wayOut",
       "what": "done"
      }

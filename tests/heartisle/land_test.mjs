@@ -14,17 +14,17 @@ if (process.env.PROBE) { console.log(eval(process.env.PROBE)); process.exit(0); 
 
 // step 1: the island, its cut, the sea round it as the wall
 ok('the cut is the Heartisle at one third (Eleven Altars\' own cut)', DATA.id === 'heartisle' && DATA.island && Math.abs(DATA.size - 1093.33) < 1, { size: +DATA.size.toFixed(1), scale: DATA.scale });
-{ // every way out from the keep reaches the sea before the frame's wall (the far shores past it are the far land's)
-  const reg = W.edgeRegion, out = []; for (let a = 0; a < 6.283; a += 0.05) { let r = 0, hit = null; while (r < W.HALF * 1.5) { const x = P.site.x + Math.cos(a) * r, z = P.site.z + Math.sin(a) * r; if (reg.dist(x, z) > 1) break; if (wet(x, z)) { hit = r; break; } r += 4; } out.push(hit); }
-  const n = out.length, sea = out.filter(r => r != null).length;
-  ok('the sea all round: every way out from the keep reaches the sea before the wall', sea === n, { waysToSea: sea + '/' + n, nearestShore: Math.min(...out.filter(r => r != null)), farthestShore: Math.max(...out.filter(r => r != null)) }); }
+{ // (Dec 21) the Tidemark map: a headland on the strait's south shore: the sea to the north, land behind the keep to the south
+  const go = a => { for (let r = 0; r < W.HALF; r += 4) { const x = P.site.x + Math.sin(a) * r, z = P.site.z - Math.cos(a) * r; if (Math.max(Math.abs(x), Math.abs(z)) > W.HALF) return null; if (wet(x, z)) return r; } return null; };
+  const north = [-0.5, -0.25, 0, 0.25, 0.5].map(go), south = [2.8, Math.PI, 3.5].map(go);
+  ok('the sea lies north of the keep, land to the south, as the Tidemark map has it', north.every(r => r !== null) && south.every(r => r === null), { north, south }); }
 { let land = 0, n = 0; for (let z = -W.HALF; z < W.HALF; z += 10) for (let x = -W.HALF; x < W.HALF; x += 10) { n++; if (!wet(x, z)) land++; }
   ok('there is an island to walk (land above the sea)', land > 0.05 * n, { landShare: +(land / n).toFixed(3), landKm2: +(land * 100 / 1e6).toFixed(3) }); }
 const start = marks.start;
 { let near = null; for (let r = 2; r < 200 && near == null; r += 2) for (let a = 0; a < 6.283; a += 0.1) if (wet(start.x + Math.cos(a) * r, start.z + Math.sin(a) * r)) { near = r; break; }
   ok('the start (where Noi\'s ship lands, Eleven Altars\' own spawn) is on dry land near the shore', start && !wet(start.x, start.z) && near != null && near < 80, start && { x: +start.x.toFixed(1), z: +start.z.toFixed(1), aboveSea: +(W.h(start.x, start.z) - W.wlAt(start.x, start.z)).toFixed(2), toWater: near }); }
 { const wl = W.wlAt(P.causeway.x, P.causeway.z), d = W.h(P.causeway.x, P.causeway.z);
-  ok('the drowned causeway runs out into the water', P.causewayEnd && wet(P.causewayEnd.x, P.causewayEnd.z), { causewayGroundMinusSea: +(d - wl).toFixed(2) }); }
+  ok('the old causeway runs out over the strait on its low spit, water both sides', P.causewayEnd && d - wl < 1 && wet(P.causeway.x - 26, P.causeway.z) && wet(P.causeway.x + 26, P.causeway.z), { causewayGroundMinusSea: +(d - wl).toFixed(2) }); }
 { const C = 5; let dry = 0; for (let i = 0; i < C; i++) { const [x, z] = M.ROAD[i]; if (!wet(P.site.x + x, P.site.z - z)) dry++; }
   const c = { x: P.coast.x, z: P.coast.z }, dc = W.h(c.x, c.z) - W.wlAt(c.x, c.z);
   ok('the road from the gate down to the shore is above the sea, its last point at the water\'s edge', dry === C && Math.abs(dc) < 2.5, { dryPoints: dry + '/' + C, coastAboveSea: +dc.toFixed(2) }); }

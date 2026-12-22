@@ -1,5 +1,5 @@
 // samples Christopher's Tidemark map (its own ground and water rules) over each land's frame: raw files in /home/claude/work/cut
-import fs from 'fs'; import { openTide } from './tide.mjs';
+import fs from 'fs'; const { openTide } = await import(process.env.TIDE_MJS || './open_map.mjs');
 const {A,p}=await openTide({w:64,h:64}); p.restore(); if(!A?.ready){console.log(p.errors.slice(0,3));process.exit(1)}
 const R='/home/claude/altars-of-thariea-/game/', DIR={'home-isle':'isle',mirrormere:'mere',bogmire:'bog',heartwood:'hw',northwood:'north',harvest:'harvest',stormwall:'storm',frostcrown:'frost',mesas:'mesas',glass:'glass',heartisle:'heart'};
 const only=process.argv[2]?.split(',');

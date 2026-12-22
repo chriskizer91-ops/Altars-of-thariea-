@@ -82,8 +82,8 @@ export function heartSites(W) {
   // ground (GENTLE), so the witches can walk away from it without a scramble
   const sp = W.SPAWN;
   // (Altars: where no such spot is within 60 m, the search reaches twice and three times as far; and not on a ruin site)
-  const landingAt = (LR) => best(around(sp, LR, 3, (x, z) => { const d = hypot(x - sp.x, z - sp.z), s = sd(x, z); if (d > LR || s < 9 || s > 45 || inside(x, z) < R.landingIn || !dry(x, z, 1.5) || !soft.on(x, z) || sitesAll.some(t => hypot(x - t.x, z - t.z) < t.r + 10)) return null; return -(slope(x, z, 6) * 40 + d * 0.02 + abs(s - 18) * 0.05 ); }));      /* Altars: on the gentle ground (GENTLE) */
-  S.landing = landingAt(R.landingR) || landingAt(R.landingR * 2) || landingAt(R.landingR * 3) || { x: sp.x, z: sp.z, s: 0, fallback: true };
+  const landingAt = (LR, steep = 0.28) => best(around(sp, LR, 3, (x, z) => { const d = hypot(x - sp.x, z - sp.z), s = sd(x, z); if (d > LR || s < 9 || s > 45 || inside(x, z) < R.landingIn || !dry(x, z, 1.5) || !soft.on(x, z) || slope(x, z, 6) > steep || sitesAll.some(t => hypot(x - t.x, z - t.z) < t.r + 10)) return null; return -(slope(x, z, 6) * 40 + d * 0.02 + abs(s - 18) * 0.05 ); }));      /* Altars: on the gentle ground (GENTLE) */
+  S.landing = landingAt(R.landingR) || landingAt(R.landingR * 2) || landingAt(R.landingR * 3) || landingAt(R.landingR * 3, 9) || { x: sp.x, z: sp.z, s: 0, fallback: true };
   { const n = normal(S.landing.x, S.landing.z); S.landing.yaw = atan2(n.x, n.z) + PI / 2; S.landing.out = n; }
   S.spawn = { x: S.landing.x + S.landing.out.x * 10, z: S.landing.z + S.landing.out.z * 10, yaw: atan2(-S.landing.out.x, -S.landing.out.z) };
   S.lake = { x: S.landing.x - S.landing.out.x * 30, z: S.landing.z - S.landing.out.z * 30 };
@@ -129,7 +129,7 @@ export function heartSites(W) {
   // the hollow giant: an old tree you can climb inside, on flat forest floor away from the ruins and the lakes.
   // Altars: 45 m in from the wall (170 m), 15 m from the water (45 m), 53 m from every ruin's edge and the landing (160 m
   // from their middles), aiming for 87 m (260 m)
-  S.hollow = moved(best(scan(4, (x, z) => { if (inside(x, z) < R.hollowIn || sd(x, z) < R.hollowShore || slope(x, z, 6) > 0.25) return null;
+  S.hollow = moved(best(scan(4, (x, z) => { if (inside(x, z) < R.hollowIn || sd(x, z) < 6) return null; const byMap = fromMap('heartwood', 'The hollow giant', { x, z }) < 45; if (sd(x, z) < R.hollowShore && !byMap || slope(x, z, 6) > (byMap ? 0.42 : 0.25)) return null;
     const far = min(...sitesAll.map(t => hypot(x - t.x, z - t.z) - t.r), hypot(x - S.landing.x, z - S.landing.z), hypot(x - S.ring.x, z - S.ring.z) - RING_R - 10);
     const o = fromMap('heartwood', 'The hollow giant', { x, z }); if (far < R.hollowFar && o > 45) return null; if (far < 14) return null; return W.b(x, z, 1) - o * 0.06 - slope(x, z, 6) * 6; /* (Dec 21: by the map's own spot) */ })) || { x: S.town.x - 70, z: S.town.z - 70 }, 'hollow');
 

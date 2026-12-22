@@ -76,7 +76,7 @@ export const siteList = () => SITE_SPOTS.map(s => ({ ...s }));
 // ---------------------------------------------------------------- the landmarks' lines (Eleven Altars' landmarks.js discover)
 const LINES = {
   Moonstair: 'Moonstair. Its stair winds up toward the moon.', Windneedle: 'The Windneedle. The wells at its foot can carry you to its crown.',
-  'Sky Garden': 'The Sky Garden: a quiet place above the valley.', Elderhollow: 'Elderhollow. Its hollow heart climbs to the canopy.',
+  'Sky Garden': 'The Sky Garden: a quiet place above the wood.', Elderhollow: 'Elderhollow. Its hollow heart climbs to the canopy.',
   'Thimble Cottage': 'Thimble Cottage. Someone left in a hurry.', Wellstair: 'The Wellstair winds down to a pool of stars.',
   'Starfall Observatory': 'Starfall Observatory. The telescope still points at something.', Veilfall: 'The Veilfall. Something glows behind the water.',
   'Lantern Mesa': 'Lantern Mesa. Its beacon can be seen from everywhere.',

@@ -68,7 +68,7 @@ if (P.slot) {
 }
 // the dry falls
 if (P.falls) {
-  const F = P.falls, dx = Math.sin(F.yaw), dz = Math.cos(F.yaw), back = W.h(F.x - dx * 20, F.z - dz * 20), side = W.h(F.x - dx * 20 + dz * 8, F.z - dz * 20 - dx * 8);
+  const F = P.falls, dx = Math.sin(F.yaw), dz = Math.cos(F.yaw), back = W.h(F.x - dx * 20, F.z - dz * 20), side = (W.h(F.x - dx * 20 + dz * 8, F.z - dz * 20 - dx * 8) + W.h(F.x - dx * 20 - dz * 8, F.z - dz * 20 + dx * 8)) / 2;      // (the ground either side: the map's mesa slopes)
   ok('the dry falls: a wash cut back from the lip', side - back > 0.8, r1(side - back), '> 0.8 m deep');
   ok(`the falls drop ${r1(F.drop)} m to a basin at the foot`, F.drop > 40 && W.h(F.foot.x, F.foot.z) < W.h(F.foot.x + 12, F.foot.z) + 0.3, [r1(F.drop), r1(W.h(F.foot.x, F.foot.z))], 'a drop over 40 m');
 }
@@ -80,18 +80,10 @@ ok('each camp altar is dry (over the water)', camps.every(c => W.h(c.x, c.z) > W
 ok('no two camp altars stand within 120 m', camps.every((a, i) => camps.every((b, j) => i === j || Math.hypot(a.x - b.x, a.z - b.z) > 120)), null, '> 120 m apart');
 // the Third Sun (step 4: its spot only)
 const TS = P.thirdSun; ok('the Third Sun\'s spot is marked on the temple mesa top', TS && Math.abs(W.h(TS.x, TS.z) - A.y) < 8, TS && { x: r1(TS.x), z: r1(TS.z), y: r1(TS.y) }, 'on the temple mesa');
-// the canyon walls on foot (Eleven Altars' RegionEdge, as mesas_world.js chapterLand builds it), and which of them are drawn
-// near and far from the start (mesas_world.js updateWall, given the camera's position as regions/play.js gives it)
-const edge = new M.RegionEdge({ scene, world: W, U: L.U, quality: 'laptop', place: W.place }); edge.buildWall();
-let nearW = null, dmin = 1e9; for (const k of edge.wallKinds) for (const it of k.list) { const d = Math.hypot(it[0] - W.SPAWN.x, it[2] - W.SPAWN.z); if (d < dmin) { dmin = d; nearW = it; } }
-const cam = new THREE.PerspectiveCamera(62, 16 / 9, 0.1, 5000); cam.position.set(W.SPAWN.x, W.h(W.SPAWN.x, W.SPAWN.z) + 3, W.SPAWN.z); cam.lookAt(nearW[0], nearW[1] + 10, nearW[2]); cam.updateMatrixWorld();
-const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
-edge.updateWall(cam.position, fr);
-const wallN = edge.wallKinds.reduce((t, k) => t + k.list.length, 0), drawnNear = edge.wallKinds.reduce((t, k) => t + k.meshes[0].count, 0), drawnFar = edge.wallKinds.reduce((t, k) => t + k.meshes[1].count, 0);
-ok(`the canyon walls stand round the land (${wallN} pieces, ${edge.wallItems.map(i => i.piece + ' ' + i.n).join(', ')})`, wallN > 50, edge.wallItems, '> 50 pieces');
-ok(`from the start, looking at the nearest wall (${Math.round(dmin)} m off), it is drawn (${drawnNear} pieces near, ${drawnFar} far; past 450 m they are left out, Eleven Altars' own rule for a 10 m piece)`, drawnNear + drawnFar > 0, [drawnNear, drawnFar], '> 0');
+// (Dec 21) no canyon wall stands round the land: the Tidemark map has none; the wind holds the border (region.js holdInside)
+{ const p = { x: W.HALF + 30, z: W.SPAWN.z }; for (let i = 0; i < 5; i++) W.holdInside(p); ok('no made-up wall round the land; the border still holds', !W.edgeWall && p.x < W.HALF * 1.05, r1(p.x), 'held inside'); }
 const sum = marks.summary ? marks.summary() : null;
-const res = { wall: { nearest: Math.round(dmin), pieces: wallN, items: edge.wallItems, wallTris: edge.wallTris, drawnNear, drawnFar }, when: new Date().toISOString(), ms: Date.now() - T0, tris: marks.tris, greatTris: marks.great.tris, stonesTris: marks.singing.tris, dwellings: dwellingRows, camps: camps.map(c => ({ id: c.id, x: r1(c.x), z: r1(c.z), y: r1(W.h(c.x, c.z)) })), thirdSun: TS, cleared: marks.cleared, summary: sum, checks };
+const res = { when: new Date().toISOString(), ms: Date.now() - T0, tris: marks.tris, greatTris: marks.great.tris, stonesTris: marks.singing.tris, dwellings: dwellingRows, camps: camps.map(c => ({ id: c.id, x: r1(c.x), z: r1(c.z), y: r1(W.h(c.x, c.z)) })), thirdSun: TS, cleared: marks.cleared, summary: sum, checks };
 fs.writeFileSync(path.join(HERE, 'results-marks-node.json'), JSON.stringify(res, null, 1));
 console.log(`${checks.filter(c => c.pass).length} of ${checks.length}; places ${marks.tris} triangles (great altar ${marks.great.tris}, stones ${marks.singing.tris})`);
 process.exit(checks.every(c => c.pass) ? 0 : 1);

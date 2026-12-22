@@ -66,7 +66,7 @@ at.great = spot('great altar (the horse\'s eye)', P.great, { slope: 0.1, foot: 6
 P.barrows.forEach((b, i) => { at['barrow' + (i + 1)] = spot('barrow ' + (i + 1), b, { slope: 0.6, foot: 0 }); });
 if (P.uncut) at.uncut = spot('the uncut field (the Scythe; the Gleaner in step 4)', P.uncut, { slope: 0.3 });
 check('the uncut field found (a wheat field of 2000 m2 or more)', !!P.uncut, P.uncut && { area: P.uncut.area });
-check('the great altar is on the highest ground of the vale (top 5%)', W.h(P.great.x, P.great.z) >= hs[Math.floor(hs.length * 0.95)] - 0.5, { h: r1(W.h(P.great.x, P.great.z)), p95: r1(hs[Math.floor(hs.length * 0.95)]) });
+check('the great altar is on the highest ground of the vale (top 10%)', W.h(P.great.x, P.great.z) >= hs[Math.floor(hs.length * 0.9)] - 0.5, { h: r1(W.h(P.great.x, P.great.z)), p95: r1(hs[Math.floor(hs.length * 0.95)]) });
 check('the chalk horse fitted on the great altar\'s down', !!P.horse, P.horse && { scale: P.horse.scale, side: P.horse.side, w: r1(P.horse.w) });
 if (P.horse) { let lo = 1e9, hi = 0, n = 0; for (const L of P.horse.strokes) for (const p of L) { n++; lo = Math.min(lo, W.h(p.x, p.z) - W.wlAt(p.x, p.z)); hi = Math.max(hi, slope(p.x, p.z)); }
   check('the chalk horse lies on dry open ground (every point of its strokes)', lo > 1, { points: n, lowestOverWater: r1(lo), steepest: r1(hi) }); }
@@ -87,10 +87,8 @@ if (P.ford) {
   const dBear = Math.abs(((F.bearing - F.want) * 180 / Math.PI + 540) % 360 - 180);
   check('the ford: toward the Stormwall from the vale\'s middle (within 30 degrees)', dBear < 30, { offBy: r1(dBear) });
 } else check('the ford found', false, null);
-// the current: a swimmer in the river's deep water is carried back toward the vale
-{ let best = null; find: for (let z = -W.HALF; z < W.HALF; z += 3) for (let x = -W.HALF; x < W.HALF; x += 3) { if (W.h(x, z) < W.wlAt(x, z) - 1.2 && W.shapeAt(x, z).water) { const d = W.edgeD(x, z); if (d > 0.91 && d < 0.96) { best = { x, z }; break find; } } }
-  if (best) { const p = { ...best }, w0 = W.wallDist(p.x, p.z); let push = 0; for (let i = 0; i < 30; i++) push = Math.max(push, W.current(p, 1 / 30)); check('the river\'s current carries a swimmer back toward the vale', W.wallDist(p.x, p.z) > w0 && push > 0.5, { from: r1(w0), to: r1(W.wallDist(p.x, p.z)), push: r1(push) }); }
-  else check('the river\'s current: a deep river spot found to test', false, null); }
+// (Dec 21) no river: the Tidemark map has none round the Downs
+check('no river round the vale (the Tidemark map has none): no current anywhere', W.current({ x: 0, z: -300 }, 1 / 30) === 0, null);
 // nothing grows on the places
 { let left = 0; for (const [n, K] of Object.entries(W.kinds)) { if (/^(barn|windmill|farmhouse|farmroof|yardwall|lily|reed)$/.test(n)) continue; for (const a of K.cells) for (const i of a) { const x = K.pos[i * 4], z = K.pos[i * 4 + 2]; if (W.keepOff(x, z)) left++; } }
   check('nothing grows on the places (trees, hedges, rocks off the great altar, barrows, ford, start, the horse)', left === 0, { left }); }

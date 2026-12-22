@@ -89,7 +89,8 @@ export function frostPlace(data, layout) {
     // (Dec 21: snow and rock in the map's colours, shared/mapland.js; over them the crevasses' blue and the frozen tarn)
     terrain: mapTerrain(mapPictures(), { shingle: false,
       uniforms: { uGround: { value: ground() } }, decl: 'uniform sampler2D uGround; ',
-      glsl: `{ vec3 p2=texture2D(uGround,vW.xz/37.+0.31).rgb; c=mix(c,vec3(0.01,0.05,0.13),b2.g*0.85);
+      glsl: `c*=mix(vec3(0.86,0.95,1.1),vec3(0.8,0.9,1.0),rk);      /* (the map's snow is cool, its rock grey) */
+        { vec3 p2=texture2D(uGround,vW.xz/37.+0.31).rgb; c=mix(c,vec3(0.01,0.05,0.13),b2.g*0.85);
         c=mix(c,mix(vec3(0.07,0.15,0.25),vec3(0.16,0.27,0.38),p2.g),b2.b*0.9); }`,
       lit: `{ float sn=b2.a*(1.-b.a); vec2 q=floor(vW.xz*5.), f=fract(vW.xz*5.)-0.5-0.3*(vec2(hash12(q+3.),hash12(q+7.))-0.5);
       float g=step(0.975,hash12(q))*smoothstep(0.09,0.0,length(f))*(1.-smoothstep(4.,22.,distance(vW,uCam)));

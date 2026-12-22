@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:32:51.399Z",
+ "when": "2026-12-22T01:03:03.887Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 22
+    "ms": 18
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 4838.734074
+     "at": 1918.11593
     },
     {
      "closed": false,
-     "at": 4867.05021
+     "at": 1942.187704
     },
     {
      "closed": true,
-     "at": 4990.922525
+     "at": 2056.647115
     },
     {
      "closed": false,
-     "at": 4996.155372
+     "at": 2061.557522
     }
    ]
   },
@@ -99,7 +99,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 998,
+    "frames": 997,
     "taps": 7
    }
   },
@@ -312,34 +312,13 @@
      "flinch",
      "attack",
      "flinch",
-     "flinch",
      "attack",
      "attack",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "attack",
-     "flinch",
      "flinch",
      "flinch",
      "flinch",
      "attack",
      "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "attack",
      "flinch",
      "flinch",
      "flinch",
@@ -352,8 +331,20 @@
      "attack",
      "flinch",
      "flinch",
+     "flinch",
+     "flinch",
      "attack",
      "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
      "flinch",
      "cutloose",
      "cutloose"
@@ -416,13 +407,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.6,
+      "gauge": 0.57,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.59,
+      "gauge": 0.79,
       "down": false
      }
     ],
@@ -538,7 +529,7 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 26
+    "turns": 22
    }
   },
   {

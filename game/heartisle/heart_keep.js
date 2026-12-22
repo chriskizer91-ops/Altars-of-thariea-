@@ -14,7 +14,7 @@
 //     altar is lit later, by the witches, when it has all it asks (heart_growth.js), as every great altar in this game.
 //   - the room under the keep (heart_layout.js ROOM): Eleven Altars has none; built here from its own pieces (see room()).
 import * as THREE from 'three';
-import { RING, TOWERS, WALLS, GATE, HALL, STATUE_HALL, CAUSEWAY, ROAD, COAST, ROOM, keepSite } from './heart_layout.js';
+import { CAUSE_TOP, RING, TOWERS, WALLS, GATE, HALL, STATUE_HALL, CAUSEWAY, ROAD, COAST, ROOM, keepSite } from './heart_layout.js';
 import { bakedGeometry, bakedMaterial } from 'ea/edges/bake/baked.js';
 import { greatestAltar2, ALTAR_FLOOR } from 'ea/heartisle/altar.js';
 import { Statue } from 'ea/props/statues.js';
@@ -79,7 +79,7 @@ function causewayItems() {
   const P = ROAD.slice(COAST), out = []; let carry = 0;
   for (let i = 0; i < P.length - 1; i++) {
     const [ax, az] = P[i], [bx, bz] = P[i + 1], L = hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L;
-    for (let s = 10 - carry; s < L; s += CAUSEWAY.every) out.push(['causeway', ax + dx * s, az + dz * s, atan2(-dz, dx), WL + CAUSEWAY.top]);
+    for (let s = 10 - carry; s < L; s += CAUSEWAY.every) out.push(['causeway', ax + dx * s, az + dz * s, atan2(-dz, dx), WL + CAUSE_TOP]);
     carry = (L - (10 - carry)) % CAUSEWAY.every;
   }
   return out;
@@ -219,7 +219,7 @@ export function keepFloor(world, x, y, z) {
     for (const B of BOX) { const dx = lx - B.x, dz = lz - B.z, ax = dx * B.c - dz * B.s, az = dx * B.s + dz * B.c; if (ax > B.x0 && ax < B.x1 && az > B.z0 + 0.2 && az < B.z1 - 0.2 && y > h + B.top - 1.2) f = max(f ?? -1e9, h + B.top); }
     for (const D of DISC) if (hypot(lx - D.x, lz - D.z) < D.r - 0.6 && y > h + D.top - 1.5) f = max(f ?? -1e9, h + D.top - (D.top > 24 ? 2.4 : 0));
   }
-  const rd = roadAt(world, x, z); if (rd && rd.drowned && rd.d < CAUSEWAY.w * 0.5 - 0.3 && y > WL - 1.6) f = max(f ?? -1e9, WL + CAUSEWAY.top);
+  const rd = roadAt(world, x, z); if (rd && rd.drowned && rd.d < CAUSEWAY.w * 0.5 - 0.3 && y > WL - 1.6) f = max(f ?? -1e9, WL + CAUSE_TOP);
   return f;
 }
 // where you are (Eleven Altars' keepWhere)

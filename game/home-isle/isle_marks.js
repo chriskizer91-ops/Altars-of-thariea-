@@ -21,8 +21,8 @@ import * as THREE from 'three';
 import { moonstair, needle, well, island, library, elderhollow, cottage, wellstair, observatory, beacon, WIND, WATERFALL, MIST, Col } from 'ea/landmarks.js';
 import { KIT, kitMaterials, pieceGeometry, pieceInstance, animateSpins } from 'ea/altars.js';
 import * as GEO from 'ea/geo.js';
-import { WL, U } from 'ea/world.js';
-import { SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, SITE_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
+import { U } from 'ea/world.js';
+import { CAVE, POOL, SPOTS, WELL_SPOTS, DRIFT_SPOTS, ALTAR_SPOTS, SITE_SPOTS, MS_EA_GROUND, eaGround, NUDGES } from './isle_layout.js';
 import * as EA_LAYOUT from 'ea/layout.js';
 import { epicGreat, greatSolids, groundUnder } from '../shared/epic_great.js';
 import { BAKED } from '../shared/epic/baked/bower.js';
@@ -160,14 +160,18 @@ export class IsleMarks {
       }); }
     await progress('Pouring the Veilfall', 0.955);
     { const L = S.library, f = L.falls, dx = L.dir.x, dz = L.dir.z, lidY = this.lidY = L.plateauTop;
-      const it = this.place('Hidden Library', library, [0, 0, 0], 0, 31, { fx: f.x, fz: f.z, gx: L.x, gz: L.z, lidY, dx, dz, cull: 1e9, h });
+      const up2 = CAVE.floor - CAVE.ea;      // (Dec 21) the whole cave stands higher, in the map's hillside
+      const it = this.place('Hidden Library', library, [0, up2, 0], 0, 31, { fx: f.x, fz: f.z, gx: L.x, gz: L.z, lidY: lidY - up2, dx, dz, cull: 1e9, h: (x, z) => h(x, z) - up2 });
       it.x = L.x; it.z = L.z; it.y = L.floor; it.r = L.r + 9;
+      // the lid's top takes the map's dark forest green, so it lies in the hillside
+      for (const V of it.levels) V.grp.traverse(o => { const g = o.geometry, q = g && g.attributes, c = q && q.color, nn = q && q.normal; if (!c || !nn || g.userData.lid) return; g.userData.lid = 1; const P = q.position;
+        for (let i = 0; i < P.count; i++) if (nn.getY(i) > 0.45 && P.getY(i) > lidY - up2 - 0.2) c.setXYZ(i, 0.035, 0.075, 0.034); c.needsUpdate = true; });
       // the falls: Eleven Altars' own sheet and mist, full width (9 m), from the lid's lip down to the water (11.4 m here)
-      const H = lidY + 0.4 - WL, fw = 9, sheet = new THREE.PlaneGeometry(fw, H, 8, 40), p = sheet.attributes.position;
+      const H = lidY + 0.4 - POOL.wl, fw = 9, sheet = new THREE.PlaneGeometry(fw, H, 8, 40), p = sheet.attributes.position;
       for (let i = 0; i < p.count; i++) { const t = Math.min(1, Math.max(0, (H / 2 - p.getY(i)) / H)); p.setZ(i, 2.2 * Math.sqrt(t) - 0.4 * t + 0.15 * sin(p.getX(i) * 2 + t * 4)); }
       sheet.translate(0, -H / 2 + lidY + 0.4, 0);
       const fall = new THREE.Mesh(sheet, WATERFALL()); fall.position.set(f.x + dx * 0.2, 0, f.z + dz * 0.2); fall.rotation.y = atan2(dx, dz); fall.frustumCulled = false; this.scene.add(fall);
-      const mm = MIST(), mist = [fall]; for (let k = 0; k < 5; k++) { const q = new THREE.Mesh(new THREE.PlaneGeometry(14 + k * 2, 9 + k), mm); q.position.set(f.x + dx * (2.5 + k * 0.8) + (-dz) * (k - 2) * 1.2, WL + 2.5 + k * 0.6, f.z + dz * (2.5 + k * 0.8) + dx * (k - 2) * 1.2); q.rotation.y = atan2(dx, dz) + (k - 2) * 0.25; this.scene.add(q); mist.push(q); }
+      const mm = MIST(), mist = [fall]; for (let k = 0; k < 5; k++) { const q = new THREE.Mesh(new THREE.PlaneGeometry(14 + k * 2, 9 + k), mm); q.position.set(f.x + dx * (2.5 + k * 0.8) + (-dz) * (k - 2) * 1.2, POOL.wl + 2.5 + k * 0.6, f.z + dz * (2.5 + k * 0.8) + dx * (k - 2) * 1.2); q.rotation.y = atan2(dx, dz) + (k - 2) * 0.25; this.scene.add(q); mist.push(q); }
       it.extra = mist; this.library = { x: L.x, z: L.z, r: L.r, floor: L.floor, lidY };
       U.uCave.value.set(L.x, L.z, L.r + 11, lidY - 1.5); }         // the cave's shadow on the ground (isle_place.js), here
     await progress('Growing Elderhollow', 0.958);

@@ -29,6 +29,10 @@ export { RING, TOWERS, WALLS, GATE, HALL, KEEP_TOWER, STATUE_HALL, CAUSEWAY };
 // the sea's 3 m), then the causeway runs on across the strait, as Eleven Altars' does.
 export const ROAD = [[0, 106], [2.2, 134], [4.6, 164], [8, 207], [12.7, 260], [16, 293], [18, 320], [19.3, 367], [20.3, 420], [21, 473]];
 export const COAST = 5;
+// (Dec 21) on the Tidemark map the causeway lies on a low sand spit, a hand above the sea: its paving there
+export const CAUSE_TOP = 0.5;
+// the ground the keep stands on: level at PAD.h (the middle of the headland's slope under its ring), out to the slope by PAD.out
+export const PAD = { r: 118, out: 205, foot: 236, h: 33 };
 
 export const keepSite = W => (W.sites || []).find(t => t.name === 'Hearthstone Keep') || (W.sites || [])[0] || null;
 export const keepToWorld = (S, x, z) => ({ x: S.x + x, z: S.z - z });

@@ -38,7 +38,6 @@ const AIR0 = { glide: false, vy: 0, speed: 0, dash: false, dive: false };   // A
 import { addUniforms, Mood } from '../shared/look.js';
 import { IsleWorld } from './isle_world.js';
 import { islePlace } from './isle_place.js';
-import { openSea } from './isle_sea.js';
 import { IsleMarks } from './isle_marks.js';          // Altars (step 2): the landmarks
 import { IsleGrowth } from './isle_growth.js';
 import { IsleLessons } from './isle_lessons.js';
@@ -118,8 +117,9 @@ async function start(preset) {
   world = new IsleWorld(scene, Q, DATA, islePlace(DATA, Q));
   world.curse = (x, z) => 0;
   await world.build(prog);
-  // Altars: the open sea round the island, out to the horizon (isle_sea.js)
-  sea = openSea(scene, world, U); world.stats.world += sea.tris;
+  // (Dec 21) the sea and the shores past the frame, as the Tidemark map has them (shared/mapland.js)
+  await world.chapterLand(prog, preset);
+  sea = { mesh: world.far.mesh, tris: world.far.tris, update() { } };
   // the solid shapes the witches stand on (Solids, as main.js). Altars (step 2): the landmarks hand theirs in as they are built
   solids = new Solids();
   marks = new IsleMarks(scene, world, solids, Q, preset); await marks.build(prog);

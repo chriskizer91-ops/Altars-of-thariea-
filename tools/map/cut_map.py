@@ -20,8 +20,8 @@ RAW = os.environ.get('MAP_RAW', '/home/claude/work/cut') + '/'
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 WL, K = 3.0, 1 / 3
 # the map's level (metres) that stands at 3 m in the game: the sea, or the land's own lake (None: a dry land, its old lift kept)
-LEVEL = {'home-isle': 3.0, 'mirrormere': 24.1, 'bogmire': 3.0, 'heartwood': 6.0, 'northwood': None, 'harvest': None, 'stormwall': 0.0, 'frostcrown': None, 'mesas': None, 'glass': None, 'heartisle': 0.0}
-MANY = {'bogmire', 'heartwood', 'home-isle', 'mirrormere'}      # lands with water at several levels
+LEVEL = {'home-isle': 0.0, 'mirrormere': 24.1, 'bogmire': 3.0, 'heartwood': 6.0, 'northwood': None, 'harvest': None, 'stormwall': 0.0, 'frostcrown': None, 'mesas': None, 'glass': None, 'heartisle': 0.0}
+MANY = {'bogmire', 'heartwood', 'mirrormere'}      # lands with water at several levels
 SEA_AS_LAKE = {'stormwall'}                                       # Eleven Altars' cut writes this land's sea as kind 2 (swum and waded as a lake)
 
 
@@ -36,6 +36,8 @@ def b64(a): return base64.b64encode(a.tobytes()).decode()
 def main(land):
     f = glob.glob(os.path.join(REPO, 'game', land, '*_data.js'))[0]; s = open(f).read(); head = s[:s.index('export default')]; D = json.loads(s[s.index('{'):s.rindex('}') + 1])
     H, KD = pictures(); C = D['coarse']; n = C['n']; cx, cy = D['atlas']['centre']
+    D.setdefault('scale', {'k': K, 'flipZ': True})      # (Home Isle's own cut had none)
+    if land == 'home-isle': D.pop('valley', None); C.pop('w', None)      # Eleven Altars' ten-sided valley is not on the map
     lift = -LEVEL[land] + WL if LEVEL[land] is not None else D['scale']['eaYOffset']      # game = (map + lift - 3) / 3 + 3
     here = lambda h: (h + lift - WL) * K + WL
     x = C['x0'] + np.arange(n) * C['step']; z = C['z0'] - np.arange(n) * C['step']        # row j at z0 - j * step (row 0 the south edge)

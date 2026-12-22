@@ -18,6 +18,7 @@
 import { MOONSTAIR, NEEDLE, WELLS, DRIFT, FALLS, GROTTO, PLATEAU, MESAS, ELDERHOLLOW, COTTAGE, WELLSTAIR, OBSERVATORY, KEEPOUT } from 'ea/layout.js';
 import { ALTARS, eaHeightFn } from 'ea/world.js';
 import { HOME_SITES } from 'ea/altars2/sites.js';
+import { MAP_PLACES } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 import FINDS from './finds.json';      // Dec 9: the Drift's fifth island lifted (finds.json driftLift)
 
 const K = 1 / 3;
@@ -31,9 +32,14 @@ export const eaGround = (X, Z) => eaHeightFn(X, Z);
 
 // ---------------------------------------------------------------- the structures (full size, at their one-third spots)
 const ms = here(MOONSTAIR.x, MOONSTAIR.z), nd = here(NEEDLE.x, NEEDLE.z);
-const falls = here(FALLS.x, FALLS.z), fdir = { x: FALLS.dx, z: -FALLS.dz };                  // the gorge's way out, from the falls
-// the cave behind the falls, full size: its middle 15 m behind the falls (Eleven Altars' GROTTO), its lid at the plateau's top
-const grotto = { x: falls.x - fdir.x * 15, z: falls.z - fdir.z * 15, r: GROTTO.r, floor: GROTTO.floor };
+// (Dec 21) the cave behind the falls stands where the Tidemark map has the Hidden Library, in the north side of the map's hill:
+// the falls pour from the terrace over it, straight downhill to the north, into a small pool. Its floor is CAVE.floor up (Eleven
+// Altars' cave has its floor at 3.7 m: isle_marks.js lifts the whole model by the difference)
+export const CAVE = { floor: 36, ea: GROTTO.floor, lid: PLATEAU.h * K + 2 - GROTTO.floor };
+const fdir = { x: 0, z: -1 };                                                                  // the way out, from the falls
+const hl = MAP_PLACES['home-isle']['Hidden Library'][0];
+const grotto = { x: hl[0], z: hl[1], r: GROTTO.r, floor: CAVE.floor }, falls = { x: hl[0] + fdir.x * 15, z: hl[1] + fdir.z * 15 };
+export const POOL = { x: falls.x + fdir.x * 3.5, z: falls.z + fdir.z * 3.5, rx: 8.5, rz: 7, wl: CAVE.floor - 0.7 };
 const garden = here(DRIFT[DRIFT.length - 1].x, DRIFT[DRIFT.length - 1].z);
 export const SPOTS = {
   moonstair: { ...ms, name: 'Moonstair', h: MOONSTAIR.h, turns: MOONSTAIR.turns, r: 7 },
@@ -43,7 +49,7 @@ export const SPOTS = {
   wellstair: { ...here(WELLSTAIR.x, WELLSTAIR.z), name: 'Wellstair', r: WELLSTAIR.r, depth: WELLSTAIR.depth },
   observatory: { ...here(OBSERVATORY.x, OBSERVATORY.z), name: 'Starfall Observatory', rot: turn(5.85 - Math.PI), r: 8 },
   beacon: { ...here(MESAS[2].x, MESAS[2].z), name: 'Lantern Mesa beacon', r: 1.2 },
-  library: { ...grotto, name: 'Hidden Library', falls, dir: fdir, plateauTop: PLATEAU.h * K + 2 },
+  library: { ...grotto, name: 'Hidden Library', falls, dir: fdir, plateauTop: CAVE.floor + CAVE.lid },
   garden: { ...garden, name: 'Sky Garden', y: DRIFT[DRIFT.length - 1].y, rr: DRIFT[DRIFT.length - 1].r },
 };
 // the Moonstair's foot in Eleven Altars, for the heights of what floats and of the updrafts' tops
@@ -104,20 +110,20 @@ export const LEVEL = [
   lv(SPOTS.moonstair, 12, 28), lv(SPOTS.needle, 14, 32), lv(SPOTS.elderhollow, 14, 30), lv(SPOTS.cottage, 13, 28), lv(SPOTS.wellstair, 14, 30),
   // the Starfall Observatory on the Low Mesa: the mesa's top at one third is about 12 m across its middle; widened to 15 m
   // so the full-size observatory (8 m round) and its fallen stones stand on it
-  lv(SPOTS.observatory, 15, 19, true),
+  lv(SPOTS.observatory, 13, 32, true),
   ...WELL_SPOTS.map(w => lv(w.at, 4, 9)),
   // the great altar, the Lovers' Bower (Dec 21, 2026): its paving is flat and only a hand high, so the ground under it is too
-  lv(SITE_SPOTS.find(s => s.kind === 'great'), 4.4, 8.5, true),
+  lv(SITE_SPOTS.find(s => s.kind === 'great'), 5.5, 14, true),
+  // (Dec 21) on the map's hill the ground slopes nearly everywhere: a small level place for each altar, the beacon and the start
+  ...ALTAR_SPOTS.map(a => lv(a, 2.6, 8, true)), ...SITE_SPOTS.filter(s => s.kind !== 'great').map(a => lv(a, 3.4, 10, true)), lv(SPOTS.beacon, 2.5, 8, true), lv({ x: 0, z: 175 }, 5, 16, true),
 ];
 // HOLES: dug ground. The Wellstair's shaft (full size: 6 m across... 12 m deep), and the Hidden Library's cave (full size:
 // its floor 14 m round its middle, Eleven Altars' own way of digging it)
 export const HOLES = { wellstair: SPOTS.wellstair, grotto,
-  // the cave needs rock round it and over it. At one third the falls' plateau is about 20 m across and the full-size cave
-  // (28 m across, 42 with its sloping walls) would dig most of it away; so behind the falls the plateau is widened, at its
-  // own one-third height (14 m), to 30 m round the cave's middle, and the gorge's head below the falls is widened to the
-  // falls' full width (Eleven Altars' 18 m gorge, narrowing to this island's 6 m over 30 m), so the full-size falls fit
-  plateau: { x: grotto.x, z: grotto.z, r0: GROTTO.r + 16, r1: GROTTO.r + 26, top: PLATEAU.h * K + 2, falls, dir: fdir },
-  gorgeHead: { falls, dir: fdir, len: 30, hw0: 9, hw1: 3, wall: 4, floor: (3 - 0.6) * K + 2 },
+  // a terrace cut level over the cave (its lid joins it), running out into the hill behind; and a short gully in front of the
+  // falls, full width (18 m) at the pool, down to the open hillside
+  plateau: { x: grotto.x, z: grotto.z, r0: GROTTO.r + 9, r1: GROTTO.r + 28, top: CAVE.floor + CAVE.lid, falls, dir: fdir },
+  gorgeHead: { falls, dir: fdir, len: 30, hw0: 9, hw1: 4, wall: 5, floor: POOL.wl - 0.7, lip: 9, fall: 0.12 },
 };
 // DRY: no still water here (the shaft's floor lies below the lake's level)
 export const DRY = [{ x: SPOTS.wellstair.x, z: SPOTS.wellstair.z, r: WELLSTAIR.r + 4 }];

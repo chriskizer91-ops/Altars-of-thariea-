@@ -52,6 +52,10 @@ export function harvestPlace(data, Q) {
     kinds: (Q2) => [...covenTreeKinds(Q2), ...farmKinds(Q2)],
     scatter(world, K, R, f) {
       EAH.scatter(world, K, R, f);
+      // (Dec 21) the Tidemark map has trees standing along the plots' sides and only here and there a hedge: about half of the
+      // hedge stretches are an oak or a birch instead, or nothing
+      if (K.hedgerow) { const keepH = []; for (const t of K.hedgerow.items) { if (R() < 0.45) { keepH.push(t); continue; } const n = (R() < 0.6 ? 'c_oak' : 'c_birch') + (R() < 0.5 ? '0' : '1');
+        if (K[n] && R() < 0.6) { const x = t[0] + (R() - 0.5) * 4, z = t[2] + (R() - 0.5) * 4; if (world.slopeAt(x, z) < 0.6) K[n].items.push([x, world.h(x, z), z, R() * 6.283, 0.8 + R() * 0.5]); } } K.hedgerow.items = keepH; }
       // Home Isle's and Mirrormere's: no rock or bush stuck out of a steep face
       for (const n of ['rock', 'bush', 'crystal']) if (K[n]) K[n].items = K[n].items.filter(t => world.slopeAt(t[0], t[2]) < 1.3);
       // nothing that stands on the places (harvest_world.js keep: the great altar and the horse's eye, the barrows, the

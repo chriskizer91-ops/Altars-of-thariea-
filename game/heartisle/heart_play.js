@@ -638,7 +638,7 @@ function windFx(dt) {
   const s = player.wind || 0;
   // Altars (Heartisle): the sea's edge: the region's own push at the wall, on foot, swimming and in the air, as the current
   // (Eleven Altars' lore for the Heartisle: 'the currents')
-  if (s > 0.02 && !S.windTold) { S.windTold = true; toast('A strong current pushes you back toward the island.', 3000); }
+  if (s > 0.02 && !S.windTold) { S.windTold = true; toast(world.h(player.pos.x, player.pos.z) < world.wlAt(player.pos.x, player.pos.z) ? 'A strong current pushes you back toward the shore.' : 'A hard wind turns you back toward the keep.', 3000); }
   if (s < 0.4) S.windTold = s < 0.02 ? false : S.windTold;
   if (s <= 0.02) return;
   const wd = world.windAt(player.pos.x, player.pos.z), n = Math.min(60, Math.round(s * 900 * dt));
