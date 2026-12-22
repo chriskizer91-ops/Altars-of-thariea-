@@ -1,0 +1,11 @@
+from job import *
+j=Job('t1')
+def add(n,g): j.hisdraw(n,g=g)
+for n,g in [('blight_giant','a'),('blight_weeping','b'),('blight_colossus','c'),('blight_snag','d')]: add(n,g)
+j.view('v0.jpg',(45,14,45),(1,20,2),48,34,(1,20,2),aor=2.,g='a')
+j.view('v1.jpg',(9,3.4,11),(0,5,0),60,34,(1,20,2),g='a')
+j.view('v2.jpg',(50,14,45),(4,18,-2),48,38,(4,18,-2),aor=2.,g='b')
+j.view('v3.jpg',(230,60,230),(10,95,0),52,170,(10,95,0),aor=5.,g='c')
+j.view('v4.jpg',(60,12,70),(0,35,0),70,170,(10,95,0),aor=3.,g='c')
+j.view('v5.jpg',(38,14,42),(3,17,2),48,30,(1,20,2),aor=2.,g='d')
+j.run(); sheet(['v%d.jpg'%i for i in range(6)],3,'t1.jpg')

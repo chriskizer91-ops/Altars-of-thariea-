@@ -37,7 +37,8 @@ import { candleGroup, tickCandles, setLit as candleLit } from '../shared/candles
 import * as A from '../shared/altar_rules.js';
 import { makeGrowthUI } from '../shared/growth_ui.js';
 import { BOSSES } from '../shared/boss_rules.js';
-import { Journey } from '../shared/journey.js';
+import { Journey, next as nextLand } from '../shared/journey.js';
+const ONWARD = nextLand('northwood');      // (Dec 22, 2026: the Honeysuckle Isle, between Northwood and Harvest Downs)
 import { tripOf } from './north_trip.js';      // (the journey: arriving from the Heartwood, leaving for Harvest Downs)
 import { fixNormals } from './north_look.js';
 import FINDS from './north_finds.json';
@@ -362,7 +363,7 @@ export class NorthGrowth {
     this.events.push({ t: P.S.t, what: 'great lit', level: s.level }); this.ev('greatLit', { places: A.allows(s.level).pieces, candles: A.allows(s.level).candles });
     this.eased = true; this.easeEdge();
     this.lighting = false;
-    await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in clusters of three and two. The wind eases on the ridges to the north-east, toward Harvest Downs.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
+    await ui.setAt(g, { result: { ok: true, ...res.set }, before, title: `Level ${s.level}`, sub: `The great altar is lit. Your altar grows: ${A.allows(s.level).pieces} places and ${A.allows(s.level).candles} candles, in clusters of three and two. The wind eases on the ridges to the north-east, where Noi's ship waits.`, secs: fast ? 0.05 : 3.2, fast, why: 'great altar lit' });
   }
   // ---------------------------------------------------------------- the way on (north_finds.json wayOut; isle_growth.js wayOut, from the great altar)
   wayOut() {
@@ -481,12 +482,12 @@ export class NorthGrowth {
     d.innerHTML = `<div style="width:min(420px,100%);border-radius:18px;padding:18px 18px 14px;background:rgba(26,12,38,.97);border:1px solid rgba(240,201,122,.5);text-align:center">
       <h2 style="margin:0 0 4px;font:700 28px var(--serif);color:#f6dfbc">Northwood</h2><div style="color:#b9a6cf;font-size:15px;margin-bottom:10px">${Journey.inGame() ? 'Noi\'s ship waits where the wind has eased.' : 'This is as far as the build goes.'}</div>
       <table style="width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums">${row('Level', s.level)}${row('Pieces found', `${pieces.filter(f => this.taken.has(f)).length} of ${pieces.length}`)}${row('Places found', `${this.found.size} of ${this.places.length}`)}${row('Camp altars raised', `${raised} of ${this.sites.filter(o => o.kind === 'lesser').length}`)}${row('Time played', `${mins} min ${String(secs).padStart(2, '0')} s`)}</table>
-      <button class="gr-btn" id="gEndSail" style="width:100%;margin-top:14px;min-height:50px">Sail on to Harvest Downs</button>
+      <button class="gr-btn" id="gEndSail" style="width:100%;margin-top:14px;min-height:50px">Sail on to ${ONWARD.place}</button>
       <button class="gr-btn" id="gEndBack" style="width:100%;margin-top:8px;min-height:50px">Back to the wood</button></div>`;
     document.body.appendChild(d); P.pause(); this.left = true; this.events.push({ t: P.S.t, what: 'left' }); this.save('left');
-    // the journey: Noi's ship takes them on to Harvest Downs with what they carry; on this page alone its card says so and
-    // stands over this one ("Stay here" comes back to it), and the carried save waits for Harvest Downs' page
-    d.querySelector('#gEndSail').onclick = () => { this.events.push({ t: P.S.t, what: 'sail', to: 'harvest' }); this.sailed = this.carriedOut(); Journey.leave('harvest', this.sailed); };
+    // the journey: Noi's ship takes them on to the next land with what they carry; on this page alone its card says so and
+    // stands over this one ("Stay here" comes back to it), and the carried save waits for the next land's page
+    d.querySelector('#gEndSail').onclick = () => { this.events.push({ t: P.S.t, what: 'sail', to: ONWARD.id }); this.sailed = this.carriedOut(); Journey.leave(ONWARD.id, this.sailed); };
     d.querySelector('#gEndBack').onclick = () => {
       d.remove(); const e = this.edge, k = (e.r - 40) / e.r;
       for (const v of [P.player(), P.ally()]) { v.pos.x = e.from.x + (e.x - e.from.x) * k + (v === P.player() ? 0 : 2); v.pos.z = e.from.z + (e.z - e.from.z) * k; v.pos.y = max(P.world.h(v.pos.x, v.pos.z), P.world.wlAt(v.pos.x, v.pos.z) - 0.9); v.vy = 0; }

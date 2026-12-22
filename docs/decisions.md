@@ -3,6 +3,22 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 21, 2026 (evening)
+
+- **The Honeysuckle witch's tower: the place and her notes (21:47).** Shown the plan (a small wooded island off the west
+  coast near Northwood, reached on Noi's ship after Northwood; no altar, no boss; a note on each of four floors; a glimpse
+  of her on the roof; honeysuckle blooming gold up the tower; spells 20% stronger for good, later bosses 12% tougher), with
+  the four notes written out: "Yes, go ahead with the island near Northwood and her four notes as written" (The notes are in
+  `game/honeysuckle/honey_words.js`: do not change a letter of them without his word.)
+- **Which tower (21:45).** "The honeysuckle tower is now in the repo." (Thariea-system-maps,
+  `playable/Honeysuckle-Tower-Microcosm.html`.)
+- **What the Honeysuckle witch is doing, and what her tower is for (21:29).** "basically the honeysuckle witch is like
+  fighting the gnaw on a higher plane and once the witches go to her Tower that should be like a point at which they get
+  more power."
+- **The eclipse and the Gnaw (21:29).** "The eclipse is just happening at the same time as this happens the gnaw isn't
+  causing it to happen. And the eclipse isn't causing the gnaw to happen. So ending on a star is still good."
+- **The last fight (21:29).** "in the last fight keep calling it so the cold heart stays the last fight"
+
 ## December 14, 2026
 
 - **Building starts again: finish the whole game (12:40 his time, 18:40 UTC).** "Ok altars of thariea I want to see if

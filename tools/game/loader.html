@@ -37,10 +37,12 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
   var NAMES = {
     'home-isle': ['I', 'Home Isle', 'Curse of the Moonwood'], 'mirrormere': ['II', 'Mirrormere', 'Moonlight in the Mere'],
     'bogmire': ['III', 'Bogmire Fen', 'Lamps of the Black Fen'], 'heartwood': ['IV', 'The Heartwood', 'The Tolling'],
-    'northwood': ['V', 'Northwood', 'Midnight'], 'harvest': ['VI', 'Harvest Downs', 'The Reaping'],
+    'northwood': ['V', 'Northwood', 'Midnight'], 'honeysuckle': ['', 'Honeysuckle Isle', 'The Honeysuckle Tower'], 'harvest': ['VI', 'Harvest Downs', 'The Reaping'],
     'stormwall': ['VII', 'The Stormwall', 'Cliffs of the Wrecklight'], 'frostcrown': ['VIII', 'Frostcrown Peaks', 'Crown of Frost'],
     'mesas': ['IX', 'Red Mesas', 'The Third Sun'], 'glass': ['X', 'Glass Desert', 'The Hourglass'], 'heartisle': ['XI', 'The Heartisle', 'The Eleventh Altar']
   };
+  // a chapter by its number, or a visit between two chapters by its name alone
+  function called(l) { return (NAMES[l][0] ? 'Chapter ' + NAMES[l][0] + ' · ' : '') + NAMES[l][1]; }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   // Noi's ship (game/shared/journey.js): the next land opens in this same file
@@ -59,7 +61,7 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
   function open(land) {
     if (!NAMES[land] || !document.getElementById('L-' + land)) return fail('no such chapter');
     $('menu').style.display = 'none'; $('chapters').style.display = 'none';
-    say('Chapter ' + NAMES[land][0] + ' · ' + NAMES[land][1] + '…');
+    say(called(land) + '…');
     put(AT, land);
     if (hash.get('go') !== land) { var u = new URL(location.href); u.hash = 'go=' + land; history.replaceState(null, '', u.toString()); }
     setTimeout(function () {
@@ -101,12 +103,12 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
   var at = get(AT), menu = $('menu'), ch = $('chapters');
   function btn(parent, html, cls, fn) { var b = document.createElement('button'); b.innerHTML = html; if (cls) b.className = cls; b.onclick = fn; parent.appendChild(b); return b; }
   if (at && NAMES[at]) {
-    btn(menu, 'Carry on<small>Chapter ' + NAMES[at][0] + ' · ' + NAMES[at][1] + '</small>', '', function () { open(at); });
+    btn(menu, 'Carry on<small>' + called(at) + '</small>', '', function () { open(at); });
   } else {
     btn(menu, 'Begin<small>Chapter I · Home Isle</small>', '', function () { open('home-isle'); });
   }
   btn(menu, 'Chapters', 'quiet', function () { ch.style.display = ch.style.display === 'block' ? 'none' : 'block'; });
-  (META.lands || []).forEach(function (l) { btn(ch, '<b>' + NAMES[l][0] + '</b>' + NAMES[l][1] + ' · ' + NAMES[l][2], 'quiet', function () { open(l); }); });
+  (META.lands || []).forEach(function (l) { btn(ch, '<b>' + (NAMES[l][0] || '✿') + '</b>' + NAMES[l][1] + ' · ' + NAMES[l][2], 'quiet', function () { open(l); }); });
 })();
 </script>
 </body>

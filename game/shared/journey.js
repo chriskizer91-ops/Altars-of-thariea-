@@ -25,7 +25,7 @@ export const LANDS = [
   // (Dec 22, 2026; Christopher: "Yes, go ahead with the island near Northwood") a visit between two chapters, with no altar and
   // no great beastie: the Honeysuckle witch's tower, where every spell grows stronger for good (rules/spells.json gifts). To
   // move it on the journey: move this one line, run tools/honeysuckle/give_gift.py, and set the words of the land before it
-  { id: 'honeysuckle', n: 5.5, roman: null, place: 'The Honeysuckle Isle', title: 'The Honeysuckle Tower', levels: [11, 11], visit: true },
+  { id: 'honeysuckle', n: 5.5, roman: null, place: 'Honeysuckle Isle', title: 'The Honeysuckle Tower', levels: [11, 11], visit: true },
   { id: 'harvest', n: 6, roman: 'VI', place: 'Harvest Downs', title: 'The Reaping', levels: [11, 12] },
   { id: 'stormwall', n: 7, roman: 'VII', place: 'The Stormwall', title: 'Cliffs of the Wrecklight', levels: [13, 14] },
   { id: 'frostcrown', n: 8, roman: 'VIII', place: 'Frostcrown Peaks', title: 'Crown of Frost', levels: [15, 15] },

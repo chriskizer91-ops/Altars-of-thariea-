@@ -18,7 +18,7 @@
 import base64, gzip, hashlib, json, os, re, sys
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LANDS = ['home-isle', 'mirrormere', 'bogmire', 'heartwood', 'northwood', 'harvest', 'stormwall', 'frostcrown', 'mesas', 'glass', 'heartisle']
+LANDS = ['home-isle', 'mirrormere', 'bogmire', 'heartwood', 'northwood', 'honeysuckle', 'harvest', 'stormwall', 'frostcrown', 'mesas', 'glass', 'heartisle']
 OUT = os.path.join(R, 'build', 'altars-of-thariea.html')
 RX = re.compile(r'[A-Za-z0-9+/]{2000,}={0,2}')
 
