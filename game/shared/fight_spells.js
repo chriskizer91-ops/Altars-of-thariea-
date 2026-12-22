@@ -45,6 +45,9 @@ export class FightSpells {
   hero(k) { return this.f.heroes.find(h => h.kind === k); }
   chest(h, up = 1.3) { return h.w.pos.clone().add(V3(0, up, 0)); }
   foeAt(u) { return u.target.point().clone(); }
+  // where a blow lands to be seen: on the side of it that faces the witches, not in the middle of a great beast
+  faceAt(u) { const p = this.foeAt(u), S = this.f.stage, d = V3(S.c0.x - p.x, 0, S.c0.z - p.z).normalize(); return p.addScaledVector(d, (u.target.radius || 0.8) * 0.8); }
+  grand(u) { return Math.max(1, Math.min(2.4, this.size(u) * 0.62)); }      // (how much larger a small thing is drawn when it lands on a great beast)
   size(u) { return Math.max(0.9, (u.target.radius || 0.8) * 1.15); }
   dist(h, u) { return Math.hypot(u.pos.x - h.w.pos.x, u.pos.z - h.w.pos.z); }
   // ---------------------------------------------------------------- her move, joined and hurried so that it strikes when the rules say it lands
@@ -106,14 +109,15 @@ export class FightSpells {
     return { look: () => mid.clone(), pos: () => mid.clone().addScaledVector(S.perp, -side * d * 0.78).addScaledVector(S.dir, -d * 0.6).add(V3(0, 0.7, 0)), push: 0.1, foe: true };
   }
   // the foe, or all of them: from the witches' side, near enough to see it land
-  onFoes(U, k = 1) {
+  // (low: what happens is at its feet, so the ground is in the picture)
+  onFoes(U, k = 1, low = false) {
     const S = this.f.stage, c = () => U.reduce((a, u) => a.add(this.foeAt(u)), V3()).multiplyScalar(1 / U.length), m = c(), r = Math.max(...U.map(u => Math.hypot(this.foeAt(u).x - m.x, this.foeAt(u).z - m.z) + this.size(u) * 1.25)) * k, d = this.far(Math.max(1.5, r * 1.15), Math.max(1.35, r * 1.05));
     const room = S.c0.distanceTo(m) + 5; if (d > room) return null;      // (a great beast already fills the wide shot)
-    return { look: () => c().add(V3(0, 0.15 * r + (k - 1) * 0.9 * r, 0)), pos: () => c().addScaledVector(S.dir, -d * 0.92).addScaledVector(S.perp, d * 0.3).add(V3(0, d * 0.24 + 0.2, 0)), push: 0.1, foe: true };
+    return { look: () => c().add(V3(0, low ? -0.12 * r : 0.15 * r + (k - 1) * 0.9 * r, 0)), pos: () => c().addScaledVector(S.dir, -d * 0.92).addScaledVector(S.perp, d * 0.3).add(V3(0, d * 0.24 + 0.2, 0)), push: 0.1, foe: true };
   }
   // list: [[from, to, shot], ...] seconds after the cast began
   film(list) { const L = list.filter(x => x[2]).map(([from, to, s]) => ({ from, to, ...s })); this.shots = L.length ? { t: 0, list: L, end: Math.max(...L.map(x => x.to)) } : null; }
-  filmBlow(h, U, e, k = 1) { const cut = Math.max(0.15, e.hitAt - 0.62), slow = e.hitAt > 1.6; this.film([slow ? [0.02, cut, this.onHer(h)] : [0, 0, null], [cut, e.hitAt + 0.95, this.onFoes(U, k)]]); }
+  filmBlow(h, U, e, k = 1) { const cut = Math.max(0.15, e.hitAt - 0.62), slow = e.hitAt > 1.6; this.film([slow ? [0.02, cut, this.onHer(h)] : [0, 0, null], [cut, e.hitAt + 0.95, this.onFoes(U, k, e.id === 'foxfireLure' || e.id === 'thornwake')]]); }
   // ---------------------------------------------------------------- every frame
   update(dt) {
     this.t += dt; this.looks.update(dt);
@@ -143,22 +147,22 @@ export class FightSpells {
     const f = this.f, L = this.looks, C = f.core, h = e.who ? this.hero(e.who) : null, foe = e.foe != null ? f.foes[e.foe] : null, S = f.stage, wide = len => { f.camFocus = { wide: true, t: 0, len }; };
     switch (e.what) {
       case 'spell': case 'great': {
-        const U = (e.foes || [e.foe]).map(i => f.foes[i]).filter(Boolean), at = U.map(u => () => this.foeAt(u)), hit = e.hitAt, hand = () => this.chest(h, 1.35), many = U.length > 1, big = this.size(foe); if (e.id !== 'lunara' && e.id !== 'envoi') this.filmBlow(h, U, e, { sealedFate: 1.5, hollowmark: 1.45, galeKnot: 1.2 }[e.id] || 1);
-        if (e.id === 'crescentBlades') { this.move(h, 'crescentBlades', hit, foe); L.blades(hand, at, { n: e.n, launch: hit - 0.34, gap: e.gap }); f.camFocus = { w: h.w, t: 0, len: 1.9, foe, wide: many }; }
+        const U = (e.foes || [e.foe]).map(i => f.foes[i]).filter(Boolean), at = U.map(u => () => this.foeAt(u)), face = U.map(u => () => this.faceAt(u)), gr = this.grand(foe), hit = e.hitAt, hand = () => this.chest(h, 1.35), many = U.length > 1, big = this.size(foe); if (e.id !== 'lunara' && e.id !== 'envoi') this.filmBlow(h, U, e, { sealedFate: 1.5, hollowmark: 1.45, galeKnot: 1.2, foxfireLure: 1.3, crescentBlades: 1.15, thornwake: 1.25, jestSparks: 1.15 }[e.id] || 1);
+        if (e.id === 'crescentBlades') { this.move(h, 'crescentBlades', hit, foe); L.blades(hand, face, { big: gr, n: e.n, launch: hit - 0.34, gap: e.gap }); f.camFocus = { w: h.w, t: 0, len: 1.9, foe, wide: many }; }
         else if (e.id === 'thornwake') {
-          if (e.step >= 3) { this.move(h, 'stag', hit, foe); wide(e.len); this.film([[0.02, e.first ? 1.3 : 0.02, this.onHer(h)], [e.first ? 1.3 : 0.02, hit - 0.35, this.onCalled(h)], [hit - 0.35, hit + 1.0, this.onFoes(U, 1.35)]]); this.later(hit, () => { for (const u of U) L.briars(u.pos, { r: this.size(u) * 0.95, tall: 1.2 + this.size(u) * 0.9, n: 12, ring: 2, stay: 1.8 }); }); }
+          if (e.step >= 3) { this.move(h, 'stag', hit, foe); wide(e.len); this.film([[0.02, e.first ? 1.3 : 0.02, this.onHer(h)], [e.first ? 1.3 : 0.02, hit - 0.35, this.onCalled(h)], [hit - 0.35, hit + 1.0, this.onFoes(U, 1.35, true)]]); this.later(hit, () => { for (const u of U) L.briars(u.pos, { r: this.size(u) * 0.95, tall: 1.2 + this.size(u) * 0.9, n: 12, ring: 2, stay: 1.8 }); }); }
           else { this.move(h, 'thornwake', hit, foe); this.later(hit - 0.12, () => L.briars(foe.pos, { r: big * 0.95, tall: 1.1 + big * 0.7 + (e.step - 1) * 0.5, n: e.step > 1 ? 13 : 9, ring: e.step, stay: 1.6 })); f.camFocus = { w: h.w, t: 0, len: e.len, foe, wide: true }; }
         }
-        else if (e.id === 'jestSparks') { this.move(h, 'jestSparks', hit * 0.75, foe); L.sparks(hand, at[0], { n: e.n, launch: hit - 0.36, gap: e.gap }); f.camFocus = { w: h.w, t: 0, len: 1.7, foe }; }
+        else if (e.id === 'jestSparks') { this.move(h, 'jestSparks', hit * 0.75, foe); L.sparks(hand, face[0], { big: gr, n: e.n, launch: hit - 0.36, gap: e.gap }); f.camFocus = { w: h.w, t: 0, len: 1.7, foe }; }
         else if (e.id === 'galeKnot') { this.move(h, 'galeKnot', hit * 0.6, foe); L.galeKnot(hand, at, { step: e.step, hit, size: big * 1.15 }); wide(e.len); }
-        else if (e.id === 'foxfireLure') { this.move(h, 'foxfireLure', hit * 0.5, foe); L.foxRun(() => this.chest(h, 1.2), at[0], { hit, start: hit > 1.6 ? 1.0 : 0.3 }); wide(e.len); }
-        else if (e.id === 'hollowmark') { this.move(h, 'hollowmark', hit * 0.9, foe); L.mark(e.foe, at[0], { hit, size: Math.min(2.6, big * 1.25), over: big }); wide(e.len); }
+        else if (e.id === 'foxfireLure') { this.move(h, 'foxfireLure', hit * 0.5, foe); L.foxRun(() => this.chest(h, 1.2), face[0], { big: gr, hit, start: hit > 1.6 ? 1.0 : 0.3 }); wide(e.len); }
+        else if (e.id === 'hollowmark') { this.move(h, 'hollowmark', hit * 0.9, foe); L.mark(e.foe, face[0], { hit, size: Math.min(2.6, big * 1.25), over: big }); wide(e.len); }
         else if (e.id === 'lunara') this.lunara(h, foe, e, big);
         else if (e.id === 'envoi') this.envoi(h, foe, U, e, big);
         else if (e.id === 'sealedFate') { if (e.step >= 2) { this.move(h, 'curtainCall', hit, foe); L.curtain(at[0], S.perp, S.dir, { hit, size: big }); f.say('Curtain Call', 2200); } else { this.move(h, 'sealedFate', hit - 0.5, foe); L.sealFalls(at[0], { hit, size: big }); f.say('Sealed Fate', 1800); } wide(e.len); }
         if (e.what === 'great' && f.emit) f.emit('fightGreat', { id: e.id });
         return true; }
-      case 'blade': if (e.step > 1) this.later(0.55, () => L.slash(this.foeAt(foe), S.dir, e.who, e.step)); return false;      // (the land walks her in and out)
+      case 'blade': if (e.step > 1) this.later(0.55, () => L.slash(this.faceAt(foe), S.dir, e.who, e.step, this.grand(foe))); return false;      // (the land walks her in and out)
       case 'cast': {
         if (e.id === 'lunarMend') { const down = f.heroes.some(x => x.down) && e.step >= 3; this.move(h, down ? 'raise' : e.step >= 4 ? 'garden' : 'lunarMend', e.hitAt); }
         else if (e.id === 'mirage') this.move(h, e.step >= 2 ? 'mirage2' : 'mirage', e.hitAt, f.foes.find(u => u.hp > 0));
@@ -176,7 +180,7 @@ export class FightSpells {
       case 'moonGone': L.leave('moons'); return true;
       case 'held': f.num(this.foeAt(foe).add(V3(0, 0.7, 0)), 'held', '#bfe8b0'); return true;
       case 'burning': L.burning(e.foe, () => this.foeAt(foe), this.size(foe) * 0.8); return true;
-      case 'burn': L.flare(this.foeAt(foe)); if (e.left <= 0) L.leave('burn' + e.foe); return true;
+      case 'burn': L.flare(this.faceAt(foe), this.grand(foe)); if (e.left <= 0) L.leave('burn' + e.foe); return true;
       case 'marked': f.say('Hollowmark: it takes a quarter more from both', 2200); return true;
       case 'markGone': L.leave('mark' + e.foe); return true;
       case 'cut': L.leave('mark' + e.foe); L.leave('burn' + e.foe); return false;

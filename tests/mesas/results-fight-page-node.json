@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T00:31:14.510Z",
+ "when": "2026-12-22T01:07:29.314Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 27
+    "ms": 40
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 5047.023034
+     "at": 5161.924565
     },
     {
      "closed": false,
-     "at": 5082.076345
+     "at": 5210.164008
     },
     {
      "closed": true,
-     "at": 5215.114535
+     "at": 5345.836812
     },
     {
      "closed": false,
-     "at": 5220.667069
+     "at": 5350.754207
     }
    ]
   },
@@ -143,7 +143,7 @@
    "what": "husk: frames and taps (careful, L17)",
    "ok": true,
    "got": {
-    "frames": 723,
+    "frames": 724,
     "taps": 6
    }
   },
@@ -163,6 +163,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -200,6 +201,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -224,6 +226,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -248,6 +251,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -308,36 +312,6 @@
      "flinch",
      "flinch",
      "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "attack",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
      "gnaw",
      "flinch",
      "flinch",
@@ -348,9 +322,40 @@
      "flinch",
      "flinch",
      "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "attack",
+     "flinch",
      "attack",
      "flinch",
      "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "gnaw",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
      "flinch",
      "flinch",
      "cutloose",
@@ -414,7 +419,7 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.61,
+      "gauge": 0.63,
       "down": false
      },
      {
@@ -536,7 +541,7 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 27
+    "turns": 24
    }
   },
   {

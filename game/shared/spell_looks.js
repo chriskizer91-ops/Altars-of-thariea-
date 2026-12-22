@@ -36,6 +36,8 @@ const T = {
   streak: () => pic('streak', 128, g => { for (let i = 0; i < 26; i++) { const y = Math.random() * 128, w = 30 + Math.random() * 98, x = Math.random() * 128, q = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(0.5, `rgba(255,255,255,${0.25 + Math.random() * 0.6})`); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; for (const s of [-128, 0, 128]) g.fillRect(x - w / 2 + s, y, w, 1.5 + Math.random() * 3); } }),
   beam: () => pic('beam', 128, g => { const im = g.createImageData(128, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const u = (x - 63.5) / 63.5, k = Math.pow(1 - Math.abs(u), 1.6) * (0.75 + 0.25 * Math.sin(x * 0.7)) * cl(y / 40) * 255; im.data.set([255, 255, 255, k], (y * 128 + x) * 4); } g.putImageData(im, 0, 0); }),
   fold: () => pic('fold', 256, g => { const q = g.createLinearGradient(0, 0, 256, 0); for (let i = 0; i <= 16; i++) { const k = i % 2; q.addColorStop(i / 16, k ? '#ff9cf0' : '#4a0d78'); } g.fillStyle = q; g.fillRect(0, 0, 256, 256); g.fillStyle = '#ffd27a'; g.fillRect(0, 236, 256, 8); for (let i = 0; i < 16; i++) { g.beginPath(); g.arc(8 + i * 16, 248, 5, 0, TAU); g.fill(); } }),
+  // a tongue of fire: deep orange outside, gold within, nearly white at its foot
+  flame: () => pic('flame', 128, g => { g.translate(64, 126); for (const [w, h, c0, c1, b] of [[40, 120, 'rgba(255,84,10,.95)', 'rgba(230,30,0,0)', 9], [27, 90, 'rgba(255,168,40,1)', 'rgba(255,90,10,.1)', 6], [14, 54, 'rgba(255,246,206,1)', 'rgba(255,190,70,.1)', 5]]) { const q = g.createLinearGradient(0, 0, 0, -h); q.addColorStop(0, c0); q.addColorStop(0.45, c0); q.addColorStop(1, c1); g.fillStyle = q; g.shadowColor = c0; g.shadowBlur = b; g.beginPath(); g.moveTo(0, -4); g.bezierCurveTo(-w * 1.5, -6, -w, -h * 0.5, w * 0.16, -h * 0.97); g.bezierCurveTo(w * 0.1, -h * 0.62, w * 1.45, -h * 0.4, 0, -4); g.fill(); } }),
   petal: () => pic('petal', 128, g => { g.translate(64, 64); for (let i = 0; i < 6; i++) { g.save(); g.rotate(i * TAU / 6); const q = g.createLinearGradient(0, 0, 0, -58); q.addColorStop(0, '#fff6cf'); q.addColorStop(0.5, '#ffffff'); q.addColorStop(1, 'rgba(210,225,255,.85)'); g.fillStyle = q; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(24, -30, 0, -60); g.quadraticCurveTo(-24, -30, 0, 0); g.fill(); g.restore(); } glow(g, 0, 0, 14, [[0, '#ffe27a'], [1, 'rgba(255,210,90,0)']]); }),
 };
 const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
@@ -91,7 +93,7 @@ export class SpellLooks {
 
   // ---------------------------------------------------------------- Crescent Blades: n moon blades rise round her, then fly one by one
   // at: [() => point], a place for each foe; every foe gets all n
-  blades(from, at, { n = 3, launch = 0.8, gap = 0.13, fly = 0.34, size = 0.5 } = {}) {
+  blades(from, at, { n = 3, launch = 0.8, gap = 0.13, fly = 0.34, size = 0.5, big = 1 } = {}) {
     const L = [], per = at.length; for (let i = 0; i < n * per; i++) L.push({ a: i / (n * per) * TAU, i: Math.floor(i / per), to: at[i % per], fly: 0 });
     const f = this.start(launch + (n - 1) * gap + fly + 0.1, (t, dt) => {
       const c = from();
@@ -100,7 +102,7 @@ export class SpellLooks {
         if (t < t0) { const k = cl(t / 0.3); b.s.position.set(c.x + Math.cos(b.a) * 0.8, c.y + 0.2 + Math.sin(b.a * 2) * 0.09, c.z + Math.sin(b.a) * 0.66); b.s.scale.setScalar(size * k * (per > 1 ? 0.8 : 1)); b.s.material.rotation += dt * 10; if (Math.random() < 0.5) this.emit(b.s.position, V3(0, 0.2, 0), HUE.moon, 0.16, 0.3, 4); continue; }
         if (!b.from) { b.from = b.s.position.clone(); b.side = (b.i % 2 ? 1 : -1) * rnd(0.5, 1.3); this.chime(1046 + rnd(200), 0.4, 0.02); }
         const u = cl((t - t0) / fly); if (b.done) continue; const p = b.from.clone().lerp(b.to(), u * u * 0.4 + u * 0.6), across = b.to().sub(b.from).cross(UP).normalize(); p.addScaledVector(across, Math.sin(u * Math.PI) * b.side); p.y += Math.sin(u * Math.PI) * 0.5;
-        b.s.position.copy(p); b.s.scale.setScalar(size * 1.35); b.s.material.rotation += dt * 24; for (let k = 0; k < 2; k++) this.emit(p, V3(0, 0.25, 0), HUE.moon, 0.2, 0.32, 4);
+        b.s.position.copy(p); b.s.scale.setScalar(size * (1.35 + (big - 1) * 1.35 * u)); b.s.material.rotation += dt * 24; for (let k = 0; k < 2; k++) this.emit(p, V3(0, 0.25, 0), HUE.moon, 0.2, 0.32, 4);
         if (u >= 1) { b.done = true; b.s.visible = false; this.burst(p, HUE.silver, 20, 3.2, 0.3, 0.5); }
       }
     });
@@ -138,9 +140,9 @@ export class SpellLooks {
     this.put(f, m); return this.stay('cradle', f);
   }
   // ---------------------------------------------------------------- her Blade, sharper: a crescent of light left in the air where it cut
-  slash(p, going, who, step) {
+  slash(p, going, who, step, big = 1) {
     const c = who === 'io' ? (step >= 4 ? HUE.ember : step === 3 ? HUE.silver : HUE.moon) : (step >= 4 ? HUE.gold : HUE.pink), n = Math.min(3, step - 1), S = [];
-    const f = this.start(0.55 + n * 0.09, t => S.forEach((s, i) => { const u = cl((t - i * 0.09) / 0.42); s.scale.setScalar(0.6 + 1.9 * u); s.material.opacity = u <= 0 ? 0 : (1 - u) * 0.95; s.material.rotation = (i % 2 ? 2.4 : -0.6) + u * 0.9; s.position.copy(p).addScaledVector(going, 0.2 * u); }));
+    const f = this.start(0.55 + n * 0.09, t => S.forEach((s, i) => { const u = cl((t - i * 0.09) / 0.42); s.scale.setScalar((0.6 + 1.9 * u) * big); s.material.opacity = u <= 0 ? 0 : (1 - u) * 0.95; s.material.rotation = (i % 2 ? 2.4 : -0.6) + u * 0.9; s.position.copy(p).addScaledVector(going, 0.2 * u); }));
     for (let i = 0; i < n; i++) S.push(this.sprite(f, T.crescent(), c, 0.001)); this.burst(p, c, 24 + step * 8, 5, 0.3, 0.6); return f;
   }
   // ---------------------------------------------------------------- Harvest Moon: a low gold moon rises beyond the field and pours into Kore; small moons circle her, one for each blow left
@@ -153,11 +155,11 @@ export class SpellLooks {
     return this.stay('moons', f);
   }
   // ---------------------------------------------------------------- Jest Sparks: a fan of mocking stars that jink on their way
-  sparks(from, to, { n = 3, launch = 0.45, gap = 0.08, fly = 0.36 } = {}) {
+  sparks(from, to, { n = 3, launch = 0.45, gap = 0.08, fly = 0.36, big = 1 } = {}) {
     const C = [HUE.pink, HUE.violet, HUE.gold], L = Array.from({ length: n }, (_, i) => ({ i, k: n > 1 ? i / (n - 1) - 0.5 : 0 }));
     const f = this.start(launch + n * gap + fly + 0.1, (t, dt) => { for (const b of L) { const t0 = launch + b.i * gap, u = cl((t - t0) / fly); if (b.done) continue; const a = from(), q = to(), across = q.clone().sub(a).cross(UP).normalize(); if (t < t0) { const k = sm(0, 0.35, t); b.s.position.copy(a).addScaledVector(across, b.k * 1.3 * k); b.s.position.y += 0.15 + (0.25 - b.k * b.k) * 1.6 * k; b.s.scale.setScalar(0.34 * k); b.s.material.rotation += dt * 6; continue; }
-      const p = a.clone().addScaledVector(across, b.k * 1.3).lerp(q, u); p.y += 0.15 + (0.25 - b.k * b.k) * 1.6 * (1 - u); p.addScaledVector(across, Math.sin(u * TAU * 1.5 + b.i) * 0.3 * (1 - u)); b.s.position.copy(p); b.s.scale.setScalar(0.46); b.s.material.rotation += dt * 14; for (let k = 0; k < 2; k++) this.emit(p, V3(rnd(-0.6, 0.6), rnd(-0.2, 0.7), rnd(-0.6, 0.6)), C[(b.i + k) % 3], 0.16, 0.4, 2);
-      if (u >= 1) { b.done = true; b.s.visible = false; this.burst(p, C[b.i % 3], 22, 4, 0.26, 0.6); this.chime(1318 + b.i * 90, 0.25, 0.015); } } });
+      const p = a.clone().addScaledVector(across, b.k * 1.3).lerp(q, u); p.y += 0.15 + (0.25 - b.k * b.k) * 1.6 * (1 - u); p.addScaledVector(across, Math.sin(u * TAU * 1.5 + b.i) * 0.3 * (1 - u)); b.s.position.copy(p); b.s.scale.setScalar(0.46 * (1 + (big - 1) * u)); b.s.material.rotation += dt * 14; for (let k = 0; k < 2; k++) this.emit(p, V3(rnd(-0.6, 0.6), rnd(-0.2, 0.7), rnd(-0.6, 0.6)), C[(b.i + k) % 3], 0.16, 0.4, 2);
+      if (u >= 1) { b.done = true; b.s.visible = false; this.burst(p, C[b.i % 3], Math.round(22 * big), 4 * big, 0.26 * big, 0.6); this.chime(1318 + b.i * 90, 0.25, 0.015); } } });
     for (const b of L) b.s = this.sprite(f, T.spark(), C[b.i % 3], 0.001); return f;
   }
   // ---------------------------------------------------------------- Gale Knot: a knot of wind ties itself round a foe and pulls tight; Squall: over them all, with rain; Glasswind: full of glass
@@ -205,25 +207,33 @@ export class SpellLooks {
   }
   popDouble(c0) { this.burst(c0.clone().add(V3(0, 1.2, 0)), HUE.pink, 34, 5, 0.3, 0.7); this.burst(c0.clone().add(V3(0, 1.4, 0)), HUE.gold, 16, 4, 0.22, 0.8); }
   // ---------------------------------------------------------------- Foxfire Lure: a fox of flame runs to the foe and circles it while it burns
-  foxRun(from, to, { hit = 1.1, start = 0.35 } = {}) {
+  foxRun(from, to, { hit = 1.1, start = 0.35, big = 1 } = {}) {
     const leap = Math.min(0.26, (hit - start) * 0.4), fox = makeFox(), f = this.start(hit + 0.12, (t, dt) => {
       const u = cl((t - start) / (hit - start)), a = this.floor(from()), aim = to(), b = this.floor(aim), way = b.clone().sub(a).normalize(), across = way.clone().cross(UP), p = a.clone().addScaledVector(way, 0.5).lerp(b, u); p.addScaledVector(across, Math.sin(u * Math.PI * 1.6) * 0.55 * (1 - u)); p.y = this.o.ground(p.x, p.z) + 0.02;
       const j = cl((t - hit + leap) / leap); p.y += Math.sin(j * Math.PI * 0.5) * Math.max(0.3, (aim.y - b.y) * 0.8);      // (the last of its run is a leap)
-      const going = f.last ? p.clone().sub(f.last) : way; f.last = p.clone(); fox.userData.move(p, t < start ? way : going, sm(0, start, t) * (1 - sm(hit, hit + 0.1, t)), dt, t < start ? 0.35 : 1);
+      const going = f.last ? p.clone().sub(f.last) : way; f.last = p.clone(); fox.userData.move(p, t < start ? way : going, sm(0, start, t) * (1 - sm(hit, hit + 0.1, t)) * (1 + (big - 1) * u), dt, t < start ? 0.35 : 1);
       if (t < start) for (let q = 0; q < 3; q++) { const w = rnd(TAU); this.emit(p.clone().add(V3(Math.cos(w) * 0.5, rnd(0.1, 1.2), Math.sin(w) * 0.5)), V3(-Math.cos(w) * 0.9, 0.2, -Math.sin(w) * 0.9), HUE.fox, 0.07, 0.5, 0.5); }
-      else this.wisps(p, way, 3); if (!f.hit && t >= hit) { f.hit = true; this.blaze(aim); }
+      else this.wisps(p, way, 3); if (!f.hit && t >= hit) { f.hit = true; this.blaze(aim, big); }
     });
     fox.userData.keep = true; this.put(f, fox); this.chime(587, 0.7, 0.03); return f;
   }
   // what a fire-fox leaves behind it: small sparks from its back and tail
   wisps(p, way, n) { for (let q = 0; q < n; q++) this.emit(p.clone().addScaledVector(way, -rnd(0.1, 0.8)).add(V3(rnd(-0.08, 0.08), rnd(0.35, 0.65), rnd(-0.08, 0.08))), V3(rnd(-0.3, 0.3), rnd(0.5, 1.3), rnd(-0.3, 0.3)), Math.random() < 0.7 ? HUE.ember : HUE.fox, rnd(0.05, 0.1), rnd(0.35, 0.75), 0.8); }
-  blaze(p) { this.burst(p, HUE.ember, 70, 5, 0.13, 0.9); this.burst(p, HUE.fox, 34, 4, 0.1, 0.8); this.halo(this.floor(p), HUE.ember, 0.3, 2.0, 0.6, 0.7); this.shaft(this.floor(p), HUE.ember, 0.7, 2.6, 0.6, 0.6); }
+  blaze(p, big = 1) { this.burst(p, HUE.ember, Math.round(70 * big), 5 * big, 0.13 * big, 0.9); this.burst(p, HUE.fox, Math.round(34 * big), 4 * big, 0.1 * big, 0.8); this.halo(p.clone(), HUE.ember, 0.3, 1.5 * big, 0.5, 0.8, T.ring()); this.halo(this.floor(p), HUE.ember, 0.3, 2.0 * big, 0.6, 0.7); this.shaft(this.floor(p), HUE.ember, 0.7 * big, 2.6 * big, 0.6, 0.9); }
   // the fox runs round what it has lit, and small flames climb it, for as long as it burns
+  // (r: how big it is. On a great beast the fox is bigger, runs wide of its feet, and the flames climb its outside, where they are seen)
   burning(key, to, r = 1) {
-    this.leave('burn' + key); const fox = makeFox(), f = this.start(1, (t, dt) => { const k = this.shown(f, t, 0.3, 0.5), c = to(), a = t * 2.4, p = V3(c.x + Math.cos(a) * (r + 0.55), 0, c.z + Math.sin(a) * (r + 0.55)), way = V3(-Math.sin(a), 0, Math.cos(a)); p.y = this.o.ground(p.x, p.z) + 0.02; fox.userData.move(p, way, k * 0.85, dt, 0.9); if (k > 0.5) { this.wisps(p, way, 1); const g = this.o.ground(c.x, c.z); for (let q = 0; q < 2; q++) { const w = rnd(TAU), d = r * rnd(0.3, 0.75); this.emit(V3(c.x + Math.cos(w) * d, g + rnd(0, 0.5), c.z + Math.sin(w) * d), V3(-Math.cos(w) * 0.5, rnd(1.2, 2.2), -Math.sin(w) * 0.5), Math.random() < 0.8 ? HUE.ember : HUE.fox, rnd(0.08, 0.17), 0.7, 0.4); } } });
+    this.leave('burn' + key); const g = cl(r * 0.5, 1, 1.9), out = r * 1.05 + 0.55, fox = makeFox(), n = Math.round(9 + 5 * (g - 1)), F = Array.from({ length: n }, (_, i) => ({ t: i / n, w: rnd(TAU), y: rnd(), s: rnd(0.8, 1.25) }));
+    const f = this.start(1, (t, dt) => {
+      const k = this.shown(f, t, 0.3, 0.5), c = to(), a = t * 2.4 / Math.sqrt(g), p = V3(c.x + Math.cos(a) * out, 0, c.z + Math.sin(a) * out), way = V3(-Math.sin(a), 0, Math.cos(a)); p.y = this.o.ground(p.x, p.z) + 0.02; fox.userData.move(p, way, k * 0.85 * g, dt, 0.9);
+      const low = Math.max(this.o.ground(c.x, c.z), c.y - r * 1.5), top = Math.max(0.6, c.y - low + r * 0.35), see = this.o.camera ? Math.atan2(this.o.camera.position.x - c.x, this.o.camera.position.z - c.z) : 0;
+      for (const q of F) { q.t += dt * 1.25; if (q.t >= 1) { q.t -= 1; q.w = see + rnd(-1.5, 1.5); q.y = rnd() * rnd(0.4, 1); q.s = rnd(0.8, 1.25); } const life = Math.sin(q.t * Math.PI), h = 0.95 * g * q.s * life * k; q.m.visible = h > 0.02; q.m.position.set(c.x + Math.sin(q.w) * r * 0.8, low + q.y * top + q.t * 0.35 * g, c.z + Math.cos(q.w) * r * 0.8); q.m.scale.set(Math.max(0.001, h * (0.62 + 0.1 * Math.sin(t * 17 + q.w * 5))), Math.max(0.001, h * (1.15 + 0.15 * Math.sin(t * 13 + q.w * 3))), 1); q.m.material.rotation = Math.sin(t * 6 + q.w * 4) * 0.16; q.m.material.opacity = 0.95 * k; }
+      if (k > 0.5) { this.wisps(p, way, Math.round(g)); const w = rnd(TAU); this.emit(V3(c.x + Math.cos(w) * r * 0.8, low + rnd() * top, c.z + Math.sin(w) * r * 0.8), V3(0, rnd(1.2, 2.4) * g, 0), HUE.ember, 0.1, 0.9, 0.4); }
+    });
+    for (const q of F) { q.m = this.sprite(f, T.flame(), [1, 1, 1], 0.001, { normal: true, order: 8 }); q.m.center.set(0.5, 0.06); }
     fox.userData.keep = true; this.put(f, fox); return this.stay('burn' + key, f);
   }
-  flare(p) { this.blaze(p); }
+  flare(p, big = 1) { this.blaze(p, big); }
   // ---------------------------------------------------------------- Hollowmark: a seal with a weeping eye stamps down on the foe and hangs over it
   mark(key, at, { hit = 1.0, size = 1.1, over = 1 } = {}) {
     this.leave('mark' + key); const f = this.start(1, t => { const c = at(), fall = sm(hit - 0.55, hit, t), up = sm(hit + 0.15, hit + 0.8, t), k = this.shown(f, t, 0.3, 0.5), big = size * (3.4 - 2.5 * fall); s.position.copy(c); s.position.y += (1 - fall) * 3.2 + up * (over + 0.55); s.scale.setScalar(big * (1 + 0.04 * Math.sin(t * 3)) * (1 - 0.28 * up)); s.material.rotation = (1 - fall) * 2.4 + Math.sin(t * 0.8) * 0.12 * up; s.material.opacity = k * (0.95 - 0.2 * up); if (!f.hit && t >= hit) { f.hit = true; this.burst(c, HUE.violet, 46, 6, 0.36, 0.8); this.halo(this.floor(c), HUE.violet, 0.4, size * 2.4, 0.8, 0.95, T.mark()); this.chime(147, 1.4, 0.06); this.chime(311, 1.0, 0.03); } if (t > hit && Math.random() < 0.22 * k) this.emit(V3(s.position.x + rnd(-0.25, 0.25), s.position.y - 0.2, s.position.z), V3(0, -0.9, 0), HUE.violet, 0.12, 0.9, 0.3); }), s = this.sprite(f, T.mark(), [0.86, 0.45, 1.0], 0.001, { order: 9, onTop: true });
