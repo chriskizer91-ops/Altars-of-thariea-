@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:23.355Z",
+ "when": "2026-12-22T20:11:47.945Z",
  "checks": [
   {
    "name": "this game's tables point only at things that exist",
@@ -842,9 +842,9 @@
    "want": "the same"
   },
   {
-   "name": "a save is small: 834 characters",
+   "name": "a save is small: 845 characters",
    "pass": true,
-   "got": 834,
+   "got": 845,
    "want": "< 4000"
   },
   {
@@ -1351,6 +1351,6 @@
   },
   "flames": 12
  },
- "saveSize": 834,
+ "saveSize": 845,
  "summary": "75 of 75 checks pass"
 }

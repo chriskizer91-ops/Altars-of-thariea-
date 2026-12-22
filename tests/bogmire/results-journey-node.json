@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:02.244Z",
+ "when": "2026-12-22T20:07:57.695Z",
  "checks": [
   {
    "name": "journey.js has Bogmire Fen as Chapter III, 'Lamps of the Black Fen', levels 6 and 7, and the Heartwood after it",
@@ -50,7 +50,7 @@
   {
    "name": "the trip fingerprint (bog_trip.js) tells two different carried saves apart and the same one alike",
    "pass": true,
-   "got": "8118r7.1947",
+   "got": "1vrpjlo.1958",
    "want": null
   },
   {

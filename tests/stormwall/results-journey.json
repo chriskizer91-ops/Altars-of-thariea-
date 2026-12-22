@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:55.996Z",
+ "when": "2026-12-22T20:15:38.032Z",
  "checks": [
   {
    "name": "journey.js knows the Stormwall: Chapter VII, \"Cliffs of the Wrecklight\", levels 13 and 14, after Harvest Downs, before Frostcrown Peaks",
@@ -75,7 +75,7 @@
    "name": "a save knows its trip (storm_trip.js): the same carried save gives the same fingerprint, another trip a different one",
    "pass": true,
    "got": [
-    "1fhgp8b.3117"
+    "jq6nty.3146"
    ],
    "want": "same, then different"
   },

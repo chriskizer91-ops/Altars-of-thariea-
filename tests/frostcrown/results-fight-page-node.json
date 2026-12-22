@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:04.677Z",
+ "when": "2026-12-22T20:08:12.079Z",
  "pass": 37,
  "of": 37,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 44
+    "ms": 31
    }
   },
   {
@@ -48,19 +48,19 @@
     "iris": [
      {
       "closed": true,
-      "at": 749.799141
+      "at": 405.839987
      },
      {
       "closed": false,
-      "at": 802.92935
+      "at": 450.738634
      },
      {
       "closed": true,
-      "at": 959.352743
+      "at": 592.544055
      },
      {
       "closed": false,
-      "at": 964.579712
+      "at": 598.149387
      }
     ]
    }
@@ -105,8 +105,8 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1091,
-    "taps": 7
+    "frames": 913,
+    "taps": 6
    }
   },
   {
@@ -124,7 +124,6 @@
     "key": "rimeWraithBridge",
     "moves": [
      "rise",
-     "attack",
      "attack",
      "attack",
      "attack",
@@ -356,8 +355,8 @@
      {
       "key": "rimeWraith",
       "name": "Rime wraith",
-      "hp": 1200,
-      "max": 1200,
+      "hp": 1344,
+      "max": 1344,
       "part": null
      }
     ],
@@ -365,13 +364,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.73,
+      "gauge": 0.8,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.75,
+      "gauge": 0.65,
       "down": false
      }
     ],
@@ -472,7 +471,7 @@
   {
    "what": "gate won: Ember-in-Hand was cast in the gate (the rings thaw with it)",
    "ok": true,
-   "got": 9
+   "got": 10
   },
   {
    "what": "gate won: when the Orrery Freezes, its own Freeze move plays (every 6th of its turns on Easy)",

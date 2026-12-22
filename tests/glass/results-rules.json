@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:06.274Z",
+ "when": "2026-12-22T20:10:07.910Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -511,7 +511,7 @@
   {
    "name": "a trip has a fingerprint (glass_trip.js): the same carried save the same, another trip another",
    "pass": true,
-   "got": "wumt9f.1849",
+   "got": "1qeu04y.1878",
    "want": "stable"
   },
   {

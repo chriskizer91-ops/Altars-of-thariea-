@@ -175,7 +175,7 @@ const card = document.getElementById('gEnd');
 ok('walking out where the wind has eased brings the end card', !!card && growth.left, [!!card, growth.left], true);
 if (card) { const sail = card.querySelector ? null : null; void sail; growth.events.push({ t: S.t, what: 'sail', to: 'glass' }); growth.sailed = growth.carriedOut(); Journey.leave('glass', growth.sailed); }
 const got = Journey.read('glass');
-ok('Noi\'s ship carries them on to the Glass Desert at level 18, with the lands before and the Red Mesas done', !!got && A.load(got.rules).st.level === 18 && JSON.stringify(got.lands) === JSON.stringify(['home-isle', 'mirrormere', 'bogmire', 'heartwood', 'northwood', 'harvest', 'stormwall', 'frostcrown', 'mesas']), got && [A.load(got.rules).st.level, got.lands, got.from], 18);
+ok('Noi\'s ship carries them on to the Glass Desert at level 18, with the lands before and the Red Mesas done', !!got && A.load(got.rules).st.level === 18 && JSON.stringify(got.lands) === JSON.stringify(['home-isle', 'mirrormere', 'bogmire', 'heartwood', 'northwood', 'honeysuckle', 'harvest', 'stormwall', 'frostcrown', 'mesas']), got && [A.load(got.rules).st.level, got.lands, got.from], 18);
 ok('another land does not read what was meant for the Glass Desert', Journey.read('mesas') === null, null, null);
 
 // ---- what came out

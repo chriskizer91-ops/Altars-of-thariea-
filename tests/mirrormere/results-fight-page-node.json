@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:39.767Z",
+ "when": "2026-12-22T20:13:04.248Z",
  "pass": 38,
  "of": 38,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 32
+    "ms": 14
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 664.818013
+     "at": 403.339362
     },
     {
      "closed": false,
-     "at": 705.281905
+     "at": 423.965754
     },
     {
      "closed": true,
-     "at": 825.291318
+     "at": 526.187872
     },
     {
      "closed": false,
-     "at": 830.470058
+     "at": 531.145008
     }
    ]
   },
@@ -191,13 +191,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.68,
+      "gauge": 0.67,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.55,
+      "gauge": 0.73,
       "down": false
      }
     ],
@@ -239,7 +239,7 @@
      "ground": 0,
      "tried": 612,
      "good": 345,
-     "ms": 24
+     "ms": 13
     }
    }
   },
@@ -259,7 +259,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMere",
        "snarlMere",
        "snarlMere"
       ],
@@ -286,7 +285,6 @@
       "kind": "snarls",
       "keys": [
        "snarlMere",
-       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -311,7 +309,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlMere",
        "snarlMere",
        "snarlMere"
       ],
@@ -393,13 +390,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.73,
+      "gauge": 0.8,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.67,
+      "gauge": 0.79,
       "down": false
      }
     ],
@@ -432,7 +429,7 @@
     },
     "cut": false,
     "stage": {
-     "moved": 8,
+     "moved": 14.4,
      "turn": 0,
      "hidden": 0,
      "landmarks": 0,
@@ -453,9 +450,9 @@
      "z": 0
     },
     "foe": {
-     "x": 14.5,
+     "x": 16.2474468942011,
      "y": 0.6599999999999999,
-     "z": 0
+     "z": 6.094071538681856
     }
    }
   },

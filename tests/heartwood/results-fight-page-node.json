@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:22.067Z",
+ "when": "2026-12-22T20:11:47.253Z",
  "pass": 52,
  "of": 52,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 39
+    "ms": 49
    }
   },
   {
@@ -46,19 +46,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2083.869943
+     "at": 1195.118413
     },
     {
      "closed": false,
-     "at": 2131.142632
+     "at": 1251.486024
     },
     {
      "closed": true,
-     "at": 2263.071726
+     "at": 1387.406339
     },
     {
      "closed": false,
-     "at": 2268.381345
+     "at": 1392.929781
     }
    ]
   },
@@ -215,6 +215,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -233,15 +234,15 @@
    "ok": true,
    "got": {
     "far": 0,
-    "near": 166
+    "near": 177
    }
   },
   {
    "what": "encounter: a Rotwarden alone about 3 times in 4, with a snarl about once",
    "ok": true,
    "got": {
-    "both": 95,
-    "alone": 305
+    "both": 102,
+    "alone": 298
    }
   },
   {
@@ -255,6 +256,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -279,6 +281,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -303,6 +306,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHeart",
        "snarlHeart"
       ],
       "at": [
@@ -457,13 +461,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.76,
+      "gauge": 0.5,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.67,
+      "gauge": 0.72,
       "down": false
      }
     ],
@@ -558,11 +562,11 @@
    "ok": true,
    "got": [
     "0:420",
-    "0:325",
-    "0:262",
-    "0:186",
-    "0:123",
-    "0:61"
+    "0:357",
+    "0:281",
+    "0:227",
+    "0:132",
+    "0:78"
    ]
   },
   {
@@ -602,8 +606,8 @@
    "ok": true,
    "got": {
     "state": "gone",
-    "tolls": 5,
-    "t0": 5
+    "tolls": 4,
+    "t0": 4
    }
   },
   {

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:07:29.314Z",
+ "when": "2026-12-22T20:10:55.035Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 40
+    "ms": 22
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 5161.924565
+     "at": 3640.594393
     },
     {
      "closed": false,
-     "at": 5210.164008
+     "at": 3670.027365
     },
     {
      "closed": true,
-     "at": 5345.836812
+     "at": 3771.979804
     },
     {
      "closed": false,
-     "at": 5350.754207
+     "at": 3778.113862
     }
    ]
   },
@@ -99,7 +99,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 815,
+    "frames": 816,
     "taps": 5
    }
   },
@@ -164,6 +164,7 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -202,6 +203,7 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -227,6 +229,7 @@
       "kind": "snarls",
       "keys": [
        "snarlMesa",
+       "snarlMesa",
        "snarlMesa"
       ],
       "at": [
@@ -251,6 +254,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMesa",
        "snarlMesa",
        "snarlMesa"
       ],
@@ -304,11 +308,7 @@
      "attack",
      "attack",
      "flinch",
-     "flinch",
      "attack",
-     "flinch",
-     "flinch",
-     "flinch",
      "flinch",
      "flinch",
      "flinch",
@@ -354,6 +354,8 @@
      "flinch",
      "flinch",
      "flinch",
+     "flinch",
+     "attack",
      "flinch",
      "attack",
      "flinch",
@@ -410,8 +412,8 @@
      {
       "key": "thirdSun",
       "name": "The Third Sun",
-      "hp": 4650,
-      "max": 4650,
+      "hp": 5208,
+      "max": 5208,
       "part": "threads"
      }
     ],
@@ -419,13 +421,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.63,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.63,
+      "gauge": 0.64,
       "down": false
      }
     ],
@@ -541,7 +543,7 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 24
+    "turns": 27
    }
   },
   {

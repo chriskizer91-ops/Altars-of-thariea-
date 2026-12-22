@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T10:03:46.355Z",
+ "when": "2026-12-22T20:15:34.650Z",
  "pass": 13,
  "of": 13,
  "checks": [
@@ -78,7 +78,7 @@
    "pass": true,
    "info": {
     "result": "won",
-    "taps": 13,
+    "taps": 11,
     "th": [
      3,
      2,
@@ -134,8 +134,8 @@
      {
       "key": "wrecklight",
       "name": "The Wrecklight",
-      "hp": 6250,
-      "max": 6250,
+      "hp": 7000,
+      "max": 7000,
       "part": "tower",
       "legs": null
      }
@@ -144,14 +144,14 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.58,
+      "gauge": 0.69,
       "down": false,
       "y": 29.55
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.72,
+      "gauge": 0.55,
       "down": false,
       "y": 29.55
      }
@@ -198,7 +198,7 @@
         566
        ],
        "walked": 0,
-       "t": 95.26666666666382,
+       "t": 85.49999999999771,
        "result": "won"
       }
      ]
@@ -250,7 +250,7 @@
    "pass": true,
    "info": {
     "result": "won",
-    "taps": 51,
+    "taps": 48,
     "parts": [
      "knot",
      "light"
