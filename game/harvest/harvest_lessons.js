@@ -73,6 +73,7 @@ export class HarvestLessons extends IsleLessons {
       case 'fallingFar': return !w.ground && w.vy < -5 && (w.airTop ?? w.pos.y) - w.pos.y > 6;
       case 'anyRaised': return G.sites.some(o => o.kind === 'lesser' && o.raised);
       case 'anyHarvestSet': { const al = A.setAltar(s); return !!(al && G.sites.some(o => o.kind === 'lesser' && o.id === al.at)); }
+      case 'gardenGrown': return !!C && C.form('io', 'lunarMend') >= 4;
       case 'strawHeld': return has('strawStar');
       case 'strawPlanned': return s.plan.pieces.includes('strawStar');
       case 'strawSet': { const al = A.setAltar(s); return !!(al && al.pieces.some(p => p.item === 'strawStar')) && !A.planDiffers(s); }

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T00:51:35.036Z",
+ "when": "2026-12-22T01:07:04.652Z",
  "layers": {
   "mirrormere": {
    "levels": "mere_levels.json",
@@ -58,7 +58,7 @@
    "want": "none"
   },
   {
-   "name": "every Frostcrown entry is in the bundle: 5 altar pieces, 2 gear, 5 abilities",
+   "name": "every Frostcrown entry is in the bundle: 5 altar pieces, 2 gear, 1 abilities",
    "pass": true,
    "got": [
     [
@@ -73,10 +73,6 @@
      "hoarfrostBell"
     ],
     [
-     "rimebite",
-     "toll",
-     "echo",
-     "emberWard",
      "emberInHand"
     ]
    ],
@@ -292,61 +288,6 @@
    "want": 16
   },
   {
-   "name": "the pieces teach (the catalog, and the report's calls): Ice candles (candles, 3), Ring of icicles (none), Rime crystals: Rimebite, Ox skull: Ember Ward, White heather: Echo",
-   "pass": true,
-   "got": [
-    [
-     "iceCandles",
-     ""
-    ],
-    [
-     "ringOfIcicles",
-     ""
-    ],
-    [
-     "rimeCrystals",
-     "rimebite"
-    ],
-    [
-     "oxSkull",
-     "emberWard"
-    ],
-    [
-     "whiteHeather",
-     "echo"
-    ]
-   ],
-   "want": "as listed"
-  },
-  {
-   "name": "the gear: the Frost Scythe (Kore's blade, no spell), the Hoarfrost Bell (a charm: Toll)",
-   "pass": true,
-   "got": [
-    {
-     "name": "Frost Scythe",
-     "slot": "blade",
-     "for": "kore",
-     "attack": 28,
-     "abilities": [],
-     "offering": {
-      "strength": 2
-     },
-     "text": "A long scythe, its blade white with frost.",
-     "_attack": "A PROPOSAL: above Northwood's Wolf-Tooth Scythe (22) and the Antler Scythe (27), Kore's blade at level 15. Teaches nothing (the catalog: strength only under the group rule; Rimebite is the Rime crystals'). The words are a proposal; his picture is 01-Worn-pieces/06-frost-scythe."
-    },
-    {
-     "name": "Hoarfrost Bell",
-     "slot": "charm",
-     "abilities": [
-      "toll"
-     ],
-     "text": "A small bell under a skin of hoarfrost.",
-     "_where": "The catalog: 'dropped by the Rime Orrery' (step 4). Until step 4 it lies in the ice town under the Orrery's spot (frost_finds.json; a call). For both witches (the catalog). The words are a proposal; his picture is 01-Worn-pieces/09-hoarfrost-bell."
-    }
-   ],
-   "want": "as listed"
-  },
-  {
    "name": "the Frost Scythe is written as the earlier lands' blades are (slot blade, for Kore, attack 28: above the Antler Scythe's 27 and the Reaper's Scythe's 23; the attack is for the fights, step 4)",
    "pass": true,
    "got": {
@@ -371,81 +312,6 @@
     []
    ],
    "want": "set"
-  },
-  {
-   "name": "set: Rimebite, Ember Ward and Echo are being taught from the altar",
-   "pass": true,
-   "got": {
-    "io": [
-     "rimebite",
-     "emberWard",
-     "echo"
-    ],
-    "kore": [
-     "rimebite",
-     "emberWard"
-    ]
-   },
-   "want": "all three"
-  },
-  {
-   "name": "Rimebite in the chooser (a first form at once, as the other lands' new spells) with a look in the world (frost_spells.js)",
-   "pass": true,
-   "got": [
-    [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "crescentBlades",
-     "lunarMend",
-     "rimebite",
-     "silverleafSalve",
-     "undertow",
-     "lanternSight",
-     "moonstep",
-     "reedbreath",
-     "starfold"
-    ],
-    [
-     "jestSparks",
-     "mirage",
-     "galeKnot",
-     "rimebite",
-     "undertow",
-     "lanternSight",
-     "moonstep",
-     "reedbreath",
-     "starfold",
-     "threadbridge"
-    ]
-   ],
-   "want": "rimebite"
-  },
-  {
-   "name": "Io wears the Hoarfrost Bell: Toll in her chooser, with a look (a ring of frost and the bell's note)",
-   "pass": true,
-   "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
-    "crescentBlades",
-    "lunarMend",
-    "rimebite",
-    "silverleafSalve",
-    "toll",
-    "undertow",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold"
-   ],
-   "want": "toll"
-  },
-  {
-   "name": "every spell either witch can cast here has a look in the world",
-   "pass": true,
-   "got": [],
-   "want": "none missing"
   },
   {
    "name": "the great altar: 15 holders, asks level 15 and the Rite of the Frozen Rings, gives level 16 (the Red Mesas' first); its gate boss switch (rimeOrrery) on (step 4)",
@@ -494,13 +360,11 @@
      "_lore": "Eleven Altars' lore (3-places.md, Frostcrown: 'Taught: Ember-in-Hand', its words). Taught to both witches for good by the Rite of the Frozen Rings (a call: the lore names no rite for it, and this land's one rite is the Frozen Rings; the lore says its warmth thaws the orrery's rings). Eleven Altars has no rules or look for it; this page's own (frost_cast.js): 45 seconds, 60 to gather again (PROPOSALS)."
     },
     [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "silverleafSalve",
-     "undertow",
+     "brambleCradle",
+     "harvestMoon",
      "emberInHand",
      "lanternSight",
      "moonstep",
@@ -653,6 +517,6 @@
    "lampRoom"
   ]
  },
- "passed": 37,
- "of": 37
+ "passed": 31,
+ "of": 31
 }

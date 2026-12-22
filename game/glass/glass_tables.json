@@ -5,7 +5,7 @@
    "name": "Sun-glass",
    "kind": "crystal",
    "teaches": [
-    "glasswind"
+    "galeKnot3"
    ],
    "land": "Glass Desert",
    "model": {
@@ -20,9 +20,7 @@
   "anAstrolabe": {
    "name": "An astrolabe",
    "kind": "moonCharm",
-   "teaches": [
-    "quickening"
-   ],
+   "teaches": [],
    "land": "Glass Desert",
    "model": {
     "ea": "orrery"
@@ -78,9 +76,7 @@
    "slot": "blade",
    "attack": 24,
    "element": "Ember",
-   "abilities": [
-    "brassFlare"
-   ],
+   "abilities": [],
    "offering": {
     "magic": 2
    },
@@ -102,9 +98,7 @@
   "astrolabeBangle": {
    "name": "Astrolabe Bangle",
    "slot": "bangle",
-   "abilities": [
-    "starwise"
-   ],
+   "abilities": [],
    "text": "",
    "_numbers": "No strength numbers in the catalog (12-gear-by-level.csv); it teaches Starwise, worn."
   },
@@ -114,7 +108,6 @@
    "attack": 31,
    "element": "Ember",
    "abilities": [
-    "brassFlare",
     "shardstep"
    ],
    "offering": {
@@ -124,59 +117,6 @@
   }
  },
  "abilities": {
-  "glasswind": {
-   "name": "Glasswind",
-   "kind": "spell",
-   "element": "Gale",
-   "power": 15,
-   "learn": {
-    "kore": 210
-   },
-   "text": "A storm of glass sand in a cone.",
-   "_power": "A PROPOSAL: the catalog gives no numbers; Brass Flare (level 16) is 16, a cone hits several, so a little less."
-  },
-  "starwise": {
-   "name": "Starwise",
-   "kind": "passive",
-   "cost": 3,
-   "effect": {
-    "riteTime": 50
-   },
-   "learn": {
-    "io": 210,
-    "kore": 210
-   },
-   "text": "Travel rites last half again as long.",
-   "_effect": "The catalog: 'travel rites last longer'. Half again is a PROPOSAL. Used here by Sandglass (glass_cast.js)."
-  },
-  "heatShimmer": {
-   "name": "Heat-Shimmer",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "firstMiss": true
-   },
-   "learn": {
-    "io": 220,
-    "kore": 220
-   },
-   "text": "The first hit in each fight misses.",
-   "_teacher": "Nothing teaches it yet: the catalog says this land has no named altar piece of its group (skulls and bones). A question for Christopher. Its effect is for the fights (step 4)."
-  },
-  "quickening": {
-   "name": "Quickening",
-   "kind": "passive",
-   "cost": 5,
-   "effect": {
-    "lowLightWitching": 50
-   },
-   "learn": {
-    "io": 220,
-    "kore": 220
-   },
-   "text": "The Witching Hour fills faster while her light is low.",
-   "_effect": "Half again as fast below a quarter of her light: a PROPOSAL, for the fights (step 4)."
-  },
   "sandglass": {
    "name": "Sandglass",
    "kind": "field",

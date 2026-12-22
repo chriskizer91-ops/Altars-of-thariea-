@@ -17,9 +17,9 @@
 export const GROWTH_PATCHES = [
   // ---------------------------------------------------------------- rules/data.js
   ['rules/data.js', "import foes from './data/foes.json' with { type: 'json' };",
-    "import foes from './data/foes.json' with { type: 'json' };\nimport items from './data/items.json' with { type: 'json' };   // Altars: the named altar pieces"],
+    "import foes from './data/foes.json' with { type: 'json' };\nimport items from './data/items.json' with { type: 'json' };   // Altars: the named altar pieces\nimport spells from './data/spells.json' with { type: 'json' };   // Altars (Dec 21): the thirteen spells and how they grow"],
   ['rules/data.js', 'levels, xp: strip(xp), recipes: strip(recipes), foes: strip(foes), tuning,',
-    'levels, xp: strip(xp), recipes: strip(recipes), foes: strip(foes), tuning, items: strip(items),   // Altars: items'],
+    'levels, xp: strip(xp), recipes: strip(recipes), foes: strip(foes), tuning, items: strip(items), spells,   // Altars: items, spells'],
   ['rules/data.js', '  for (const [id, w] of Object.entries(D.witches)) for (const a of w.knows) if (!D.abilities[a]) bad.push(`witch ${id}: unknown spell "${a}"`);',
     '  for (const [id, w] of Object.entries(D.witches)) for (const a of w.knows) if (!D.abilities[a]) bad.push(`witch ${id}: unknown spell "${a}"`);\n' +
     '  // Altars: every named altar piece is a known kind and teaches known abilities; every starting piece of gear exists\n' +

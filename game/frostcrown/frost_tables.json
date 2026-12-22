@@ -42,7 +42,7 @@
    "name": "Rime crystals",
    "kind": "crystal",
    "teaches": [
-    "rimebite"
+    "curtainCall"
    ],
    "land": "Frostcrown Peaks",
    "model": {
@@ -57,9 +57,7 @@
   "oxSkull": {
    "name": "Ox skull with frost",
    "kind": "skull",
-   "teaches": [
-    "emberWard"
-   ],
+   "teaches": [],
    "land": "Frostcrown Peaks",
    "model": {
     "ea": "skull"
@@ -101,64 +99,13 @@
    "name": "Hoarfrost Bell",
    "slot": "charm",
    "abilities": [
-    "toll"
+    "envoi"
    ],
    "text": "A small bell under a skin of hoarfrost.",
    "_where": "The catalog: 'dropped by the Rime Orrery' (step 4). Until step 4 it lies in the ice town under the Orrery's spot (frost_finds.json; a call). For both witches (the catalog). The words are a proposal; his picture is 01-Worn-pieces/09-hoarfrost-bell."
   }
  },
  "abilities": {
-  "rimebite": {
-   "name": "Rimebite",
-   "kind": "spell",
-   "element": "Tide",
-   "power": 15,
-   "learn": {
-    "io": 180,
-    "kore": 180
-   },
-   "text": "Frost locks a foe's feet for a moment.",
-   "_power": "A PROPOSAL: above Spindrift (14) at level 13; step 4 sets the fights. 180 XP: the catalog's suggestion."
-  },
-  "toll": {
-   "name": "Toll",
-   "kind": "action",
-   "learn": {
-    "io": 180,
-    "kore": 180
-   },
-   "text": "Ring once: every snarl near by is pulled out of its beast.",
-   "_now": "The catalog's words. Taught by the Hoarfrost Bell, worn. Here it rings (frost_cast.js: a ring of frost and the bell's note); the snarls come with step 4."
-  },
-  "echo": {
-   "name": "Echo",
-   "kind": "passive",
-   "cost": 6,
-   "effect": {
-    "healEcho": 50
-   },
-   "learn": {
-    "io": 180
-   },
-   "text": "Each heal echoes once, smaller.",
-   "_effect": "A PROPOSAL: the echo at half; step 4 reads it in fights. Taught by White heather (the catalog moves the Snowdrift Robe's spell to it)."
-  },
-  "emberWard": {
-   "name": "Ember Ward",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "resist": [
-     "Ember"
-    ]
-   },
-   "learn": {
-    "io": 180,
-    "kore": 180
-   },
-   "text": "Resists Ember.",
-   "_from": "Taught by the Ox skull with frost (the catalog moves the Rime Bangle's spell to it)."
-  },
   "emberInHand": {
    "name": "Ember-in-Hand",
    "kind": "field",

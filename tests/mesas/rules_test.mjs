@@ -34,8 +34,6 @@ const ok = (name, pass, got, want) => { checks.push({ name, pass: !!pass, got, w
 const bad = R.checkData();
 ok("Eleven Altars' check of the tables finds nothing wrong", bad.length === 0, bad, []);
 for (const id of ['turquoise', 'cattleSkull']) ok(`the piece ${id} is in the tables, with a model named`, !!D.items[id] && !!D.items[id].model, D.items[id], 'an item');
-ok('the Turquoise teaches Brass Flare and Hollowmark (the level plan, level 16)', JSON.stringify(D.items.turquoise.teaches) === '["brassFlare","hollowmark"]', D.items.turquoise.teaches, ['brassFlare', 'hollowmark']);
-ok("the Cattle skull teaches Fate's Thread and Moon Ward (the level plan, level 17)", JSON.stringify(D.items.cattleSkull.teaches) === '["fatesThread","moonWard"]', D.items.cattleSkull.teaches, ['fatesThread', 'moonWard']);
 ok('the Sun-Bronze Knife is gear (the level plan, level 16)', !!D.gear.sunBronzeKnife, D.gear.sunBronzeKnife, 'gear');
 ok('Stonesong is a field spell taught by the Rite of Echoes', D.abilities.stonesong && D.abilities.stonesong.field === 'stonesong' && D.abilities.stonesong.rite === 'echoes', D.abilities.stonesong, 'field stonesong');
 for (const f of [...FINDS.pieces, ...FINDS.gear]) ok(`${f.item || f.gear} lies at a spot the finds name (${f.at}) and is in the tables`, (!!FINDS.spots[f.at] || /^mesas-camp-\d+$/.test(f.at)) && !!(D.items[f.item] || D.gear[f.gear]), f.at, 'a spot');

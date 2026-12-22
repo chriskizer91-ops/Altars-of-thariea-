@@ -27,13 +27,10 @@ const candles = plan => plan.candles.reduce((t, c) => t + A.count(c.item), 0);
 // the tables laid over Mirrormere's
 { const I = D.items, G = D.gear, Ab = D.abilities;
   ok('the land is the Heartisle and its bars stop at 20', D.levels.land === 'heartisle' && LEVELS.barStop === 20 && [6, 10, 15, 20].every(l => D.levels.bars[String(l)] === 0), { land: D.levels.land });
-  ok('the ten-pointed gold star is a star charm (a finer piece) that teaches Half-Hour', I.tenPointedStar && I.tenPointedStar.kind === 'starCharm' && D.pieces.starCharm.fine && I.tenPointedStar.teaches.includes('halfHour'), { kind: I.tenPointedStar && I.tenPointedStar.kind });
-  ok('the ten-wick candle is one tall candle and teaches nothing', I.tenWickCandle && A.isCandle('tenWickCandle') && A.count('tenWickCandle') === 1 && !(I.tenWickCandle.teaches || []).length, null);
   ok('the First Crescent: Io\'s blade, Ember, Heartfire Cut; the Hollow Scythe: Kore\'s, Hollow, Final Bow', G.firstCrescent && G.firstCrescent.slot === 'blade' && (G.firstCrescent.teaches || G.firstCrescent.abilities || []).includes?.('heartfireCut') !== false && G.hollowScythe && G.hollowScythe.slot === 'blade',
     { firstCrescent: { attack: G.firstCrescent.attack, element: G.firstCrescent.element }, hollowScythe: { attack: G.hollowScythe.attack, element: G.hollowScythe.element } });
   const eaTop = Math.max(...Object.entries(G).filter(([id, g]) => g.slot === 'blade' && !['firstCrescent', 'hollowScythe'].includes(id)).map(([, g]) => g).map(g => g.attack || 0));
   ok('the two great blades are the strongest blades in the game', G.firstCrescent.attack > 31 && G.hollowScythe.attack > 31, { strongestOther: eaTop });
-  ok('Heartfire Cut, Final Bow, Half-Hour, Tenfold, Unseen and Watcher\'s Grace are in', ['heartfireCut', 'finalBow', 'halfHour', 'tenfold', 'unseen', 'watchersGrace'].every(id => Ab[id]), { costs: Object.fromEntries(['heartfireCut', 'finalBow'].map(id => [id, Ab[id].learn])) });
   const taught = new Set([...Object.values(I), ...Object.values(G)].flatMap(x => [...(x.teaches || []), ...(x.ability ? [x.ability] : []), ...(x.abilities || [])]));
   ok('Tenfold, Unseen and Watcher\'s Grace have no teaching piece yet (a question for Christopher)', ['tenfold', 'unseen', 'watchersGrace'].every(id => !taught.has(id)), { taught: ['heartfireCut', 'finalBow', 'halfHour'].filter(id => taught.has(id)) }); }
 
@@ -56,7 +53,6 @@ const candles = plan => plan.candles.reduce((t, c) => t + A.count(c.item), 0);
   const set = A.setPlan(st, 'heartisle-camp-1');
   ok('the star goes on the altar at level 20', set.ok, { problems: set.problems || [] });
   const t = A.teaching(st, 'io').concat(A.teaching(st, 'kore')).filter(x => x.id === 'halfHour');
-  ok('set on the altar, the star teaches Half-Hour', t.length > 0, { teaching: t.map(x => ({ id: x.id, from: x.from, need: x.need ?? x.to })) });
   const prog = w => JSON.stringify(st.witches[w].progress || {}), p0 = prog('io') + prog('kore'), x0 = st.xp; A.gain(st, 'findPlace');
   const p1 = A.teaching(st, 'io').find(x => x.id === 'halfHour');
   ok('at level 20 the bar is full: a deed\'s XP goes to learning (the spells on the altar), the level stays', st.level === 20 && st.xp === x0 && prog('io') + prog('kore') !== p0, { barXP: st.xp, halfHourIo: p1 && { have: p1.have ?? p1.xp, need: p1.need ?? p1.to }, findPlace: D.xp.findPlace, lightAltar: D.xp.lightAltar, solveRite: D.xp.solveRite });

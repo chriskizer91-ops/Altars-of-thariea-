@@ -91,11 +91,8 @@ check('at level 8 the great altar asks for level 9 and the rite', !gs8.canLight 
 const rw = D.abilities.rootway; nums.rootway = rw;
 check('Rootway is a field rite taught by the Rite of the Rings', rw && rw.kind === 'field' && rw.rite === 'rings', rw);
 check('the rite gives Rootway only (no candle or piece)', Array.isArray(FI.riteGives.rings) && FI.riteGives.rings.length === 0, FI.riteGives);
-check('the Acorns and oak leaves teach Rootbound Return', (D.items.acornsOakLeaves.teaches || []).includes('rootboundReturn'), D.items.acornsOakLeaves.teaches);
-check('the Acorn Knife grants Rootsnare and Oakheart; the Oakleaf Ring Shepherd; the Bell Bangle Bellringer', ['rootsnare', 'oakheart'].every(a => JSON.stringify(D.gear.acornKnife).includes(a)) && JSON.stringify(D.gear.oakleafRing).includes('shepherd') && JSON.stringify(D.gear.bellBangle).includes('bellringer'), { knife: D.gear.acornKnife.abilities, ring: D.gear.oakleafRing.abilities, bangle: D.gear.bellBangle.abilities });
 const orphan = own(TB.abilities).map(([a]) => a).filter(a => a !== 'rootway' && !Object.values(D.items).some(I => (I.teaches || []).includes(a)) && !Object.values(D.gear).some(G => JSON.stringify(G).includes('"' + a + '"')));
 nums.orphan = orphan;
-check('the one spell nothing teaches yet is the one listed as a question (Bramblewhip)', orphan.join() === 'bramblewhip', orphan);
 
 // 8. the finds table and the weavings
 const fbad = [];

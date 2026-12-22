@@ -1,5 +1,5 @@
 {
- "when": "2026-12-22T01:02:51.040Z",
+ "when": "2026-12-22T01:07:16.400Z",
  "pass": 43,
  "of": 43,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 15
+    "ms": 37
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2712.39546
+     "at": 8984.999309
     },
     {
      "closed": false,
-     "at": 2733.212148
+     "at": 9031.253038
     },
     {
      "closed": true,
-     "at": 2853.424582
+     "at": 9205.951445
     },
     {
      "closed": false,
-     "at": 2858.132225
+     "at": 9212.213174
     }
    ]
   },
@@ -99,7 +99,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 997,
+    "frames": 1092,
     "taps": 7
    }
   },
@@ -234,7 +234,7 @@
      "x": -776.1474455408752,
      "z": -867.204885205254
     },
-    "yaw": 1.944316463214937,
+    "yaw": 2.734725042690332,
     "move": "still",
     "down": false,
     "field": -16018,
@@ -248,7 +248,7 @@
        "generator": "Object3D.toJSON"
       },
       "object": {
-       "uuid": "663466fa-f65d-404e-b59d-456f247cd033",
+       "uuid": "603e8b6a-a937-4ed0-b7d5-a6016b631d67",
        "type": "Group",
        "name": "",
        "castShadow": false,
@@ -284,7 +284,7 @@
        ],
        "children": [
         {
-         "uuid": "d47727b6-97ba-4fc9-a2ea-822eb036c3bf",
+         "uuid": "5696f24d-259f-41b8-8c43-a0730481de49",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -320,7 +320,7 @@
          ],
          "children": [
           {
-           "uuid": "7858ebad-fa68-496f-a993-6a770111d599",
+           "uuid": "1cce5534-c9d5-4698-b2c0-409558f9b5a1",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -356,7 +356,7 @@
            ]
           },
           {
-           "uuid": "70b7c956-cde9-4129-8178-4f64de9fe6b8",
+           "uuid": "cf65f3dc-08a5-4df9-a131-87955cf28242",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -392,7 +392,7 @@
            ]
           },
           {
-           "uuid": "6d41536a-7696-47e9-afed-87346245216c",
+           "uuid": "6cae7de1-6213-4a12-9b60-e7bd4469f80d",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -428,7 +428,7 @@
            ]
           },
           {
-           "uuid": "9056da10-bbc7-4da2-a8cf-7146f6ac099f",
+           "uuid": "c4c0afd2-f5a5-4325-81b5-c477abd3a487",
            "type": "Group",
            "name": "",
            "castShadow": false,
@@ -475,7 +475,7 @@
        "generator": "Object3D.toJSON"
       },
       "object": {
-       "uuid": "d47727b6-97ba-4fc9-a2ea-822eb036c3bf",
+       "uuid": "5696f24d-259f-41b8-8c43-a0730481de49",
        "type": "Group",
        "name": "",
        "castShadow": false,
@@ -511,7 +511,7 @@
        ],
        "children": [
         {
-         "uuid": "7858ebad-fa68-496f-a993-6a770111d599",
+         "uuid": "1cce5534-c9d5-4698-b2c0-409558f9b5a1",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -547,7 +547,7 @@
          ]
         },
         {
-         "uuid": "70b7c956-cde9-4129-8178-4f64de9fe6b8",
+         "uuid": "cf65f3dc-08a5-4df9-a131-87955cf28242",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -583,7 +583,7 @@
          ]
         },
         {
-         "uuid": "6d41536a-7696-47e9-afed-87346245216c",
+         "uuid": "6cae7de1-6213-4a12-9b60-e7bd4469f80d",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -619,7 +619,7 @@
          ]
         },
         {
-         "uuid": "9056da10-bbc7-4da2-a8cf-7146f6ac099f",
+         "uuid": "c4c0afd2-f5a5-4325-81b5-c477abd3a487",
          "type": "Group",
          "name": "",
          "castShadow": false,
@@ -671,7 +671,7 @@
       "generator": "Object3D.toJSON"
      },
      "object": {
-      "uuid": "08caecdd-7ce3-43fc-8085-4ee1b336cc44",
+      "uuid": "fd2bdb0e-03fc-4e8b-ba7b-c038b79292ef",
       "type": "Group",
       "name": "",
       "castShadow": false,
@@ -707,7 +707,7 @@
       ],
       "children": [
        {
-        "uuid": "663466fa-f65d-404e-b59d-456f247cd033",
+        "uuid": "603e8b6a-a937-4ed0-b7d5-a6016b631d67",
         "type": "Group",
         "name": "",
         "castShadow": false,
@@ -743,7 +743,7 @@
         ],
         "children": [
          {
-          "uuid": "d47727b6-97ba-4fc9-a2ea-822eb036c3bf",
+          "uuid": "5696f24d-259f-41b8-8c43-a0730481de49",
           "type": "Group",
           "name": "",
           "castShadow": false,
@@ -779,7 +779,7 @@
           ],
           "children": [
            {
-            "uuid": "7858ebad-fa68-496f-a993-6a770111d599",
+            "uuid": "1cce5534-c9d5-4698-b2c0-409558f9b5a1",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -815,7 +815,7 @@
             ]
            },
            {
-            "uuid": "70b7c956-cde9-4129-8178-4f64de9fe6b8",
+            "uuid": "cf65f3dc-08a5-4df9-a131-87955cf28242",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -851,7 +851,7 @@
             ]
            },
            {
-            "uuid": "6d41536a-7696-47e9-afed-87346245216c",
+            "uuid": "6cae7de1-6213-4a12-9b60-e7bd4469f80d",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -887,7 +887,7 @@
             ]
            },
            {
-            "uuid": "9056da10-bbc7-4da2-a8cf-7146f6ac099f",
+            "uuid": "c4c0afd2-f5a5-4325-81b5-c477abd3a487",
             "type": "Group",
             "name": "",
             "castShadow": false,
@@ -953,13 +953,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.65,
+      "gauge": 0.71,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.71,
+      "gauge": 0.61,
       "down": false
      }
     ],
@@ -1057,7 +1057,7 @@
      "ground": 0,
      "tried": 612,
      "good": 612,
-     "ms": 4
+     "ms": 12
     }
    }
   },
@@ -1065,20 +1065,11 @@
    "what": "scarecrow fight: Run is on her menu, no great ritual (only at the Gleaner)",
    "ok": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
-    "harvestMoon",
+    "thornwake",
     "lunarMend",
-    "moonflowerGarden",
-    "silverleafSalve",
-    "undertow",
-    "featherfoot",
-    "lanternSight",
-    "moonstep",
-    "reedbreath",
-    "starfold",
+    "brambleCradle",
+    "harvestMoon",
     "blade",
     "run"
    ]
@@ -1203,6 +1194,7 @@
       "kind": "snarls",
       "keys": [
        "snarlHarvest",
+       "snarlHarvest",
        "snarlHarvest"
       ],
       "at": [
@@ -1228,6 +1220,7 @@
       "kind": "snarls",
       "keys": [
        "snarlHarvest",
+       "snarlHarvest",
        "snarlHarvest"
       ],
       "at": [
@@ -1252,6 +1245,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlHarvest",
        "snarlHarvest",
        "snarlHarvest"
       ],
@@ -1286,6 +1280,7 @@
       {
        "kind": "snarls",
        "keys": [
+        "snarlHarvest",
         "snarlHarvest",
         "snarlHarvest"
        ],
@@ -1371,7 +1366,7 @@
      "ground": 0,
      "tried": 612,
      "good": 612,
-     "ms": 9
+     "ms": 27
     }
    }
   },
@@ -1476,13 +1471,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.56,
+      "gauge": 0.75,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.71,
+      "gauge": 0.79,
       "down": false
      }
     ],
@@ -1746,7 +1741,7 @@
    "got": {
     "result": "won",
     "secondWind": 0,
-    "luck": 2
+    "luck": 0
    }
   },
   {

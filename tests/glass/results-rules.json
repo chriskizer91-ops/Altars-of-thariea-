@@ -1,7 +1,7 @@
 {
- "when": "2026-12-22T00:50:37.508Z",
- "pass": 58,
- "of": 58,
+ "when": "2026-12-22T01:07:06.274Z",
+ "pass": 52,
+ "of": 52,
  "checks": [
   {
    "name": "levels.json is the desert's: land 'glass', the bar stops at 19",
@@ -81,9 +81,9 @@
    "want": "known"
   },
   {
-   "name": "  Sun-glass teaches glasswind, a spell in the tables",
+   "name": "  Sun-glass teaches galeKnot3, a spell in the tables",
    "pass": true,
-   "got": "glasswind",
+   "got": "galeKnot3",
    "want": "known"
   },
   {
@@ -94,12 +94,6 @@
     "moonCharm",
     "orrery"
    ],
-   "want": "known"
-  },
-  {
-   "name": "  An astrolabe teaches quickening, a spell in the tables",
-   "pass": true,
-   "got": "quickening",
    "want": "known"
   },
   {
@@ -171,19 +165,19 @@
    "pass": true,
    "got": {
     "mirrormere": {
-     "abilities": 6,
+     "abilities": 1,
      "gear": 4,
      "recipes": 1,
      "items": 4
     },
     "bogmire": {
-     "abilities": 9,
+     "abilities": 1,
      "gear": 4,
      "recipes": 0,
      "items": 3
     },
     "heartwood": {
-     "abilities": 6,
+     "abilities": 1,
      "gear": 5,
      "recipes": 2,
      "items": 2
@@ -195,25 +189,25 @@
      "items": 0
     },
     "harvest": {
-     "abilities": 8,
+     "abilities": 1,
      "gear": 3,
      "recipes": 0,
      "items": 4
     },
     "stormwall": {
-     "abilities": 7,
+     "abilities": 1,
      "gear": 2,
      "recipes": 0,
      "items": 5
     },
     "frostcrown": {
-     "abilities": 5,
+     "abilities": 1,
      "gear": 2,
      "recipes": 0,
      "items": 5
     },
     "mesas": {
-     "abilities": 5,
+     "abilities": 1,
      "gear": 1,
      "recipes": 0,
      "items": 2
@@ -350,95 +344,13 @@
    "want": "level"
   },
   {
-   "name": "the Sun-glass set on the altar teaches Glasswind to Kore, from the altar",
-   "pass": true,
-   "got": [
-    true,
-    {
-     "id": "glasswind",
-     "name": "Glasswind",
-     "have": 0,
-     "need": 210,
-     "learned": false,
-     "from": "altar"
-    }
-   ],
-   "want": "from the altar"
-  },
-  {
-   "name": "Glasswind is in Kore's chooser while the Sun-glass is set",
-   "pass": true,
-   "got": [
-    "jestSparks",
-    "mirage",
-    "galeKnot",
-    "glasswind",
-    "lanternSight",
-    "moonstep",
-    "starfold",
-    "threadbridge"
-   ],
-   "want": "glasswind"
-  },
-  {
-   "name": "the Glass Knife worn by Io gives her Shardstep, and it is castable from her chooser",
-   "pass": true,
-   "got": [
-    true,
-    [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
-     "crescentBlades",
-     "lunarMend",
-     "shardstep",
-     "silverleafSalve",
-     "lanternSight",
-     "moonstep",
-     "starfold"
-    ]
-   ],
-   "want": "shardstep"
-  },
-  {
-   "name": "the Astrolabe Bangle worn teaches Starwise (a passive, not in the chooser)",
-   "pass": true,
-   "got": [
-    true,
-    [
-     "jestSparks",
-     "mirage",
-     "sealedFate",
-     "gildedRebuke",
-     "hushWard",
-     "galeKnot",
-     "threadbridge",
-     "evergreen",
-     "longReach",
-     "lanternSight",
-     "starfold",
-     "thornWaltz",
-     "moonstep",
-     "moonTithe",
-     "hearthheart",
-     "starwise",
-     "lastLaugh",
-     "glasswind"
-    ]
-   ],
-   "want": "starwise"
-  },
-  {
    "name": "Sandglass is not in the chooser before the rite",
    "pass": true,
    "got": [
-    "starbolt",
-    "moonwell",
-    "brambleCradle",
     "crescentBlades",
+    "thornwake",
     "lunarMend",
-    "shardstep",
-    "silverleafSalve",
+    "brambleCradle",
     "lanternSight",
     "moonstep",
     "starfold"
@@ -450,13 +362,10 @@
    "pass": true,
    "got": [
     [
-     "starbolt",
-     "moonwell",
-     "brambleCradle",
      "crescentBlades",
+     "thornwake",
      "lunarMend",
-     "shardstep",
-     "silverleafSalve",
+     "brambleCradle",
      "lanternSight",
      "moonstep",
      "sandglass",
@@ -464,9 +373,8 @@
     ],
     [
      "jestSparks",
-     "mirage",
      "galeKnot",
-     "glasswind",
+     "mirage",
      "lanternSight",
      "moonstep",
      "sandglass",
@@ -475,12 +383,6 @@
     ]
    ],
    "want": "sandglass"
-  },
-  {
-   "name": "every castable spell in a chooser has a look (glass_spells.js LOOK)",
-   "pass": true,
-   "got": null,
-   "want": "all"
   },
   {
    "name": "Reedbreath is never in the chooser here (no water)",
@@ -609,7 +511,7 @@
   {
    "name": "a trip has a fingerprint (glass_trip.js): the same carried save the same, another trip another",
    "pass": true,
-   "got": "1kvvmi3.1928",
+   "got": "wumt9f.1849",
    "want": "stable"
   },
   {

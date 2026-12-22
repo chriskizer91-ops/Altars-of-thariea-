@@ -5,7 +5,7 @@
    "name": "Acorns and oak leaves",
    "kind": "herb",
    "teaches": [
-    "rootboundReturn"
+    "lunarMend3"
    ],
    "land": "Heartwood",
    "model": {
@@ -38,7 +38,6 @@
    "for": "io",
    "attack": 21,
    "abilities": [
-    "rootsnare",
     "oakheart"
    ],
    "offering": {
@@ -53,9 +52,7 @@
   "oakleafRing": {
    "name": "Oakleaf Ring",
    "slot": "ring",
-   "abilities": [
-    "shepherd"
-   ],
+   "abilities": [],
    "text": "A ring of oak leaves, green as summer.",
    "_call": "The catalog's Oakleaf Robe made a ring (Christopher's choice: robes become charms or bangles; his picture file calls it oakleaf-ring; 1-gear.csv: 'the name is likely Oakleaf Ring; not yet confirmed').",
    "model": {
@@ -67,7 +64,7 @@
    "slot": "bangle",
    "for": "kore",
    "abilities": [
-    "bellringer"
+    "jestSparks2"
    ],
    "stats": {
     "resolve": 1
@@ -106,72 +103,6 @@
   }
  },
  "abilities": {
-  "bramblewhip": {
-   "name": "Bramblewhip",
-   "kind": "spell",
-   "element": "Root",
-   "power": 13,
-   "learn": {
-    "kore": 110
-   },
-   "text": "A thorned lash that hits in a line.",
-   "_n": "power 13: over Thornwake (12), a proposal. NOTHING TEACHES IT YET: the catalog sets Eleven Altars' Root Bangle aside and says the Heartwood needs a named altar piece of this group (11-what-teaches-what.csv: 'NEEDS A PIECE'); a question for Christopher, as Bogmire's Foxfire Lure."
-  },
-  "shepherd": {
-   "name": "Shepherd",
-   "kind": "passive",
-   "cost": 7,
-   "effect": {
-    "shepherd": 8
-   },
-   "learn": {
-    "io": 110,
-    "kore": 110
-   },
-   "text": "A freed beast stays and helps for a short while.",
-   "_n": "effect: 8 seconds of help (a proposal); nothing reads it until the creatures come (step 4)"
-  },
-  "bellringer": {
-   "name": "Bellringer",
-   "kind": "passive",
-   "cost": 5,
-   "effect": {
-    "bellringer": 1
-   },
-   "learn": {
-    "io": 120,
-    "kore": 120
-   },
-   "text": "A spell that hits a Gnaw also loosens a thread.",
-   "_n": "nothing reads it until the Gnaw come (step 4)"
-  },
-  "oakheart": {
-   "name": "Oakheart",
-   "kind": "passive",
-   "cost": 4,
-   "effect": {
-    "guardStill": 20
-   },
-   "learn": {
-    "io": 120,
-    "kore": 120
-   },
-   "text": "Guard rises while she stands still.",
-   "_n": "effect: guard 20% higher while standing still (a proposal); read by the fights (step 4)"
-  },
-  "rootboundReturn": {
-   "name": "Rootbound Return",
-   "kind": "heal",
-   "power": 8,
-   "effect": {
-    "revive": 0.3
-   },
-   "learn": {
-    "io": 120
-   },
-   "text": "A fallen witch gets up at 30%.",
-   "_n": "In the world now: Io's ring in the heal colour with green roots, and a fainted witch beside her gets up (3-spells.csv: at 30%). power 8, a proposal."
-  },
   "rootway": {
    "name": "Rootway",
    "kind": "field",

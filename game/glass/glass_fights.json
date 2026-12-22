@@ -2,7 +2,7 @@
  "_about": "The Glass Desert, step 4 (Dec 14, 2026): the land's staged fights, as one table that fight_core.js (the land-free fight rules, copied from Mirrormere's with the desert's Turn and Sandglass) reads. Mirrormere's mere_fights.json is the start (its turn rule, timing, Run, thorns, Mirage, great rituals, iris, camera and stage are kept as they are); what is the desert's own: its foes, its Turn, Sandglass in a fight, and its gate. Lore (Eleven Altars: docs/lore/3-places.md 10 and 5-encounters.md; creatures2 catalog, the Glass Desert's rows): small Gnaw: snarls wearing glass shards (a shard of the desert's fused glass, a broken blue caravan bottle: 'they ring like the glass fields when they move: one cut each'); hourglass husks wearing broken caravan hourglasses ('It turns itself over, and for a moment everything near it runs slow. Cut its five legs, then the knot'). The great Gnaw: the Hourglass, a ruined hourglass as tall as a tower; 'round it the sand falls up and time runs wrong; when it Turns over, everything slows and the witches must use Sandglass to keep pace. Cut its roots and the wrap, banish it.' So: the husk in two parts (its legs take Blade, its knot takes spells) and a Turn; the Hourglass in three parts (its roots take Blade, its wrap takes spells, its cracked bulb takes a great ritual: 'banish it') and a Turn that Sandglass answers. The level plan gives the Glass Desert no sub-bosses (docs/catalog/10-level-plan.csv, levels 18 and 19: no gate words), so its gate is the Hourglass alone (a call he can overrule). Every number here is a PROPOSAL tuned with the virtual play testers (docs/balance/glass.md).",
  "gauge": {
   "io": 3.2,
-  "kore": 3.0,
+  "kore": 3,
   "_gauge": "seconds for each witch's bar to fill (Home Isle's)"
  },
  "timing": {
@@ -20,7 +20,7 @@
   },
   "great": 3.2,
   "greatAt": 1.6,
-  "run": 1.0,
+  "run": 1,
   "foe": 1.4,
   "foeAt": 0.7,
   "biteGap": 0.25,
@@ -193,8 +193,8 @@
    },
    "medium": {
     "hourglass": {
-     "hit": 44,
-     "sweep": 30,
+     "hit": 55,
+     "sweep": 38,
      "sweepEvery": 3,
      "gauge": 3.6,
      "turnSlow": 0.3,
@@ -207,8 +207,8 @@
    },
    "hard": {
     "hourglass": {
-     "hit": 44,
-     "sweep": 32,
+     "hit": 46,
+     "sweep": 34,
      "sweepEvery": 2,
      "gauge": 3.1,
      "turnSlow": 0.2,
@@ -216,13 +216,24 @@
      "retort": true,
      "mend": 0,
      "turnEvery": 3,
-     "turnGauge": 0.5
+     "turnGauge": 0.5,
+     "parts": [
+      {
+       "curse": 1800
+      },
+      {
+       "curse": 1800
+      },
+      {
+       "curse": 1450
+      }
+     ]
     }
    },
    "crazy": {
     "hourglass": {
-     "hit": 62,
-     "sweep": 50,
+     "hit": 70,
+     "sweep": 56,
      "sweepEvery": 2,
      "gauge": 2.5,
      "turnSlow": 0.2,
@@ -236,7 +247,8 @@
    "_settings": "each setting's numbers laid over the rows above for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same"
   },
   "_order": "The level plan gives the Glass Desert's gate no sub-bosses (levels 18 and 19 have no gate words): the Hourglass alone, in its three parts (a call he can overrule; two hourglass husks before it, as Mirrormere's two mirrorlings, would be one line here).",
-  "_tuned": "Dec 14: tuned with the virtual play testers (node tests/glass/playtest.mjs; docs/balance/glass.md). The Turn: 'turnEvery' (every how many of its turns it turns over instead of striking), 'turnSlow' (how fast the witches' bars fill meanwhile: 0.2 = a fifth), 'turnFor' (seconds), 'turnGauge' (its own bar starts this full again after turning, so a Turn costs it little). From Medium up the Turn is the danger Sandglass answers."
+  "_tuned": "Dec 14: tuned with the virtual play testers (node tests/glass/playtest.mjs; docs/balance/glass.md). The Turn: 'turnEvery' (every how many of its turns it turns over instead of striking), 'turnSlow' (how fast the witches' bars fill meanwhile: 0.2 = a fifth), 'turnFor' (seconds), 'turnGauge' (its own bar starts this full again after turning, so a Turn costs it little). From Medium up the Turn is the danger Sandglass answers.",
+  "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: medium x1.25/1, hard x1/1.2, crazy x1.13/1), worked out by the pretend players (tests/glass/playtest.mjs) against docs/balance/glass-targets.json. Then hard set to blows x1.05, curse x1 of that, after a finer look."
  },
  "encounter": {
   "perMetre": 0.004,
@@ -338,7 +350,7 @@
   "dry": 0.25,
   "edge": 0.97,
   "steep": 1.6,
-  "landmarkClear": 2.0,
+  "landmarkClear": 2,
   "_ground": "good ground: 0.25 m above the water, inside the island's edge, no more than 1.6 m from the highest to the lowest one standing, and 2 m clear of a landmark",
   "cost": {
    "moved": 0.25,
@@ -357,8 +369,8 @@
   "_wall": "at least 60 m inside the wall of sandstorm (the land's edge)",
   "scale": {
    "snarlGlass": 2.4,
-   "husk": 1.0,
-   "hourglass": 1.0
+   "husk": 1,
+   "hourglass": 1
   },
   "_scale": "As Mirrormere's: in a staged fight a snarl knot is drawn 2.4 times its model's size (about 1.3 m tall with its shard or bottle) so it reads on a phone; the husk (2.3 m) and the Hourglass (12 m) at their own size. The models are not changed.",
   "tall": {

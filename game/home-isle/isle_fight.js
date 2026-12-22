@@ -19,6 +19,7 @@ import { buildWraith } from 'ea/entity.js';
 import { SPIRES } from 'ea/world.js';
 import { here } from './isle_layout.js';
 import { playMove, stopMove } from '../shared/coven_chars.js';
+import { FightSpells, menuWords, pips } from '../shared/fight_spells.js';
 import F from './fights.json';
 import { chooseStage, inTheWay, fitShot, Hider } from './isle_stage.js';
 import { wakeAt } from './isle_beasts.js';
@@ -155,6 +156,7 @@ export class IsleFight {
     this.seed = this.core.seed; this.heroes = this.core.heroes; this.foes = this.core.foes; this.anims = [];
     for (const u of this.foes) u.target = { alive: () => u.hp > 0, point: () => u.pos.clone().add(V3(0, u.key === 'wraith' ? 5 : F.snarl.size * 0.8 + F.snarl.lift, 0)), radius: u.key === 'wraith' ? 2.2 : 0.8, unit: u };
     this.camFocus = null; this.snapCam = true;
+    this.spells = this.spells || new FightSpells(this, shot => this.hider && this.hider.hide(inTheWay(this.p, this.stage.L, { wide: shot }, chooseStageBlk(this.stage)).hit)); this.spells.begin();
     this.ready = true; this.paint(true); document.getElementById('fight').classList.remove('gone');
     this.say(kind === 'wraith' ? 'The Blight Wraith!' : this.foes.length > 1 ? `${this.foes.length} snarls!` : 'A snarl!', 1600);
     this.emit(kind === 'wraith' ? 'wraithStart' : 'fightStart');
@@ -177,7 +179,8 @@ export class IsleFight {
     this.bolts.update(dt, () => this.foes.filter(u => u.hp > 0).map(u => u.target), () => { }, (x, z) => P.world.h(x, z));      // (the bolts are only drawn: the rules land each hit)
     for (const u of this.foes) this.poseFoe(u, dt);
     for (const a of this.anims.slice()) { a.t += dt; a.step(a.t); if (a.t >= a.len) { this.anims.splice(this.anims.indexOf(a), 1); if (a.end) a.end(); } }
-    this.camera(dt);
+    if (this.spells) this.spells.update(dt);
+    this.camera(dt); if (this.spells) this.spells.camera(dt);
     this.core.update(dt);
     this.paint();
   }
@@ -218,24 +221,12 @@ export class IsleFight {
   // what the rules say happened, drawn and said
   onEv(e) {
     const P = this.p, G = this.g, C = this.core, foe = e.foe != null ? this.foes[e.foe] : null, hero = e.who ? this.heroes.find(h => h.kind === e.who) : null, T = F.timing;
+    if (this.spells && this.spells.onEv(e)) return;      // (the witches' spells: shared/fight_spells.js, one drawing for every land)
     switch (e.what) {
       case 'menu': this.showMenu(C.menuFor); break;
       case 'act': {
         this.el.menu.classList.add('gone'); this.picked = null;
         this.emit('fightAct', { who: e.who, id: e.id }); if (e.who === 'kore') this.emit('fightKore');
-        const a = this.R.D.abilities[e.id];
-        if (a && a.kind !== 'spell') {      // a heal, a guard, Mirage: her ring
-          const w = hero.w; this.camFocus = { w, t: 0, len: T.other, wide: true }; playMove(w.m, e.who === 'io' ? 'e_throw' : 'taunt_heal');
-          P.parts.ring(w.pos.clone().add(V3(0, 0.4, 0)), a.kind === 'heal' ? COL.heal : [0.55, 1.0, 0.45], 90, 0.5, 14, 0.6, 0.9);
-        }
-        break; }
-      case 'spell': {
-        const w = hero.w; this.face(w, foe.pos); playMove(w.m, e.who === 'io' ? 'e_throw' : 'ill_omen');
-        this.camFocus = { w, t: 0, len: F.cam.castFor, foe }; let fired = false;
-        this.anim(T.bolt, t => { if (fired || t < T.boltFire) return; fired = true;
-          const from = w.pos.clone().add(V3(0, 1.4, 0)).addScaledVector(V3(Math.sin(w.yaw), 0, Math.cos(w.yaw)), 0.5);
-          for (let k = 0; k < e.n; k++) { const d = foe.target.point().sub(from).normalize(); if (e.n > 1) d.applyAxisAngle(V3(0, 1, 0), (k - 1) * 0.45); d.add(V3(0, 0.2, 0)).normalize();
-            this.bolts.fire({ pos: from, dir: d, speed: 26, turn: 8, color: e.who === 'io' ? COL.io : COL.kore, color2: e.who === 'io' ? COL.ioB : COL.koreB, target: foe.target, owner: w, dmg: 0, spell: e.id, life: T.boltFly + 0.3 }); } });
         break; }
       case 'blade': {
         const w = hero.w, from = w.pos.clone(), to = foe.pos.clone().addScaledVector(this.stage.dir, foe.key === 'wraith' ? -2.6 : -1.4); to.y = P.world.h(to.x, to.z);
@@ -257,9 +248,6 @@ export class IsleFight {
         else { G.deed('cutSnarl', foe.name); this.say(`Its candle drops, ordinary again. +${this.R.D.xp.cutSnarl} XP`, 2200); }      // (in the fight's own line: the island's lines wait till it ends)
         this.emit('cutLoose'); break; }
       case 'heal': this.heroes.forEach((u, i) => { if (!u.down) this.num(u.w.pos.clone().add(V3(0, 2.2, 0)), '+' + Math.round(e.got[i]), '#c8ffc0'); }); break;
-      case 'cradle': this.say(`Bramble Cradle: ${Math.round(e.k * 100)}% of a blow comes back as thorns`, 2000); break;
-      case 'mirage': this.say('Mirage: the next blow at Kore will miss', 1800); break;
-      case 'nothing': this.say(`${this.R.D.abilities[e.id].name}`, 1400); break;
       case 'fled': this.say('You slip away.', 1400); break;
       case 'noWayOut': this.say('No way out!', 1400); break;
       case 'lunge': {
@@ -275,7 +263,6 @@ export class IsleFight {
       case 'hurt': { const w = hero.w; if (foe && foe.wr) P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 6, 0.5, 0.8);
         this.num(w.pos.clone().add(V3(0, 2.2, 0)), Math.round(e.pct), '#ff9ad8'); if (this.h.hurtFlash && w === P.player()) this.h.hurtFlash(); break; }
       case 'dodged': this.num(hero.w.pos.clone().add(V3(0, 2.2, 0)), 'miss', '#cdbbe0'); break;
-      case 'thorns': P.parts.burst(foe.target.point(), [0.55, 1.0, 0.45], 24, 4, 0.35, 0.6); break;
       case 'down': { const w = hero.w; w.m.root.visible = false; P.parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 40, 4, 0.4, 0.8); this.say(`${NAME[e.who]} is overwhelmed`, 1600); break; }
       case 'won': this.say(this.kind === 'wraith' ? 'The Blight Wraith is cut loose.' : this.foes.length > 1 ? 'The snarls are cut loose.' : 'The snarl is cut loose.', 2400); break;
       case 'lost': this.say('Overwhelmed…', 1800); break;
@@ -285,17 +272,11 @@ export class IsleFight {
     }
   }
   // ---------------------------------------------------------------- her turn: the menu
-  spells(kind) {
-    const C = this.c, R = this.R, out = [];
-    for (const id of C.list(kind)) { const a = R.D.abilities[id]; out.push({ id, name: a.name, kind: a.kind, from: C.from(kind, id), ok: a.kind !== 'field', why: a.kind === 'field' ? 'a travel spell, not for a fight' : null }); }
-    return out;
-  }
   openMenu(h) { this.core.openMenu(h); }      // (the rules open it; 'menu' shows it)
   showMenu(h) {
-    const m = this.el.menu, sp = this.spells(h.kind);
+    const m = this.el.menu, sp = this.core.choices(this.c ? this.c.fightList(h.kind) : [], h.kind);
     this.camFocus = { menu: true, t: 0, len: 99 }; this.stage.menuShot = null;
-    m.innerHTML = `<div class="h">${NAME[h.kind]}: her turn</div>` + sp.map(s => `<button data-sp="${s.id}" ${s.ok ? '' : 'disabled'}>${s.name}<small>${s.ok ? s.from : s.why}</small></button>`).join('')
-      + `<button data-sp="blade">Blade<small>a strike</small></button>` + (this.kind === 'wraith' ? '' : `<button data-sp="run">Run<small>slip away (one try in two)</small></button>`);
+    m.innerHTML = `<div class="h">${NAME[h.kind]}: her turn</div>` + sp.map(s => `<button data-sp="${s.id}" ${s.ok ? '' : 'disabled'} class="${s.kind === 'great' ? 'great' : ''}">${s.name}${pips(s)}<small>${s.ok ? menuWords(s) : s.why}</small></button>`).join('');
     m.classList.remove('gone'); this.emit('fightMenu', { who: h.kind });
   }
   pick(id) {

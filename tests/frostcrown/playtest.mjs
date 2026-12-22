@@ -35,7 +35,7 @@ const entry = path.join(TMP, 'playtest-entry.js'), out0 = path.join(TMP, 'playte
 fs.writeFileSync(entry, [
   `export * as A from '${path.join(G, 'shared', 'altar_rules.js')}';`, `export * as R from 'ea/rules/index.js';`,
   `export { FrostCore as FightCore, playerView, seeded, foeSpec, gateFights } from '${path.join(G, 'frostcrown', 'frost_fight_core.js')}';`,
-  `export { spellList } from '${path.join(G, 'frostcrown', 'frost_spells.js')}';`, `export { BOSSES } from '${path.join(G, 'shared', 'boss_rules.js')}';`].join('\n'));
+  `export { fightList as spellList } from '${path.join(G, 'frostcrown', 'frost_spells.js')}';`, `export { BOSSES } from '${path.join(G, 'shared', 'boss_rules.js')}';`].join('\n'));
 await esbuild.build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out0, plugins: [eaPath, ...frostRulesPlugin(EA)], logLevel: 'warning', loader: { '.json': 'json' } });
 const { A, R, FightCore, playerView, seeded, gateFights, spellList, BOSSES } = await import(out0 + '?' + Date.now());
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));

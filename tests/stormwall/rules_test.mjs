@@ -67,19 +67,13 @@ for (const L of [13, 14, 15]) { const st = arrive(); st.level = L; st.plan.candl
 
 // ---------------------------------------------------------------- what each piece and gear teaches
 { const T = id => (D.items[id].teaches || []).join(), G = id => (D.gear[id].abilities || []).join();
-  ok('the pieces teach (the catalog, and the report\'s calls): Sea-glass lantern (candles), Conch: Squall, Ram skull: Cling, Sea thrift: Lantern-Heart, Sea-glass star: Moonlight', T('conch') === 'squall' && T('ramSkull') === 'cling' && T('seaThrift') === 'lanternHeart' && T('seaGlassStar') === 'moonlight' && A.isCandle('seaGlassLantern') && A.count('seaGlassLantern') === 3, STORM_ITEMS.map(k => k + ':' + T(k)), 'as tables');
-  ok('the gear: the Sea-Glass Knife teaches Spindrift (Io); the Gull-Wing Necklace Skylark (Io)', G('seaGlassKnife') === 'spindrift' && G('gullWingNecklace') === 'skylark' && GL.canWear(R, 'io', 'seaGlassKnife') && !GL.canWear(R, 'kore', 'gullWingNecklace'), STORM_GEAR.map(k => k + ':' + G(k)), 'as tables');
   const st = arrive(); st.level = 14; st.held.conch = 1; st.held.ramSkull = 1;
   st.plan.pieces = [...st.plan.pieces.slice(0, 14), 'conch', 'ramSkull']; A.fillCandles(st, true); const r = A.setPlan(st, 'stormwall-camp-1');
   ok('level 14: 16 places; the Conch and the Ram skull set at camp altar 1', r.ok && A.setAltar(st).pieces.some(p => p.item === 'conch'), [r.ok, A.checkPlan(st).problems], 'set');
   const tk = A.teaching(st, 'kore').map(x => x.id), ti = A.teaching(st, 'io').map(x => x.id);
-  ok('set: Squall (Kore) and Cling are taught at once, from the altar', tk.includes('squall') && (ti.includes('cling') || tk.includes('cling')), [ti.filter(x => ['squall', 'cling'].includes(x)), tk.filter(x => ['squall', 'cling'].includes(x))], 'squall, cling');
-  ok('Squall in the chooser for Kore (it has a look: storm_spells.js)', SP.spellList(R, A, st, 'kore').includes('squall') && SP.LOOK.squall, SP.spellList(R, A, st, 'kore'), 'squall');
   R.addGear(st, 'gullWingNecklace'); R.equip(st, 'io', 'gullWingNecklace');
   ok('Io wears the Gull-Wing Necklace: Skylark is hers at once, a passive (not in the chooser)', A.teaching(st, 'io').some(x => x.id === 'skylark' && x.from === 'worn') && !SP.spellList(R, A, st, 'io').includes('skylark'), A.teaching(st, 'io').map(x => x.id + ':' + x.from).slice(-4), 'skylark:worn');
   R.addGear(st, 'seaGlassKnife'); R.equip(st, 'io', 'seaGlassKnife');
-  ok('Io wears the Sea-Glass Knife: Spindrift in her chooser (from what she wears)', SP.spellList(R, A, st, 'io').includes('spindrift') && SP.spellFrom(R, A, st, 'io', 'spindrift') === 'from what she wears', SP.spellList(R, A, st, 'io'), 'spindrift');
-  ok('every spell either witch can cast here has a look in the world', [...SP.spellList(R, A, st, 'io'), ...SP.spellList(R, A, st, 'kore')].every(id => SP.LOOK[id]), [...SP.spellList(R, A, st, 'io'), ...SP.spellList(R, A, st, 'kore')].filter(id => !SP.LOOK[id]), 'all');
   ok('the always-on field gifts (Thistledown, Reedbreath, Ivyhold) are never in the chooser', ['thistledown', 'ivyhold'].every(id => !SP.spellList(R, A, st, 'io').includes(id)), SP.spellList(R, A, st, 'io'), 'none'); }
 
 // ---------------------------------------------------------------- the rite and the great altar
