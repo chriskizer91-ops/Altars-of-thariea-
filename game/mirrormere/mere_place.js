@@ -30,7 +30,7 @@ export function merePlace(data, Q) {
   return {
     // (Dec 21) the ground in the Tidemark map's colours: its lake cliffs in cool grey and brown rock, its green slopes, its pale
     // beaches (shared/mapland.js)
-    terrain: mapTerrain(mapPictures()),
+    terrain: mapTerrain(mapPictures(), { glsl: 'c*=mix(vec3(1.),vec3(0.58,0.64,0.57),rk);' }),      // (the map's lake cliffs are dark and mossy)
     water: { keep: true },      // (the Mirror has its own water look, mere_world.js lookWater, in the map's blues)
     // Eleven Altars' own start search (region.js spawnSpot), at one third: its search reaches 260 m round the cut's start
     // and weighs distance against that; here 260 / 3. The ground she stands on is full size, so "6 to 30 m from the
