@@ -216,7 +216,8 @@ function thinGrass() {
 // far slopes keep their dark pines and the rim stands against the sky. Each frame, after the dusk's own numbers are set
 // (look.js Mood, shared, not changed); the test panel's Haze switch still turns it off after this.
 const HAZE = 0.8;
-export const DARK = { hemi: 0.55, moon: 0.45, light: 0.62, exposure: 0.85, fog: 0.55, owlHaze: 0.5, lamp: [7, 11] };
+// (Dec 22: over the eclipse's night, which is darker than the dusk was, the pines take away less)
+export const DARK = { hemi: 1.0, moon: 0.95, light: 1.0, exposure: 1.36, fog: 0.6, owlHaze: 0.5, lamp: [7, 11] };
 function lookHaze() {
   const o = cast ? cast.owlK() : 0, d = (a) => a + (1 - a) * o;      // 1: Owl's Eye in full; 0: the plain dark
   U.uFogDensity.value *= HAZE * (1 + (DARK.owlHaze - 1) * o);

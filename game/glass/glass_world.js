@@ -32,7 +32,7 @@ export class GlassWorld extends mapWorld(RegionWorld) {
   // of the way out, the haze 7 times as thick, the sand's colour): called each frame after the dusk's haze is set
   storm(cam, scene) {
     const S = this.place && this.place.storm; if (!S) return 0;
-    if (!this.fogC0) { this.fogC0 = U.uFogColor.value.clone(); this.stormC = new THREE.Color(...S.col); this.sfogC0 = scene.fog ? scene.fog.color.clone() : null; }
+    if (!this.fogC0) { this.fogC0 = U.uFogColor.value.clone(); this.stormC = new THREE.Color(...S.col).multiplyScalar(0.3);      /* (Dec 22) as dark as the night */ this.sfogC0 = scene.fog ? scene.fog.color.clone() : null; }
     const e = this.edgeD(cam.x, cam.z), t = sm(S.from, S.to, e);
     this.stormT = t;
     U.uFogDensity.value *= 1 + S.thick * t; if (scene.fog) scene.fog.density *= 1 + S.thick * t;

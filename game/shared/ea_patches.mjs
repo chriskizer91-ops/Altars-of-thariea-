@@ -3,12 +3,15 @@
 
 // ---------------------------------------------------------------- the two moods (linear colours)
 export const MOODS = {
-  // Coven: dusk outside Wickhollow (Coven's zone 1: lavender-grey haze, the sky deep blue above, textures painted at dusk)
+  // (Dec 22, 2026) Christopher: "make the map look like night time": in this game's time Aethermoor lies in the shadow of the
+  // moon's eclipse. A clear blue night under Auros, a dark moon with the sun's light all round its edge (eclipse() below),
+  // light enough that the Tidemark map's own ground colours still show. (Until then: Coven's lavender dusk.)
   coven: {
-    fog: [0.15, 0.15, 0.26], fogK: 0.72,           // haze colour; haze thickness against the setting's own
-    hemiLo: [0.07, 0.07, 0.07], hemiHi: [0.21, 0.21, 0.29], moon: [0.50, 0.50, 0.60],
-    skyTop: [0.075, 0.075, 0.20],
-    sceneHemi: ['#9ea4cc', '#3c3c34', 1.5], sceneMoon: ['#e6e2f6', 1.4], bloom: 0.2, exposure: 1.12,
+    fog: [0.042, 0.054, 0.105], fogK: 0.6,         // haze colour; haze thickness against the setting's own
+    hemiLo: [0.021, 0.026, 0.038], hemiHi: [0.056, 0.079, 0.153], moon: [0.20, 0.255, 0.40],
+    water: 0.34,                                   // how much light the open water gives back, against the dusk's
+    skyTop: [0.009, 0.012, 0.038],
+    sceneHemi: ['#8c9fd6', '#36383f', 1.5], sceneMoon: ['#ccd8ff', 1.35], bloom: 0.3, exposure: 1.2,
   },
   // Eleven Altars: its own night (game/src/world.js and regions/play.js, unchanged numbers)
   ea: {
@@ -43,6 +46,20 @@ uniform sampler2D uMapC; uniform sampler2D uMapM; uniform float uMapOn;
 vec3 mapStone(vec3 c,vec2 p){ if(uMapOn<0.5) return c; vec2 u=p/uSize+0.5; vec4 m=texture2D(uMapM,u); float L=dot(c,vec3(0.3,0.5,0.2)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
   vec3 t=mix(vec3(0.62,0.25,0.11),texture2D(uMapC,u).rgb,0.35)*L*3.4; return mix(c,t,max(m.r,m.b)*(1.-smoothstep(0.05,0.12,s))); }
 vec3 mapGrass(vec3 c,vec2 p){ if(uMapOn<0.5) return c; vec3 g=texture2D(uMapC,p/uSize+0.5).rgb; return mix(c,g*0.42*(0.6+0.8*dot(c,vec3(3.,4.,1.))),0.7); }
+// (Dec 22) the night of the eclipse. nightSky: the sky behind the stars, with the faint sunset that lies all round the horizon
+// in a moon's shadow. eclipse: Auros over it, dark, with the sun's thin bright rim and its pale streaming light. ECL_R: how
+// big it stands in the sky (radians from its middle to its edge)
+#define ECL_R 0.088
+vec3 nightSky(vec3 d,vec3 top){ vec3 c=mix(uFogColor*1.05,top,smoothstep(-0.03,0.6,d.y));
+  float hz=exp(-abs(d.y-0.015)*(d.y>0.015?11.:26.)); return c+vec3(0.125,0.052,0.030)*hz*(0.55+0.45*vnoise(d.xz*2.6+4.)); }
+vec3 eclipse(vec3 c,vec3 d,float sharp){ float md=dot(d,uMoonDir); if(md<0.55) return c; vec3 u=normalize(cross(uMoonDir,vec3(0.,1.,0.))), w=cross(u,uMoonDir);
+  float r=acos(clamp(md,-1.,1.))/ECL_R, th=atan(dot(d,w),dot(d,u)), e=mix(0.12,0.018,sharp);
+  float ray=0.62+0.17*sin(th*3.+0.8)+0.12*sin(th*7.+2.1+r*0.5)+0.09*sin(th*17.+0.6-r*0.8)+0.05*sin(th*41.+r)*sharp, wide=1.+0.42*cos(2.*(th-0.35));
+  float q=max(r,1.); c+=vec3(0.66,0.76,1.)*pow(1./q,5.2/wide)*ray*0.62*wide+vec3(0.30,0.36,0.55)*pow(1./q,2.)*0.16;      // the streaming light
+  float rim=0.75+0.25*sin(th*2.+1.9)+0.12*sin(th*11.); c+=vec3(1.,0.86,0.66)*exp(-(q-1.)*20.)*2.1*rim;             // the bright rim
+  c+=vec3(1.,0.93,0.82)*exp(-dot(vec2(r*cos(th)-0.80,r*sin(th)-0.60),vec2(r*cos(th)-0.80,r*sin(th)-0.60))*30.)*1.5;      // where the sun is nearest showing
+  vec3 dark=vec3(0.006,0.008,0.016)*(0.75+0.5*vnoise(vec2(dot(d,u),dot(d,w))*60.));
+  return mix(c,dark,smoothstep(1.+e,1.-e,r)); }
 float corrAt(vec2 p){ if(uCorr.z<=0.) return 0.; return 1.-smoothstep(-80.,6.,corrD(p)); }
 // a plant's or a stone's own colour, made natural: leaves and caps toward a dusk green, wood and stone kept, a little warmer
 vec3 covenize(vec3 c){ float L=dot(c,vec3(0.3,0.5,0.2)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
@@ -58,12 +75,17 @@ export const PATCHES = [
   // the light follows the mood
   ['world.js', 'vec3 hemi(vec3 n){ return mix(vec3(0.05,0.06,0.03), vec3(0.16,0.14,0.34), n.y*0.5+0.5); }\nconst vec3 MOON = vec3(0.62,0.62,0.95);',
     '// Altars: the light is the mood\'s (meadow_look.js)\nvec3 hemi(vec3 n){ return mix(uHemiLo, uHemiHi, n.y*0.5+0.5); }\n#define MOON uMoonC'],
-  // the sky: Coven's dusk (a bluer top, the haze climbing higher, few stars) blending to Eleven Altars' night
+  // the sky: the night of the eclipse (nightSky, eclipse above), blending to Eleven Altars' own night near a corrupted patch
   ['world.js', 'vec3 col=mix(uFogColor*1.05, vec3(0.012,0.008,0.035), smoothstep(-0.05,0.55,y));',
-    '/* Altars: the sky follows the mood */ vec3 col=mix(uFogColor*1.05, mix(vec3(' + MOODS.coven.skyTop.join(',') + '),vec3(0.012,0.008,0.035),uMood), smoothstep(-0.05,mix(0.85,0.55,uMood),y));'],
+    'vec3 col=nightSky(d,mix(vec3(' + MOODS.coven.skyTop.join(',') + '),vec3(0.012,0.008,0.035),uMood));'],
+  ['world.js', 'col=mix(col, vec3(0.06,0.14,0.10), smoothstep(0.0,0.2,y)*(1.-smoothstep(0.2,0.5,y))*0.35);', ''],
   ['world.js', 'col+= band*(vec3(0.16,0.07,0.28)*neb*2.+vec3(0.05,0.08,0.10)*vnoise(d.yz*20.))*smoothstep(-0.05,0.2,y);',
-    'col+= band*(vec3(0.16,0.07,0.28)*neb*2.+vec3(0.05,0.08,0.10)*vnoise(d.yz*20.))*smoothstep(-0.05,0.2,y)*(0.15+0.85*uMood); // Altars: the star band fades in Coven\'s dusk'],
-  ['world.js', 'col+= star*mix(vec3(1.,0.85,1.),vec3(0.7,0.9,1.),fract(s*13.))*3.;', 'col+= star*mix(vec3(1.,0.85,1.),vec3(0.7,0.9,1.),fract(s*13.))*3.*(0.25+0.75*uMood); // Altars: fewer stars at dusk'],
+    'col+= band*(vec3(0.07,0.06,0.15)*neb*2.+vec3(0.05,0.07,0.10)*vnoise(d.yz*20.))*smoothstep(-0.05,0.2,y)*0.8;'],
+  ['world.js', 'float md=dot(d,uMoonDir); float disk=smoothstep(0.9965,0.9972,md);', 'col=eclipse(col,d,1.);'],
+  ['world.js', 'vec3 off=normalize(uMoonDir+vec3(0.035,0.02,-0.02)); float shadow=smoothstep(0.9968,0.9976,dot(d,off));', ''],
+  ['world.js', 'float crater=0.8+0.2*vnoise(d.xy*900.);', ''],
+  ['world.js', 'col+= disk*(1.-shadow*0.95)*vec3(1.,0.95,1.05)*1.6*crater;', ''],
+  ['world.js', 'col+= pow(max(md,0.),60.)*vec3(0.25,0.2,0.45)*0.6 + pow(max(md,0.),8.)*vec3(0.05,0.04,0.1);', ''],
   // grass: Coven's natural meadow greens and straw far from the patch; Eleven Altars' greens and lavender near it
   ['world.js', 'tip=mix(tip,vec3(0.05,0.012,0.07),smoothstep(0.,0.6,cu)); root=mix(root,vec3(0.01,0.,0.015),cu);',
     '{ float vv=vivAt(wp); vec3 tipC=mix(vec3(0.06,0.11,0.045),vec3(0.12,0.16,0.065),r1); tipC=mix(tipC,vec3(0.19,0.18,0.10),step(0.86,r2)*0.7); // Altars: Coven\'s meadow grass\n' +

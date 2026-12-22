@@ -211,7 +211,7 @@ function thinGrass() {
 // far slopes keep their dark pines and the rim stands against the sky. Each frame, after the dusk's own numbers are set
 // (look.js Mood, shared, not changed); the test panel's Haze switch still turns it off after this.
 const HAZE = 0.5;
-function lookHaze() { U.uFogDensity.value *= HAZE; if (scene.fog) scene.fog.density = U.uFogDensity.value * 0.9; }
+function lookHaze() { U.uFogDensity.value *= HAZE; renderer.toneMappingExposure *= 1.3;      /* (Dec 22) the crater's woods are the darkest ground under the eclipse */ if (scene.fog) scene.fog.density = U.uFogDensity.value * 0.9; }
 
 // Altars (Mirrormere, look pass 2, Dec 12): a tree the camera stands inside is not drawn. Pass 1 drew the camera in to her
 // whenever the line from her head to the camera crossed any crown; in this pine forest that was nearly always (the camera

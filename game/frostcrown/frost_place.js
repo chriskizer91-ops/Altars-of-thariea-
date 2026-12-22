@@ -116,7 +116,7 @@ export function frostPlace(data, layout) {
     spawn: world => layout.start(world),
     benchStops: world => dryStops(world, { spawn: 'Start, below the snow line', middle: 'The deep snowfield', shore: 'Across the snow, looking back', crest: 'High on the peaks, looking in', air: 'In the air over the peaks' }),
     // the whiteout (Eleven Altars': from edgeD 0.88 to 1, the haze six times as thick and pale blue-grey); frost_edge.js
-    storm: { from: 0.88, to: 1.0, thick: 5, col: [0.5, 0.54, 0.64], mix: 0.85 },
+    storm: { from: 0.88, to: 1.0, thick: 5, col: [0.15, 0.175, 0.25], mix: 0.85 },
     pushNote: 'The whiteout drives you back.',
     where(world, p) {
       const e = world.edgeD(p.x, p.z);

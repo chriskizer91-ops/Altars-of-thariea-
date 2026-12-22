@@ -13,6 +13,8 @@ import { FarLand } from 'ea/edges/farland.js';
 import { WL, U } from 'ea/world.js';
 import { noise, fbm, smooth } from 'ea/noise.js';
 import { makeRegion } from 'ea/edges/region.js';
+import { MOODS } from './ea_patches.mjs';
+const NIGHT = MOODS.coven.water ?? 1;      // (Dec 22) the sea under the eclipse
 
 // the map's own ground colours (Tidemark's "paints", by kind 0 to 12), and its sea, shallow and deep
 export const PAINT = ['#1f6f86', '#6f8f7e', '#6f8f7e', '#2c523d', '#61813f', '#9bad49', '#e4b45d', '#667742', '#e9cc8e', '#e99a47', '#b65632', '#93887f', '#f4f5fa'];
@@ -110,14 +112,20 @@ export const mapWorld = (Base) => class extends Base {
     const k = this.D.scale.k, H = this.HALF - 24 * k, reg = this.farReg = makeRegion({ id: 'map-frame', dist: (x, z) => Math.max(Math.abs(x), Math.abs(z)) / H, center: [0, 0] });
     this.far = new MapFarLand({ scene: this.scene, region: reg, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * k });
     await this.far.build(); this.stats.world += this.far.tris;
+    // the storm standing at a dry land's edge (Eleven Altars' stormCurtain), as dark as the night and thin enough for the sky
+    const fx = this.stormFx && this.stormFx.mesh.material.uniforms; if (fx) { fx.uCol.value.multiplyScalar(0.34); fx.uA.value *= 0.62;
+      // (its billows do not meet where the ring closes: it thins out to nothing there, so no straight edge stands in the sky)
+      const m = this.stormFx.mesh, uv = m.geometry.attributes.uv, per = uv.getX(uv.count - 1); m.material.fragmentShader = m.material.fragmentShader.replace('float near=', `a*=smoothstep(0.,160.,vUv.x)*smoothstep(0.,160.,${per.toFixed(1)}-vUv.x); float near=`); m.material.needsUpdate = true; }
   }
   // the ground anywhere, the far land's past the frame
   groundAt(x, z) { if (this.far && this.farReg.dist(x, z) > 1.0) return this.far.ground(x, z); return Math.max(this.h(x, z), this.wlAt(x, z) - 0.9); }
-  terrainMaterial() { const m = super.terrainMaterial(); if (this.fH) { const [c, k] = this.mapTextures(); U.uMapC.value = c; U.uMapM.value = k; U.uMapOn.value = 1; m.uniforms.uMapC = U.uMapC; m.uniforms.uMapM = U.uMapM; } return m; }
+  terrainMaterial() { const m = super.terrainMaterial(); if (this.fH) {
+    m.fragmentShader = m.fragmentShader.replace('*vec3(0.5,0.5,0.7)*wet*0.6', `*vec3(0.5,0.5,0.7)*wet*${(0.6 * NIGHT).toFixed(3)}`);      // (the wet sand's sheen, by night)
+    const [c, k] = this.mapTextures(); U.uMapC.value = c; U.uMapM.value = k; U.uMapOn.value = 1; m.uniforms.uMapC = U.uMapC; m.uniforms.uMapM = U.uMapM; } return m; }
   makeWater() {
     super.makeWater(); if (!this.fH) return;
     if (this.D.oneLevel !== undefined && this.water) { const L = this.D.oneLevel, w = this.water; w.position.y = L; if (w.material.uniforms.uLevel) w.material.uniforms.uLevel.value = L; if (this.sea) { this.scene.remove(this.sea); this.sea = null; } }
-    const col = (h) => new THREE.Color(h).multiplyScalar(0.5);
+    const col = (h) => new THREE.Color(h).multiplyScalar(0.5 * NIGHT);
     for (const m of [this.water, this.sea]) { if (!m || !m.material) continue; const M = m.material, s0 = M.fragmentShader;
       const pw = (this.place && this.place.water) || {}, SW = pw.map || SEA; M.uniforms.uShal = { value: col(SW.shallow) }; M.uniforms.uDeepC = { value: col(SW.deep) }; 
       if (pw.keep) continue;
@@ -125,7 +133,7 @@ export const mapWorld = (Base) => class extends Base {
       M.fragmentShader = s0.replace('void main(){', 'uniform vec3 uShal, uDeepC; void main(){').replace('vec3 deep=vec3(0.01,0.04,0.06), sky=uFogColor*1.4;', 'vec3 deep=mix(uShal,uDeepC,0.75*smoothstep(1.,13.,d)), sky=uFogColor*1.5;').replace('vec3 col=mix(deep,sky,0.25+0.75*fr);', 'vec3 col=mix(deep,sky,0.06+0.7*fr);')
         .replace('vec3 col=mix(uDeep,sky,uSkyK+(1.-uSkyK)*fr*uFres);', 'vec3 col=mix(mix(uShal,uDeepC,0.75*smoothstep(1.,13.,d)),sky,0.06+0.7*fr);').replace('col=mix(col,uDeep*0.6,uMurk*(1.-fr)*vnoise(p*0.02+3.)) ;', '')
         // the map's thin line of foam where the waves come in
-        .replace('col+=(1.-shore)*vec3(0.3,0.35,0.5)*0.15;', 'float fm=0.5+0.5*sin(uTime*0.9-d*9.+vnoise(p*0.12)*6.); col=mix(col,vec3(0.62,0.66,0.7),(1.-smoothstep(0.1,0.55,d))*(0.35+0.5*fm)*(0.4+0.6*vnoise(p*1.3+uTime*0.2)));');
+        .replace('col+=(1.-shore)*vec3(0.3,0.35,0.5)*0.15;', `float fm=0.5+0.5*sin(uTime*0.9-d*9.+vnoise(p*0.12)*6.); col=mix(col,vec3(${(0.62 * NIGHT).toFixed(3)},${(0.66 * NIGHT).toFixed(3)},${(0.72 * NIGHT).toFixed(3)}),(1.-smoothstep(0.1,0.55,d))*(0.35+0.5*fm)*(0.4+0.6*vnoise(p*1.3+uTime*0.2)));`);
       // toward the frame's edge the sea turns to the far land's own (makeMesh below), so no line shows where one ends
       M.uniforms.uHalfF = { value: this.HALF };
       const end = 'gl_FragColor=vec4(fogIt(col,vW)'; if (M.fragmentShader.includes(end)) M.fragmentShader = M.fragmentShader.replace('void main(){', 'uniform float uHalfF; void main(){').replace(end, 'float fe=smoothstep(uHalfF-120.,uHalfF-8.,max(abs(vW.x),abs(vW.z))); col=mix(col,mix(uDeepC*0.5,uFogColor*1.45,0.06+0.7*fr),fe*smoothstep(0.3,2.,d)); ' + end);
@@ -166,7 +174,7 @@ export function mapTerrain(T, o = {}) {
       vec3 sd=mc.rgb*mix(vec3(1.),brush(uTDirt,q/4.,0.25),0.45)*(0.88+0.3*big);                 // sand and dust
       cg=mix(cg,sd,clamp(mm.b*1.3,0.,1.));
       float mt=clamp(mm.r-mm.b,0.,1.); cg=mix(cg,vec3(0.66,0.285,0.115)*(0.8+0.4*big)*mix(vec3(1.),brush(uTDirt,q/5.,0.2),0.5),mt*0.8);      // the level tops of the red rock: pale orange stone and dust
-      cg=mix(cg,mc.rgb*(0.86+0.28*vnoise(q*0.4)),mc.a);                                         // snow
+      cg=mix(cg,mc.rgb*(0.64+0.22*vnoise(q*0.4)),mc.a);                                         // snow
       // the beach (b2.r is wet near the water): the map's pale sand
       float beach=texture2D(uB2,uv).r*smoothstep(0.75,0.93,mN.y); beach=max(${o.shingle === false ? '0.' : 'b2.g'},smoothstep(0.35,0.9,beach))*(1.-smoothstep(wl+2.2,wl+4.,vW.y)); 
       cg=mix(cg,vec3(0.81,0.60,0.27)*(0.85+0.35*big)*mix(vec3(1.),brush(uTDirt,q/3.,0.2),0.35),beach*(1.-0.6*mm.a)*${(o.beach ?? 1).toFixed(2)});
@@ -207,14 +215,14 @@ export class MapFarLand extends FarLand {
     super.makeMesh();
     const m = this.mesh.material, k = this.o.k, col = (h, s) => { const c = new THREE.Color(h).multiplyScalar(s); return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`; }, rep = (a, b) => { if (!m.fragmentShader.includes(a)) throw new Error('the far land changed: ' + a.slice(0, 50)); m.fragmentShader = m.fragmentShader.replace(a, b); };
     rep('c = mix(rockc, c, smoothstep(1.03, 1.2, vD));', '');
-    rep('vec3 c = g.rgb * 0.24 * tex;', 'vec3 c = g.rgb * 0.60 * tex;');
+    rep('vec3 c = g.rgb * 0.24 * tex;', 'vec3 c = g.rgb * 0.46 * mix(1.0, 0.66, smoothstep(0.45, 0.75, min(g.r, g.b))) * tex;');
     rep('c = mix(c, vec3(dot(c, vec3(0.3, 0.5, 0.2))) * vec3(0.8, 0.85, 1.25), 0.35);', '');
     // steep faces: red beds where the ground is red or orange, grey rock elsewhere
     rep('c = mix(c, vec3(0.30, 0.29, 0.36) * 0.32 * tex, smoothstep(0.75, 0.5, n.y) * (1.0 - g.a));',
       `{ float lev = (vW.y - 3.0) / ${k.toFixed(5)}, b0 = lev + 4.4 * sin(lev * 0.083) + 7.0 * (vn(vW.xz * 0.02) - 0.5), bed = fract(b0 / 24.0), blur = smoothstep(500.0, 1600.0, vDist);
         vec3 sr = mix(vec3(0.343, 0.072, 0.036), vec3(0.73, 0.259, 0.082), 0.5 + 0.5 * sin(b0 * 0.046)); sr = mix(sr, vec3(0.83, 0.401, 0.168), smoothstep(0.6, 0.71, bed) * (1.0 - smoothstep(0.85, 0.99, bed)) * 0.7 * (1.0 - blur)); sr = mix(sr, vec3(0.206, 0.045, 0.024), (1.0 - smoothstep(0.02, 0.12, abs(bed - 0.145))) * 0.8 * (1.0 - blur));
-        float red = smoothstep(1.7, 3.2, g.r / max(0.01, g.b * 0.5 + g.g * 0.5)); c = mix(c, mix(vec3(0.33, 0.30, 0.28), sr, red) * 0.60 * tex, smoothstep(0.86, 0.62, n.y) * (1.0 - g.a)); }`);
-    rep('vec3 wc = mix(vec3(0.008, 0.03, 0.05), uFogColor * 1.35, 0.15 + 0.8 * fr);', `vec3 wc = mix(${col(SEA.deep, 0.5)}, uFogColor * 1.45, 0.06 + 0.7 * fr);`);
+        float red = smoothstep(1.7, 3.2, g.r / max(0.01, g.b * 0.5 + g.g * 0.5)); c = mix(c, mix(vec3(0.33, 0.30, 0.28), sr * 0.72, red) * 0.46 * tex, smoothstep(0.86, 0.62, n.y) * (1.0 - g.a)); }`);
+    rep('vec3 wc = mix(vec3(0.008, 0.03, 0.05), uFogColor * 1.35, 0.15 + 0.8 * fr);', `vec3 wc = mix(${col(SEA.deep, 0.5 * NIGHT)}, uFogColor * 1.45, 0.06 + 0.7 * fr);`);
     m.needsUpdate = true;
   }
 }
