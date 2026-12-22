@@ -27,7 +27,7 @@ const drive = (to, name) => { const w = way(P.pos, to); if (!w) return { name, w
     if (g.lighting) break; }
   M.input.keys = {}; step(4); const d = hypot(to.x - P.pos.x, to.z - P.pos.z); return { name, ok: d < goal + 1, left: +d.toFixed(1), metres: round(len), secs: round(t), nudges: jumps, steepest: +climbs.toFixed(2), y: [+a.y.toFixed(1), +P.pos.y.toFixed(1)] }; };
 try { res.start = [round(P.pos.x), round(P.pos.z)]; step(10); res.legs = [];
-  if (all) for (const c of g.camps || (M.marks.camps && M.marks.camps.spots) || []) res.legs.push(drive({ x: c.x, z: c.z, r: 4.5 }, c.id));
+  if (all) for (const c of g.camps || (M.marks.camps && M.marks.camps.spots) || (g.sites || []).filter(s => s.kind === 'lesser')) res.legs.push(drive({ x: c.x, z: c.z, r: 4.5 }, c.id));
   if (all) { const sp = W.SPAWN; P.pos.set(sp.x, W.h(sp.x, sp.z), sp.z); step(5); }
   res.legs.push(drive({ x: G.x, z: G.z, r: 7.5 }, 'great altar')); S.freeCam = null; S.snap = true; S.camYaw = atan2(G.x - P.pos.x, G.z - P.pos.z); for (let i = 0; i < 4; i++) M.frame(1 / 30); p.shot(out + '-' + res.land + '-' + preset + '.jpg');
 } catch (e) { res.err = String(e.stack || e).slice(0, 400); }
