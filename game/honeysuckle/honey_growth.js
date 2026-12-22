@@ -164,7 +164,9 @@ export class HoneyGrowth {
   stand(x, z, y, yaw, dist) { const P = this.p, fx = sin(yaw), fz = cos(yaw); [[P.player(), 0], [P.ally(), 1]].forEach(([w, i]) => { w.pos.set(x + (i ? fz * -1.25 - fx * 0.4 : 0), y, z + (i ? fx * 1.25 - fz * 0.4 : 0)); w.vy = 0; w.ground = true; w.soar = false; w.flyV = null; w.dashT = 0; w.yaw = yaw; }); P.S.camYaw = yaw; if (dist) P.S.camDist = dist; P.S.snap = true; }
   putOn(k) { const M = this.p.marks, D = M.walk.door.p, h = TOWER.y + M.lift + 2.4 + 6 * (k - 1), q = k === 1 ? toWorld(0, 5.2) : k === 8 ? toWorld(-0.6, 4.6) : toWorld(-4.6, 0.9), c = toWorld(0, 0); void D; this.stand(q.x, q.z, h, atan2(c.x - q.x, c.z - q.z), 4.2); M.update(0, this.p.camera.position, null, this.p.player().pos); }
   async goIn() { if (this.going) return; this.going = true; const P = this.p; await P.fadeTo(async () => { await P.marks.loadInside(); this.putOn(1); this.wasUp = true; }); this.going = false; this.ev('in'); this.save('in'); }
-  async goOut() { if (this.going) return; this.going = true; const P = this.p, g = P.marks.gate.out, s = P.marks.P.landing; await P.fadeTo(async () => this.stand(g.x, g.z, g.y, atan2(s.x - g.x, s.z - g.z), 6.5)); this.going = false; this.ev('out'); this.save('out'); }
+  // outside again they stand below the steps, 16 m from the gate: nearer, Kore (who keeps behind) and the camera would be in the door
+  foot() { const P = this.p, G = P.marks.gate, o = G.out, d = hypot(o.x - G.x, o.z - G.z) || 1, x = o.x + (o.x - G.x) / d * 16, z = o.z + (o.z - G.z) / d * 16, f = P.solids.floor(x, o.y, z, 0.5, 8); return { x, z, y: max(f == null ? -1e9 : f, P.world.h(x, z)) }; }
+  async goOut() { if (this.going) return; this.going = true; const P = this.p, g = this.foot(), s = P.marks.P.landing; await P.fadeTo(async () => this.stand(g.x, g.z, g.y, atan2(s.x - g.x, s.z - g.z), 6.5)); this.going = false; this.ev('out'); this.save('out'); }
   // ---------------------------------------------------------------- her notes, held up to read
   openNote(n) {
     if (this.card) return; const P = this.p, d = document.createElement('div'); d.id = 'herNote'; this.card = d; P.S.hold = true; P.S.panelBusy = true; P.input.keys = {}; P.input.x = P.input.y = 0; this.ui.prompt('');
@@ -190,7 +192,7 @@ export class HoneyGrowth {
     // the honeysuckle blooms gold, from the roots to the roof
     const far = tall ? 150 : 118, p0 = pt(26, -66, 74), p1 = pt(38, -8, far), q0 = pt(0, -72, 12), q1 = pt(0, 12, 0);
     await go2; this.ev('bloom'); const cam = this.shot(p0, p1, 9.5, q0, q1); this.bloomFx = true; await this.ramp(k => M.setBloom(k), 0, 1, 9.5); await cam; await W(1800); this.bloomFx = false;
-    { const g = M.gate.out, l = M.P.landing; this.stand(g.x, g.z, g.y, atan2(l.x - g.x, l.z - g.z), 6.5); this.wasUp = true; }      // and they are down at the gate again, under the gold
+    { const g = this.foot(), l = M.P.landing; this.stand(g.x, g.z, g.y, atan2(l.x - g.x, l.z - g.z), 6.5); this.wasUp = true; }      // and they are down at the gate again, under the gold
     S.freeCam = null; S.snap = true; S.camYaw = P.player().yaw + PI; S.camPitch = -0.12; this.save('gift'); S.hold = false; S.panelBusy = false; this.scene = null; this.hud(true); this.say(SAY.gift, 7000); this.events.push({ t: S.t, what: 'gift', x: giftSpells(R.D, this.st) });
   }
   ramp(fn, a, b, secs) { const t0 = performance.now(), fast = this.fast; return new Promise(res => { const step = () => { const t = fast ? 1 : min(1, (performance.now() - t0) / 1000 / secs); fn(a + (b - a) * ease(t)); if (t >= 1) res(); else setTimeout(step, 16); }; step(); }); }
@@ -244,7 +246,7 @@ export class HoneyGrowth {
     if (this.noSave) return false; let o = null; try { o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (_) { o = null; } if (!o || o.v !== 1) return false;
     const P = this.p, r = A.load(o.rules); this.st = r.st; this.loadProblems = [...(r.problems || []), ...this.knownOnly()]; for (const n of o.read || []) this.read.add(n); this.told = { ...(o.told || {}) }; this.played = o.played || 0; this.left = !!o.left; this.wasUp = !!o.wasUp;
     this.trip = o.trip || null; this.journey = o.journey || { beaten: {}, lands: [], t: 0, told: {} }; this.savedCast = o.cast || null; this.savedCastTold = o.castTold || {};
-    if (o.wasUp) { const g = P.marks.gate.out, s = P.marks.P.landing; this.stand(g.x, g.z, g.y, atan2(s.x - g.x, s.z - g.z)); if (o.floor > 0 && o.floor <= 8) this.starting = P.marks.loadInside().then(() => this.putOn(o.floor)); }
+    if (o.wasUp) { const g = this.foot(), s = P.marks.P.landing; this.stand(g.x, g.z, g.y, atan2(s.x - g.x, s.z - g.z)); if (o.floor > 0 && o.floor <= 8) this.starting = P.marks.loadInside().then(() => this.putOn(o.floor)); }
     this.loaded = { when: o.when, level: this.st.level }; this.say(SAY.back, 2600); return true;
   }
   startOver() { this.forget(); const u = new URL(location.href); u.searchParams.set('fresh', '1'); location.replace(u.toString()); }
