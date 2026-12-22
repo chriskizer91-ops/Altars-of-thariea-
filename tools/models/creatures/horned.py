@@ -3,7 +3,8 @@ Horncliff the great ram, the mountain goat, the cliff goat, the bighorn ram and 
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from sculptkit import *
 KIND = sys.argv[1] if len(sys.argv) > 1 else 'bighorn'; OUT = sys.argv[2]; PRE = '--preview' in sys.argv
-ram, snow, cliff, big, oryx = [KIND == k for k in ('horncliff', 'snowgoat', 'cliffgoat', 'bighorn', 'oryx')]
+ram, snow, cliff, big, oryx = [KIND == k for k in ('horncliff', 'snowgoat', 'cliffgoat', 'bighorn', 'oryx')]; sleek = big or oryx
+from hairkit import *                                                                          # combed hair for the two with short coats
 import sculptkit as _sk
 def _tufts2(k, b, uvs, idx, P0, names):
     """the kit's standing locks, but each lock reads a small PATCH of its triangle's picture and not one point of it: with one point the shader
@@ -13,7 +14,7 @@ def _tufts2(k, b, uvs, idx, P0, names):
     for q in (-X - D, X - D, -D, -X * .8, X * .8, X * 0, D):
         q = ctr + q - A; d20, d21 = (q * e0).sum(1), (q * e1).sum(1); a = np.clip((d11 * d20 - d01 * d21) / de, .02, .96); c = np.clip((d00 * d21 - d01 * d20) / de, .02, .96); t = np.maximum((a + c) / .98, 1); a, c = a / t, c / t; out.append(uvs[idx[j, 0]] * (1 - a - c)[:, None] + uvs[idx[j, 1]] * a[:, None] + uvs[idx[j, 2]] * c[:, None])
     return v, n, np.stack(out, 1).reshape(-1, 2), w, I
-_kit_tufts = _sk._tufts; _sk._tufts = _tufts2
+_kit_tufts = _sk._tufts; _sk._tufts = _tufts2 if not sleek else spikes(wide=.36); spikes.px = 1.3 / (1536 if not PRE else 768)
 K = dict(                       # leg length, chest depth, width, neck thickness, limb thickness, hump, head length, roman nose, head width, coat 0 sleek .. 1 shaggy, muzzle size, scale at the end
     horncliff=dict(L=.94, dep=1.13, w=1.28, nk=1.30, lb=1.36, hump=.060, HL=.375, roman=.026, hw=1.16, shag=.85, muz=1.16, U=.64),
     snowgoat=dict(L=.86, dep=1.10, w=1.08, nk=1.12, lb=1.16, hump=.085, HL=.36, roman=.002, hw=.98, shag=1.0, muz=.96, U=1),
@@ -34,7 +35,7 @@ class Smooth(Body):
     "twice the kit's steps along a tube, so no ladder of faint rings shows on a sleek throat or thigh"
     def tube(s, pts, bone, k=0.02, op='add', side=None, n=None, name=None, flat=2.0):
         P = np.asarray(pts, float); R = P[:, 3:]; l = np.linalg.norm(np.diff(P[:, :3], axis=0), axis=1).sum(); return super().tube(pts, bone, k, op, side, n or int(np.clip(l / max(1e-6, R.min(initial=1, where=R > .002)) * 3.6, 14, 70)), name, flat)
-b = Smooth('body', res=R0 if not PRE else .0068, tris=dict(horncliff=17000, oryx=11500, bighorn=11500).get(KIND, 10800), tex=1.0)
+b = Smooth('body', res=R0 if not PRE else .0068, tris=dict(horncliff=17000, oryx=11800, bighorn=11800).get(KIND, 10800), tex=1.0, mat='moss' if sleek else 'skin')
 top = lambda y: y                                                                              # the back line stays, a deeper chest hangs lower
 def trunk(z, y, rx, ry): lo = (y + ry) - 2 * ry * dep; return [0, ((y + ry) + lo) / 2, z, rx * W, ry * dep]
 b.tube(m([trunk(*r) for r in ((.605, .865, .072, .115), (.53, .860, .128, .195), (.38, .845, .172, .255), (.18, .845, .192, .245), (-.06, .845, .200, .232), (-.26, .865, .186, .212), (-.44, .885, .165, .190), (-.58, .895, .115, .145), (-.65, .90, .06, .085))]), [('chest', 0), ('spine', .36), ('hips', .66)], k=.02)
@@ -93,8 +94,9 @@ for x, z, bn in FEET:                                                           
 # ---- tail
 if oryx: TL = m([[0, .99, -.60, .036], [0, 1.0, -.655, .027], [0, .92, -.70, .0165], [0, .78, -.715, .0125], [0, .66, -.715, .0115]])
 elif cliff: TL = m([[0, .98, -.60, .036, .032], [0, 1.03, -.645, .032, .020], [0, 1.09, -.685, .030, .015], [0, 1.15, -.71, .014, .008]])
+elif big: TL = m([[0, .985, -.60, .036, .032], [0, .985, -.662, .031, .022], [0, .935, -.700, .029, .017], [0, .862, -.712, .024, .013], [0, .815, -.708, .010, .007]])
 else: TL = m([[0, .98, -.60, .038, .034], [0, .975, -.65, .034, .024], [0, .93, -.685, .030, .019], [0, .87, -.695, .018, .012]])
-b.tube(TL, [('tail0', 0), ('tail1', .42), ('tail2', .72)], k=.03)
+b.tube(TL, [('tail0', 0), ('tail1', .42), ('tail2', .72)], k=.03 if not big else .012)
 # ---- long coats: the mass of the hair (a mantle, a skirt, trousers); the hanging ends themselves are real locks, planted by the coat below
 if snow or ram:
     bl = .845 - .245 * (2 * dep - 1)                                                                                     # the belly line
@@ -107,15 +109,21 @@ if snow:                                                                        
 if cliff:
     b.tube(m([[.05, .655, .50, .075, .080], [.085, .660, .28, .096, .095], [.09, .665, .0, .098, .095], [.085, .695, -.22, .085, .080]]), [('chest', 0), ('spine', .45), ('hips', .85)], k=.10)
     b.tube(m([[0, .74, .60, .085, .055], [0, .88, .675, .080, .055], [0, 1.03, .770, .066, .045]]), [('chest', 0), ('neck0', .3), ('neck1', .7)], k=.05)
-if big or oryx: ribs = lambda P: (.0007 if oryx else .0011) * np.sin((P[:, 2] + .24 * (P[:, 1] - dy)) * 100) * sst(-.34, -.18, P[:, 2]) * sst(.32, .16, P[:, 2]) * sst(.64, .72, P[:, 1] - dy) * sst(1.0, .92, P[:, 1] - dy)
+if big or oryx: ribs = lambda P: (.00018 if oryx else .00012) * np.sin((P[:, 2] + .24 * (P[:, 1] - dy)) * 100) * sst(-.34, -.18, P[:, 2]) * sst(.32, .16, P[:, 2]) * sst(.64, .72, P[:, 1] - dy) * sst(1.0, .92, P[:, 1] - dy)
 hcoord = lambda P: ((P - H0) @ hx / HL, (P - H0) @ up / FX)
 def headw(P): t, u = hcoord(P); return sst(.02, .16, t + .9 * np.minimum(u + .04, 0)) * sst(-.16, -.10, u)
+def zones(P):
+    "where the short coats grow long"
+    y, z = Y(P[:, 1]), P[:, 2]; hd = headw(P); q = z - .42 - (y - .89) * 1.05; return dict(hd=hd, neck=sst(.38, .56, z) * sst(.82, .97, y) * (1 - hd), throat=sst(.0, .07, q) * sst(.70, .80, y) * (1 - hd), breast=sst(.46, .57, z) * sst(.98, .84, y) * sst(.63, .69, y), belly=sst(.73, .66, y) * sst(.54, .61, y) * sst(-.32, -.18, z) * sst(.50, .36, z), rear=sst(-.50, -.60, z) * sst(.60, .70, y), leg=sst(.66, .50, y))
+def molt(P):
+    "the bighorn's old winter wool, still on in mats over the shoulders, the back and the haunches: 1 = old wool, 0 = the new coat"
+    y, z = Y(P[:, 1]), P[:, 2]; w = P + .018 * np.stack([noise(P, 26, i + 20) for i in range(3)], 1); f = fbm(w * V(1, 1.0, .8), 8.0, 4, 31); return sst(-.02, .13, f + .05 * noise(P * V(1, .4, 1), 45, 9) - .10 * sst(.34, .50, z) + .10 * sst(.80, .95, y)) * sst(.62, .72, y) * (1 - headw(P)) * sst(.62, .50, z) * sst(-.60, -.52, z)
 def shape(P):
     y = P[:, 1] - dy; n = .0026 * fbm(P, 9, 3, 3); hd = headw(P)
     if shag:
         bod = sst(.40, .55, P[:, 1] / L_) * (1 - hd); w = np.stack([noise(P, 7, i) for i in range(3)], 1) * .02; Q = P + w                    # hanging clumps, long in the fall of the hair
         n = n + bod * shag * (.0062 * (np.abs(noise(Q * V(1, .22, 1), 34)) * 2 - .75) + .0045 * noise(Q * V(1, .25, 1), 62, 4))
-    else: n = n + ribs(P) + .0022 * noise(P * V(1, .28, .7), 24) * sst(.66, .8, y) * sst(-.62, -.3, P[:, 2]) * sst(.5, .3, P[:, 2])
+    else: n = n + ribs(P) + (0 if not big else sst(.50, .62, Y(P[:, 1])) * (1 - hd) * (.0030 * (np.abs(noise(P * V(1, .42, .75), 30, 2)) * 2 - .7) + .0018 * noise(P * V(1, .5, .9), 58, 4) + .0016 * molt(P))) + .0022 * noise(P * V(1, .28, .7), 24) * sst(.66, .8, y) * sst(-.62, -.3, P[:, 2]) * sst(.5, .3, P[:, 2])
     return n * (1 - .75 * hd)
 b.shape_noise = shape
 def keep(v): return np.clip(np.maximum(headw(v) * .85, .30 * sst(.45, .30, v[:, 1] / L_)), 0, 1)
@@ -141,22 +149,35 @@ def tuft(P):
         N = b.normal(P); s = sst(.0068, .0120, w); under = sst(-.15, -.75, N[:, 1]); front = sst(.35, .75, N[:, 2]) * sst(.40, .50, P[:, 2]); back = sst(-.4, -.8, N[:, 2]) * sst(-.5, -.58, P[:, 2]); hang = np.clip(under + front * .8 + back * .7, 0, 1)
         return s * (.40 + 1.5 * hang) + .20 * fet, .95 + .75 * hang * s, .11 + .12 * front + .95 * under
     return fet + .15 * sst(.88, .98, y - dy) * sst(.10, .02, np.abs(P[:, 0])) * sst(.3, .5, P[:, 2]) * (1 - hd), 1.5, .28
-b.coats = [Coat(flow, size, height=hgt, cover=3.4 if shag else 2.8, fray=1.0, seed=3, curl=.17 if shag else .12, tufts=NT, tuft=tuft)]
+if not sleek: b.coats = [Coat(flow, size, height=hgt, cover=3.4, fray=1.0, seed=3, curl=.17, tufts=NT, tuft=tuft)]
+else:                                                                                          # combed hair in the relief and the colour, loose locks where the coat is long, thin standing hairs along the outline
+    def earz(P): q = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1) - E0; return sst(.02, .15, q @ ed / EL) * (np.linalg.norm(q - (q @ ed)[:, None] * ed, axis=1) < EW * 1.5)
+    def hscale(P): r = zones(P); return ((1.42 if big else 1.0) + .30 * r['neck'] + .35 * r['throat'] + .35 * r['breast'] + .3 * r['belly'] + .25 * r['rear']) * (1 - (.50 if big else .38) * r['hd']) * (1 - (.45 if big else .30) * r['leg'] * (1 - r['hd'])) * (1 + .16 * noise(P, 6, 3))
+    def hamount(P): r = zones(P); return (1 - .45 * r['hd']) * (1 - .3 * r['leg']) * (1 - .3 * earz(P)) * (1 if oryx else 1 + .35 * molt(P))
+    hair = Hair(flow, hscale, w=(.0030, .0062, .0145), r=(11, 9, 6) if big else (13, 10, 7), depth=(.00050, .00060, .00060), amount=hamount, seed=4); b.detail = lambda P, N: hair.relief(P, N) + .0016
+    def LONG(P): r = zones(P); return np.clip(np.maximum.reduce([(.9 if big else .55) * r['throat'], r['breast'], .8 * r['belly'], .5 * r['rear'], (.5 if big else .2) * r['neck'], (.30 * molt(P) if big else 0 * P[:, 0])]) * (1 if big else .65), 0, 1) * (1 - r['leg'])
+    def tsize(P): r = zones(P); return (.022 + .020 * r['throat'] + .020 * r['breast'] + .022 * r['belly'] + .014 * r['rear'] + .008 * r['neck'] + (.010 * molt(P) if big else 0)) * (1 - .5 * r['hd']), .0092 * (1 - .4 * r['hd'])
+    def tuft2(P):
+        y, z, x = Y(P[:, 1]), P[:, 2], np.abs(P[:, 0]); r = zones(P); N = b.normal(P); up_ = N[:, 1]; mid = sst(.07, .015, x); ridge = sst(.7, .96, up_) * mid * sst(.90, .98, y) * (1 - r['hd']); crest = r['neck'] * sst(-.1, -.5, N[:, 2]) * sst(.05, .01, x); thr = r['throat'] * sst(.0, .45, N[:, 2] - .4 * up_)
+        belly = r['belly'] * sst(-.35, -.8, up_); back = sst(-.52, -.61, z) * sst(.58, .68, y) * sst(-.25, -.75, N[:, 2]); fet = sst(.165, .135, y) * sst(.085, .105, y) * sst(.0, -.5, N[:, 2]); hock = sst(.40, .45, y) * sst(.58, .50, y) * sst(-.50, -.54, z) * sst(-.2, -.7, N[:, 2]); jaw_ = r['hd'] * sst(-.3, -.8, up_) * (hcoord(P)[0] < .6) * sst(.06, .2, hcoord(P)[0])
+        old = molt(P) if big else 0; edge = old * (1 - old) * 4 if big else 0
+        return (1.7 * thr + 1.1 * r['breast'] * sst(-.2, .3, N[:, 2]) + 2.0 * belly + 1.5 * back + .55 * ridge + (.9 if oryx else .6) * crest + .7 * hock + 1.5 * fet + .5 * jaw_ + .25 * edge + .10 * old + .035 * (1 - r['hd']) * (1 - r['leg'])), 1.0 + .2 * thr + (.45 * crest if oryx else 0), .20 + .20 * thr + .26 * belly + .16 * back + .20 * fet + .1 * old + (.55 * crest if oryx else 0)
+    b.coats = [Coat(flow, lambda P: (.034 + .034 * LONG(P), .0090 + .0045 * LONG(P)), height=lambda P: .0012 * LONG(P) + .0001, cover=2.6, fray=.8, seed=3, where=lambda P: LONG(P) ** .5, curl=.16), Coat(flow, tsize, height=0., cover=.55, seed=5, curl=.13, tufts=440 if big else 400, tuft=tuft2)]
 # ---- colours
 C = {k: hexc(v) for k, v in dict(
     horncliff=dict(back='#54453a', side='#6b5947', belly='#cbbca3', leg='#3d332b', lo='#4a4036', face='#7a6a58', muz='#d9cdb8', rump='#ddd2bd', tip='#a8967c', hoof='#2d2822', line='#352b24', skin='#2b2220', iris='#c79a3c', ear='#b79d88'),
     snowgoat=dict(back='#e6dfcd', side='#ece7d9', belly='#e2dac6', leg='#e6e0d0', lo='#ddd5c2', face='#ebe6da', muz='#e6dfd0', rump='#ece7d9', tip='#efebe0', hoof='#23201e', line='#dcd2ba', skin='#2a2524', iris='#6b4a26', ear='#cbb5a6'),
     cliffgoat=dict(back='#d6cab2', side='#e2d9c6', belly='#cfc3aa', leg='#c9bda5', lo='#b3a58b', face='#ddd3c0', muz='#cdbfa6', rump='#e2d9c6', tip='#ece5d6', hoof='#1f1c1a', line='#b5a486', skin='#332a28', iris='#cf9a34', ear='#caa994'),
-    bighorn=dict(back='#69533f', side='#8a7057', belly='#e4dac8', leg='#4d3b2d', lo='#46362a', face='#78604b', muz='#e6ddcd', rump='#eae2d4', tip='#927a60', hoof='#2c2620', line='#48362a', skin='#2a201c', iris='#b98a3a', ear='#cdb79f'),
+    bighorn=dict(back='#69533f', side='#8a7057', belly='#e4dac8', leg='#4d3b2d', lo='#46362a', face='#78604b', muz='#e6ddcd', rump='#eae2d4', tip='#927a60', hoof='#2c2620', line='#48362a', skin='#2a201c', iris='#9a6d2b', ear='#cdb79f'),
     oryx=dict(back='#ece6d9', side='#eee9de', belly='#efeae0', leg='#4a3527', lo='#33241b', face='#ece7dc', muz='#e8e2d6', rump='#eee9de', tip='#f0ece2', hoof='#1d1a18', line='#e6dfd0', skin='#231c1a', iris='#3a2416', ear='#d8c3b2'))[KIND].items()}
 def tone(c, k, name): return 1 + k * c.hair * (swatch(name, c.t * .38 + c.id * 7, c.s * .85 + c.id * 3) - .62)
 def paint(c):
     P = c.P; y = Y(P[:, 1]); z = c.z; up_ = c.N[:, 1]; ax = c.ax; t, u = hcoord(P); hd = headw(P); g = fbm(P, 6, 4, 2); n1 = noise(P, 15, 7); th = 1 - hd
-    col = mix(C['side'], C['back'], sst(.05, .85, up_ + .25 * g)); col = mix(col, C['belly'], sst(-.35, -.80, up_ + .12 * n1) * sst(.50, .58, y) * sst(.60, .48, z) * th)
+    col = mix(C['side'], C['back'], sst(.05, .85, up_ + .25 * g)); col = mix(col, C['belly'], sst(-.35 if not sleek else -.05, -.80, up_ + .12 * n1) * sst(.50, .58, y) * sst(.60, .48, z) * th)
     legs = sst(.70, .55, y); 
     if big:
         col = mix(col, C['leg'], legs * .9); col = mix(col, C['belly'], sst(.05, .6, -c.N[:, 2]) * sst(.62, .50, y) * sst(.10, .14, y) * .9)                       # the white line down the back of each leg
-        rp = np.sqrt((ax / .135) ** 2 + ((y - .87) / .185) ** 2) + .12 * noise(P, 22); col = mix(col, C['rump'], sst(1.10, .92, rp) * sst(-.47, -.54, z) * sst(.55, .2, up_)); col = mix(col, C['line'], sst(.036, .020, ax) * sst(-.60, -.63, z) * sst(.84, .87, y))   # the white rump, the dark tail
+        rp = np.sqrt((ax / .135) ** 2 + ((y - .87) / .185) ** 2) + .12 * noise(P, 22); col = mix(col, C['rump'], sst(1.10, .92, rp) * sst(-.47, -.54, z) * sst(.55, .2, up_)); TQ = spline(TL, 80); dt_, it_ = cKDTree(TQ[:, :3]).query(P); tl_ = sst(.010, .001, dt_ - TQ[it_, 3]) * sst(-.625, -.655, z); col = mix(col, C['line'], np.maximum(tl_, sst(.030, .012, ax + .008 * n1) * sst(-.56, -.62, z) * sst(.93, .97, y)))   # the white rump, the dark tail
         col = mix(col, C['line'], sst(.028, .006, ax) * sst(.6, .95, up_) * th * .45)
     elif ram:
         col = mix(col, C['leg'], sst(.52, .40, y) * .9); col = mix(col, C['belly'], sst(.1, .7, -c.N[:, 2]) * sst(.44, .36, y) * sst(.10, .16, y) * .5)
@@ -181,10 +202,25 @@ def paint(c):
         if ram: f = mix(f, C['muz'], sst(-.1, .5, fbm(P * V(1, .5, .5), 70, 3, 6)) * .5)                                                                                        # grizzled with age
     col = mix(col, f, hd); col = mix(col, C['skin'], sst(.0275, .0205, eye) * .85); 
     if big or ram: col = mix(col, C['muz'], sst(.040, .030, eye) * sst(.022, .029, eye) * .5)
-    nos = np.linalg.norm((q - V(*h(.940, .010, .0235 * NM))) , axis=1); col = mix(col, C['skin'], np.maximum(sst(.0145, .0085, nos), sst(1.0, 1.02, t) * sst(-.028, -.018, u) * sst(.010, .003, ax) * .45))
+    nos = np.linalg.norm((q - V(*h(.940, .010, .0235 * NM))) , axis=1)
+    if sleek:                                                                                 # the bare skin of the nose: a dark comma for each nostril, joined between them, and the split lip
+        nos = np.min([np.linalg.norm(q - V(*h(a_, b_, c_ * NM)), axis=1) for a_, b_, c_ in ((.885, .013, .0315), (.905, .0155, .0305), (.925, .016, .0290), (.945, .013, .0252), (.965, .009, .0215), (.985, -.002, .0150))], 0)
+        col = mix(col, C['skin'] * 1.5, hd * sst(.900, .955, t + .012 * n1) * sst(-.024, -.010, u) * sst(.027 * NM, .016 * NM, ax) * .72); col = mix(col, C['skin'], hd * sst(.0030, .0010, ax) * sst(.95, .97, t) * sst(-.034, -.028, u) * sst(-.004, -.012, u) * .8)
+        col = mix(col, C['muz'] * V(.80, .74, .68), hd * sst(.80, .97, t) * sst(-.012, -.030, u) * .35)
+    col = mix(col, C['skin'], np.maximum(sst(.0145, .0085, nos), sst(1.0, 1.02, t) * sst(-.028, -.018, u) * sst(.010, .003, ax) * .45))
     lip = sst(.0055, .002, np.abs(u + .0315)) * sst(.66, .72, t); col = mix(col, C['skin'], lip * .6)
-    e = q - E0; es_ = e @ ed / EL; inn = sst(.15, .6, c.N @ ef if False else (np.stack([np.abs(c.N[:, 0]) * np.sign(1), c.N[:, 1], c.N[:, 2]], 1) @ ef)) * sst(.05, .18, es_) * (np.linalg.norm(e - (e @ ed)[:, None] * ed, axis=1) < EW * 1.25) * (es_ < 1.1); col = mix(col, C['ear'], inn * .75)
+    e = q - E0; es_ = e @ ed / EL; inn = sst(.15, .6, c.N @ ef if False else (np.stack([np.abs(c.N[:, 0]) * np.sign(1), c.N[:, 1], c.N[:, 2]], 1) @ ef)) * sst(.05, .18, es_) * (np.linalg.norm(e - (e @ ed)[:, None] * ed, axis=1) < EW * 1.25) * (es_ < 1.1); col = mix(col, C['ear'], inn * .75); col = col * (1 - (.38 * inn * sst(.62, .10, es_) if sleek else 0 * inn))[:, None]
     if oryx or snow: col = mix(col, C['skin'], sst(.86, 1.0, es_) * (np.linalg.norm(e - (e @ ed)[:, None] * ed, axis=1) < EW) * (es_ < 1.15) * (.55 if oryx else .25))
+    if sleek:                                                                                 # the hairs: light and dark by hair, lock and clump; grey guard hairs, the darker wool in the partings
+        fr, md, cg = hair.layers(P, c.N)[0]; pale = sst(.52, .80, col.mean(1)); ez = earz(P); soft = (1 - .45 * hd) * (1 - .45 * pale) * (1 - .15 * ez); LG = LONG(P)
+        if big:
+            old = molt(P); col = mix(col, mix(hexc('#93795d'), hexc('#ae9778'), sst(-1, 1, cg + 1.5 * g)), old * .55 * sst(.9, .3, pale)); col = col * (1 - .06 * (old * (1 - old) * 4))[:, None]          # the bleached old wool, a shadow at its ragged edge
+        else:
+            dust = sst(.86, .70, y + .06 * n1) * sst(.56, .62, y) * th; col = mix(col, hexc('#cdb899'), dust * .34); col = mix(col, hexc('#cfc0a6'), sst(.030, .006, ax) * sst(.6, .95, up_) * th * .45 + sst(.1, .7, g) * .30 * th * (y > .62))                    # sand in the lower coat, a warmer line down the back
+        col = mix(col, mix(col, V(.62, .57, .50) * (.60 + .75 * float(C['side'].mean())), .55), sst(.55, 1.9, fr + .25 * md) * .34 * soft); col = mix(col, col * .60, sst(.7, 2.1, -(fr + .45 * md)) * .34 * soft)
+        nap = .5 * noise(P * V(1, .7, .45), 9, 12) + .5 * noise(P * V(1, .6, .5), 21, 13); st = swatch('fur3', c.t * .35 + c.id * 7, c.s * .8 + c.id * 3) - .62; k_ = 1 if big else .9
+        col = shade(col, (fr, md, cg), (.100 * soft * k_, .042 * soft * k_, .024 * soft * k_)) * (1 + .09 * nap * soft + .09 * g + c.hair * LG * (.26 * st + .20 * (c.s - .45) + .14 * (c.id - .5)))[:, None]
+        return np.clip(col, .05, .93)
     long = shag * sst(.007, .014, size(P)[1]) if shag else 0
     col = mix(col, C['tip'], np.clip(c.s - .25, 0, 1) * .55 * long); k = (.32 + .04 * long) * (1 if not (snow or cliff or oryx) else .72)
     col = col * (tone(c, k, 'fur3') * (.93 + .07 * c.s + .07 * (c.id - .5) + .10 * g) - .05 * long * c.hair * (c.s < .25) * (1 - c.s * 4))[:, None]
@@ -237,7 +273,7 @@ def horn_shape(P):
 hU_front = lambda a: (np.cos(a - FRONT)) ** 1 * .5 + .5
 FRONT = np.arctan2((hU[450] @ np.array([0, .6, .8])), (hS[450] @ np.array([0, .6, .8])))
 hn.shape_noise = lambda P: horn_shape(P)
-def hgrain(P, N): s, v, a, r = hp(P); return .00042 * noise(np.stack([np.cos(a) * r * 900, np.sin(a) * r * 900, s * 50], 1), 1) + (.0006 * noise(np.stack([a * 0, v * 0, s * 420 + .6 * np.cos(a)], 1), 1) if (ram or big or cliff) else 0)
+def hgrain(P, N): s, v, a, r = hp(P); return .00042 * noise(np.stack([np.cos(a) * r * 900, np.sin(a) * r * 900, s * (50 if not big else 14)], 1), 1) * (1 if not big else .7) + (.0006 * (1 if not big else .25) * noise(np.stack([a * 0, v * 0, s * 420 + .6 * np.cos(a)], 1), 1) if (ram or big or cliff) else 0)
 hn.detail = hgrain
 HC = [hexc(q) for q in dict(horncliff=('#83725a', '#b5a588', '#453a2e', '#544536'), bighorn=('#8f785a', '#b8a27c', '#54422f', '#4d3d2d'), cliffgoat=('#3b332c', '#5a4e42', '#201b18', '#2a2420'), oryx=('#2d2622', '#4a4038', '#171311', '#1f1a18')).get(KIND, ('#262220', '#3a3430', '#121010', '#1b1817'))]
 def hpaint(c):
@@ -271,4 +307,4 @@ class Scaled(Creature):
     def _write(s, out, G, *a):
         s.bones = [(n, p, [x * U for x in q]) for n, p, q in s.bones]; s._U = 1
         super()._write(out, [(mt, [(P * U, N, uv, w, I) for P, N, uv, w, I in L]) for mt, L in G], *a)
-Scaled(KIND, dict(horncliff='stormwall', cliffgoat='stormwall', snowgoat='frostcrown', bighorn='mesas', oryx='desert')[KIND], dict(horncliff='Horncliff, the great ram', cliffgoat='Cliff goat', snowgoat='Mountain goat', bighorn='Bighorn sheep', oryx='Oryx')[KIND], BONES, atlas=2048 if ram else 1024, vein=8).add(*parts).bake(OUT, preview=PRE, q=(76, 34, 58, 50) if ram else (78, 34, 58, 48) if shag else (80, 56, 64, 58))
+Scaled(KIND, dict(horncliff='stormwall', cliffgoat='stormwall', snowgoat='frostcrown', bighorn='mesas', oryx='desert')[KIND], dict(horncliff='Horncliff, the great ram', cliffgoat='Cliff goat', snowgoat='Mountain goat', bighorn='Bighorn sheep', oryx='Oryx')[KIND], BONES, atlas=2048 if ram else 1536 if sleek else 1024, vein=8).add(*parts).bake(OUT, preview=PRE, q=(76, 34, 58, 50) if ram else (78, 34, 58, 48) if shag else (54, 26, 46, 42))

@@ -1,5 +1,6 @@
 "The lynx of Northwood and the snow lynx of Frostcrown: one Eurasian lynx, two coats (snowlynx: shorter in the back, paler, shaggier)."
 from catkit import *
+from hairkit import *
 KIND, OUT = sys.argv[1], sys.argv[2]; PRE = '--preview' in sys.argv; SN = KIND == 'snowlynx'; SQ = .24 if SN else 0.
 wz = lambda z: z - SQ * (np.clip(z, -.16, .22) - .03)                      # the snow lynx's shorter back
 def uz(z):
@@ -8,7 +9,7 @@ def uz(z):
 W3 = lambda p: [p[0], p[1], float(wz(p[2]))]; T = lambda rows: [[r[0], r[1], float(wz(r[2]))] + list(r[3:]) for r in rows]
 BONES = [(n, p, W3(q)) for n, p, q in [('root', None, [0, 0, 0]), ('hips', 'root', [0, .535, -.205]), ('spine', 'hips', [0, .52, 0]), ('chest', 'spine', [0, .50, .19]), ('neck0', 'chest', [0, .555, .33]), ('neck1', 'neck0', [0, .62, .41]), ('head', 'neck1', [0, .69, .485]), ('jaw', 'head', [0, .665, .535]), ('ear_l', 'head', [.040, .750, .500]),
          ('tail0', 'hips', [0, .580, -.345]), ('tail1', 'tail0', [0, .560, -.410]), ('tail2', 'tail1', [0, .515, -.465]), ('l_fu', 'chest', [.068, .46, .29]), ('l_fl', 'l_fu', [.078, .34, .245]), ('l_ff', 'l_fl', [.076, .12, .268]), ('l_bu', 'hips', [.070, .49, -.235]), ('l_bl', 'l_bu', [.086, .36, -.155]), ('l_bf', 'l_bl', [.080, .165, -.335])]]
-b = Body('body', res=.0017 if not PRE else .0034, tris=12000, tex=1.0); fat = 1.10 if SN else 1.0
+b = Body('body', res=.0017 if not PRE else .0034, tris=12000 if not SN else 11600, tex=1.0, mat='moss' if SN else 'skin'); fat = 1.10 if SN else 1.0
 tr = [[0, .500, .37, .050, .080], [0, .495, .29, .084, .122], [0, .490, .18, .098, .134], [0, .496, .02, .098, .126], [0, .516, -.14, .095, .116], [0, .532, -.26, .092, .110], [0, .535, -.345, .060, .078]]
 b.tube(T([[x, y - .004 * (fat > 1), z, a * fat, c * fat] for x, y, z, a, c in tr]), [('chest', 0), ('spine', .40), ('hips', .70)], k=.02)
 b.ball(W3([0, .600, .235]), [.040, .030, .10], 'chest', k=.05); b.ball(W3([.045, .570, -.27]), [.058, .070, .10], 'hips', k=.04)
@@ -62,14 +63,28 @@ sh = 1.20 if SN else 1.0
 def cs(P): r = reg(P); L = (.044 + .016 * np.maximum(r['neck'], .8 * r['breast']) + .006 * r['tail'] + .002 * r['rear'] + .010 * sst(.46, .40, P[:, 1])) * sh; return L, L * .31
 def rw(P, N): t, v = hf(P); return sst(-.05, .05, t) * sst(.46, .36, t) * sst(.004, -.014, v) * sst(.036, .050, np.abs(P[:, 0]) / HS + .35 * np.clip(-v - .05, 0, .06)) * sst(-.138, -.122, v)
 m0 = clumps(b, 60, rw, lambda P: ((.050 + .010 * SN) * (1 + .3 * sst(-.04, -.08, hf(P)[1])), .0160), lambda P, N: -up * 1.0 - hx * .22 + A(.22, 0, 0), lift=.75, seed=9, space=.50, res=.005, droop=.15)
-m1 = clumps(b, 330 if not SN else 360, cw, cs, flow, lift=.30 if not SN else .34, seed=4, res=.006, fat=.42 if not SN else .33); mid = np.concatenate([m1, m0])
-b.shape_noise = lambda P: .0009 * fbm(P, 22, 3, 3)
+if SN:                                                                                         # the snow lynx: soft winter fur. Locks with mass only where it hangs (breast, throat, belly, britches, tail), combed hair everywhere
+    def hang(P): r = reg(P); y = P[:, 1]; return np.clip(np.maximum.reduce([r['breast'], .6 * r['neck'] * sst(.66, .58, y), sst(.44, .39, y) * sst(.34, .38, y) * (1 - r['leg']), r['rear'] * sst(.58, .50, y) * sst(.34, .40, y), .7 * r['tail']]), 0, 1)
+    m1 = clumps(b, 70, lambda P, N: cw(P, N) * hang(P) * (1 - .9 * np.maximum(reg(P)['neck'], reg(P)['breast'])), cs, flow, lift=.24, seed=4, res=.006, fat=.20)
+else: m1 = clumps(b, 330, cw, cs, flow, lift=.30, seed=4, res=.006, fat=.42)
+mid = np.concatenate([m1, m0])
+b.shape_noise = lambda P: .0009 * fbm(P, 22, 3, 3) + (0 if not SN else .0022 * (np.abs(noise(P * A(1, .8, .55), 46, 2)) * 2 - .6) * (1 - face(P)) * (1 - .7 * reg(P)['leg']) * (1 - eara(P)))
 b.keep = lambda v: np.maximum(face(v) * .9, np.maximum(.6 * sst(.68, .72, v[:, 1]), .35 * sst(.09, .05, v[:, 1])))
 short = lambda P: np.maximum(face(P), eara(P) * .8)
 def fsize(P): fc = short(P); lg = reg(P)['leg']; return .036 * sh * (1 - .66 * fc) * (1 - .40 * lg), .0088 * (1 - .48 * fc) * (1 - .15 * lg)
 def tuft(P): r = reg(P); t, v = hf(P); ch = (1 - sst(.28, .40, t) * sst(-.20, -.18, v) * (P[:, 1] > .5)) * (.45 + .8 * r['neck'] + .8 * r['tail'] + .1 * r['rear'] + .7 * r['breast'] + .9 * sst(.40, .36, P[:, 1]) + .35 * rw(P, None)) * (1 - face(P)) * (1 - eara(P)) * np.maximum(sst(.30, .37, P[:, 1]), r['tail']); return ch, 1.1, .22
 b.coats = [Fur(flow_s, fsize, height=lambda P: .0011 * (1 - (.58 + .2 * sst(.60, .75, hf(P)[0])) * short(P)) * (1 - .3 * reg(P)['leg']), cover=4.0, fray=.7, seed=3, curl=.10),
     Fur(flow_s, lambda P: (cs(P)[0] * .80, cs(P)[0] * .80 * .21), height=lambda P: .0010 * sh * (1 - face(P)) * (1 - eara(P)), cover=.9, where=lambda P: np.clip(cw(P, None) + rw(P, None), 0, 1), fray=1.0, seed=6, curl=.12, tufts=440 if not SN else 500, tuft=tuft)]
+if SN:
+    sk._tufts = spikes(wide=.36, long_=.050); spikes.px = 1.2 / PIC
+    def hscale(P): r = reg(P); return (1.0 + .40 * np.maximum(r['neck'], r['breast']) + .3 * r['rear'] + .3 * r['tail']) * (1 - .50 * short(P)) * (1 - .30 * r['leg'])
+    def hamount(P): return (1 - .60 * face(P)) * (1 - .65 * eara(P)) * (1 - .3 * reg(P)['leg'])
+    hair = Hair(flow_s, hscale, w=(.0021, .0044, .0105), r=(13, 10, 6.5), depth=(.00034, .00042, .00050), amount=hamount, seed=6); b.detail = lambda P, N: hair.relief(P, N) + .0011
+    def tsize(P): r = reg(P); hg = hang(P); return (.024 + .022 * hg + .006 * r['neck'] + .010 * rw(P, None)) * (1 - .45 * short(P)), .0080 * (1 - .35 * short(P))
+    def tuft(P):
+        r = reg(P); N = b.normal(P); u = N[:, 1]; hg = hang(P); ridge = sst(.65, .95, u) * sst(.04, .01, np.abs(P[:, 0])) * (P[:, 1] > .5) * (1 - r['head']); toes = sst(.050, .035, P[:, 1]) * sst(.012, .02, P[:, 1]) * .0
+        return (.16 * (1 - r['leg']) + .05 * r['leg'] + 1.3 * hg * (.35 + .65 * np.maximum(sst(-.1, -.7, u), np.maximum(sst(.2, .7, N[:, 2]) * r['breast'], sst(-.2, -.7, N[:, 2]) * r['rear']))) + .6 * ridge + .4 * r['neck'] + 1.0 * rw(P, None) + 1.1 * r['tail'] + .35 * r['leg'] * sst(-.2, -.7, N[:, 2])) * (1 - face(P)) * (1 - eara(P)) * sst(.09, .13, P[:, 1]), 1.0 + .15 * hg, .17 + .20 * hg + .10 * r['tail']
+    b.coats = [Coat(flow_s, lambda P: (.030 + .020 * hang(P), .0072 + .0020 * hang(P)), height=lambda P: .0002 + .0007 * hang(P), cover=2.6, fray=.7, seed=3, curl=.14, where=lambda P: np.maximum(hang(P), rw(P, None))), Coat(flow_s, tsize, height=0., cover=.7, seed=5, curl=.15, tufts=640, tuft=tuft)]
 C = {k: hexc(v) for k, v in (dict(coat='#a58d6e', back='#877158', pale='#e2d6c2', cream='#ece3d3', spot='#2f2319', black='#15110f', grey='#968c7c', leg='#ae9470', face='#a68a68', nose='#8a5a4e', tip='#d8c7a8') if not SN else
     dict(coat='#cbc3b4', back='#a99e8c', pale='#e6e1d6', cream='#ece8df', spot='#61584c', black='#1c1816', grey='#b7b2a9', leg='#d0c9bb', face='#b3a896', nose='#8f655c', tip='#e6e0d4')).items()}
 mt = cKDTree(mid); mid_id = np.random.default_rng(2).random(len(mid) // 3)
@@ -81,9 +96,9 @@ def paint(c):
     bel = sst(-.15, -.70, u) * sst(.53, .42, y); inn = sst(.15, -.45, Na[:, 0]) * sst(.44, .34, y); pl = np.maximum(bel, inn * .75); col = mix(col, C['pale'], pl * .92); col = mix(col, C['pale'], r['breast'] * sst(.06, .02, c.ax) * .5 + sst(.0, -.5, u) * r['neck'] * .8); col = mix(col, C['pale'], sst(.09, .03, y) * .35)
     # spots: bigger on the flanks, small on the legs, drawn into short lines along the back and neck
     Q = Pa * A(1, 1, .72); s1 = spots(Q, 25, 3); s2 = spots(Pa * A(1, .75, 1), 40, 7, .22, .36); s3 = spots(Pa * A(1.6, .9, .42), 34, 11, .20, .34); sp = mix(s1, s2, sst(.40, .33, y)); sp = sp * (1 - back) + s3 * back; sp = sp * (1 - .75 * pl) * (1 - hd) * (1 - r['tail']) * sst(.045, .085, y) * (1 - .5 * r['breast'])
-    col = mix(col, C['spot'], sp * (.84 if not SN else .64) * np.where(c.hair > 0, sst(-.05, .12, c.s), 1))
+    col = mix(col, C['spot'], sp * (.84 if not SN else .80) * np.where((c.hair > 0) & (not SN), sst(-.05, .12, c.s), 1))
     tl = r['tail']; q = tt.query(Pw)[1] / 39; tc = mix(mix(C['coat'], C['back'], .5), C['pale'], sst(-.1, -.8, u) * .7); tc = mix(tc, C['spot'], sst(.055, .03, np.abs(q - .46)) * .5); tc = mix(tc, C['black'], sst(.60, .68, q + .04 * (c.id - .5))); col = mix(col, tc, tl * sst(.10, .22, q))
-    col = mix(col, C['tip'], (1 - sp) * (1 - tl) * (1 - hd) * sst(.55, 1.0, c.s) * .20)
+    col = mix(col, C['tip'], (1 - sp) * (1 - tl) * (1 - hd) * sst(.55, 1.0, c.s) * (.20 if not SN else 0))
     # the face
     f = mix(C['face'], C['grey'], .25 + .2 * g2); f = mix(f, C['back'], sst(.018, .045, v) * .5); lx = c.ax / HS
     f = mix(f, C['cream'], sst(.004, -.014, v + .010 * sst(.75, .60, t)) * .95)                                    # muzzle, chin and lower cheek
@@ -96,6 +111,11 @@ def paint(c):
     f = mix(f, C['black'], sst(.0040, .0015, np.abs(v - mo.L(t))) * sst(.58, .63, t) * (lx < .05) * .95); f = mix(f, C['black'], np.maximum(ey.rim(c, .22), sst(.0085, .003, np.linalg.norm(Pw - A(*h(.74, .000, .0195)), axis=1))) * .97)
     col = mix(col, f, hd); col = mix(mix(col, C['black'], mo.inside(c, Pw, up)), hexc('#8a4e48'), mo.inside(c, Pw, up) * mo.core(c, t))
     eh, eo, es = earuv(er, c); ea = (eh > .02) * (y > .735) * (np.abs(eo) < .04); ins = ea * sst(-.2, .35, Na @ er['o']); bk = mix(C['black'], C['grey'], sst(.42, .28, np.hypot(es * .9, (eh - .42) * 1.1)) * .85); col = mix(col, bk, ea * (1 - ins) * sst(.06, .22, eh)); col = mix(col, mix(C['cream'], hexc('#a07c6c'), sst(.6, .2, np.abs(es)) * sst(.7, .2, eh) * .55), ins); col = mix(col, C['black'], ea * np.maximum(sst(.74, .9, eh), sst(.78, .95, np.abs(es) + .2 * eh) * .8))
+    if SN:                                                                                    # long pale guard hairs over a warm grey under-wool; no lock has an edge
+        fr, md, cg = hair.layers(c.P, c.N)[0]; sf = 1 - .72 * np.maximum(face(Pw), .9 * ins); lg = c.hair * hang(Pw); st = strokes(c, 'fur2'); dk = 1 - sst(.30, .18, col.mean(1))
+        col = mix(col, C['tip'], sst(.5, 1.8, fr + .3 * md) * .40 * sf * dk); col = mix(col, col * V(.60, .57, .54), sst(.6, 2.0, -(fr + .35 * md)) * .28 * sf); nap = .5 * noise(c.P * V(1, .8, .5), 20, 12) + .5 * noise(c.P * V(1, .7, .5), 44, 13)
+        col = shade(col, (fr, md, cg), (.085 * sf, .026 * sf, .014 * sf)) * (1 + .07 * nap * sf + .08 * g + lg * (.22 * st + .14 * (c.s - .45) + .08 * (c.id - .5)))[:, None]
+        return np.clip(col, .06, .92)
     st = strokes(c, 'fur2'); s_ = np.maximum(face(Pw), leg * .4); col = col * (1 + (.30 - .16 * s_) * st)[:, None]
     return np.clip(col * (.96 + .10 * cid * (1 - hd) + .06 * (ct - .5) + .06 * (c.id - .5) + .09 * g)[:, None], .06, .93)
 b.paint = paint
@@ -112,5 +132,5 @@ tf.paint = C['black']
 wk = Body('whisker', mat='horn', res=.0006, tris=620, tex=.25); wk.veins = False
 for i in range(6): k, m_ = i % 3, i // 3; q0 = A(*h(.90 - .07 * m_, -.0175 - .0065 * k, .0255 + .003 * m_)); Lw = .066 + .014 * rng.random(); d = unit(A(1, 0, 0) - hx * (.10 + .30 * m_) - up * (.05 + .28 * k) + up * .22); wk.tube([[*q0, .00085], [*(q0 + d * Lw * .5), .00080], [*(q0 + d * Lw - A(0, .010, .006)), .00055]], 'head', k=.0004, n=10)
 wk.paint = hexc('#ece6da')
-Creature(KIND, 'frostcrown' if SN else 'northwood', 'Snow lynx' if SN else 'Lynx', BONES, atlas=1024, vein=9).add(b, jw, tu, tl_, cl, nz, e, tf, wk).bake(OUT, preview=PRE, q=(70, 24 if not SN else 14, 46, 42))
+Creature(KIND, 'frostcrown' if SN else 'northwood', 'Snow lynx' if SN else 'Lynx', BONES, atlas=1024, vein=9).add(b, jw, tu, tl_, cl, nz, e, tf, wk).bake(OUT, preview=PRE, q=(70 if not SN else 74, 24 if not SN else 34, 46, 42))
 if SN: rescale(OUT, .93)                                                    # its old height

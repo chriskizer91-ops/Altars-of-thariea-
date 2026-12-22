@@ -4,20 +4,47 @@ from coldkit import *
 KIND = sys.argv[1]; OUT = sys.argv[2]; PRE = '--preview' in sys.argv; R = KIND == 'rattlesnake'
 if R:
     kh, ZS, YH, L = 1.0, .566, .031, 1.15; ROWS = [(-.578, .0105, .0115), (-.53, .0150, .0150), (-.43, .0225, .0205), (-.30, .0295, .0260), (-.12, .0345, .0300), (.04, .0345, .0300), (.18, .0310, .0275), (.31, .0255, .0235), (.41, .0195, .0190), (.462, .0168, .0170), (.500, .0165, .0150)]
-    JN = [('head', .477)] + [('f%d' % k, z) for k, z in zip((5, 4, 3, 2, 1, 0), (.394, .329, .263, .197, .131, .066))] + [('mid', 0)] + [('b%d' % k, z) for k, z in enumerate((-.06, -.121, -.181, -.241, -.302, -.362, -.423))] + [('rattle', -.535)]; NS = 27 + 1
+    JN = [('head', .477)] + [('f%d' % k, z) for k, z in zip((5, 4, 3, 2, 1, 0), (.443, .411, .379, .347, .315, .140))] + [('mid', 0)] + [('b%d' % k, z) for k, z in enumerate((-.04, -.115, -.19, -.26, -.325, -.385, -.44))] + [('rattle', -.545)]; NS = 27 + 1
     C = dict(ground='#a48f6d', pale='#e6dab9', blot='#6a4f39', dark='#2b211a', belly='#e6d9bd', head='#8f7a5a', iris='#c49a4a')
 else:
     kh, ZS, YH, L = .70, .307, .026, .62; ROWS = [(-.309, .0028, .0028), (-.285, .0065, .0062), (-.25, .0110, .0105), (-.20, .0185, .0170), (-.13, .0265, .0230), (-.04, .0305, .0250), (.05, .0300, .0245), (.13, .0250, .0210), (.195, .0165, .0155), (.232, .0125, .0125), (.262, .0125, .0115)]
-    JN = [('head', .2445)] + [('f%d' % k, z) for k, z in zip((5, 4, 3, 2, 1, 0), (.210, .177, .142, .106, .071, .035))] + [('mid', 0)] + [('b%d' % k, z) for k, z in enumerate((-.033, -.065, -.098, -.13, -.163, -.195, -.228))] + [('rattle', -.284)]; NS = 28
+    JN = [('head', .2445)] + [('f%d' % k, z) for k, z in zip((5, 4, 3, 2, 1, 0), (.223, .200, .176, .151, .126, .068))] + [('mid', 0)] + [('b%d' % k, z) for k, z in enumerate((-.025, -.07, -.11, -.145, -.175, -.202, -.228))] + [('rattle', -.284)]; NS = 28
     C = dict(ground='#d6bb8a', pale='#efdfba', blot='#a47c4e', dark='#6e5036', belly='#f0e6cf', head='#cfb283', iris='#d8a03c')
 C = {k: hexc(v) for k, v in C.items()}; ZR = np.array([q[0] for q in ROWS]); RS = np.array([q[1] for q in ROWS]); RU = np.array([q[2] for q in ROWS])
-yc = lambda z: np.interp(z, ZR, RU * (1.0) + .0022 + np.maximum(0, sst(ZR[-3], ZR[-1], ZR)) * (YH - RU[-1] - .0022)); H = lambda x, y, z: [x * kh, YH + (y - .034) * kh, ZS - (.566 - z) * kh]; hr = lambda *r: [q * kh for q in r]
-BY = .030 if R else .029; zj = dict(JN); BONES = [('root', None, [0, 0, 0]), ('mid', 'root', [0, BY, 0])] + [('f%d' % k, 'f%d' % (k - 1) if k else 'mid', [0, float(yc(zj['f%d' % k])), zj['f%d' % k]]) for k in range(6)] + [('head', 'f5', [0, float(yc(zj['head'])), zj['head']]), ('jaw', 'head', H(0, .026, .496)), ('tongue', 'jaw', H(0, .0275, .552))] + [('b%d' % k, 'b%d' % (k - 1) if k else 'mid', [0, float(yc(zj['b%d' % k])), zj['b%d' % k]]) for k in range(7)] + [('rattle', 'b6', [0, float(yc(zj['rattle'])), zj['rattle']])]
+SIT = .10; LIE = lambda z: sst(*((.40, .30) if R else (.19, .12)), z)      # how far it lies on the ground: the belly sinks a tenth and is pressed flat there
+yc = lambda z: np.interp(z, ZR, RU * (1 - SIT * LIE(ZR)) + .0022 + np.maximum(0, sst(ZR[-3], ZR[-1], ZR)) * (YH - RU[-1] - .0022)); H = lambda x, y, z: [x * kh, YH + (y - .034) * kh, ZS - (.566 - z) * kh]; hr = lambda *r: [q * kh for q in r]
+zj = dict(JN)
+# ---- the resting body. It is sculpted and painted straight, then laid along this line on the ground: loops from side to side, the last of the neck lifted, the rattle up.
+# (the moves turn the bones from here: they add a coil at rest and a travelling S when it goes)
+if R: KZ, KV, LZ, TZ = [-.70, -.50, -.40, -.25, -.10, .05, .15, .19, .28, .30, .60], [-1.8, -.4, 1.2, 2.8, 2.9, 2.6, 5.5, -6, -6, 0, 0], (.335, .475, .060), (-.47, -.60, .075)
+else: KZ, KV, LZ, TZ = [-.33, -.2, -.12, -.05, .02, .06, .085, .13, .14, .32], [-6, -4, 2, 6, 7, 5, -8, -8, 0, 0], (.145, .24, .027), (-.4, -.5, 0.)
+_g = np.linspace(ZR[0] - .16, ZS + .06, 8000); _dz = _g[1] - _g[0]; _q = np.clip((TZ[0] - _g) / (TZ[0] - TZ[1]), 0, None); _lift = sst(LZ[0], LZ[1], _g) * LZ[2] + _q * _q * (1.6 - .6 * np.minimum(_q, 1)) * TZ[2]; _p = np.arcsin(np.clip(np.gradient(_lift, _dz), -.95, .95)); _hd = np.cumsum(np.interp(_g, KZ, KV)) * _dz; _hd -= np.interp(ZS, _g, _hd)
+_X = np.cumsum(np.sin(_hd) * np.cos(_p)) * _dz; _Z = np.cumsum(np.cos(_hd) * np.cos(_p)) * _dz; _Y = np.cumsum(np.sin(_p)) * _dz; _Y -= np.interp(0, _g, _Y); _X -= np.interp(0, _g, _X); _Z -= np.interp(0, _g, _Z)
+def lay(P, N=None):
+    "from the straight snake to the resting one"
+    P = np.atleast_2d(np.asarray(P, float)); z = P[:, 2]; h, p = np.interp(z, _g, _hd), np.interp(z, _g, _p); T = np.stack([np.sin(h) * np.cos(p), np.sin(p), np.cos(h) * np.cos(p)], 1); S = np.stack([np.cos(h), 0 * h, -np.sin(h)], 1); U = np.cross(T, S); piv = yc(z) * (1 - LIE(z)) if True else 0; C = np.stack([np.interp(z, _g, _X), np.interp(z, _g, _Y) + piv, np.interp(z, _g, _Z)], 1); Q = C + S * P[:, :1] + U * (P[:, 1:2] - piv[:, None])
+    return Q if N is None else (Q, N[:, :1] * S + N[:, 1:2] * U + N[:, 2:3] * T)
+class Laid(Creature):
+    def _write(s, out, G, *a):
+        s.bones = [(n, p, [float(v) for v in lay(h)[0]] if p else h) for n, p, h in s.bones]
+        G = [(m, [(*[q.astype(F) for q in lay(P, N)], uv, W, I) for P, N, uv, W, I in L]) for m, L in G]; return Creature._write(s, out, G, *a)
+UPS = ('f1', 'f2', 'b4', 'b5', 'b6', 'rattle')
+def joints(z, names):
+    "which bone moves which slice: joints that lift only take what lies beyond them, so nothing behind is pushed into the ground"
+    I = {n: i for i, n in enumerate(names)}; W = np.zeros((len(z), len(names))); od = [n for n, _ in JN]; m = od.index('mid')
+    for sg, seq in ((1, od[:m + 1][::-1]), (-1, od[m:])):
+        left = ((z >= 0) if sg > 0 else (z < 0)).astype(float)
+        for a, b_, c in zip(seq, seq[1:], seq[2:] + [None]):
+            back = abs(zj[b_] - zj[a]); fwd = abs(zj[c] - zj[b_]) if c else back; lo, hi = (.12, .8) if b_ in UPS else (.55, .6); t = sst(-min(lo * back, lo * fwd * 1.6), hi * fwd, sg * (z - zj[b_])); W[:, I[a]] += left * (1 - t); left = left * t
+        W[:, I[seq[-1]]] += left
+    return W
+BY = float(yc(0)); BONES = [('root', None, [0, 0, 0]), ('mid', 'root', [0, BY, 0])] + [('f%d' % k, 'f%d' % (k - 1) if k else 'mid', [0, float(yc(zj['f%d' % k])), zj['f%d' % k]]) for k in range(6)] + [('head', 'f5', [0, float(yc(zj['head'])), zj['head']]), ('jaw', 'head', H(0, .026, .496)), ('tongue', 'jaw', H(0, .0275, .552))] + [('b%d' % k, 'b%d' % (k - 1) if k else 'mid', [0, float(yc(zj['b%d' % k])), zj['b%d' % k]]) for k in range(7)] + [('rattle', 'b6', [0, float(yc(zj['rattle'])), zj['rattle']])]
 res = (.0011 if PRE else .00062) if R else (.0008 if PRE else .00044)
 b = Long('body', res=res, tris=11000 if R else 10500, tex=1.0)
 b.helix = (.035 * (1 if R else .8), .15 * (1 if R else .7), None)
 b.tube([[0, float(yc(z)), z, a, u] for z, a, u in ROWS], 'mid', k=.004, n=46, flat=2.25)
 b.tube([[0, float(yc(z)) + u * .52, z, a * .38, u * .56] for z, a, u in ROWS[1:-1]], 'mid', k=.016, n=40)                     # the keel of the back
+fn(b, lambda P: P[:, 1] - (-.0008 - .06 * (1 - LIE(P[:, 2]) * sst(ZR[0] + .02, ZR[0] + .05, P[:, 2]))), [-.08, -.02, ZR[0]], [.08, .02, ZS], op='cut', k=.007 if R else .0055)      # the belly, pressed flat where it lies
 # ---- the head: an arrow with a flat crown, jowls full of venom, a square snout
 hd = lambda rows, **k: b.tube([H(*q[:3]) + hr(*q[3:]) for q in rows], 'head', **k)
 hd([(0, .034, .470, .0165, .0145), (0, .0355, .488, .0235, .0165), (0, .0365, .508, .0265, .0168), (0, .0362, .530, .0215, .0160), (0, .0350, .551, .0168, .0132), (0, .0345, .5625, .0125, .0098)], k=.008 * kh, flat=2.5)
@@ -46,7 +73,7 @@ def fine(P, N):
     lab = sst(.0075, .0045, near(P) / kh) * hd_; pl = np.abs(np.mod(T_(P[:, 2]) * 210, 1) - .5) * 2; hs = (sst(.02, .26, d2 - d1) * .00042 + .0001 * (1 - d1)) * (1 - lab) + lab * sst(1., .82, pl) * .00042; return (body * q * (1 - hd_) + hs * kh * hd_)
 b.detail = fine
 def bind(P, names):
-    W = chain(JN, 1.3)(P, names); I = {n: i for i, n in enumerate(names)}; j = (P[:, 1] < ym(P[:, 2])) * sst(.488, .503, T_(P[:, 2])); h = W[:, I['head']] * j; W[:, I['head']] -= h; W[:, I['jaw']] += h; return W
+    W = joints(P[:, 2].astype(float), names); I = {n: i for i, n in enumerate(names)}; j = (P[:, 1] < ym(P[:, 2])) * sst(.488, .503, T_(P[:, 2])); h = W[:, I['head']] * j; W[:, I['head']] -= h; W[:, I['jaw']] += h; return W
 b.wmat = bind; b.keep = lambda v: head(v) * .85
 def pattern(z, th, P):
     a = np.abs(th); col = np.tile(C['ground'], (len(z), 1)); n = noise(np.stack([th * 3, z * 0, z * 60], 1), 1.6, 3)
@@ -77,7 +104,7 @@ def eye(c):
     d = unit(np.stack([c.ax, c.y, c.z], 1) - E); a, u, f = d @ S_, d @ U_, d @ np.asarray(O); q = np.sqrt(a * a + u * u); th = np.arctan2(u, a); fib = noise(np.stack([th * 9, q * 3, th * 0], 1), 2, 1); col = mix(C['iris'], C['iris'] * V(.55, .45, .4), sst(-.1, .6, fib + .5 * sst(.4, .8, q))); col = mix(col, C['iris'] * 1.25, sst(.45, .2, q) * .6); col = mix(col, hexc('#140d08'), sst(.72, .88, q)); return mix(col, hexc('#050403'), np.maximum(sst(1.15, .85, (np.abs(a) / .12) ** 1.6 + (np.abs(u) / .70) ** 2), (f < 0) * 1.))
 e.paint = eye
 parts = [b, e]
-tg = Body('tongue', mat='wet', res=.0005 * kh * (1.25 if PRE else 1), tris=420, tex=.8); tg.tube([H(0, .0276, .512) + hr(.0016, .0009), H(0, .0276, .538) + hr(.0013, .0009)], 'tongue', k=.001); tg.tube([H(0, .0276, .536) + hr(.0011, .0009), H(.0012, .0276, .546) + hr(.0009, .0008), H(.0036, .0272, .5575) + hr(.0007, .0007)], 'tongue', k=.0006); tg.paint = lambda c: np.tile(hexc('#231018') if R else hexc('#3a1a20'), (len(c.P), 1)); tg.veins = False
+tg = Body('tongue', mat='wet', res=.0005 * kh * (1.25 if PRE else 1), tris=420, tex=.8); tg.tube([H(0, .0276, .472) + hr(.0016, .0009), H(0, .0276, .512) + hr(.0016, .0009), H(0, .0276, .538) + hr(.0013, .0009)], 'tongue', k=.001); tg.tube([H(0, .0276, .536) + hr(.0011, .0009), H(.0012, .0276, .546) + hr(.0009, .0008), H(.0036, .0272, .5575) + hr(.0007, .0007)], 'tongue', k=.0006); tg.paint = lambda c: np.tile(hexc('#231018') if R else hexc('#3a1a20'), (len(c.P), 1)); tg.veins = False
 fg = Body('fangs', mat='horn', res=.00034 * kh, tris=300, tex=.8); fg.tube([H(.0078, .0312, .5520) + hr(.0017), H(.0080, .0290, .5490) + hr(.0013), H(.0080, .0272, .5420) + hr(.0009), H(.0078, .0266, .5350) + hr(.0004)], 'head', k=.0005); fg.paint = hexc('#efe6d0'); fg.veins = False; parts += [tg, fg]
 if R:      # the rattle: ten loose rings of horn, each two-lobed, held upright
     rt = Body('rattle', mat='horn', res=.0008 if PRE else .00042, tris=2600, tex=1.4); y0 = float(yc(-.578))
@@ -90,4 +117,4 @@ if R:      # the rattle: ten loose rings of horn, each two-lobed, held upright
 else:      # one long horn of a scale over each eye
     hn = Body('horns', mat='horn', res=.0006 if PRE else .0003, tris=800, tex=1.2); hn.tube([H(.0165, .0490, .5265) + hr(.0040, .0036), H(.0180, .0560, .5265) + hr(.0034, .0030), H(.0200, .0665, .5240) + hr(.0025, .0022), H(.0215, .0770, .5185) + hr(.0013, .0012), H(.0218, .0820, .5150) + hr(.0004, .0004)], 'head', k=.001); hn.ball(H(.0168, .0500, .5262), hr(.0056, .0026, .0062), 'head', k=.002)
     hn.detail = lambda P, N: .00012 * np.sin(np.arctan2(P[:, 0] - E[0], P[:, 2] - E[2]) * 14) + .00010 * np.sin(P[:, 1] * 3600); hn.paint = lambda c: mix(mix(C['head'], C['blot'], .35), C['pale'], sst(.052, .080, .034 + (c.y - YH) / kh))* (.92 + .16 * noise(c.P * V(1, .2, 1), 900))[:, None]; hn.veins = False; parts.append(hn)
-Creature(KIND, 'mesas' if R else 'desert', 'Rattlesnake' if R else 'Sand viper', BONES, atlas=1024, vein=20 if R else 30).add(*parts).bake(OUT, preview=PRE)
+Laid(KIND, 'mesas' if R else 'desert', 'Rattlesnake' if R else 'Sand viper', BONES, atlas=1024, vein=20 if R else 30).add(*parts).bake(OUT, preview=PRE)

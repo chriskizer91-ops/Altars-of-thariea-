@@ -5,14 +5,19 @@ game's morph pulls out of the neck (mane 0 = hidden under the skin, 1 = full). W
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import sculptkit as sk
 from sculptkit import *
+from hairkit import *
 OUT = sys.argv[2]; PRE = '--preview' in sys.argv; COATS = ['red', 'elk', 'hart']
 HEAD = [0, 1.37, 0.875]                                                                          # deer.js seats the antlers by this bone
 BONES = [('root', None, [0, 0, 0]), ('hips', 'root', [0, 1.0, -.40]), ('spine', 'hips', [0, 1.02, 0]), ('chest', 'spine', [0, 1.0, .38]), ('neck0', 'chest', [0, 1.02, .56]), ('neck1', 'neck0', [0, 1.17, .69]), ('head', 'neck1', HEAD), ('jaw', 'head', [0, 1.315, .925]), ('ear_l', 'head', [.047, 1.435, .862]),
          ('tail0', 'hips', [0, .99, -.62]), ('tail1', 'tail0', [0, .955, -.658]), ('tail2', 'tail1', [0, .912, -.675]), ('l_fu', 'chest', [.088, .85, .505]), ('l_fl', 'l_fu', [.095, .64, .425]), ('l_ff', 'l_fl', [.092, .335, .452]), ('l_bu', 'hips', [.10, .92, -.43]), ('l_bl', 'l_bu', [.115, .67, -.275]), ('l_bf', 'l_bl', [.10, .455, -.515])]
-b = Body('body', res=.0023 if not PRE else .0042, tris=14800, tex=1.0)
+class Smooth(Body):
+    "more steps along a tube, so no ladder of faint rings shows"
+    def tube(s, pts, bone, k=0.02, op='add', side=None, n=None, name=None, flat=2.0):
+        P = np.asarray(pts, float); R = P[:, 3:]; l = np.linalg.norm(np.diff(P[:, :3], axis=0), axis=1).sum(); return super().tube(pts, bone, k, op, side, n or int(np.clip(l / max(1e-6, R.min(initial=1, where=R > .002)) * 3.6, 12, 90)), name, flat)
+b = Smooth('body', mat='moss', res=.0023 if not PRE else .0042, tris=12000, tex=1.0)
 # ---- trunk: a deep chest, a level back, the belly drawn up to the flank
 b.tube([[0, .915, .60, .062, .095], [0, .885, .52, .102, .185], [0, .855, .42, .130, .235], [0, .842, .28, .150, .247], [0, .852, .10, .163, .222], [0, .882, -.08, .158, .184], [0, .914, -.25, .142, .160], [0, .928, -.40, .130, .160], [0, .935, -.53, .108, .138], [0, .945, -.615, .062, .085]], [('chest', 0), ('spine', .36), ('hips', .64)], k=.02)
-b.ball([0, 1.075, .345], [.032, .045, .15], 'chest', k=.07)                                       # withers
+b.ball([0, 1.070, .345], [.040, .050, .17], 'chest', k=.09)                                       # withers
 b.ball([0, .80, .545], [.060, .085, .075], 'chest', k=.07)                                        # brisket
 b.ball([.050, .865, .585], [.050, .085, .045], 'chest', k=.03)                                    # breast, two muscles
 b.ball([.070, 1.02, -.42], [.075, .085, .19], 'hips', k=.07, rot=(.12, 0, 0))                     # croup
@@ -20,7 +25,7 @@ b.ball([.100, .855, -.475], [.066, .205, .125], 'hips', k=.05, rot=(-.10, 0, 0))
 b.ball([.076, .865, -.575], [.055, .165, .070], 'hips', k=.035, rot=(-.16, 0, 0))                 # the buttock behind it
 b.ball([.118, .785, -.355], [.050, .165, .082], [('hips', 0)], k=.035, rot=(-.42, 0, 0))          # thigh in front, down to the stifle
 b.ball([.098, .775, -.235], [.026, .075, .075], 'spine', k=.05)                                   # the fold of the flank
-b.ball([.100, .930, .410], [.036, .165, .078], 'chest', k=.055, rot=(-.38, 0, 0))                 # shoulder blade
+b.ball([.094, .915, .410], [.036, .160, .085], 'chest', k=.085, rot=(-.38, 0, 0))                 # shoulder blade
 b.ball([.112, .815, .490], [.040, .085, .066], 'l_fu', k=.030, rot=(.5, 0, 0))                    # point of the shoulder
 b.ball([.116, .755, .405], [.040, .105, .072], [('chest', 0)], k=.028, rot=(-.55, 0, 0))          # triceps
 b.tube([[.086, .800, -.545, .044, .070], [.098, .700, -.480, .040, .066], [.106, .605, -.445, .029, .046]], [('hips', 0), ('l_bl', .55)], k=.055)      # the hamstring runs down into the gaskin, no lump
@@ -37,13 +42,13 @@ b.tube([h(-.03, -.004) + [.041, .046], h(.10, -.002) + [.048, .051], h(.22, -.00
 b.ball(h(.33, -.036, .026), [.024, .044, .062], 'head', k=.030, axis=hx)                          # cheek
 b.tube([h(.36, -.004, .046) + [.011], h(.50, -.014, .037) + [.009], h(.64, -.018, .028) + [.007]], 'head', k=.018)       # cheekbone
 b.tube([h(.30, .033) + [.030, .012], h(.50, .024) + [.020, .010], h(.72, .0165) + [.0165, .009], h(.90, .012) + [.017, .008]], 'head', k=.018, side=[1, 0, 0])   # flat brow and nose bone
-b.ball(h(.300, .026, .046), [.017, .016, .032], 'head', k=.014, axis=hx)                          # the bony brow over the eye
+b.ball(h(.300, .026, .046), [.0125, .0125, .034], 'head', k=.020, axis=hx)                          # the bony brow over the eye
 b.ball(h(.10, .029, .024), [.019, .019, .028], 'head', k=.02, axis=hx)                            # the two knobs the antlers grow from
 EYE = h(.340, .008, .0435)
 b.ball(h(.342, .008, .062), [.018, .0165, .0225], 'head', k=.010, op='cut', axis=hx)              # eye socket
 b.tube([h(.272, .004, .050) + [.0045], h(.300, .0200, .0550) + [.0062], h(.345, .0228, .0565) + [.0068], h(.395, .0140, .0520) + [.0056], h(.418, .002, .0465) + [.0042]], 'head', k=.006)       # upper lid
 b.tube([h(.272, .004, .050) + [.0045], h(.300, -.0070, .0540) + [.0050], h(.345, -.0105, .0550) + [.0053], h(.395, -.0050, .0505) + [.0048], h(.418, .002, .0465) + [.0042]], 'head', k=.006)     # lower lid
-b.tube([h(.432, .000, .0480) + [.0048], h(.475, -.006, .0445) + [.0040], h(.505, -.009, .041) + [.0022]], 'head', k=.007, op='cut')      # the tear pit in front of it
+b.tube([h(.432, .000, .0480) + [.0036], h(.475, -.006, .0445) + [.0030], h(.505, -.009, .041) + [.0018]], 'head', k=.007, op='cut')      # the tear pit in front of it
 b.ball(h(.945, -.004, .0195), [.0115, .016, .020], 'head', k=.012, axis=hx)                        # nostril wing
 b.ball(h(.925, -.023, .016), [.016, .014, .032], 'head', k=.014, axis=hx)                         # the full upper lip
 b.tube([h(.690, -.0420, .034) + [.0026], h(.80, -.0395, .0320) + [.0030], h(.92, -.0380, .0275) + [.0030], h(.985, -.0365, .013) + [.0028], h(1.0, -.0355, 0) + [.0026]], 'head', k=.006, op='cut')     # the mouth line
@@ -72,21 +77,35 @@ b.tube([[.100, .455, -.540, .0100], [.0985, .330, -.522, .0082], [.0975, .220, -
 b.ball([.097, .114, -.494], [.0170, .016, .0125], 'l_bf', k=.012); b.ball([.108, .452, -.498], [.012, .028, .018], 'l_bf', k=.014)
 # ---- tail: short, hanging over the pale rump
 b.tube([[0, 1.005, -.585, .026, .030], [0, .985, -.640, .027, .020], [0, .940, -.675, .029, .017], [0, .885, -.690, .025, .014], [0, .835, -.690, .009, .007]], [('hips', 0), ('tail0', .22), ('tail1', .5), ('tail2', .78)], k=.014, side=[1, 0, 0])
+def zones(P):
+    "where the coat is long: throat and breast, belly line, the rump and the back of the thighs, the tail"
+    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; hd = np.maximum(sst(.84, .92, z) * sst(1.10, 1.16, y), sst(1.40, 1.44, y)); q = z - .55 - (y - .85) * .74                # q: ahead of the middle of the neck
+    neck = sst(.40, .60, z) * sst(.84, 1.0, y) * (1 - hd); throat = sst(-.03, .04, q) * sst(.70, .80, y) * (1 - hd); breast = sst(.44, .56, z) * sst(.98, .86, y) * sst(.68, .74, y); belly = sst(.75, .68, y) * sst(.56, .63, y) * sst(-.32, -.18, z) * sst(.50, .36, z); rear = sst(-.49, -.58, z) * sst(.62, .74, y); tail = sst(-.645, -.67, z) * sst(.04, .03, x) * sst(1.03, .99, y); return dict(hd=hd, neck=neck, throat=throat, breast=breast, belly=belly, rear=rear, tail=tail, leg=sst(.66, .50, y))
+def SHAG(P): r = zones(P); return np.clip(np.maximum.reduce([r['throat'], .8 * r['breast'], .6 * r['belly'], .55 * r['rear'], .4 * r['neck']]), 0, 1) * (1 - r['leg'])
 ribs = lambda P: np.sin((P[:, 2] + .25 * P[:, 1]) * 105) * sst(-.22, -.05, P[:, 2]) * sst(.34, .18, P[:, 2]) * sst(.70, .78, P[:, 1]) * sst(1.03, .93, P[:, 1])
-b.shape_noise = lambda P: 0.0007 * ribs(P) + .0022 * fbm(P, 11, 3, 3) * sst(.3, .6, P[:, 1]) + .0018 * noise(P * V(1, .25, .6), 30) * sst(.72, .9, P[:, 1]) * sst(-.62, -.3, P[:, 2]) * sst(.5, .3, P[:, 2])
+b.shape_noise = lambda P: 0.00018 * ribs(P) + .0022 * fbm(P, 11, 3, 3) * sst(.3, .6, P[:, 1]) + .0018 * noise(P * V(1, .25, .6), 30) * sst(.72, .9, P[:, 1]) * sst(-.62, -.3, P[:, 2]) * sst(.5, .3, P[:, 2]) + SHAG(P) * (.0030 * noise(P * V(1, .30, .8), 42, 5) + .0020 * noise(P * V(1, .35, 1), 85, 6))
 hd_ = lambda P: sst(.84, .92, P[:, 2]) * sst(1.10, 1.16, P[:, 1])
 b.keep = lambda v: np.maximum(np.maximum(hd_(v) * .80, sst(1.40, 1.45, v[:, 1]) * .8), .40 * sst(.60, .45, v[:, 1]))
 def flow(P, N):                                                                                  # the lie of the coat
     d = np.tile(V(0, -.40, -1), (len(P), 1)); leg = sst(.80, .62, P[:, 1]); d = mix(d, V(0, -1, -.12), leg); hd = hd_(P); nk = sst(.46, .66, P[:, 2]) * sst(.86, 1.02, P[:, 1]) * (1 - hd)
     d = mix(d, V(0, -1, -.25), nk); d = mix(d, -hx.astype(F), hd); e = (np.abs(P[:, 0]) > .055) & (P[:, 1] > 1.41); d[e] = ed * np.stack([np.sign(P[e, 0]), 0 * P[e, 0] + 1, 0 * P[e, 0] + 1], 1); return d + .18 * np.stack([noise(P, 5, i) for i in range(3)], 1)
-def size(P):
-    face = np.maximum(hd_(P), sst(1.40, 1.44, P[:, 1])); L = .030 * (1 - .62 * face) * (1 - .35 * sst(.55, .35, P[:, 1])); nk = sst(.45, .62, P[:, 2]) * sst(.80, .95, P[:, 1]) * (1 - face); return L * (1 + .35 * nk), .0072 * (1 - .45 * face)
+def earz(P): return sst(1.40, 1.44, P[:, 1]) * sst(.05, .07, np.abs(P[:, 0]))
+def hscale(P): r = zones(P); return (1.0 + .55 * r['neck'] + .45 * r['throat'] + .5 * r['breast'] + .4 * r['belly'] + .45 * r['rear'] + .3 * r['tail']) * (1 - .42 * r['hd']) * (1 - .34 * r['leg'] * (1 - r['hd'])) * (1 + .15 * noise(P, 6, 3))
+def hamount(P): r = zones(P); return (1 - .45 * r['hd'] * sst(1.0, 1.1, P[:, 1])) * (1 - .25 * r['leg']) * (1 + .35 * SHAG(P)) * (1 - .4 * earz(P))
+hair = Hair(flow, hscale, w=(.0024, .0056, .0140), r=(13, 10, 7), depth=(.00050, .00050, .00050), amount=hamount, seed=2)
+def lsize(P): S = SHAG(P); r = zones(P); return .034 + .042 * S + .012 * r['tail'], .0085 + .0045 * S
+def lheight(P): return .0011 * SHAG(P) + .0001
+def tsize(P):
+    r = zones(P); L = .022 + .021 * r['throat'] + .024 * r['breast'] + .024 * r['belly'] + .019 * r['rear'] + .016 * r['tail'] + .010 * r['neck']; return L * (1 - .50 * r['hd']), .0088 * (1 - .4 * r['hd'])
 def tuft(P):
-    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; ear_ = sst(1.44, 1.47, y) * sst(.07, .10, x)
-    thr = sst(.50, .60, z) * sst(.02, .0, z - (.60 + (y - .90) * .80)) * 0 + sst(.0, .03, z - (.565 + (y - .85) * .82)) * sst(.72, .80, y) * sst(1.30, 1.2, y)      # throat
-    belly = sst(.74, .69, y) * sst(.56, .64, y) * sst(-.25, -.1, z) * sst(.5, .3, z); rump = sst(-.56, -.60, z) * sst(.72, .80, y); tail = sst(-.66, -.68, z) * 3; hock = sst(.44, .47, y) * sst(.56, .52, y) * sst(-.52, -.54, z); fet = sst(.13, .11, y) * sst(.085, .10, y) * ((np.abs(z - .433) < .02) | (np.abs(z + .494) < .02))
-    ch = .8 * thr * (1 - sst(.80, .86, z)) + .9 * belly + 1.0 * rump + .28 * tail + hock + 1.5 * fet ; ln = 1.2 + .5 * thr + .4 * belly + .3 * rump + .1 * sst(-.66, -.68, z); return ch, ln, np.full(len(P), .28)
-b.coats = [Coat(flow, size, height=lambda P: .00050 * (1 - .55 * hd_(P)) * (1 + .7 * sst(.45, .62, P[:, 2]) * sst(.8, .95, P[:, 1]) * (1 - hd_(P))), cover=3.6, fray=.8, seed=3, tufts=400, tuft=tuft)]
+    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; r = zones(P); N = b.normal(P); mid = sst(.075, .02, x); up_ = N[:, 1]; thr = r['throat'] * sst(.0, .45, N[:, 2] - .4 * up_)
+    ridge = sst(.72, .97, up_) * mid * sst(.92, 1.0, y) * (1 - r['hd']); crest = r['neck'] * sst(-.1, -.5, N[:, 2]) * mid; belly = r['belly'] * sst(-.35, -.8, up_); back = sst(-.50, -.60, z) * sst(.60, .68, y) * sst(-.25, -.75, N[:, 2]); hock = sst(.43, .47, y) * sst(.60, .52, y) * sst(-.50, -.53, z) * sst(-.2, -.7, N[:, 2]); fet = sst(.150, .125, y) * sst(.085, .10, y) * sst(.0, -.5, N[:, 2])
+    shin = r['leg'] * sst(-.3, -.8, N[:, 2]) * sst(.16, .22, y) ; cheek = sst(1.10, 1.17, y) * sst(.84, .90, z) * sst(-.35, -.8, up_) * sst(.95, .88, z); ear = earz(P) * sst(.07, .10, x)
+    ch = 2.2 * thr + 1.2 * r['breast'] * sst(-.2, .3, N[:, 2]) + 2.0 * belly + 1.7 * back + .8 * r['tail'] + .50 * ridge + .7 * crest + .9 * hock + 1.6 * fet + .30 * shin + .5 * cheek + .25 * ear + .10 * SHAG(P) + .035 * (1 - r['hd']) * (1 - r['leg'])
+    return ch, 1.0 + .25 * thr, .20 + .20 * thr + .26 * belly + .16 * back + .20 * fet + .1 * hock
+b.detail = lambda P, N: hair.relief(P, N) + .0016                                                 # (the constant keeps the kit's own shading of hollows gentle)
+b.coats = [Coat(flow, lsize, height=lheight, cover=2.6, fray=.8, seed=3, where=lambda P: SHAG(P) ** .5, curl=.14), Coat(flow, tsize, height=0., cover=.55, seed=5, curl=.12, tufts=430, tuft=tuft)]
+sk._tufts = spikes(wide=.36); spikes.px = 1.3 / (2048 if not PRE else 1024)
 b.wmat = None
 # ---- colours: the three coats the old deer wore, laid out as on the living animals
 C_ = dict(red=dict(back='#583826', side='#765039', belly='#a88f70', leg='#5f4330', lo='#3f2e23', neck='#6b4733', face='#7a5f49', muz='#3a2c24', rump='#dcc79e', edge='#41291b', tail='#96704e', ear='#e2d6c2', chin='#ddd0b8', ring='#c9b79a', hoof='#221c19'),
@@ -96,10 +115,11 @@ CO = {k: {a: hexc(q) for a, q in v.items()} for k, v in C_.items()}
 MOSS, MOSSD, LICH = hexc('#66803f'), hexc('#3d4f28'), hexc('#c3c69a')
 def coat_paint(c, K, mane=False):
     C = CO[K]; elk, hart, red = K == 'elk', K == 'hart', K == 'red'; x, y, z, up_ = c.ax, c.y, c.z, c.N[:, 1]; g = c.g; g2 = c.g2; Q = np.stack([x, y, z], 1)
-    col = mix(C['side'], C['back'], sst(.05, .95, up_ + .25 * g)); col = mix(col, C['belly'], sst(-.10, -.75, up_ + .15 * g) * sst(.60, .66, y) * (.9 if not elk else .8))
+    col = mix(C['side'], C['back'], sst(.05, .95, up_ + .25 * g)); col = mix(col, C['belly'] * (1 if elk else 1.10), sst(.10, -.62, up_ + .15 * g) * sst(.60, .66, y) * (.95 if not elk else .8))
     nk = sst(-.08, .13, z - .50 + .45 * (y - 1.0) + .09 * g); col = mix(col, C['neck'] * (1.28 if mane and not hart else 1), nk)                       # the neck, down to the brisket
     if red: col = mix(col, C['back'] * .72, sst(.035, .010, x) * sst(.6, .92, up_) * (z < .80) * (z > -.6) * .75)                       # the dark line down the back
-    lg = sst(.76, .52, y + .05 * g); inner = sst(.1, .7, -c.N[:, 0] * np.sign(c.x)); col = mix(col, C['leg'], lg); col = mix(col, C['lo'], sst(.42, .20, y + .02 * g) * .85); col = mix(col, C['belly'] if not elk else C['side'], inner * sst(.30, .50, y) * sst(.86, .70, y) * .45)
+    if red: sp1, sp2, sp3 = cells(np.stack([x * 1.0, (y - .9) * 1.0, z], 1) * V(1, 1, .82), 15, 5); col = mix(col, C['rump'], sst(.32, .20, sp1 + .05 * g2) * (sp3 > .30) * sst(.030, .050, x) * sst(.82, .90, y) * sst(.0, .35, up_) * sst(.42, .30, z) * sst(-.50, -.42, z) * .30)       # the last of the fawn's spots, in rows beside the spine
+    lg = sst(.76, .52, y + .05 * g); inner = sst(.1, .7, -c.N[:, 0] * np.sign(c.x)); col = mix(col, C['leg'], lg); col = mix(col, C['lo'], sst(.42, .20, y + .02 * g) * .85); col = mix(col, C['belly'] if not elk else C['side'], inner * sst(.16, .40, y) * sst(.90, .76, y) * .70)
     if not elk: col = mix(col, C['lo'], sst(.2, .9, c.N[:, 2]) * sst(.60, .35, y) * .35)                                              # darker down the shins
     # the rump patch round the tail, with its dark edge
     rz = -.555 if not elk else -.500; ry = .765 if not elk else .725; e = z + .030 * g + .16 * np.maximum(0, x - .055); top = y + .02 * g; a = sst(rz + .012, rz - .022, e) * sst(ry, ry + .05, top) * sst(1.065, 1.025, top); a = a * sst(.125 + .035 * elk, .095 + .035 * elk, x + .25 * np.maximum(0, .86 - y) + .25 * np.maximum(0, y - .98)); edge = sst(rz + .085, rz + .015, e) * sst(ry - .06, ry + .02, top) * sst(1.10, 1.03, top) * (1 - a)
@@ -114,8 +134,8 @@ def coat_paint(c, K, mane=False):
         col = mix(col, C['face'] * 1.12, hd * sst(.0, .5, -u * 40) * .35)
         col = mix(col, C['chin'], hd * sst(.70, .86, t) * sst(-.030, -.042, u) * .95); col = mix(col, C['chin'], hd * sst(.86, .92, t) * sst(1.02, .97, t) * sst(.002, -.010, u) * sst(.012, .022, x) * .55)       # white chin, the pale band behind the nose
         col = mix(col, C['muz'], hd * sst(.80, .93, t) * sst(-.012, .006, u) * .85)
-        ey = V(*h(.342, .008, .055)); d = np.linalg.norm((Q - ey), axis=1); col = mix(col, C['ring'], sst(.036, .028, d) * hd * (.45 if elk else .70)); col = mix(col, hexc('#120d0a'), sst(.0258, .0215, d) * hd)          # the pale ring, the black lids
-        tr = np.min([np.linalg.norm(Q - V(*h(.428 + .07 * a_, .001 - .009 * a_, .049 - .007 * a_)), axis=1) for a_ in np.linspace(0, 1, 9)], 0); col = mix(col, hexc('#1a1210'), sst(.0075, .0035, tr))
+        ey = V(*h(.342, .008, .055)); d = np.linalg.norm((Q - ey), axis=1); col = mix(col, C['ring'], sst(.036, .028, d) * hd * (.30 if elk else .38)); col = mix(col, hexc('#120d0a'), sst(.0245, .0205, d) * hd)          # the pale ring, the black lids
+        tr = np.min([np.linalg.norm(Q - V(*h(.428 + .07 * a_, .001 - .009 * a_, .049 - .007 * a_)), axis=1) for a_ in np.linspace(0, 1, 9)], 0); col = mix(col, hexc('#1a1210'), sst(.0065, .0025, tr) * .75)
         mo = np.abs(u + .0385) ; col = mix(col, hexc('#1c1412'), sst(.0040, .0015, mo) * sst(.68, .74, t) * hd * .8)
         nn = np.min([np.linalg.norm(Q - V(*p[:3]), axis=1) for p in NOST], 0); col = mix(col, hexc('#100c0b'), sst(.013, .0075, nn))
         q = Q - E0; et = (q @ ed) / EL; eu = q @ eo; ev = q @ es; er = (y > 1.40) * (x > .05) * sst(.06, .16, et); nIn = (np.stack([c.N[:, 0] * np.sign(c.x), c.N[:, 1], c.N[:, 2]], 1) @ eo); inn = sst(-.05, .45, nIn) * er
@@ -127,10 +147,16 @@ def coat_paint(c, K, mane=False):
         top_ = sst(.22, .80, up_ + .55 * c.g3) * sst(.72, .9, y) * (1 - hd * .75) * (1 - a); m = np.clip(top_ + (.55 * nk * sst(-.1, .5, c.g3) if not mane else .75 * sst(-.35, .45, c.g3)), 0, 1); mc = mix(MOSSD, MOSS, sst(-.5, .6, c.g4)); col = mix(col, mc, m * .86)
         d1, d2, w = c.cl; li = sst(.42, .30, d1 + .22 * c.g4) * (w > .45) * sst(.45, .65, y) * (1 - hd) * sst(.75, .35, up_); col = mix(col, LICH * (.85 + .2 * sst(.30, .36, d1))[:, None], li * .55)
         col = mix(col, C['back'] * .72, sst(.25, .7, g) * .25)
-    st = swatch('fur3' if not mane else 'fur4', c.t * .35 + c.id * 7, c.s * .8 + c.id * 3); col = col * (1 + (.26 if not mane else .5) * (st - .62) * (1 - .4 * hd))[:, None]          # Chris's brush strokes, one per lock
-    return col * (.92 + .09 * c.s + .09 * (c.id - .5) + .10 * g)[:, None]
+    # the hairs: light and dark by hair, lock and clump, grey guard hairs, the under-wool in the partings, Chris's brush strokes in every lock
+    fr, md, cl_ = c.lay; pale = sst(.52, .78, col.mean(1)); soft = (1 - .45 * hd) * (1 - .45 * pale) * (1 - .45 * earz(c.P)); lk = c.hair * (0 if not mane else 1) + (0 if mane else c.hair * c.shag)
+    st = swatch('fur3' if not mane else 'fur4', c.t * .35 + c.id * 7, c.s * .8 + c.id * 3) - .62
+    guard = mix(col, np.array([.62, .57, .50], F) * (.55 + .75 * float(C['side'].mean())), .55); col = mix(col, guard, sst(.55, 1.9, fr + .25 * md) * .34 * soft * (1 - .6 * lg))
+    col = mix(col, mix(C['back'] * .55 if not elk else col * .55, col * .62, pale), sst(.7, 2.1, -(fr + .30 * md)) * .24 * soft)
+    nap = noise(c.P * V(1, .7, .45), 9, 12) * .5 + noise(c.P * V(1, .6, .5), 21, 13) * .5
+    col = shade(col, c.lay, (.105 * soft, .030 * soft, .018 * soft)) * (1 + .09 * nap * soft + .10 * g + lk * (1 if mane else .55) * (.30 * st + .22 * (c.s - .45) + .16 * (c.id - .5)))[:, None]
+    return np.clip(col, .05, .94)
 def ctx(c):
-    c.g = fbm(c.P, 6, 4, 2); c.g2 = noise(c.P, 34); c.g3 = fbm(c.P, 5, 4, 9); c.g4 = fbm(c.P, 26, 3, 4); c.cl = cells(c.P + .012 * np.stack([noise(c.P, 22, i) for i in range(3)], 1), 13)
+    c.g = fbm(c.P, 6, 4, 2); c.g2 = noise(c.P, 34); c.g3 = fbm(c.P, 5, 4, 9); c.g4 = fbm(c.P, 26, 3, 4); c.lay = hair.layers(c.P, c.N)[0] if c.body is not mn else mhair.layers(c.P, c.N)[0]; c.shag = SHAG(c.P); c.cl = cells(c.P + .012 * np.stack([noise(c.P, 22, i) for i in range(3)], 1), 13)
 # the kit bakes one painting: keep the pixels, and lay the other two coats (and the mane mask) down beside it
 LAY = {}; STATE = dict(part=-1)
 _r0, _o0 = sk._raster, sk._open
@@ -169,26 +195,30 @@ for x, z in ((.090, .482), (.097, -.444)):
     f.ball([x, -.03, z], [.2, .0305, .2], None, op='cut', k=.002); f.tube([[x, .060, z + .02, .0016, .02], [x, .012, z + .02, .0022, .05]], None, op='cut', k=.002, side=[1, 0, 0])
 f.detail = lambda P, N: .0004 * np.sin(P[:, 1] * 1100 + 3 * noise(P, 30)); f.paint = three(lambda c, K: CO[K]['hoof'] * (1.1 + .3 * noise(c.P * V(1, .15, 1), 110) + .5 * sst(.02, .055, c.y) * noise(c.P, 40))[:, None])
 # ---- the mane: a sculpted ruff of hanging locks round the neck, longest under the throat. The morph brings it out of the skin
-mn = Body('mane', res=.0030 if not PRE else .0046, tris=4400, tex=.9, sym=False); rng = np.random.default_rng(4); Nk = spline(NECK, 60)
+mn = Body('mane', mat='moss', res=.0030 if not PRE else .0046, tris=3300, tex=.9, sym=False); rng = np.random.default_rng(4); Nk = spline(NECK, 60)
 up_n = lambda i: unit(np.cross(unit(Nk[min(59, i + 1), :3] - Nk[max(0, i - 1), :3]), [1., 0, 0])) * -1                                 # toward the throat (forward and down)
 mn.tube([[*(Nk[i, :3] + up_n(i) * (.012 + .016 * np.sin(np.pi * q))), Nk[i, 3] + .015, Nk[i, 4] + .016] for i, q in ((8, 0), (16, .25), (26, .5), (38, .75), (48, .9), (53, 1))], 'chest', k=.01, side=[1, 0, 0])
 for i in range(560 if not PRE else 330):
     q = rng.random() ** .85; a = rng.normal(0, 1.55); a = a if abs(a) < 3 else rng.uniform(-1.6, 1.6); j = int(6 + 47 * q); T_ = unit(Nk[min(59, j + 1), :3] - Nk[max(0, j - 1), :3]); th = up_n(j); s = np.array([1., 0, 0]); dr = th * np.cos(a) + s * np.sin(a); thr = .5 + .5 * np.cos(a)
     r = np.sqrt((Nk[j, 3] * np.sin(a)) ** 2 + (Nk[j, 4] * np.cos(a)) ** 2); dn = np.array([0, -1., 0]) * .85 - T_ * .45; L = (.060 + .150 * thr ** 1.5 * np.sin(np.pi * min(1, .28 + .75 * (1 - q)))) * (.8 + .45 * rng.random()); w = .0070 + .0050 * rng.random(); p0 = Nk[j, :3] + dr * (r - .013) - dn * .012
     p1 = p0 + dr * (.017 + .026 * thr) + dn * L * .25; p2 = p1 + dn * L * .42 + dr * .008 * thr + rng.normal(0, .004, 3); p3 = p2 + dn * L * .40 + rng.normal(0, .009, 3) - dr * .006
-    mn.tube([[*p0, w * .8, w * .6], [*p1, w * 1.15, w * .7], [*p2, w * 1.0, w * .6], [*p3, .0016, .0014]], 'chest', k=.007, side=np.cross(dr, dn))
-mn.coats = [Coat(lambda P, N: np.tile(V(0, -1, -.15), (len(P), 1)), lambda P: (.050, .0058), height=.0009, cover=2.8, fray=1.0, seed=8)]
+    mn.tube([[*p0, w * .34, w * .28], [*p1, w * .92, w * .58], [*p2, w * 1.0, w * .6], [*p3, .0016, .0014]], 'chest', k=.007, side=np.cross(dr, dn))
+mflow = lambda P, N: np.tile(V(0, -1, -.22), (len(P), 1)) + .35 * np.stack([noise(P, 7, i + 3) for i in range(3)], 1)
+mhair = Hair(mflow, lambda P: np.full(len(P), 1.5), w=(.0026, .0056, .0140), r=(16, 13, 8), depth=(.0006, .0007, .0009), seed=9); mn.detail = lambda P, N: mhair.relief(P, N) + .0020
+def mtuft(P): N = mn.normal(P); fr_ = sst(-.2, .7, N[:, 2]) ; return (.07 + 1.1 * fr_) * sst(1.40, 1.30, P[:, 1]) * sst(.0, .10, P[:, 2] - .47 + .42 * (P[:, 1] - 1.0)), 1.0 + .35 * fr_, .12 + .20 * fr_
+mn.coats = [Coat(mflow, lambda P: (.062, .0095), height=.0010, cover=2.4, fray=1.0, seed=8), Coat(mflow, lambda P: (.068, .0100), height=0., cover=1.2, seed=9, tufts=240, tuft=mtuft)]
 mn.paint = three(lambda c, K: (ctx(c) if K == 'red' else None, coat_paint(c, K, True))[1] * (.80 + .28 * c.s)[:, None], lambda c: .15 + .85 * sst(-.02, .17, c.z - .53 + .42 * (c.y - 1.0) + .03 * noise(c.P, 30)))
 class Deer(Creature):
-    def _write(s, out, G, alb, nx, ny, ao, ve, gl, hiT, AW, AH, q):
-        cov = np.zeros((AH, AW), bool)
-        parts_ = [g for g in G]; sk_i = [k for k in range(len(G)) if parts[k] is mn][0]; m, L = G[sk_i]; P, N, U, W, I = L[0]
+    def _hide(s, P, N, U, W, I):
         A = Nk[cKDTree(Nk[:, :3]).query(P)[1], :3].astype(F); dv = P - A; rr = np.linalg.norm(dv, axis=1); dv = dv / np.maximum(rr, 1e-6)[:, None]; rs = np.full(len(P), .30, F); done = np.zeros(len(P), bool)          # out from the middle of the neck to its skin
         for q_ in np.arange(.02, .30, .0015): o_ = (b.sdf(A + dv * q_) > 0) & ~done; rs[o_] = q_; done |= o_
-        hh = rr - rs; P = P - dv * (.008 * sst(.009, .002, hh))[:, None]; sp = A + dv * rs[:, None]; base = A + dv * np.minimum(rs - .011, rr)[:, None]; W = body_w(sp, [x[0] for x in s.bones]); G[sk_i] = (m, [(base.astype(F), N, U, W, I)]); s._mane = (P - base).astype(F)
-        for k, a in LAY.items(): fill = a; j_ = LAYFILL(AH, AW); a[...] = a[j_[0], j_[1]]
+        hh = rr - rs; P = P - dv * (.008 * sst(.009, .002, hh))[:, None]; sp = A + dv * rs[:, None]; base = A + dv * np.minimum(rs - .011, rr)[:, None]; W = body_w(sp, [x[0] for x in s.bones]); return (base.astype(F), N, U, W, I), (P - base).astype(F)
+    def _write(s, out, G, alb, nx, ny, ao, ve, gl, hiT, AW, AH, q):
+        sk_i = [k for k in range(len(G)) if parts[k] is mn][0]; m, L = G[sk_i]; new, Ds = [], []
+        for P, N, U, W, I in L: r_ = s._hide(P, N, U, W, I); new.append(r_[0]); Ds.append(r_[1])
+        G[sk_i] = (m, new); s._mane = np.concatenate(Ds)
+        for k, a in LAY.items(): j_ = LAYFILL(AH, AW); a[...] = a[j_[0], j_[1]]
         s._out = {}
-        r = Image.fromarray
         super()._write(out, G, LAY['red'], nx, ny, ao, ve, gl, hiT, AW, AH, q)
         txt = open(out).read(); d_ = json.loads(txt.partition('export default ')[2].strip().rstrip(';')); wp = lambda a, ql, mode, half=False: (lambda im, bf: (im.resize((im.width // 2, im.height // 2), Image.LANCZOS) if half else im).save(bf, 'WEBP', quality=ql, method=6) or 'data:image/webp;base64,' + base64.b64encode(bf.getvalue()).decode())(Image.fromarray(np.clip(a * 255 + .5, 0, 255).astype(np.uint8), mode), io.BytesIO())
         meta = d_['meta']; meta.update(key='deer', region='common', name='Deer body', coats=COATS, glow=False)
@@ -219,4 +249,4 @@ def body_w(P, names):
     hd2 = np.maximum(hd_(P), sst(1.40, 1.44, P[:, 1])); hd2 = hd2[:, None]; r = r[:, None]; nw = nw * (1 - hd2) + np.array([0, 0, 0, 1.]) * hd2; W[:, ch] = W[:, ch] * (1 - r) + nw * tot[:, None] * r; return W / np.maximum(W.sum(1, keepdims=True), 1e-9)
 b.wmat = body_w
 parts = [b, e, n, f, mn]
-if __name__ == '__main__': Deer('deer', 'common', 'Deer body', BONES, atlas=2048, vein=8).add(*parts).bake(OUT, preview=PRE, q=(70, 48, 60, 55))
+if __name__ == '__main__': Deer('deer', 'common', 'Deer body', BONES, atlas=2048, vein=8).add(*parts).bake(OUT, preview=PRE, q=(56, 30, 50, 45))
