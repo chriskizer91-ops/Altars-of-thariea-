@@ -18,6 +18,7 @@
 // lesser altars (sites.js "lesser"), with its distances at one third, as Home Isle's eight camp altars are Eleven Altars'
 // spots moved onto the one-third land (the coordinator's call, Dec 12, from Christopher's words above): CAMP below.
 // Altars: everything here is new for Mirrormere; the numbers it starts from are Eleven Altars'.
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 const { hypot, atan2, abs, max, min } = Math;
 const K = 1 / 3;
 
@@ -117,6 +118,7 @@ export function campSpots(W, P, WL) {
   const pool = land.filter(p => keepOff.every(q => d(p, q) > C.keep));
   // Eleven Altars' spread: farthest-point picks, the first given
   const out = near ? [near] : [];
+  campPins('mirrormere', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const I = P.island;

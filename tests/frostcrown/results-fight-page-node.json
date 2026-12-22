@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:32:19.157Z",
+ "when": "2026-12-22T00:51:36.315Z",
  "pass": 37,
  "of": 37,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 29
+    "ms": 15
    }
   },
   {
@@ -48,19 +48,19 @@
     "iris": [
      {
       "closed": true,
-      "at": 502.199222
+      "at": 333.329764
      },
      {
       "closed": false,
-      "at": 538.390968
+      "at": 355.079659
      },
      {
       "closed": true,
-      "at": 672.147945
+      "at": 470.65615
      },
      {
       "closed": false,
-      "at": 677.185849
+      "at": 476.41466
      }
     ]
    }
@@ -105,7 +105,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 997,
+    "frames": 998,
     "taps": 7
    }
   },
@@ -178,8 +178,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlFrost",
-       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -204,8 +202,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlFrost",
-       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -230,8 +226,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlFrost",
-       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -256,8 +250,6 @@
      {
       "kind": "snarls",
       "keys": [
-       "snarlFrost",
-       "snarlFrost",
        "snarlFrost"
       ],
       "at": [
@@ -372,13 +364,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.53,
+      "gauge": 0.66,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.62,
+      "gauge": 0.76,
       "down": false
      }
     ],

@@ -22,6 +22,7 @@
 // Not built: the ten-sided tower (the lore puts it "near", at about (3525, 1588) on Eleven Altars' map: 3.75 km west of
 // the mesas' middle, far outside this land) and the arch of stone (no model in Eleven Altars or this repo: a gap).
 // Coordinates: x east, z south, metres.
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 const { hypot, atan2, abs, max, min, sin, cos, PI } = Math;
 const K = 1 / 3;
 
@@ -57,7 +58,7 @@ export function placeSpots(W) {
       // set back from the lip so the row of stones stands on level ground; facing out over the drop
       const c = { x: x - sin(dr.a) * STONES.back * 0.3, z: z - cos(dr.a) * STONES.back * 0.3, yaw: dr.a, drop: dr.drop, fromTemple: r };
       if (slope(W, c.x, c.z, 3) > STONES.flat) continue;
-      if (!best || r < best.fromTemple - 1) best = c;
+      c.off = fromMap('mesas', 'The singing stones', c); if (!best || c.off < best.off) best = c;      // (Dec 21: the rim nearest the map's own spot)
     }
     P.stones = best; }
   // the slot canyon's mouth: on a canyon floor, the cliff rising tallest close by; the nearest such to the start
@@ -73,7 +74,7 @@ export function placeSpots(W) {
       const c = { x, z, y: h0, yaw: up.a, rise: up.rise, fromStart: d2({ x, z }, P.landing) };
       if (P.stones && d2(c, P.stones) < 80) continue;
       if ((W.dwellingsAt || []).some(d => d2(c, d) < 45)) continue;      // (clear of the cliff dwellings in the walls)
-      if (!best || c.fromStart < best.fromStart) best = c;
+      c.off = fromMap('mesas', 'The slot canyon', c); if (!best || c.off < best.off) best = c;
     }
     P.slot = best ? { ...best, len: SLOT.len } : null; }
   // the dry falls: a sheer lip on a mesa top, away from the stones and the slot; the wash runs back from it
@@ -86,7 +87,7 @@ export function placeSpots(W) {
       // the wash runs back from the lip over level ground
       let ok = true; for (let r = 6; r <= FALLS.len; r += 6) { const px = x - sin(dr.a) * r, pz = z - cos(dr.a) * r; if (abs(W.h(px, pz) - c.y) > 6 || W.wallDist(px, pz) < 60) { ok = false; break; } }
       if (!ok) continue;
-      if (!best || c.fromStart < best.fromStart) best = c;
+      c.off = fromMap('mesas', 'The dry falls', c); if (!best || c.off < best.off) best = c;
     }
     if (best) { // the foot of the falls: straight out from the lip, where the cliff eases onto the floor below
       let fx = best.x, fz = best.z; for (let r = 2; r < 160; r += 2) { const px = best.x + sin(best.yaw) * r, pz = best.z + cos(best.yaw) * r; fx = px; fz = pz; if (W.h(px, pz) < best.y - best.drop * 0.95 && slope(W, px, pz, 3) < 0.25) break; }
@@ -153,6 +154,7 @@ export function campSpots(W, P) {
   const firstList = pool.filter(p => d2(p, P.landing) > C.first.landing);
   const near = firstList.reduce((a, b) => (!a || d2(b, P.landing) < d2(a, P.landing) ? b : a), null);
   const out = near ? [near] : [];
+  campPins('mesas', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d2(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const A = P.altar;

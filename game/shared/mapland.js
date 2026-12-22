@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { FarLand } from 'ea/edges/farland.js';
 import { WL, U } from 'ea/world.js';
 import { noise, fbm, smooth } from 'ea/noise.js';
+import { makeRegion } from 'ea/edges/region.js';
 
 // the map's own ground colours (Tidemark's "paints", by kind 0 to 12), and its sea, shallow and deep
 export const PAINT = ['#1f6f86', '#6f8f7e', '#6f8f7e', '#2c523d', '#61813f', '#9bad49', '#e4b45d', '#667742', '#e9cc8e', '#e99a47', '#b65632', '#93887f', '#f4f5fa'];
@@ -41,10 +42,11 @@ export const mapWorld = (Base) => class extends Base {
     return s;
   }
   mapH(x, z) { return this.fH ? this.fineAt(this.fH, x, z, true) : super.mapH(x, z); }
-  wlAt(x, z) { return this.fW ? this.fineAt(this.fW, x, z, false) : super.wlAt(x, z); }
+  // (D.oneLevel: a land with no water of its own; the map's sea lies far below it, and shows where its frame reaches the coast)
+  wlAt(x, z) { return this.fW ? this.fineAt(this.fW, x, z, false) : this.D.oneLevel !== undefined ? this.D.oneLevel : super.wlAt(x, z); }
   // is it under the map's water here (the map's ground against the map's water level, over the water's own cells)
   wetAt(x, z) {
-    const d = this.wlAt(x, z) - this.mapH(x, z); if (d <= 0) return false; if (!this.fW) return this.D.dryLand ? false : true;
+    const d = this.wlAt(x, z) - this.mapH(x, z); if (d <= 0) return false; if (!this.fW) return true;
     const F = this.D.fine, n = this.fn, i = Math.min(n - 1, Math.max(0, Math.round((x - F.x0) / F.step))), j = Math.min(n - 1, Math.max(0, Math.round((z - F.z0) / F.step)));
     for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const p = i + a, q = j + b; if (p >= 0 && q >= 0 && p < n && q < n && !this.fDry(q * n + p)) return true; }
     return false;
@@ -102,9 +104,19 @@ export const mapWorld = (Base) => class extends Base {
     const T = (d, cs) => { const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; if (cs) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
     return [T(C, true), T(M, false)];
   }
+  // the land round the frame (Eleven Altars' region edge does this too), at one third: its square seam 24 m (8 m here)
+  // inside the frame, no sinking of this land's own ground, so the map's shape runs on unbroken
+  async layFar(FARLAND, quality) {
+    const k = this.D.scale.k, H = this.HALF - 24 * k, reg = this.farReg = makeRegion({ id: 'map-frame', dist: (x, z) => Math.max(Math.abs(x), Math.abs(z)) / H, center: [0, 0] });
+    this.far = new MapFarLand({ scene: this.scene, region: reg, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * k });
+    await this.far.build(); this.stats.world += this.far.tris;
+  }
+  // the ground anywhere, the far land's past the frame
+  groundAt(x, z) { if (this.far && this.farReg.dist(x, z) > 1.0) return this.far.ground(x, z); return Math.max(this.h(x, z), this.wlAt(x, z) - 0.9); }
   terrainMaterial() { const m = super.terrainMaterial(); if (this.fH) { const [c, k] = this.mapTextures(); U.uMapC.value = c; U.uMapM.value = k; U.uMapOn.value = 1; m.uniforms.uMapC = U.uMapC; m.uniforms.uMapM = U.uMapM; } return m; }
   makeWater() {
     super.makeWater(); if (!this.fH) return;
+    if (this.D.oneLevel !== undefined && this.water) { const L = this.D.oneLevel, w = this.water; w.position.y = L; if (w.material.uniforms.uLevel) w.material.uniforms.uLevel.value = L; if (this.sea) { this.scene.remove(this.sea); this.sea = null; } }
     const col = (h) => new THREE.Color(h).multiplyScalar(0.5);
     for (const m of [this.water, this.sea]) { if (!m || !m.material) continue; const M = m.material, s0 = M.fragmentShader;
       M.uniforms.uShal = { value: col(SEA.shallow) }; M.uniforms.uDeepC = { value: col(SEA.deep) }; const fen = this.place && this.place.water && this.place.water.keep ? 1 : 0;
@@ -114,6 +126,9 @@ export const mapWorld = (Base) => class extends Base {
         .replace('vec3 col=mix(uDeep,sky,uSkyK+(1.-uSkyK)*fr*uFres);', 'vec3 col=mix(mix(uShal,uDeepC,0.75*smoothstep(1.,13.,d)),sky,0.06+0.7*fr);').replace('col=mix(col,uDeep*0.6,uMurk*(1.-fr)*vnoise(p*0.02+3.)) ;', '')
         // the map's thin line of foam where the waves come in
         .replace('col+=(1.-shore)*vec3(0.3,0.35,0.5)*0.15;', 'float fm=0.5+0.5*sin(uTime*0.9-d*9.+vnoise(p*0.12)*6.); col=mix(col,vec3(0.62,0.66,0.7),(1.-smoothstep(0.1,0.55,d))*(0.35+0.5*fm)*(0.4+0.6*vnoise(p*1.3+uTime*0.2)));');
+      // toward the frame's edge the sea turns to the far land's own (makeMesh below), so no line shows where one ends
+      M.uniforms.uHalfF = { value: this.HALF };
+      const end = 'gl_FragColor=vec4(fogIt(col,vW)'; if (M.fragmentShader.includes(end)) M.fragmentShader = M.fragmentShader.replace('void main(){', 'uniform float uHalfF; void main(){').replace(end, 'float fe=smoothstep(uHalfF-120.,uHalfF-8.,max(abs(vW.x),abs(vW.z))); col=mix(col,mix(uDeepC*0.5,uFogColor*1.45,0.06+0.7*fr),fe*smoothstep(0.3,2.,d)); ' + end);
       M.needsUpdate = true; }
   }
 };
@@ -122,10 +137,12 @@ export function beachK(sd, slope, x, z) { return sd < 0 ? 1 : (1 - smooth(4 + 4 
 
 // ---------------------------------------------------------------- the ground's colours
 // T: the land's Coven pictures (grass, forest, rock, dirt, cliff): their brushwork is kept, their colours are the map's
+// o.uniforms, o.decl, o.glsl (after the map's colour: it may change c), o.lit: a land's own things on the ground (the
+// Glass Desert's glass, Frostcrown's crevasses); o.shingle false: its b2.g channel is not shingle
 export function mapTerrain(T, o = {}) {
   return {
-    uniforms: { uTGrass: { value: T.grass }, uTForest: { value: T.forest }, uTRock: { value: T.rock }, uTDirt: { value: T.dirt }, uTCliff: { value: T.cliff || T.rock }, uMapK: { value: o.gain ?? 0.62 }, uShoreT: { value: null } },
-    decl: `uniform sampler2D uTGrass, uTForest, uTRock, uTDirt, uTCliff; uniform float uMapK; float mFace; float mFar; vec3 mN;
+    uniforms: { ...(o.uniforms || {}), uTGrass: { value: T.grass }, uTForest: { value: T.forest }, uTRock: { value: T.rock }, uTDirt: { value: T.dirt }, uTCliff: { value: T.cliff || T.rock }, uMapK: { value: o.gain ?? 0.62 }, uShoreT: { value: null } },
+    decl: (o.decl || '') + `uniform sampler2D uTGrass, uTForest, uTRock, uTDirt, uTCliff; uniform float uMapK; float mFace; float mFar; vec3 mN;
       // a picture's brushwork with its own colour taken out (1 = its average)
       vec3 brush(sampler2D t, vec2 u, float keep){ vec3 a=texture2D(t,u).rgb, m=textureLod(t,vec2(0.5),12.).rgb; vec3 r=a/max(m,vec3(0.004)); float l=dot(a,vec3(0.3,0.5,0.2))/max(0.004,dot(m,vec3(0.3,0.5,0.2))); return mix(vec3(l),r,keep); }
       vec3 brushSide(sampler2D t, vec3 w, vec2 an, float s, float keep){ return brush(t,vec2(w.z,w.y)/s,keep)*an.x+brush(t,vec2(w.x,w.y)/s,keep)*an.y; }`,
@@ -143,9 +160,10 @@ export function mapTerrain(T, o = {}) {
         fc=mix(fc,vec3(0.079,0.106,0.026),smoothstep(20.2,21.1,max(abs(p2.x),abs(p2.y)))*0.75); cg=mix(cg,fc,mm.a); }
       vec3 sd=mc.rgb*mix(vec3(1.),brush(uTDirt,q/4.,0.25),0.45)*(0.88+0.3*big);                 // sand and dust
       cg=mix(cg,sd,clamp(mm.b*1.3,0.,1.));
+      float mt=clamp(mm.r-mm.b,0.,1.); cg=mix(cg,vec3(0.66,0.285,0.115)*(0.8+0.4*big)*mix(vec3(1.),brush(uTDirt,q/5.,0.2),0.5),mt*0.8);      // the level tops of the red rock: pale orange stone and dust
       cg=mix(cg,mc.rgb*(0.86+0.28*vnoise(q*0.4)),mc.a);                                         // snow
       // the beach (b2.r is wet near the water): the map's pale sand
-      float beach=texture2D(uB2,uv).r*smoothstep(0.75,0.93,mN.y); beach=max(b2.g,smoothstep(0.35,0.9,beach))*(1.-smoothstep(wl+2.2,wl+4.,vW.y)); 
+      float beach=texture2D(uB2,uv).r*smoothstep(0.75,0.93,mN.y); beach=max(${o.shingle === false ? '0.' : 'b2.g'},smoothstep(0.35,0.9,beach))*(1.-smoothstep(wl+2.2,wl+4.,vW.y)); 
       cg=mix(cg,vec3(0.81,0.60,0.27)*(0.85+0.35*big)*mix(vec3(1.),brush(uTDirt,q/3.,0.2),0.35),beach*(1.-0.6*mm.a));
       // rock: red sandstone in level beds where the map has mesa and desert, cool granite elsewhere (Tidemark's own beds: 24 m thick there, 8 m here)
       float rk=max(st,b.a*0.85*(1.-mm.b)); float red=clamp(mm.r,0.,1.);
@@ -166,8 +184,8 @@ export function mapTerrain(T, o = {}) {
         cg=mix(cg,rc,rk); }
       cg*=0.8+0.4*big;
       cg=mix(cg,cg*vec3(0.5,0.47,0.42),1.-smoothstep(wl+0.05,wl+0.55,vW.y));                    // wet sand at the water's edge and under it
-      c=cg*uMapK; }`,
-    lit: `if(mFar>0.001){ vec3 nl=normalize(mix(n,mN,mFar*0.8)); vec3 c2=c*(hemi(nl)*2.2+MOON*max(dot(nl,uMoonDir),0.)*1.6); col=mix(col,c2,mFar); }`,
+      c=cg*uMapK; ${o.glsl || ''} }`,
+    lit: `if(mFar>0.001){ vec3 nl=normalize(mix(n,mN,mFar*0.8)); vec3 c2=c*(hemi(nl)*2.2+MOON*max(dot(nl,uMoonDir),0.)*1.6); col=mix(col,c2,mFar); }` + (o.lit || ''),
   };
 }
 

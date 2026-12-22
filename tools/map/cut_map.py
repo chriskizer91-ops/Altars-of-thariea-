@@ -53,6 +53,7 @@ def main(land):
         fine['w'] = b64(np.round(here(lv) / 0.02).astype('<i2')); fine['dry'] = b64(np.packbits(~(w > g)).astype('u1'))
         jj = np.clip(np.round((z - m['x0']) / m['st']).astype(int), 0, fn - 1); ii = np.clip(np.round((x - m['x0']) / m['st']).astype(int), 0, fn - 1)
         C['w'] = [int(round(v * 10)) for v in here(lv[jj][:, ii]).ravel()]
+    if LEVEL[land] is None: D['oneLevel'] = D['yOffset']; C.pop('w', None)      # no water of its own: only the map's sea, far below or at its coast
     D['fine'] = fine
     with open(f + '.new', 'w') as o: o.write((head if 'tools/map/cut_map.py' in head else head + "// Then brought onto Christopher's Tidemark map by tools/map/cut_map.py: its heights, kinds of ground and water.\n") + 'export default ' + json.dumps(D, separators=(',', ':')) + ';\n')
     os.replace(f + '.new', f)

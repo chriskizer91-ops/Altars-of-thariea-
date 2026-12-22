@@ -10,8 +10,27 @@
 // "Noi lands in a fallow field"). Each rule below is a call Christopher can overrule (the report lists them).
 // Coordinates: x east, z south, metres (as the land: harvest_world.js). The map (atlas pixels, x east, y south): Harvest
 // Downs at (1908, 252), Northwood at (1180, 668) (where they come from), the Stormwall at (4312, 1752) (where they go).
+import { MAP_PLACES, campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 import { fieldsOf, fieldK } from 'ea/kits/farm/fields.js';
 
+// (Dec 21) the vale's fields are the Tidemark map's own plots, 42.7 m squares of honey and green (128 m on the map; the same
+// sums as its ground colours, shared/mapland.js mapTerrain): the crops stand and the hedges run on them. Green plots are
+// fallow meadow, honey ones wheat, corn and stubble. The same shape as Eleven Altars' fields.js Fields, read by its farm kit
+const PLOT = 128 / 3, hash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+export class MapFields {
+  at(x, z) {
+    const i = Math.floor(x / PLOT), j = Math.floor(z / PLOT), u = x - (i + 0.5) * PLOT, v = z - (j + 0.5) * PLOT, m = (((i * 31 + j * 17 + i * j * 3) % 23) + 23) % 23, a = m * 0.13659, h = hash(i, j);
+    const eu = PLOT / 2 - Math.abs(u), ev = PLOT / 2 - Math.abs(v), crop = Math.sin(a * 3) < -0.1 ? 'fallow' : h < 0.55 ? 'wheat' : h < 0.8 ? 'corn' : 'stubble';
+    return { id: (i + 500) * 1000 + j + 500, crop, edge: Math.min(eu, ev), side: ev < eu ? 0 : 1, u, v, row: j, col: i, h };
+  }
+  // hedges along some of the plots' sides, in stretches of about `seg` metres, with gaps for gates
+  hedges(keep, seg = 10) {
+    const out = [], n = Math.round(PLOT / seg), S = PLOT / n;
+    for (let j = -20; j < 20; j++) for (let i = -20; i < 20; i++) for (const up of [0, 1]) { if (hash(i * 7 + up * 3, j * 11 + 5) > 0.42) continue;
+      for (let k = 0; k < n; k++) { const t = (k + 0.5) * S, x = i * PLOT + (up ? 0 : t), z = j * PLOT + (up ? t : 0); if (hash(Math.round(x), Math.round(z)) < 0.12) continue; if (keep(x, z)) out.push([x, z, up ? PI / 2 : 0, S]); } }
+    return out;
+  }
+}
 const { hypot, atan2, abs, max, min, sin, cos, PI, sqrt } = Math;
 const K = 1 / 3;
 // the map's own directions (atlas pixels; y south as z here)
@@ -30,7 +49,7 @@ export function findGreat(W) {
     if (W.wallDist(x, z) < G.inside || W.shoreAt(x, z) < G.shore) continue;
     if (W.sites.some(t => hypot(x - t.x, z - t.z) < t.r + G.farm)) continue;
     let s = W.h(x, z); for (let a = 0; a < 6.28; a += 0.785) s += W.h(x + cos(a) * G.ring, z + sin(a) * G.ring);
-    s /= 9; if (!best || s > best.h) best = { x, z, h: s };
+    s /= 9; const o = fromMap('harvest', "The great altar at the chalk horse's eye", { x, z }); if (o < 12 && (!best || s > best.h)) best = { x, z, h: s };      // (Dec 21: the top at the map's own spot)
   }
   return best;
 }
@@ -89,7 +108,7 @@ export function horseMask(horse, n = 512) {
 // On the upper third of the vale's heights, near flat (under 1 in 5), out of the wind, off the horse and the farms, 45 m
 // apart; the three highest. Each a long low mound (full size: 9 m round, 2.4 m high), its doorway of stones turned down the
 // hill (the doorway is Eleven Altars' own "Dolmen slab", harvest_marks.js).
-export const BARROWS = { n: 3, scan: 6, inside: 65, slope: 0.2, horse: 20, great: 35, farm: 40, gap: 45, r: 9, h: 2.4, upper: 0.66 };
+export const BARROWS = { n: 3, scan: 6, inside: 65, slope: 0.2, horse: 10, great: 35, farm: 20, gap: 40, r: 9, h: 2.4, upper: 0.66 };
 export function findBarrows(W, great, horse) {
   const B = BARROWS, H = W.HALF, land = [];
   for (let z = -H + B.scan / 2; z < H; z += B.scan) for (let x = -H + B.scan / 2; x < H; x += B.scan) {
@@ -98,7 +117,7 @@ export function findBarrows(W, great, horse) {
   }
   const hs = land.map(p => p.h).sort((a, b) => a - b), cut = hs[Math.floor(hs.length * B.upper)];
   const ok = land.filter(p => p.h >= cut && W.slopeAt(p.x, p.z) < B.slope && d2(p, great) > B.great && !(horse && horse.dist(p.x, p.z) < B.horse) && !W.sites.some(t => hypot(p.x - t.x, p.z - t.z) < t.r + B.farm))
-    .sort((a, b) => b.h - a.h);
+    .map(p => ({ ...p, o: fromMap('harvest', 'The three barrows', p) })).sort((a, b) => a.o - b.o);      // (Dec 21: nearest the map's own spots first)
   const out = [];
   for (const p of ok) { if (out.length >= B.n) break; if (out.every(q => d2(p, q) > B.gap)) out.push(p); }
   const M = W.middle;
@@ -112,34 +131,32 @@ export function findMare(W, great) {
   const H = W.HALF; let best = null;
   for (let z = -H + 4; z < H; z += 8) for (let x = -H + 4; x < H; x += 8) {
     if (W.wallDist(x, z) < 70 || hypot(x - great.x, z - great.z) < 120 || W.sites.some(t => hypot(x - t.x, z - t.z) < t.r + 30)) continue;
-    const h = W.h(x, z); if (!best || h > best.h) best = { x, z, h };
+    const h = W.h(x, z), s = h - 0.2 * fromMap('harvest', 'The chalk mare', { x, z }); if (!best || s > best.s) best = { x, z, h, s };      // (Dec 21: by the map's own spot)
   }
   return best;
 }
 
-// ---------------------------------------------------------------- the river ford: where they leave for the Stormwall
-// The river runs round the vale inside its border (the wall). The ford is where the river is crossed toward the Stormwall:
-// of the river's points, the one whose direction from the vale's middle is nearest the map's direction to the Stormwall.
-// Across it (along the way out from the vale) the bed is raised to knee depth (harvest_marks.js: 0.45 m of water over
-// 5 m wide), with stepping stones. Before the great altar is lit, the current and the wind hold her back there as anywhere
-// on the river; once lit, the way out is here (harvest_growth.js wayOut).
-export const FORD = { wide: 5, depth: 0.45, scan: 3 };
+// ---------------------------------------------------------------- the ford: where they leave for the Stormwall
+// (Dec 21) The Tidemark map has no river round the vale: Harvest Downs is open farmland that runs on to woods, downs and the
+// north coast. It keeps "the ford" as a place, on the hillside toward the Stormwall, so that is what stands here: a spring
+// pool on the slope, 14 m long and 7 m across, knee deep, with stepping stones, at the map's own spot (harvest_world.js
+// digs it). The way out to the Stormwall lies across it once the great altar is lit (harvest_growth.js wayOut).
+export const FORD = { wide: 5, depth: 0.45, a: 8, b: 3.6, bank: 0.35 };
 export function findFord(W, to = 'stormwall') {
-  const H = W.HALF, M = W.middle, want = bearing(to); let best = null;
-  for (let z = -H + 2; z < H; z += FORD.scan) for (let x = -H + 2; x < H; x += FORD.scan) {
-    if (W.shoreAt(x, z) > -1.5 || !W.shapeAt(x, z).water) continue;
-    let da = abs(((atan2(x - M.x, z - M.z) - want) % (2 * PI) + 3 * PI) % (2 * PI) - PI);
-    if (!best || da < best.da - 1e-6 || (abs(da - best.da) < 1e-6 && W.shoreAt(x, z) > W.shoreAt(best.x, best.z))) best = { x, z, da };
+  const [px, pz] = MAP_PLACES.harvest['The ford'][0], M = W.middle, want = bearing(to); let best = null;
+  for (let z = pz - 18; z <= pz + 18; z += 2) for (let x = px - 18; x <= px + 18; x += 2) {
+    if (W.wallDist(x, z) < 14) continue; const s = W.slopeAt(x, z) * 60 + hypot(x - px, z - pz); if (!best || s < best.s) best = { x, z, s };
   }
   if (!best) return null;
   // across: the way the border lies (wallDist falls outward)
   const e = 3, gx = W.wallDist(best.x - e, best.z) - W.wallDist(best.x + e, best.z), gz = W.wallDist(best.x, best.z - e) - W.wallDist(best.x, best.z + e), l = hypot(gx, gz) || 1;
-  const out = { x: gx / l, z: gz / l };
-  // the two banks: walk inward and outward until dry ground
-  const walk = (k) => { let x = best.x, z = best.z; for (let i = 0; i < 80; i++) { x += out.x * k; z += out.z * k; if (W.shoreAt(x, z) > 1.5) break; } return { x, z }; };
-  const a = walk(-1), b = walk(1);
-  return { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2, yaw: atan2(out.x, out.z), out, inner: a, outer: b, span: d2(a, b), bearing: atan2(best.x - M.x, best.z - M.z), want };
+  const out = { x: gx / l, z: gz / l }, at = (k) => ({ x: best.x + out.x * k, z: best.z + out.z * k }), a = at(-FORD.b - 2), b = at(FORD.b + 2);
+  // the water stands level with the lowest of its banks, so nothing runs over
+  let lo = 1e9, sum = 0; for (let q = 0; q < 6.28; q += 0.392) { const u = cos(q) * FORD.a, v = sin(q) * FORD.b, h = W.h(best.x + out.z * u + out.x * v, best.z - out.x * u + out.z * v); lo = min(lo, h); sum += h / 16.03; }
+  return { x: best.x, z: best.z, yaw: atan2(out.x, out.z), out, inner: a, outer: b, span: d2(a, b), wl: (lo + sum) / 2 - 0.1, bearing: atan2(best.x - M.x, best.z - M.z), want };
 }
+// how far out of the pool's middle (1 at its edge)
+export const fordT = (F, x, z) => { const dx = x - F.x, dz = z - F.z; return hypot((dx * F.out.z - dz * F.out.x) / FORD.a, (dx * F.out.x + dz * F.out.z) / FORD.b); };
 
 // ---------------------------------------------------------------- the uncut field
 // "Every scarecrow turned to face the same hill, where the last sheaf was never cut" (2-chapters.md). The uncut field is a
@@ -147,7 +164,7 @@ export function findFord(W, to = 'stormwall') {
 // wheat fields of 2000 m2 or more (counted on a 5 m grid where the ground is wholly field), the one with the most wheat for
 // its distance from the great altar (area / (1 + metres / 100)). Its middle: the field's own point nearest its centre.
 // Here the Reaper's Scythe lies (the catalog: "Harvest Downs: the uncut field"), and here the Gleaner stands (step 4).
-export const UNCUT = { scan: 5, k: 0.6, area: 2000, inside: 60 };
+export const UNCUT = { scan: 5, k: 0.6, area: 1200, inside: 60 };
 export function findUncut(W, great) {
   const F = fieldsOf(W), H = W.HALF, by = new Map();
   for (let z = -H + 2.5; z < H; z += UNCUT.scan) for (let x = -H + 2.5; x < H; x += UNCUT.scan) {
@@ -159,7 +176,7 @@ export function findUncut(W, great) {
   }
   let best = null;
   for (const o of by.values()) { const area = o.n * UNCUT.scan * UNCUT.scan; if (area < UNCUT.area) continue;
-    const c = { x: o.sx / o.n, z: o.sz / o.n }, s = area / (1 + d2(c, great) / 100);
+    const c = { x: o.sx / o.n, z: o.sz / o.n }, s = area / (1 + d2(c, great) / 100) / (1 + fromMap('harvest', 'The uncut field', c) / 60);
     if (!best || s > best.s) best = { ...o, area, c, s }; }
   if (!best) return null;
   const mid = best.pts.reduce((a, p) => (d2(p, best.c) < d2(a, best.c) ? p : a), best.pts[0]);
@@ -210,6 +227,7 @@ export function campSpots(W, P) {
   const pool = land.filter(p => keepOff.every(q => d2(p, q) > (q.r || 0) + C.keep));
   const near = pool.filter(p => d2(p, P.start) > C.first).reduce((a, b) => (!a || d2(b, P.start) < d2(a, P.start) ? b : a), null);
   const out = near ? [near] : [];
+  campPins('harvest', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d2(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const G = P.great;

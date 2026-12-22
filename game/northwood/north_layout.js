@@ -24,6 +24,7 @@
 //   - the camp altars: Eleven Altars' own spreading for lesser altars (its Mirrormere sites.js "lesser"), at one third, on
 //     flat, dry, clear ground only, fewer where there is no room (Mirrormere's CAMP rule, unchanged but for this land's places)
 // Coordinates: x east, z south, metres (as the land: north_world.js).
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 import { clearing } from 'ea/regions/places/northwood.js';
 
 const { hypot, atan2, abs, max, min, sin, cos, PI } = Math;
@@ -70,11 +71,11 @@ export function placeSpots(W, start) {
   const H = W.HALF, C = PLACES, P = { start: { x: start.x, z: start.z } }, mid = W.middle;
   const scan = (fn) => { for (let z = -H; z < H; z += C.scan) for (let x = -H; x < H; x += C.scan) fn(x, z); };
   // the hunting lodge
-  { let b = null; scan((x, z) => { if (hypot(x - mid.x, z - mid.z) > C.lodge.r) return; const r = rough(W, x, z, C.lodge.flat); if (!b || r < b.rough) b = { x, z, rough: r }; });
+  { let b = null; scan((x, z) => { if (hypot(x - mid.x, z - mid.z) > C.lodge.r) return; const r = rough(W, x, z, C.lodge.flat), o = r * 6 + fromMap('northwood', 'The hunting lodge', { x, z }); if (!b || o < b.o) b = { x, z, rough: r, o }; });      // (Dec 21: near the map's own spot, on the levellest ground there)
     P.lodge = b; }
   // the logging town (and its sawmill)
   { let L = []; scan((x, z) => { const wd = W.wallDist(x, z); if (wd < INSIDE || wd > INSIDE + 60 || z < mid.z + W.deep * C.town.south) return; L.push({ x, z, rough: rough(W, x, z, C.town.flat) }); });
-    const lo = min(...L.map(p => p.rough)); const t = L.filter(p => p.rough <= lo + C.town.tie).reduce((a, p) => (!a || p.z > a.z ? p : a), null);
+    const t = L.map(p => ({ ...p, o: p.rough * 6 + fromMap('northwood', 'The logging town', p) })).reduce((a, p) => (!a || p.o < a.o ? p : a), null);      // (Dec 21: as the lodge)
     // the street runs across the slope (Eleven Altars' ruinScatter: from the map's own shape)
     const e = 30, gx = W.mapH(t.x + e, t.z) - W.mapH(t.x - e, t.z), gz = W.mapH(t.x, t.z + e) - W.mapH(t.x, t.z - e);
     t.street = atan2(-gx, gz) || 0; P.town = t;
@@ -84,8 +85,8 @@ export function placeSpots(W, start) {
   { let b = null; scan((x, z) => {
       if (W.wallDist(x, z) < C.great.inside) return;
       const p = { x, z }; if (d2(p, P.lodge) < C.great.keep || d2(p, P.town) < C.great.keep || d2(p, P.start) < C.great.keep) return;
-      const r = rough(W, x, z, C.great.flat); if (r > C.great.rough) return;
-      const far = d2(p, P.start); if (!b || far > b.far) b = { x, z, rough: r, far }; });
+      const r = rough(W, x, z, C.great.flat); if (r > C.great.rough * 1.6) return;
+      const far = d2(p, P.start), o = r * 6 + fromMap('northwood', 'The great altar in Eldergrove', p); if (!b || o < b.o) b = { x, z, rough: r, far, o }; });      // (Dec 21: nearest the map's own spot)
     P.great = b; }
   // the great altar faces the way most players come: toward the lodge in the middle (its arch seen as they come)
   P.great.face = atan2(P.lodge.x - P.great.x, P.lodge.z - P.great.z);
@@ -103,7 +104,7 @@ export function placeSpots(W, start) {
       const e = 2, gx = W.h(x + e, z) - W.h(x - e, z), gz = W.h(x, z + e) - W.h(x, z - e), g = hypot(gx, gz); if (g < 1e-3) return;
       const ox = -gx / g, oz = -gz / g, drop = W.h(x, z) - W.h(x + ox * C.falls.run, z + oz * C.falls.run);
       if (drop < C.falls.drop) return;
-      if (!b || drop > b.drop) b = { x, z, drop, out: { x: ox, z: oz } }; });
+      const f = drop - fromMap('northwood', 'The frozen waterfall', p) * 0.05; if (!b || f > b.f) b = { x, z, drop, f, out: { x: ox, z: oz } }; });
     if (b) {
       // the ice stands at the face's foot (where the ground stops falling, walked out along the slope), its back to the face
       let x = b.x, z = b.z; for (let k = 0; k < 30; k++) { const nx = x + b.out.x, nz = z + b.out.z; if (W.h(x, z) - W.h(nx, nz) < 0.25) break; x = nx; z = nz; }
@@ -146,6 +147,7 @@ export function campSpots(W, P) {
   const first = land.filter(p => d2(p, P.start) > C.first.start).reduce((a, b) => (!a || d2(b, P.start) < d2(a, P.start) ? b : a), null);
   const pool = land.filter(p => keepOff.every(q => d2(p, q) > C.keep));
   const out = first ? [first] : [];
+  campPins('northwood', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d2(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const G = P.great;

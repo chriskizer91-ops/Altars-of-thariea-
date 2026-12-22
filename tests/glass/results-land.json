@@ -1,175 +1,175 @@
 {
- "when": "2026-12-21T23:32:30.871Z",
- "pass": 44,
+ "when": "2026-12-22T00:50:36.740Z",
+ "pass": 43,
  "of": 44,
  "spots": {
   "start (where Noi's ship lands)": {
    "x": 199.43,
    "z": 111.86,
-   "h": 26.91,
+   "h": 26.6,
    "slope": 0,
    "wall": 121.25
   },
   "caravan town square": {
    "x": 163.33,
    "z": 133.33,
-   "h": 26.95,
+   "h": 26.39,
    "slope": 0,
    "wall": 96.25
   },
   "great altar (dry oasis)": {
    "x": 40,
    "z": 206.67,
-   "h": 23.52,
+   "h": 22.83,
    "slope": 0,
    "wall": 77.36
   },
   "rite table of the two hourglasses": {
    "x": 46.12,
    "z": 198.38,
-   "h": 23.52,
+   "h": 22.83,
    "slope": 0,
    "wall": 79.03
   },
   "the Old Burn (step 4: the Hourglass is marked on its floor)": {
    "x": -233.33,
    "z": -173.33,
-   "h": 8.82,
-   "slope": 0.04,
+   "h": 14,
+   "slope": 0,
    "wall": 158.06
   },
   "the glass fields": {
    "x": 46.67,
    "z": 506.67,
-   "h": 27.11,
-   "slope": 0.06,
+   "h": 29.07,
+   "slope": 0.04,
    "wall": 131.41
   },
   "the buried caravan": {
    "x": 226.67,
    "z": -403.33,
-   "h": 28.81,
-   "slope": 0.11,
+   "h": 29.02,
+   "slope": 0.03,
    "wall": 80.6
   },
   "glass-camp-1": {
-   "x": 144.67,
-   "z": 60.67,
-   "h": 21.25,
+   "x": 268.67,
+   "z": 140.67,
+   "h": 33.18,
    "slope": 0,
-   "wall": 170.3
+   "wall": 77.7
   },
   "glass-camp-2": {
-   "x": -479.33,
-   "z": -387.33,
-   "h": 15.56,
+   "x": 140.67,
+   "z": 56.67,
+   "h": 19.49,
    "slope": 0,
-   "wall": 60.14
+   "wall": 174.81
   },
   "glass-camp-3": {
-   "x": -439.33,
-   "z": 384.67,
-   "h": 24.31,
-   "slope": 0,
-   "wall": 61.83
-  },
-  "glass-camp-4": {
-   "x": 288.67,
-   "z": -471.33,
-   "h": 26.56,
-   "slope": 0,
-   "wall": 60.18
-  },
-  "glass-camp-5": {
-   "x": 48.67,
-   "z": 576.67,
-   "h": 22.77,
-   "slope": 0,
-   "wall": 61.39
-  },
-  "glass-camp-6": {
-   "x": 604.67,
-   "z": -99.33,
-   "h": 38.11,
+   "x": -491.33,
+   "z": -367.33,
+   "h": 16.35,
    "slope": 0,
    "wall": 61.76
   },
-  "glass-camp-7": {
-   "x": -275.33,
-   "z": -11.33,
-   "h": 29.17,
+  "glass-camp-4": {
+   "x": -427.33,
+   "z": 384.67,
+   "h": 22.08,
    "slope": 0,
-   "wall": 300.7
+   "wall": 70.88
+  },
+  "glass-camp-5": {
+   "x": 264.67,
+   "z": -463.33,
+   "h": 28.37,
+   "slope": 0,
+   "wall": 61.63
+  },
+  "glass-camp-6": {
+   "x": 64.67,
+   "z": 576.67,
+   "h": 20.49,
+   "slope": 0,
+   "wall": 61.21
+  },
+  "glass-camp-7": {
+   "x": 604.67,
+   "z": -103.33,
+   "h": 39.26,
+   "slope": 0,
+   "wall": 61.76
   },
   "glassThorns (fields)": {
    "x": 46.67,
    "z": 506.67,
-   "h": 27.11,
-   "slope": 0.06,
+   "h": 29.07,
+   "slope": 0.04,
    "wall": 131.41
   },
   "anAstrolabe (townSquare)": {
    "x": 163.33,
    "z": 133.33,
-   "h": 26.95,
+   "h": 26.39,
    "slope": 0,
    "wall": 96.25
   },
   "glassFlask (buried)": {
    "x": 224.91,
    "z": -397.6,
-   "h": 28.55,
-   "slope": 0.13,
+   "h": 28.92,
+   "slope": 0.04,
    "wall": 83.82
   },
   "desertFlowers (oasisSide)": {
    "x": 33.47,
    "z": 215.52,
-   "h": 23.52,
+   "h": 22.83,
    "slope": 0,
    "wall": 75.71
   },
   "glassKnife (burnFloor)": {
    "x": -226.21,
    "z": -167.83,
-   "h": 8.85,
-   "slope": 0.05,
+   "h": 15.32,
+   "slope": 0.23,
    "wall": 166.45
   },
   "astrolabeBangle (oasisBack)": {
    "x": 30.98,
    "z": 212.04,
-   "h": 23.52,
+   "h": 22.83,
    "slope": 0,
    "wall": 79.94
   }
  },
  "checks": [
   {
-   "name": "the land builds in node (5282 ms), 939x939 cells, 1466.6666666666665 m across",
+   "name": "the land builds in node (2179 ms), 939x939 cells, 1466.6666666666665 m across",
    "pass": true,
    "got": [
     1466.6666666666665,
-    5282
+    2179
    ],
    "want": "built"
   },
   {
-   "name": "inside the wall the ground runs 6.63 to 103.05 m (no holes, no towers)",
+   "name": "inside the wall the ground runs 7.13 to 103.04 m (no holes, no towers)",
    "pass": true,
    "got": [
-    6.630082763147732,
-    103.04859463084813
+    7.1281357799876695,
+    103.03684458188776
    ],
    "want": "0..120"
   },
   {
-   "name": "start (where Noi's ship lands): inside the sandstorm (121.25 m in), slope 0, ground 26.91 m",
+   "name": "start (where Noi's ship lands): inside the sandstorm (121.25 m in), slope 0, ground 26.6 m",
    "pass": true,
    "got": {
     "x": 199.43,
     "z": 111.86,
-    "h": 26.91,
+    "h": 26.6,
     "slope": 0,
     "wall": 121.25
    },
@@ -179,11 +179,11 @@
    }
   },
   {
-   "name": "  start (where Noi's ship lands) stands on the ground (page's y 26.91 vs ground 26.91)",
+   "name": "  start (where Noi's ship lands) stands on the ground (page's y 26.6 vs ground 26.6)",
    "pass": true,
    "got": [
-    26.91035135408289,
-    26.910350799560547
+    26.59506980764295,
+    26.595069885253906
    ],
    "want": 0.05
   },
@@ -194,12 +194,12 @@
    "want": "~42"
   },
   {
-   "name": "caravan town square: inside the sandstorm (96.25 m in), slope 0, ground 26.95 m",
+   "name": "caravan town square: inside the sandstorm (96.25 m in), slope 0, ground 26.39 m",
    "pass": true,
    "got": {
     "x": 163.33,
     "z": 133.33,
-    "h": 26.95,
+    "h": 26.39,
     "slope": 0,
     "wall": 96.25
    },
@@ -209,12 +209,12 @@
    }
   },
   {
-   "name": "great altar (dry oasis): inside the sandstorm (77.36 m in), slope 0, ground 23.52 m",
+   "name": "great altar (dry oasis): inside the sandstorm (77.36 m in), slope 0, ground 22.83 m",
    "pass": true,
    "got": {
     "x": 40,
     "z": 206.67,
-    "h": 23.52,
+    "h": 22.83,
     "slope": 0,
     "wall": 77.36
    },
@@ -224,21 +224,21 @@
    }
   },
   {
-   "name": "  great altar (dry oasis) stands on the ground (page's y 23.52 vs ground 23.52)",
+   "name": "  great altar (dry oasis) stands on the ground (page's y 22.83 vs ground 22.83)",
    "pass": true,
    "got": [
-    23.517139881739656,
-    23.517139434814453
+    22.831058795360846,
+    22.831058502197266
    ],
    "want": 0.05
   },
   {
-   "name": "rite table of the two hourglasses: inside the sandstorm (79.03 m in), slope 0, ground 23.52 m",
+   "name": "rite table of the two hourglasses: inside the sandstorm (79.03 m in), slope 0, ground 22.83 m",
    "pass": true,
    "got": {
     "x": 46.12,
     "z": 198.38,
-    "h": 23.52,
+    "h": 22.83,
     "slope": 0,
     "wall": 79.03
    },
@@ -248,11 +248,11 @@
    }
   },
   {
-   "name": "  rite table of the two hourglasses stands on the ground (page's y 23.52 vs ground 23.52)",
+   "name": "  rite table of the two hourglasses stands on the ground (page's y 22.83 vs ground 22.83)",
    "pass": true,
    "got": [
-    23.517139434814453,
-    23.517139434814453
+    22.831058502197266,
+    22.831058502197266
    ],
    "want": 0.05
   },
@@ -263,13 +263,13 @@
    "want": 10.31
   },
   {
-   "name": "the Old Burn (step 4: the Hourglass is marked on its floor): inside the sandstorm (158.06 m in), slope 0.04, ground 8.82 m",
+   "name": "the Old Burn (step 4: the Hourglass is marked on its floor): inside the sandstorm (158.06 m in), slope 0, ground 14 m",
    "pass": true,
    "got": {
     "x": -233.33,
     "z": -173.33,
-    "h": 8.82,
-    "slope": 0.04,
+    "h": 14,
+    "slope": 0,
     "wall": 158.06
    },
    "want": {
@@ -278,13 +278,13 @@
    }
   },
   {
-   "name": "the glass fields: inside the sandstorm (131.41 m in), slope 0.06, ground 27.11 m",
+   "name": "the glass fields: inside the sandstorm (131.41 m in), slope 0.04, ground 29.07 m",
    "pass": true,
    "got": {
     "x": 46.67,
     "z": 506.67,
-    "h": 27.11,
-    "slope": 0.06,
+    "h": 29.07,
+    "slope": 0.04,
     "wall": 131.41
    },
    "want": {
@@ -293,13 +293,13 @@
    }
   },
   {
-   "name": "the buried caravan: inside the sandstorm (80.6 m in), slope 0.11, ground 28.81 m",
+   "name": "the buried caravan: inside the sandstorm (80.6 m in), slope 0.03, ground 29.02 m",
    "pass": true,
    "got": {
     "x": 226.67,
     "z": -403.33,
-    "h": 28.81,
-    "slope": 0.11,
+    "h": 29.02,
+    "slope": 0.03,
     "wall": 80.6
    },
    "want": {
@@ -314,14 +314,14 @@
    "want": 7
   },
   {
-   "name": "glass-camp-1: inside the sandstorm (170.3 m in), slope 0, ground 21.25 m",
+   "name": "glass-camp-1: inside the sandstorm (77.7 m in), slope 0, ground 33.18 m",
    "pass": true,
    "got": {
-    "x": 144.67,
-    "z": 60.67,
-    "h": 21.25,
+    "x": 268.67,
+    "z": 140.67,
+    "h": 33.18,
     "slope": 0,
-    "wall": 170.3
+    "wall": 77.7
    },
    "want": {
     "inside": 50,
@@ -329,23 +329,23 @@
    }
   },
   {
-   "name": "  glass-camp-1 stands on the ground (page's y 21.25 vs ground 21.25)",
+   "name": "  glass-camp-1 stands on the ground (page's y 33.18 vs ground 33.18)",
    "pass": true,
    "got": [
-    21.249061672689916,
-    21.249061584472656
+    33.18187134215614,
+    33.18186950683594
    ],
    "want": 0.1
   },
   {
-   "name": "glass-camp-2: inside the sandstorm (60.14 m in), slope 0, ground 15.56 m",
+   "name": "glass-camp-2: inside the sandstorm (174.81 m in), slope 0, ground 19.49 m",
    "pass": true,
    "got": {
-    "x": -479.33,
-    "z": -387.33,
-    "h": 15.56,
+    "x": 140.67,
+    "z": 56.67,
+    "h": 19.49,
     "slope": 0,
-    "wall": 60.14
+    "wall": 174.81
    },
    "want": {
     "inside": 50,
@@ -353,93 +353,21 @@
    }
   },
   {
-   "name": "  glass-camp-2 stands on the ground (page's y 15.56 vs ground 15.56)",
+   "name": "  glass-camp-2 stands on the ground (page's y 19.49 vs ground 19.49)",
    "pass": true,
    "got": [
-    15.561424689132124,
-    15.561424255371094
+    19.489384253896013,
+    19.489383697509766
    ],
    "want": 0.1
   },
   {
-   "name": "glass-camp-3: inside the sandstorm (61.83 m in), slope 0, ground 24.31 m",
+   "name": "glass-camp-3: inside the sandstorm (61.76 m in), slope 0, ground 16.35 m",
    "pass": true,
    "got": {
-    "x": -439.33,
-    "z": 384.67,
-    "h": 24.31,
-    "slope": 0,
-    "wall": 61.83
-   },
-   "want": {
-    "inside": 50,
-    "slope": 0.08
-   }
-  },
-  {
-   "name": "  glass-camp-3 stands on the ground (page's y 24.31 vs ground 24.31)",
-   "pass": true,
-   "got": [
-    24.314219426309556,
-    24.314218521118164
-   ],
-   "want": 0.1
-  },
-  {
-   "name": "glass-camp-4: inside the sandstorm (60.18 m in), slope 0, ground 26.56 m",
-   "pass": true,
-   "got": {
-    "x": 288.67,
-    "z": -471.33,
-    "h": 26.56,
-    "slope": 0,
-    "wall": 60.18
-   },
-   "want": {
-    "inside": 50,
-    "slope": 0.08
-   }
-  },
-  {
-   "name": "  glass-camp-4 stands on the ground (page's y 26.56 vs ground 26.56)",
-   "pass": true,
-   "got": [
-    26.56168705892959,
-    26.561687469482422
-   ],
-   "want": 0.1
-  },
-  {
-   "name": "glass-camp-5: inside the sandstorm (61.39 m in), slope 0, ground 22.77 m",
-   "pass": true,
-   "got": {
-    "x": 48.67,
-    "z": 576.67,
-    "h": 22.77,
-    "slope": 0,
-    "wall": 61.39
-   },
-   "want": {
-    "inside": 50,
-    "slope": 0.08
-   }
-  },
-  {
-   "name": "  glass-camp-5 stands on the ground (page's y 22.77 vs ground 22.77)",
-   "pass": true,
-   "got": [
-    22.772562852276224,
-    22.77256202697754
-   ],
-   "want": 0.1
-  },
-  {
-   "name": "glass-camp-6: inside the sandstorm (61.76 m in), slope 0, ground 38.11 m",
-   "pass": true,
-   "got": {
-    "x": 604.67,
-    "z": -99.33,
-    "h": 38.11,
+    "x": -491.33,
+    "z": -367.33,
+    "h": 16.35,
     "slope": 0,
     "wall": 61.76
    },
@@ -449,23 +377,23 @@
    }
   },
   {
-   "name": "  glass-camp-6 stands on the ground (page's y 38.11 vs ground 38.11)",
+   "name": "  glass-camp-3 stands on the ground (page's y 16.35 vs ground 16.35)",
    "pass": true,
    "got": [
-    38.110096282668906,
-    38.1100959777832
+    16.352721924435002,
+    16.35272216796875
    ],
    "want": 0.1
   },
   {
-   "name": "glass-camp-7: inside the sandstorm (300.7 m in), slope 0, ground 29.17 m",
+   "name": "glass-camp-4: inside the sandstorm (70.88 m in), slope 0, ground 22.08 m",
    "pass": true,
    "got": {
-    "x": -275.33,
-    "z": -11.33,
-    "h": 29.17,
+    "x": -427.33,
+    "z": 384.67,
+    "h": 22.08,
     "slope": 0,
-    "wall": 300.7
+    "wall": 70.88
    },
    "want": {
     "inside": 50,
@@ -473,24 +401,96 @@
    }
   },
   {
-   "name": "  glass-camp-7 stands on the ground (page's y 29.17 vs ground 29.17)",
+   "name": "  glass-camp-4 stands on the ground (page's y 22.08 vs ground 22.08)",
    "pass": true,
    "got": [
-    29.172542008827147,
-    29.172542572021484
+    22.07615492795517,
+    22.076154708862305
    ],
    "want": 0.1
   },
   {
-   "name": "the first camp altar is 74.97 m from the landing (a short walk, as Home Isle)",
+   "name": "glass-camp-5: inside the sandstorm (61.63 m in), slope 0, ground 28.37 m",
    "pass": true,
-   "got": 74.96677409595405,
+   "got": {
+    "x": 264.67,
+    "z": -463.33,
+    "h": 28.37,
+    "slope": 0,
+    "wall": 61.63
+   },
+   "want": {
+    "inside": 50,
+    "slope": 0.08
+   }
+  },
+  {
+   "name": "  glass-camp-5 stands on the ground (page's y 28.37 vs ground 28.37)",
+   "pass": true,
+   "got": [
+    28.36619636681454,
+    28.366195678710938
+   ],
+   "want": 0.1
+  },
+  {
+   "name": "glass-camp-6: inside the sandstorm (61.21 m in), slope 0, ground 20.49 m",
+   "pass": true,
+   "got": {
+    "x": 64.67,
+    "z": 576.67,
+    "h": 20.49,
+    "slope": 0,
+    "wall": 61.21
+   },
+   "want": {
+    "inside": 50,
+    "slope": 0.08
+   }
+  },
+  {
+   "name": "  glass-camp-6 stands on the ground (page's y 20.49 vs ground 20.49)",
+   "pass": true,
+   "got": [
+    20.492333555678673,
+    20.492334365844727
+   ],
+   "want": 0.1
+  },
+  {
+   "name": "glass-camp-7: inside the sandstorm (61.76 m in), slope 0, ground 39.26 m",
+   "pass": true,
+   "got": {
+    "x": 604.67,
+    "z": -103.33,
+    "h": 39.26,
+    "slope": 0,
+    "wall": 61.76
+   },
+   "want": {
+    "inside": 50,
+    "slope": 0.08
+   }
+  },
+  {
+   "name": "  glass-camp-7 stands on the ground (page's y 39.26 vs ground 39.26)",
+   "pass": true,
+   "got": [
+    39.26232569864761,
+    39.262325286865234
+   ],
+   "want": 0.1
+  },
+  {
+   "name": "the first camp altar is 74.99 m from the landing (a short walk, as Home Isle)",
+   "pass": true,
+   "got": 74.98968657536265,
    "want": "30..120"
   },
   {
-   "name": "no two altars closer than 179.64 m",
+   "name": "no two altars closer than 153.1 m",
    "pass": true,
-   "got": 179.64432764647913,
+   "got": 153.1012736720371,
    "want": "> 60"
   },
   {
@@ -500,13 +500,13 @@
    "want": "a camp"
   },
   {
-   "name": "glassThorns (fields): inside the sandstorm (131.41 m in), slope 0.06, ground 27.11 m",
+   "name": "glassThorns (fields): inside the sandstorm (131.41 m in), slope 0.04, ground 29.07 m",
    "pass": true,
    "got": {
     "x": 46.67,
     "z": 506.67,
-    "h": 27.11,
-    "slope": 0.06,
+    "h": 29.07,
+    "slope": 0.04,
     "wall": 131.41
    },
    "want": {
@@ -515,12 +515,12 @@
    }
   },
   {
-   "name": "anAstrolabe (townSquare): inside the sandstorm (96.25 m in), slope 0, ground 26.95 m",
+   "name": "anAstrolabe (townSquare): inside the sandstorm (96.25 m in), slope 0, ground 26.39 m",
    "pass": true,
    "got": {
     "x": 163.33,
     "z": 133.33,
-    "h": 26.95,
+    "h": 26.39,
     "slope": 0,
     "wall": 96.25
    },
@@ -530,13 +530,13 @@
    }
   },
   {
-   "name": "glassFlask (buried): inside the sandstorm (83.82 m in), slope 0.13, ground 28.55 m",
+   "name": "glassFlask (buried): inside the sandstorm (83.82 m in), slope 0.04, ground 28.92 m",
    "pass": true,
    "got": {
     "x": 224.91,
     "z": -397.6,
-    "h": 28.55,
-    "slope": 0.13,
+    "h": 28.92,
+    "slope": 0.04,
     "wall": 83.82
    },
    "want": {
@@ -545,12 +545,12 @@
    }
   },
   {
-   "name": "desertFlowers (oasisSide): inside the sandstorm (75.71 m in), slope 0, ground 23.52 m",
+   "name": "desertFlowers (oasisSide): inside the sandstorm (75.71 m in), slope 0, ground 22.83 m",
    "pass": true,
    "got": {
     "x": 33.47,
     "z": 215.52,
-    "h": 23.52,
+    "h": 22.83,
     "slope": 0,
     "wall": 75.71
    },
@@ -560,13 +560,13 @@
    }
   },
   {
-   "name": "glassKnife (burnFloor): inside the sandstorm (166.45 m in), slope 0.05, ground 8.85 m",
+   "name": "glassKnife (burnFloor): inside the sandstorm (166.45 m in), slope 0.23, ground 15.32 m",
    "pass": true,
    "got": {
     "x": -226.21,
     "z": -167.83,
-    "h": 8.85,
-    "slope": 0.05,
+    "h": 15.32,
+    "slope": 0.23,
     "wall": 166.45
    },
    "want": {
@@ -575,12 +575,12 @@
    }
   },
   {
-   "name": "astrolabeBangle (oasisBack): inside the sandstorm (79.94 m in), slope 0, ground 23.52 m",
+   "name": "astrolabeBangle (oasisBack): inside the sandstorm (79.94 m in), slope 0, ground 22.83 m",
    "pass": true,
    "got": {
     "x": 30.98,
     "z": 212.04,
-    "h": 23.52,
+    "h": 22.83,
     "slope": 0,
     "wall": 79.94
    },
@@ -592,13 +592,13 @@
   {
    "name": "the 19 candle holders' ring (r 6.1 m) is on flat ground: worst 0 m from the altar's floor",
    "pass": true,
-   "got": 4.469252026240156e-7,
+   "got": 2.9316358052255964e-7,
    "want": "< 0.05"
   },
   {
    "name": "the witches' spots in front of the great altar are flat (0 m)",
    "pass": true,
-   "got": 4.469252026240156e-7,
+   "got": 2.9316358052255964e-7,
    "want": "< 0.05"
   },
   {
@@ -608,9 +608,9 @@
    "want": "< 2000"
   },
   {
-   "name": "  and the way is walkable (steepest 0.42 per metre)",
-   "pass": true,
-   "got": 0.4156107855879817,
+   "name": "  and the way is walkable (steepest 1.1 per metre)",
+   "pass": false,
+   "got": 1.101189370343929,
    "want": "< 0.7"
   },
   {

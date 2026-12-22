@@ -10,12 +10,9 @@
 // The changes for one third are marked "Altars:". Coordinates: x east, z south, metres (Eleven Altars' own: z north).
 import * as THREE from 'three';
 import { RegionWorld } from 'ea/regions/region.js';
-import { WL, U } from 'ea/world.js';
-import { makeRegion } from 'ea/edges/region.js';
+import { WL } from 'ea/world.js';
 import { FARLAND } from './storm_far.js';                       // the Tidemark map's (tools/map/cut_map.py)
-import { mapWorld, MapFarLand } from '../shared/mapland.js';    // the land as the Tidemark map has it
-
-export const FRAME_IN = 24;          // Eleven Altars' region edge: the far land starts 24 m inside the frame (full size)
+import { mapWorld } from '../shared/mapland.js';    // the land as the Tidemark map has it
 
 export class StormWorld extends mapWorld(RegionWorld) {
   // Mirrormere's (mere_world.js coarse), unchanged: a pond cell standing more than 4 m (full size) off the water level is
@@ -39,17 +36,7 @@ export class StormWorld extends mapWorld(RegionWorld) {
     return {};
   }
 
-  // Altars: Eleven Altars' RegionEdge's far land (regions/edge.js), at one third: its square seam (the frame less 24 m,
-  // 8 m here), the map read three times as far out and the right way round, heights a third from the sea
-  async farLand(quality) {
-    const k = this.D.scale.k, H = this.HALF - FRAME_IN * k;
-    const reg = this.farReg = makeRegion({ id: 'stormwall-frame', dist: (x, z) => Math.max(Math.abs(x), Math.abs(z)) / H, center: [0, 0] });
-    this.far = new MapFarLand({ scene: this.scene, region: reg, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * k });
-    await this.far.build();
-    this.stats.world += this.far.tris;
-  }
-  // the ground anywhere, the far land's past the frame (Eleven Altars' edge.js groundAt)
-  groundAt(x, z) { if (this.far && this.farReg.dist(x, z) > 1.0) return this.far.ground(x, z); return Math.max(this.h(x, z), this.wlAt(x, z) - 0.9); }
+  farLand(quality) { return this.layFar(FARLAND, quality); }      // (shared/mapland.js)
 
   // Mirrormere's: which way from a spot shows the most water before the land rises above eye height (72 directions)
   openView(p) {

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:32:24.291Z",
+ "when": "2026-12-22T00:50:38.886Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 36
+    "ms": 17
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1015.542912
+     "at": 558.594359
     },
     {
      "closed": false,
-     "at": 1060.716245
+     "at": 581.925467
     },
     {
      "closed": true,
-     "at": 1219.97503
+     "at": 702.079488
     },
     {
      "closed": false,
-     "at": 1225.905199
+     "at": 707.784659
     }
    ]
   },
@@ -286,7 +286,7 @@
    "what": "encounter: about a third are husks (huskShare 0.35); none once the Hourglass is cut loose",
    "ok": true,
    "got": {
-    "husks": 158,
+    "husks": 123,
     "after": 0
    }
   },
@@ -429,7 +429,7 @@
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.61,
+      "gauge": 0.71,
       "down": false
      }
     ],
@@ -495,9 +495,9 @@
    "what": "gate: it Turned, and Sandglass answered it (cast, or a Turn held)",
    "ok": true,
    "got": {
-    "turns": 3,
-    "sand": 4,
-    "held": 0
+    "turns": 2,
+    "sand": 6,
+    "held": 1
    }
   },
   {
@@ -536,8 +536,8 @@
    "ok": true,
    "got": {
     "result": "won",
-    "turns": 3,
-    "sandglass": 4
+    "turns": 2,
+    "sandglass": 6
    }
   },
   {

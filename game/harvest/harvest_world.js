@@ -4,8 +4,7 @@
 // it (regions/edge.js), at one third:
 //   1. the far land past the downs: the map round Harvest Downs (edges/farland_harvest.js, Eleven Altars' edges/farland.js),
 //      starting at the frame's edge, as its RegionEdge builds it (RegionFarLand: lifted with the region, no rock band)
-//   2. the river's current (its wall kit's 'current' force: in the deep water of the river round the vale it carries you
-//      back to your bank), as its RegionEdge's step does it
+//   2. (Dec 21: the river Eleven Altars cut round the vale is gone, the Tidemark map has none)
 // Eleven Altars has no chapter for Harvest Downs, so the places (the great altar on the highest down, the chalk horse, the
 // barrows, the ford, the uncut field, the start in a fallow field) are found here from the land (harvest_layout.js) when
 // it is built, before anything grows, so the trees, hedges and stones keep off them; then the ground under them is shaped
@@ -13,27 +12,26 @@
 // The changes for one third are marked "Altars:". Coordinates: x east, z south, metres (Eleven Altars' own: z north).
 import * as THREE from 'three';
 import { RegionWorld, WALL } from 'ea/regions/region.js';
-import { U, WL } from 'ea/world.js';
-import { FarLand } from 'ea/edges/farland.js';
-import { makeRegion } from 'ea/edges/region.js';
-import { footPush } from 'ea/edges/wallkit.js';
-import { FARLAND } from 'ea/edges/farland_harvest.js';
+import { U } from 'ea/world.js';
+import { FARLAND } from './harvest_far.js';                       // the Tidemark map's (tools/map/cut_map.py)
+import { mapWorld } from '../shared/mapland.js';    // the land as the Tidemark map has it (Dec 21)
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, keepGrassOff } from 'ea/chapter/mirrormere/places/ground.js';
 import { fbm } from 'ea/noise.js';
-import { findPlaces, campSpots, horseMask, FORD } from './harvest_layout.js';
+import { findPlaces, campSpots, horseMask, FORD, fordT, MapFields } from './harvest_layout.js';
 
 const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-const { hypot, max, min, sin, cos, abs } = Math;
+const { hypot, max, min, sin, cos, abs, atan2 } = Math;
 // the ground under the places (chapterLand): the great altar's level top (r) blending back by `blend`; a barrow's mound
 // (its own r and h, harvest_layout.js BARROWS, a long low dome); the ford's bed at FORD.depth under the water
 // the wind at the wall starts at the river's inner bank (Eleven Altars' river: edgeD 0.9 of the vale's depth, about 25 m in)
 export const HWIND = { start: 26 };
 export const SHAPE = { great: { r: 10, blend: 14 }, barrow: { long: 1.5 }, ford: { blend: 3, banks: 4 } };
 
-export class HarvestWorld extends RegionWorld {
+export class HarvestWorld extends mapWorld(RegionWorld) {
   constructor(scene, Q, data, place) {
     super(scene, Q, data, place);
+    this._fields = new MapFields();      // (kits/farm/fields.js fieldsOf reads it) the map's own plots
     // the places are found once the land's shape is known and before anything grows (region.js build: spawnSpot comes
     // after the ground is carved and painted, and before the trees): the start is where Noi's ship sets down
     place.spawn = (W) => W.findPlaces();
@@ -69,7 +67,6 @@ export class HarvestWorld extends RegionWorld {
     // the chapter's clearing round the places (as Mirrormere's: chapter/land.js clearProps), every kind that stands
     const all = Object.keys(this.kinds || {}).filter(n => !/^(barn|windmill|farmhouse|farmroof|yardwall)$/.test(n));
     this.cleared = clearProps(this, [...this.keep, ...this.camps.spots.map(s => ({ x: s.x, z: s.z, r: 6 }))], all);
-    if (this.sea) { this.scene.remove(this.sea); this.sea = null; }      // (the map's sea lies far off: the far land draws it)
     await progress('Raising the far land', 0.88);
     await this.farLand(quality);
     return P;
@@ -87,12 +84,15 @@ export class HarvestWorld extends RegionWorld {
       b.y = this.h(b.x, b.z);
       return shapeGround(this, U, b.x, b.z, b.r * L + 2, (x, z, h) => { const dx = x - b.x, dz = z - b.z, u = (dx * ax + dz * az) / L, v = dx * sin(b.yaw) + dz * cos(b.yaw), d = hypot(u, v) / b.r;
         if (d >= 1) return h; return h + b.h * (1 - d * d) * (1 + 0.05 * fbm(x * 0.4, z * 0.4, 2)); }); });
-    // the ford: the river's bed raised to knee depth across it, FORD.wide metres wide, eased into the bed either side
-    if (P.ford) { const F = P.ford, S = SHAPE.ford, ux = F.out.x, uz = F.out.z, half = F.span / 2 + S.banks, wl = this.wlAt(F.x, F.z);
-      F.wl = wl; F.bed = wl - FORD.depth;
-      out.ford = shapeGround(this, U, F.x, F.z, half + FORD.wide + S.blend, (x, z, h) => { const dx = x - F.x, dz = z - F.z, t = dx * ux + dz * uz, s = abs(dx * uz - dz * ux);
-        if (abs(t) > half || s > FORD.wide / 2 + S.blend) return h; const k = 1 - sm(FORD.wide / 2, FORD.wide / 2 + S.blend, s);
-        const bed = this.wlAt(x, z) - FORD.depth + 0.08 * fbm(x * 0.7, z * 0.7, 2); return h < bed ? h * (1 - k) + bed * k : h; }); }
+    // (Dec 21) the ford: a spring pool dug into the slope, knee deep, its downhill bank raised just over the water, and its
+    // own small sheet of water (the land's other water is the sea, far below)
+    if (P.ford) { const F = P.ford; F.bed = F.wl - FORD.depth;
+      out.ford = shapeGround(this, U, F.x, F.z, FORD.a * 2.2, (x, z, h) => { const t = fordT(F, x, z); if (t > 2) return h;
+        const rim = F.wl + FORD.bank, bed = F.bed + 0.06 * fbm(x * 0.7, z * 0.7, 2);
+        if (t < 1.25) { const k = sm(0.8, 1.25, t); return bed * (1 - k) + rim * k; } const k = sm(1.25, 2, t); return rim * (1 - k) + h * k; });
+      if (this.water) { const g = new THREE.CircleGeometry(1, 40); g.rotateX(-Math.PI / 2); g.scale(FORD.a * 1.2, 1, FORD.b * 1.2); g.rotateY(atan2(-F.out.x, F.out.z)); g.translate(F.x, 0, F.z);
+        const m = this.water.material.clone(); for (const k of Object.keys(m.uniforms)) m.uniforms[k] = this.water.material.uniforms[k]; m.uniforms.uLevel = { value: F.wl };
+        m.fragmentShader = m.fragmentShader.replace('if(texture2D(uB2,uv).b<0.5) discard;', ''); this.pool = new THREE.Mesh(g, m); this.pool.position.y = F.wl; this.pool.renderOrder = 2; this.scene.add(this.pool); } }
     return out;
   }
 
@@ -109,23 +109,11 @@ export class HarvestWorld extends RegionWorld {
     return { x: gx / l, z: gz / l, s };
   }
 
-  // the river's current (Eleven Altars' wall kit 'current', placed by edgeD as its RegionEdge.step does): a witch on foot in
-  // the river's deep water is carried back toward the vale, at up to 4 m a second. Returns the push (m/s) for the tests.
-  current(p, dt) {
-    const inWater = this.h(p.x, p.z) < this.wlAt(p.x, p.z) - 0.9; if (!inWater) return 0;
-    const fp = footPush({ walls: this.place.walls }, this.edgeD(p.x, p.z), true); if (fp <= 0) return 0;
-    const e = 2, gx = this.wallDist(p.x + e, p.z) - this.wallDist(p.x - e, p.z), gz = this.wallDist(p.x, p.z + e) - this.wallDist(p.x, p.z - e), l = hypot(gx, gz) || 1;
-    p.x += gx / l * fp * dt; p.z += gz / l * fp * dt; return fp;
-  }
+  // the water's level: the pool's at the ford, else the map's sea far below
+  wlAt(x, z) { const F = this.places && this.places.ford; return F && F.bed !== undefined && fordT(F, x, z) < 1.25 ? F.wl : super.wlAt(x, z); }
+  current() { return 0; }      // (Dec 21: no river, so nothing carries a swimmer back; the wind at the border holds everyone in)
 
-  // the far land past the downs: Eleven Altars' FarLand with Harvest Downs' own map cut, as its RegionEdge builds it, at one third
-  async farLand(quality) {
-    const H = this.HALF - 24, k = this.D.scale.k;
-    this.edgeRegion = makeRegion({ id: 'harvest-frame', dist: (x, z) => max(abs(x), abs(z)) / H, center: [0, 0] });
-    this.far = new HarvestFarLand({ scene: this.scene, region: this.edgeRegion, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * k });
-    await this.far.build();
-    this.stats.world += this.far.tris;
-  }
+  farLand(quality) { return this.layFar(FARLAND, quality); }      // the land past the frame: the Tidemark map's own (shared/mapland.js)
   // for the tests and the report
   summary() {
     const P = this.places, r = v => Math.round(v * 10) / 10, at = (p) => p ? { x: r(p.x), z: r(p.z), y: r(this.h(p.x, p.z)) } : null;
@@ -134,20 +122,3 @@ export class HarvestWorld extends RegionWorld {
       gleaner: at(P.gleaner), mare: at(P.mare), farms: P.farms.map(f => ({ name: f.name, x: r(f.x), z: r(f.z), r: f.r })), camps: this.camps ? this.camps.spots.map(s => ({ id: s.id, ...at(s), fromStart: r(s.fromStart), nearest: r(s.nearest) })) : null, cleared: this.cleared };
   }
 }
-
-// Eleven Altars' far land (edges/farland.js), as its regions/edge.js RegionFarLand (lifted with the region, no rock band at
-// the seam), at one third. Altars: the map picture is read three times as far out (one third size) and the right way
-// round (z south here), and its heights are a third, measured from the water level as the land's are. The sheet reaches
-// 22 km / 3 (build.mjs lets farland.js take `rmax`, as Mirrormere's).
-class HarvestFarLand extends FarLand {
-  dataUV(x, z) { const [AX, AY] = this.o.data.atlas, k = this.o.k; return [AX / 4 + x / k / 40, AY / 4 + z / k / 40]; }
-  mapH(x, z) { return (super.mapH(x, z) + this.o.eaOff - WL) * this.o.k + WL; }
-  ground(x, z) { return max(this.o.sea, this.heightAt(x, z)); }
-  makeMesh() {
-    super.makeMesh();
-    const m = this.mesh.material, from = 'c = mix(rockc, c, smoothstep(1.03, 1.2, vD));';
-    if (m.fragmentShader.split(from).length !== 2) throw new Error('Harvest far land: the rock band line was not found once');
-    m.fragmentShader = m.fragmentShader.replace(from, ''); m.needsUpdate = true;
-  }
-}
-void min;

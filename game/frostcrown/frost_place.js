@@ -10,20 +10,17 @@
 // Coordinates: x east, z south, metres (as the land). The start and the places are chosen in frost_layout.js.
 import { PLACES } from 'ea/edges/places.js';
 import ICEBLOCK from 'ea/edges/bake/iceblock.baked.js';
-import { SHAPES } from 'ea/edges/wallkit.js';
 import { fbm, noise, smooth } from 'ea/noise.js';
 import { FROSTCROWN as PHOTO } from 'ea/kits/tex/ground.js';
 import { groundTexture, dryStops, grassLook } from 'ea/kits/dry/index.js';
 import { frostKinds, frostScatter } from 'ea/kits/frost/index.js';
+import { mapTerrain } from '../shared/mapland.js';
+import { mapPictures } from '../shared/map_tex.js';
 import { townKinds, townScatter, townCollide } from './frost_town.js';
 
 const K = 1 / 3;
 const HOAR = 0.9;
 const P0 = PLACES.frostcrown;
-// Altars: the wall's crevasses a third as deep (40 m there, 13.3 m here), as the land's heights are a third: the cracks
-// at the wall are the land's own edge, not a thing standing on it
-const WALLS = P0.walls.map(L => (L.shape === 'crevasse' ? { ...L, depth: L.depth * K } : { ...L }));
-const CREV = WALLS.find(L => L.shape === 'crevasse');
 const WA = 0.62, WC = Math.cos(WA), WS = Math.sin(WA);
 
 // the crevasse field's numbers (Eleven Altars': 260 to 340 m from the start; 110 to 170 m in from the wall; a stretch
@@ -60,9 +57,9 @@ export function frostPlace(data, layout) {
   };
   const place = {
     ...P0,
-    walls: WALLS,
+    walls: [],
     crevAt,
-    crevWall: (world, x, z) => CREV ? Math.min(1, -SHAPES.crevasse(world.edgeD(x, z), x, z, CREV) / CREV.depth * 1.4) : 0,
+    crevWall: () => 0,              // (Dec 21: the cracks round the border are gone, the map has none; the crevasse field stays)
     farland: null,                // Altars: the far land is frost_world.js's own (at one third, as Mirrormere's)
     dry: true,
     pieces: { iceblock: { tall: 9.5, solid: 3.5, wide: 10, baked: ICEBLOCK } },
@@ -70,7 +67,6 @@ export function frostPlace(data, layout) {
       const snow = Math.min(1, w.snow + w.rock * 0.35), steep = smooth(0.45, 1.0, slope || 0);
       const soft = snow * (1 - steep);
       h = h * (1 - soft * 0.8) + (world.mapH(x, z) + snowShape(x, z)) * soft * 0.8;
-      if (CREV) h += SHAPES.crevasse(world.edgeD(x, z), x, z, CREV);
       if (!FIELD) { const s = layout && layout.fieldFrom ? layout.fieldFrom : (world.D.spawn || { x: 0, z: 0 }); FIELD = { world, sx: s.x, sz: s.z }; }
       h -= R.depth * crevAt(x, z);
       // Altars: the places' own ground (frost_layout.js shape: the frozen tarn's flat ice, the summit's cairn top), last
@@ -82,7 +78,7 @@ export function frostPlace(data, layout) {
       return (HOAR * smooth(0.3, 0.6, noise(x * 0.05 + 2, z * 0.05) * 0.5 + 0.5) * Math.min(1, w.snow + w.rock * 0.7) * (1 - smooth(0.45, 0.75, slope))) * (1 - hth) + (0.9 + 0.1 * hth) * (1 - smooth(0.6, 0.95, slope)) * hth;
     },
     paint(world, x, z, h, slope, sd, w, BM, BM2, o) {
-      const steep = smooth(0.55, 1.1, slope), crev = Math.min(1, (CREV ? -SHAPES.crevasse(world.edgeD(x, z), x, z, CREV) / 3 : 0) + crevAt(x, z) * 2);
+      const steep = smooth(0.55, 1.1, slope), crev = Math.min(1, crevAt(x, z) * 2);
       const rock = Math.max(w.rock * 0.85 * smooth(0.25, 0.6, slope + 0.2 * noise(x * 0.02, z * 0.02)), steep * 0.9);
       BM[o + 1] = heatherAt(w, x, z) * 255; BM[o + 2] = 0; BM[o + 3] = rock * 255;
       BM[o] = BM[o] * (1 - crev);
@@ -90,26 +86,16 @@ export function frostPlace(data, layout) {
       BM2[o] = 0; BM2[o + 1] = crev * 255;
       if (layout && layout.paint) layout.paint(world, x, z, BM, BM2, o);      // Altars: the frozen tarn's ice
     },
-    terrain: {
-      uniforms: { uGround: { value: ground() } },
-      decl: 'uniform sampler2D uGround;',
-      glsl: `{ vec3 p1=texture2D(uGround,vW.xz/7.3).rgb, p2=texture2D(uGround,vW.xz/37.+0.31).rgb; float pf=1.-fd*0.75;
-      float sn=b2.a, rk=b.a, cv=b2.g, sh=(p1.r-0.5)*0.55*pf+(p2.r-0.5)*0.6;
-      vec3 snowc=mix(vec3(0.26,0.29,0.37),vec3(0.36,0.39,0.47),n2)*(1.+sh*0.4);
-      snowc=mix(snowc,vec3(0.16,0.22,0.36),(1.-smoothstep(0.55,0.95,n.y))*0.55);
-      vec3 icec=mix(vec3(0.05,0.13,0.24),vec3(0.13,0.26,0.4),p1.g)*(0.8+0.4*n3);
-      vec3 rockc=mix(vec3(0.055,0.055,0.07),vec3(0.15,0.145,0.17),p1.b*0.8+n3*0.3)*(0.85+0.3*p2.b);
-      vec3 s=mix(snowc,icec,smoothstep(0.62,0.38,n.y)*0.8);
-      c=mix(s,rockc,rk*(1.-sn*0.35));
-      c=mix(c,rockc*0.6+vec3(0.,0.012,0.03),clamp(rk-sn,0.,1.)*0.3);
-      c=mix(c,vec3(0.01,0.05,0.13),cv*0.85);
-      c=mix(c,mix(vec3(0.07,0.15,0.25),vec3(0.16,0.27,0.38),p2.g),b2.b*0.9); }`,      // Altars: the frozen tarn (the still-water channel, b2.b)
+    // (Dec 21: snow and rock in the map's colours, shared/mapland.js; over them the crevasses' blue and the frozen tarn)
+    terrain: mapTerrain(mapPictures(), { shingle: false,
+      uniforms: { uGround: { value: ground() } }, decl: 'uniform sampler2D uGround; ',
+      glsl: `{ vec3 p2=texture2D(uGround,vW.xz/37.+0.31).rgb; c=mix(c,vec3(0.01,0.05,0.13),b2.g*0.85);
+        c=mix(c,mix(vec3(0.07,0.15,0.25),vec3(0.16,0.27,0.38),p2.g),b2.b*0.9); }`,
       lit: `{ float sn=b2.a*(1.-b.a); vec2 q=floor(vW.xz*5.), f=fract(vW.xz*5.)-0.5-0.3*(vec2(hash12(q+3.),hash12(q+7.))-0.5);
       float g=step(0.975,hash12(q))*smoothstep(0.09,0.0,length(f))*(1.-smoothstep(4.,22.,distance(vW,uCam)));
       float sp=pow(max(dot(reflect(-uMoonDir,n),v),0.),3.);
       col+=vec3(0.75,0.82,1.)*g*(0.4+sp)*1.6*sn+vec3(0.22,0.25,0.35)*pow(max(dot(reflect(-uMoonDir,n),v),0.),12.)*sn*0.35;
-      col+=vec3(0.25,0.32,0.45)*pow(max(dot(reflect(-uMoonDir,n),v),0.),40.)*b2.b*0.8; }`,
-    },
+      col+=vec3(0.25,0.32,0.45)*pow(max(dot(reflect(-uMoonDir,n),v),0.),40.)*b2.b*0.8; }` }),
     grassLook: world => grassLook(world, { root: [0.16, 0.16, 0.21], tipA: [[0.4, 0.44, 0.56], [0.56, 0.6, 0.72]], tipB: [[0.13, 0.08, 0.11], [0.22, 0.15, 0.19]], height: 0.22, width: 0.62,
       hg: 'mix(0.16,0.75,b.g)', mix: 'b.g*(0.6+0.4*step(0.3,r2))' }),
     grassK: () => 1,

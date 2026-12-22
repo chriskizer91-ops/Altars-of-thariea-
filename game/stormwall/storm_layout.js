@@ -28,6 +28,7 @@
 // one third), copied, with the first moved near the start as Mirrormere's is (FIRST, copied).
 // Coordinates: x east, z south, metres (as the land). Nothing here draws: storm_marks.js builds the places and shapes
 // the ground; tests/stormwall/places.mjs checks every spot in node.
+import { campPins } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 const { hypot, atan2, abs, max, min, sin, cos, PI, round } = Math;
 const K = 1 / 3;
 export const WL0 = 3;
@@ -178,8 +179,6 @@ export function causewayAt(P, x, z) {
 // off every place; the first the nearest to the landing at least 15 m from it; then each next one as far as it can be
 // from those already chosen, never nearer than 100 m; up to seven.
 export const CAMP = { scan: 12 * K, shore: 16 * K, inside: Math.max(150 * K, 60), slope: 0.16, keep: Math.max(50 * K, 14), first: { landing: 45 * K }, gap: 300 * K, n: 7, dry: 0.5, foot: 3 };
-// the camp altars on the Tidemark map (its places of the Altars age), after the first (which stays near the start)
-export const MAP_CAMPS = [[54, -658], [-350, -178], [318, 278], [34, 106], [254, -458], [-202, -398]];
 export function keepOffList(P) { return [P.lighthouse, P.start, P.great, P.wreck, P.cave, P.horncliff, ...P.hamlets, ...(P.ledge ? [P.ledge] : []), P.road.end, P.causeway.a, P.causeway.b].filter(Boolean); }
 export function campSpots(W, P) {
   const H = W.HALF, C = CAMP, sd = (x, z) => W.shoreAt(x, z);
@@ -195,8 +194,7 @@ export function campSpots(W, P) {
   const near = firstList.reduce((a, b) => (!a || d2(b, P.landing) < d2(a, P.landing) ? b : a), null);
   const pool = land.filter(p => keepOff.every(q => d2(p, q) > C.keep));
   const out = near ? [near] : [];
-  // (Dec 21) where the Tidemark map has this land's camp altars: the nearest good ground to each, before the spreading rule
-  for (const [mx, mz] of MAP_CAMPS) { let b = null; for (const p of pool) { const dd = hypot(p.x - mx, p.z - mz); if (dd < 60 && (!b || dd < b.dd) && out.every(q => d2(p, q) >= C.gap)) b = { p, dd }; } if (b && out.length < C.n) out.push(b.p); }
+  campPins('stormwall', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d2(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const G = P.great;

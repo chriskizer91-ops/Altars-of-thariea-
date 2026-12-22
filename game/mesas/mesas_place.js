@@ -12,29 +12,21 @@
 //     high ground) with its reach and its distance from the wall a third
 // Coordinates: x east, z south, metres.
 import EAMESAS, { TEMPLE } from 'ea/regions/places/mesas.js';
-import { SHAPES } from 'ea/edges/wallkit.js';
+import { mapTerrain } from '../shared/mapland.js';
+import { mapPictures } from '../shared/map_tex.js';
 import { fbm, noise, smooth } from 'ea/noise.js';
 import { scrubField } from 'ea/kits/mesa/index.js';
 import { downhill, faceTo, drySpawn } from 'ea/kits/dry/index.js';
 
 export { TEMPLE };
 export const K3 = 1 / 3;                              // Altars: distances across the land, at one third
-const CANYON = { ...EAMESAS.walls.find(L => L.shape === 'canyon') }; CANYON.height *= K3;      // 180 m -> 60 m
-const WALLS = EAMESAS.walls.map(L => (L.shape === 'canyon' ? CANYON : L));
-// Eleven Altars' own beds (places/mesas.js, copied: it is not let out)
-function beds(h, x, z) {
-  const t = h / 8.6 + 0.25 * noise(x * 0.004, z * 0.004), f = t - Math.floor(t);
-  return (smooth(0.18, 0.32, f) - f) * 8.6 * 0.55;
-}
 const templeSite = world => world.sites && world.sites.find(t => /temple/i.test(t.name));
 
-// Eleven Altars' ground (places/mesas.js ground), copied with the canyon wall at a third
+// Dec 21: the ground is the Tidemark map's (shared/mapland.js); only low swells on the level tops are added, and the sun
+// temple's own steps. The canyon walls Eleven Altars raised round the border are gone: the map has none
 function ground(world, x, z, h, L, sd, w, slope) {
-  const steep = smooth(0.35, 0.9, slope || 0), flat = 1 - smooth(0.08, 0.3, slope || 0);
-  h += beds(h, x, z) * steep;
-  h += flat * w.mesa * (fbm(x * 0.03, z * 0.03, 3) * 0.9 - 0.9 * smooth(0.72, 0.8, noise(x * 0.06 + 3, z * 0.06)));
-  h += flat * w.desert * (-0.6 * smooth(0.42, 0.5, 1 - Math.abs(noise(x * 0.006 + 9, z * 0.006) * 2 - 1)) + fbm(x * 0.05, z * 0.05, 2) * 0.25);
-  { const d = world.edgeD(x, z); h += SHAPES.canyon(d, x, z, CANYON) * (1 - smooth(1.02, 1.11, d)); }
+  const flat = 1 - smooth(0.08, 0.3, slope || 0);
+  h += flat * w.mesa * (fbm(x * 0.03, z * 0.03, 3) - 0.5) * 0.9;
   const T = templeSite(world);
   if (T) { const c = Math.cos(TEMPLE.yaw), s = Math.sin(TEMPLE.yaw), lx = (x - T.x) * c - (z - T.z) * s, lz = (x - T.x) * s + (z - T.z) * c, q = Math.max(Math.abs(lx), Math.abs(lz));
     if (q < 11) h = Math.max(h, T.h + (q < 7.8 ? 1.6 : q < 9.2 ? 1.1 : q < 10.6 ? 0.55 : 0) - 0.04); }
@@ -80,6 +72,9 @@ export function mesasScatter(world, K, R, { clear }) {
     dw.push({ x: x + fx * 0.5, y: y + up, z: z + fz * 0.5, rot, s, floor: { x: x - fx * 8, z: z - fz * 8 } });
   }
   world.dwellings = homes; world.dwellingsAt = dw;
+  // (Dec 21) the map's cliffs run clean down into the sand, with a rock shelf here and there: only a few of the kit's canyon
+  // walls stay at their feet, and the ones the dwellings sit in
+  K.canyonwall.items = K.canyonwall.items.filter((w, i) => i % 6 === 0 || near(homes, w[0], w[2], 18));
   scrubField(world, K, R, clear, (x, z) => { const w = world.weights(x, z, ['desert', 'mesa']); return (w.desert * 0.9 + w.mesa * 0.55) * (1 - smooth(0.25, 0.45, world.slopeAt(x, z))); }, 1.3);
   // the sun temple, on the great altar's site, as Eleven Altars stands it, and where its columns stand (for collide)
   const t = world.sites.find(s => /temple/i.test(s.name)), yaw = TEMPLE.yaw;
@@ -95,7 +90,8 @@ export function mesasScatter(world, K, R, { clear }) {
 export function mesasPlace() {
   return {
     ...EAMESAS,
-    walls: WALLS,
+    walls: [],
+    terrain: mapTerrain(mapPictures()),      // the map's colours: red sandstone beds, orange sand
     ground,
     scatter: mesasScatter,
     // Altars: Eleven Altars' own start search, its reach and its keeping off the wall at a third

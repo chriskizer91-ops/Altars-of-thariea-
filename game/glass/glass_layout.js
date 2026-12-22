@@ -17,6 +17,7 @@
 // altar lights without it (glass_levels.json greatAltars.glass.asks.hourglass false).
 //
 // Coordinates: x east, z south, metres (as the land: glass_world.js).
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 import { glassAt, BURN } from './glass_place.js';
 const { hypot, atan2, abs, max, min, sin, cos, PI } = Math;
 const K = 1 / 3;
@@ -116,6 +117,7 @@ export function campSpots(W, P) {
   const inWalk = firstList.filter(walkOK);
   const near = (inWalk.length ? inWalk : firstList).reduce((a, b) => (!a || (inWalk.length ? abs(d(b, s) - 75) < abs(d(a, s) - 75) : d(b, s) < d(a, s)) ? b : a), null);
   const out = near ? [near] : [];
+  campPins('glass', land, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of land) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const A = P.altar;

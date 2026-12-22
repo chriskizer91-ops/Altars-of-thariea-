@@ -18,6 +18,7 @@
 //
 // Coordinates: x east, z south, metres (as the land: bog_world.js).
 // Altars: everything here is new for Bogmire; the numbers it starts from are Eleven Altars'.
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 import { HEART, K } from './bog_sites.js';
 const { hypot, atan2, abs, max, min, sin, cos, PI } = Math;
 
@@ -85,6 +86,7 @@ export function campSpots(W, P) {
   const near = land.filter(p => d(p, P.landing) > C.first.landing && keepOff.every(q => d(p, q) > C.keep)).reduce((a, b) => (!a || d(b, P.landing) < d(a, P.landing) ? b : a), null);
   const pool = land.filter(p => keepOff.every(q => d(p, q) > C.keep));
   const out = near ? [near] : [];
+  campPins('bogmire', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const A = P.altar;

@@ -13,6 +13,7 @@
 // compass: the keep is mirrored north-south as a whole (its models too), so nothing is turned the wrong way.
 //
 // Step 4's slots (FIGHTS, ENDING) are marked here and in docs/heartisle/REPORT.md; nothing of step 4 is built.
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 import { RING, TOWERS, WALLS, GATE, HALL, KEEP_TOWER, STATUE_HALL, CAUSEWAY } from 'ea/heartisle/layout.mjs';
 
 const { hypot, atan2, abs, max, min, sin, cos, PI } = Math;
@@ -104,6 +105,7 @@ export function campSpots(W, P, roadAt) {
   const pool = land.filter(p => d(p, start) > C.keep);
   const first = land.filter(p => d(p, start) > C.first.start).reduce((a, b) => (!a || d(b, start) < d(a, start) ? b : a), null);
   const out = first ? [first] : [];
+  campPins('heartisle', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   // each faces the keep's great hall, as Mirrormere's face the drowned island

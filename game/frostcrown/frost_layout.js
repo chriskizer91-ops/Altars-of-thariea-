@@ -22,6 +22,7 @@
 //   - the Rime Orrery (step 4: NOT built in this wave): "rings of ice turning slowly in the whiteout over the town": its
 //     spot is marked here (plan: P.orrery), over the ice town, 40 m up
 // Coordinates: x east, z south, metres (as the land: frost_world.js).
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 const { hypot, atan2, abs, max, min, PI } = Math;
 const K = 1 / 3;
 const deg = (a) => a * PI / 180;
@@ -70,19 +71,20 @@ export function plan(W) {
       const d = hypot(x - town.x, z - town.z); if (d < R.well.dist[0] || d > R.well.dist[1]) return;
       const dh = W.mapH(x, z) - town.h; if (dh < R.well.above[0] || dh > R.well.above[1] || mapSlope(W, x, z, 4) > R.well.slope) return;
       if (hypot(x - obs.x, z - obs.z) < obs.r + 30) return;
-      if (!best || d < best.d) best = { x, z, d, h: W.mapH(x, z) };
+      const o = fromMap('frostcrown', "The ice town's well", { x, z }); if (!best || o < best.o) best = { x, z, d, o, h: W.mapH(x, z) };      // (Dec 21: nearest the map's own spot)
     });
+    if (!best || best.o > 45) scan(W, 2, (x, z) => { const o = fromMap('frostcrown', "The ice town's well", { x, z }); if (mapSlope(W, x, z, 4) > R.well.slope || (best && o >= best.o)) return; best = { x, z, d: hypot(x - town.x, z - town.z), o, h: W.mapH(x, z) }; });
     if (best) P.well = { x: best.x, z: best.z, h: best.h, r: R.well.r, above: +(best.h - town.h).toFixed(1), name: "The ice town's well" }; }
   // Frostmere's frozen shore
   { let best = null; scan(W, 4, (x, z) => {
       const wd = W.wallDist(x, z); if (wd < R.shore.wall[0] || wd > R.shore.wall[1] || !within(bearing(W, x, z), R.shore.from, R.shore.to)) return;
       if (mapSlope(W, x, z, 12) > R.shore.slope) return;
-      const h = W.mapH(x, z); if (!best || h < best.h) best = { x, z, h };
+      const h = W.mapH(x, z), o = fromMap('frostcrown', 'The frozen shore', { x, z }); if (!best || o < best.o) best = { x, z, h, o };
     });
     const t = deg(R.shore.toward);
     if (best) P.shore = { ...best, r: R.shore.r, ice: R.shore.ice, look: { x: Math.sin(t), z: -Math.cos(t) }, name: "Frostmere's frozen shore" }; }
   // the summit cairn
-  { let best = null; scan(W, 4, (x, z) => { if (W.wallDist(x, z) < R.cairn.wall) return; const h = W.mapH(x, z); if (!best || h > best.h) best = { x, z, h }; });
+  { let best = null; scan(W, 4, (x, z) => { if (W.wallDist(x, z) < R.cairn.wall) return; const h = W.mapH(x, z); if (fromMap('frostcrown', 'The summit cairn', { x, z }) < 30 && (!best || h > best.h)) best = { x, z, h }; });
     P.cairn = { ...best, r: R.cairn.r, name: 'The summit cairn' }; }
   // the hermit's cave: the foot of a rock face, nearest the way up
   { const L = P.landing, T = town, others = [P.town, P.observatory, P.well, P.shore, P.cairn, P.landing].filter(Boolean); let best = null;
@@ -94,7 +96,7 @@ export function plan(W) {
       let face = null; const h0 = W.mapH(x, z);
       for (let a = 0; a < 16; a++) { const ang = a / 16 * 2 * PI, dx = Math.sin(ang), dz = Math.cos(ang), rise = W.mapH(x + dx * R.cave.over, z + dz * R.cave.over) - h0; if (rise >= R.cave.rise && (!face || rise > face.rise)) face = { dx, dz, rise }; }
       if (!face) return;
-      const s = lineD(x, z) - face.rise * 2; if (!best || s < best.s) best = { x, z, h: h0, s, face };
+      const s = lineD(x, z) - face.rise * 2, o = fromMap('frostcrown', "The hermit's cave", { x, z }); if (!best || o < best.o) best = { x, z, h: h0, s, o, face };
     });
     if (best) P.cave = { x: best.x, z: best.z, h: best.h, r: R.cave.r, yaw: atan2(best.face.dx, best.face.dz), rise: +best.face.rise.toFixed(1), fromWay: +(best.s + best.face.rise * 2).toFixed(1), name: "The hermit's cave" }; }
   P.orrery = { x: town.x, z: town.z, y: town.h + R.orrery.up, note: ORRERY_NOTE };
@@ -177,6 +179,7 @@ export function campSpots(W, P) {
   const pool = land.filter(p => places.every(q => d(p, q) > C.keep + (q.r || 0)) && !cracked(p.x, p.z) && !iceNear(p.x, p.z));
   const out = [];
   const first = firstCamp(W, P, pool); if (first) out.push(first);
+  campPins('frostcrown', pool, out, C);      // (Dec 21) the map's own spots first
   const far = p => min(...out.map(q => d(p, q)), 1e9);
   while (out.length < C.n) { let b = null, bd = -1; for (const p of pool) { const dd = far(p); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < C.gap) break; out.push(b); }
   const G = P.observatory;
