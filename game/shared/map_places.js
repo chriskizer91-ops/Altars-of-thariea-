@@ -147,3 +147,12 @@ export function campPins(land, pool, out, C, reach = 60) {
   }
   return out;
 }
+// the best ground within `reach` metres of the map's own spot (the i-th, where it has several): cost(x, z) in metres (null: not
+// here), to which the distance from the spot is added. Null when nothing there will do
+export function pinNear(land, name, cost, { reach = 40, step = 2, i = 0 } = {}) {
+  const q = ((MAP_PLACES[land] || {})[name] || [])[i]; if (!q) return null; let b = null;
+  for (let dz = -reach; dz <= reach; dz += step) for (let dx = -reach; dx <= reach; dx += step) {
+    const d = Math.hypot(dx, dz); if (d > reach || (b && d >= b.s)) continue; const c = cost(q[0] + dx, q[1] + dz); if (c === null || c === undefined) continue;
+    if (!b || c + d < b.s) b = { x: q[0] + dx, z: q[1] + dz, s: c + d, off: d }; }
+  return b;
+}

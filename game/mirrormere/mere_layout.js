@@ -26,12 +26,9 @@ const K = 1 / 3;
 // Filled in after checking every spot on this land (tests/mirrormere/places.py). Empty: every spot stands as Eleven
 // Altars' own search finds it.
 export const NUDGES = {
-  // the lodge: Eleven Altars' search puts it on top of the bluff of the point of land, 21 m above the water and the
-  // jetties (its own notes say the same of its own Mirrormere). Brought down to the foot of the bluff, on the shore
-  // between its jetties: the nearest spot where its full-size terrace stands on dry ground no more than 2.3 m above the
-  // ground at its lake edge (Eleven Altars' terrace sides go 2.6 m down) and its jetties, laid by its own rule, run out
-  // over water all the way. Its facing and jetties are worked out again by its own rule from there.
-  lodge: [13.0, -8.5, 'on a bluff 21 m above the water and its jetties; brought down to the shore between them'],
+  // the lodge: where the Tidemark map has it, on the low shore (mere_world.js pinSites; Dec 21); its facing and its jetties are
+  // worked out again from there by Eleven Altars' own rule
+  lodge: [0, 0, 'at the map\'s own spot'],
 };
 
 // Eleven Altars' sites.js, its lodge's facing and its jetties (copied: they are worked out inside findSites), so a nudged

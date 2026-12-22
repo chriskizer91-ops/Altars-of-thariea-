@@ -12,17 +12,16 @@
 // The changes for one third are marked "Altars:". Coordinates: x east, z south, metres (Eleven Altars' own: z north).
 import * as THREE from 'three';
 import { RegionWorld } from 'ea/regions/region.js';
-import { RegionEdge } from 'ea/regions/edge.js';
-import { WL, U } from 'ea/world.js';
-import { FarLand } from 'ea/edges/farland.js';
-import { makeRegion } from 'ea/edges/region.js';
+import { U } from 'ea/world.js';
+import { FARLAND } from './hw_far.js';                       // the Tidemark map's (tools/map/cut_map.py)
+import { mapWorld } from '../shared/mapland.js';    // the land as the Tidemark map has it (Dec 21)
 import { clearProps } from 'ea/chapter/land.js';
 import { shapeGround, smooth } from 'ea/chapter/mirrormere/places/ground.js';
 import { heartSites, clearings } from './hw_layout.js';
 
 export const PAD = { level: 3.5, ease: 7 };
 
-export class HeartWorld extends RegionWorld {
+export class HeartWorld extends mapWorld(RegionWorld) {
   // Eleven Altars' chapter's own steps on its land, in its own order (index.js start): find the places, clear them, build
   // the edge. Returns the places (S)
   async chapterLand(progress, quality) {
@@ -36,10 +35,8 @@ export class HeartWorld extends RegionWorld {
     // Altars (the Heartwood): the region kit's own sea sheet (the map's low ground past the frame) is left to the far land,
     // which draws the same (Mirrormere's call)
     if (this.sea) { this.scene.remove(this.sea); this.sea = null; }
-    await progress('Raising the ancient trunks', 0.86);
-    this.edge = new RegionEdge({ scene: this.scene, world: this, U, quality, place: this.place });
-    this.edge.buildWall();
-    this.stats.wall = this.edge.wallTris;
+    // (Dec 21: the wall of ancient trunks, briar and old town walls round the border is gone: the Tidemark map has none, its
+    // woods and lakes run on past the frame; the wind at the border holds the witches, as before)
     await progress('Raising the far land', 0.88);
     await this.farLand(quality);
     return S;
@@ -66,25 +63,7 @@ export class HeartWorld extends RegionWorld {
     }
     return bestA;
   }
-  // the far land past the frame: Eleven Altars' RegionEdge's own (it starts at the frame's edge, a square measure, 1 at the
-  // frame less 24 m), with the Heartwood's map cut, at one third (HeartFarLand)
-  async farLand(quality) {
-    const H = this.HALF - 24;
-    const reg = this.farReg = makeRegion({ id: 'heartwood-frame', dist: (x, z) => Math.max(Math.abs(x), Math.abs(z)) / H, center: [0, 0] });
-    this.far = new HeartFarLand({ scene: this.scene, region: reg, data: this.place.farland, U, innerH: (x, z) => this.h(x, z), seam: 1.0, quality, k: this.D.scale.k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * this.D.scale.k });
-    await this.far.build();
-    this.stats.world += this.far.tris;
-  }
-  // the wall's near and far models by distance (RegionEdge.updateWall), every few frames, as HeartEdge does
-  updateWall(cam, frustum) { if (this.edge) this.edge.updateWall(cam, frustum); }
-}
-
-// Eleven Altars' far land (edges/farland.js, as RegionEdge's RegionFarLand), at one third (Mirrormere's MereFarLand, the
-// same three changes): the map picture read three times as far out and the right way round (z south here), its heights a
-// third from the water level, and the sheet reaching 22 km / 3 (build.mjs lets farland.js take `rmax`)
-class HeartFarLand extends FarLand {
-  dataUV(x, z) { const [AX, AY] = this.o.data.atlas, k = this.o.k; return [AX / 4 + x / k / 40, AY / 4 + z / k / 40]; }
-  mapH(x, z) { return (super.mapH(x, z) + this.o.eaOff - WL) * this.o.k + WL; }
-  ground(x, z) { return Math.max(this.o.sea, this.heightAt(x, z)); }
+  farLand(quality) { return this.layFar(FARLAND, quality); }      // the land past the frame: the Tidemark map's own (shared/mapland.js)
+  updateWall() {}      // (the page still calls it; there is no wall now)
 }
 void THREE;

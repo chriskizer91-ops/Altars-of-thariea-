@@ -13,7 +13,8 @@
 //     and birches), worked out in its own full-size metres so the pattern lies on the land as it does there
 // Altars: everything here is new for the Heartwood unless it says it is Home Isle's, Mirrormere's or Eleven Altars'.
 import * as THREE from 'three';
-import TEX from './meadow_tex.js';
+import { mapTerrain, mapSpecies, mapTree } from '../shared/mapland.js';
+import { mapPictures } from '../shared/map_tex.js';
 import PLACE from 'ea/regions/places/heartwood.js';
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
 import { ruinKinds } from 'ea/kits/ruins/index.js';
@@ -24,28 +25,14 @@ import { noise } from 'ea/noise.js';
 export const LOOK = { moss: 0.35, gain: 4.0 };
 
 export function heartPlace(data, Q) {
-  const tex = (uri) => { const t = new THREE.TextureLoader().load(uri); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const k = data.scale.k, WL0 = data.scale.eaWL;
   const full = { len: (m) => m / k, h: (h) => (h - WL0) / k + WL0, x: (x) => x / k, z: (z) => -z / k };      // back to Eleven Altars' own metres (its z is north)
   return {
     ...PLACE,
-    // Home Isle's: Coven's own painted ground (isle_place.js terrain, without its cave's shade). Altars (the Heartwood): the
-    // forest floor a little mossier under the old trees (LOOK.moss)
-    terrain: {
-      uniforms: { uTGrass: { value: tex(TEX.grass) }, uTForest: { value: tex(TEX.forest) }, uTRock: { value: tex(TEX.rock) }, uTDirt: { value: tex(TEX.dirt) }, uTGain: { value: LOOK.gain } },
-      decl: 'uniform sampler2D uTGrass; uniform sampler2D uTForest; uniform sampler2D uTRock; uniform sampler2D uTDirt; uniform float uTGain;',
-      glsl: `{ float vv=vivAt(vW.xz); vec2 q=vW.xz;
-        vec3 tg=mix(texture2D(uTGrass,q/4.).rgb,texture2D(uTGrass,q/17.+0.37).rgb,0.4)*vec3(0.9,1.0,0.72);
-        vec3 tf=texture2D(uTForest,q/3.4).rgb, tr=texture2D(uTRock,q/5.).rgb, td=texture2D(uTDirt,q/4.).rgb;
-        tf=mix(tf,tf*vec3(0.78,1.05,0.7),${LOOK.moss.toFixed(2)}*smoothstep(0.3,0.9,b.g));      /* Altars (the Heartwood): moss under the old trees */
-        vec3 cc=mix(tg,tf,smoothstep(0.25,0.85,b.g));
-        cc=mix(cc,tr*vec3(0.8,0.8,0.68),max(b.a,smoothstep(0.6,0.4,n.y)));
-        cc=mix(cc,mix(td,vec3(0.16,0.14,0.11),0.5),b2.a*0.85);
-        cc=mix(cc,cc*0.4,b2.r*0.55);
-        cc=mix(cc,vec3(0.02,0.018,0.016),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
-        cc*=uTGain*(0.85+0.3*n2);
-        c=mix(cc,c,vv); }`,
-    },
+    // (Dec 21) the ground in the Tidemark map's colours (shared/mapland.js)
+    terrain: mapTerrain(mapPictures()), walls: [], ground: null, paint: null,
+    water: { ...PLACE.water, map: { shallow: '#5b8a96', deep: '#1f4358' } },      // the map's inland lakes: slate blue, not the sea's turquoise
+    tree(W, x, z, h, sd, R) { return mapTree(W.weights(x, z), R); },
     // Eleven Altars' own start search (region.js spawnSpot), at one third (Mirrormere's mere_place.js spawn, unchanged): its
     // search reaches 260 m round the cut's start there, 260 / 3 here; "6 to 30 m from the water and 60 m in from the wall"
     // stay as they are (the ground she stands on is full size)
@@ -64,15 +51,11 @@ export function heartPlace(data, Q) {
     // where the wood is leafy, half the pines are oaks and birches), in Eleven Altars' own metres, with Look A trees
     species(W, x, z, sp, w, sd, R) {
       if (OLD_TREES) return PLACE.species(W, x, z, sp, w, sd, R);
-      const X = full.x(x), Z = full.z(z), h = full.h(W.h(x, z)), wd = full.len(W.wallDist(x, z)), s = () => (R() < 0.5 ? '0' : '1');
+      const X = full.x(x), Z = full.z(z);
       // (Mirrormere's): "by the water" in real metres, and only on the bank (under 4 m above the water)
       if (sd < 22 && W.h(x, z) < W.wlAt(x, z) + 4 && R() < 0.55) return 'willow';
-      let t;
-      if (w.pine > w.leafy || h > 140 || wd < 140) t = R() < 0.92 ? 'pine' : 'birch';
-      else if (noise(X * 0.006 + 200, Z * 0.006 - 50) > 0.7 && R() < 0.35) return 'cap';
-      else t = noise(X * 0.01 - 70, Z * 0.01) > 0.55 ? 'birch' : 'oak';
-      if (t === 'pine' && w.leafy > 0.35 && R() < 0.5) t = R() < 0.6 ? 'oak' : 'birch';      // Eleven Altars' Heartwood rule
-      return ({ pine: 'c_fir', oak: 'c_oak', birch: 'c_birch' })[t] + s();
+      if (w.leafy > 0.5 && noise(X * 0.006 + 200, Z * 0.006 - 50) > 0.7 && R() < 0.35) return 'cap';
+      return mapSpecies(w, R);      // (Dec 21: as the Tidemark map's kinds of ground say)
     },
     // Eleven Altars' Heartwood: the trees grew enormous (oaks most of all), by its own numbers, for Coven's trees too
     treeScale(sp, R) { return /oak/.test(sp) ? 1.35 + R() * 0.5 : /fir|pine/.test(sp) ? 1.15 + R() * 0.3 : 1.1 + R() * 0.25; },

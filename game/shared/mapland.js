@@ -119,8 +119,8 @@ export const mapWorld = (Base) => class extends Base {
     if (this.D.oneLevel !== undefined && this.water) { const L = this.D.oneLevel, w = this.water; w.position.y = L; if (w.material.uniforms.uLevel) w.material.uniforms.uLevel.value = L; if (this.sea) { this.scene.remove(this.sea); this.sea = null; } }
     const col = (h) => new THREE.Color(h).multiplyScalar(0.5);
     for (const m of [this.water, this.sea]) { if (!m || !m.material) continue; const M = m.material, s0 = M.fragmentShader;
-      M.uniforms.uShal = { value: col(SEA.shallow) }; M.uniforms.uDeepC = { value: col(SEA.deep) }; const fen = this.place && this.place.water && this.place.water.keep ? 1 : 0;
-      if (fen) continue;
+      const pw = (this.place && this.place.water) || {}, SW = pw.map || SEA; M.uniforms.uShal = { value: col(SW.shallow) }; M.uniforms.uDeepC = { value: col(SW.deep) }; 
+      if (pw.keep) continue;
       // the map's water: turquoise over the shallows, blue where it is deep, the evening sky only at a glancing look
       M.fragmentShader = s0.replace('void main(){', 'uniform vec3 uShal, uDeepC; void main(){').replace('vec3 deep=vec3(0.01,0.04,0.06), sky=uFogColor*1.4;', 'vec3 deep=mix(uShal,uDeepC,0.75*smoothstep(1.,13.,d)), sky=uFogColor*1.5;').replace('vec3 col=mix(deep,sky,0.25+0.75*fr);', 'vec3 col=mix(deep,sky,0.06+0.7*fr);')
         .replace('vec3 col=mix(uDeep,sky,uSkyK+(1.-uSkyK)*fr*uFres);', 'vec3 col=mix(mix(uShal,uDeepC,0.75*smoothstep(1.,13.,d)),sky,0.06+0.7*fr);').replace('col=mix(col,uDeep*0.6,uMurk*(1.-fr)*vnoise(p*0.02+3.)) ;', '')
@@ -135,10 +135,15 @@ export const mapWorld = (Base) => class extends Base {
 // how much of the ground is beach, sd metres in from the water: the map's sand runs about 20 m up a gentle shore (7 m here)
 export function beachK(sd, slope, x, z) { return sd < 0 ? 1 : (1 - smooth(4 + 4 * noise(x * 0.04, z * 0.04), 9 + 5 * noise(x * 0.04, z * 0.04), sd)) * (1 - smooth(0.35, 0.7, slope)); }
 
+// which tree the map has at a spot (w: the ground's kinds there): firs in its pine woods, oaks and birches in its leafy woods and
+// alone on its meadows; and whether one stands there at all (its meadows and fields are nearly open)
+export function mapSpecies(w, R) { const p = w.pine, l = w.leafy + w.grass * 0.6 + w.farm * 0.5 + w.fen * 0.4, s = R() < 0.5 ? '0' : '1'; return (R() * (p + l + 1e-4) < p ? (R() < 0.93 ? 'c_fir' : 'c_birch') : R() < 0.62 ? 'c_oak' : 'c_birch') + s; }
+export function mapTree(w, R) { return R() < Math.min(1, w.pine + w.leafy + 0.14 * w.grass + 0.06 * w.farm + 0.25 * w.fen + 0.05 * (w.rock + w.sand)); }
+
 // ---------------------------------------------------------------- the ground's colours
 // T: the land's Coven pictures (grass, forest, rock, dirt, cliff): their brushwork is kept, their colours are the map's
 // o.uniforms, o.decl, o.glsl (after the map's colour: it may change c), o.lit: a land's own things on the ground (the
-// Glass Desert's glass, Frostcrown's crevasses); o.shingle false: its b2.g channel is not shingle
+// Glass Desert's glass, Frostcrown's crevasses); o.shingle false: its b2.g channel is not shingle; o.beach: how much of the map's pale sand its shores have
 export function mapTerrain(T, o = {}) {
   return {
     uniforms: { ...(o.uniforms || {}), uTGrass: { value: T.grass }, uTForest: { value: T.forest }, uTRock: { value: T.rock }, uTDirt: { value: T.dirt }, uTCliff: { value: T.cliff || T.rock }, uMapK: { value: o.gain ?? 0.62 }, uShoreT: { value: null } },
@@ -164,7 +169,7 @@ export function mapTerrain(T, o = {}) {
       cg=mix(cg,mc.rgb*(0.86+0.28*vnoise(q*0.4)),mc.a);                                         // snow
       // the beach (b2.r is wet near the water): the map's pale sand
       float beach=texture2D(uB2,uv).r*smoothstep(0.75,0.93,mN.y); beach=max(${o.shingle === false ? '0.' : 'b2.g'},smoothstep(0.35,0.9,beach))*(1.-smoothstep(wl+2.2,wl+4.,vW.y)); 
-      cg=mix(cg,vec3(0.81,0.60,0.27)*(0.85+0.35*big)*mix(vec3(1.),brush(uTDirt,q/3.,0.2),0.35),beach*(1.-0.6*mm.a));
+      cg=mix(cg,vec3(0.81,0.60,0.27)*(0.85+0.35*big)*mix(vec3(1.),brush(uTDirt,q/3.,0.2),0.35),beach*(1.-0.6*mm.a)*${(o.beach ?? 1).toFixed(2)});
       // rock: red sandstone in level beds where the map has mesa and desert, cool granite elsewhere (Tidemark's own beds: 24 m thick there, 8 m here)
       float rk=max(st,b.a*0.85*(1.-mm.b)); float red=clamp(mm.r,0.,1.);
       if(rk>0.004){ vec3 br=mix(brush(uTRock,q/5.,0.25),brushSide(uTCliff,vW,an,8.,0.2)*0.6+brushSide(uTCliff,vW+vec3(2.),an,21.,0.2)*0.4,max(smoothstep(0.,0.5,st),0.));
@@ -177,7 +182,8 @@ export function mapTerrain(T, o = {}) {
         sr=mix(vec3(0.69,0.264,0.109),sr,0.45+0.55*smoothstep(0.03,0.32,1.-n.y));
         float jx=vnoise(vec2(vW.z*0.55,lev*0.035))*an.x+vnoise(vec2(vW.x*0.55,lev*0.035))*an.y; sr*=0.62+0.5*mix(blk,blk2,0.5)+0.3*jx;             // blocks and upright joints
         sr*=1.-0.55*(1.-smoothstep(0.02,0.1,abs(jx-0.5)))*(1.-mFar)*step(0.4,blk); sr*=vec3(0.86,0.9,0.92);
-        vec3 gr=mix(vec3(0.139,0.143,0.158),vec3(0.49,0.419,0.347),0.3+0.5*vnoise(vec2(lev*0.05,3.)+q*0.01));
+        vec3 gr=mix(vec3(0.16,0.162,0.166),vec3(0.39,0.322,0.25),0.12+0.75*vnoise(vec2(lev*0.05,3.)+q*0.013));      // cool grey stone, turning brown in bands and patches
+        gr*=0.72+0.4*vnoise(vec2(vW.z*0.12,vW.y*0.02)*an.x+vec2(vW.x*0.12,vW.y*0.02)*an.y)+0.16*(big-0.5);
         vec3 rc=mix(gr,sr,red)*br; float flat1=smoothstep(0.75,0.95,n.y); rc=mix(rc,mix(rc,cg,0.45),flat1*(1.-mc.a));
         rc=mix(rc,mc.rgb,mc.a*smoothstep(0.55,0.8,mN.y)*0.9);
         float damp=1.-smoothstep(wl+0.2,wl+1.6+1.2*vnoise(vec2(vW.z*0.21,vW.x*0.21)),vW.y); rc*=mix(vec3(1.),vec3(0.42,0.4,0.4),damp);

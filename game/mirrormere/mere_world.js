@@ -11,9 +11,9 @@
 import * as THREE from 'three';
 import { RegionWorld } from 'ea/regions/region.js';
 import { WL, U } from 'ea/world.js';
-import { FarLand } from 'ea/edges/farland.js';
-import { makeRegion } from 'ea/edges/region.js';
-import { FARLAND } from 'ea/chapter/mirrormere/farland_data.js';
+import { FARLAND } from './mere_far.js';                       // the Tidemark map's (tools/map/cut_map.py)
+import { pinNear } from '../shared/map_places.js';
+import { mapWorld } from '../shared/mapland.js';    // the land as the Tidemark map has it (Dec 21)
 import { findSites } from 'ea/chapter/mirrormere/sites.js';
 import { raiseIsland } from 'ea/chapter/mirrormere/island.js';
 import { clearProps } from 'ea/chapter/land.js';
@@ -92,31 +92,16 @@ function mirrorGLSL(deep, M) {
           vec3 ec=mix(vec3(0.020,0.029,0.033)*(hemi(vec3(0.,1.,0.))*2.2),uFogColor,clamp(1.-exp(-pow(mrTG*uFogDensity,1.6)),0.,1.));
           mrC=mix(mrC,ec,0.8*(1.-smoothstep(0.,0.012+2./max(mrTG,1.),mrGap))); }
         float mrF=pow(1.-max(dot(mrN,v),0.),3.);
-        vec3 col=mix(${deep}*0.8,mrC,mix(0.28,0.42,smoothstep(8.,40.,mrDC))+0.55*mrF);      /* (pass 3: close by, looking down, less of the mirror and more of the dark water) */
+        vec3 col=mix(mix(uShal,uDeepC,0.35+0.65*smoothstep(0.5,9.,d))*0.62,mrC,mix(0.28,0.42,smoothstep(8.,40.,mrDC))+0.55*mrF);      /* (pass 3: close by, looking down, less of the mirror and more of the dark water) */
         col=mix(col,uFogColor*1.08,${f(MIST.k)}*smoothstep(${f(MIST.from)},${f(MIST.to)},mrDC));      /* (pass 3) the evening mist on the far water */`;
 }
-export const SEAM = 1.08;          // Eleven Altars' chapter's own seam for Mirrormere (index.js: RegionEdges seam 1.08)
 
-export class MereWorld extends RegionWorld {
-  // Altars: Eleven Altars' region kit turns a lake cell standing more than 4 m off the water level into wet fen ground
-  // (a pond at another height has no water plane). At one third the map's heights are a third, so its test is made on
-  // the full-size heights (4 m there is 1.33 m here), so the same ponds stay fen as in Eleven Altars' own Mirrormere.
-  coarse() {
-    super.coarse();
-    const k = this.D.scale.k, n = this.cn, L = this.cW.lake; if (!L) return;
-    for (let i = 0; i < n * n; i++) {
-      if (!L[i] || this.cK[i] !== 2) continue;
-      const hFull = (this.cH[i] - WL) / k + WL;
-      if (Math.abs(this.cH[i] - WL) <= 4 && Math.abs(hFull - WL) > 4) { L[i] = 0; (this.cW.fen || (this.cW.fen = new Float32Array(n * n)))[i] = 1; }
-    }
-    this.groups = Object.keys(this.cW);
-  }
-
+export class MereWorld extends mapWorld(RegionWorld) {
   // Eleven Altars' chapter's own steps on its land, in its own order (index.js start): find the places, raise the island,
   // build the edge's far land. Then the landing is cleared of trees, as its chapter does.
   async chapterLand(progress, quality) {
     await progress('Finding the drowned island', 0.8);
-    const S = this.sites2 = findSites(this, WL);
+    const S = this.sites2 = this.pinSites(findSites(this, WL));
     this.island = S.island;
     this.islandBase = raiseIsland(this, U, S.island, WL);
     // the witches start where Noi's airship sets down (sites.js "landing"; Christopher, Dec 11: "Yes noi's ship"), looking
@@ -132,6 +117,21 @@ export class MereWorld extends RegionWorld {
     await progress('Raising the far land', 0.88);
     await this.farLand(quality);
     this.lookWater(quality);
+    return S;
+  }
+
+  // (Dec 21) the places brought to the Tidemark map's own spots: the best ground within 40 m of each
+  pinSites(S) {
+    const W = this, L = 'mirrormere', sd = (x, z) => W.shoreAt(x, z), up = (x, z) => W.h(x, z) - WL;
+    const slope = (x, z, r) => Math.max(...[[r, 0], [-r, 0], [0, r], [0, -r]].map(([a, b]) => Math.abs(W.h(x + a, z + b) - W.h(x, z)) / r));
+    const put = (k, name, cost, o) => { const p = pinNear(L, name, cost, o); if (p) { S[k].x = p.x; S[k].z = p.z; S[k].off = p.off; } };
+    put('island', 'The great altar on the drowned island, ringed by broken pillars', (x, z) => (sd(x, z) < -18 ? 0 : null));
+    put('lodge', "The moon-watchers' lodge", (x, z) => (sd(x, z) > 5 && sd(x, z) < 20 && up(x, z) > 0.8 && up(x, z) < 4.5 ? slope(x, z, 7) * 40 + Math.abs(up(x, z) - 2) * 4 : null), { reach: 60 });
+    put('stones', 'The standing stones', (x, z) => (sd(x, z) > 5 && sd(x, z) < 22 && slope(x, z, 6) < 0.5 ? slope(x, z, 6) * 60 : null));
+    put('nest', "The Heron Queen's nest", (x, z) => (sd(x, z) > 4 && sd(x, z) < 22 && slope(x, z, 4) < 0.5 ? slope(x, z, 4) * 40 : null));
+    put('village', 'The drowned village', (x, z) => (sd(x, z) < -10 && up(x, z) < -4 && up(x, z) > -9 ? 0 : null));
+    put('spring', 'The Pearl Spring', (x, z) => (sd(x, z) > 40 ? slope(x, z, 6) * 40 : null));
+    S.cairns.forEach((c, i) => { let b = null; for (let k = 0; k < 3; k++) { const p = pinNear(L, 'Lookout cairns', (x, z) => slope(x, z, 6) * 30, { i: k, reach: 20 }); if (p && (!b || Math.hypot(p.x - c.x, p.z - c.z) < b.d)) b = { ...p, d: Math.hypot(p.x - c.x, p.z - c.z) }; } if (b) { c.x = b.x; c.z = b.z; } });
     return S;
   }
 
@@ -184,7 +184,7 @@ export class MereWorld extends RegionWorld {
         const mix = /vec3 col=mix\((uDeep|deep),sky,[^;]*\);/g, found = m.fragmentShader.match(mix);
         if (!found || found.length !== 1) throw new Error('Mirrormere look: the water colour line was not found once');
         const deep = /uDeep/.test(found[0]) ? 'uDeep' : 'deep';
-        m.fragmentShader = m.fragmentShader.replace(found[0], () => mirrorGLSL(deep, M)).replace('varying vec3 vW;', 'varying vec3 vW; uniform float uMirTop; uniform vec4 uMirPost[10]; uniform vec4 uMirArch; uniform vec4 uMirArchS; uniform sampler2D uMirCone; uniform vec4 uMirGrid;');
+        m.fragmentShader = m.fragmentShader.replace(found[0], () => mirrorGLSL(deep, M)).replace('varying vec3 vW;', 'varying vec3 vW; uniform vec3 uShal, uDeepC; uniform float uMirTop; uniform vec4 uMirPost[10]; uniform vec4 uMirArch; uniform vec4 uMirArchS; uniform sampler2D uMirCone; uniform vec4 uMirGrid;');
         m.uniforms.uMirTop = { value: this.mirrorTop() };
         m.uniforms.uMirPost = { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, -1e3)) };
         m.uniforms.uMirArch = { value: new THREE.Vector4(0, 0, 0, 0) }; m.uniforms.uMirArchS = { value: new THREE.Vector4(0, 0, 0, 0) };
@@ -291,50 +291,5 @@ export class MereWorld extends RegionWorld {
     return bestA;
   }
 
-  // the far land past the crater's ridge: Eleven Altars' FarLand with Mirrormere's own map cut, at one third
-  async farLand(quality) {
-    const reg = this.edgeRegion = makeRegion({ id: 'mirrormere', name: this.name, border: this.D.border, center: [this.middle.x, this.middle.z], style: 'needles', foot: 0.98 });
-    this.far = new MereFarLand({ scene: this.scene, region: reg, data: FARLAND, U, innerH: (x, z) => this.h(x, z), seam: SEAM, quality, k: this.D.scale.k, eaOff: this.D.scale.eaYOffset, sea: this.seaLevel, rmax: 22000 * this.D.scale.k });
-    await this.far.build();
-    this.adaptRegion();
-    this.stats.world += this.far.tris;
-  }
-  // Eleven Altars' chapter/edges.js adaptRegion, unchanged but for its names: past the seam the region's own ground sinks
-  // under the far land, and what grows there is let go
-  adaptRegion() {
-    const W = this, reg = this.edgeRegion, far = this.far, N = W.N, st = W.STEP, H0 = W.HALF, HM = W.HM;
-    const hTex = U.uH.value, h16 = hTex && hTex.image.data instanceof Uint16Array ? hTex.image.data : null;
-    let changed = 0;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const x = -H0 + i * st, z = -H0 + j * st, d = reg.dist(x, z); if (d <= SEAM) continue;
-      const k = sm(SEAM, SEAM + 0.012, d), ix = j * N + i;
-      HM[ix] = HM[ix] * (1 - k) + (far.heightAt(x, z) - 2.5) * k; changed++;
-      if (h16) h16[ix] = THREE.DataUtils.toHalfFloat(HM[ix]);
-      W.BM[ix * 4] = 0; W.BM[ix * 4 + 2] = 0;
-    }
-    if (hTex) hTex.needsUpdate = true; if (U.uB.value) U.uB.value.needsUpdate = true;
-    for (const c of W.chunks) {
-      const xs = [-H0 + c.i0 * st, -H0 + c.i1 * st], zs = [-H0 + c.j0 * st, -H0 + c.j1 * st];
-      if (!xs.some(x => zs.some(z => reg.dist(x, z) > SEAM - 0.05))) continue;
-      for (let l = 0; l < 4; l++) W.dropLod(c, l);
-      let lo = 1e9, hi = -1e9; for (let j = c.j0; j <= c.j1; j += 2) for (let i = c.i0; i <= c.i1; i += 2) { const h = HM[j * N + i]; lo = Math.min(lo, h); hi = Math.max(hi, h); }
-      c.lo = lo - 3; c.hi = hi + 1; c.box.min.y = c.lo; c.box.max.y = c.hi;
-      W.buildLod(c, 2); W.buildLod(c, 3);
-    }
-    if (W.td) { const T = W.TILE, n = W.TN; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (reg.dist(-H0 + (i + 0.5) * T, -H0 + (j + 0.5) * T) > SEAM - 0.01) { W.td[j * n + i] = 0; W.tf[j * n + i] = 0; } }
-    let gone = 0;
-    for (const kind of Object.values(W.kinds || {})) {
-      kind.cells = kind.cells.map(a => { const keep = []; for (const idx of a) { if (reg.dist(kind.pos[idx * 4], kind.pos[idx * 4 + 2]) > SEAM - 0.004) gone++; else keep.push(idx); } return Int32Array.from(keep); });
-    }
-    this.adapted = { cells: changed, props: gone };
-  }
-}
-
-// Eleven Altars' far land (edges/farland.js), with chapter/edges.js's lift, at one third. Altars: the map picture is read
-// three times as far out (one third size) and the right way round (z south here), and its heights are a third, measured
-// from the lake as the land's are. The sheet reaches 22 km / 3 (build.mjs lets farland.js take `rmax`).
-class MereFarLand extends FarLand {
-  dataUV(x, z) { const [AX, AY] = this.o.data.atlas, k = this.o.k; return [AX / 4 + x / k / 40, AY / 4 + z / k / 40]; }
-  mapH(x, z) { return (super.mapH(x, z) + this.o.eaOff - WL) * this.o.k + WL; }
-  ground(x, z) { return Math.max(this.o.sea, this.heightAt(x, z)); }
+  farLand(quality) { return this.layFar(FARLAND, quality); }      // the land past the frame: the Tidemark map's own (shared/mapland.js; Dec 21)
 }

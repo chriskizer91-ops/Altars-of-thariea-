@@ -17,10 +17,13 @@
 // marked here; nothing stands there until step 4.
 // Coordinates: x east, z south, metres.
 import { HEART } from 'ea/chapter/bogmire/sites.js';
+import { MAP_PLACES, fromMap } from '../shared/map_places.js';
 export { HEART };
 const { hypot, atan2, abs, min, max, PI, cos, sin } = Math;
 export const K = 1 / 3;      // the land's scale (bog_data.js scale.k)
 
+// (Dec 21) how far a spot is from the Tidemark map's own spot for a place: each search below takes the nearest good ground to it
+const offMap = (name, x, z) => fromMap('bogmire', name, { x, z });
 export function findSites(W) {
   const H = W.HALF, sd = (x, z) => W.shoreAt(x, z), inside = (x, z) => W.wallDist(x, z), wl = (x, z) => W.wlAt(x, z);
   const depth = (x, z) => wl(x, z) - W.h(x, z);
@@ -66,8 +69,8 @@ export function findSites(W) {
   const A = W.D.atlas, mpp = A.metresPerPixel;
   const LORE = { x: (1752 - A.centre[0]) * mpp, z: (2512 - A.centre[1]) * mpp };
   const pool = (x, z, r1 = 20 * K, r2 = 40 * K, dd = 1.0) => { let n = 0; for (let a = 0; a < 8; a++) for (const r of [r1, r2]) if (depth(x + cos(a * PI / 4) * r, z + sin(a * PI / 4) * r) > dd) n++; return n / 16; };
-  S.town = best(scan(4, (x, z) => { if (depth(x, z) < 1.2 || inside(x, z) < 150 * K || nearHeart(x, z, 120 * K)) return null; const p = pool(x, z); if (p < 0.5) return null; return p * 400 - hypot(x - LORE.x, z - LORE.z) * 0.5 / K; }));
-  if (!S.town) { S.town = best(scan(4, (x, z) => { if (depth(x, z) < 0.6 || inside(x, z) < 150 * K || nearHeart(x, z, 120 * K)) return null; return pool(x, z, 4, 8, 0.4) * 400 - hypot(x - LORE.x, z - LORE.z) * 0.5 / K; })); S.eased.push('town: the widest pool with 0.6 m of water'); }
+  S.town = best(scan(4, (x, z) => { if (depth(x, z) < 1.2 || inside(x, z) < 150 * K || nearHeart(x, z, 120 * K)) return null; const p = pool(x, z); if (p < 0.5) return null; return p * 150 - offMap('The drowned stilt town', x, z) * 3; }));
+  if (!S.town) { S.town = best(scan(4, (x, z) => { if (depth(x, z) < 0.6 || inside(x, z) < 150 * K || nearHeart(x, z, 120 * K)) return null; return pool(x, z, 4, 8, 0.4) * 150 - offMap('The drowned stilt town', x, z) * 3; })); S.eased.push('town: the widest pool with 0.6 m of water'); }
   S.town.lore = LORE;
   // the ferry chain: across a channel, the crossing nearest the way from the landing to the heart. Altars: the channels
   // are a third as wide, so a crossing of 10 to 40 m (Eleven Altars: 25 to 70 m, best near 40); the chain is as long as
@@ -80,28 +83,28 @@ export function findSites(W) {
       if (r1 >= w1 || r2 >= w1 || r1 + r2 < w0 || r1 + r2 > w1) continue; if (!bestC || r1 + r2 < bestC.w) bestC = { w: r1 + r2, a, r1, r2 }; }
     return bestC;
   };
-  S.ferry = best(scan(4, (x, z) => { if (depth(x, z) < 0.8 || inside(x, z) < 160 * K || nearHeart(x, z, 60 * K)) return null; const c = cross(x, z); if (!c) return null; return { s: -hypot(x - mid.x, z - mid.z) / K - abs(c.w - 20) * 3, c }; }));
+  S.ferry = best(scan(4, (x, z) => { if (depth(x, z) < 0.8 || inside(x, z) < 160 * K || nearHeart(x, z, 60 * K)) return null; const c = cross(x, z); if (!c) return null; return { s: -offMap('The ferry chain and sunk raft', x, z) * 3 - abs(c.w - 20), c }; }));
   if (S.ferry) { const c = S.ferry.c; S.ferry.yaw = c.a; S.ferry.ends = [{ x: S.ferry.x + sin(c.a) * (c.r1 + 3), z: S.ferry.z + cos(c.a) * (c.r1 + 3) }, { x: S.ferry.x - sin(c.a) * (c.r2 + 3), z: S.ferry.z - cos(c.a) * (c.r2 + 3) }]; }
   // the bell buoy: out in the widest open water
-  S.buoy = best(scan(5, (x, z) => { if (depth(x, z) < 1.2 || inside(x, z) < 160 * K || nearHeart(x, z, 80 * K) || hypot(x - S.town.x, z - S.town.z) < 250 * K) return null; return pool(x, z) * 100 - abs(sd(x, z) + 40 * K) * 0.2 / K; }));
+  S.buoy = best(scan(5, (x, z) => { if (depth(x, z) < 1.2 || inside(x, z) < 160 * K || nearHeart(x, z, 80 * K) || hypot(x - S.town.x, z - S.town.z) < 250 * K) return null; return pool(x, z) * 60 - offMap('The bell buoy', x, z) * 2; }));
   // the eel weirs: a narrow channel (Eleven Altars: 8 to 24 m across; Altars: 5 to 20), a line of stakes across it, away
   // from the other places
   const used = [S.landing, S.heart, S.town, S.ferry, S.buoy].filter(Boolean);
   S.weirs = best(scan(4, (x, z) => { const d = depth(x, z); if (d < 0.5 || d > 3 || inside(x, z) < 160 * K || used.some(u => hypot(x - u.x, z - u.z) < 220 * K)) return null;
     let k0 = null; for (let k = 0; k < 8; k++) { const a = k * PI / 8, dx = sin(a), dz = cos(a); let r1 = 0, r2 = 0; while (r1 < 20 && depth(x + dx * r1, z + dz * r1) > 0.2) r1 += 1; while (r2 < 20 && depth(x - dx * r2, z - dz * r2) > 0.2) r2 += 1; if (r1 < 20 && r2 < 20 && r1 + r2 > 5 && (!k0 || r1 + r2 < k0.w)) k0 = { w: r1 + r2, a }; }
-    return k0 ? { s: -k0.w - hypot(x - S.landing.x, z - S.landing.z) * 0.01 / K, w: k0.w, a: k0.a } : null; }));
+    return k0 ? { s: -k0.w * 0.5 - offMap('The eel weirs', x, z) * 2, w: k0.w, a: k0.a } : null; }));
   if (S.weirs) S.weirs.yaw = S.weirs.a;
   used.push(S.weirs);
   // the mire: a wide, flat stretch of peat just above the water (soft black mud, it sucks at your feet). Altars: its
   // ground is read a third as far out (3 and 7 m, not 10 and 20); the page lays the mire's full-size flat (r 24 m)
   S.mire = best(scan(5, (x, z) => { const d = depth(x, z); if (d > -0.1 || d < -1.6 || slope(x, z, 6) > 0.12 || inside(x, z) < 180 * K || used.filter(Boolean).some(u => hypot(x - u.x, z - u.z) < 200 * K)) return null;
-    let n = 0; for (let a = 0; a < 8; a++) for (const r of [10 * K, 20 * K]) { const dd = depth(x + cos(a * PI / 4) * r, z + sin(a * PI / 4) * r); if (dd < -0.05 && dd > -1.8) n++; } return n - hypot(x - S.landing.x, z - S.landing.z) * 0.004 / K; }));
+    let n = 0; for (let a = 0; a < 8; a++) for (const r of [10 * K, 20 * K]) { const dd = depth(x + cos(a * PI / 4) * r, z + sin(a * PI / 4) * r); if (dd < -0.05 && dd > -1.8) n++; } return n - offMap('The black mire', x, z) * 0.6; }));
   if (S.mire) S.mire.r = 24;
   used.push(S.mire);
   // the peat cutters' huts: on dry ground at the mire's far side from the landing (the huts and the mire are full size:
   // 38 m from the mire's middle, as Eleven Altars; Altars: and never on the mire's own 24 m, plus 8 m)
-  if (S.mire) { const a = atan2(S.mire.x - S.landing.x, S.mire.z - S.landing.z);
-    S.huts = best(around({ x: S.mire.x + sin(a) * 38, z: S.mire.z + cos(a) * 38 }, 30, 2, (x, z) => (sd(x, z) > 4 && depth(x, z) < -0.6 && inside(x, z) > 60 * K && hypot(x - S.mire.x, z - S.mire.z) > S.mire.r + 8 ? -slope(x, z, 4) * 30 - hypot(x - S.mire.x, z - S.mire.z) * 0.02 : null))) || { x: S.mire.x + sin(a) * 36, z: S.mire.z + cos(a) * 36 };
+  if (S.mire) { const q = MAP_PLACES.bogmire["The peat cutters' huts"][0], a = atan2(q[0] - S.mire.x, q[1] - S.mire.z);
+    S.huts = best(around({ x: S.mire.x + sin(a) * 38, z: S.mire.z + cos(a) * 38 }, 30, 2, (x, z) => (sd(x, z) > 3 && depth(x, z) < -0.35 && inside(x, z) > 60 * K && hypot(x - S.mire.x, z - S.mire.z) > S.mire.r + 8 ? -slope(x, z, 4) * 30 - hypot(x - S.mire.x, z - S.mire.z) * 0.02 : null))) || { x: S.mire.x + sin(a) * 36, z: S.mire.z + cos(a) * 36 };
     S.huts.yaw = a + PI; }
   // the dead lamp-poles: along the channels' banks all over the fen; every flame leans toward the dark heart. Altars:
   // a third as far apart (110 m / 3) and as far in from the wall; as many as there is room for, up to Eleven Altars' 46

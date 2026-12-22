@@ -15,6 +15,7 @@
 // own shape, so it reads the same either way round, except the town gate's turn, marked below).
 // Altars: the Knell (the Heartwood's great beastie, step 4) stands at S.knell, in the fallen belfry's clearing inside the
 // ring of the oldest trees, as in Eleven Altars. Step 4 places it there; until then that spot is kept empty (KNELL below).
+import { campPins, fromMap } from '../shared/map_places.js';      // where the Tidemark map has this land's places
 const { hypot, atan2, abs, min, max, cos, sin, PI } = Math;
 const K = 1 / 3;
 export const RING_R = 46;           // Eleven Altars' ring of the oldest trees round the belfry's clearing (sites.js RING_R), full size
@@ -130,7 +131,7 @@ export function heartSites(W) {
   // from their middles), aiming for 87 m (260 m)
   S.hollow = moved(best(scan(4, (x, z) => { if (inside(x, z) < R.hollowIn || sd(x, z) < R.hollowShore || slope(x, z, 6) > 0.25) return null;
     const far = min(...sitesAll.map(t => hypot(x - t.x, z - t.z) - t.r), hypot(x - S.landing.x, z - S.landing.z), hypot(x - S.ring.x, z - S.ring.z) - RING_R - 10);
-    if (far < R.hollowFar) return null; return W.b(x, z, 1) * 2 - abs(far - R.hollowAim) * 0.004 * 3 - slope(x, z, 6) * 6; })) || { x: S.town.x - 70, z: S.town.z - 70 }, 'hollow');
+    const o = fromMap('heartwood', 'The hollow giant', { x, z }); if (far < R.hollowFar && o > 45) return null; if (far < 14) return null; return W.b(x, z, 1) - o * 0.06 - slope(x, z, 6) * 6; /* (Dec 21: by the map's own spot) */ })) || { x: S.town.x - 70, z: S.town.z - 70 }, 'hollow');
 
   // the root bridge: roots grown right across a narrow neck of a green lake, bank to bank (full size: 14 to 38 m across).
   // Altars: scanned every 4 m (8 m), 45 m in from the wall (140 m)
@@ -141,7 +142,7 @@ export function heartSites(W) {
         if (L1 < 0 || L2 < 0) continue; const span = L1 + L2; if (span < 14 || span > 38) continue;
         const A = { x: p.x + dx * (L1 + 3), z: p.z + dz * (L1 + 3) }, B = { x: p.x - dx * (L2 + 3), z: p.z - dz * (L2 + 3) };
         if (!dry(A.x, A.z, 0.8) || !dry(B.x, B.z, 0.8)) continue;
-        const s = -abs(span - 24) * 0.4 - abs(W.h(A.x, A.z) - W.h(B.x, B.z)) * 0.8 - slope(A.x, A.z, 4) * 8 - slope(B.x, B.z, 4) * 8 - abs(L1 - L2) * 0.3;
+        const s = -abs(span - 24) * 0.4 - abs(W.h(A.x, A.z) - W.h(B.x, B.z)) * 0.8 - slope(A.x, A.z, 4) * 8 - slope(B.x, B.z, 4) * 8 - abs(L1 - L2) * 0.3 - fromMap('heartwood', 'The root bridge', p) * 0.25;      // (Dec 21: nearest the map's own spot)
         if (!bb || s > bb.s) bb = { s, a: A, b: B, wl: wl(p.x, p.z), mid: { x: (A.x + B.x) / 2, z: (A.z + B.z) / 2 } }; } }
     S.bridge = bb; }
 
@@ -174,7 +175,10 @@ export function heartSites(W) {
   const land = scan(4, (x, z) => { const s = sd(x, z); if (s < R.lesserShore || inside(x, z) < R.lesserIn || slope(x, z, 4) > R.lesserSlope || !dry(x, z, 1) || !soft.on(x, z)) return null;
     if (sitesAll.some(t => hypot(x - t.x, z - t.z) < t.r + 22) || hypot(x - S.ring.x, z - S.ring.z) < RING_R + 20) return null; return 1; });
   const near = best(land.filter(p => hypot(p.x - S.landing.x, p.z - S.landing.z) > R.lesserFirst).map(p => ({ ...p, s: -hypot(p.x - S.landing.x, p.z - S.landing.z) })));
-  S.lesser = spread(land.filter(p => keepOff.every(q => hypot(p.x - q.x, p.z - q.z) > R.lesserKeep)), R.lesserN, R.lesserGap, [], near)
+  // (Dec 21) the map's own spots first, then the spreading rule
+  const pool = land.filter(p => keepOff.every(q => hypot(p.x - q.x, p.z - q.z) > R.lesserKeep)), got = campPins('heartwood', pool, near ? [near] : [], { n: R.lesserN, gap: R.lesserGap });
+  while (got.length < R.lesserN) { let b = null, bd = -1; for (const p of pool) { const dd = min(...got.map(q => hypot(p.x - q.x, p.z - q.z)), 1e9); if (dd > bd) { bd = dd; b = p; } } if (!b || bd < R.lesserGap) break; got.push(b); }
+  S.lesser = got
     .map((p, i) => ({ id: 'heartwood-camp-' + (i + 1), kind: 'lesser', x: p.x, z: p.z, rot: atan2(S.great.x - p.x, S.great.z - p.z) }));
   S.landPool = land.length;
   // Altars: where the Knell stands (step 4: until then nothing stands there; the great altar lights without it)

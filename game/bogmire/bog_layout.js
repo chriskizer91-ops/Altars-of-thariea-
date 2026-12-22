@@ -70,7 +70,7 @@ export function clearings(P) {
 //   the first: the nearest spot to the landing that is 40 m from it there, 40/3 m here (and see FIRST below)
 //   then each next one as far as it can be from those already chosen, never nearer than 300 m there, 100 m here; up
 //     to seven, fewer where no spot that far apart is left
-export const CAMP = { scan: 14 * K, shore: 14 * K, inside: max(170 * K, 60), slope: 0.1, keep: max(60 * K, 14), heartPad: 60 * K, first: { landing: 40 * K }, gap: 300 * K, n: 7, dry: 0.6, foot: 3 };
+export const CAMP = { scan: 14 * K, shore: 14 * K, inside: max(170 * K, 60), slope: 0.16, keep: max(60 * K, 14), heartPad: 60 * K, first: { landing: 40 * K }, gap: 300 * K, n: 7, dry: 0.4, foot: 3 }      // (Dec 21: 0.4 m over the water, not 0.6: the map's fen lies lower);
 export function campSpots(W, P) {
   const H = W.HALF, C = CAMP, sd = (x, z) => W.shoreAt(x, z);
   const slope = (x, z, r = 4) => max(...[[r, 0], [-r, 0], [0, r], [0, -r]].map(([a, b]) => abs(W.h(x + a, z + b) - W.h(x, z)) / r));

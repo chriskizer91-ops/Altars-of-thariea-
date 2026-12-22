@@ -13,7 +13,9 @@
 // Altars: the ground and the plants are walk-sized things, so Eleven Altars' own numbers for them (metres) are kept at one
 // third, as Mirrormere keeps "the ground she stands on" full size. Everything here is new unless it says it is someone's.
 import * as THREE from 'three';
-import TEX from './meadow_tex.js';
+import { mapTerrain } from '../shared/mapland.js';
+import { mapPictures } from '../shared/map_tex.js';
+import { fbm, noise, smooth } from 'ea/noise.js';
 import EAPLACE from 'ea/regions/places/bogmire.js';
 import { covenTreeKinds, OLD_TREES } from '../shared/trees.js';
 import { WALL } from 'ea/regions/region.js';
@@ -23,27 +25,19 @@ export const LOOK = { peat: [0.035, 0.028, 0.022, 0.55] };
 
 export function bogPlace(data, Q) {
   const P = EAPLACE;
-  const tex = (uri) => { const t = new THREE.TextureLoader().load(uri); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-  const terrain = typeof document === 'undefined' ? undefined : {      // (no painted ground in the node checks: no pictures there)
-    // Home Isle's: Coven's own painted ground (isle_place.js terrain). Altars (Bogmire): the peat near the water darker
-    uniforms: { uTGrass: { value: tex(TEX.grass) }, uTForest: { value: tex(TEX.forest) }, uTRock: { value: tex(TEX.rock) }, uTDirt: { value: tex(TEX.dirt) }, uTGain: { value: 4.2 },
-      uPeat: { value: new THREE.Vector4(...LOOK.peat) } },
-    decl: 'uniform sampler2D uTGrass; uniform sampler2D uTForest; uniform sampler2D uTRock; uniform sampler2D uTDirt; uniform float uTGain; uniform vec4 uPeat;',
-    glsl: `{ float vv=vivAt(vW.xz); vec2 q=vW.xz;
-        vec3 tg=mix(texture2D(uTGrass,q/4.).rgb,texture2D(uTGrass,q/17.+0.37).rgb,0.4)*vec3(0.9,1.0,0.72);
-        vec3 tf=texture2D(uTForest,q/3.4).rgb, tr=texture2D(uTRock,q/5.).rgb, td=texture2D(uTDirt,q/4.).rgb;
-        vec3 cc=mix(tg,tf,smoothstep(0.25,0.85,b.g));
-        cc=mix(cc,tr*vec3(0.8,0.8,0.68),max(b.a,smoothstep(0.6,0.4,n.y)));
-        cc=mix(cc,mix(td,vec3(0.16,0.14,0.11),0.5),b2.a*0.85);
-        cc=mix(cc,cc*0.4,b2.r*0.55);
-        cc=mix(cc,vec3(0.02,0.018,0.016),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
-        cc*=uTGain*(0.85+0.3*n2);
-        cc=mix(cc,uPeat.rgb*uTGain,uPeat.a*(1.-smoothstep(wl+0.3,wl+1.6,vW.y)));      /* Altars (Bogmire): wet black peat by the water */
-        c=mix(cc,c,vv); }`,
-  };
+  // (Dec 21) the ground in the Tidemark map's colours (shared/mapland.js): its fen is moss and sedge in patches, yellow-green on
+  // the drier tussocks and dark green between them, black peat by the water
+  const terrain = mapTerrain(mapPictures(), { shingle: false, beach: 0.12, uniforms: { uPeat: { value: new THREE.Vector4(...LOOK.peat) } }, decl: 'uniform vec4 uPeat; ',
+    glsl: `{ float mo=smoothstep(0.42,0.6,vnoise(q*0.085)*0.6+vnoise(q*0.23+5.)*0.4); vec3 fg=mix(c*vec3(0.62,0.86,0.62),c*vec3(1.75,1.55,0.62),mo); c=mix(fg,c,clamp(max(mm.r,max(mm.g,mm.a)),0.,1.));
+      c=mix(c,uPeat.rgb,uPeat.a*(1.-smoothstep(wl+0.05,wl+0.4,vW.y))); }` });
   return {
     ...P,
-    terrain,
+    terrain, walls: [],
+    // (Dec 21) the map's fen water: slate blue-grey, darker where it is deep
+    water: { ...P.water, map: { shallow: '#4f7078', deep: '#16282d' } },
+    bowl(world, x, z, d) { return Math.min(3.4, 0.25 + d * 0.16 + d * d * 0.004) + fbm(x * 0.06, z * 0.06, 2) * 0.25 * smooth(2, 10, d); },
+    // the map's own low ground, with Eleven Altars' tussocks on it (knee-high clumps of peat and sedge)
+    ground(world, x, z, h, L, sd, w) { return h + Math.max(0, noise(x * 0.55, z * 0.55) - 0.55) * 0.9 * Math.min(1, w.fen) * smooth(0.5, 4, sd); },
     // Eleven Altars' own rule (willow by the water, else birch), with Coven's Look A birch for its birch
     species(W, x, z, sp, w, sd, R) {
       const s = P.species(W, x, z, sp, w, sd, R);
