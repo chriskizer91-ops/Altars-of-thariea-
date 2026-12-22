@@ -16,7 +16,7 @@ TOWER.rot = atan2(LANDING.x - TOWER.x, LANDING.z - TOWER.z);                    
 const S = sin(TOWER.rot), C = cos(TOWER.rot);
 export const toWorld = (x, z) => ({ x: TOWER.x + x * C + z * S, z: TOWER.z - x * S + z * C });      // the tower's own metres to the island's
 export const toTower = (x, z) => { const dx = x - TOWER.x, dz = z - TOWER.z; return { x: dx * C - dz * S, z: dx * S + dz * C }; };
-export const ROAD = { from: 24.6, to: 152, w: 4.6, bend: 5.5 };                      // along the tower's +z, from the foot of its steps to the landing
+export const ROAD = { from: 24.6, to: 169, w: 4.6, bend: 5.5 };                      // along the tower's +z, from the foot of its steps to the landing
 export const roadX = z => ROAD.bend * sin((z - ROAD.from) / (ROAD.to - ROAD.from) * 6.2832) * min(1, max(0, (z - ROAD.from) / 20));
 // how far from the road's middle, and how far along it
 export function roadAt(x, z) { const p = toTower(x, z); if (p.z < ROAD.from - 8 || p.z > ROAD.to + 6) return null; const d = Math.abs(p.x - roadX(p.z)); return d < 60 ? { d, z: p.z } : null; }

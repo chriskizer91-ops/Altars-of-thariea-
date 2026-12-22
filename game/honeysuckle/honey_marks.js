@@ -45,7 +45,7 @@ export class HoneyMarks {
     const levels = {}; for (const p of X.parts) (levels[p.name] = levels[p.name] || [])[p.lod || 0] = p;
     this.levels = levels;
     for (const [name, L] of Object.entries(levels)) {
-      const flower = name === 'flowers' || name.startsWith('flowers'), leaf = name.startsWith('leaves'), o = flower ? { lift: 0.32, glow: 0.7, bloom: this.wave, gold: this.gold, gain: 1.0, key: 'bloom' } : leaf ? { lift: 0.16, gain: 1.1, key: 'leaf' } : opt;
+      const flower = name === 'flowers' || name.startsWith('flowers'), leaf = name.startsWith('leaves'), o = flower ? { lift: 0.32, glow: 0.7, bloom: this.wave, gold: this.gold, gain: 1.0, key: 'bloom' } : leaf ? { lift: 0.16, gain: 1.1, gild: this.wave, gold: this.gold, key: 'leaf' } : opt;
       const c = (X.meta[name] || {}).c, e = { name, L: [], y: c ? c[1] : 66, spin: name === 'dial' ? 0.03 : name === 'wheel' ? -0.02 : 0, band: null };
       if (flower || leaf) {
         for (let b = 0; b < BANDS; b++) { const f = { name: name + b, L: [], y: 0, band: b }; for (let l = 0; l < 3; l++) { const p = L[l]; if (!p) continue; const C = X.copies(p), want = []; for (let i = 0; i < C.n; i++) if (min(BANDS - 1, max(0, floor(C.inst[i * 16 + 13] / 133 * BANDS))) === b) want.push(i); f.y = (b + 0.5) * 133 / BANDS; if (!want.length) { f.L[l] = null; continue; } const m = X.mesh(p, { ...o, gold: this.gold }, want); f.L[l] = m; m.visible = false; g.add(m); } this.parts.push(f); }

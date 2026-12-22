@@ -57,16 +57,16 @@ export async function openModel(PACK, o = {}) {
       const lift = opts.lift || 0, leafy = side === 2 && !!opts.sway;
       m.onBeforeCompile = sh => {
         sh.uniforms.uLift = m.userData.lift; sh.uniforms.uGoldK = opts.gold || { value: 0 };
-        if (opts.sway || opts.bloom) { sh.uniforms.uTime = U.uTime; sh.uniforms.uWave = opts.bloom || { value: 1e4 };
+        if (opts.sway || opts.bloom || opts.gild) { sh.uniforms.uTime = U.uTime; sh.uniforms.uWave = opts.bloom || opts.gild || { value: 1e4 };
           sh.vertexShader = 'uniform float uTime, uWave;\n' + (opts.sway ? 'attribute float sway;\n' : '') + 'varying float vOpen;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
             vOpen=0.;
-            ${opts.bloom ? `{ float y0=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).y; float k=smoothstep(0.,7.,uWave-y0); float pop=k*(1.+0.35*sin(k*3.1416)); transformed*=mix(0.34,1.12,pop); vOpen=k; }` : ''}
+            ${opts.bloom ? `{ float y0=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).y; float k=smoothstep(0.,7.,uWave-y0); float pop=k*(1.+0.35*sin(k*3.1416)); transformed*=mix(0.34,1.85,pop); vOpen=k; }` : ''}${opts.gild ? `{ float y0=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).y; vOpen=smoothstep(0.,7.,uWave-y0); }` : ''}
             ${opts.sway ? `{ vec3 wp=(modelMatrix*${'\n#ifdef USE_INSTANCING\n'}instanceMatrix*${'\n#endif\n'}vec4(0.,0.,0.,1.)).xyz; float w=uTime*1.1+wp.x*0.13+wp.z*0.17; float a=sway*sway; transformed.x+=a*(sin(w+position.y*0.21)*0.34+sin(w*2.3+position.x*0.5)*0.12); transformed.z+=a*cos(w*0.83+position.y*0.17)*0.28; transformed.y+=a*sin(w*1.7+position.x*0.7)*0.07; }` : ''}`);
           sh.fragmentShader = 'varying float vOpen;\n' + sh.fragmentShader; }
         // leaves and flowers face out from the crown whichever side is seen, so their light rolls over it
         if (leafy) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'));
         sh.fragmentShader = 'uniform float uLift, uGoldK;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          totalEmissiveRadiance+=diffuseColor.rgb*uLift;${opts.bloom ? '\n          totalEmissiveRadiance+=(diffuseColor.rgb*vec3(0.62,0.40,0.12)+vec3(0.10,0.048,0.004))*vOpen*uGoldK;' : ''}`);
+          totalEmissiveRadiance+=diffuseColor.rgb*uLift;${opts.bloom ? '\n          totalEmissiveRadiance+=(diffuseColor.rgb*vec3(0.62,0.40,0.12)+vec3(0.10,0.048,0.004))*vOpen*uGoldK;' : ''}${opts.gild ? '\n          totalEmissiveRadiance+=(diffuseColor.g*vec3(1.1,0.55,0.03)+vec3(0.05,0.024,0.))*vOpen*uGoldK;' : ''}`);
       };
       m.userData.lift = { value: lift }; m.customProgramCacheKey = () => 'honeytower' + key + (opts.sway ? 's' : '') + (opts.bloom ? 'b' : '') + (leafy ? 'l' : '');
       MATS.set(key, m); return m;
