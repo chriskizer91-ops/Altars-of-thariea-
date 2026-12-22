@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:39:24.065Z",
+ "when": "2026-12-22T00:30:52.856Z",
  "pass": 37,
  "of": 37,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 20
+    "ms": 40
    }
   },
   {
@@ -48,19 +48,19 @@
     "iris": [
      {
       "closed": true,
-      "at": 326.192874
+      "at": 620.956755
      },
      {
       "closed": false,
-      "at": 353.933653
+      "at": 669.371357
      },
      {
       "closed": true,
-      "at": 472.990897
+      "at": 821.888477
      },
      {
       "closed": false,
-      "at": 479.047085
+      "at": 826.996207
      }
     ]
    }
@@ -365,13 +365,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.52,
+      "gauge": 0.63,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.69,
+      "gauge": 0.75,
       "down": false
      }
     ],
@@ -472,7 +472,7 @@
   {
    "what": "gate won: Ember-in-Hand was cast in the gate (the rings thaw with it)",
    "ok": true,
-   "got": 8
+   "got": 9
   },
   {
    "what": "gate won: when the Orrery Freezes, its own Freeze move plays (every 6th of its turns on Easy)",

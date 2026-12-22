@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:40:34.012Z",
+ "when": "2026-12-22T00:50:23.729Z",
  "pass": 38,
  "of": 38,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 20
+    "ms": 19
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 425.282893
+     "at": 495.400843
     },
     {
      "closed": false,
-     "at": 452.608722
+     "at": 521.569347
     },
     {
      "closed": true,
-     "at": 567.943095
+     "at": 631.549176
     },
     {
      "closed": false,
-     "at": 574.457163
+     "at": 636.946132
     }
    ]
   },
@@ -191,13 +191,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.55,
+      "gauge": 0.63,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.56,
+      "gauge": 0.7,
       "down": false
      }
     ],
@@ -259,6 +259,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -283,6 +284,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -307,6 +309,7 @@
      {
       "kind": "snarls",
       "keys": [
+       "snarlMere",
        "snarlMere"
       ],
       "at": [
@@ -387,13 +390,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.7,
+      "gauge": 0.63,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.6,
+      "gauge": 0.53,
       "down": false
      }
     ],

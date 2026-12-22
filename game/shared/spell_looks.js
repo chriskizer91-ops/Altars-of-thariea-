@@ -79,8 +79,15 @@ export class SpellLooks {
   // a flat ring of light on the ground, opening or closing
   halo(p, c, r0, r1, len, op = 0.8, tex = T.ring()) { const f = this.start(len, t => { const k = t / len; m.scale.setScalar(r0 + (r1 - r0) * (1 - (1 - k) * (1 - k))); m.material.opacity = op * (1 - k) * cl(t * 8); }), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tex, color: hex(c), ...add, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.copy(p).y += 0.06; m.renderOrder = 6; this.put(f, m); return f; }
   // a shaft of light standing on the ground
-  shaft(p, c, r, h, len, op = 0.7) { const geo = new THREE.PlaneGeometry(r * 2, h); geo.translate(0, h / 2, 0); const mat = new THREE.MeshBasicMaterial({ map: T.beam(), color: hex(c), ...add, side: THREE.DoubleSide }), g = new THREE.Group(); for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(geo, mat); m.rotation.y = i * Math.PI / 3; m.renderOrder = 7; g.add(m); } g.position.copy(p);
-    const f = this.start(len, t => { const k = t / len; mat.opacity = op * sm(0, 0.12, k) * (1 - sm(0.55, 1, k)); g.scale.set(0.6 + 0.4 * sm(0, 0.3, k), 1, 0.6 + 0.4 * sm(0, 0.3, k)); }); this.put(f, g); return f; }
+  // (a round, soft column: brightest where one looks through its middle, gone at its edges, its top and just above the ground,
+  // so it never cuts a hard line across a witch or the grass; its near side is faint, so a witch inside it stays plain to see)
+  shaft(p, c, r, h, len, op = 0.7) {
+    const geo = new THREE.CylinderGeometry(r, r * 0.82, h, 28, 1, true); geo.translate(0, h / 2, 0);
+    const mat = new THREE.ShaderMaterial({ ...add, side: THREE.DoubleSide, uniforms: { col: { value: hex(c) }, op: { value: 0 }, t: { value: 0 }, h: { value: h } },
+      vertexShader: 'varying vec3 vN, vV; varying vec2 vU; varying float vY; void main() { vU = uv; vY = position.y; vN = normalMatrix * normal; vec4 q = modelViewMatrix * vec4(position, 1.0); vV = -q.xyz; gl_Position = projectionMatrix * q; }',
+      fragmentShader: 'uniform vec3 col; uniform float op, t, h; varying vec3 vN, vV; varying vec2 vU; varying float vY; void main() { vec3 n = normalize(vN), v = normalize(vV); float f = abs(dot(n.xz, normalize(v.xz + 1e-5))); float s = 0.72 + 0.16 * sin(vU.x * 88.0 + t * 1.3) + 0.12 * sin(vU.x * 151.0 - t * 2.1); float y = smoothstep(0.0, 0.7, vY) * (1.0 - smoothstep(h * 0.35, h, vY)); gl_FragColor = vec4(col * f * f * f * s * y * op * (gl_FrontFacing ? 0.10 : 0.42), 1.0); }' });
+    const m = new THREE.Mesh(geo, mat); m.renderOrder = 7; m.position.copy(p);
+    const f = this.start(len, t => { const k = t / len, w = 0.6 + 0.4 * sm(0, 0.3, k); mat.uniforms.op.value = op * sm(0, 0.12, k) * (1 - sm(0.55, 1, k)); mat.uniforms.t.value = t; m.scale.set(w, 1, w); }); this.put(f, m); return f; }
 
   // ---------------------------------------------------------------- Crescent Blades: n moon blades rise round her, then fly one by one
   // at: [() => point], a place for each foe; every foe gets all n

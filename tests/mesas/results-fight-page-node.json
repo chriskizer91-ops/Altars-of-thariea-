@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:40:32.571Z",
+ "when": "2026-12-22T00:31:14.510Z",
  "pass": 41,
  "of": 41,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 20
+    "ms": 27
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 3918.994875
+     "at": 5047.023034
     },
     {
      "closed": false,
-     "at": 3946.469164
+     "at": 5082.076345
     },
     {
      "closed": true,
-     "at": 4060.767445
+     "at": 5215.114535
     },
     {
      "closed": false,
-     "at": 4066.16109
+     "at": 5220.667069
     }
    ]
   },
@@ -143,7 +143,7 @@
    "what": "husk: frames and taps (careful, L17)",
    "ok": true,
    "got": {
-    "frames": 725,
+    "frames": 723,
     "taps": 6
    }
   },
@@ -311,6 +311,31 @@
      "flinch",
      "flinch",
      "flinch",
+     "gnaw",
+     "attack",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "attack",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
+     "flinch",
      "flinch",
      "flinch",
      "gnaw",
@@ -323,38 +348,10 @@
      "flinch",
      "flinch",
      "attack",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "attack",
-     "flinch",
      "attack",
      "flinch",
      "flinch",
      "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "gnaw",
-     "flinch",
-     "flinch",
-     "flinch",
-     "flinch",
-     "attack",
-     "flinch",
-     "attack",
      "flinch",
      "cutloose",
      "cutloose"
@@ -417,13 +414,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.69,
+      "gauge": 0.61,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.62,
+      "gauge": 0.63,
       "down": false
      }
     ],

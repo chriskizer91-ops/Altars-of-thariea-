@@ -90,10 +90,10 @@ export class FightSpells {
     const S = this.f.stage, H = this.f.heroes, out = Math.sign(S.perp.dot(h.w.pos.clone().sub(S.c0))) || 1, gap = H[0].w.pos.distanceTo(H[1].w.pos) / 2, d = both ? this.far(gap + 1.25, 1.55) : this.far(1.15, 1.35), mid = () => (both ? H[0].w.pos.clone().lerp(H[1].w.pos, 0.5) : h.w.pos.clone());
     return { look: () => mid().add(V3(0, 1.12, 0)), pos: () => mid().addScaledVector(S.dir, d * 0.95).addScaledVector(S.perp, both ? 0 : out * d * 0.32).add(V3(0, 1.25, 0)), push: 0.12 };
   }
-  // she and what she has called up beside her (it stands on the side toward the middle)
+  // she and what she has called up beside her (it stands on the side toward the middle) (the stag then steps out toward the foe: the camera keeps well back)
   onCalled(h) {
-    const S = this.f.stage, out = Math.sign(S.perp.dot(h.w.pos.clone().sub(S.c0))) || 1, mid = () => h.w.pos.clone().addScaledVector(S.perp, -out * 0.7), d = this.far(2.1, 1.75);
-    return { look: () => mid().add(V3(0, 1.35, 0)), pos: () => mid().addScaledVector(S.perp, -out * d * 0.42).addScaledVector(S.dir, d * 0.9).add(V3(0, 1.0, 0)), push: 0.12 };
+    const S = this.f.stage, out = Math.sign(S.perp.dot(h.w.pos.clone().sub(S.c0))) || 1, mid = () => h.w.pos.clone().addScaledVector(S.perp, -out * 0.7), d = this.far(3.3, 2.3);
+    return { look: () => mid().add(V3(0, 1.55, 0)), pos: () => mid().addScaledVector(S.perp, -out * d * 0.5).addScaledVector(S.dir, d * 0.9).add(V3(0, 1.1, 0)), push: 0.12 };
   }
   // a summon: it stands at the witches' side of the field; seen whole, she small beneath it
   onSummon(at, tall, wide) {

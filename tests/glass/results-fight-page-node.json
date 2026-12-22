@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:52:20.325Z",
+ "when": "2026-12-22T00:30:54.679Z",
  "pass": 40,
  "of": 40,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 33
+    "ms": 43
    }
   },
   {
@@ -40,19 +40,19 @@
    "got": [
     {
      "closed": true,
-     "at": 1238.891327
+     "at": 1088.674731
     },
     {
      "closed": false,
-     "at": 1280.016834
+     "at": 1138.318417
     },
     {
      "closed": true,
-     "at": 1410.702175
+     "at": 1325.369595
     },
     {
      "closed": false,
-     "at": 1416.925178
+     "at": 1330.5064
     }
    ]
   },
@@ -107,7 +107,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 891,
+    "frames": 890,
     "taps": 6
    }
   },
@@ -193,9 +193,8 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -218,9 +217,8 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -243,9 +241,8 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -263,7 +260,7 @@
    "what": "encounter: about a third are husks (huskShare 0.35); none once the Hourglass is cut loose",
    "ok": true,
    "got": {
-    "husks": 145,
+    "husks": 127,
     "after": 0
    }
   },
@@ -276,9 +273,8 @@
     "n": 1,
     "log": [
      {
-      "kind": "husk",
+      "kind": "snarls",
       "keys": [
-       "husk",
        "snarlGlass"
       ],
       "at": [
@@ -400,13 +396,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.68,
+      "gauge": 0.67,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.78,
+      "gauge": 0.8,
       "down": false
      }
     ],
@@ -473,8 +469,8 @@
    "ok": true,
    "got": {
     "turns": 2,
-    "sand": 4,
-    "held": 0
+    "sand": 3,
+    "held": 1
    }
   },
   {
@@ -514,7 +510,7 @@
    "got": {
     "result": "won",
     "turns": 2,
-    "sandglass": 4
+    "sandglass": 3
    }
   },
   {

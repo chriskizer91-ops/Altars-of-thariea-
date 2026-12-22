@@ -1,7 +1,7 @@
 {
- "made": "2026-12-14T20:21:57.074Z",
+ "made": "2026-12-22T00:33:58.363Z",
  "n": 200,
- "ms": 49013,
+ "ms": 112994,
  "kits": {
   "A6": {
    "words": "arriving from Mirrormere: level 6, the altar Mirrormere's great altar left",
@@ -30,19 +30,15 @@
     },
     "menu": {
      "io": [
-      "Starbolt",
-      "Moonwell",
-      "Bramble Cradle",
       "Crescent Blades",
+      "Thornwake",
       "Lunar Mend",
-      "Silverleaf Salve",
-      "Undertow"
+      "Bramble Cradle"
      ],
      "kore": [
       "Jest Sparks",
-      "Mirage",
       "Gale Knot",
-      "Undertow"
+      "Mirage"
      ]
     },
     "greats": {
@@ -94,7 +90,7 @@
     "worn": {
      "io": [
       "Crescent Herb Knife",
-      "Eel-Skin Cord",
+      "Leather Bracers",
       "Silver Thimble"
      ],
      "kore": [
@@ -103,19 +99,15 @@
     },
     "menu": {
      "io": [
-      "Starbolt",
-      "Moonwell",
-      "Bramble Cradle",
       "Crescent Blades",
+      "Thornwake",
       "Lunar Mend",
-      "Silverleaf Salve",
-      "Undertow"
+      "Bramble Cradle"
      ],
      "kore": [
       "Jest Sparks",
-      "Mirage",
       "Gale Knot",
-      "Undertow"
+      "Mirage"
      ]
     },
     "greats": {
@@ -167,7 +159,7 @@
     "worn": {
      "io": [
       "Thornwood Staff",
-      "Eel-Skin Cord",
+      "Leather Bracers",
       "Silver Thimble"
      ],
      "kore": [
@@ -176,20 +168,15 @@
     },
     "menu": {
      "io": [
-      "Starbolt",
-      "Moonwell",
-      "Bramble Cradle",
       "Crescent Blades",
-      "Lunar Mend",
-      "Silverleaf Salve",
       "Thornwake",
-      "Undertow"
+      "Lunar Mend",
+      "Bramble Cradle"
      ],
      "kore": [
       "Jest Sparks",
-      "Mirage",
       "Gale Knot",
-      "Undertow"
+      "Mirage"
      ]
     },
     "greats": {
@@ -289,7 +276,7 @@
  "testers": {
   "cards": {
    "name": "Card-follower",
-   "words": "A first-time player doing what the lesson cards say: her first spell at the first foe; against the Lantern Choir what the bar says its part takes (Blade for the lamp-strings, her first spell for the spokes, her great ritual for the heart, and her first spell while it gathers); Lunar Mend or Silverleaf Salve when a witch is under 45, Bramble Cradle when one is under 70 and no thorns are up (gate fights only)."
+   "words": "A first-time player doing what the lesson cards say: her first spell at the first foe; against a great beastie what the bar says its part takes (Blade, a spell or her great ritual, and her first spell while it gathers), and Blade when a thread frays; at a gate Lunar Mend when a witch is near half (under 60) or down, Bramble Cradle when one is under 70 and no thorns are up."
   },
   "masher": {
    "name": "Blade masher",
@@ -297,7 +284,7 @@
   },
   "oneSpell": {
    "name": "One-spell player",
-   "words": "Always her first spell (Io: Starbolt, Kore: Jest Sparks), at the first foe; never anything else."
+   "words": "Always her first spell (Io: Crescent Blades, Kore: Jest Sparks), at the first foe; never anything else."
   },
   "careless": {
    "name": "Never heals, never guards",
@@ -305,7 +292,7 @@
   },
   "careful": {
    "name": "Careful player",
-   "words": "Has learned each foe's rhythm (its sweeps, the Choir's hum) and the size of its blows (the numbers she has seen): heals when a witch is under 55, or when the next blow could take one to the ground (Silverleaf Salve for one low witch, Lunar Mend when both are down a lot); before a sweep Io raises Bramble Cradle if its thorns are not up, Kore Mirage if she is under 70; against the Lantern Choir what its part takes, her strongest spell for the spokes, and while her great ritual gathers at the heart she heals, guards or waits with Blade; otherwise her strongest spell at the weakest foe."
+   "words": "Has learned each foe's rhythm and the size of its blows: Lunar Mend when a witch is under 55, down, or could fall to the next blow; before a sweep Bramble Cradle, and Mirage to draw the blows when a witch is low; against a great beastie what its part takes, with her strongest spell; keeps a mark, a flame and a moon going once she has them, and sends Envoi where it counts; Blade when a thread frays; in a pack the weakest foe first."
   },
   "random": {
    "name": "Random tapper",
@@ -423,26 +410,49 @@
     },
     "hard": {
      "choir": {
-      "hit": 70,
-      "sweep": 42,
+      "hit": 109,
+      "sweep": 65,
       "sweepEvery": 2,
       "gauge": 3.4,
       "retort": true,
-      "mend": 0
+      "mend": 0,
+      "parts": [
+       {
+        "curse": 1650
+       },
+       {
+        "curse": 1500
+       },
+       {
+        "curse": 1300
+       }
+      ]
      }
     },
     "crazy": {
      "choir": {
-      "hit": 70,
-      "sweep": 60,
+      "hit": 109,
+      "sweep": 93,
       "sweepEvery": 2,
       "gauge": 2.9,
       "retort": true,
-      "mend": 0
+      "mend": 0,
+      "parts": [
+       {
+        "curse": 1950
+       },
+       {
+        "curse": 1750
+       },
+       {
+        "curse": 1500
+       }
+      ]
      }
     }
    },
-   "_settings": "each setting's numbers laid over the Choir's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Tuned with the virtual play testers."
+   "_settings": "each setting's numbers laid over the Choir's row for the gate (fight_core.js foeSpec). The four settings' meaning is the shared one (game/shared/rules/bosses.json lines; Christopher, Dec 11); the cap from earlier gate bosses (boss_rules.js bossChoices, Journey.ceiling) is the same. Tuned with the virtual play testers.",
+   "_dec21": "Dec 21, 2026: raised to match the thirteen spells that grow (blows x, curse x: hard x1.55/1.2, crazy x1.55/1.4), worked out by the pretend players (tests/bogmire/playtest.mjs) against docs/balance/bogmire-targets.json."
   },
   "gauge": {
    "io": 3.2,
@@ -490,7 +500,7 @@
    "turns": 3.26,
    "turnsMin": 3,
    "taps": 3.26,
-   "seconds": 14.687500000000005,
+   "seconds": 17.235999999999997,
    "lostIo": 6.945999999999994,
    "lostKore": 5.561999999999989,
    "blows": 6.253999999999992,
@@ -505,13 +515,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 400,
-    "starbolt": 252
+    "crescentBlades": 252
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.795,
-    "starbolt": 0.205
+    "jestSparks": 0.733,
+    "crescentBlades": 0.267
    }
   },
   {
@@ -523,15 +533,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.29,
+   "turns": 3.225,
    "turnsMin": 3,
-   "taps": 3.29,
-   "seconds": 12.121500000000008,
-   "lostIo": 7.398999999999992,
+   "taps": 3.225,
+   "seconds": 11.989500000000007,
+   "lostIo": 7.323499999999992,
    "lostKore": 5.30449999999999,
-   "blows": 6.351749999999995,
-   "worst": 6.343661152752658,
-   "worstWon": 6.343661152752658,
+   "blows": 6.313999999999994,
+   "worst": 6.305925303696053,
+   "worstWon": 6.305925303696053,
    "worstWonP10": 5.136986301369859,
    "worstWonP90": 7.547169811320757,
    "fell": 0,
@@ -540,7 +550,7 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 658
+    "blade": 645
    },
    "xp": 8,
    "turnsWonMin": 3,
@@ -560,7 +570,7 @@
    "turns": 3.32,
    "turnsMin": 3,
    "taps": 3.32,
-   "seconds": 14.813500000000003,
+   "seconds": 17.395499999999984,
    "lostIo": 8.380499999999985,
    "lostKore": 4.583499999999993,
    "blows": 6.481999999999989,
@@ -574,14 +584,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 264,
+    "crescentBlades": 264,
     "jestSparks": 400
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.785,
-    "starbolt": 0.215
+    "jestSparks": 0.721,
+    "crescentBlades": 0.279
    }
   },
   {
@@ -596,7 +606,7 @@
    "turns": 3.305,
    "turnsMin": 3,
    "taps": 3.305,
-   "seconds": 14.784499999999994,
+   "seconds": 17.359999999999996,
    "lostIo": 8.002999999999988,
    "lostKore": 4.840999999999991,
    "blows": 6.421999999999988,
@@ -610,14 +620,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 261,
+    "crescentBlades": 261,
     "jestSparks": 400
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.788,
-    "starbolt": 0.212
+    "jestSparks": 0.725,
+    "crescentBlades": 0.275
    }
   },
   {
@@ -629,10 +639,10 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.165,
+   "turns": 3.205,
    "turnsMin": 3,
-   "taps": 3.165,
-   "seconds": 14.652500000000005,
+   "taps": 3.205,
+   "seconds": 17.060499999999994,
    "lostIo": 6.870499999999995,
    "lostKore": 5.613499999999989,
    "blows": 6.241999999999991,
@@ -646,14 +656,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 392,
+    "jestSparks": 400,
     "crescentBlades": 241
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.706,
-    "crescentBlades": 0.294
+    "jestSparks": 0.744,
+    "crescentBlades": 0.256
    }
   },
   {
@@ -661,50 +671,46 @@
    "kit": "A6",
    "tester": "random",
    "n": 200,
-   "won": 129,
-   "fled": 71,
+   "won": 127,
+   "fled": 73,
    "lost": 0,
    "timeout": 0,
-   "turns": 4.575,
+   "turns": 4.505,
    "turnsMin": 1,
-   "taps": 4.575,
-   "seconds": 18.009500000000003,
-   "lostIo": 11.626999999999985,
-   "lostKore": 5.510499999999992,
-   "blows": 8.568749999999996,
-   "worst": 7.277558800723705,
-   "worstWon": 8.572162748622016,
-   "worstWonP10": 5.136986301369859,
-   "worstWonP90": 15.094339622641513,
+   "taps": 4.505,
+   "seconds": 20.634500000000003,
+   "lostIo": 6.2665,
+   "lostKore": 4.634999999999994,
+   "blows": 5.450749999999997,
+   "worst": 5.011824760920134,
+   "worstWon": 6.287154303437581,
+   "worstWonP10": 0,
+   "worstWonP90": 10.273972602739718,
    "fell": 0,
-   "heals": 0.67,
-   "guards": 0.55,
+   "heals": 0.345,
+   "guards": 0.915,
    "greats": 0,
-   "needHeal": 0.7596899224806202,
+   "needHeal": 0.7244094488188977,
    "used": {
-    "moonwell": 39,
-    "undertow": 145,
-    "crescentBlades": 48,
-    "blade": 117,
-    "mirage": 74,
-    "galeKnot": 104,
-    "run": 131,
-    "lunarMend": 56,
-    "jestSparks": 77,
-    "starbolt": 49,
-    "brambleCradle": 36,
-    "silverleafSalve": 39
+    "crescentBlades": 66,
+    "blade": 175,
+    "lunarMend": 69,
+    "galeKnot": 100,
+    "mirage": 116,
+    "thornwake": 53,
+    "jestSparks": 95,
+    "run": 160,
+    "brambleCradle": 67
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "undertow": 0.276,
-    "blade": 0.232,
-    "jestSparks": 0.194,
-    "galeKnot": 0.185,
-    "crescentBlades": 0.062,
-    "starbolt": 0.047,
-    "brambleCradle": 0.004
+    "blade": 0.384,
+    "jestSparks": 0.243,
+    "galeKnot": 0.24,
+    "crescentBlades": 0.086,
+    "thornwake": 0.043,
+    "brambleCradle": 0.005
    }
   },
   {
@@ -751,7 +757,7 @@
    "turns": 3.27,
    "turnsMin": 3,
    "taps": 3.27,
-   "seconds": 14.6995,
+   "seconds": 17.248999999999988,
    "lostIo": 7.247999999999993,
    "lostKore": 5.35599999999999,
    "blows": 6.30199999999999,
@@ -766,13 +772,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 400,
-    "starbolt": 254
+    "crescentBlades": 254
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.793,
-    "starbolt": 0.207
+    "jestSparks": 0.731,
+    "crescentBlades": 0.269
    }
   },
   {
@@ -784,10 +790,10 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.305,
+   "turns": 3.24,
    "turnsMin": 3,
-   "taps": 3.305,
-   "seconds": 12.129000000000005,
+   "taps": 3.24,
+   "seconds": 12.022000000000007,
    "lostIo": 7.851999999999989,
    "lostKore": 4.943999999999991,
    "blows": 6.397999999999991,
@@ -801,7 +807,7 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 661
+    "blade": 648
    },
    "xp": 8,
    "turnsWonMin": 3,
@@ -821,7 +827,7 @@
    "turns": 3.26,
    "turnsMin": 3,
    "taps": 3.26,
-   "seconds": 14.661499999999997,
+   "seconds": 17.210499999999993,
    "lostIo": 8.078499999999988,
    "lostKore": 4.789499999999992,
    "blows": 6.433999999999989,
@@ -836,13 +842,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 400,
-    "starbolt": 252
+    "crescentBlades": 252
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.795,
-    "starbolt": 0.205
+    "jestSparks": 0.734,
+    "crescentBlades": 0.266
    }
   },
   {
@@ -857,7 +863,7 @@
    "turns": 3.25,
    "turnsMin": 3,
    "taps": 3.25,
-   "seconds": 14.669499999999996,
+   "seconds": 17.21349999999999,
    "lostIo": 7.77649999999999,
    "lostKore": 4.995499999999991,
    "blows": 6.385999999999995,
@@ -872,13 +878,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 400,
-    "starbolt": 250
+    "crescentBlades": 250
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.796,
-    "starbolt": 0.204
+    "jestSparks": 0.735,
+    "crescentBlades": 0.265
    }
   },
   {
@@ -890,10 +896,10 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.24,
+   "turns": 3.295,
    "turnsMin": 3,
-   "taps": 3.24,
-   "seconds": 14.879499999999997,
+   "taps": 3.295,
+   "seconds": 17.364499999999992,
    "lostIo": 7.851999999999989,
    "lostKore": 4.943999999999991,
    "blows": 6.397999999999992,
@@ -907,14 +913,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 389,
+    "jestSparks": 400,
     "crescentBlades": 259
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.686,
-    "crescentBlades": 0.314
+    "jestSparks": 0.726,
+    "crescentBlades": 0.274
    }
   },
   {
@@ -922,50 +928,46 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 127,
-   "fled": 73,
+   "won": 114,
+   "fled": 86,
    "lost": 0,
    "timeout": 0,
-   "turns": 4.305,
+   "turns": 4.235,
    "turnsMin": 1,
-   "taps": 4.305,
-   "seconds": 16.95,
-   "lostIo": 10.569999999999986,
-   "lostKore": 5.098499999999993,
-   "blows": 7.83425,
-   "worst": 6.555828379426214,
-   "worstWon": 8.288678634736435,
-   "worstWonP10": 5.136986301369859,
-   "worstWonP90": 12.684156112690616,
+   "taps": 4.235,
+   "seconds": 19.562500000000007,
+   "lostIo": 5.889000000000002,
+   "lostKore": 3.3989999999999987,
+   "blows": 4.643999999999994,
+   "worst": 4.331965624192295,
+   "worstWon": 5.8942425850099545,
+   "worstWonP10": 0,
+   "worstWonP90": 10.273972602739718,
    "fell": 0,
-   "heals": 0.605,
-   "guards": 0.57,
+   "heals": 0.295,
+   "guards": 0.87,
    "greats": 0,
-   "needHeal": 0.7480314960629921,
+   "needHeal": 0.7368421052631579,
    "used": {
-    "jestSparks": 85,
-    "brambleCradle": 55,
-    "run": 126,
-    "crescentBlades": 40,
-    "undertow": 137,
-    "galeKnot": 89,
-    "blade": 96,
-    "lunarMend": 44,
-    "mirage": 59,
-    "starbolt": 53,
-    "silverleafSalve": 47,
-    "moonwell": 30
+    "jestSparks": 88,
+    "thornwake": 72,
+    "run": 147,
+    "lunarMend": 59,
+    "blade": 140,
+    "mirage": 110,
+    "crescentBlades": 79,
+    "galeKnot": 88,
+    "brambleCradle": 64
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "undertow": 0.293,
-    "jestSparks": 0.229,
-    "blade": 0.187,
-    "galeKnot": 0.172,
-    "crescentBlades": 0.059,
-    "starbolt": 0.053,
-    "brambleCradle": 0.007
+    "blade": 0.341,
+    "jestSparks": 0.253,
+    "galeKnot": 0.228,
+    "crescentBlades": 0.108,
+    "thornwake": 0.066,
+    "brambleCradle": 0.005
    }
   },
   {
@@ -1009,10 +1011,10 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.225,
+   "turns": 3.005,
    "turnsMin": 3,
-   "taps": 3.225,
-   "seconds": 14.604999999999995,
+   "taps": 3.005,
+   "seconds": 16.656499999999994,
    "lostIo": 7.578999999999986,
    "lostKore": 4.6529999999999925,
    "blows": 6.116000000000014,
@@ -1026,14 +1028,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 248,
-    "jestSparks": 397
+    "crescentBlades": 248,
+    "jestSparks": 353
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.766,
-    "starbolt": 0.234
+    "jestSparks": 0.71,
+    "crescentBlades": 0.29
    }
   },
   {
@@ -1079,10 +1081,10 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.27,
+   "turns": 3.005,
    "turnsMin": 3,
-   "taps": 3.27,
-   "seconds": 14.692000000000005,
+   "taps": 3.005,
+   "seconds": 16.657999999999983,
    "lostIo": 7.078499999999988,
    "lostKore": 4.999499999999992,
    "blows": 6.039000000000011,
@@ -1096,14 +1098,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 397,
-    "starbolt": 257
+    "jestSparks": 344,
+    "crescentBlades": 257
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.759,
-    "starbolt": 0.241
+    "jestSparks": 0.702,
+    "crescentBlades": 0.298
    }
   },
   {
@@ -1115,10 +1117,10 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.25,
+   "turns": 3.005,
    "turnsMin": 3,
-   "taps": 3.25,
-   "seconds": 14.63000000000001,
+   "taps": 3.005,
+   "seconds": 16.633999999999993,
    "lostIo": 7.578999999999986,
    "lostKore": 4.6529999999999925,
    "blows": 6.116000000000013,
@@ -1132,14 +1134,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 251,
-    "jestSparks": 399
+    "crescentBlades": 251,
+    "jestSparks": 350
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.764,
-    "starbolt": 0.236
+    "jestSparks": 0.706,
+    "crescentBlades": 0.294
    }
   },
   {
@@ -1151,31 +1153,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 3,
+   "turns": 3.29,
    "turnsMin": 3,
-   "taps": 3,
-   "seconds": 14.086000000000007,
-   "lostIo": 7.364499999999987,
-   "lostKore": 4.801499999999993,
-   "blows": 6.0830000000000135,
-   "worst": 6.071663533834586,
-   "worstWon": 6.071663533834586,
-   "worstWonP10": 4.9342105263157805,
-   "worstWonP90": 7.142857142857139,
+   "taps": 3.29,
+   "seconds": 15.9325,
+   "lostIo": 1.2155000000000005,
+   "lostKore": 0.49500000000000005,
+   "blows": 0.8552500000000002,
+   "worst": 0.8538533834586458,
+   "worstWon": 0.8538533834586458,
+   "worstWonP10": 0,
+   "worstWonP90": 4.9342105263157805,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 342,
+    "jestSparks": 400,
     "thornwake": 258
    },
    "xp": 8,
    "turnsWonMin": 3,
    "work": {
-    "jestSparks": 0.632,
-    "thornwake": 0.368
+    "jestSparks": 0.77,
+    "thornwake": 0.23
    }
   },
   {
@@ -1183,51 +1185,45 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 155,
-   "fled": 45,
+   "won": 141,
+   "fled": 59,
    "lost": 0,
    "timeout": 0,
-   "turns": 3.625,
+   "turns": 3.535,
    "turnsMin": 1,
-   "taps": 3.625,
-   "seconds": 14.318499999999993,
-   "lostIo": 7.5074999999999905,
-   "lostKore": 3.761999999999995,
-   "blows": 5.634750000000002,
-   "worst": 5.130874060150372,
-   "worstWon": 5.720652437545472,
+   "taps": 3.535,
+   "seconds": 15.997999999999989,
+   "lostIo": 3.3604999999999996,
+   "lostKore": 2.3759999999999986,
+   "blows": 2.8682499999999975,
+   "worst": 2.7420112781954855,
+   "worstWon": 3.2861408841252016,
    "worstWonP10": 0,
-   "worstWonP90": 12.07706766917292,
+   "worstWonP90": 7.142857142857139,
    "fell": 0,
-   "heals": 0.495,
-   "guards": 0.44,
+   "heals": 0.285,
+   "guards": 0.685,
    "greats": 0,
-   "needHeal": 0.5870967741935483,
+   "needHeal": 0.6453900709219859,
    "used": {
-    "blade": 96,
-    "galeKnot": 73,
-    "lunarMend": 31,
-    "undertow": 101,
-    "run": 92,
-    "crescentBlades": 43,
-    "mirage": 63,
-    "moonwell": 34,
-    "starbolt": 34,
-    "jestSparks": 67,
-    "brambleCradle": 25,
-    "silverleafSalve": 34,
-    "thornwake": 32
+    "run": 133,
+    "mirage": 87,
+    "lunarMend": 57,
+    "blade": 129,
+    "thornwake": 49,
+    "brambleCradle": 50,
+    "galeKnot": 69,
+    "crescentBlades": 52,
+    "jestSparks": 81
    },
    "xp": 8,
    "turnsWonMin": 2,
    "work": {
-    "blade": 0.297,
-    "undertow": 0.214,
-    "jestSparks": 0.187,
-    "galeKnot": 0.143,
-    "crescentBlades": 0.067,
-    "thornwake": 0.055,
-    "starbolt": 0.036,
+    "blade": 0.461,
+    "jestSparks": 0.232,
+    "galeKnot": 0.184,
+    "crescentBlades": 0.069,
+    "thornwake": 0.053,
     "brambleCradle": 0.002
    }
   },
@@ -1275,7 +1271,7 @@
    "turns": 7.055,
    "turnsMin": 7,
    "taps": 10.29,
-   "seconds": 32.715999999999994,
+   "seconds": 35.88300000000001,
    "lostIo": 27.557499999999994,
    "lostKore": 18.231,
    "blows": 22.894250000000003,
@@ -1290,13 +1286,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 800,
-    "starbolt": 611
+    "crescentBlades": 611
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.752,
-    "starbolt": 0.248
+    "jestSparks": 0.678,
+    "crescentBlades": 0.322
    }
   },
   {
@@ -1308,15 +1304,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 7.055,
-   "turnsMin": 7,
-   "taps": 10.325,
-   "seconds": 27.064000000000007,
-   "lostIo": 26.425000000000015,
-   "lostKore": 18.694500000000005,
-   "blows": 22.559749999999994,
-   "worst": 22.53117730679759,
-   "worstWon": 22.53117730679759,
+   "turns": 6.91,
+   "turnsMin": 5,
+   "taps": 10.145,
+   "seconds": 26.45000000000001,
+   "lostIo": 25.896500000000007,
+   "lostKore": 18.282500000000006,
+   "blows": 22.089499999999994,
+   "worst": 22.06154691134657,
+   "worstWon": 22.06154691134657,
    "worstWonP10": 17.821142414060475,
    "worstWonP90": 27.77849573533213,
    "fell": 0,
@@ -1325,10 +1321,10 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 1411
+    "blade": 1382
    },
    "xp": 16,
-   "turnsWonMin": 7,
+   "turnsWonMin": 5,
    "work": {
     "blade": 1
    }
@@ -1345,7 +1341,7 @@
    "turns": 7.025,
    "turnsMin": 7,
    "taps": 10.245,
-   "seconds": 32.556999999999995,
+   "seconds": 35.7065,
    "lostIo": 26.19849999999997,
    "lostKore": 18.591500000000003,
    "blows": 22.395000000000003,
@@ -1360,13 +1356,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 800,
-    "starbolt": 605
+    "crescentBlades": 605
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.754,
-    "starbolt": 0.246
+    "jestSparks": 0.68,
+    "crescentBlades": 0.32
    }
   },
   {
@@ -1381,7 +1377,7 @@
    "turns": 7.055,
    "turnsMin": 7,
    "taps": 10.355,
-   "seconds": 32.61050000000001,
+   "seconds": 35.7775,
    "lostIo": 26.198499999999978,
    "lostKore": 18.38550000000001,
    "blows": 22.291999999999994,
@@ -1395,14 +1391,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 611,
+    "crescentBlades": 611,
     "jestSparks": 800
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.753,
-    "starbolt": 0.247
+    "jestSparks": 0.679,
+    "crescentBlades": 0.321
    }
   },
   {
@@ -1414,15 +1410,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 6.83,
-   "turnsMin": 6,
-   "taps": 10.005,
-   "seconds": 32.05149999999999,
-   "lostIo": 23.857999999999976,
-   "lostKore": 19.415499999999998,
-   "blows": 21.63674999999999,
-   "worst": 21.607747479968943,
-   "worstWon": 21.607747479968943,
+   "turns": 7.06,
+   "turnsMin": 7,
+   "taps": 10.27,
+   "seconds": 35.87350000000001,
+   "lostIo": 24.914999999999967,
+   "lostKore": 19.9305,
+   "blows": 22.422749999999994,
+   "worst": 22.39289868182989,
+   "worstWon": 22.39289868182989,
    "worstWonP10": 15.410958904109577,
    "worstWonP90": 27.77849573533213,
    "fell": 0,
@@ -1431,14 +1427,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 757,
-    "crescentBlades": 609
+    "jestSparks": 800,
+    "crescentBlades": 612
    },
    "xp": 16,
-   "turnsWonMin": 6,
+   "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.635,
-    "crescentBlades": 0.365
+    "jestSparks": 0.678,
+    "crescentBlades": 0.322
    }
   },
   {
@@ -1446,50 +1442,46 @@
    "kit": "A6",
    "tester": "random",
    "n": 200,
-   "won": 93,
-   "fled": 107,
+   "won": 74,
+   "fled": 126,
    "lost": 0,
    "timeout": 0,
-   "turns": 8.12,
+   "turns": 7.155,
    "turnsMin": 1,
-   "taps": 11.545,
-   "seconds": 34.41399999999999,
-   "lostIo": 35.4615,
-   "lostKore": 20.857500000000005,
-   "blows": 28.159500000000016,
-   "worst": 20.603579736365973,
-   "worstWon": 27.013315101843432,
-   "worstWonP10": 17.821142414060475,
-   "worstWonP90": 40.462651848022745,
-   "fell": 0.005,
-   "heals": 1.34,
-   "guards": 1.19,
+   "taps": 10.11,
+   "seconds": 34.325500000000005,
+   "lostIo": 23.480500000000003,
+   "lostKore": 18.3855,
+   "blows": 20.933000000000003,
+   "worst": 18.2914835874903,
+   "worstWon": 25.630531668913672,
+   "worstWonP10": 15.410958904109577,
+   "worstWonP90": 35.64228482812095,
+   "fell": 0,
+   "heals": 0.46,
+   "guards": 1.42,
    "greats": 0,
-   "needHeal": 0.946236559139785,
+   "needHeal": 0.9459459459459459,
    "used": {
-    "silverleafSalve": 85,
-    "galeKnot": 148,
-    "mirage": 158,
-    "brambleCradle": 80,
-    "run": 215,
-    "moonwell": 89,
-    "blade": 229,
-    "starbolt": 76,
-    "undertow": 246,
-    "crescentBlades": 66,
-    "lunarMend": 94,
-    "jestSparks": 138
+    "brambleCradle": 119,
+    "galeKnot": 174,
+    "jestSparks": 137,
+    "thornwake": 117,
+    "run": 263,
+    "mirage": 165,
+    "blade": 263,
+    "lunarMend": 92,
+    "crescentBlades": 101
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "undertow": 0.272,
-    "blade": 0.262,
-    "jestSparks": 0.199,
-    "galeKnot": 0.16,
-    "crescentBlades": 0.054,
-    "starbolt": 0.043,
-    "brambleCradle": 0.01
+    "blade": 0.354,
+    "galeKnot": 0.265,
+    "jestSparks": 0.229,
+    "crescentBlades": 0.079,
+    "thornwake": 0.061,
+    "brambleCradle": 0.013
    }
   },
   {
@@ -1536,7 +1528,7 @@
    "turns": 7.03,
    "turnsMin": 7,
    "taps": 10.295,
-   "seconds": 32.64049999999998,
+   "seconds": 35.78500000000001,
    "lostIo": 26.27399999999999,
    "lostKore": 18.746000000000002,
    "blows": 22.510000000000005,
@@ -1550,14 +1542,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 606,
+    "crescentBlades": 606,
     "jestSparks": 800
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.754,
-    "starbolt": 0.246
+    "jestSparks": 0.681,
+    "crescentBlades": 0.319
    }
   },
   {
@@ -1569,15 +1561,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 7.06,
-   "turnsMin": 7,
-   "taps": 10.41,
-   "seconds": 27.046,
-   "lostIo": 25.594499999999996,
-   "lostKore": 19.003499999999995,
-   "blows": 22.299,
-   "worst": 22.27019255621605,
-   "worstWon": 22.27019255621605,
+   "turns": 6.875,
+   "turnsMin": 5,
+   "taps": 10.125,
+   "seconds": 26.320500000000003,
+   "lostIo": 24.914999999999996,
+   "lostKore": 18.48849999999999,
+   "blows": 21.701749999999997,
+   "worst": 21.673720599638113,
+   "worstWon": 21.673720599638113,
    "worstWonP10": 17.821142414060475,
    "worstWonP90": 27.77849573533213,
    "fell": 0,
@@ -1586,10 +1578,10 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 1412
+    "blade": 1375
    },
    "xp": 16,
-   "turnsWonMin": 7,
+   "turnsWonMin": 5,
    "work": {
     "blade": 1
    }
@@ -1606,7 +1598,7 @@
    "turns": 7.045,
    "turnsMin": 7,
    "taps": 10.32,
-   "seconds": 32.71500000000001,
+   "seconds": 35.87449999999999,
    "lostIo": 26.198499999999985,
    "lostKore": 19.003500000000003,
    "blows": 22.601000000000013,
@@ -1620,14 +1612,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 609,
+    "crescentBlades": 609,
     "jestSparks": 800
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.752,
-    "starbolt": 0.248
+    "jestSparks": 0.677,
+    "crescentBlades": 0.323
    }
   },
   {
@@ -1642,7 +1634,7 @@
    "turns": 7.045,
    "turnsMin": 7,
    "taps": 10.285,
-   "seconds": 32.60449999999997,
+   "seconds": 35.7625,
    "lostIo": 28.4635,
    "lostKore": 16.892000000000014,
    "blows": 22.67775000000001,
@@ -1657,13 +1649,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 800,
-    "starbolt": 609
+    "crescentBlades": 609
    },
    "xp": 16,
    "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.752,
-    "starbolt": 0.248
+    "jestSparks": 0.678,
+    "crescentBlades": 0.322
    }
   },
   {
@@ -1675,15 +1667,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 6.83,
-   "turnsMin": 6,
-   "taps": 10.12,
-   "seconds": 31.875999999999994,
-   "lostIo": 26.95349999999998,
-   "lostKore": 16.016499999999997,
-   "blows": 21.485,
-   "worst": 21.459711811837643,
-   "worstWon": 21.459711811837643,
+   "turns": 7.035,
+   "turnsMin": 7,
+   "taps": 10.375,
+   "seconds": 35.60300000000004,
+   "lostIo": 27.78399999999998,
+   "lostKore": 16.48,
+   "blows": 22.131999999999998,
+   "worst": 22.105970535021935,
+   "worstWon": 22.105970535021935,
    "worstWonP10": 17.821142414060475,
    "worstWonP90": 27.77849573533213,
    "fell": 0,
@@ -1692,14 +1684,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "crescentBlades": 606,
-    "jestSparks": 760
+    "crescentBlades": 607,
+    "jestSparks": 800
    },
    "xp": 16,
-   "turnsWonMin": 6,
+   "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.635,
-    "crescentBlades": 0.365
+    "jestSparks": 0.679,
+    "crescentBlades": 0.321
    }
   },
   {
@@ -1707,50 +1699,46 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 92,
-   "fled": 108,
+   "won": 84,
+   "fled": 116,
    "lost": 0,
    "timeout": 0,
-   "turns": 8.09,
+   "turns": 7.08,
    "turnsMin": 1,
-   "taps": 11.53,
-   "seconds": 34.53699999999997,
-   "lostIo": 39.486499999999985,
-   "lostKore": 19.363999999999997,
-   "blows": 29.425249999999988,
-   "worst": 20.893803308348403,
-   "worstWon": 27.003733691438075,
+   "taps": 10.035,
+   "seconds": 34.4605,
+   "lostIo": 26.651499999999988,
+   "lostKore": 16.3255,
+   "blows": 21.4885,
+   "worst": 18.235719824243976,
+   "worstWon": 25.655238833708722,
    "worstWonP10": 15.410958904109577,
-   "worstWonP90": 38.05246833807185,
+   "worstWonP90": 35.325665546652885,
    "fell": 0,
-   "heals": 1.26,
-   "guards": 1.16,
+   "heals": 0.55,
+   "guards": 1.415,
    "greats": 0,
-   "needHeal": 0.9347826086956522,
+   "needHeal": 0.9047619047619048,
    "used": {
-    "moonwell": 81,
-    "blade": 231,
-    "galeKnot": 172,
-    "undertow": 205,
-    "jestSparks": 140,
-    "starbolt": 86,
-    "silverleafSalve": 93,
-    "run": 213,
-    "brambleCradle": 90,
-    "lunarMend": 78,
-    "crescentBlades": 87,
-    "mirage": 142
+    "thornwake": 101,
+    "blade": 261,
+    "galeKnot": 152,
+    "jestSparks": 159,
+    "mirage": 166,
+    "crescentBlades": 121,
+    "brambleCradle": 117,
+    "run": 229,
+    "lunarMend": 110
    },
    "xp": 16,
-   "turnsWonMin": 7,
+   "turnsWonMin": 6,
    "work": {
-    "blade": 0.251,
-    "undertow": 0.228,
-    "jestSparks": 0.208,
-    "galeKnot": 0.182,
-    "crescentBlades": 0.071,
-    "starbolt": 0.048,
-    "brambleCradle": 0.01
+    "blade": 0.358,
+    "jestSparks": 0.264,
+    "galeKnot": 0.219,
+    "crescentBlades": 0.095,
+    "thornwake": 0.05,
+    "brambleCradle": 0.014
    }
   },
   {
@@ -1794,31 +1782,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 6.995,
+   "turns": 5.9,
    "turnsMin": 5,
-   "taps": 10.245,
-   "seconds": 32.45699999999997,
-   "lostIo": 24.596000000000032,
-   "lostKore": 18.117000000000022,
-   "blows": 21.35650000000001,
-   "worst": 21.315319548872175,
-   "worstWon": 21.315319548872175,
-   "worstWonP10": 17.011278195488714,
-   "worstWonP90": 26.36278195488721,
+   "taps": 8.91,
+   "seconds": 30.148999999999997,
+   "lostIo": 20.735000000000017,
+   "lostKore": 15.493500000000026,
+   "blows": 18.11425000000001,
+   "worst": 18.07918233082705,
+   "worstWon": 18.07918233082705,
+   "worstWonP10": 14.80263157894737,
+   "worstWonP90": 21.428571428571416,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 793,
-    "starbolt": 606
+    "jestSparks": 606,
+    "crescentBlades": 574
    },
    "xp": 16,
    "turnsWonMin": 5,
    "work": {
-    "jestSparks": 0.717,
-    "starbolt": 0.283
+    "jestSparks": 0.68,
+    "crescentBlades": 0.32
    }
   },
   {
@@ -1864,31 +1852,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 7.02,
+   "turns": 5.865,
    "turnsMin": 5,
-   "taps": 10.34,
-   "seconds": 32.506,
-   "lostIo": 25.954500000000003,
-   "lostKore": 16.879500000000046,
-   "blows": 21.416999999999994,
-   "worst": 21.377114661654122,
-   "worstWon": 21.377114661654122,
-   "worstWonP10": 17.011278195488714,
-   "worstWonP90": 26.36278195488721,
+   "taps": 8.87,
+   "seconds": 30.02,
+   "lostIo": 22.093500000000017,
+   "lostKore": 14.454000000000034,
+   "blows": 18.27375000000001,
+   "worst": 18.23966165413531,
+   "worstWon": 18.23966165413531,
+   "worstWonP10": 14.80263157894737,
+   "worstWonP90": 21.428571428571416,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 794,
-    "starbolt": 610
+    "jestSparks": 606,
+    "crescentBlades": 567
    },
    "xp": 16,
    "turnsWonMin": 5,
    "work": {
-    "jestSparks": 0.715,
-    "starbolt": 0.285
+    "jestSparks": 0.683,
+    "crescentBlades": 0.317
    }
   },
   {
@@ -1900,31 +1888,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 7.02,
-   "turnsMin": 6,
-   "taps": 10.25,
-   "seconds": 32.3885,
-   "lostIo": 24.953500000000034,
-   "lostKore": 16.879500000000036,
-   "blows": 20.9165,
-   "worst": 20.877114661654122,
-   "worstWon": 20.877114661654122,
-   "worstWonP10": 17.011278195488714,
-   "worstWonP90": 26.36278195488721,
+   "turns": 5.925,
+   "turnsMin": 5,
+   "taps": 8.93,
+   "seconds": 30.219500000000004,
+   "lostIo": 21.736000000000026,
+   "lostKore": 14.701500000000033,
+   "blows": 18.21875000000001,
+   "worst": 18.18444548872178,
+   "worstWon": 18.18444548872178,
+   "worstWonP10": 14.80263157894737,
+   "worstWonP90": 21.428571428571416,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 797,
-    "starbolt": 607
+    "jestSparks": 609,
+    "crescentBlades": 576
    },
    "xp": 16,
-   "turnsWonMin": 6,
+   "turnsWonMin": 5,
    "work": {
-    "jestSparks": 0.715,
-    "starbolt": 0.285
+    "jestSparks": 0.677,
+    "crescentBlades": 0.323
    }
   },
   {
@@ -1936,31 +1924,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 5.87,
-   "turnsMin": 5,
-   "taps": 8.87,
-   "seconds": 26.725000000000012,
-   "lostIo": 21.87900000000003,
-   "lostKore": 14.553000000000031,
-   "blows": 18.21600000000001,
-   "worst": 18.181860902255618,
-   "worstWon": 18.181860902255618,
-   "worstWonP10": 14.80263157894737,
-   "worstWonP90": 21.428571428571416,
+   "turns": 7.045,
+   "turnsMin": 7,
+   "taps": 10.32,
+   "seconds": 32.87100000000001,
+   "lostIo": 13.870999999999997,
+   "lostKore": 9.603000000000005,
+   "blows": 11.737000000000002,
+   "worst": 11.714755639097744,
+   "worstWon": 11.714755639097744,
+   "worstWonP10": 7.142857142857139,
+   "worstWonP90": 14.285714285714278,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "thornwake": 574,
-    "jestSparks": 600
+    "thornwake": 609,
+    "jestSparks": 800
    },
    "xp": 16,
-   "turnsWonMin": 5,
+   "turnsWonMin": 7,
    "work": {
-    "jestSparks": 0.634,
-    "thornwake": 0.366
+    "jestSparks": 0.729,
+    "thornwake": 0.271
    }
   },
   {
@@ -1968,52 +1956,46 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 122,
-   "fled": 78,
+   "won": 102,
+   "fled": 98,
    "lost": 0,
    "timeout": 0,
-   "turns": 6.385,
+   "turns": 5.595,
    "turnsMin": 1,
-   "taps": 9.13,
-   "seconds": 27.242500000000014,
-   "lostIo": 24.667500000000032,
-   "lostKore": 16.384500000000013,
-   "blows": 20.526000000000014,
-   "worst": 16.88063909774435,
-   "worstWon": 20.87467644521137,
-   "worstWonP10": 12.07706766917292,
-   "worstWonP90": 29.088345864661648,
+   "taps": 7.74,
+   "seconds": 26.931999999999995,
+   "lostIo": 13.013000000000003,
+   "lostKore": 10.791000000000013,
+   "blows": 11.901999999999997,
+   "worst": 10.598073308270681,
+   "worstWon": 13.513102609464836,
+   "worstWonP10": 7.142857142857139,
+   "worstWonP90": 19.219924812030058,
    "fell": 0,
-   "heals": 0.885,
-   "guards": 0.735,
+   "heals": 0.385,
+   "guards": 1.145,
    "greats": 0,
-   "needHeal": 0.8524590163934426,
+   "needHeal": 0.7941176470588235,
    "used": {
-    "run": 165,
-    "galeKnot": 123,
-    "lunarMend": 46,
-    "blade": 195,
-    "starbolt": 61,
-    "silverleafSalve": 77,
-    "undertow": 156,
-    "mirage": 90,
-    "jestSparks": 134,
-    "thornwake": 68,
-    "crescentBlades": 51,
-    "brambleCradle": 57,
-    "moonwell": 54
+    "run": 192,
+    "galeKnot": 101,
+    "lunarMend": 77,
+    "blade": 225,
+    "crescentBlades": 81,
+    "brambleCradle": 101,
+    "mirage": 128,
+    "thornwake": 80,
+    "jestSparks": 134
    },
    "xp": 16,
    "turnsWonMin": 4,
    "work": {
-    "blade": 0.33,
-    "jestSparks": 0.205,
-    "undertow": 0.185,
-    "galeKnot": 0.131,
-    "thornwake": 0.065,
-    "crescentBlades": 0.043,
-    "starbolt": 0.035,
-    "brambleCradle": 0.006
+    "blade": 0.486,
+    "jestSparks": 0.236,
+    "galeKnot": 0.156,
+    "crescentBlades": 0.067,
+    "thornwake": 0.049,
+    "brambleCradle": 0.007
    }
   },
   {
@@ -2060,7 +2042,7 @@
    "turns": 11,
    "turnsMin": 11,
    "taps": 18.04,
-   "seconds": 52.94899999999997,
+   "seconds": 56.81400000000001,
    "lostIo": 57.19549999999997,
    "lostKore": 38.212999999999965,
    "blows": 47.704249999999966,
@@ -2074,14 +2056,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 1000,
+    "crescentBlades": 1000,
     "jestSparks": 1200
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.729,
-    "starbolt": 0.271
+    "jestSparks": 0.648,
+    "crescentBlades": 0.352
    }
   },
   {
@@ -2093,16 +2075,16 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 11,
-   "turnsMin": 10,
-   "taps": 18.075,
-   "seconds": 44.20300000000001,
-   "lostIo": 56.312999999999946,
-   "lostKore": 38.98549999999997,
-   "blows": 47.64924999999997,
-   "worst": 47.5850025846471,
-   "worstWon": 47.5850025846471,
-   "worstWonP10": 43.189454639441706,
+   "turns": 10.655,
+   "turnsMin": 8,
+   "taps": 17.565,
+   "seconds": 42.86299999999999,
+   "lostIo": 54.95399999999997,
+   "lostKore": 37.903999999999975,
+   "blows": 46.42899999999999,
+   "worst": 46.36637373998441,
+   "worstWon": 46.36637373998441,
+   "worstWonP10": 40.462651848022745,
    "worstWonP90": 53.14680796071336,
    "fell": 0.01,
    "heals": 0,
@@ -2110,10 +2092,10 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 2200
+    "blade": 2131
    },
    "xp": 24,
-   "turnsWonMin": 10,
+   "turnsWonMin": 8,
    "work": {
     "blade": 1
    }
@@ -2130,7 +2112,7 @@
    "turns": 11,
    "turnsMin": 11,
    "taps": 18.025,
-   "seconds": 52.86699999999997,
+   "seconds": 56.732500000000044,
    "lostIo": 56.104999999999976,
    "lostKore": 38.47049999999997,
    "blows": 47.28774999999999,
@@ -2145,13 +2127,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 1200,
-    "starbolt": 1000
+    "crescentBlades": 1000
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.73,
-    "starbolt": 0.27
+    "jestSparks": 0.649,
+    "crescentBlades": 0.351
    }
   },
   {
@@ -2166,7 +2148,7 @@
    "turns": 10.99,
    "turnsMin": 10,
    "taps": 18.04,
-   "seconds": 52.89249999999999,
+   "seconds": 56.754000000000026,
    "lostIo": 57.39849999999998,
    "lostKore": 37.85249999999996,
    "blows": 47.625499999999974,
@@ -2180,14 +2162,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 998,
+    "crescentBlades": 998,
     "jestSparks": 1200
    },
    "xp": 24,
    "turnsWonMin": 10,
    "work": {
-    "jestSparks": 0.731,
-    "starbolt": 0.269
+    "jestSparks": 0.65,
+    "crescentBlades": 0.35
    }
   },
   {
@@ -2199,33 +2181,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 10.615,
-   "turnsMin": 8,
-   "taps": 17.28,
-   "seconds": 51.643499999999996,
-   "lostIo": 55.41699999999995,
-   "lostKore": 36.87399999999995,
-   "blows": 46.14549999999998,
-   "worst": 40.35496898423359,
-   "worstWon": 40.35496898423359,
+   "turns": 11.01,
+   "turnsMin": 11,
+   "taps": 17.87,
+   "seconds": 57.28049999999999,
+   "lostIo": 58.05949999999993,
+   "lostKore": 37.69799999999995,
+   "blows": 47.87874999999996,
+   "worst": 41.632269320237725,
+   "worstWon": 41.632269320237725,
    "worstWonP10": 35.325665546652885,
-   "worstWonP90": 48.0098216593435,
+   "worstWonP90": 48.32644094081157,
    "fell": 0,
-   "heals": 0.725,
+   "heals": 0.785,
    "guards": 0,
    "greats": 0,
-   "needHeal": 0.725,
+   "needHeal": 0.785,
    "used": {
-    "crescentBlades": 830,
-    "jestSparks": 1148,
-    "silverleafSalve": 80,
-    "lunarMend": 65
+    "crescentBlades": 845,
+    "jestSparks": 1200,
+    "lunarMend": 157
    },
    "xp": 24,
-   "turnsWonMin": 8,
+   "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.67,
-    "crescentBlades": 0.33
+    "jestSparks": 0.704,
+    "crescentBlades": 0.296
    }
   },
   {
@@ -2233,50 +2214,46 @@
    "kit": "A6",
    "tester": "random",
    "n": 200,
-   "won": 58,
-   "fled": 140,
+   "won": 39,
+   "fled": 159,
    "lost": 2,
    "timeout": 0,
-   "turns": 9.915,
+   "turns": 8.235,
    "turnsMin": 1,
-   "taps": 15.02,
-   "seconds": 46.83300000000001,
-   "lostIo": 68.77050000000004,
-   "lostKore": 41.67300000000002,
-   "blows": 55.22174999999999,
-   "worst": 36.934382269320245,
-   "worstWon": 51.325857167048405,
+   "taps": 12.4,
+   "seconds": 42.533,
+   "lostIo": 49.38199999999999,
+   "lostKore": 33.9105,
+   "blows": 41.64624999999999,
+   "worst": 33.34356422848281,
+   "worstWon": 54.12599160983756,
    "worstWonP10": 32.91548203670199,
-   "worstWonP90": 70.54794520547944,
+   "worstWonP90": 73.69475316619281,
    "fell": 0.045,
-   "heals": 1.51,
-   "guards": 1.36,
+   "heals": 0.605,
+   "guards": 1.515,
    "greats": 0,
-   "needHeal": 1,
+   "needHeal": 0.9743589743589743,
    "used": {
-    "jestSparks": 180,
-    "silverleafSalve": 101,
-    "run": 274,
-    "crescentBlades": 104,
-    "galeKnot": 179,
-    "lunarMend": 97,
-    "blade": 261,
-    "undertow": 306,
-    "mirage": 183,
-    "brambleCradle": 89,
-    "starbolt": 105,
-    "moonwell": 104
+    "jestSparks": 188,
+    "brambleCradle": 118,
+    "run": 307,
+    "lunarMend": 121,
+    "galeKnot": 172,
+    "mirage": 185,
+    "blade": 314,
+    "thornwake": 120,
+    "crescentBlades": 122
    },
    "xp": 24,
-   "turnsWonMin": 13,
+   "turnsWonMin": 11,
    "work": {
-    "undertow": 0.275,
-    "blade": 0.225,
-    "jestSparks": 0.219,
-    "galeKnot": 0.155,
-    "crescentBlades": 0.068,
-    "starbolt": 0.048,
-    "brambleCradle": 0.01
+    "blade": 0.344,
+    "jestSparks": 0.285,
+    "galeKnot": 0.222,
+    "crescentBlades": 0.082,
+    "thornwake": 0.053,
+    "brambleCradle": 0.015
    }
   },
   {
@@ -2323,7 +2300,7 @@
    "turns": 11,
    "turnsMin": 11,
    "taps": 18.025,
-   "seconds": 52.952500000000015,
+   "seconds": 56.821,
    "lostIo": 57.08649999999996,
    "lostKore": 38.52199999999998,
    "blows": 47.80425,
@@ -2338,13 +2315,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 1200,
-    "starbolt": 1000
+    "crescentBlades": 1000
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.73,
-    "starbolt": 0.27
+    "jestSparks": 0.649,
+    "crescentBlades": 0.351
    }
   },
   {
@@ -2356,27 +2333,27 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 11.01,
-   "turnsMin": 11,
-   "taps": 18.065,
-   "seconds": 44.34949999999999,
-   "lostIo": 57.058,
-   "lostKore": 39.294500000000006,
-   "blows": 48.17624999999999,
-   "worst": 48.11647066425425,
-   "worstWon": 48.11647066425425,
+   "turns": 10.665,
+   "turnsMin": 9,
+   "taps": 17.58,
+   "seconds": 42.990500000000004,
+   "lostIo": 55.727499999999985,
+   "lostKore": 38.11,
+   "blows": 46.918749999999974,
+   "worst": 46.86062289997406,
+   "worstWon": 46.86062289997406,
    "worstWonP10": 40.779271129490816,
-   "worstWonP90": 55.13698630136986,
+   "worstWonP90": 53.14680796071336,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 2202
+    "blade": 2133
    },
    "xp": 24,
-   "turnsWonMin": 11,
+   "turnsWonMin": 9,
    "work": {
     "blade": 1
    }
@@ -2393,7 +2370,7 @@
    "turns": 11.005,
    "turnsMin": 11,
    "taps": 18.08,
-   "seconds": 53.10100000000002,
+   "seconds": 56.96199999999998,
    "lostIo": 60.05449999999993,
    "lostKore": 36.87399999999995,
    "blows": 48.46424999999996,
@@ -2408,13 +2385,13 @@
    "needHeal": 0,
    "used": {
     "jestSparks": 1200,
-    "starbolt": 1001
+    "crescentBlades": 1001
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.729,
-    "starbolt": 0.271
+    "jestSparks": 0.648,
+    "crescentBlades": 0.352
    }
   },
   {
@@ -2429,7 +2406,7 @@
    "turns": 11,
    "turnsMin": 11,
    "taps": 18.055,
-   "seconds": 53.05049999999995,
+   "seconds": 56.91649999999997,
    "lostIo": 53.31149999999994,
    "lostKore": 41.560499999999976,
    "blows": 47.435999999999986,
@@ -2443,14 +2420,14 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 1000,
+    "crescentBlades": 1000,
     "jestSparks": 1200
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.729,
-    "starbolt": 0.271
+    "jestSparks": 0.647,
+    "crescentBlades": 0.353
    }
   },
   {
@@ -2462,33 +2439,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 10.7,
-   "turnsMin": 9,
-   "taps": 17.42,
-   "seconds": 52.172000000000004,
-   "lostIo": 57.15349999999995,
-   "lostKore": 37.285999999999945,
-   "blows": 47.21974999999998,
-   "worst": 41.57518092530363,
-   "worstWon": 41.57518092530363,
+   "turns": 11,
+   "turnsMin": 11,
+   "taps": 17.85,
+   "seconds": 57.39399999999997,
+   "lostIo": 59.04099999999995,
+   "lostKore": 37.955499999999944,
+   "blows": 48.49824999999998,
+   "worst": 42.58674722150419,
+   "worstWon": 42.58674722150419,
    "worstWonP10": 35.325665546652885,
    "worstWonP90": 50.73662445076246,
    "fell": 0,
-   "heals": 0.75,
+   "heals": 0.825,
    "guards": 0,
    "greats": 0,
-   "needHeal": 0.75,
+   "needHeal": 0.825,
    "used": {
-    "crescentBlades": 827,
-    "jestSparks": 1163,
-    "silverleafSalve": 75,
-    "lunarMend": 75
+    "crescentBlades": 835,
+    "jestSparks": 1200,
+    "lunarMend": 165
    },
    "xp": 24,
-   "turnsWonMin": 9,
+   "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.671,
-    "crescentBlades": 0.329
+    "jestSparks": 0.709,
+    "crescentBlades": 0.291
    }
   },
   {
@@ -2496,50 +2472,46 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 51,
-   "fled": 147,
-   "lost": 2,
+   "won": 38,
+   "fled": 162,
+   "lost": 0,
    "timeout": 0,
-   "turns": 9.605,
+   "turns": 8.38,
    "turnsMin": 1,
-   "taps": 14.46,
-   "seconds": 45.05550000000002,
-   "lostIo": 67.75550000000001,
-   "lostKore": 40.451000000000015,
-   "blows": 54.103250000000045,
-   "worst": 36.38866632204706,
-   "worstWon": 51.53837187498413,
-   "worstWonP10": 33.232101318170066,
-   "worstWonP90": 76.1049366761437,
-   "fell": 0.025,
-   "heals": 1.4,
-   "guards": 1.43,
+   "taps": 12.435,
+   "seconds": 43.44849999999999,
+   "lostIo": 48.734500000000004,
+   "lostKore": 36.036000000000016,
+   "blows": 42.385250000000006,
+   "worst": 32.192071594727324,
+   "worstWon": 50.89374379344588,
+   "worstWonP10": 32.91548203670199,
+   "worstWonP90": 75.6849315068493,
+   "fell": 0.015,
+   "heals": 0.775,
+   "guards": 1.5,
    "greats": 0,
-   "needHeal": 0.9803921568627451,
+   "needHeal": 0.9473684210526315,
    "used": {
-    "run": 283,
-    "starbolt": 105,
-    "mirage": 179,
-    "jestSparks": 169,
-    "blade": 280,
-    "moonwell": 96,
-    "brambleCradle": 107,
-    "crescentBlades": 102,
-    "silverleafSalve": 92,
-    "undertow": 240,
-    "galeKnot": 176,
-    "lunarMend": 92
+    "run": 325,
+    "crescentBlades": 136,
+    "galeKnot": 162,
+    "jestSparks": 179,
+    "thornwake": 132,
+    "lunarMend": 155,
+    "brambleCradle": 119,
+    "blade": 287,
+    "mirage": 181
    },
    "xp": 24,
-   "turnsWonMin": 11,
+   "turnsWonMin": 9,
    "work": {
-    "blade": 0.27,
-    "undertow": 0.227,
-    "jestSparks": 0.217,
-    "galeKnot": 0.151,
-    "crescentBlades": 0.073,
-    "starbolt": 0.049,
-    "brambleCradle": 0.013
+    "blade": 0.348,
+    "jestSparks": 0.269,
+    "galeKnot": 0.214,
+    "crescentBlades": 0.094,
+    "thornwake": 0.059,
+    "brambleCradle": 0.016
    }
   },
   {
@@ -2583,31 +2555,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 10.87,
+   "turns": 8.96,
    "turnsMin": 8,
-   "taps": 17.845,
-   "seconds": 52.43949999999999,
-   "lostIo": 51.2705,
-   "lostKore": 38.70900000000001,
-   "blows": 44.989749999999965,
-   "worst": 44.899906015037566,
-   "worstWon": 44.899906015037566,
-   "worstWonP10": 38.956766917293216,
-   "worstWonP90": 50.516917293233064,
-   "fell": 0.005,
+   "taps": 14.915,
+   "seconds": 46.961500000000015,
+   "lostIo": 42.75699999999999,
+   "lostKore": 31.9275,
+   "blows": 37.34225000000003,
+   "worst": 37.26997180451126,
+   "worstWon": 37.26997180451126,
+   "worstWonP10": 34.02255639097743,
+   "worstWonP90": 43.374060150375925,
+   "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1184,
-    "starbolt": 990
+    "jestSparks": 980,
+    "crescentBlades": 812
    },
    "xp": 24,
    "turnsWonMin": 8,
    "work": {
     "jestSparks": 0.691,
-    "starbolt": 0.309
+    "crescentBlades": 0.309
    }
   },
   {
@@ -2653,31 +2625,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 10.935,
-   "turnsMin": 9,
-   "taps": 17.94,
-   "seconds": 52.72399999999997,
-   "lostIo": 56.199000000000034,
-   "lostKore": 35.59050000000002,
-   "blows": 45.89474999999997,
-   "worst": 45.809915413533844,
-   "worstWon": 45.809915413533844,
-   "worstWonP10": 38.956766917293216,
-   "worstWonP90": 50.516917293233064,
+   "turns": 8.89,
+   "turnsMin": 8,
+   "taps": 14.77,
+   "seconds": 46.560500000000026,
+   "lostIo": 46.760999999999974,
+   "lostKore": 28.561500000000013,
+   "blows": 37.66125000000004,
+   "worst": 37.59234022556387,
+   "worstWon": 37.59234022556387,
+   "worstWonP10": 33.50563909774435,
+   "worstWonP90": 43.374060150375925,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1192,
-    "starbolt": 995
+    "jestSparks": 969,
+    "crescentBlades": 809
    },
    "xp": 24,
-   "turnsWonMin": 9,
+   "turnsWonMin": 8,
    "work": {
-    "jestSparks": 0.689,
-    "starbolt": 0.311
+    "jestSparks": 0.693,
+    "crescentBlades": 0.307
    }
   },
   {
@@ -2689,31 +2661,31 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 10.89,
-   "turnsMin": 9,
-   "taps": 17.94,
-   "seconds": 52.50649999999996,
-   "lostIo": 54.28349999999998,
-   "lostKore": 36.48150000000002,
-   "blows": 45.38249999999997,
-   "worst": 45.28970864661656,
-   "worstWon": 45.28970864661656,
-   "worstWonP10": 38.956766917293216,
-   "worstWonP90": 50.516917293233064,
-   "fell": 0.015,
+   "turns": 8.925,
+   "turnsMin": 8,
+   "taps": 14.845,
+   "seconds": 46.740000000000016,
+   "lostIo": 44.11549999999998,
+   "lostKore": 30.343500000000002,
+   "blows": 37.22950000000006,
+   "worst": 37.159069548872154,
+   "worstWon": 37.159069548872154,
+   "worstWonP10": 34.02255639097743,
+   "worstWonP90": 41.16541353383457,
+   "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 994,
-    "jestSparks": 1184
+    "crescentBlades": 808,
+    "jestSparks": 977
    },
    "xp": 24,
-   "turnsWonMin": 9,
+   "turnsWonMin": 8,
    "work": {
-    "jestSparks": 0.69,
-    "starbolt": 0.31
+    "jestSparks": 0.693,
+    "crescentBlades": 0.307
    }
   },
   {
@@ -2725,32 +2697,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 9.085,
-   "turnsMin": 8,
-   "taps": 14.95,
-   "seconds": 44.07149999999998,
-   "lostIo": 43.32899999999999,
-   "lostKore": 32.175000000000004,
-   "blows": 37.75200000000007,
-   "worst": 35.07142857142854,
-   "worstWon": 35.07142857142854,
-   "worstWonP10": 31.81390977443607,
+   "turns": 11,
+   "turnsMin": 11,
+   "taps": 18.025,
+   "seconds": 52.950500000000005,
+   "lostIo": 41.041000000000004,
+   "lostKore": 25.739999999999995,
+   "blows": 33.39049999999999,
+   "worst": 31.906954887218003,
+   "worstWon": 31.906954887218003,
+   "worstWonP10": 24.67105263157893,
    "worstWonP90": 38.43984962406014,
    "fell": 0,
-   "heals": 0.425,
+   "heals": 0.235,
    "guards": 0,
    "greats": 0,
-   "needHeal": 0.425,
+   "needHeal": 0.235,
    "used": {
-    "thornwake": 742,
-    "jestSparks": 990,
-    "silverleafSalve": 85
+    "thornwake": 953,
+    "jestSparks": 1200,
+    "lunarMend": 47
    },
    "xp": 24,
-   "turnsWonMin": 8,
+   "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.666,
-    "thornwake": 0.334
+    "jestSparks": 0.717,
+    "thornwake": 0.283
    }
   },
   {
@@ -2758,52 +2730,46 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 83,
-   "fled": 117,
+   "won": 49,
+   "fled": 151,
    "lost": 0,
    "timeout": 0,
-   "turns": 7.855,
+   "turns": 6.85,
    "turnsMin": 1,
-   "taps": 11.835,
-   "seconds": 36.025000000000006,
-   "lostIo": 47.481000000000016,
-   "lostKore": 28.066500000000005,
-   "blows": 37.77375000000001,
-   "worst": 29.32025375939847,
-   "worstWon": 40.38239423860855,
-   "worstWonP10": 24.154135338345853,
-   "worstWonP90": 57.65977443609021,
-   "fell": 0.005,
-   "heals": 0.94,
-   "guards": 1.03,
+   "taps": 10.12,
+   "seconds": 34.64549999999999,
+   "lostIo": 32.6755,
+   "lostKore": 20.988000000000014,
+   "blows": 26.831750000000003,
+   "worst": 21.867199248120286,
+   "worstWon": 33.62609329446063,
+   "worstWonP10": 19.219924812030058,
+   "worstWonP90": 48.46804511278194,
+   "fell": 0,
+   "heals": 0.485,
+   "guards": 1.265,
    "greats": 0,
-   "needHeal": 0.9397590361445783,
+   "needHeal": 0.9183673469387755,
    "used": {
-    "brambleCradle": 67,
-    "blade": 242,
-    "mirage": 139,
-    "starbolt": 88,
-    "undertow": 196,
-    "run": 222,
-    "jestSparks": 151,
-    "crescentBlades": 82,
-    "silverleafSalve": 67,
-    "galeKnot": 119,
-    "lunarMend": 56,
-    "thornwake": 77,
-    "moonwell": 65
+    "thornwake": 100,
+    "run": 281,
+    "jestSparks": 146,
+    "lunarMend": 97,
+    "mirage": 143,
+    "crescentBlades": 105,
+    "brambleCradle": 110,
+    "blade": 260,
+    "galeKnot": 128
    },
    "xp": 24,
-   "turnsWonMin": 7,
+   "turnsWonMin": 5,
    "work": {
-    "blade": 0.351,
-    "jestSparks": 0.189,
-    "undertow": 0.187,
-    "galeKnot": 0.109,
-    "thornwake": 0.065,
-    "crescentBlades": 0.053,
-    "starbolt": 0.041,
-    "brambleCradle": 0.006
+    "blade": 0.472,
+    "jestSparks": 0.225,
+    "galeKnot": 0.167,
+    "crescentBlades": 0.074,
+    "thornwake": 0.052,
+    "brambleCradle": 0.01
    }
   },
   {
@@ -2847,15 +2813,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 9.44,
+   "turns": 9.07,
    "turnsMin": 9,
-   "taps": 9.44,
-   "seconds": 38.26599999999999,
-   "lostIo": 25.84,
-   "lostKore": 17.74799999999997,
-   "blows": 21.794000000000036,
-   "worst": 21.813194623933875,
-   "worstWon": 21.813194623933875,
+   "taps": 9.07,
+   "seconds": 40.182999999999986,
+   "lostIo": 25.67,
+   "lostKore": 17.28399999999997,
+   "blows": 21.47700000000003,
+   "worst": 21.495412251227744,
+   "worstWon": 21.495412251227744,
    "worstWonP10": 17.46575342465752,
    "worstWonP90": 25.471698113207538,
    "fell": 0,
@@ -2864,15 +2830,15 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 658,
-    "starbolt": 614,
-    "blade": 616
+    "jestSparks": 630,
+    "crescentBlades": 570,
+    "blade": 614
    },
    "xp": 16,
    "turnsWonMin": 9,
    "work": {
-    "jestSparks": 0.768,
-    "starbolt": 0.232
+    "jestSparks": 0.739,
+    "crescentBlades": 0.261
    }
   },
   {
@@ -2880,31 +2846,31 @@
    "kit": "A6",
    "tester": "masher",
    "n": 200,
-   "won": 126,
+   "won": 196,
    "fled": 0,
-   "lost": 74,
+   "lost": 4,
    "timeout": 0,
-   "turns": 34.565,
-   "turnsMin": 28,
-   "taps": 34.565,
-   "seconds": 129.6555,
-   "lostIo": 95.44650000000001,
-   "lostKore": 93.93599999999995,
-   "blows": 94.69125000000004,
-   "worst": 94.82521323339363,
-   "worstWon": 91.78605275141848,
-   "worstWonP10": 83.96226415094338,
-   "worstWonP90": 96.57534246575341,
-   "fell": 0.835,
+   "turns": 31.625,
+   "turnsMin": 27,
+   "taps": 31.625,
+   "seconds": 115.53200000000004,
+   "lostIo": 88.30900000000005,
+   "lostKore": 78.48000000000013,
+   "blows": 83.39450000000002,
+   "worst": 83.4971891961746,
+   "worstWon": 83.16039713895367,
+   "worstWonP10": 74.71568880847762,
+   "worstWonP90": 90.75342465753424,
+   "fell": 0.555,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 6913
+    "blade": 6325
    },
    "xp": 16,
-   "turnsWonMin": 33,
+   "turnsWonMin": 27,
    "work": {
     "blade": 1
    }
@@ -2921,7 +2887,7 @@
    "turns": 35.2,
    "turnsMin": 29,
    "taps": 35.2,
-   "seconds": 162.69349999999997,
+   "seconds": 169.50100000000006,
    "lostIo": 100.09999999999995,
    "lostKore": 99.59999999999995,
    "blows": 99.84999999999995,
@@ -2936,13 +2902,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 4010,
-    "starbolt": 3030
+    "crescentBlades": 3030
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.761,
-    "starbolt": 0.239
+    "jestSparks": 0.723,
+    "crescentBlades": 0.277
    }
   },
   {
@@ -2954,15 +2920,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 9.4,
+   "turns": 9.085,
    "turnsMin": 9,
-   "taps": 9.4,
-   "seconds": 38.102499999999985,
-   "lostIo": 25.67,
-   "lostKore": 17.80599999999996,
-   "blows": 21.738000000000028,
-   "worst": 21.757398552597607,
-   "worstWon": 21.757398552597607,
+   "taps": 9.085,
+   "seconds": 40.2455,
+   "lostIo": 25.245,
+   "lostKore": 17.57399999999996,
+   "blows": 21.409500000000016,
+   "worst": 21.42869604548983,
+   "worstWon": 21.42869604548983,
    "worstWonP10": 17.46575342465752,
    "worstWonP90": 25.471698113207538,
    "fell": 0,
@@ -2971,15 +2937,15 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 610,
-    "jestSparks": 654,
-    "blade": 616
+    "crescentBlades": 584,
+    "jestSparks": 616,
+    "blade": 617
    },
    "xp": 16,
    "turnsWonMin": 9,
    "work": {
-    "jestSparks": 0.767,
-    "starbolt": 0.233
+    "jestSparks": 0.733,
+    "crescentBlades": 0.267
    }
   },
   {
@@ -2994,7 +2960,7 @@
    "turns": 9.06,
    "turnsMin": 9,
    "taps": 9.06,
-   "seconds": 37.40899999999999,
+   "seconds": 40.167,
    "lostIo": 24.905,
    "lostKore": 17.80599999999996,
    "blows": 21.355500000000006,
@@ -3011,13 +2977,13 @@
     "crescentBlades": 570,
     "jestSparks": 630,
     "blade": 610,
-    "silverleafSalve": 2
+    "lunarMend": 2
    },
    "xp": 16,
    "turnsWonMin": 9,
    "work": {
-    "jestSparks": 0.722,
-    "crescentBlades": 0.278
+    "jestSparks": 0.743,
+    "crescentBlades": 0.257
    }
   },
   {
@@ -3025,50 +2991,46 @@
    "kit": "A6",
    "tester": "random",
    "n": 200,
-   "won": 20,
-   "fled": 180,
+   "won": 12,
+   "fled": 188,
    "lost": 0,
    "timeout": 0,
-   "turns": 12.63,
+   "turns": 9.29,
    "turnsMin": 1,
-   "taps": 12.63,
-   "seconds": 48.00650000000002,
-   "lostIo": 30.930500000000002,
-   "lostKore": 18.44399999999998,
-   "blows": 24.68725000000003,
-   "worst": 13.534311191522347,
-   "worstWon": 30.33665029723442,
-   "worstWonP10": 20.134401654174198,
-   "worstWonP90": 54.096665805117595,
-   "fell": 0.005,
-   "heals": 2.02,
-   "guards": 1.78,
+   "taps": 9.29,
+   "seconds": 39.306499999999986,
+   "lostIo": 16.235,
+   "lostKore": 10.903999999999987,
+   "blows": 13.569500000000003,
+   "worst": 9.812548462134911,
+   "worstWon": 20.720793486689065,
+   "worstWonP10": 11.643835616438352,
+   "worstWonP90": 25.956319462393367,
+   "fell": 0,
+   "heals": 0.855,
+   "guards": 1.67,
    "greats": 0,
    "needHeal": 1,
    "used": {
-    "crescentBlades": 149,
-    "blade": 354,
-    "jestSparks": 221,
-    "silverleafSalve": 133,
-    "run": 354,
-    "brambleCradle": 122,
-    "moonwell": 124,
-    "mirage": 234,
-    "galeKnot": 197,
-    "undertow": 364,
-    "starbolt": 127,
-    "lunarMend": 147
+    "lunarMend": 171,
+    "run": 351,
+    "jestSparks": 214,
+    "brambleCradle": 146,
+    "mirage": 188,
+    "thornwake": 134,
+    "blade": 340,
+    "galeKnot": 179,
+    "crescentBlades": 135
    },
    "xp": 16,
-   "turnsWonMin": 18,
+   "turnsWonMin": 15,
    "work": {
-    "undertow": 0.338,
-    "jestSparks": 0.249,
-    "galeKnot": 0.176,
-    "crescentBlades": 0.092,
-    "blade": 0.069,
-    "starbolt": 0.066,
-    "brambleCradle": 0.011
+    "jestSparks": 0.367,
+    "galeKnot": 0.316,
+    "blade": 0.115,
+    "crescentBlades": 0.106,
+    "thornwake": 0.085,
+    "brambleCradle": 0.012
    }
   },
   {
@@ -3112,15 +3074,15 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 9.355,
+   "turns": 9.025,
    "turnsMin": 9,
-   "taps": 9.355,
-   "seconds": 37.955999999999996,
-   "lostIo": 25.84,
-   "lostKore": 17.399999999999974,
-   "blows": 21.620000000000015,
-   "worst": 21.638537089687283,
-   "worstWon": 21.638537089687283,
+   "taps": 9.025,
+   "seconds": 40.109500000000004,
+   "lostIo": 24.65,
+   "lostKore": 17.979999999999976,
+   "blows": 21.31500000000002,
+   "worst": 21.335293357456738,
+   "worstWon": 21.335293357456738,
    "worstWonP10": 17.46575342465752,
    "worstWonP90": 25.471698113207538,
    "fell": 0,
@@ -3129,15 +3091,15 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 602,
-    "jestSparks": 662,
-    "blade": 607
+    "crescentBlades": 576,
+    "jestSparks": 624,
+    "blade": 605
    },
    "xp": 16,
    "turnsWonMin": 9,
    "work": {
-    "jestSparks": 0.772,
-    "starbolt": 0.228
+    "jestSparks": 0.743,
+    "crescentBlades": 0.257
    }
   },
   {
@@ -3145,31 +3107,31 @@
    "kit": "L7",
    "tester": "masher",
    "n": 200,
-   "won": 110,
+   "won": 194,
    "fled": 0,
-   "lost": 90,
+   "lost": 6,
    "timeout": 0,
-   "turns": 34.255,
-   "turnsMin": 29,
-   "taps": 34.255,
-   "seconds": 130.02599999999993,
-   "lostIo": 96.88150000000002,
-   "lostKore": 94.79799999999992,
-   "blows": 95.8397500000001,
-   "worst": 95.97541354355133,
-   "worstWon": 92.68257007918416,
-   "worstWonP10": 83.96226415094338,
+   "turns": 31.645,
+   "turnsMin": 27,
+   "taps": 31.645,
+   "seconds": 116.81000000000006,
+   "lostIo": 91.24500000000006,
+   "lostKore": 78.72200000000011,
+   "blows": 84.9835,
+   "worst": 85.0857456707159,
+   "worstWon": 84.62448007290295,
+   "worstWonP10": 74.71568880847762,
    "worstWonP90": 96.57534246575341,
-   "fell": 0.855,
+   "fell": 0.665,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 6851
+    "blade": 6329
    },
    "xp": 16,
-   "turnsWonMin": 33,
+   "turnsWonMin": 27,
    "work": {
     "blade": 1
    }
@@ -3186,7 +3148,7 @@
    "turns": 35,
    "turnsMin": 30,
    "taps": 35,
-   "seconds": 162.1545000000001,
+   "seconds": 168.7695,
    "lostIo": 100.09999999999995,
    "lostKore": 99.59999999999995,
    "blows": 99.84999999999995,
@@ -3200,14 +3162,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 2968,
+    "crescentBlades": 2968,
     "jestSparks": 4032
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.76,
-    "starbolt": 0.24
+    "jestSparks": 0.724,
+    "crescentBlades": 0.276
    }
   },
   {
@@ -3219,16 +3181,16 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 9.33,
+   "turns": 9.055,
    "turnsMin": 9,
-   "taps": 9.33,
-   "seconds": 37.82849999999997,
-   "lostIo": 25.5,
-   "lostKore": 17.68999999999996,
-   "blows": 21.595000000000017,
-   "worst": 21.614273714138065,
-   "worstWon": 21.614273714138065,
-   "worstWonP10": 20.134401654174198,
+   "taps": 9.055,
+   "seconds": 40.14149999999998,
+   "lostIo": 25.415,
+   "lostKore": 17.45799999999996,
+   "blows": 21.43650000000002,
+   "worst": 21.455382527785005,
+   "worstWon": 21.455382527785005,
+   "worstWonP10": 17.46575342465752,
    "worstWonP90": 25.471698113207538,
    "fell": 0,
    "heals": 0,
@@ -3236,15 +3198,15 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 653,
-    "starbolt": 604,
-    "blade": 609
+    "jestSparks": 625,
+    "crescentBlades": 575,
+    "blade": 611
    },
    "xp": 16,
    "turnsWonMin": 9,
    "work": {
-    "jestSparks": 0.77,
-    "starbolt": 0.23
+    "jestSparks": 0.739,
+    "crescentBlades": 0.261
    }
   },
   {
@@ -3259,7 +3221,7 @@
    "turns": 9.035,
    "turnsMin": 9,
    "taps": 9.035,
-   "seconds": 37.372499999999995,
+   "seconds": 40.11200000000001,
    "lostIo": 24.99,
    "lostKore": 17.747999999999962,
    "blows": 21.369000000000018,
@@ -3276,13 +3238,13 @@
     "crescentBlades": 568,
     "jestSparks": 632,
     "blade": 606,
-    "silverleafSalve": 1
+    "lunarMend": 1
    },
    "xp": 16,
    "turnsWonMin": 9,
    "work": {
-    "jestSparks": 0.722,
-    "crescentBlades": 0.278
+    "jestSparks": 0.743,
+    "crescentBlades": 0.257
    }
   },
   {
@@ -3290,50 +3252,46 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 22,
-   "fled": 178,
+   "won": 11,
+   "fled": 189,
    "lost": 0,
    "timeout": 0,
-   "turns": 12.995,
+   "turns": 9.745,
    "turnsMin": 1,
-   "taps": 12.995,
-   "seconds": 49.153,
-   "lostIo": 37.57,
-   "lostKore": 14.441999999999986,
-   "blows": 26.00600000000002,
-   "worst": 14.564842336521046,
-   "worstWon": 27.092389388848417,
+   "taps": 9.745,
+   "seconds": 41.353,
+   "lostIo": 15.98,
+   "lostKore": 11.831999999999994,
+   "blows": 13.905999999999999,
+   "worst": 10.691910054277582,
+   "worstWon": 32.043163608167475,
    "worstWonP10": 20.134401654174198,
-   "worstWonP90": 39.78418195916257,
+   "worstWonP90": 46.09072111656757,
    "fell": 0,
-   "heals": 2.08,
-   "guards": 1.845,
+   "heals": 0.755,
+   "guards": 1.805,
    "greats": 0,
    "needHeal": 1,
    "used": {
-    "moonwell": 148,
-    "jestSparks": 228,
-    "undertow": 350,
-    "crescentBlades": 140,
-    "galeKnot": 210,
-    "silverleafSalve": 126,
-    "mirage": 234,
-    "lunarMend": 142,
-    "starbolt": 136,
-    "blade": 379,
-    "run": 371,
-    "brambleCradle": 135
+    "crescentBlades": 145,
+    "jestSparks": 202,
+    "mirage": 205,
+    "lunarMend": 151,
+    "galeKnot": 213,
+    "blade": 346,
+    "brambleCradle": 156,
+    "thornwake": 162,
+    "run": 369
    },
    "xp": 16,
-   "turnsWonMin": 15,
+   "turnsWonMin": 20,
    "work": {
-    "undertow": 0.328,
-    "jestSparks": 0.258,
-    "galeKnot": 0.179,
-    "crescentBlades": 0.087,
-    "blade": 0.079,
-    "starbolt": 0.057,
-    "brambleCradle": 0.012
+    "jestSparks": 0.344,
+    "galeKnot": 0.342,
+    "crescentBlades": 0.112,
+    "blade": 0.103,
+    "thornwake": 0.086,
+    "brambleCradle": 0.013
    }
   },
   {
@@ -3380,7 +3338,7 @@
    "turns": 8.89,
    "turnsMin": 8,
    "taps": 8.89,
-   "seconds": 35.97549999999998,
+   "seconds": 39.110499999999995,
    "lostIo": 21.57399999999997,
    "lostKore": 16.743999999999993,
    "blows": 19.159,
@@ -3394,15 +3352,15 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 541,
+    "crescentBlades": 541,
     "jestSparks": 624,
     "blade": 613
    },
    "xp": 16,
    "turnsWonMin": 8,
    "work": {
-    "jestSparks": 0.832,
-    "starbolt": 0.168
+    "jestSparks": 0.793,
+    "crescentBlades": 0.207
    }
   },
   {
@@ -3414,27 +3372,27 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 18.48,
-   "turnsMin": 18,
-   "taps": 18.48,
-   "seconds": 64.17599999999999,
-   "lostIo": 46.2875,
-   "lostKore": 36.62400000000003,
-   "blows": 41.45574999999995,
-   "worst": 41.38886278195485,
-   "worstWon": 41.38886278195485,
-   "worstWonP10": 35.99624060150376,
-   "worstWonP90": 46.475563909774436,
+   "turns": 17.26,
+   "turnsMin": 15,
+   "taps": 17.26,
+   "seconds": 60.107000000000006,
+   "lostIo": 43.71149999999998,
+   "lostKore": 34.72000000000002,
+   "blows": 39.21574999999995,
+   "worst": 39.152490601503715,
+   "worstWon": 39.152490601503715,
+   "worstWonP10": 33.55263157894737,
+   "worstWonP90": 43.32706766917293,
    "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 3696
+    "blade": 3452
    },
    "xp": 16,
-   "turnsWonMin": 18,
+   "turnsWonMin": 15,
    "work": {
     "blade": 1
    }
@@ -3451,7 +3409,7 @@
    "turns": 38.66,
    "turnsMin": 31,
    "taps": 38.66,
-   "seconds": 175.91949999999997,
+   "seconds": 183.93599999999986,
    "lostIo": 100.20000000000039,
    "lostKore": 100.09999999999995,
    "blows": 100.15000000000005,
@@ -3465,14 +3423,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 3525,
+    "crescentBlades": 3525,
     "jestSparks": 4207
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.805,
-    "starbolt": 0.195
+    "jestSparks": 0.757,
+    "crescentBlades": 0.243
    }
   },
   {
@@ -3487,7 +3445,7 @@
    "turns": 8.9,
    "turnsMin": 8,
    "taps": 8.9,
-   "seconds": 36.045500000000004,
+   "seconds": 39.18200000000001,
    "lostIo": 23.10349999999996,
    "lostKore": 15.96,
    "blows": 19.531749999999985,
@@ -3501,15 +3459,15 @@
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 541,
+    "crescentBlades": 541,
     "jestSparks": 630,
     "blade": 609
    },
    "xp": 16,
    "turnsWonMin": 8,
    "work": {
-    "jestSparks": 0.836,
-    "starbolt": 0.164
+    "jestSparks": 0.797,
+    "crescentBlades": 0.203
    }
   },
   {
@@ -3521,33 +3479,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 8.96,
+   "turns": 8.965,
    "turnsMin": 8,
-   "taps": 8.96,
-   "seconds": 36.25749999999998,
-   "lostIo": 23.90849999999997,
-   "lostKore": 15.624,
-   "blows": 19.76624999999999,
-   "worst": 19.69384398496237,
-   "worstWon": 19.69384398496237,
-   "worstWonP10": 16.07142857142857,
-   "worstWonP90": 24.10714285714286,
+   "taps": 8.965,
+   "seconds": 36.605499999999985,
+   "lostIo": 9.981999999999983,
+   "lostKore": 7.728000000000017,
+   "blows": 8.854999999999983,
+   "worst": 8.840695488721794,
+   "worstWon": 8.840695488721794,
+   "worstWonP10": 5.59210526315789,
+   "worstWonP90": 13.627819548872182,
    "fell": 0,
-   "heals": 0.005,
+   "heals": 0,
    "guards": 0,
    "greats": 0,
-   "needHeal": 0.005,
+   "needHeal": 0,
    "used": {
-    "jestSparks": 627,
-    "thornwake": 546,
-    "blade": 618,
-    "silverleafSalve": 1
+    "jestSparks": 625,
+    "thornwake": 547,
+    "blade": 621
    },
    "xp": 16,
    "turnsWonMin": 8,
    "work": {
-    "jestSparks": 0.723,
-    "thornwake": 0.277
+    "jestSparks": 0.836,
+    "thornwake": 0.164
    }
   },
   {
@@ -3555,51 +3512,45 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 20,
-   "fled": 180,
+   "won": 26,
+   "fled": 174,
    "lost": 0,
    "timeout": 0,
-   "turns": 12.9,
+   "turns": 9.615,
    "turnsMin": 1,
-   "taps": 12.9,
-   "seconds": 49.31300000000001,
-   "lostIo": 33.729499999999994,
-   "lostKore": 15.735999999999995,
-   "blows": 24.73275000000001,
-   "worst": 14.104323308270663,
-   "worstWon": 25.822368421052637,
-   "worstWonP10": 13.627819548872182,
-   "worstWonP90": 40.883458646616546,
+   "taps": 9.615,
+   "seconds": 40.95400000000003,
+   "lostIo": 12.557999999999986,
+   "lostKore": 10.080000000000014,
+   "blows": 11.318999999999996,
+   "worst": 8.812734962406015,
+   "worstWon": 18.33248987854251,
+   "worstWonP10": 11.184210526315795,
+   "worstWonP90": 29.69924812030075,
    "fell": 0,
-   "heals": 1.785,
-   "guards": 1.81,
+   "heals": 0.705,
+   "guards": 1.565,
    "greats": 0,
    "needHeal": 1,
    "used": {
-    "blade": 328,
-    "thornwake": 112,
-    "mirage": 225,
-    "lunarMend": 120,
+    "blade": 384,
     "galeKnot": 213,
-    "crescentBlades": 109,
-    "jestSparks": 239,
-    "moonwell": 119,
-    "undertow": 380,
-    "brambleCradle": 137,
-    "run": 356,
-    "starbolt": 124,
-    "silverleafSalve": 118
+    "lunarMend": 141,
+    "mirage": 172,
+    "jestSparks": 217,
+    "run": 345,
+    "thornwake": 152,
+    "crescentBlades": 158,
+    "brambleCradle": 141
    },
    "xp": 16,
-   "turnsWonMin": 14,
+   "turnsWonMin": 13,
    "work": {
-    "undertow": 0.31,
-    "jestSparks": 0.241,
-    "galeKnot": 0.164,
-    "blade": 0.113,
-    "crescentBlades": 0.059,
-    "thornwake": 0.056,
-    "starbolt": 0.05,
+    "jestSparks": 0.333,
+    "galeKnot": 0.291,
+    "blade": 0.184,
+    "crescentBlades": 0.092,
+    "thornwake": 0.092,
     "brambleCradle": 0.008
    }
   },
@@ -3644,32 +3595,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.115,
+   "turns": 12.99,
    "turnsMin": 12,
-   "taps": 22.515,
-   "seconds": 59.25750000000001,
-   "lostIo": 65.395,
-   "lostKore": 42.6025,
-   "blows": 53.998749999999994,
-   "worst": 53.97118118376845,
-   "worstWon": 53.97118118376845,
+   "taps": 22.045,
+   "seconds": 62.57299999999999,
+   "lostIo": 65.79149999999997,
+   "lostKore": 41.13399999999999,
+   "blows": 53.462749999999986,
+   "worst": 53.43470535021973,
+   "worstWon": 53.43470535021973,
    "worstWonP10": 48.229516670974405,
-   "worstWonP90": 58.387180149909526,
-   "fell": 0.03,
+   "worstWonP90": 58.128715430343746,
+   "fell": 0.025,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "starbolt": 945,
-    "jestSparks": 1062,
-    "blade": 616
+    "crescentBlades": 959,
+    "jestSparks": 1028,
+    "blade": 611
    },
    "xp": 24,
    "turnsWonMin": 12,
    "work": {
-    "jestSparks": 0.756,
-    "starbolt": 0.244
+    "jestSparks": 0.691,
+    "crescentBlades": 0.309
    }
   },
   {
@@ -3718,7 +3669,7 @@
    "turns": 19.24,
    "turnsMin": 16,
    "taps": 38.48,
-   "seconds": 101.77800000000008,
+   "seconds": 106.56749999999997,
    "lostIo": 100.37349999999996,
    "lostKore": 100.0920000000001,
    "blows": 100.23274999999981,
@@ -3733,13 +3684,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 2178,
-    "starbolt": 1670
+    "crescentBlades": 1670
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.763,
-    "starbolt": 0.237
+    "jestSparks": 0.729,
+    "crescentBlades": 0.271
    }
   },
   {
@@ -3751,32 +3702,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.135,
+   "turns": 12.995,
    "turnsMin": 12,
-   "taps": 22.525,
-   "seconds": 59.28150000000001,
-   "lostIo": 63.33600000000004,
-   "lostKore": 44.0775,
-   "blows": 53.706750000000014,
-   "worst": 53.68560997673817,
-   "worstWon": 53.68560997673817,
+   "taps": 22.05,
+   "seconds": 62.550499999999936,
+   "lostIo": 63.45900000000002,
+   "lostKore": 42.809000000000005,
+   "blows": 53.13400000000002,
+   "worst": 53.11336908761953,
+   "worstWon": 53.11336908761953,
    "worstWonP10": 48.229516670974405,
-   "worstWonP90": 58.12871543034376,
-   "fell": 0.03,
+   "worstWonP90": 58.12871543034375,
+   "fell": 0.035,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1058,
-    "starbolt": 956,
-    "blade": 613
+    "jestSparks": 1024,
+    "crescentBlades": 964,
+    "blade": 611
    },
    "xp": 24,
    "turnsWonMin": 12,
    "work": {
-    "jestSparks": 0.753,
-    "starbolt": 0.247
+    "jestSparks": 0.688,
+    "crescentBlades": 0.312
    }
   },
   {
@@ -3788,34 +3739,33 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.235,
+   "turns": 13.23,
    "turnsMin": 13,
-   "taps": 22.295,
-   "seconds": 60.1775,
-   "lostIo": 67.26199999999999,
-   "lostKore": 41.971500000000006,
-   "blows": 54.61675000000001,
-   "worst": 38.9012987852158,
-   "worstWon": 38.9012987852158,
+   "taps": 22.29,
+   "seconds": 63.98049999999998,
+   "lostIo": 67.33749999999998,
+   "lostKore": 41.9715,
+   "blows": 54.65450000000001,
+   "worst": 38.60564745412249,
+   "worstWon": 38.60564745412249,
    "worstWonP10": 29.665288188162307,
    "worstWonP90": 47.912897389506334,
    "fell": 0,
-   "heals": 1.115,
+   "heals": 1.09,
    "guards": 0,
    "greats": 0,
    "needHeal": 0.985,
    "used": {
-    "crescentBlades": 722,
-    "jestSparks": 1090,
+    "crescentBlades": 725,
+    "jestSparks": 1091,
     "blade": 612,
-    "silverleafSalve": 141,
-    "lunarMend": 82
+    "lunarMend": 218
    },
    "xp": 24,
    "turnsWonMin": 13,
    "work": {
-    "jestSparks": 0.738,
-    "crescentBlades": 0.262
+    "jestSparks": 0.764,
+    "crescentBlades": 0.236
    }
   },
   {
@@ -3823,50 +3773,46 @@
    "kit": "A6",
    "tester": "random",
    "n": 200,
-   "won": 19,
-   "fled": 181,
+   "won": 4,
+   "fled": 196,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.61,
+   "turns": 9.42,
    "turnsMin": 1,
-   "taps": 17.805,
-   "seconds": 55.664000000000016,
-   "lostIo": 60.22200000000004,
-   "lostKore": 27.712999999999997,
-   "blows": 43.967500000000015,
-   "worst": 24.406112690617714,
-   "worstWon": 36.52922691842036,
-   "worstWonP10": 19.449470147324888,
-   "worstWonP90": 55.77668648229516,
-   "fell": 0.01,
-   "heals": 2.195,
-   "guards": 2,
+   "taps": 12.67,
+   "seconds": 42.863000000000014,
+   "lostIo": 33.29650000000003,
+   "lostKore": 20.401500000000002,
+   "blows": 26.849,
+   "worst": 21.00765701731712,
+   "worstWon": 47.54135435513052,
+   "worstWonP10": 22.803049883690875,
+   "worstWonP90": 64.11217368829155,
+   "fell": 0.005,
+   "heals": 0.765,
+   "guards": 1.775,
    "greats": 0,
    "needHeal": 1,
    "used": {
-    "galeKnot": 248,
-    "silverleafSalve": 154,
-    "jestSparks": 226,
-    "starbolt": 145,
-    "run": 379,
-    "brambleCradle": 144,
-    "mirage": 256,
-    "undertow": 387,
-    "blade": 339,
-    "lunarMend": 148,
-    "moonwell": 137,
-    "crescentBlades": 159
+    "mirage": 198,
+    "brambleCradle": 157,
+    "jestSparks": 199,
+    "crescentBlades": 142,
+    "run": 362,
+    "blade": 347,
+    "galeKnot": 182,
+    "thornwake": 144,
+    "lunarMend": 153
    },
    "xp": 24,
-   "turnsWonMin": 17,
+   "turnsWonMin": 22,
    "work": {
-    "undertow": 0.284,
-    "jestSparks": 0.224,
-    "galeKnot": 0.182,
-    "blade": 0.157,
-    "crescentBlades": 0.084,
-    "starbolt": 0.058,
-    "brambleCradle": 0.011
+    "jestSparks": 0.297,
+    "galeKnot": 0.255,
+    "blade": 0.25,
+    "crescentBlades": 0.117,
+    "thornwake": 0.064,
+    "brambleCradle": 0.017
    }
   },
   {
@@ -3910,32 +3856,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.05,
+   "turns": 12.98,
    "turnsMin": 11,
-   "taps": 22.395,
-   "seconds": 58.984999999999964,
-   "lostIo": 64.91350000000001,
-   "lostKore": 42.39,
-   "blows": 53.65174999999999,
-   "worst": 53.629167743602984,
-   "worstWon": 53.629167743602984,
+   "taps": 22.05,
+   "seconds": 62.49399999999998,
+   "lostIo": 63.365,
+   "lostKore": 42.71850000000001,
+   "blows": 53.041749999999986,
+   "worst": 53.01996639958647,
+   "worstWon": 53.01996639958647,
    "worstWonP10": 48.229516670974405,
    "worstWonP90": 58.12871543034376,
-   "fell": 0.04,
+   "fell": 0.03,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1062,
-    "starbolt": 932,
-    "blade": 616
+    "jestSparks": 1026,
+    "crescentBlades": 956,
+    "blade": 614
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.755,
-    "starbolt": 0.245
+    "jestSparks": 0.689,
+    "crescentBlades": 0.311
    }
   },
   {
@@ -3984,7 +3930,7 @@
    "turns": 19.455,
    "turnsMin": 16,
    "taps": 38.91,
-   "seconds": 102.24549999999995,
+   "seconds": 107.15700000000001,
    "lostIo": 100.39649999999992,
    "lostKore": 100.09900000000009,
    "blows": 100.24774999999981,
@@ -3999,13 +3945,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 2178,
-    "starbolt": 1713
+    "crescentBlades": 1713
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.767,
-    "starbolt": 0.233
+    "jestSparks": 0.729,
+    "crescentBlades": 0.271
    }
   },
   {
@@ -4017,32 +3963,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.105,
+   "turns": 13.005,
    "turnsMin": 12,
-   "taps": 22.45,
-   "seconds": 59.158,
-   "lostIo": 60.01249999999999,
-   "lostKore": 46.06149999999999,
-   "blows": 53.037,
-   "worst": 53.018383303179114,
-   "worstWon": 53.018383303179114,
+   "taps": 22.045,
+   "seconds": 62.61949999999998,
+   "lostIo": 60.42800000000001,
+   "lostKore": 44.876499999999986,
+   "blows": 52.652249999999995,
+   "worst": 52.633464719565765,
+   "worstWon": 52.633464719565765,
    "worstWonP10": 48.229516670974405,
-   "worstWonP90": 58.12871543034375,
-   "fell": 0.02,
+   "worstWonP90": 57.87025071077798,
+   "fell": 0.025,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1057,
-    "starbolt": 955,
-    "blade": 609
+    "jestSparks": 1027,
+    "crescentBlades": 966,
+    "blade": 608
    },
    "xp": 24,
    "turnsWonMin": 12,
    "work": {
-    "jestSparks": 0.752,
-    "starbolt": 0.248
+    "jestSparks": 0.686,
+    "crescentBlades": 0.314
    }
   },
   {
@@ -4054,34 +4000,33 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.15,
+   "turns": 13.145,
    "turnsMin": 13,
-   "taps": 22.195,
-   "seconds": 59.695499999999996,
-   "lostIo": 63.99549999999997,
-   "lostKore": 43.6525,
-   "blows": 53.82399999999996,
-   "worst": 39.91454510209356,
-   "worstWon": 39.91454510209356,
-   "worstWonP10": 32.075471698113205,
+   "taps": 22.19,
+   "seconds": 63.63550000000001,
+   "lostIo": 63.84449999999998,
+   "lostKore": 43.70400000000001,
+   "blows": 53.77424999999997,
+   "worst": 39.63753553889893,
+   "worstWon": 39.63753553889893,
+   "worstWonP10": 29.665288188162307,
    "worstWonP90": 47.91289738950633,
    "fell": 0,
-   "heals": 1.07,
+   "heals": 1.05,
    "guards": 0,
    "greats": 0,
    "needHeal": 0.985,
    "used": {
-    "crescentBlades": 732,
-    "jestSparks": 1075,
+    "crescentBlades": 733,
+    "jestSparks": 1077,
     "blade": 609,
-    "lunarMend": 108,
-    "silverleafSalve": 106
+    "lunarMend": 210
    },
    "xp": 24,
    "turnsWonMin": 13,
    "work": {
-    "jestSparks": 0.737,
-    "crescentBlades": 0.263
+    "jestSparks": 0.763,
+    "crescentBlades": 0.237
    }
   },
   {
@@ -4089,50 +4034,46 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 12,
-   "fled": 187,
+   "won": 6,
+   "fled": 193,
    "lost": 1,
    "timeout": 0,
-   "turns": 12.88,
+   "turns": 10.81,
    "turnsMin": 1,
-   "taps": 17.23,
-   "seconds": 52.912500000000016,
-   "lostIo": 56.70800000000005,
-   "lostKore": 30.3775,
-   "blows": 43.54274999999998,
-   "worst": 25.12141380201604,
-   "worstWon": 38.77832342551907,
-   "worstWonP10": 21.17472215042646,
-   "worstWonP90": 46.387955544068234,
-   "fell": 0.015,
-   "heals": 2.165,
-   "guards": 1.81,
+   "taps": 14.935,
+   "seconds": 49.70299999999997,
+   "lostIo": 38.88150000000003,
+   "lostKore": 27.427000000000003,
+   "blows": 33.154250000000005,
+   "worst": 25.213265701731707,
+   "worstWon": 37.997544585164114,
+   "worstWonP10": 20.134401654174198,
+   "worstWonP90": 55.62160765055569,
+   "fell": 0.01,
+   "heals": 0.845,
+   "guards": 1.955,
    "greats": 0,
    "needHeal": 1,
    "used": {
-    "starbolt": 113,
-    "run": 371,
-    "lunarMend": 150,
-    "jestSparks": 205,
-    "galeKnot": 233,
-    "brambleCradle": 125,
-    "mirage": 237,
-    "undertow": 358,
-    "moonwell": 152,
-    "crescentBlades": 138,
-    "blade": 363,
-    "silverleafSalve": 131
+    "crescentBlades": 174,
+    "run": 408,
+    "brambleCradle": 177,
+    "jestSparks": 218,
+    "mirage": 214,
+    "thornwake": 163,
+    "galeKnot": 237,
+    "blade": 402,
+    "lunarMend": 169
    },
    "xp": 24,
-   "turnsWonMin": 23,
+   "turnsWonMin": 24,
    "work": {
-    "undertow": 0.309,
-    "jestSparks": 0.207,
-    "galeKnot": 0.195,
-    "blade": 0.141,
-    "crescentBlades": 0.083,
-    "starbolt": 0.052,
-    "brambleCradle": 0.012
+    "galeKnot": 0.301,
+    "jestSparks": 0.271,
+    "blade": 0.227,
+    "crescentBlades": 0.115,
+    "thornwake": 0.067,
+    "brambleCradle": 0.018
    }
   },
   {
@@ -4176,32 +4117,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 12.735,
+   "turns": 11.945,
    "turnsMin": 11,
-   "taps": 21.66,
-   "seconds": 57.27549999999999,
-   "lostIo": 56.001500000000036,
-   "lostKore": 41.55000000000001,
-   "blows": 48.77575000000002,
-   "worst": 48.68796992481202,
-   "worstWon": 48.68796992481202,
-   "worstWonP10": 41.16541353383458,
-   "worstWonP90": 53.1954887218045,
-   "fell": 0.01,
+   "taps": 20.87,
+   "seconds": 57.361500000000014,
+   "lostIo": 52.543000000000035,
+   "lostKore": 39.76800000000002,
+   "blows": 46.15549999999998,
+   "worst": 46.072133458646604,
+   "worstWon": 46.072133458646604,
+   "worstWonP10": 38.95676691729323,
+   "worstWonP90": 52.960526315789465,
+   "fell": 0,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1019,
-    "starbolt": 916,
+    "jestSparks": 861,
+    "crescentBlades": 916,
     "blade": 612
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.774,
-    "starbolt": 0.226
+    "jestSparks": 0.73,
+    "crescentBlades": 0.27
    }
   },
   {
@@ -4209,31 +4150,31 @@
    "kit": "L7best",
    "tester": "masher",
    "n": 200,
-   "won": 111,
+   "won": 165,
    "fled": 0,
-   "lost": 89,
+   "lost": 35,
    "timeout": 0,
-   "turns": 19.465,
+   "turns": 18.94,
    "turnsMin": 15,
-   "taps": 37.605,
-   "seconds": 84.19850000000004,
-   "lostIo": 95.06049999999998,
-   "lostKore": 93.01350000000016,
-   "blows": 94.03700000000009,
-   "worst": 93.85620300751881,
-   "worstWon": 88.93009550904289,
-   "worstWonP10": 84.53947368421052,
+   "taps": 36.07,
+   "seconds": 80.48499999999999,
+   "lostIo": 91.61149999999999,
+   "lostKore": 85.44400000000002,
+   "blows": 88.52775000000007,
+   "worst": 88.35949248120303,
+   "worstWon": 85.8902939166097,
+   "worstWonP10": 74.24812030075188,
    "worstWonP90": 96.38157894736841,
-   "fell": 0.735,
+   "fell": 0.625,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "blade": 3893
+    "blade": 3788
    },
    "xp": 24,
-   "turnsWonMin": 20,
+   "turnsWonMin": 17,
    "work": {
     "blade": 1
    }
@@ -4250,7 +4191,7 @@
    "turns": 19.31,
    "turnsMin": 16,
    "taps": 38.62,
-   "seconds": 101.38299999999998,
+   "seconds": 106.21399999999998,
    "lostIo": 100.20199999999996,
    "lostKore": 100.25150000000032,
    "blows": 100.22675000000008,
@@ -4265,13 +4206,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 2176,
-    "starbolt": 1686
+    "crescentBlades": 1686
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.842,
-    "starbolt": 0.158
+    "jestSparks": 0.809,
+    "crescentBlades": 0.191
    }
   },
   {
@@ -4283,32 +4224,32 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 12.775,
+   "turns": 11.97,
    "turnsMin": 11,
-   "taps": 21.74,
-   "seconds": 57.589500000000015,
-   "lostIo": 58.091500000000025,
-   "lostKore": 40.764499999999984,
-   "blows": 49.428000000000026,
-   "worst": 49.341165413533815,
-   "worstWon": 49.341165413533815,
-   "worstWonP10": 43.65601503759398,
-   "worstWonP90": 54.93421052631579,
-   "fell": 0.06,
+   "taps": 20.935,
+   "seconds": 57.693000000000026,
+   "lostIo": 55.402000000000015,
+   "lostKore": 38.833999999999975,
+   "blows": 47.117999999999995,
+   "worst": 47.03524436090224,
+   "worstWon": 47.03524436090224,
+   "worstWonP10": 40.93045112781954,
+   "worstWonP90": 52.96052631578947,
+   "fell": 0.04,
    "heals": 0,
    "guards": 0,
    "greats": 0,
    "needHeal": 0,
    "used": {
-    "jestSparks": 1025,
-    "starbolt": 917,
+    "jestSparks": 864,
+    "crescentBlades": 917,
     "blade": 613
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.772,
-    "starbolt": 0.228
+    "jestSparks": 0.727,
+    "crescentBlades": 0.273
    }
   },
   {
@@ -4320,34 +4261,33 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 12.81,
+   "turns": 12.84,
    "turnsMin": 11,
-   "taps": 21.765,
-   "seconds": 57.45700000000001,
-   "lostIo": 57.26249999999999,
-   "lostKore": 41.48349999999998,
-   "blows": 49.37300000000001,
-   "worst": 40.01503759398496,
-   "worstWon": 40.01503759398496,
-   "worstWonP10": 32.189849624060145,
-   "worstWonP90": 48.07330827067669,
+   "taps": 21.79,
+   "seconds": 57.864500000000014,
+   "lostIo": 42.80149999999999,
+   "lostKore": 28.989499999999985,
+   "blows": 35.89550000000003,
+   "worst": 32.89685150375938,
+   "worstWon": 32.89685150375938,
+   "worstWonP10": 27.5375939849624,
+   "worstWonP90": 39.9906015037594,
    "fell": 0,
-   "heals": 0.89,
+   "heals": 0.34,
    "guards": 0,
    "greats": 0,
-   "needHeal": 0.88,
+   "needHeal": 0.34,
    "used": {
-    "jestSparks": 1045,
-    "thornwake": 728,
-    "blade": 611,
-    "lunarMend": 92,
-    "silverleafSalve": 86
+    "jestSparks": 1044,
+    "thornwake": 844,
+    "blade": 612,
+    "lunarMend": 68
    },
    "xp": 24,
    "turnsWonMin": 11,
    "work": {
-    "jestSparks": 0.698,
-    "thornwake": 0.302
+    "jestSparks": 0.798,
+    "thornwake": 0.202
    }
   },
   {
@@ -4355,51 +4295,45 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 19,
-   "fled": 181,
+   "won": 17,
+   "fled": 183,
    "lost": 0,
    "timeout": 0,
-   "turns": 13.29,
+   "turns": 10.51,
    "turnsMin": 1,
-   "taps": 17.045,
-   "seconds": 53.778499999999994,
-   "lostIo": 51.544000000000004,
-   "lostKore": 24.862,
-   "blows": 38.20300000000002,
-   "worst": 23.051809210526322,
-   "worstWon": 32.653591214879306,
-   "worstWonP10": 19.219924812030087,
-   "worstWonP90": 47.41541353383458,
-   "fell": 0.005,
-   "heals": 1.715,
-   "guards": 2.015,
+   "taps": 13.565,
+   "seconds": 47.00250000000002,
+   "lostIo": 22.131499999999992,
+   "lostKore": 16.793499999999998,
+   "blows": 19.462499999999988,
+   "worst": 15.181860902255643,
+   "worstWon": 25.480981866430785,
+   "worstWonP10": 13.627819548872182,
+   "worstWonP90": 43.32706766917293,
+   "fell": 0,
+   "heals": 0.735,
+   "guards": 1.945,
    "greats": 0,
    "needHeal": 1,
    "used": {
-    "undertow": 357,
-    "brambleCradle": 154,
-    "galeKnot": 221,
-    "lunarMend": 103,
-    "blade": 370,
-    "moonwell": 121,
-    "run": 347,
-    "silverleafSalve": 119,
-    "thornwake": 123,
-    "jestSparks": 236,
-    "mirage": 249,
-    "starbolt": 130,
-    "crescentBlades": 128
+    "mirage": 230,
+    "thornwake": 190,
+    "lunarMend": 147,
+    "blade": 399,
+    "run": 371,
+    "brambleCradle": 159,
+    "jestSparks": 226,
+    "galeKnot": 213,
+    "crescentBlades": 167
    },
    "xp": 24,
-   "turnsWonMin": 16,
+   "turnsWonMin": 15,
    "work": {
-    "undertow": 0.263,
-    "blade": 0.214,
-    "jestSparks": 0.193,
-    "galeKnot": 0.141,
-    "thornwake": 0.071,
-    "crescentBlades": 0.063,
-    "starbolt": 0.045,
+    "blade": 0.33,
+    "jestSparks": 0.271,
+    "galeKnot": 0.233,
+    "crescentBlades": 0.083,
+    "thornwake": 0.074,
     "brambleCradle": 0.009
    }
   },
@@ -4444,40 +4378,40 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 35.675,
-   "turnsMin": 32,
-   "taps": 35.675,
-   "seconds": 148.64600000000002,
-   "lostIo": 104.32349999999997,
-   "lostKore": 76.54799999999996,
-   "blows": 90.43575000000003,
-   "worst": 52.520741793745245,
-   "worstWon": 52.520741793745245,
-   "worstWonP10": 46.155337296459045,
-   "worstWonP90": 57.45670715947275,
+   "turns": 31.49,
+   "turnsMin": 28,
+   "taps": 31.49,
+   "seconds": 142.29300000000003,
+   "lostIo": 93.30400000000002,
+   "lostKore": 67.80200000000006,
+   "blows": 80.55299999999997,
+   "worst": 36.852061256138605,
+   "worstWon": 36.852061256138605,
+   "worstWonP10": 33.69087619539934,
+   "worstWonP90": 39.07986559834583,
    "fell": 0,
-   "heals": 2.13,
-   "guards": 5.745,
-   "greats": 1.255,
+   "heals": 1.935,
+   "guards": 2.61,
+   "greats": 1.435,
    "needHeal": 1,
    "used": {
-    "blade": 2653,
-    "brambleCradle": 1149,
-    "jestSparks": 1941,
-    "starbolt": 715,
-    "silverleafSalve": 426,
-    "lunara": 51,
+    "blade": 2394,
+    "crescentBlades": 987,
+    "jestSparks": 1721,
+    "brambleCradle": 522,
+    "lunarMend": 387,
+    "lunara": 87,
     "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 32,
+   "turnsWonMin": 28,
    "work": {
     "blade": 0.371,
-    "jestSparks": 0.286,
-    "sealedFate": 0.238,
-    "lunara": 0.052,
-    "starbolt": 0.046,
-    "brambleCradle": 0.008
+    "jestSparks": 0.254,
+    "sealedFate": 0.203,
+    "lunara": 0.087,
+    "crescentBlades": 0.082,
+    "brambleCradle": 0.003
    },
    "stages": [
     {
@@ -4538,7 +4472,7 @@
    "turns": 37.18,
    "turnsMin": 33,
    "taps": 37.18,
-   "seconds": 179.44049999999984,
+   "seconds": 186.59949999999998,
    "lostIo": 99.86149999999981,
    "lostKore": 99.90599999999995,
    "blows": 99.88375000000005,
@@ -4552,14 +4486,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 3224,
+    "crescentBlades": 3224,
     "jestSparks": 4212
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.755,
-    "starbolt": 0.245
+    "jestSparks": 0.706,
+    "crescentBlades": 0.294
    },
    "stages": [
     {
@@ -4577,37 +4511,37 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 31.21,
-   "turnsMin": 28,
-   "taps": 31.21,
-   "seconds": 132.79999999999998,
-   "lostIo": 87.02599999999977,
-   "lostKore": 72.35999999999997,
-   "blows": 79.69300000000004,
-   "worst": 79.85629361592157,
-   "worstWon": 79.85629361592157,
-   "worstWonP10": 76.22124579994832,
-   "worstWonP90": 83.29671749806153,
-   "fell": 0.405,
+   "turns": 28.635,
+   "turnsMin": 26,
+   "taps": 28.635,
+   "seconds": 128.60349999999997,
+   "lostIo": 79.75149999999984,
+   "lostKore": 60.906000000000034,
+   "blows": 70.32875000000003,
+   "worst": 70.4902752649264,
+   "worstWon": 70.4902752649264,
+   "worstWonP10": 65.01680020677179,
+   "worstWonP90": 76.22124579994832,
+   "fell": 0.175,
    "heals": 0,
    "guards": 0,
-   "greats": 1.35,
+   "greats": 1.41,
    "needHeal": 0,
    "used": {
-    "blade": 2874,
-    "jestSparks": 1655,
-    "starbolt": 1443,
-    "lunara": 74,
-    "sealedFate": 196
+    "blade": 2524,
+    "jestSparks": 1488,
+    "crescentBlades": 1433,
+    "lunara": 82,
+    "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 28,
+   "turnsWonMin": 26,
    "work": {
     "blade": 0.371,
-    "jestSparks": 0.246,
-    "sealedFate": 0.217,
-    "starbolt": 0.093,
-    "lunara": 0.073
+    "jestSparks": 0.222,
+    "sealedFate": 0.208,
+    "crescentBlades": 0.117,
+    "lunara": 0.082
    },
    "stages": [
     {
@@ -4625,41 +4559,40 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 33.42,
-   "turnsMin": 31,
-   "taps": 33.42,
-   "seconds": 139.488,
-   "lostIo": 99.22800000000007,
-   "lostKore": 66.73700000000001,
-   "blows": 82.98250000000002,
-   "worst": 45.58590721116565,
-   "worstWon": 45.58590721116565,
+   "turns": 32.98,
+   "turnsMin": 29,
+   "taps": 32.98,
+   "seconds": 150.194,
+   "lostIo": 94.8425,
+   "lostKore": 67.61699999999998,
+   "blows": 81.22974999999998,
+   "worst": 45.620347635047835,
+   "worstWon": 45.620347635047835,
    "worstWonP10": 39.19617472215044,
-   "worstWonP90": 51.29232359782891,
+   "worstWonP90": 49.353838201085566,
    "fell": 0,
-   "heals": 1.48,
-   "guards": 4.225,
-   "greats": 1.455,
+   "heals": 1.495,
+   "guards": 4.555,
+   "greats": 1.43,
    "needHeal": 1,
    "used": {
-    "blade": 2660,
-    "brambleCradle": 687,
-    "crescentBlades": 1042,
-    "jestSparks": 1550,
-    "mirage": 158,
-    "lunarMend": 187,
-    "silverleafSalve": 109,
-    "sealedFate": 200,
-    "lunara": 91
+    "blade": 2372,
+    "brambleCradle": 705,
+    "jestSparks": 1650,
+    "crescentBlades": 1078,
+    "mirage": 206,
+    "lunarMend": 299,
+    "lunara": 86,
+    "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 31,
+   "turnsWonMin": 29,
    "work": {
-    "blade": 0.37,
-    "jestSparks": 0.229,
-    "sealedFate": 0.198,
-    "crescentBlades": 0.106,
-    "lunara": 0.092,
+    "blade": 0.371,
+    "jestSparks": 0.246,
+    "sealedFate": 0.202,
+    "crescentBlades": 0.089,
+    "lunara": 0.088,
     "brambleCradle": 0.005
    },
    "stages": [
@@ -4674,58 +4607,54 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 200,
+   "won": 199,
    "fled": 0,
-   "lost": 0,
+   "lost": 1,
    "timeout": 0,
-   "turns": 44.865,
+   "turns": 37.675,
    "turnsMin": 23,
-   "taps": 44.865,
-   "seconds": 195.57999999999996,
-   "lostIo": 129.93150000000006,
-   "lostKore": 83.09800000000003,
-   "blows": 106.51475,
-   "worst": 34.37373998449215,
-   "worstWon": 34.37373998449215,
-   "worstWonP10": 20.90979581287155,
-   "worstWonP90": 48.68829154820368,
-   "fell": 0,
-   "heals": 7.455,
-   "guards": 6.545,
-   "greats": 5.015,
+   "taps": 37.675,
+   "seconds": 185.2290000000001,
+   "lostIo": 88.21799999999993,
+   "lostKore": 75.96499999999996,
+   "blows": 82.09149999999998,
+   "worst": 44.21342724218145,
+   "worstWon": 43.933092705709996,
+   "worstWonP10": 26.615404497286136,
+   "worstWonP90": 67.7759110881365,
+   "fell": 0.015,
+   "heals": 3.02,
+   "guards": 7.31,
+   "greats": 5.39,
    "needHeal": 1,
    "used": {
-    "moonwell": 505,
-    "galeKnot": 806,
-    "undertow": 1302,
-    "jestSparks": 792,
-    "crescentBlades": 447,
-    "sealedFate": 609,
-    "starbolt": 493,
-    "brambleCradle": 497,
-    "blade": 1330,
-    "silverleafSalve": 469,
-    "lunara": 394,
-    "mirage": 812,
-    "lunarMend": 517
+    "crescentBlades": 635,
+    "galeKnot": 824,
+    "mirage": 807,
+    "lunara": 452,
+    "jestSparks": 848,
+    "thornwake": 629,
+    "sealedFate": 626,
+    "blade": 1455,
+    "brambleCradle": 655,
+    "lunarMend": 604
    },
    "xp": 120,
    "turnsWonMin": 23,
    "work": {
-    "sealedFate": 0.478,
-    "lunara": 0.214,
-    "blade": 0.112,
-    "undertow": 0.073,
-    "jestSparks": 0.047,
-    "galeKnot": 0.04,
-    "crescentBlades": 0.019,
-    "starbolt": 0.013,
+    "sealedFate": 0.482,
+    "lunara": 0.252,
+    "blade": 0.13,
+    "jestSparks": 0.051,
+    "galeKnot": 0.046,
+    "crescentBlades": 0.022,
+    "thornwake": 0.015,
     "brambleCradle": 0.002
    },
    "stages": [
     {
      "reached": 200,
-     "won": 200
+     "won": 199
     }
    ]
   },
@@ -4741,7 +4670,7 @@
    "turns": 37.275,
    "turnsMin": 33,
    "taps": 37.275,
-   "seconds": 178.99200000000002,
+   "seconds": 186.3335,
    "lostIo": 99.87499999999983,
    "lostKore": 99.91099999999994,
    "blows": 99.89300000000007,
@@ -4756,13 +4685,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 4178,
-    "starbolt": 3277
+    "crescentBlades": 3277
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.751,
-    "starbolt": 0.249
+    "jestSparks": 0.701,
+    "crescentBlades": 0.299
    },
    "stages": [
     {
@@ -4780,40 +4709,40 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 23.645,
+   "turns": 21.52,
    "turnsMin": 21,
-   "taps": 23.645,
-   "seconds": 101.04950000000004,
-   "lostIo": 66.77,
-   "lostKore": 47.52949999999996,
-   "blows": 57.14975,
-   "worst": 44.65425281954893,
-   "worstWon": 44.65425281954893,
-   "worstWonP10": 35.24436090225561,
-   "worstWonP90": 54.064849624060116,
+   "taps": 21.52,
+   "seconds": 102.91749999999996,
+   "lostIo": 60.8625,
+   "lostKore": 41.24249999999999,
+   "blows": 51.05250000000003,
+   "worst": 33.42363721804501,
+   "worstWon": 33.42363721804501,
+   "worstWonP10": 27.067669172932312,
+   "worstWonP90": 37.21804511278192,
    "fell": 0,
-   "heals": 0.92,
-   "guards": 3.425,
-   "greats": 1.46,
+   "heals": 1.1,
+   "guards": 1.565,
+   "greats": 1.535,
    "needHeal": 1,
    "used": {
-    "blade": 1252,
-    "jestSparks": 1615,
-    "brambleCradle": 685,
-    "starbolt": 701,
-    "silverleafSalve": 184,
+    "blade": 1139,
+    "jestSparks": 1437,
+    "brambleCradle": 313,
+    "crescentBlades": 888,
+    "lunarMend": 220,
     "sealedFate": 200,
-    "lunara": 92
+    "lunara": 107
    },
    "xp": 120,
    "turnsWonMin": 21,
    "work": {
     "blade": 0.371,
-    "jestSparks": 0.282,
-    "sealedFate": 0.182,
-    "lunara": 0.108,
-    "starbolt": 0.052,
-    "brambleCradle": 0.005
+    "jestSparks": 0.254,
+    "sealedFate": 0.165,
+    "lunara": 0.125,
+    "crescentBlades": 0.082,
+    "brambleCradle": 0.003
    },
    "stages": [
     {
@@ -4874,7 +4803,7 @@
    "turns": 40.13,
    "turnsMin": 35,
    "taps": 40.13,
-   "seconds": 191.3209999999999,
+   "seconds": 199.00850000000005,
    "lostIo": 100.57649999999984,
    "lostKore": 100.23799999999994,
    "blows": 100.40724999999992,
@@ -4888,14 +4817,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 3517,
+    "crescentBlades": 3517,
     "jestSparks": 4509
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.757,
-    "starbolt": 0.243
+    "jestSparks": 0.708,
+    "crescentBlades": 0.292
    },
    "stages": [
     {
@@ -4913,37 +4842,37 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 21.61,
-   "turnsMin": 21,
-   "taps": 21.61,
-   "seconds": 94.506,
-   "lostIo": 56.9825,
-   "lostKore": 44.73500000000001,
-   "blows": 50.85874999999999,
-   "worst": 50.72156954887223,
-   "worstWon": 50.72156954887223,
-   "worstWonP10": 47.0864661654135,
-   "worstWonP90": 55.8270676691729,
+   "turns": 19.82,
+   "turnsMin": 19,
+   "taps": 19.82,
+   "seconds": 93.98649999999998,
+   "lostIo": 50.155,
+   "lostKore": 40.312000000000026,
+   "blows": 45.23349999999999,
+   "worst": 45.109257518796994,
+   "worstWon": 45.109257518796994,
+   "worstWonP10": 40.39003759398493,
+   "worstWonP90": 50.61090225563906,
    "fell": 0,
    "heals": 0,
    "guards": 0,
-   "greats": 1.96,
+   "greats": 1.485,
    "needHeal": 0,
    "used": {
-    "blade": 1265,
-    "starbolt": 1265,
-    "jestSparks": 1400,
-    "lunara": 192,
+    "blade": 1143,
+    "jestSparks": 1267,
+    "crescentBlades": 1257,
+    "lunara": 97,
     "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 21,
+   "turnsWonMin": 19,
    "work": {
     "blade": 0.371,
-    "jestSparks": 0.244,
-    "lunara": 0.222,
-    "starbolt": 0.095,
-    "sealedFate": 0.068
+    "jestSparks": 0.221,
+    "sealedFate": 0.179,
+    "crescentBlades": 0.118,
+    "lunara": 0.111
    },
    "stages": [
     {
@@ -4961,41 +4890,40 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 21.59,
+   "turns": 22.865,
    "turnsMin": 19,
-   "taps": 21.59,
-   "seconds": 91.84350000000002,
-   "lostIo": 59.63,
-   "lostKore": 39.39750000000003,
-   "blows": 49.51374999999998,
-   "worst": 40.29628759398495,
-   "worstWon": 40.29628759398495,
-   "worstWonP10": 30.521616541353353,
-   "worstWonP90": 48.14379699248117,
+   "taps": 22.865,
+   "seconds": 109.69650000000001,
+   "lostIo": 62.11,
+   "lostKore": 42.905999999999985,
+   "blows": 52.508000000000045,
+   "worst": 39.11710526315792,
+   "worstWon": 39.11710526315792,
+   "worstWonP10": 31.45676691729321,
+   "worstWonP90": 48.84868421052628,
    "fell": 0,
-   "heals": 0.85,
-   "guards": 2.985,
-   "greats": 1.335,
+   "heals": 0.835,
+   "guards": 3.105,
+   "greats": 1.59,
    "needHeal": 1,
    "used": {
-    "blade": 1223,
-    "brambleCradle": 480,
-    "thornwake": 904,
-    "jestSparks": 1157,
-    "lunarMend": 94,
+    "blade": 1103,
+    "brambleCradle": 508,
+    "jestSparks": 1386,
+    "crescentBlades": 978,
+    "lunarMend": 167,
     "sealedFate": 200,
-    "lunara": 67,
-    "mirage": 117,
-    "silverleafSalve": 76
+    "lunara": 118,
+    "mirage": 113
    },
    "xp": 120,
    "turnsWonMin": 19,
    "work": {
     "blade": 0.371,
-    "sealedFate": 0.211,
-    "jestSparks": 0.201,
-    "thornwake": 0.135,
-    "lunara": 0.079,
+    "jestSparks": 0.241,
+    "sealedFate": 0.153,
+    "lunara": 0.137,
+    "crescentBlades": 0.094,
     "brambleCradle": 0.004
    },
    "stages": [
@@ -5014,51 +4942,45 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 36.995,
-   "turnsMin": 17,
-   "taps": 36.995,
-   "seconds": 162.52300000000005,
-   "lostIo": 104.2775,
-   "lostKore": 63.085500000000046,
-   "blows": 83.68150000000001,
-   "worst": 32.50646146616539,
-   "worstWon": 32.50646146616539,
-   "worstWonP10": 19.219924812030058,
-   "worstWonP90": 47.932330827067645,
-   "fell": 0.005,
-   "heals": 5.455,
-   "guards": 5.095,
-   "greats": 4.225,
+   "turns": 31.04,
+   "turnsMin": 15,
+   "taps": 31.04,
+   "seconds": 154.16549999999995,
+   "lostIo": 63.655,
+   "lostKore": 52.3785,
+   "blows": 58.016749999999995,
+   "worst": 27.977890037593976,
+   "worstWon": 27.977890037593976,
+   "worstWonP10": 17.575187969924798,
+   "worstWonP90": 41.118421052631554,
+   "fell": 0,
+   "heals": 2.575,
+   "guards": 6.045,
+   "greats": 4.545,
    "needHeal": 1,
    "used": {
-    "starbolt": 349,
-    "galeKnot": 654,
-    "undertow": 1027,
-    "jestSparks": 690,
-    "sealedFate": 528,
-    "moonwell": 355,
-    "mirage": 666,
-    "thornwake": 374,
-    "lunara": 317,
-    "crescentBlades": 362,
-    "blade": 988,
-    "silverleafSalve": 390,
-    "lunarMend": 346,
-    "brambleCradle": 353
+    "crescentBlades": 516,
+    "mirage": 679,
+    "lunara": 390,
+    "jestSparks": 700,
+    "sealedFate": 519,
+    "galeKnot": 676,
+    "brambleCradle": 530,
+    "blade": 1190,
+    "lunarMend": 515,
+    "thornwake": 493
    },
    "xp": 120,
-   "turnsWonMin": 17,
+   "turnsWonMin": 15,
    "work": {
-    "sealedFate": 0.445,
-    "lunara": 0.203,
-    "blade": 0.159,
-    "undertow": 0.064,
-    "jestSparks": 0.047,
-    "galeKnot": 0.034,
-    "thornwake": 0.023,
-    "crescentBlades": 0.017,
-    "starbolt": 0.009,
-    "brambleCradle": 0.001
+    "sealedFate": 0.425,
+    "lunara": 0.249,
+    "blade": 0.198,
+    "jestSparks": 0.049,
+    "galeKnot": 0.041,
+    "crescentBlades": 0.022,
+    "thornwake": 0.014,
+    "brambleCradle": 0.002
    },
    "stages": [
     {
@@ -5079,7 +5001,7 @@
    "turns": 39.645,
    "turnsMin": 36,
    "taps": 39.645,
-   "seconds": 190.5505,
+   "seconds": 198.00749999999982,
    "lostIo": 100.6114999999999,
    "lostKore": 100.18799999999993,
    "blows": 100.39974999999983,
@@ -5093,14 +5015,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 3431,
+    "crescentBlades": 3431,
     "jestSparks": 4498
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.762,
-    "starbolt": 0.238
+    "jestSparks": 0.713,
+    "crescentBlades": 0.287
    },
    "stages": [
     {
@@ -5118,40 +5040,40 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 45.765,
-   "turnsMin": 36,
-   "taps": 45.765,
-   "seconds": 222.039,
-   "lostIo": 689.6350000000003,
-   "lostKore": 253.67250000000018,
-   "blows": 471.65375000000006,
-   "worst": 70.03670199017824,
-   "worstWon": 70.03670199017824,
-   "worstWonP10": 55.24037218919618,
-   "worstWonP90": 92.45283018867924,
-   "fell": 0.21,
-   "heals": 11.625,
-   "guards": 8.835,
-   "greats": 1.36,
+   "turns": 34.975,
+   "turnsMin": 32,
+   "taps": 34.975,
+   "seconds": 158.55400000000003,
+   "lostIo": 345.10599999999994,
+   "lostKore": 238.99599999999992,
+   "blows": 292.0510000000002,
+   "worst": 44.174851382786144,
+   "worstWon": 44.174851382786144,
+   "worstWonP10": 39.49340914965107,
+   "worstWonP90": 45.30886533988111,
+   "fell": 0,
+   "heals": 8.34,
+   "guards": 2.86,
+   "greats": 1.3,
    "needHeal": 1,
    "used": {
-    "blade": 2297,
-    "brambleCradle": 1767,
-    "silverleafSalve": 2325,
-    "jestSparks": 1773,
-    "starbolt": 719,
-    "lunara": 114,
-    "sealedFate": 158
+    "blade": 2049,
+    "brambleCradle": 572,
+    "lunarMend": 1668,
+    "crescentBlades": 499,
+    "jestSparks": 1947,
+    "lunara": 60,
+    "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 36,
+   "turnsWonMin": 32,
    "work": {
-    "blade": 0.368,
-    "jestSparks": 0.267,
-    "sealedFate": 0.199,
-    "lunara": 0.091,
-    "starbolt": 0.044,
-    "brambleCradle": 0.031
+    "blade": 0.37,
+    "jestSparks": 0.288,
+    "sealedFate": 0.231,
+    "lunara": 0.059,
+    "crescentBlades": 0.042,
+    "brambleCradle": 0.01
    },
    "stages": [
     {
@@ -5212,7 +5134,7 @@
    "turns": 12.575,
    "turnsMin": 11,
    "taps": 12.575,
-   "seconds": 63.22650000000003,
+   "seconds": 67.48599999999998,
    "lostIo": 100.48149999999988,
    "lostKore": 100.20000000000039,
    "blows": 100.34075000000013,
@@ -5226,14 +5148,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 1184,
+    "crescentBlades": 1184,
     "jestSparks": 1331
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.737,
-    "starbolt": 0.263
+    "jestSparks": 0.685,
+    "crescentBlades": 0.315
    },
    "stages": [
     {
@@ -5251,13 +5173,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 12.54,
+   "turns": 12.53,
    "turnsMin": 11,
-   "taps": 12.54,
-   "seconds": 52.95000000000002,
-   "lostIo": 100.50549999999987,
+   "taps": 12.53,
+   "seconds": 53.62450000000002,
+   "lostIo": 100.50649999999987,
    "lostKore": 100.20000000000039,
-   "blows": 100.35275000000013,
+   "blows": 100.35325000000012,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -5268,14 +5190,16 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "blade": 2507,
-    "jestSparks": 1
+    "blade": 2431,
+    "jestSparks": 32,
+    "crescentBlades": 43
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "blade": 1,
-    "jestSparks": 0
+    "blade": 0.978,
+    "jestSparks": 0.013,
+    "crescentBlades": 0.008
    },
    "stages": [
     {
@@ -5293,42 +5217,41 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 39.62,
-   "turnsMin": 36,
-   "taps": 39.62,
-   "seconds": 166.83999999999997,
-   "lostIo": 391.1045,
-   "lostKore": 227.0924999999999,
-   "blows": 309.09850000000006,
-   "worst": 51.9577087102611,
-   "worstWon": 51.9577087102611,
+   "turns": 41.15,
+   "turnsMin": 34,
+   "taps": 41.15,
+   "seconds": 188.41050000000004,
+   "lostIo": 345.01,
+   "lostKore": 265.8175000000002,
+   "blows": 305.4137500000002,
+   "worst": 53.92898681829929,
+   "worstWon": 53.92898681829929,
    "worstWonP10": 50.78831739467561,
-   "worstWonP90": 55.24037218919617,
+   "worstWonP90": 55.58283794262083,
    "fell": 0,
-   "heals": 6.82,
-   "guards": 6.43,
-   "greats": 1.295,
+   "heals": 6.425,
+   "guards": 9.06,
+   "greats": 1.39,
    "needHeal": 1,
    "used": {
-    "blade": 2602,
-    "mirage": 577,
-    "brambleCradle": 709,
-    "lunarMend": 643,
-    "jestSparks": 1736,
-    "crescentBlades": 677,
-    "silverleafSalve": 721,
-    "lunara": 59,
+    "blade": 2305,
+    "mirage": 996,
+    "brambleCradle": 816,
+    "lunarMend": 1285,
+    "crescentBlades": 838,
+    "jestSparks": 1712,
+    "lunara": 78,
     "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 36,
+   "turnsWonMin": 34,
    "work": {
     "blade": 0.37,
-    "jestSparks": 0.257,
-    "sealedFate": 0.23,
-    "crescentBlades": 0.07,
-    "lunara": 0.06,
-    "brambleCradle": 0.014
+    "jestSparks": 0.254,
+    "sealedFate": 0.211,
+    "lunara": 0.079,
+    "crescentBlades": 0.068,
+    "brambleCradle": 0.018
    },
    "stages": [
     {
@@ -5342,58 +5265,54 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 21,
+   "won": 22,
    "fled": 0,
-   "lost": 179,
+   "lost": 178,
    "timeout": 0,
-   "turns": 22.58,
+   "turns": 21.07,
    "turnsMin": 11,
-   "taps": 22.58,
-   "seconds": 108.18350000000004,
-   "lostIo": 205.53650000000007,
-   "lostKore": 155.26400000000007,
-   "blows": 180.40024999999997,
-   "worst": 96.99844921168261,
-   "worstWon": 71.41380201602482,
-   "worstWonP10": 59.93150684931507,
-   "worstWonP90": 85.61643835616438,
+   "taps": 21.07,
+   "seconds": 114.90499999999999,
+   "lostIo": 166.34799999999996,
+   "lostKore": 148.47250000000028,
+   "blows": 157.41025000000005,
+   "worst": 97.60474282760403,
+   "worstWon": 78.22493479640026,
+   "worstWonP10": 55.925303696045475,
+   "worstWonP90": 95.0762470922719,
    "fell": 0.935,
-   "heals": 3.4,
-   "guards": 3.23,
-   "greats": 2.615,
+   "heals": 1.765,
+   "guards": 3.85,
+   "greats": 2.9,
    "needHeal": 1,
    "used": {
-    "mirage": 433,
-    "undertow": 619,
-    "jestSparks": 411,
-    "crescentBlades": 233,
-    "blade": 686,
-    "lunara": 204,
-    "silverleafSalve": 211,
-    "moonwell": 229,
-    "starbolt": 255,
-    "sealedFate": 319,
-    "galeKnot": 463,
-    "lunarMend": 240,
-    "brambleCradle": 213
+    "galeKnot": 490,
+    "lunara": 246,
+    "jestSparks": 465,
+    "thornwake": 327,
+    "blade": 858,
+    "brambleCradle": 317,
+    "lunarMend": 353,
+    "mirage": 453,
+    "sealedFate": 334,
+    "crescentBlades": 371
    },
    "xp": 120,
-   "turnsWonMin": 23,
+   "turnsWonMin": 24,
    "work": {
-    "sealedFate": 0.464,
-    "lunara": 0.189,
-    "blade": 0.16,
-    "undertow": 0.064,
-    "jestSparks": 0.046,
-    "galeKnot": 0.044,
-    "crescentBlades": 0.017,
-    "starbolt": 0.012,
-    "brambleCradle": 0.004
+    "sealedFate": 0.455,
+    "lunara": 0.213,
+    "blade": 0.191,
+    "jestSparks": 0.055,
+    "galeKnot": 0.046,
+    "crescentBlades": 0.022,
+    "thornwake": 0.013,
+    "brambleCradle": 0.006
    },
    "stages": [
     {
      "reached": 200,
-     "won": 21
+     "won": 22
     }
    ]
   },
@@ -5409,7 +5328,7 @@
    "turns": 12.71,
    "turnsMin": 11,
    "taps": 12.71,
-   "seconds": 63.68250000000001,
+   "seconds": 68.005,
    "lostIo": 100.46399999999987,
    "lostKore": 100.20000000000039,
    "blows": 100.33200000000012,
@@ -5423,14 +5342,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 1208,
+    "crescentBlades": 1208,
     "jestSparks": 1334
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.731,
-    "starbolt": 0.269
+    "jestSparks": 0.679,
+    "crescentBlades": 0.321
    },
    "stages": [
     {
@@ -5448,40 +5367,40 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 26.51,
-   "turnsMin": 24,
-   "taps": 26.51,
-   "seconds": 115.56949999999995,
-   "lostIo": 226.69199999999987,
-   "lostKore": 183.8444999999999,
-   "blows": 205.2682500000003,
-   "worst": 61.22944078947372,
-   "worstWon": 61.22944078947372,
-   "worstWonP10": 53.970864661654126,
-   "worstWonP90": 71.21710526315789,
-   "fell": 0.09,
-   "heals": 5.025,
-   "guards": 3.81,
-   "greats": 1.09,
+   "turns": 24.07,
+   "turnsMin": 21,
+   "taps": 24.07,
+   "seconds": 113.12750000000004,
+   "lostIo": 209.1740000000001,
+   "lostKore": 157.04950000000005,
+   "blows": 183.11174999999992,
+   "worst": 54.0339520676692,
+   "worstWon": 54.0339520676692,
+   "worstWonP10": 43.021616541353374,
+   "worstWonP90": 57.82424812030074,
+   "fell": 0,
+   "heals": 3.81,
+   "guards": 2.84,
+   "greats": 1.36,
    "needHeal": 1,
    "used": {
-    "blade": 1222,
-    "silverleafSalve": 1005,
-    "starbolt": 365,
-    "jestSparks": 1730,
-    "brambleCradle": 762,
-    "sealedFate": 200,
-    "lunara": 18
+    "blade": 1069,
+    "lunarMend": 762,
+    "jestSparks": 1559,
+    "crescentBlades": 584,
+    "brambleCradle": 568,
+    "lunara": 72,
+    "sealedFate": 200
    },
    "xp": 120,
-   "turnsWonMin": 24,
+   "turnsWonMin": 21,
    "work": {
     "blade": 0.37,
-    "jestSparks": 0.298,
-    "sealedFate": 0.269,
-    "starbolt": 0.027,
-    "lunara": 0.021,
-    "brambleCradle": 0.014
+    "jestSparks": 0.271,
+    "sealedFate": 0.207,
+    "lunara": 0.083,
+    "crescentBlades": 0.056,
+    "brambleCradle": 0.012
    },
    "stages": [
     {
@@ -5542,7 +5461,7 @@
    "turns": 12.435,
    "turnsMin": 11,
    "taps": 12.435,
-   "seconds": 65.73049999999998,
+   "seconds": 69.32600000000002,
    "lostIo": 100.26649999999997,
    "lostKore": 100.22450000000025,
    "blows": 100.2455000000001,
@@ -5557,13 +5476,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 1484,
-    "starbolt": 1003
+    "crescentBlades": 1003
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.785,
-    "starbolt": 0.215
+    "jestSparks": 0.739,
+    "crescentBlades": 0.261
    },
    "stages": [
     {
@@ -5581,13 +5500,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 12.595,
+   "turns": 12.64,
    "turnsMin": 11,
-   "taps": 12.595,
-   "seconds": 61.08699999999997,
+   "taps": 12.64,
+   "seconds": 64.40649999999998,
    "lostIo": 100.31099999999995,
-   "lostKore": 100.22900000000018,
-   "blows": 100.27000000000015,
+   "lostKore": 100.2280000000002,
+   "blows": 100.26950000000012,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -5598,16 +5517,16 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "blade": 1256,
-    "starbolt": 460,
-    "jestSparks": 803
+    "blade": 1136,
+    "crescentBlades": 540,
+    "jestSparks": 852
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "blade": 0.672,
-    "jestSparks": 0.267,
-    "starbolt": 0.062
+    "blade": 0.641,
+    "jestSparks": 0.27,
+    "crescentBlades": 0.089
    },
    "stages": [
     {
@@ -5625,42 +5544,41 @@
    "fled": 0,
    "lost": 0,
    "timeout": 0,
-   "turns": 23.845,
+   "turns": 26.04,
    "turnsMin": 23,
-   "taps": 23.845,
-   "seconds": 102.1825,
-   "lostIo": 212.18900000000005,
-   "lostKore": 143.00250000000005,
-   "blows": 177.59575000000018,
-   "worst": 52.125352443608996,
-   "worstWon": 52.125352443608996,
-   "worstWonP10": 43.021616541353374,
+   "taps": 26.04,
+   "seconds": 123.72050000000007,
+   "lostIo": 194.09900000000005,
+   "lostKore": 147.62800000000007,
+   "blows": 170.8635000000001,
+   "worst": 53.15526315789477,
+   "worstWon": 53.15526315789477,
+   "worstWonP10": 43.02161654135338,
    "worstWonP90": 57.82424812030074,
    "fell": 0,
-   "heals": 4.02,
-   "guards": 2.27,
-   "greats": 1.39,
+   "heals": 3.17,
+   "guards": 4.7,
+   "greats": 1.255,
    "needHeal": 1,
    "used": {
-    "blade": 1234,
-    "mirage": 91,
-    "silverleafSalve": 446,
-    "jestSparks": 1410,
-    "thornwake": 589,
-    "lunarMend": 358,
-    "brambleCradle": 363,
+    "blade": 1118,
+    "mirage": 425,
+    "brambleCradle": 515,
+    "jestSparks": 1390,
+    "crescentBlades": 875,
+    "lunarMend": 634,
     "sealedFate": 200,
-    "lunara": 78
+    "lunara": 51
    },
    "xp": 120,
    "turnsWonMin": 23,
    "work": {
     "blade": 0.371,
-    "jestSparks": 0.244,
-    "sealedFate": 0.2,
-    "lunara": 0.09,
-    "thornwake": 0.085,
-    "brambleCradle": 0.01
+    "jestSparks": 0.241,
+    "sealedFate": 0.232,
+    "crescentBlades": 0.084,
+    "lunara": 0.058,
+    "brambleCradle": 0.014
    },
    "stages": [
     {
@@ -5674,60 +5592,54 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 44,
+   "won": 87,
    "fled": 0,
-   "lost": 156,
+   "lost": 113,
    "timeout": 0,
-   "turns": 22.325,
+   "turns": 24.08,
    "turnsMin": 11,
-   "taps": 22.325,
-   "seconds": 106.94500000000002,
-   "lostIo": 182.88449999999983,
-   "lostKore": 150.9444999999999,
-   "blows": 166.91450000000015,
-   "worst": 93.78606672932332,
-   "worstWon": 71.75484876965139,
-   "worstWonP10": 48.28477443609022,
-   "worstWonP90": 89.14473684210526,
-   "fell": 0.845,
-   "heals": 2.96,
-   "guards": 3.305,
-   "greats": 2.51,
+   "taps": 24.08,
+   "seconds": 128.576,
+   "lostIo": 153.92549999999986,
+   "lostKore": 151.93550000000002,
+   "blows": 152.93050000000017,
+   "worst": 88.51076127819547,
+   "worstWon": 73.5879569613689,
+   "worstWonP10": 52.5375939849624,
+   "worstWonP90": 95.0657894736842,
+   "fell": 0.69,
+   "heals": 1.865,
+   "guards": 4.54,
+   "greats": 3.35,
    "needHeal": 1,
    "used": {
-    "sealedFate": 332,
-    "silverleafSalve": 194,
-    "mirage": 452,
-    "lunarMend": 194,
-    "galeKnot": 440,
-    "crescentBlades": 212,
-    "jestSparks": 453,
-    "thornwake": 183,
-    "blade": 589,
-    "moonwell": 204,
-    "lunara": 170,
-    "undertow": 614,
-    "starbolt": 219,
-    "brambleCradle": 209
+    "sealedFate": 392,
+    "brambleCradle": 349,
+    "galeKnot": 586,
+    "lunarMend": 373,
+    "thornwake": 367,
+    "jestSparks": 577,
+    "lunara": 278,
+    "blade": 924,
+    "mirage": 559,
+    "crescentBlades": 411
    },
    "xp": 120,
-   "turnsWonMin": 16,
+   "turnsWonMin": 13,
    "work": {
-    "sealedFate": 0.443,
-    "blade": 0.198,
-    "lunara": 0.153,
-    "undertow": 0.068,
-    "jestSparks": 0.051,
-    "galeKnot": 0.042,
-    "thornwake": 0.017,
-    "crescentBlades": 0.014,
-    "starbolt": 0.01,
-    "brambleCradle": 0.003
+    "sealedFate": 0.409,
+    "blade": 0.231,
+    "lunara": 0.208,
+    "jestSparks": 0.058,
+    "galeKnot": 0.051,
+    "crescentBlades": 0.023,
+    "thornwake": 0.015,
+    "brambleCradle": 0.005
    },
    "stages": [
     {
      "reached": 200,
-     "won": 44
+     "won": 87
     }
    ]
   },
@@ -5743,7 +5655,7 @@
    "turns": 12.725,
    "turnsMin": 11,
    "taps": 12.725,
-   "seconds": 66.4425,
+   "seconds": 70.42799999999998,
    "lostIo": 100.34099999999998,
    "lostKore": 100.23500000000013,
    "blows": 100.2880000000001,
@@ -5758,13 +5670,13 @@
    "needHeal": null,
    "used": {
     "jestSparks": 1426,
-    "starbolt": 1119
+    "crescentBlades": 1119
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.758,
-    "starbolt": 0.242
+    "jestSparks": 0.709,
+    "crescentBlades": 0.291
    },
    "stages": [
     {
@@ -5778,49 +5690,47 @@
    "kit": "L7",
    "tester": "cards",
    "n": 200,
-   "won": 131,
+   "won": 137,
    "fled": 0,
    "lost": 53,
-   "timeout": 16,
-   "turns": 56.44,
-   "turnsMin": 18,
-   "taps": 56.44,
-   "seconds": 302.6125,
-   "lostIo": 1595.091000000003,
-   "lostKore": 356.72450000000003,
-   "blows": 975.9077500000016,
-   "worst": 84.6445140863271,
-   "worstWon": 76.61412203875393,
-   "worstWonP10": 65.99896614112174,
-   "worstWonP90": 89.04109589041096,
-   "fell": 0.47,
-   "heals": 20.535,
-   "guards": 15.535,
-   "greats": 0.725,
+   "timeout": 10,
+   "turns": 51.57,
+   "turnsMin": 19,
+   "taps": 51.57,
+   "seconds": 255.30650000000009,
+   "lostIo": 1657.9585000000018,
+   "lostKore": 736.7290000000003,
+   "blows": 1197.3437500000011,
+   "worst": 82.76528172654443,
+   "worstWon": 74.97754941486991,
+   "worstWonP10": 48.979064357715174,
+   "worstWonP90": 98.11320754716981,
+   "fell": 0.67,
+   "heals": 26.565,
+   "guards": 0,
+   "greats": 1.345,
    "needHeal": 1,
    "used": {
-    "blade": 2199,
-    "brambleCradle": 3107,
-    "silverleafSalve": 4109,
-    "starbolt": 210,
-    "jestSparks": 1518,
-    "sealedFate": 120,
-    "lunara": 25
+    "blade": 2177,
+    "lunarMend": 5323,
+    "jestSparks": 2339,
+    "crescentBlades": 206,
+    "sealedFate": 198,
+    "lunara": 71
    },
    "xp": 120,
-   "turnsWonMin": 38,
+   "turnsWonMin": 43,
    "work": {
-    "blade": 0.427,
-    "jestSparks": 0.265,
+    "blade": 0.419,
+    "jestSparks": 0.306,
     "sealedFate": 0.205,
-    "brambleCradle": 0.066,
-    "lunara": 0.022,
-    "starbolt": 0.016
+    "lunara": 0.055,
+    "crescentBlades": 0.016
    },
    "stages": [
     {
      "reached": 200,
-     "won": 131
+     "won": 137
     }
    ]
   },
@@ -5833,13 +5743,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 9.28,
-   "turnsMin": 8,
-   "taps": 9.28,
-   "seconds": 40.66549999999997,
-   "lostIo": 100.17150000000017,
-   "lostKore": 100.02849999999991,
-   "blows": 100.09999999999995,
+   "turns": 5.635,
+   "turnsMin": 5,
+   "taps": 5.635,
+   "seconds": 26.554999999999996,
+   "lostIo": 100.04700000000001,
+   "lostKore": 100.47,
+   "blows": 100.25849999999983,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -5850,7 +5760,7 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "blade": 1856
+    "blade": 1127
    },
    "xp": null,
    "turnsWonMin": null,
@@ -5873,13 +5783,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 9.36,
-   "turnsMin": 8,
-   "taps": 9.36,
-   "seconds": 48.55349999999998,
-   "lostIo": 100.17400000000022,
-   "lostKore": 100.02599999999995,
-   "blows": 100.09999999999995,
+   "turns": 5.64,
+   "turnsMin": 5,
+   "taps": 5.64,
+   "seconds": 34.136500000000005,
+   "lostIo": 100.04750000000001,
+   "lostKore": 100.475,
+   "blows": 100.26124999999983,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -5890,14 +5800,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 797,
-    "jestSparks": 1075
+    "crescentBlades": 505,
+    "jestSparks": 623
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.762,
-    "starbolt": 0.238
+    "jestSparks": 0.674,
+    "crescentBlades": 0.326
    },
    "stages": [
     {
@@ -5915,13 +5825,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 9.38,
-   "turnsMin": 8,
-   "taps": 9.38,
-   "seconds": 40.994000000000035,
-   "lostIo": 100.17950000000026,
-   "lostKore": 100.02049999999996,
-   "blows": 100.09999999999995,
+   "turns": 5.76,
+   "turnsMin": 5,
+   "taps": 5.76,
+   "seconds": 27.155000000000005,
+   "lostIo": 100.05699999999997,
+   "lostKore": 100.57,
+   "blows": 100.31349999999979,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -5932,7 +5842,7 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "blade": 1876
+    "blade": 1152
    },
    "xp": null,
    "turnsWonMin": null,
@@ -5951,51 +5861,50 @@
    "kit": "L7",
    "tester": "careful",
    "n": 200,
-   "won": 183,
+   "won": 160,
    "fled": 0,
-   "lost": 17,
-   "timeout": 0,
-   "turns": 37.62,
-   "turnsMin": 20,
-   "taps": 37.62,
-   "seconds": 158.51800000000006,
-   "lostIo": 580.2650000000002,
-   "lostKore": 337.42099999999994,
-   "blows": 458.84299999999973,
-   "worst": 69.07143318687,
-   "worstWon": 66.19828763592353,
-   "worstWonP10": 62.54200051692944,
-   "worstWonP90": 76.02739726027397,
-   "fell": 0.16,
-   "heals": 7.75,
-   "guards": 4.19,
-   "greats": 1.09,
+   "lost": 30,
+   "timeout": 10,
+   "turns": 82.97,
+   "turnsMin": 24,
+   "taps": 82.97,
+   "seconds": 386.685,
+   "lostIo": 1748.3805,
+   "lostKore": 991.2120000000001,
+   "blows": 1369.7962499999983,
+   "worst": 66.6198953217887,
+   "worstWon": 58.392793680537565,
+   "worstWonP10": 51.37632463168777,
+   "worstWonP90": 71.58180408374257,
+   "fell": 0.295,
+   "heals": 29.675,
+   "guards": 31.31,
+   "greats": 1.24,
    "needHeal": 1,
    "used": {
-    "blade": 2562,
-    "silverleafSalve": 283,
-    "mirage": 549,
-    "lunarMend": 1267,
-    "brambleCradle": 289,
-    "crescentBlades": 756,
-    "jestSparks": 1600,
-    "sealedFate": 182,
-    "lunara": 36
+    "blade": 2138,
+    "lunarMend": 5936,
+    "mirage": 4151,
+    "brambleCradle": 2112,
+    "jestSparks": 1916,
+    "sealedFate": 237,
+    "crescentBlades": 93,
+    "lunara": 11
    },
    "xp": 120,
-   "turnsWonMin": 33,
+   "turnsWonMin": 60,
    "work": {
-    "blade": 0.388,
-    "jestSparks": 0.248,
-    "sealedFate": 0.241,
-    "crescentBlades": 0.081,
-    "lunara": 0.037,
-    "brambleCradle": 0.004
+    "blade": 0.394,
+    "jestSparks": 0.26,
+    "sealedFate": 0.258,
+    "brambleCradle": 0.073,
+    "lunara": 0.008,
+    "crescentBlades": 0.007
    },
    "stages": [
     {
      "reached": 200,
-     "won": 183
+     "won": 160
     }
    ]
   },
@@ -6004,58 +5913,54 @@
    "kit": "L7",
    "tester": "random",
    "n": 200,
-   "won": 1,
+   "won": 0,
    "fled": 0,
-   "lost": 199,
+   "lost": 200,
    "timeout": 0,
-   "turns": 14.07,
-   "turnsMin": 8,
-   "taps": 14.07,
-   "seconds": 69.59750000000001,
-   "lostIo": 174.64250000000015,
-   "lostKore": 137.31199999999987,
-   "blows": 155.97724999999988,
-   "worst": 99.92294520547945,
-   "worstWon": 84.58904109589041,
-   "worstWonP10": 84.58904109589041,
-   "worstWonP90": 84.58904109589041,
+   "turns": 7.92,
+   "turnsMin": 5,
+   "taps": 7.92,
+   "seconds": 49.64049999999998,
+   "lostIo": 125.03549999999983,
+   "lostKore": 111.358,
+   "blows": 118.19674999999985,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
    "fell": 1,
-   "heals": 2.03,
-   "guards": 2.3,
-   "greats": 1.81,
-   "needHeal": 1,
+   "heals": 0.63,
+   "guards": 1.5,
+   "greats": 1.245,
+   "needHeal": null,
    "used": {
-    "mirage": 322,
-    "lunara": 127,
-    "blade": 396,
-    "lunarMend": 137,
-    "jestSparks": 253,
-    "undertow": 416,
-    "brambleCradle": 138,
-    "galeKnot": 261,
-    "starbolt": 120,
-    "moonwell": 143,
-    "silverleafSalve": 126,
-    "crescentBlades": 140,
-    "sealedFate": 235
+    "galeKnot": 199,
+    "blade": 307,
+    "jestSparks": 169,
+    "mirage": 185,
+    "thornwake": 120,
+    "crescentBlades": 114,
+    "sealedFate": 147,
+    "brambleCradle": 115,
+    "lunara": 102,
+    "lunarMend": 126
    },
-   "xp": 120,
-   "turnsWonMin": 38,
+   "xp": null,
+   "turnsWonMin": null,
    "work": {
-    "sealedFate": 0.511,
-    "lunara": 0.193,
-    "blade": 0.172,
-    "undertow": 0.049,
-    "jestSparks": 0.029,
-    "galeKnot": 0.025,
-    "crescentBlades": 0.01,
-    "starbolt": 0.006,
-    "brambleCradle": 0.004
+    "sealedFate": 0.483,
+    "lunara": 0.231,
+    "blade": 0.224,
+    "galeKnot": 0.022,
+    "jestSparks": 0.021,
+    "crescentBlades": 0.008,
+    "brambleCradle": 0.005,
+    "thornwake": 0.005
    },
    "stages": [
     {
      "reached": 200,
-     "won": 1
+     "won": 0
     }
    ]
   },
@@ -6068,13 +5973,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 9.405,
-   "turnsMin": 8,
-   "taps": 9.405,
-   "seconds": 48.35249999999996,
-   "lostIo": 100.1760000000003,
-   "lostKore": 100.02400000000002,
-   "blows": 100.09999999999995,
+   "turns": 5.665,
+   "turnsMin": 5,
+   "taps": 5.665,
+   "seconds": 34.204499999999996,
+   "lostIo": 100.0475,
+   "lostKore": 100.475,
+   "blows": 100.26124999999983,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -6085,14 +5990,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 808,
-    "jestSparks": 1073
+    "crescentBlades": 505,
+    "jestSparks": 628
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.759,
-    "starbolt": 0.241
+    "jestSparks": 0.676,
+    "crescentBlades": 0.324
    },
    "stages": [
     {
@@ -6106,49 +6011,47 @@
    "kit": "L7best",
    "tester": "cards",
    "n": 200,
-   "won": 150,
+   "won": 72,
    "fled": 0,
-   "lost": 50,
-   "timeout": 0,
-   "turns": 39.39,
+   "lost": 63,
+   "timeout": 65,
+   "turns": 59.13,
    "turnsMin": 11,
-   "taps": 39.39,
-   "seconds": 212.5715,
-   "lostIo": 1033.125,
-   "lostKore": 238.3390000000002,
-   "blows": 635.7320000000003,
-   "worst": 79.35820018796989,
-   "worstWon": 72.47760025062652,
-   "worstWonP10": 63.13439849624061,
-   "worstWonP90": 96.875,
-   "fell": 0.355,
-   "heals": 13.85,
-   "guards": 10.735,
-   "greats": 0.855,
+   "taps": 59.13,
+   "seconds": 370.54600000000005,
+   "lostIo": 3191.511499999991,
+   "lostKore": 308.0020000000002,
+   "blows": 1749.7567499999973,
+   "worst": 84.32236842105249,
+   "worstWon": 60.48128132832076,
+   "worstWonP10": 46.64003759398496,
+   "worstWonP90": 95.53571428571428,
+   "fell": 0.79,
+   "heals": 45.3,
+   "guards": 0,
+   "greats": 0.42,
    "needHeal": 1,
    "used": {
-    "blade": 1210,
-    "silverleafSalve": 2770,
-    "brambleCradle": 2147,
-    "jestSparks": 1319,
-    "starbolt": 261,
-    "sealedFate": 129,
-    "lunara": 42
+    "blade": 1214,
+    "lunarMend": 9060,
+    "crescentBlades": 551,
+    "jestSparks": 917,
+    "lunara": 24,
+    "sealedFate": 60
    },
    "xp": 120,
-   "turnsWonMin": 28,
+   "turnsWonMin": 31,
    "work": {
-    "blade": 0.416,
-    "jestSparks": 0.261,
-    "sealedFate": 0.211,
-    "brambleCradle": 0.057,
-    "lunara": 0.034,
-    "starbolt": 0.021
+    "blade": 0.566,
+    "jestSparks": 0.206,
+    "sealedFate": 0.134,
+    "crescentBlades": 0.068,
+    "lunara": 0.027
    },
    "stages": [
     {
      "reached": 200,
-     "won": 150
+     "won": 72
     }
    ]
   },
@@ -6161,13 +6064,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 8.675,
-   "turnsMin": 8,
-   "taps": 8.675,
-   "seconds": 37.720500000000015,
-   "lostIo": 99.90000000000005,
-   "lostKore": 99.97299999999997,
-   "blows": 99.93650000000027,
+   "turns": 5.09,
+   "turnsMin": 5,
+   "taps": 5.09,
+   "seconds": 23.557000000000013,
+   "lostIo": 100.09999999999995,
+   "lostKore": 100,
+   "blows": 100.04999999999961,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -6178,7 +6081,7 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "blade": 1735
+    "blade": 1018
    },
    "xp": null,
    "turnsWonMin": null,
@@ -6201,13 +6104,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 9.4,
-   "turnsMin": 8,
-   "taps": 9.4,
-   "seconds": 48.37249999999999,
-   "lostIo": 99.90000000000005,
-   "lostKore": 99.975,
-   "blows": 99.93750000000028,
+   "turns": 5.055,
+   "turnsMin": 5,
+   "taps": 5.055,
+   "seconds": 30.647500000000022,
+   "lostIo": 100.09999999999995,
+   "lostKore": 100,
+   "blows": 100.04999999999961,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -6218,14 +6121,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "jestSparks": 1073,
-    "starbolt": 807
+    "jestSparks": 511,
+    "crescentBlades": 500
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.764,
-    "starbolt": 0.236
+    "jestSparks": 0.658,
+    "crescentBlades": 0.342
    },
    "stages": [
     {
@@ -6243,13 +6146,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 8.74,
-   "turnsMin": 8,
-   "taps": 8.74,
-   "seconds": 40.2055,
-   "lostIo": 99.90000000000005,
-   "lostKore": 99.98149999999998,
-   "blows": 99.94075000000029,
+   "turns": 5.085,
+   "turnsMin": 5,
+   "taps": 5.085,
+   "seconds": 23.48250000000001,
+   "lostIo": 100.09999999999995,
+   "lostKore": 100,
+   "blows": 100.04999999999961,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -6260,16 +6163,12 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "blade": 1265,
-    "jestSparks": 347,
-    "starbolt": 136
+    "blade": 1017
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "blade": 0.833,
-    "jestSparks": 0.143,
-    "starbolt": 0.023
+    "blade": 1
    },
    "stages": [
     {
@@ -6283,51 +6182,50 @@
    "kit": "L7best",
    "tester": "careful",
    "n": 200,
-   "won": 173,
+   "won": 199,
    "fled": 0,
-   "lost": 27,
-   "timeout": 0,
-   "turns": 26.395,
-   "turnsMin": 10,
-   "taps": 26.395,
-   "seconds": 113.85149999999994,
-   "lostIo": 370.9019999999998,
-   "lostKore": 206.08849999999993,
-   "blows": 288.49525,
-   "worst": 69.38627819548883,
-   "worstWon": 64.60841409883099,
-   "worstWonP10": 58.85808270676693,
-   "worstWonP90": 67.59868421052633,
-   "fell": 0.19,
-   "heals": 5.345,
-   "guards": 4.96,
-   "greats": 1.08,
+   "lost": 0,
+   "timeout": 1,
+   "turns": 44.015,
+   "turnsMin": 34,
+   "taps": 44.015,
+   "seconds": 207.53200000000015,
+   "lostIo": 778.6895000000003,
+   "lostKore": 531.0015000000004,
+   "blows": 654.8455000000001,
+   "worst": 61.94562969924812,
+   "worstWon": 61.776835304341255,
+   "worstWonP10": 41.442669172932334,
+   "worstWonP90": 69.40789473684211,
+   "fell": 0.11,
+   "heals": 14.16,
+   "guards": 12.785,
+   "greats": 1.04,
    "needHeal": 1,
    "used": {
-    "blade": 1231,
-    "mirage": 616,
-    "brambleCradle": 376,
-    "lunarMend": 620,
-    "thornwake": 498,
-    "jestSparks": 1273,
-    "sealedFate": 171,
-    "silverleafSalve": 449,
-    "lunara": 45
+    "blade": 1206,
+    "mirage": 1365,
+    "lunarMend": 2832,
+    "brambleCradle": 1192,
+    "jestSparks": 1847,
+    "sealedFate": 190,
+    "crescentBlades": 153,
+    "lunara": 18
    },
    "xp": 120,
-   "turnsWonMin": 22,
+   "turnsWonMin": 34,
    "work": {
-    "blade": 0.4,
-    "jestSparks": 0.239,
-    "sealedFate": 0.216,
-    "thornwake": 0.078,
-    "lunara": 0.055,
-    "brambleCradle": 0.011
+    "blade": 0.369,
+    "sealedFate": 0.278,
+    "jestSparks": 0.277,
+    "brambleCradle": 0.051,
+    "lunara": 0.013,
+    "crescentBlades": 0.013
    },
    "stages": [
     {
      "reached": 200,
-     "won": 173
+     "won": 199
     }
    ]
   },
@@ -6336,701 +6234,671 @@
    "kit": "L7best",
    "tester": "random",
    "n": 200,
-   "won": 1,
+   "won": 0,
    "fled": 0,
-   "lost": 199,
+   "lost": 200,
    "timeout": 0,
-   "turns": 13.45,
-   "turnsMin": 8,
-   "taps": 13.45,
-   "seconds": 66.96049999999997,
-   "lostIo": 161.6280000000002,
-   "lostKore": 132.3945000000002,
-   "blows": 147.0112500000002,
-   "worst": 99.796875,
-   "worstWon": 59.375,
-   "worstWonP10": 59.375,
-   "worstWonP90": 59.375,
-   "fell": 0.995,
-   "heals": 1.755,
-   "guards": 2.075,
-   "greats": 1.435,
+   "turns": 8.175,
+   "turnsMin": 5,
+   "taps": 8.175,
+   "seconds": 49.818999999999996,
+   "lostIo": 120.45749999999974,
+   "lostKore": 120.96900000000005,
+   "blows": 120.71324999999977,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0.585,
+   "guards": 1.485,
+   "greats": 1.275,
+   "needHeal": null,
+   "used": {
+    "blade": 306,
+    "crescentBlades": 132,
+    "jestSparks": 202,
+    "galeKnot": 197,
+    "brambleCradle": 104,
+    "lunara": 104,
+    "lunarMend": 117,
+    "sealedFate": 151,
+    "mirage": 193,
+    "thornwake": 129
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "sealedFate": 0.412,
+    "blade": 0.339,
+    "lunara": 0.185,
+    "jestSparks": 0.024,
+    "galeKnot": 0.022,
+    "crescentBlades": 0.007,
+    "thornwake": 0.005,
+    "brambleCradle": 0.004
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-hard",
+   "kit": "L7best",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 5.055,
+   "turnsMin": 5,
+   "taps": 5.055,
+   "seconds": 30.667499999999983,
+   "lostIo": 100.09999999999995,
+   "lostKore": 100,
+   "blows": 100.04999999999961,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "crescentBlades": 499,
+    "jestSparks": 512
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.658,
+    "crescentBlades": 0.342
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "cards",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 15.5,
+   "turnsMin": 4,
+   "taps": 15.5,
+   "seconds": 82.95299999999999,
+   "lostIo": 744.3664999999997,
+   "lostKore": 265.9059999999999,
+   "blows": 505.1362500000001,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 8.395,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 1421,
+    "lunarMend": 1679
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.915,
+   "turnsMin": 4,
+   "taps": 4.915,
+   "seconds": 21.866499999999995,
+   "lostIo": 100.53199999999997,
+   "lostKore": 100.00000000000001,
+   "blows": 100.2659999999998,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 983
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.96,
+   "turnsMin": 4,
+   "taps": 4.96,
+   "seconds": 29.11049999999998,
+   "lostIo": 100.62649999999996,
+   "lostKore": 100.00000000000001,
+   "blows": 100.31324999999984,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "jestSparks": 483,
+    "crescentBlades": 509
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.637,
+    "crescentBlades": 0.363
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.965,
+   "turnsMin": 4,
+   "taps": 4.965,
+   "seconds": 21.985500000000002,
+   "lostIo": 100.52299999999994,
+   "lostKore": 100.00000000000001,
+   "blows": 100.26149999999978,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 993
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "careful",
+   "n": 200,
+   "won": 25,
+   "fled": 0,
+   "lost": 175,
+   "timeout": 0,
+   "turns": 82.13,
+   "turnsMin": 4,
+   "taps": 82.13,
+   "seconds": 392.499,
+   "lostIo": 2618.148999999999,
+   "lostKore": 1466.0099999999986,
+   "blows": 2042.0795,
+   "worst": 97.09547040578964,
+   "worstWon": 76.76376324631688,
+   "worstWonP10": 70.14732489015249,
+   "worstWonP90": 86.24321530111139,
+   "fell": 0.875,
+   "heals": 40.875,
+   "guards": 21.43,
+   "greats": 0.295,
    "needHeal": 1,
    "used": {
-    "blade": 360,
-    "starbolt": 130,
-    "mirage": 282,
-    "silverleafSalve": 99,
-    "undertow": 384,
-    "lunara": 95,
-    "jestSparks": 254,
-    "lunarMend": 119,
-    "brambleCradle": 133,
-    "galeKnot": 265,
-    "sealedFate": 192,
-    "thornwake": 120,
-    "moonwell": 133,
-    "crescentBlades": 124
+    "blade": 2361,
+    "lunarMend": 8175,
+    "mirage": 4222,
+    "jestSparks": 1545,
+    "sealedFate": 59,
+    "brambleCradle": 64
    },
    "xp": 120,
-   "turnsWonMin": 34,
+   "turnsWonMin": 116,
    "work": {
-    "sealedFate": 0.431,
-    "blade": 0.275,
-    "lunara": 0.135,
-    "undertow": 0.05,
-    "jestSparks": 0.038,
-    "galeKnot": 0.032,
-    "thornwake": 0.015,
-    "crescentBlades": 0.012,
-    "starbolt": 0.007,
+    "blade": 0.627,
+    "jestSparks": 0.29,
+    "sealedFate": 0.081,
+    "brambleCradle": 0.001
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 25
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "random",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 6.005,
+   "turnsMin": 4,
+   "taps": 6.005,
+   "seconds": 38.15799999999997,
+   "lostIo": 121.50349999999987,
+   "lostKore": 107.944,
+   "blows": 114.7237499999999,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0.485,
+   "guards": 1.22,
+   "greats": 0.955,
+   "needHeal": null,
+   "used": {
+    "blade": 228,
+    "jestSparks": 110,
+    "lunarMend": 97,
+    "sealedFate": 98,
+    "brambleCradle": 94,
+    "lunara": 93,
+    "thornwake": 103,
+    "mirage": 150,
+    "crescentBlades": 110,
+    "galeKnot": 118
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "sealedFate": 0.473,
+    "lunara": 0.263,
+    "blade": 0.208,
+    "jestSparks": 0.018,
+    "galeKnot": 0.017,
+    "crescentBlades": 0.01,
+    "brambleCradle": 0.006,
+    "thornwake": 0.006
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7",
+   "tester": "runner",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.96,
+   "turnsMin": 4,
+   "taps": 4.96,
+   "seconds": 29.08150000000001,
+   "lostIo": 100.54099999999997,
+   "lostKore": 100.00000000000001,
+   "blows": 100.2704999999998,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "crescentBlades": 490,
+    "jestSparks": 502
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.654,
+    "crescentBlades": 0.346
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7best",
+   "tester": "cards",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 14.035,
+   "turnsMin": 4,
+   "taps": 14.035,
+   "seconds": 76.1715000000001,
+   "lostIo": 659.8999999999995,
+   "lostKore": 238.4835000000003,
+   "blows": 449.1917499999998,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 7.62,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 1283,
+    "lunarMend": 1524
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7best",
+   "tester": "masher",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.94,
+   "turnsMin": 4,
+   "taps": 4.94,
+   "seconds": 21.94499999999999,
+   "lostIo": 100.05050000000001,
+   "lostKore": 100.15149999999981,
+   "blows": 100.10100000000018,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 988
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7best",
+   "tester": "oneSpell",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.95,
+   "turnsMin": 4,
+   "taps": 4.95,
+   "seconds": 29.04150000000001,
+   "lostIo": 100.04849999999993,
+   "lostKore": 100.1454999999998,
+   "blows": 100.09700000000021,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "crescentBlades": 493,
+    "jestSparks": 497
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "jestSparks": 0.656,
+    "crescentBlades": 0.344
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7best",
+   "tester": "careless",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 4.93,
+   "turnsMin": 4,
+   "taps": 4.93,
+   "seconds": 21.922499999999985,
+   "lostIo": 100.04549999999996,
+   "lostKore": 100.13649999999983,
+   "blows": 100.09100000000016,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0,
+   "guards": 0,
+   "greats": 0,
+   "needHeal": null,
+   "used": {
+    "blade": 986
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "blade": 1
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7best",
+   "tester": "careful",
+   "n": 200,
+   "won": 196,
+   "fled": 0,
+   "lost": 4,
+   "timeout": 0,
+   "turns": 56.23,
+   "turnsMin": 11,
+   "taps": 56.23,
+   "seconds": 263.12049999999994,
+   "lostIo": 1390.224,
+   "lostKore": 1062.7170000000006,
+   "blows": 1226.470500000001,
+   "worst": 81.96447368421038,
+   "worstWon": 81.59640171858202,
+   "worstWonP10": 77.65507518796993,
+   "worstWonP90": 88.51033834586467,
+   "fell": 0.025,
+   "heals": 19.645,
+   "guards": 17.235,
+   "greats": 1.38,
+   "needHeal": 1,
+   "used": {
+    "blade": 1430,
+    "mirage": 2166,
+    "lunarMend": 3929,
+    "brambleCradle": 1281,
+    "jestSparks": 2164,
+    "sealedFate": 276
+   },
+   "xp": 120,
+   "turnsWonMin": 50,
+   "work": {
+    "blade": 0.376,
+    "sealedFate": 0.285,
+    "jestSparks": 0.274,
+    "brambleCradle": 0.065
+   },
+   "stages": [
+    {
+     "reached": 200,
+     "won": 196
+    }
+   ]
+  },
+  {
+   "fight": "gate-crazy",
+   "kit": "L7best",
+   "tester": "random",
+   "n": 200,
+   "won": 0,
+   "fled": 0,
+   "lost": 200,
+   "timeout": 0,
+   "turns": 6.575,
+   "turnsMin": 4,
+   "taps": 6.575,
+   "seconds": 40.14999999999997,
+   "lostIo": 123.14849999999993,
+   "lostKore": 117.72699999999982,
+   "blows": 120.43775000000014,
+   "worst": 100,
+   "worstWon": null,
+   "worstWonP10": null,
+   "worstWonP90": null,
+   "fell": 1,
+   "heals": 0.59,
+   "guards": 1.125,
+   "greats": 0.995,
+   "needHeal": null,
+   "used": {
+    "lunara": 76,
+    "jestSparks": 132,
+    "blade": 284,
+    "galeKnot": 150,
+    "brambleCradle": 102,
+    "lunarMend": 118,
+    "sealedFate": 123,
+    "crescentBlades": 105,
+    "mirage": 123,
+    "thornwake": 102
+   },
+   "xp": null,
+   "turnsWonMin": null,
+   "work": {
+    "sealedFate": 0.418,
+    "blade": 0.373,
+    "lunara": 0.162,
+    "jestSparks": 0.016,
+    "galeKnot": 0.016,
+    "crescentBlades": 0.007,
+    "thornwake": 0.005,
     "brambleCradle": 0.005
    },
    "stages": [
     {
      "reached": 200,
-     "won": 1
-    }
-   ]
-  },
-  {
-   "fight": "gate-hard",
-   "kit": "L7best",
-   "tester": "runner",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 9.39,
-   "turnsMin": 8,
-   "taps": 9.39,
-   "seconds": 48.27599999999998,
-   "lostIo": 99.90000000000005,
-   "lostKore": 99.97400000000002,
-   "blows": 99.93700000000028,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "starbolt": 814,
-    "jestSparks": 1064
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "jestSparks": 0.76,
-    "starbolt": 0.24
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "cards",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 8.67,
-   "turnsMin": 5,
-   "taps": 8.67,
-   "seconds": 39.292000000000016,
-   "lostIo": 127.19299999999996,
-   "lostKore": 157.53899999999985,
-   "blows": 142.36599999999987,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 1.145,
-   "guards": 1.19,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "blade": 1267,
-    "brambleCradle": 238,
-    "silverleafSalve": 229
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "blade": 0.99,
-    "brambleCradle": 0.01
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "masher",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.335,
-   "turnsMin": 5,
-   "taps": 6.335,
-   "seconds": 28.186999999999983,
-   "lostIo": 100.07199999999997,
-   "lostKore": 100.09999999999995,
-   "blows": 100.08599999999986,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "blade": 1267
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "blade": 1
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "oneSpell",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.49,
-   "turnsMin": 6,
-   "taps": 6.49,
-   "seconds": 33.61549999999999,
-   "lostIo": 100.06849999999994,
-   "lostKore": 100.09999999999995,
-   "blows": 100.08424999999981,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "jestSparks": 737,
-    "starbolt": 561
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "jestSparks": 0.757,
-    "starbolt": 0.243
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "careless",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.41,
-   "turnsMin": 5,
-   "taps": 6.41,
-   "seconds": 28.346500000000013,
-   "lostIo": 100.07849999999995,
-   "lostKore": 100.09999999999995,
-   "blows": 100.08924999999988,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "blade": 1282
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "blade": 1
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "careful",
-   "n": 200,
-   "won": 31,
-   "fled": 0,
-   "lost": 169,
-   "timeout": 0,
-   "turns": 25.11,
-   "turnsMin": 6,
-   "taps": 25.11,
-   "seconds": 112.7710000000001,
-   "lostIo": 501.7825,
-   "lostKore": 316.1040000000002,
-   "blows": 408.94325000000026,
-   "worst": 96.45121478418196,
-   "worstWon": 77.10461151085134,
-   "worstWonP10": 69.5657792711295,
-   "worstWonP90": 90.41095890410959,
-   "fell": 0.905,
-   "heals": 7.275,
-   "guards": 6.115,
-   "greats": 0.155,
-   "needHeal": 1,
-   "used": {
-    "blade": 1751,
-    "silverleafSalve": 474,
-    "lunarMend": 981,
-    "mirage": 748,
-    "brambleCradle": 475,
-    "jestSparks": 562,
-    "sealedFate": 31
-   },
-   "xp": 120,
-   "turnsWonMin": 43,
-   "work": {
-    "blade": 0.688,
-    "jestSparks": 0.189,
-    "sealedFate": 0.1,
-    "brambleCradle": 0.022
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 31
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "random",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 8.435,
-   "turnsMin": 5,
-   "taps": 8.435,
-   "seconds": 42.89499999999998,
-   "lostIo": 135.13649999999984,
-   "lostKore": 123.81249999999976,
-   "blows": 129.47449999999978,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 1.245,
-   "guards": 1.145,
-   "greats": 1.035,
-   "needHeal": null,
-   "used": {
-    "blade": 242,
-    "jestSparks": 161,
-    "crescentBlades": 61,
-    "sealedFate": 134,
-    "lunarMend": 97,
-    "mirage": 154,
-    "lunara": 73,
-    "undertow": 269,
-    "starbolt": 81,
-    "galeKnot": 188,
-    "brambleCradle": 75,
-    "silverleafSalve": 66,
-    "moonwell": 86
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "sealedFate": 0.525,
-    "blade": 0.19,
-    "lunara": 0.185,
-    "undertow": 0.039,
-    "jestSparks": 0.023,
-    "galeKnot": 0.022,
-    "crescentBlades": 0.006,
-    "starbolt": 0.006,
-    "brambleCradle": 0.003
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7",
-   "tester": "runner",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.41,
-   "turnsMin": 5,
-   "taps": 6.41,
-   "seconds": 33.484000000000016,
-   "lostIo": 100.07699999999994,
-   "lostKore": 100.09999999999995,
-   "blows": 100.08849999999985,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "starbolt": 528,
-    "jestSparks": 754
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "jestSparks": 0.772,
-    "starbolt": 0.228
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7best",
-   "tester": "cards",
-   "n": 200,
-   "won": 2,
-   "fled": 0,
-   "lost": 198,
-   "timeout": 0,
-   "turns": 11.435,
-   "turnsMin": 5,
-   "taps": 11.435,
-   "seconds": 55.35500000000005,
-   "lostIo": 254.6815000000002,
-   "lostKore": 175.9239999999997,
-   "blows": 215.3027500000001,
-   "worst": 99.78453947368422,
-   "worstWon": 78.45394736842105,
-   "worstWonP10": 68.09210526315789,
-   "worstWonP90": 88.81578947368422,
-   "fell": 0.995,
-   "heals": 2.72,
-   "guards": 2.035,
-   "greats": 0.01,
-   "needHeal": 1,
-   "used": {
-    "blade": 1187,
-    "silverleafSalve": 544,
-    "brambleCradle": 407,
-    "jestSparks": 147,
-    "sealedFate": 2
-   },
-   "xp": 120,
-   "turnsWonMin": 30,
-   "work": {
-    "blade": 0.908,
-    "jestSparks": 0.066,
-    "brambleCradle": 0.019,
-    "sealedFate": 0.007
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 2
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7best",
-   "tester": "masher",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.265,
-   "turnsMin": 5,
-   "taps": 6.265,
-   "seconds": 27.334500000000002,
-   "lostIo": 100.14300000000003,
-   "lostKore": 100,
-   "blows": 100.07150000000026,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "blade": 1253
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "blade": 1
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7best",
-   "tester": "oneSpell",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.625,
-   "turnsMin": 6,
-   "taps": 6.625,
-   "seconds": 33.92950000000002,
-   "lostIo": 100.16750000000008,
-   "lostKore": 100,
-   "blows": 100.08375000000031,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "starbolt": 580,
-    "jestSparks": 745
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "jestSparks": 0.766,
-    "starbolt": 0.234
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7best",
-   "tester": "careless",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 6.3,
-   "turnsMin": 5,
-   "taps": 6.3,
-   "seconds": 27.512499999999985,
-   "lostIo": 100.17500000000004,
-   "lostKore": 100,
-   "blows": 100.08750000000028,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0,
-   "guards": 0,
-   "greats": 0,
-   "needHeal": null,
-   "used": {
-    "blade": 1232,
-    "jestSparks": 26,
-    "starbolt": 2
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "blade": 0.987,
-    "jestSparks": 0.013,
-    "starbolt": 0
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 0
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7best",
-   "tester": "careful",
-   "n": 200,
-   "won": 105,
-   "fled": 0,
-   "lost": 95,
-   "timeout": 0,
-   "turns": 27.49,
-   "turnsMin": 8,
-   "taps": 27.49,
-   "seconds": 123.21300000000001,
-   "lostIo": 570.0564999999996,
-   "lostKore": 343.90200000000004,
-   "blows": 456.97924999999987,
-   "worst": 85.57565789473698,
-   "worstWon": 72.52506265664158,
-   "worstWonP10": 66.44736842105264,
-   "worstWonP90": 88.81578947368422,
-   "fell": 0.615,
-   "heals": 8.77,
-   "guards": 5.895,
-   "greats": 0.525,
-   "needHeal": 1,
-   "used": {
-    "blade": 1205,
-    "mirage": 655,
-    "brambleCradle": 524,
-    "lunarMend": 1258,
-    "silverleafSalve": 496,
-    "jestSparks": 1255,
-    "sealedFate": 105
-   },
-   "xp": 120,
-   "turnsWonMin": 31,
-   "work": {
-    "blade": 0.486,
-    "jestSparks": 0.293,
-    "sealedFate": 0.2,
-    "brambleCradle": 0.021
-   },
-   "stages": [
-    {
-     "reached": 200,
-     "won": 105
-    }
-   ]
-  },
-  {
-   "fight": "gate-crazy",
-   "kit": "L7best",
-   "tester": "random",
-   "n": 200,
-   "won": 0,
-   "fled": 0,
-   "lost": 200,
-   "timeout": 0,
-   "turns": 8.11,
-   "turnsMin": 5,
-   "taps": 8.11,
-   "seconds": 41.34800000000001,
-   "lostIo": 123.97250000000024,
-   "lostKore": 119.04350000000005,
-   "blows": 121.50800000000027,
-   "worst": 100,
-   "worstWon": null,
-   "worstWonP10": null,
-   "worstWonP90": null,
-   "fell": 1,
-   "heals": 0.995,
-   "guards": 1.12,
-   "greats": 1.065,
-   "needHeal": null,
-   "used": {
-    "undertow": 223,
-    "mirage": 171,
-    "lunara": 72,
-    "jestSparks": 166,
-    "silverleafSalve": 63,
-    "blade": 239,
-    "thornwake": 64,
-    "sealedFate": 141,
-    "galeKnot": 151,
-    "moonwell": 57,
-    "lunarMend": 79,
-    "crescentBlades": 72,
-    "starbolt": 71,
-    "brambleCradle": 53
-   },
-   "xp": null,
-   "turnsWonMin": null,
-   "work": {
-    "sealedFate": 0.487,
-    "blade": 0.28,
-    "lunara": 0.14,
-    "undertow": 0.033,
-    "jestSparks": 0.023,
-    "galeKnot": 0.018,
-    "thornwake": 0.007,
-    "crescentBlades": 0.006,
-    "starbolt": 0.004,
-    "brambleCradle": 0.002
-   },
-   "stages": [
-    {
-     "reached": 200,
      "won": 0
     }
    ]
@@ -7044,13 +6912,13 @@
    "fled": 0,
    "lost": 200,
    "timeout": 0,
-   "turns": 6.625,
-   "turnsMin": 5,
-   "taps": 6.625,
-   "seconds": 33.937000000000026,
-   "lostIo": 100.16600000000004,
-   "lostKore": 100,
-   "blows": 100.0830000000003,
+   "turns": 4.98,
+   "turnsMin": 4,
+   "taps": 4.98,
+   "seconds": 29.12,
+   "lostIo": 100.04999999999994,
+   "lostKore": 100.14999999999978,
+   "blows": 100.10000000000022,
    "worst": 100,
    "worstWon": null,
    "worstWonP10": null,
@@ -7061,14 +6929,14 @@
    "greats": 0,
    "needHeal": null,
    "used": {
-    "starbolt": 578,
-    "jestSparks": 747
+    "crescentBlades": 496,
+    "jestSparks": 500
    },
    "xp": null,
    "turnsWonMin": null,
    "work": {
-    "jestSparks": 0.768,
-    "starbolt": 0.232
+    "jestSparks": 0.658,
+    "crescentBlades": 0.342
    },
    "stages": [
     {
@@ -7154,7 +7022,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 21.607747479968943
+    "worst": 22.39289868182989
    }
   },
   {
@@ -7180,7 +7048,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 21.459711811837643
+    "worst": 22.105970535021935
    }
   },
   {
@@ -7206,7 +7074,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 40.35496898423359
+    "worst": 41.632269320237725
    }
   },
   {
@@ -7232,7 +7100,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 41.57518092530363
+    "worst": 42.58674722150419
    }
   },
   {
@@ -7245,7 +7113,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 21.813194623933875
+    "worst": 21.495412251227744
    }
   },
   {
@@ -7271,7 +7139,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 21.638537089687283
+    "worst": 21.335293357456738
    }
   },
   {
@@ -7297,7 +7165,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 53.97118118376845
+    "worst": 53.43470535021973
    }
   },
   {
@@ -7310,7 +7178,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 38.9012987852158
+    "worst": 38.60564745412249
    }
   },
   {
@@ -7323,7 +7191,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 53.629167743602984
+    "worst": 53.01996639958647
    }
   },
   {
@@ -7336,7 +7204,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 39.91454510209356
+    "worst": 39.63753553889893
    }
   },
   {
@@ -7493,8 +7361,8 @@
    "miss": [],
    "got": {
     "worstVs": [
-     91.78605275141848,
-     21.813194623933875
+     83.16039713895367,
+     21.495412251227744
     ]
    }
   },
@@ -7580,7 +7448,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 45.58590721116565
+    "worst": 45.620347635047835
    }
   },
   {
@@ -7593,7 +7461,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 40.29628759398495
+    "worst": 39.11710526315792
    }
   },
   {
@@ -7606,7 +7474,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 52.520741793745245
+    "worst": 36.852061256138605
    }
   },
   {
@@ -7619,7 +7487,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 44.65425281954893
+    "worst": 33.42363721804501
    }
   },
   {
@@ -7652,11 +7520,13 @@
    "fight": "gate-medium",
    "kit": "L7",
    "tester": "cards",
-   "met": true,
-   "miss": [],
+   "met": false,
+   "miss": [
+    "at its worst 44% down when it wins, wants 45 to 72%"
+   ],
    "got": {
     "win": 1,
-    "worst": 70.03670199017824
+    "worst": 44.174851382786144
    }
   },
   {
@@ -7669,7 +7539,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 51.9577087102611
+    "worst": 53.92898681829929
    }
   },
   {
@@ -7682,7 +7552,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 61.22944078947372
+    "worst": 54.0339520676692
    }
   },
   {
@@ -7695,7 +7565,7 @@
    "miss": [],
    "got": {
     "win": 1,
-    "worst": 52.125352443608996
+    "worst": 53.15526315789477
    }
   },
   {
@@ -7719,7 +7589,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.105
+    "win": 0.11
    }
   },
   {
@@ -7731,7 +7601,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.915
+    "win": 0.8
    }
   },
   {
@@ -7743,7 +7613,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.865
+    "win": 0.995
    }
   },
   {
@@ -7755,7 +7625,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.655
+    "win": 0.685
    }
   },
   {
@@ -7779,7 +7649,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.005
+    "win": 0
    }
   },
   {
@@ -7803,7 +7673,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.005
+    "win": 0
    }
   },
   {
@@ -7815,7 +7685,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.155
+    "win": 0.125
    }
   },
   {
@@ -7828,8 +7698,8 @@
    "miss": [],
    "got": {
     "vsKit": [
-     0.525,
-     0.155
+     0.98,
+     0.125
     ]
    }
   },
@@ -7854,7 +7724,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "win": 0.01
+    "win": 0
    }
   },
   {
@@ -8154,7 +8024,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 32
+    "minTurns": 28
    }
   },
   {
@@ -8190,7 +8060,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 28
+    "minTurns": 26
    }
   },
   {
@@ -8202,7 +8072,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 31
+    "minTurns": 29
    }
   },
   {
@@ -8274,7 +8144,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 21
+    "minTurns": 19
    }
   },
   {
@@ -8295,10 +8165,12 @@
    "fight": "gate-easy",
    "kit": "L7best",
    "tester": "random",
-   "met": true,
-   "miss": [],
+   "met": false,
+   "miss": [
+    "won once in 15 turns, wants at least 16"
+   ],
    "got": {
-    "minTurns": 17
+    "minTurns": 15
    }
   },
   {
@@ -8322,7 +8194,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 36
+    "minTurns": 32
    }
   },
   {
@@ -8370,7 +8242,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 36
+    "minTurns": 34
    }
   },
   {
@@ -8379,30 +8251,6 @@
    "fight": "gate-medium",
    "kit": "L7",
    "tester": "random",
-   "met": true,
-   "miss": [],
-   "got": {
-    "minTurns": 23
-   }
-  },
-  {
-   "id": "gate-long",
-   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
-   "fight": "gate-medium",
-   "kit": "L7",
-   "tester": "runner",
-   "met": true,
-   "miss": [],
-   "got": {
-    "minTurns": null
-   }
-  },
-  {
-   "id": "gate-long",
-   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
-   "fight": "gate-medium",
-   "kit": "L7best",
-   "tester": "cards",
    "met": true,
    "miss": [],
    "got": {
@@ -8413,6 +8261,30 @@
    "id": "gate-long",
    "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
    "fight": "gate-medium",
+   "kit": "L7",
+   "tester": "runner",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
+   "fight": "gate-medium",
+   "kit": "L7best",
+   "tester": "cards",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": 21
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
+   "fight": "gate-medium",
    "kit": "L7best",
    "tester": "masher",
    "met": true,
@@ -8463,10 +8335,12 @@
    "fight": "gate-medium",
    "kit": "L7best",
    "tester": "random",
-   "met": true,
-   "miss": [],
+   "met": false,
+   "miss": [
+    "won once in 13 turns, wants at least 16"
+   ],
    "got": {
-    "minTurns": 16
+    "minTurns": 13
    }
   },
   {
@@ -8490,7 +8364,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 38
+    "minTurns": 43
    }
   },
   {
@@ -8538,7 +8412,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 33
+    "minTurns": 60
    }
   },
   {
@@ -8550,7 +8424,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 38
+    "minTurns": null
    }
   },
   {
@@ -8574,7 +8448,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 28
+    "minTurns": 31
    }
   },
   {
@@ -8619,18 +8493,6 @@
    "fight": "gate-hard",
    "kit": "L7best",
    "tester": "careful",
-   "met": true,
-   "miss": [],
-   "got": {
-    "minTurns": 22
-   }
-  },
-  {
-   "id": "gate-long",
-   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
-   "fight": "gate-hard",
-   "kit": "L7best",
-   "tester": "random",
    "met": true,
    "miss": [],
    "got": {
@@ -8642,6 +8504,18 @@
    "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
    "fight": "gate-hard",
    "kit": "L7best",
+   "tester": "random",
+   "met": true,
+   "miss": [],
+   "got": {
+    "minTurns": null
+   }
+  },
+  {
+   "id": "gate-long",
+   "words": "Every setting: nobody cuts the Choir loose in fewer than about 16 turns.",
+   "fight": "gate-hard",
+   "kit": "L7best",
    "tester": "runner",
    "met": true,
    "miss": [],
@@ -8706,7 +8580,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 43
+    "minTurns": 116
    }
   },
   {
@@ -8742,7 +8616,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 30
+    "minTurns": null
    }
   },
   {
@@ -8790,7 +8664,7 @@
    "met": true,
    "miss": [],
    "got": {
-    "minTurns": 31
+    "minTurns": 50
    }
   },
   {
@@ -8822,32 +8696,22 @@
   {
    "kit": "A6",
    "who": "io",
-   "id": "starbolt",
-   "name": "Starbolt",
-   "element": "Moon",
-   "snarlFen": 58,
-   "poleWalker": 59,
-   "choir": 48
-  },
-  {
-   "kit": "A6",
-   "who": "io",
    "id": "crescentBlades",
    "name": "Crescent Blades",
    "element": "Moon",
-   "snarlFen": 87,
-   "poleWalker": 88,
-   "choir": 78
+   "snarlFen": 76,
+   "poleWalker": 76,
+   "choir": 63
   },
   {
    "kit": "A6",
    "who": "io",
-   "id": "undertow",
-   "name": "Undertow",
-   "element": "Tide",
-   "snarlFen": 78,
-   "poleWalker": 77,
-   "choir": 67
+   "id": "thornwake",
+   "name": "Thornwake",
+   "element": "Root",
+   "snarlFen": 46,
+   "poleWalker": 46,
+   "choir": 39
   },
   {
    "kit": "A6",
@@ -8875,19 +8739,9 @@
    "id": "galeKnot",
    "name": "Gale Knot",
    "element": "Gale",
-   "snarlFen": 116,
-   "poleWalker": 118,
-   "choir": 95
-  },
-  {
-   "kit": "A6",
-   "who": "kore",
-   "id": "undertow",
-   "name": "Undertow",
-   "element": "Tide",
-   "snarlFen": 154,
-   "poleWalker": 155,
-   "choir": 134
+   "snarlFen": 149,
+   "poleWalker": 151,
+   "choir": 100
   },
   {
    "kit": "A6",
@@ -8902,32 +8756,22 @@
   {
    "kit": "L7",
    "who": "io",
-   "id": "starbolt",
-   "name": "Starbolt",
-   "element": "Moon",
-   "snarlFen": 59,
-   "poleWalker": 59,
-   "choir": 48
-  },
-  {
-   "kit": "L7",
-   "who": "io",
    "id": "crescentBlades",
    "name": "Crescent Blades",
    "element": "Moon",
-   "snarlFen": 87,
-   "poleWalker": 87,
-   "choir": 78
+   "snarlFen": 76,
+   "poleWalker": 76,
+   "choir": 64
   },
   {
    "kit": "L7",
    "who": "io",
-   "id": "undertow",
-   "name": "Undertow",
-   "element": "Tide",
-   "snarlFen": 79,
-   "poleWalker": 78,
-   "choir": 68
+   "id": "thornwake",
+   "name": "Thornwake",
+   "element": "Root",
+   "snarlFen": 46,
+   "poleWalker": 47,
+   "choir": 39
   },
   {
    "kit": "L7",
@@ -8955,19 +8799,9 @@
    "id": "galeKnot",
    "name": "Gale Knot",
    "element": "Gale",
-   "snarlFen": 116,
-   "poleWalker": 115,
-   "choir": 95
-  },
-  {
-   "kit": "L7",
-   "who": "kore",
-   "id": "undertow",
-   "name": "Undertow",
-   "element": "Tide",
-   "snarlFen": 154,
-   "poleWalker": 153,
-   "choir": 136
+   "snarlFen": 151,
+   "poleWalker": 150,
+   "choir": 100
   },
   {
    "kit": "L7",
@@ -8982,22 +8816,12 @@
   {
    "kit": "L7best",
    "who": "io",
-   "id": "starbolt",
-   "name": "Starbolt",
-   "element": "Moon",
-   "snarlFen": 67,
-   "poleWalker": 67,
-   "choir": 56
-  },
-  {
-   "kit": "L7best",
-   "who": "io",
    "id": "crescentBlades",
    "name": "Crescent Blades",
    "element": "Moon",
-   "snarlFen": 102,
-   "poleWalker": 102,
-   "choir": 90
+   "snarlFen": 89,
+   "poleWalker": 89,
+   "choir": 73
   },
   {
    "kit": "L7best",
@@ -9005,19 +8829,9 @@
    "id": "thornwake",
    "name": "Thornwake",
    "element": "Root",
-   "snarlFen": 125,
-   "poleWalker": 122,
-   "choir": 111
-  },
-  {
-   "kit": "L7best",
-   "who": "io",
-   "id": "undertow",
-   "name": "Undertow",
-   "element": "Tide",
-   "snarlFen": 90,
-   "poleWalker": 90,
-   "choir": 79
+   "snarlFen": 65,
+   "poleWalker": 64,
+   "choir": 52
   },
   {
    "kit": "L7best",
@@ -9045,19 +8859,9 @@
    "id": "galeKnot",
    "name": "Gale Knot",
    "element": "Gale",
-   "snarlFen": 137,
-   "poleWalker": 137,
-   "choir": 114
-  },
-  {
-   "kit": "L7best",
-   "who": "kore",
-   "id": "undertow",
-   "name": "Undertow",
-   "element": "Tide",
-   "snarlFen": 182,
-   "poleWalker": 182,
-   "choir": 160
+   "snarlFen": 178,
+   "poleWalker": 177,
+   "choir": 119
   },
   {
    "kit": "L7best",

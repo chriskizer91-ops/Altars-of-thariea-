@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21T23:40:37.558Z",
+ "when": "2026-12-22T00:31:27.657Z",
  "pass": 43,
  "of": 43,
  "checks": [
@@ -14,7 +14,7 @@
     "ground": 0,
     "tried": 612,
     "good": 612,
-    "ms": 19
+    "ms": 35
    }
   },
   {
@@ -48,19 +48,19 @@
    "got": [
     {
      "closed": true,
-     "at": 2079.001838
+     "at": 2247.984967
     },
     {
      "closed": false,
-     "at": 2105.528214
+     "at": 2291.993917
     },
     {
      "closed": true,
-     "at": 2222.206696
+     "at": 2452.027617
     },
     {
      "closed": false,
-     "at": 2227.367191
+     "at": 2457.249485
     }
    ]
   },
@@ -109,7 +109,7 @@
    "what": "snarls: frames and taps",
    "ok": true,
    "got": {
-    "frames": 1091,
+    "frames": 1092,
     "taps": 7
    }
   },
@@ -372,24 +372,24 @@
      {
       "key": "pineWolf",
       "name": "Pine wolf 1",
-      "hp": 260,
-      "max": 260,
+      "hp": 360,
+      "max": 360,
       "faded": false,
       "part": null
      },
      {
       "key": "pineWolf",
       "name": "Pine wolf 2",
-      "hp": 260,
-      "max": 260,
+      "hp": 360,
+      "max": 360,
       "faded": false,
       "part": null
      },
      {
       "key": "pineWolf",
       "name": "Pine wolf 3",
-      "hp": 260,
-      "max": 260,
+      "hp": 360,
+      "max": 360,
       "faded": false,
       "part": null
      }
@@ -398,13 +398,13 @@
      {
       "kind": "io",
       "light": 100,
-      "gauge": 0.74,
+      "gauge": 0.73,
       "down": false
      },
      {
       "kind": "kore",
       "light": 100,
-      "gauge": 0.77,
+      "gauge": 0.75,
       "down": false
      }
     ],
@@ -502,7 +502,7 @@
   {
    "what": "gate: the Bare Crown fades into the dark every 4th of its turns (N10: no Owl's Eye, so its hits glance)",
    "ok": true,
-   "got": 2
+   "got": 4
   },
   {
    "what": "gate won: the Bare Crown is cut loose, Medium kept for the journey, the Crown gone from its spot, saved, the bangle line said",
