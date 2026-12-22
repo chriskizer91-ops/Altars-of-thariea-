@@ -62,6 +62,14 @@ vec3 eclipse(vec3 c,vec3 d,float sharp){ float md=dot(d,uMoonDir); if(md<0.55) r
   c+=vec3(1.,0.93,0.82)*exp(-dot(vec2(r*cos(th)-0.80,r*sin(th)-0.60),vec2(r*cos(th)-0.80,r*sin(th)-0.60))*30.)*1.5;      // where the sun is nearest showing
   vec3 dark=vec3(0.006,0.008,0.016)*(0.75+0.5*vnoise(vec2(dot(d,u),dot(d,w))*60.));
   return mix(c,dark,smoothstep(1.+e,1.-e,r)); }
+// (Dec 22) Christopher: Thariea's two suns circle each other closely, so Auros hides both; there is a third sun, so far off
+// that it is only a really bright star. It stands to the right of the eclipse, the same in every land: small, white, with a
+// fine four-pointed gleam, much brighter than any other star. (Not the Red Mesas' Third Sun, a Gnaw's false sun of bronze.)
+#define FARSUN vec3(-0.1699,0.4539,0.8747)
+vec3 farSun(vec3 c,vec3 d,float sharp){ float md=dot(d,FARSUN); if(md<0.985) return c; vec3 u=normalize(cross(FARSUN,vec3(0.,1.,0.))), w=cross(u,FARSUN);
+  vec2 p=vec2(dot(d,u),dot(d,w))*57.3; float r=length(p), tw=0.93+0.07*sin(uTime*2.3), s=mix(0.55,0.17,sharp);      // p: degrees from it
+  float ray=(exp(-abs(p.x)*22.)*exp(-abs(p.y)*1.5)+exp(-abs(p.y)*22.)*exp(-abs(p.x)*1.5))*sharp;
+  return c+(vec3(1.,0.99,0.96)*exp(-r*r/(s*s))*3.2+vec3(0.72,0.84,1.)*(exp(-r*2.6)*0.55+ray*0.75))*tw; }
 float corrAt(vec2 p){ if(uCorr.z<=0.) return 0.; return 1.-smoothstep(-80.,6.,corrD(p)); }
 // a plant's or a stone's own colour, made natural: leaves and caps toward a dusk green, wood and stone kept, a little warmer
 vec3 covenize(vec3 c){ float L=dot(c,vec3(0.3,0.5,0.2)); float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
@@ -83,7 +91,7 @@ export const PATCHES = [
   ['world.js', 'col=mix(col, vec3(0.06,0.14,0.10), smoothstep(0.0,0.2,y)*(1.-smoothstep(0.2,0.5,y))*0.35);', ''],
   ['world.js', 'col+= band*(vec3(0.16,0.07,0.28)*neb*2.+vec3(0.05,0.08,0.10)*vnoise(d.yz*20.))*smoothstep(-0.05,0.2,y);',
     'col+= band*(vec3(0.07,0.06,0.15)*neb*2.+vec3(0.05,0.07,0.10)*vnoise(d.yz*20.))*smoothstep(-0.05,0.2,y)*0.8;'],
-  ['world.js', 'float md=dot(d,uMoonDir); float disk=smoothstep(0.9965,0.9972,md);', 'col=eclipse(col,d,1.);'],
+  ['world.js', 'float md=dot(d,uMoonDir); float disk=smoothstep(0.9965,0.9972,md);', 'col=eclipse(farSun(col,d,1.),d,1.);'],
   ['world.js', 'vec3 off=normalize(uMoonDir+vec3(0.035,0.02,-0.02)); float shadow=smoothstep(0.9968,0.9976,dot(d,off));', ''],
   ['world.js', 'float crater=0.8+0.2*vnoise(d.xy*900.);', ''],
   ['world.js', 'col+= disk*(1.-shadow*0.95)*vec3(1.,0.95,1.05)*1.6*crater;', ''],

@@ -48,7 +48,7 @@ function mirrorGLSL(deep, M) {
         float mrDC=distance(vW,uCam);
         float mrK=mix(${f(M.calm[0])},${f(M.calm[1])},smoothstep(6.,170.,mrDC))+${f(M.calm[2])}*(1.-smoothstep(3.,25.,mrDC));      /* (pass 3: close by the ripples break the reflection up more) */
         vec3 mrN=normalize(vec3(n.x*mrK,1.,n.z*mrK)); vec3 mrD=reflect(-v,mrN); mrD.y=max(mrD.y,0.002);
-        vec3 mrC=eclipse(nightSky(mrD,vec3(${SKYTOP})),mrD,0.4);      /* (Dec 22) the same night and dark moon as over the land */
+        vec3 mrC=eclipse(farSun(nightSky(mrD,vec3(${SKYTOP})),mrD,0.4),mrD,0.4);      /* (Dec 22) the same night, far sun and dark moon as over the land */
         float mrA2=max(length(mrD.xz),1e-4); vec2 mrS=step(0.,mrD.xz);
         vec2 mrInv=1./vec2(mrD.x>=0.?max(mrD.x,1e-5):min(mrD.x,-1e-5),mrD.z>=0.?max(mrD.z,1e-5):min(mrD.z,-1e-5));
         float mrT=0.02, mrT0=0., mrD0=0., mrTH=-1., mrD1=0., mrGap=1e3, mrTG=0., mrLow=0.; vec2 mrCi=vec2(-1.); vec4 mrCm=vec4(0.);

@@ -38,9 +38,9 @@ const SUN_Y = 9.5;      // (the disc hangs 9.5 m over its root: creatures2 commo
 // Eleven Altars has no lines for the mesas' fights: these only say what its catalog rows and its encounters list say
 // (calls Christopher can overrule)
 const SAY = {
-  sunRise: 'The Third Sun comes down on its threads, beside the two suns, gnawing their light.',
-  sunCut: 'The Third Sun falls on the mesa, tarnished. The day is warm again.',
-  husk: 'A mirror husk flashes the suns from the cliff. Cut its three legs and it topples.',
+  sunRise: 'The Third Sun comes down on its threads, beside dark Auros, gnawing at the ring of light.',
+  sunCut: 'The Third Sun falls on the mesa, tarnished. Far off, the true third sun still shines.',
+  husk: 'A mirror husk flashes the ring\'s light from the cliff. Cut its three legs and it topples.',
   threads: 'It hangs by threads. Cut the threads with your blades.',
   wrap: 'The threads are cut. Now unweave the wrap round its rim with your spells.',
   disc: 'The disc is bare. Only a great ritual banishes it now.',

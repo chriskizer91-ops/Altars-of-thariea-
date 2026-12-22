@@ -52,14 +52,14 @@
   },
   {
    "id": "north:dark",
-   "title": "Night at noon",
+   "title": "Night within night",
    "trigger": "ev:dark",
    "needs": "north:arrive",
    "oldSave": "st:anyNorthSet",
    "_words": "new; Eleven Altars' own words for Northwood: 'so thick that it is night at noon' (3-places.md)",
    "steps": [
     {
-     "say": "The pines are so thick that it is night at noon here: look for the amber glow of the great altar's grove, and keep to the clearings.",
+     "say": "The pines are so thick that it is night within night here: look for the amber glow of the great altar's grove, and keep to the clearings.",
      "done": "ok"
     }
    ]
