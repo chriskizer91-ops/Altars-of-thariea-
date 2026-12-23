@@ -22,7 +22,7 @@
   var LEAN = { still: 0.97, walk: 1, near: 1.03 };      // how the speed leans
   var NEAR = 34, CHASE = 45;                              // metres: something cursed near; something after them
   var HOLD = 4;                                           // seconds the danger must be gone before the calm half comes back
-  var PHONE_SECONDS = 330, LAPTOP_SECONDS = 1100;         // how much unpacked music is kept at a time (a song is about 2 minutes)
+  var PHONE_SECONDS = 240, LAPTOP_SECONDS = 1100;         // how much unpacked music is kept at a time (a song is about 2 minutes)
   var KEY = 'altars.sound', TICK = 250;
 
   // a number on the audio clock that moves in straight lines, and can say where it is, and how far a song has got under it
