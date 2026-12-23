@@ -51,4 +51,10 @@ export const PATCHES = [
   [V, "  const BAKED = opts.textures !== undefined ? opts.textures : (typeof window !== 'undefined' ? window.JESTER_TEX : null);", `  const KNEW = ${VNEW}, BAKED = opts.textures !== undefined ? opts.textures : (typeof window !== 'undefined' ? window.JESTER_TEX : null);`],
   // the light on bare cloth lay on it as a milky sheet over her face; only the gold thread keeps its shine
   [V, "        .replace('#include <alphamap_fragment>', 'vec4 vm =", "        .replace('#include <lights_physical_fragment>', KNEW ? '#include <lights_physical_fragment>\\n { float kS = mix( 0.12, 1.0, gVeilGold ); material.specularColor *= kS; material.specularColorBlended *= kS; material.specularF90 *= kS; }' : '#include <lights_physical_fragment>')\n        .replace('#include <alphamap_fragment>', 'vec4 vm ="],
+  // her face veil's gold, once and not twice (as her great veil's: kore_src/look.js)
+  [V, "sheenC: { value: lin(SHEER.sheen) }, shotC: { value: lin(SHEER.shot.c) } };", "sheenC: { value: KNEW ? new T.Color('#f0c038') : lin(SHEER.sheen) }, shotC: { value: KNEW ? new T.Color('#f0c038') : lin(SHEER.shot.c) } };"],
+  [V, "group.name = 'kore-face-veil';", "group.name = 'kore-face-veil'; group.userData.veilGold = { uShotC: U.shotC, uSheenC: U.sheenC };"],
+  [V, "totalEmissiveRadiance *= mix( uVeilShade, 1.0, gVeilGold );'", "totalEmissiveRadiance *= mix( uVeilShade, 1.0, gVeilGold );' + (KNEW ? '\\n { float vL = dot( sampledDiffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ), vG = gVeilGold * uVeilK; diffuseColor.rgb = mix( diffuseColor.rgb, uVShotC * vL * 2.1, vG * 0.9 ); totalEmissiveRadiance = mix( totalEmissiveRadiance, uVShotC * vL * 0.30, vG ); }' : '')"],
+  [V, "uniform vec3 uVShotC; float gVeilGold;", "uniform vec3 uVShotC; uniform float uVeilK; float gVeilGold;"],
+  [V, "sh.uniforms.uVShotC = U.shotC;", "sh.uniforms.uVShotC = U.shotC; sh.uniforms.uVeilK = U.veilK = U.veilK || { value: 1 }; group.userData.veilGold.uVeilK = U.veilK;"],
 ];
