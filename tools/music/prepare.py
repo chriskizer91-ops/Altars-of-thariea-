@@ -17,7 +17,7 @@ ONCE = {'altar': 80, 'ending': 210}; SHARP = {'battle', 'boss', 'cold-heart', 'a
 LONGEST = {'land': 56, 'title': 110, 'battle': 100, 'boss': 110, 'rite': 90, 'noi': 90, 'cold-heart': 50}      # seconds a loop may last
 LOUD = {'calm': -21, 'drive': -17, 'battle': -16, 'boss': -15, 'cold-heart': -15.5, 'altar': -17, 'rite': -23, 'title': -20, 'noi': -18, 'ending': -18}
 KBPS = {'land': 64}
-slug = lambda s: re.sub(r'[^a-z0-9]+', '', re.sub(r'\(\d+\)|\bthe\b|_|\d+$', ' ', s.lower()))
+slug = lambda s: re.sub(r'[^a-z0-9]+', '', re.sub(r'\(\d+\)|\bthe\b|\d+$', ' ', s.lower().replace('_', ' ').strip()))
 AS = {}      # a song that came out at another speed or count than asked: 'stormwall': (96, 2)
 NAMES = {}
 for s in SONGS: NAMES[slug(s['name'])] = NAMES[slug(s['id'])] = s['id']
