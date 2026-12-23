@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 30.145792,
+    "beat": 0.9373681825993218
+   },
+   {
+    "start": 30.445792,
+    "end": 58.219667,
+    "beat": 0.86793359375,
+    "turn": 0
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "northwood",
+  "down": 0.364,
+  "from": "northwood.wav",
+  "mark": "stand-in",
+  "bpm": 64.01,
+  "asked": 64,
+  "seconds": 123.3,
+  "stray_ms": 10,
+  "drums_db": 37.3,
+  "turn_bars": 0,
+  "bars": [
+   [
+    6,
+    8
+   ],
+   [
+    22,
+    8
+   ]
+  ],
+  "join": [
+   0.0,
+   0.01
+  ],
+  "packed_seconds": 58.4,
+  "bytes": 456346,
+  "worries": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 37.069875,
+    "beat": 0.576873155207722
+   }
+  ]
+ },
+ "found": {
+  "id": "noi",
+  "down": 0.364,
+  "from": "noi.wav",
+  "mark": "stand-in",
+  "bpm": 104.01,
+  "asked": 104,
+  "seconds": 58.7,
+  "stray_ms": 0,
+  "bars": [
+   [
+    3,
+    16
+   ]
+  ],
+  "join": [
+   0.0
+  ],
+  "packed_seconds": 37.2,
+  "bytes": 194849,
+  "worries": []
+ }
+}

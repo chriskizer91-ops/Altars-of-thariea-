@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 6,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 31.455542,
+    "beat": 0.6521987249514921
+   },
+   {
+    "start": 31.755542,
+    "end": 60.742146,
+    "beat": 0.6038875868055555,
+    "turn": 24
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "harvest",
+  "down": 0.352,
+  "from": "harvest.wav",
+  "mark": "stand-in",
+  "bpm": 92.0,
+  "asked": 92,
+  "seconds": 128.6,
+  "stray_ms": 0,
+  "drums_db": 26.8,
+  "turn_bars": 4,
+  "bars": [
+   [
+    2,
+    8
+   ],
+   [
+    22,
+    8
+   ]
+  ],
+  "join": [
+   0.0,
+   0.01
+  ],
+  "packed_seconds": 60.9,
+  "bytes": 489215,
+  "worries": []
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 32.877458,
+    "beat": 0.6818220558071344
+   },
+   {
+    "start": 33.177458,
+    "end": 63.480667,
+    "beat": 0.6313168402777778,
+    "turn": 0
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "mesas",
+  "down": 0.352,
+  "from": "mesas.wav",
+  "mark": "stand-in",
+  "bpm": 88.0,
+  "asked": 88,
+  "seconds": 90.6,
+  "stray_ms": 6,
+  "drums_db": 19.9,
+  "turn_bars": 0,
+  "bars": [
+   [
+    2,
+    12
+   ],
+   [
+    18,
+    12
+   ]
+  ],
+  "join": [
+   0.09,
+   0.07
+  ],
+  "packed_seconds": 63.6,
+  "bytes": 441151,
+  "worries": []
+ }
+}

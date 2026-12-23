@@ -57,8 +57,10 @@ def main():
         sizes[land] = {'page': len(src), 'rest': len(rest), 'gz': len(z)}
     loader = open(os.path.join(R, 'tools', 'game', 'loader.html'), encoding='utf-8').read()
     meta = {'lands': LANDS, 'built': os.environ.get('GAME_BUILT', '')}
+    loader = loader.replace('/*META*/{}', json.dumps(meta))      # (Dec 23: it stands after the pieces, and was left empty before, so the Chapters list was too)
+    songs, music = add_music.pieces(os.path.join(R, 'assets', 'music', 'ready')); loader = add_music.fill(loader, songs)
     head, tail = loader.split('<!--PIECES-->')
-    parts = [head.replace('/*META*/{}', json.dumps(meta))]
+    parts = [head]
     zipped = 0; todo = []
     for i, b in enumerate(blobs):
         # what the piece holds, as bytes (only when its letters come back exactly the same); a piece that is not already
@@ -71,6 +73,7 @@ def main():
         if how: zipped += 1
         parts.append('<script type="text/plain" id="b%d" data-7="%d"%s>%s</script>\n' % (i, len(data), ' data-z="%d,%d"' % how if how else '', text7(data)))
     for land in LANDS: parts.append('<script type="text/plain" id="L-%s" data-7="%d">%s</script>\n' % (land, len(lands[land]), text7(lands[land])))
+    parts += music
     parts.append(tail)
     html = ''.join(parts)
     open(OUT, 'w', encoding='utf-8', newline='').write(html)
@@ -78,6 +81,9 @@ def main():
     report = {'file': os.path.relpath(OUT, R), 'bytes': os.path.getsize(OUT), 'pieces': len(blobs), 'piecesBytes': sum(map(len, blobs)), 'eleven pages': total_pages, 'lands': sizes}
     json.dump(report, open(os.path.join(R, 'build', 'altars-of-thariea.sizes.json'), 'w'), indent=1)
     print('%s: %.1f MB (the eleven pages alone: %.1f MB), %d shared pieces, %d of them kept gzipped' % (report['file'], os.path.getsize(OUT) / 1e6, total_pages / 1e6, len(blobs), zipped))
+
+sys.path.insert(0, os.path.join(R, 'tools', 'music'))
+import add_music      # the soundtrack: its player and its packed songs
 
 if __name__ == '__main__':
     main()

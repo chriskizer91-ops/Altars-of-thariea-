@@ -1,0 +1,28 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0,
+    "end": 107.417542,
+    "beat": 0.8333738445618878
+   }
+  ],
+  "once": 1
+ },
+ "found": {
+  "id": "ending",
+  "down": 0.352,
+  "from": "ending.wav",
+  "mark": "stand-in",
+  "bpm": 72.0,
+  "asked": 72,
+  "seconds": 110.0,
+  "stray_ms": 80,
+  "packed_seconds": 107.4,
+  "bytes": 696606,
+  "worries": [
+   "the beat wanders by up to 80 thousandths of a second"
+  ]
+ }
+}

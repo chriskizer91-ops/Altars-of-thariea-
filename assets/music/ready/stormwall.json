@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 6,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 30.147812,
+    "beat": 0.6249544304061153
+   },
+   {
+    "start": 30.447812,
+    "end": 58.223562,
+    "beat": 0.5786614583333333,
+    "turn": 42
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "stormwall",
+  "down": 0.364,
+  "from": "stormwall.wav",
+  "mark": "stand-in",
+  "bpm": 96.01,
+  "asked": 96,
+  "seconds": 123.3,
+  "stray_ms": 0,
+  "drums_db": 35.5,
+  "turn_bars": 7,
+  "bars": [
+   [
+    1,
+    8
+   ],
+   [
+    18,
+    8
+   ]
+  ],
+  "join": [
+   0.01,
+   0.01
+  ],
+  "packed_seconds": 58.4,
+  "bytes": 341077,
+  "worries": []
+ }
+}

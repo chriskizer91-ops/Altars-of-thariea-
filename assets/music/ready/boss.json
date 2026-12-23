@@ -1,0 +1,35 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 24.759854,
+    "beat": 0.38452911205819196
+   }
+  ],
+  "sharp": 1
+ },
+ "found": {
+  "id": "boss",
+  "down": 0.364,
+  "from": "boss.wav",
+  "mark": "stand-in",
+  "bpm": 156.04,
+  "asked": 156,
+  "seconds": 40.3,
+  "stray_ms": 0,
+  "bars": [
+   [
+    5,
+    16
+   ]
+  ],
+  "join": [
+   0.01
+  ],
+  "packed_seconds": 24.9,
+  "bytes": 172248,
+  "worries": []
+ }
+}

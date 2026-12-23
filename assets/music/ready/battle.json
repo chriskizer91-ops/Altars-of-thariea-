@@ -1,0 +1,35 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 26.090771,
+    "beat": 0.40532461435051803
+   }
+  ],
+  "sharp": 1
+ },
+ "found": {
+  "id": "battle",
+  "down": 0.364,
+  "from": "battle.wav",
+  "mark": "stand-in",
+  "bpm": 148.03,
+  "asked": 148,
+  "seconds": 42.3,
+  "stray_ms": 0,
+  "bars": [
+   [
+    2,
+    16
+   ]
+  ],
+  "join": [
+   0.01
+  ],
+  "packed_seconds": 26.2,
+  "bytes": 138951,
+  "worries": []
+ }
+}

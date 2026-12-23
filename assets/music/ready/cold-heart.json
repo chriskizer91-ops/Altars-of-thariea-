@@ -1,0 +1,58 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 13.862708,
+    "beat": 0.4285224545766199
+   },
+   {
+    "start": 14.162708,
+    "end": 27.875438,
+    "beat": 0.4285224545766199
+   },
+   {
+    "start": 28.175437,
+    "end": 55.600875,
+    "beat": 0.4285224545766199
+   }
+  ],
+  "sharp": 1
+ },
+ "found": {
+  "id": "cold-heart",
+  "down": 0.364,
+  "from": "cold-heart.wav",
+  "mark": "stand-in",
+  "bpm": 140.02,
+  "asked": 140,
+  "seconds": 85.6,
+  "stray_ms": 50,
+  "bars": [
+   [
+    2,
+    8
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    32,
+    16
+   ]
+  ],
+  "join": [
+   0.01,
+   0.01,
+   0.19
+  ],
+  "packed_seconds": 55.8,
+  "bytes": 315646,
+  "worries": [
+   "the beat wanders by up to 50 thousandths of a second",
+   "a loop is short and may tire"
+  ]
+ }
+}

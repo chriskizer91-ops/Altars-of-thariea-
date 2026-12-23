@@ -1,0 +1,29 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0,
+    "end": 54.081313,
+    "beat": 0.8333738445618878
+   }
+  ],
+  "sharp": 1,
+  "once": 1
+ },
+ "found": {
+  "id": "altar",
+  "down": 0.352,
+  "from": "altar.wav",
+  "mark": "stand-in",
+  "bpm": 72.0,
+  "asked": 72,
+  "seconds": 56.7,
+  "stray_ms": 80,
+  "packed_seconds": 54.1,
+  "bytes": 342150,
+  "worries": [
+   "the beat wanders by up to 80 thousandths of a second"
+  ]
+ }
+}

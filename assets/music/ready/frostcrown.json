@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 14.695563,
+    "beat": 0.9090977961954246
+   },
+   {
+    "start": 14.995563,
+    "end": 55.399917,
+    "beat": 0.8417573784722222,
+    "turn": 0
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "frostcrown",
+  "down": 0.352,
+  "from": "frostcrown.wav",
+  "mark": "stand-in",
+  "bpm": 66.0,
+  "asked": 66,
+  "seconds": 119.7,
+  "stray_ms": 10,
+  "drums_db": 34.5,
+  "turn_bars": 0,
+  "bars": [
+   [
+    5,
+    4
+   ],
+   [
+    17,
+    12
+   ]
+  ],
+  "join": [
+   0.12,
+   0.12
+  ],
+  "packed_seconds": 55.5,
+  "bytes": 366956,
+  "worries": []
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 24.765542,
+    "beat": 0.7692357002288466
+   },
+   {
+    "start": 25.065542,
+    "end": 59.253792,
+    "beat": 0.7122552083333332,
+    "turn": 12
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "heartisle",
+  "down": 0.352,
+  "from": "heartisle.wav",
+  "mark": "stand-in",
+  "bpm": 78.0,
+  "asked": 78,
+  "seconds": 101.8,
+  "stray_ms": 0,
+  "drums_db": 24.8,
+  "turn_bars": 3,
+  "bars": [
+   [
+    5,
+    8
+   ],
+   [
+    18,
+    12
+   ]
+  ],
+  "join": [
+   0.0,
+   0.14
+  ],
+  "packed_seconds": 59.4,
+  "bytes": 389800,
+  "worries": []
+ }
+}

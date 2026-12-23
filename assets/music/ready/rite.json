@@ -1,0 +1,34 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 30.626917,
+    "beat": 0.9524036286578248
+   }
+  ]
+ },
+ "found": {
+  "id": "rite",
+  "down": 0.352,
+  "from": "rite.wav",
+  "mark": "stand-in",
+  "bpm": 63.0,
+  "asked": 63,
+  "seconds": 64.3,
+  "stray_ms": 0,
+  "bars": [
+   [
+    5,
+    8
+   ]
+  ],
+  "join": [
+   0.0
+  ],
+  "packed_seconds": 30.8,
+  "bytes": 195445,
+  "worries": []
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 25.412812,
+    "beat": 0.789463296535571
+   },
+   {
+    "start": 25.712812,
+    "end": 49.104333,
+    "beat": 0.7309850260416667,
+    "turn": 0
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "home-isle",
+  "down": 0.352,
+  "from": "home-isle.wav",
+  "mark": "stand-in",
+  "bpm": 76.0,
+  "asked": 76,
+  "seconds": 104.4,
+  "stray_ms": 0,
+  "drums_db": 24.8,
+  "turn_bars": 0,
+  "bars": [
+   [
+    3,
+    8
+   ],
+   [
+    19,
+    8
+   ]
+  ],
+  "join": [
+   0.01,
+   0.01
+  ],
+  "packed_seconds": 49.3,
+  "bytes": 260232,
+  "worries": []
+ }
+}

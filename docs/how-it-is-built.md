@@ -144,3 +144,9 @@ Everything in `game/shared/` as it is. A new land needs its own folder like `gam
 of the cutter, with its own spot and size), a "place" file (what grows), and a page file (copy `isle_play.js`: it is the
 part that will become the game's one shared page once there are two lands). The build script takes a land's folder;
 `tools/home-isle/build.mjs` is the one to copy until then.
+
+## The soundtrack (Dec 23, 2026)
+
+`game/shared/music.js` is kept in the whole game's loader, not in the lands, so a song plays on while a land opens. It reads what is
+happening from `window.__M` four times a second; no land's code was changed for it. How a song goes in: `tools/music/README.md`.
+The loader's Chapters list was empty until now (its list of lands was never filled in); `build_game.py` and `add_music.py` fill it.

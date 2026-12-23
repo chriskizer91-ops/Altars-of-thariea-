@@ -3,6 +3,17 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 23, 2026
+
+- **The soundtrack: a theme for each land, faster or slower with what is going on, all made by him in Suno (11:55).** "So I
+  think If we made a song for each region is like the theme song for that region and then we audio mixed the song to make it
+  like faster or slower depending on what was going on. But I would make all of the soundtrack on Suno. If I had a prompt list
+  of like vibes for different moments and like what what the songs would be like if we like. I have combat music I've made but
+  I don't think it suits this game exactly so I could make more" (The prompts are `tools/music/songs.json`; the player is
+  `game/shared/music.js`; until his songs come, stand-ins made in code play. The witches' tune running through several songs is
+  the thread's suggestion, not his decision. Wind, water, steps and animals: not decided.)
+- **Kore's veil (11:24).** "changed to Gold. Absolutely!"
+
 ## December 21, 2026 (evening)
 
 - **The Honeysuckle witch's tower: the place and her notes (21:47).** Shown the plan (a small wooded island off the west

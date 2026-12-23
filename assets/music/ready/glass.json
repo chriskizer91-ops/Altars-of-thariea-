@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 24.15,
+    "beat": 0.7499999999999992
+   },
+   {
+    "start": 24.45,
+    "end": 46.672229,
+    "beat": 0.6944446614583333,
+    "turn": 4
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "glass",
+  "down": 0.352,
+  "from": "glass.wav",
+  "mark": "stand-in",
+  "bpm": 80.0,
+  "asked": 80,
+  "seconds": 99.3,
+  "stray_ms": 0,
+  "drums_db": 24.8,
+  "turn_bars": 1,
+  "bars": [
+   [
+    6,
+    8
+   ],
+   [
+    21,
+    8
+   ]
+  ],
+  "join": [
+   0.0,
+   0.01
+  ],
+  "packed_seconds": 46.8,
+  "bytes": 313106,
+  "worries": []
+ }
+}

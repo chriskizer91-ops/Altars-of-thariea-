@@ -30,9 +30,16 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
   <div id="err"></div>
 </div>
 <!--PIECES-->
+<script>/*MUSICJS*/</script>
 <script>
 (function () {
   var META = /*META*/{};
+  // the soundtrack (game/shared/music.js; packed by tools/music/add_music.py): what each song is, and its bytes, unpacked when asked for.
+  // A land is written over this page, so the songs it may need are lifted out first
+  var SONGS = /*SONGS*/{}, lifted = {};
+  function lift(id) { if (!lifted[id]) { var el = document.getElementById('m-' + id); if (el) lifted[id] = new Blob([bytes7(el)]); } return lifted[id]; }
+  function liftFor(land) { [land, 'battle', 'boss', 'altar', 'rite', 'noi'].concat(land === 'heartisle' ? ['cold-heart', 'ending'] : []).forEach(lift); }
+  function songBytes(id) { var b = lift(id); return b ? b.arrayBuffer() : Promise.reject(new Error('no such song here')); }
   var AT = 'altarsOfThariea.game.at';
   var NAMES = {
     'home-isle': ['I', 'Home Isle', 'Curse of the Moonwood'], 'mirrormere': ['II', 'Mirrormere', 'Moonlight in the Mere'],
@@ -80,6 +87,7 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
           return Promise.all(jobs).then(function () {
             var html = t.replace(/\x01(\d+)\x01/g, function (m, k) { return need[k]; });
             t = null; need = null; window.__ALTARS_GAME.land = land;
+            try { if (MUSIC) { liftFor(land); var z = html.lastIndexOf('</body>'); html = html.slice(0, z) + '<script>AltarsMusic.attach("' + land + '")<\/script>' + html.slice(z); } } catch (e) { }
             document.open(); document.write(html); document.close();
           });
         }).catch(fail);
@@ -112,6 +120,8 @@ html,body{margin:0;height:100%;background:#0b0814;color:#efe6cf;font:16px/1.45 G
     return out.join('');
   }
   window.__ALTARS_GAME.open = open;
+  var MUSIC = !!(window.AltarsMusic && Object.keys(SONGS).length);
+  if (MUSIC) try { AltarsMusic.start(SONGS, songBytes); if (hash.get('j')) AltarsMusic.watch.trip = true; } catch (e) { MUSIC = false; }      // (a trip by Noi's ship: her song while the next land opens)
   // straight in when the address names a land (a trip by Noi's ship, a reload, or a test)
   if (hash.get('go') && NAMES[hash.get('go')]) { open(hash.get('go')); return; }
   $('wait').style.display = 'none';

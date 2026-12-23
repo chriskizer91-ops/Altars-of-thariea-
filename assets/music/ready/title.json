@@ -1,0 +1,34 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 26.8135,
+    "beat": 0.8332349653165938
+   }
+  ]
+ },
+ "found": {
+  "id": "title",
+  "down": 0.352,
+  "from": "title.wav",
+  "mark": "stand-in",
+  "bpm": 72.01,
+  "asked": 72,
+  "seconds": 56.7,
+  "stray_ms": 0,
+  "bars": [
+   [
+    5,
+    8
+   ]
+  ],
+  "join": [
+   0.01
+  ],
+  "packed_seconds": 27.0,
+  "bytes": 187365,
+  "worries": []
+ }
+}

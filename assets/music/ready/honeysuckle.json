@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 4,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 40.149708,
+    "beat": 0.8333275463364831
+   },
+   {
+    "start": 40.449708,
+    "end": 77.4865,
+    "beat": 0.7715998263888889,
+    "turn": 0
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "honeysuckle",
+  "down": 0.352,
+  "from": "honeysuckle.wav",
+  "mark": "stand-in",
+  "bpm": 72.0,
+  "asked": 72,
+  "seconds": 110.0,
+  "stray_ms": 0,
+  "drums_db": 22.0,
+  "turn_bars": 0,
+  "bars": [
+   [
+    2,
+    12
+   ],
+   [
+    18,
+    12
+   ]
+  ],
+  "join": [
+   0.16,
+   0.14
+  ],
+  "packed_seconds": 77.6,
+  "bytes": 527532,
+  "worries": []
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "song": {
+  "bar": 3,
+  "loops": [
+   {
+    "start": 0.15,
+    "end": 17.292646,
+    "beat": 0.7142772109855829
+   },
+   {
+    "start": 17.592646,
+    "end": 33.465479,
+    "beat": 0.6613680555555556,
+    "turn": 21
+   }
+  ],
+  "keep": 1
+ },
+ "found": {
+  "id": "mirrormere",
+  "down": 0.352,
+  "from": "mirrormere.wav",
+  "mark": "stand-in",
+  "bpm": 84.0,
+  "asked": 84,
+  "seconds": 71.9,
+  "stray_ms": 0,
+  "drums_db": 26.7,
+  "turn_bars": 7,
+  "bars": [
+   [
+    5,
+    8
+   ],
+   [
+    22,
+    8
+   ]
+  ],
+  "join": [
+   0.0,
+   0.01
+  ],
+  "packed_seconds": 33.6,
+  "bytes": 230588,
+  "worries": []
+ }
+}
