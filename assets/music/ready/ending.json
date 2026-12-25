@@ -1,28 +1,44 @@
 {
  "song": {
   "bar": 4,
+  "once": 1,
   "loops": [
    {
     "start": 0,
-    "end": 107.417542,
-    "beat": 0.8333738445618878
+    "end": 126.66666666666667,
+    "beat": 0.8333333333333334
    }
-  ],
-  "once": 1
+  ]
  },
  "found": {
   "id": "ending",
-  "down": 0.352,
-  "from": "ending.wav",
-  "mark": "stand-in",
-  "bpm": 72.0,
-  "asked": 72,
-  "seconds": 110.0,
-  "stray_ms": 80,
-  "packed_seconds": 107.4,
-  "bytes": 696606,
-  "worries": [
-   "the beat wanders by up to 80 thousandths of a second"
-  ]
+  "mark": "claude",
+  "stems": [
+   {
+    "music box": -22.672024480103143,
+    "piano": -22.83376142008693,
+    "cello": -21.993421333238437,
+    "flute": -23.235215043385736,
+    "violins": -15.766426146714723,
+    "violins up": -18.740806684651098,
+    "violas": -23.514982750830047,
+    "horns": -19.231516799926048,
+    "trombones": -23.316535847852403,
+    "basses": -24.755161321013553,
+    "choir": -19.64264531788994,
+    "harp": -26.652371413617846,
+    "star": -33.2265346508304,
+    "bells": -29.33961792678866,
+    "drums": -26.65572480285321
+   }
+  ],
+  "lufs": [
+   -16.49
+  ],
+  "peak": [
+   0.84
+  ],
+  "seconds": 126.7,
+  "bytes": 1148565
  }
 }

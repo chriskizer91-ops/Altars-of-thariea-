@@ -6,24 +6,24 @@
 // land opens, and it reads what is happening from what every land already shows (window.__M), four times a second. Nothing in
 // a land's own code was changed for it.
 //
-// A SONG here is one packed file with one or more loops in it, all cut on the beat (tools/music/prepare.py makes them):
-//   a land     loop 0 the calm half, loop 1 the driving half (already a little faster, with its pitch held)
+// A SONG here is one packed file with one or more loops in it, all cut on the beat (tools/music/band plays the written ones,
+// tools/music/prepare.py cuts his own songs):
+//   a land     loop 0 the calm form, loop 1 the driving form: the same tune, bar for bar, written and played faster
 //   the last fight   three loops, each bigger than the last
 //   others     one loop; `once` songs play through a single time (the altar lit)
-// FASTER AND SLOWER, two ways together:
-//   - danger moves the song from its calm half to its driving half on the next beat, at the same place in the tune
-//   - in between, the song leans: a little slower when they stand still, a little quicker when something cursed is near or a
-//     boss is nearly down. At most 3 parts in 100, so the pitch is not heard to move (half a half-step)
+// FASTER AND SLOWER: danger moves the song from its calm form to its driving form on the next beat, at the same place in the tune.
+// (Until Dec 25 the song also leaned up to 3 parts in 100 slower or quicker in between. That slid its pitch, which can be heard, so
+// it is off: every LEAN is 1. "It sounded bad.")
 // Sound starts on the first tap or key (browsers ask for that). The volume and mute are one small note button, shown only on the
 // start screen and while the game is paused (Gear, the end cards); M mutes from a keyboard.
 // For later: AltarsMusic.effects is a second channel, for wind, water, steps and spells, under the same volume button.
 (function () {
   'use strict';
-  var LEAN = { still: 0.97, walk: 1, near: 1.03 };      // how the speed leans
+  var LEAN = { still: 1, walk: 1, near: 1 };      // how the speed leans (see above)
   var NEAR = 34, CHASE = 45;                              // metres: something cursed near; something after them
   var HOLD = 4;                                           // seconds the danger must be gone before the calm half comes back
-  var PHONE_SECONDS = 240, LAPTOP_SECONDS = 1100;         // how much unpacked music is kept at a time (a song is about 2 minutes)
-  var KEY = 'altars.sound', TICK = 250;
+  var PHONE_SECONDS = 360, LAPTOP_SECONDS = 1100;         // how much unpacked music is kept at a time (a land's song is about 3 minutes, a fight's 1)
+  var KEY = 'altars.sound.2', TICK = 250;
 
   // a number on the audio clock that moves in straight lines, and can say where it is, and how far a song has got under it
   function Line(param, v, t) { this.p = param; this.pts = [[t, v]]; param.setValueAtTime(v, t); }
@@ -45,7 +45,7 @@
   function Player(o) {
     this.o = o; this.ctx = o.ctx || null; this.songs = o.songs || {}; this.bytes = o.bytes; this.phone = !!o.phone;
     this.kept = {}; this.coming = {}; this.voices = []; this.now = null; this.places = {}; this.log = []; this.safe = 0; this.ended = {};
-    this.vol = 0.7; this.off = false;
+    this.vol = 0.9; this.off = false;
   }
   var A = Player.prototype;
   A.build = function (ctx) {
@@ -192,7 +192,7 @@
     var P = M.player; if (!P || !P.ctx) return; if (P.ctx.state === 'running') { M.last = M.watch.read(M.land, P, P.ctx.currentTime); P.update(M.last); ahead(P); } show();
   };
   // the songs likely next, unpacked early: the land's own, then the fight's
-  function ahead(P) { if (!M.land || P.ctx.currentTime < 4) return; var v = P.now; if (v && v.id === M.land && !P.kept.battle && !P.coming.battle) P.need('battle'); var f = null; try { f = window.__M().fight(); } catch (e) { } if (f && f.picking) P.need(M.land === 'heartisle' ? 'cold-heart' : 'boss'); }
+  function ahead(P) { if (!M.land || P.ctx.currentTime < 4) return; var v = P.now; var f = null; try { f = window.__M().fight(); } catch (e) { } if (f && f.picking) P.need(M.land === 'heartisle' ? 'cold-heart' : 'boss'); else if (v && v.id === M.land && !P.kept.battle && !P.coming.battle) P.need('battle'); }
   var el = null, box = null;
   function button() {
     if (!document.body) return; el = document.createElement('div'); el.id = 'noteBox';
@@ -200,7 +200,7 @@
     ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'mousedown'].forEach(function (k) { el.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });      // (the game's own stick and camera do not see it)
     document.body.appendChild(el); var P = M.player, r = el.querySelector('input');
     r.oninput = function () { P.setVolume(r.value / 100, +r.value === 0); save(); draw(); };
-    el.querySelector('[data-m]').onclick = function () { P.setVolume(P.vol || 0.7, !P.off); save(); draw(); };
+    el.querySelector('[data-m]').onclick = function () { P.setVolume(P.vol || 0.9, !P.off); save(); draw(); };
     el.querySelector('[data-o]').onclick = function () { el.classList.toggle('open'); };
     draw(); show();
   }

@@ -11,8 +11,8 @@ const want = (k, got, ok) => { r[k] = got; if (!ok) bad.push(k); };
 try {
   step(10); const base = land; let g = now(); want('walk', g, g.startsWith(base)); want('noteHidden', note(), !note());
   const b = M.beasts && M.beasts(), f = M.fight && M.fight(), me = M.player.pos;
-  if (b && b.C) { const c = b.C.list.find(c => c.cursed && !c.great); if (c) { const o = [c.x, c.z, c.state, c.active]; c.x = me.x + 12; c.z = me.z; c.active = true; c.state = 'wander'; g = now(); want('near', g, g === base + ' x1.03'); c.state = 'chase'; g = now(); want('chased', g, g === base + ':1'); [c.x, c.z, c.state, c.active] = o; } else r.near = 'no cursed animal'; }
-  for (let i = 0; i < 4; i++) A.watch.moved = -99, g = now(); want('still', g, /x0.97|x1.03/.test(g) || g === base);
+  if (b && b.C) { const c = b.C.list.find(c => c.cursed && !c.great); if (c) { const o = [c.x, c.z, c.state, c.active]; c.x = me.x + 12; c.z = me.z; c.active = true; c.state = 'wander'; g = now(); want('near', g, g === base); c.state = 'chase'; g = now(); want('chased', g, g === base + ':1'); [c.x, c.z, c.state, c.active] = o; } else r.near = 'no cursed animal'; }
+  for (let i = 0; i < 4; i++) A.watch.moved = -99, g = now(); want('still', g, g === base);
   S.paused = true; g = now(); want('paused', g + (note() ? ' note' : ''), /duck 0.5/.test(g) && note()); S.paused = false; S.talking = true; g = now(); want('talk', g, /duck 0.6/.test(g)); S.talking = false;
   if (f && f.start) for (const kind of ['snarls', land === 'home-isle' ? 'wraith' : 'gate']) {
     f.start(kind, { setting: 'easy', keys: undefined }).catch(e => bad.push(kind + ': ' + String(e).slice(0, 160))); for (let i = 0; i < 200 && !(f.open && f.foes && f.foes.length); i++) { await sleep(20); step(1); }

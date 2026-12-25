@@ -1,29 +1,45 @@
 {
  "song": {
   "bar": 4,
+  "sharp": 1,
+  "once": 1,
   "loops": [
    {
     "start": 0,
-    "end": 54.081313,
-    "beat": 0.8333738445618878
+    "end": 66.31579166666667,
+    "beat": 0.7894736842105263
    }
-  ],
-  "sharp": 1,
-  "once": 1
+  ]
  },
  "found": {
   "id": "altar",
-  "down": 0.352,
-  "from": "altar.wav",
-  "mark": "stand-in",
-  "bpm": 72.0,
-  "asked": 72,
-  "seconds": 56.7,
-  "stray_ms": 80,
-  "packed_seconds": 54.1,
-  "bytes": 342150,
-  "worries": [
-   "the beat wanders by up to 80 thousandths of a second"
-  ]
+  "mark": "claude",
+  "stems": [
+   {
+    "box": -22.64228923873615,
+    "candles": -32.650794657034986,
+    "harp": -26.25234879935085,
+    "flute": -21.743513424739465,
+    "violins": -16.48955579113847,
+    "violins up": -22.09226329842687,
+    "violas": -23.40702740185674,
+    "cellos": -24.75422231306464,
+    "basses": -24.214218863457965,
+    "horns": -22.48142700080171,
+    "trombones": -25.858115912023134,
+    "trumpet": -30.07087590397059,
+    "choir": -21.09817173234236,
+    "bells": -29.792929601965373,
+    "drums": -24.64405907192793
+   }
+  ],
+  "lufs": [
+   -14.98
+  ],
+  "peak": [
+   0.84
+  ],
+  "seconds": 66.3,
+  "bytes": 554509
  }
 }

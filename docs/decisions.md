@@ -3,6 +3,12 @@
 What Christopher has decided for Altars of Thariea, newest first, in his words. Something he has not confirmed is a
 proposal, not a decision, and does not belong here.
 
+## December 24, 2026
+
+- **Claude writes the music (20:38).** "The music isn't working but you Opus 5.6 can make better music". Asked whether it was silent or just
+  sounded bad (20:42): "It sounded bad". (So the stand-ins are out and all twenty songs are written by Claude: `tools/music/scores/`. His own
+  songs can still go in later. The Suno prompts stay as they are.)
+
 ## December 23, 2026
 
 - **The soundtrack: a theme for each land, faster or slower with what is going on, all made by him in Suno (11:55).** "So I

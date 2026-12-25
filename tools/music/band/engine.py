@@ -114,11 +114,14 @@ def bank(ins):
                 elif r['mid'] and abs(r['mid'] - t - 1) < .5 and r['cf'] > .95 and ins in ('glass', 'cl', 'hn'): t = r['mid']
                 elif r['mid'] and abs(r['mid'] - t) < 2.5 and r['cf'] > .75 and ins in ('dan', 'dan_v', 'kal', 'mbira'): t = r['mid']
                 elif held and r['mid'] and r['cf'] > .9 and abs(abs(r['mid'] - t) - 12) > .7 : continue      # a file that isn't the note it says
+            if ins in ('kal', 'mbira') and not (r['mid'] and abs(r['mid'] - t) < 2.5 and r['cf'] > .75): continue
             p = r['file']; L.append(prep(p if p[0] == '/' else V1 + p, t, layer(os.path.basename(p)), held))
     ls = sorted({s.lay for s in L}); B = {l: sorted([s for s in L if s.lay == l], key=lambda s: s.mid) for l in ls}
     B = {l: v for l, v in B.items() if len(v) >= max(len(q) for q in B.values()) * .45}      # a layer with big holes is left out
     _ban[ins] = (sorted(B), B); return _ban[ins]
 def pick(B, l, m, rng, last):
+    far = lambda q: max(0, min(abs(z.mid - m) for z in B[q]) - 2.5)      # a layer with no note near this one: the nearest layer that has
+    if far(l) > 0: l = min(B, key=lambda q: (far(q), abs(q - l)))
     c = B[l]; d = min(abs(s.mid - m) for s in c); near = [s for s in c if abs(s.mid - m) < d + .35]; fresh = [s for s in near if s is not last.get(l)]
     s = (fresh or near)[rng.integers(len(fresh or near))]; last[l] = s; return s
 
@@ -198,7 +201,7 @@ class Track:
         s.notes.append((beat, dur * short, midi(m) if isinstance(m, str) else m, v, leg, shape, ring, bend)); return s
     # a tune: "D5 1.5 E5 .5 | F5 2 r 1" from a beat. Slurred unless a note ends in ' . Louder up high and in the middle of a phrase (split by / )
     def tune(s, beat, text, v=.6, oct=0, leg=True, tr=0, short=None, contour=.10, ring=None, shape=None):
-        for ph in text.replace('|', ' ').split('/'):
+        for ph in text.replace('|', ' ').split(' / '):
             w = ph.split(); ev = []; b = 0
             for i in range(0, len(w), 2):
                 d = eval(w[i + 1]); a = w[i]

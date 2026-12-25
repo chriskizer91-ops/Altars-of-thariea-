@@ -1,0 +1,22 @@
+# The Stormwall. D minor, 6/8 like rollers: 96 in the wind, 126 when the storm breaks. A foghorn, in tune with the song.
+from desk import *
+A1 = 'D4 3 A4 3 | G4 2 F4 1 E4 3 / F4 3 C5 3 | A4 5 r 1 / Bb4 3 D5 3 | C5 2 Bb4 1 A4 3 / G4 2 A4 1 Bb4 2 G4 1 | A4 5 r 1'; C1 = 'Dm 6 | C 6 | F 6 | Am 6 | Bb 6 | F/A 6 | Gm 6 | A 6'
+A2 = 'D4 3 A4 3 | G4 2 F4 1 E4 3 / F4 3 C5 3 | A4 5 r 1 / Bb4 3 D5 3 | C5 2 Bb4 1 A4 3 / G4 2 F4 1 E4 2 C#4 1 | D4 5 r 1'; C2 = 'Dm 6 | C 6 | F 6 | Am 6 | Bb 6 | F/A 6 | A7 6 | Dm 6'
+B = 'D5 4 C5 2 | Bb4 3 F5 3 / E5 4 D5 2 | C5 3 A4 3 / Bb4 4 C5 2 | D5 3 F5 3 / E5 3 C#5 3 | A4 5 r 1'; CB = 'Bb 6 | Bb/D 6 | C 6 | F 6 | Gm 6 | Bb 6 | A7 6 | A 6'
+ORDER = [C1, C2, CB, C2, C1, C2, CB, C2]; ALL = ' | '.join(ORDER); at = lambda i: i * 48; UND = 'F4 3 D4 3 | E4 6 | A4 3 F4 3 | E4 6 | F4 6 | F4 3 C4 3 | E4 3 A3 3 | F4 6'
+def fog(t, n, v): [t.note(q, 6, n, v, shape=.25) for q in range(42, 384, 96)]      # (where the chord is A)
+def calm():
+    F = Form('storm-calm', 288, 384, 6); f = prog(ALL)
+    c = T(F, 'concertina', 'harm', -1); c.tune(at(0), A1, .56); c.tune(at(1), A2, .58); c.tune(at(5), A2, .56); c.tune(at(7), UND, .42); w = T(F, 'low whistle', 'rec_t', -4); w.tune(at(3), A2, .56, oct=0); w.tune(at(7), A2, .56, oct=0); w.tune(at(6), B, .5); vc = T(F, 'cello', 'vcs', -2, pan=.12); vc.tune(at(4), A1, .6, oct=-1); vc.tune(at(5), UND, .45, oct=-1); vn = T(F, 'violin', 'vn', -3.5); vn.tune(at(2), B, .58); vn.tune(at(6), B, .56, oct=1); 
+    tr = T(F, 'wind', 'vlns_tr', -11, send={'big': -5}); V = voices(f, 66, 81, 2); [tr.note(q + .0, d, m, .34, leg=q > 0, shape=.35) for q, d, vs in V for m in vs]; va = T(F, 'waves', 'vlas', -7); [va.note(q, d + .3, m, .36, leg=q > 0, shape=.3) for q, d, vs in voices(f, 53, 67, 2) for m in vs]; cs = T(F, 'waves low', 'vcs', -8); [cs.note(q, d + .3, 38 + (r - 38) % 12, .4, leg=q > 0, shape=.3) for q, d, p, r in f]; b = T(F, 'bass', 'cb', -5); bassline(b, 48, [(q - 48, d, a, r) for q, d, a, r in f if q >= 48], 28, .4)
+    h = T(F, 'harp', 'fharp', -7); arp(h, 0, f, 43, 77, [0, 2, 3, 4, 3, 2], 1, .42, ring=5, acc=3); fg = T(F, 'foghorn', 'tu', -7, send={'big': -1}); fog(fg, 'A1', .42); g = T(F, 'buoy bell', 'hch', -10, send={'big': -4}); [g.note(q, 3, n, .4, ring=12) for q, n in [(23, 'A5'), (71, 'D6'), (119, 'A5'), (167, 'C6'), (215, 'A5'), (263, 'D6'), (311, 'A5'), (359, 'E6')]]
+    d = drums(F, 3); [d.hit(q + .3, 'wood', .4) for q in range(45, 384, 24)]
+    return F
+def drive():
+    F = Form('storm-drive', 378, 384, 6); f = prog(ALL)
+    lo = T(F, 'cellos', 'vcs_sp', 0); ost(lo, 0, f, 38, 57, [0, 1, 2, 1, 2, 1], 1, .64, acc=3); cb = T(F, 'basses', 'cb_sp', 1); bassline(cb, 0, f, 28, .76, [(0, 1.2, 0), (3, 1.2, 0), (5, .8, 7)]); r = T(F, 'racing violas', 'vlas_sp', -3); ost(r, 48, [(q - 48, d, a, b) for q, d, a, b in f if q >= 48], 55, 75, [0, 1, 2, 3, 2, 1, 2, 3, 4, 3, 2, 1], .5, .52, acc=6)
+    vs = T(F, 'violins', 'vlns', -1); [vs.tune(at(i), t, .8, oct=o) for i, t, o in [(0, A1, 0), (1, A2, 1), (2, B, 0), (3, A2, 1), (4, A1, 1), (5, A2, 1), (6, B, 1), (7, A2, 1)]]; c = T(F, 'concertina', 'harm', -1); c.tune(at(0), A1, .75); c.tune(at(3), A2, .72); c.tune(at(5), A2, .72); hn = T(F, 'horns', 'hn', -2); hn.tune(at(1), UND, .72); hn.tune(at(2), 'D4 6 | F4 6 | E4 6 | C4 6 | D4 6 | F4 6 | E4 6 | C#4 6', .74); hn.tune(at(4), A1, .8); hn.tune(at(5), UND, .74); hn.tune(at(6), 'D4 6 | F4 6 | E4 6 | C4 6 | D4 6 | F4 6 | E4 6 | C#4 6', .78); hn.tune(at(7), UND, .8)
+    tb = T(F, 'trombones', 'tb', -4); bassline(tb, 96, [(q - 96, d, a, b) for q, d, a, b in f if q >= 96], 38, .72); tr = T(F, 'wind', 'vlns_tr', -7); [tr.note(q, d, m, .5, leg=q > 0, shape=.35) for q, d, v in voices(f, 69, 84, 2) for m in v]; fg = T(F, 'foghorn', 'tu', -2, send={'big': -3}); fog(fg, 'A1', .75); ch = T(F, 'choir', 'choir', -8); pad(ch, 192, prog(' | '.join(ORDER[4:])), 55, 74, 4, .6)
+    d = drums(F, 1, comp=dict(thr=-18, ratio=2.5, at=.012, rl=.09)); d.beat(0, 'X..x.xX..xxx' * 32, 'framel', 1, .6); d.beat(0, 'X...........' * 32, 'taiko', 1, .8); d.beat(0, '......X.....' * 32, 'boom', 1, .7); d.beat(48, 'xoxxoxxoxxxx' * 28, 'tapl', 1, .5); d.beat(192, 'X..X..' * 32, 'giant', 1, .66); [d.beat(q - 6, 'xxxXXX', 'toml', 1, .65) for q in range(48, 385, 48)]; [d.hit(q, 'crash', .5) for q in (0, 96, 192, 288)]; [d.hit(q, 'rise4', .7) for q in (96, 288)]; [d.hit(q, 'rise2', .6) for q in (0, 192)]
+    return F
+def forms(): return dict(meta=dict(bar=6, keep=1), loops=[(calm(), dict(lufs=-18, master=[('hs', 4500, 1.5)])), (drive(), dict(lufs=-14.8, master=[('hs', 4500, 1)]))])

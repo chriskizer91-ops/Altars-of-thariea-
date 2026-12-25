@@ -2,8 +2,8 @@
 import sys, os, json, importlib, time; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '../scores')]
 from engine import *; import desk
 OUT = os.environ.get('OUT', '/home/claude/work/played'); os.makedirs(OUT, exist_ok=True); PAD = .15
-def play(id, kbps=72):
-    t0 = time.time(); S = importlib.import_module(id.replace('-', '_')).forms(); parts = []; at = 0; meta = dict(S['meta']); meta['loops'] = []; info = dict(id=id, by='Claude', stems=[])
+def play(id, kbps=64):
+    t0 = time.time(); S = importlib.import_module(id.replace('-', '_')).forms(); parts = []; at = 0; meta = dict(S['meta']); meta['loops'] = []; info = dict(id=id, mark='claude', stems=[])
     for F, how in S['loops']:
         x = F.mix(**how); desk.stems(F); info['stems'].append(F.stems); info.setdefault('lufs', []).append(round(loud(x), 2)); info.setdefault('peak', []).append(round(float(np.abs(x).max()), 3))
         if meta.get('once'): parts.append(x); meta['loops'].append(dict(start=0, end=F.n / SR, beat=F.spb)); continue
