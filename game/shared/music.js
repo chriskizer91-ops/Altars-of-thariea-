@@ -14,6 +14,8 @@
 // FASTER AND SLOWER: danger moves the song from its calm form to its driving form on the next beat, at the same place in the tune.
 // (Until Dec 25 the song also leaned up to 3 parts in 100 slower or quicker in between. That slid its pitch, which can be heard, so
 // it is off: every LEAN is 1. "It sounded bad.")
+// CREDIT: written by Claude for Christopher. Recorded instruments from VSCO 2 Community Edition and VCSL, by Versilian Studios / Sam
+// Gossner and contributors; organ by Simon Dalzell, Ivy Audio (all CC0). Some colours from the MuseScore General sound font (MIT).
 // Sound starts on the first tap or key (browsers ask for that). The volume and mute are one small note button, shown only on the
 // start screen and while the game is paused (Gear, the end cards); M mutes from a keyboard.
 // For later: AltarsMusic.effects is a second channel, for wind, water, steps and spells, under the same volume button.
